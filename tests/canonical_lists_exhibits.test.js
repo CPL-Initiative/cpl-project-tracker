@@ -343,18 +343,20 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   const SV = {
     ut: { "3D Animation": by("3D Animation 1", 0.6), "Single Camera": by("Single Camera Production", 0.7), "Untouched": by("Untouched 1", 0.6), "Untouched II": by("Untouched 1", 0.45),
       "COBI only": by("COBI Only", 0.95, "exhibit-ai-checked@bot", "ai_checked"), "A rule": by("A Rule", 0.8, "cer-procedures@bot"), "A person": by("A Person", 0.8, "someone@example.org"),
-      "COBI then a person": by("COBI Then Person", 0.95, "exhibit-ai-checked@bot", "ai_checked"), "A person then a batch": by("A Person Then Batch", 0.8, "someone@example.org"), [LONG]: by(LONG, 0.7) },
+      "COBI then a person": by("COBI Then Person", 0.95, "exhibit-ai-checked@bot", "ai_checked"), "A person then a batch": by("A Person Then Batch", 0.8, "someone@example.org"), "Abbott": by("An Abbott", 0.8, "abbott@example.org"), [LONG]: by(LONG, 0.7) },
     related: { issuers: [], paths: {}, titles: [["3D Animation 1", -1, 1, 2, 0, [], [], 2], ["Single Camera Production", -1, 1, 1, 0, [], [], 1], ["Untouched 1", -1, 2, 1, 0], ["COBI Only", -1, 1, 1, 0],
-      ["A Rule", -1, 1, 1, 0], ["A Person", -1, 1, 1, 0], ["COBI Then Person", -1, 1, 1, 0, [], [], 2], ["A Person Then Batch", -1, 1, 1, 0, [], [], 1], [LONG, -1, 1, 1, 0]] } };
+      ["A Rule", -1, 1, 1, 0], ["A Person", -1, 1, 1, 0], ["COBI Then Person", -1, 1, 1, 0, [], [], 2], ["A Person Then Batch", -1, 1, 1, 0, [], [], 1], ["An Abbott", -1, 1, 1, 0], [LONG, -1, 1, 1, 0]] } };
   const sm = mount(SV); await open(sm, "/titles"); await open(sm, "");
   const says = async function (title) { rowOf(sm, title).querySelector("button, a, td").click(); await settle(); return { row: rowOf(sm, title).textContent, side: side(sm).textContent }; };
   for (const [title, detail] of [["3D Animation 1", "Reviewed by a person"], ["Single Camera Production", "Stamped by a procedure"], ["COBI Only", "AI-checked"], ["A Rule", "Stamped by a procedure"],
-    ["A Person", "Reviewed by a person"], ["COBI Then Person", "Reviewed by a person"], ["A Person Then Batch", "Reviewed by a person"]]) {
+    ["A Person", "Reviewed by a person"], ["COBI Then Person", "Reviewed by a person"], ["A Person Then Batch", "Reviewed by a person"], ["An Abbott", "Reviewed by a person"]]) {
     const g = await says(title);
     check("(15) ⭐ " + title + " is curated, and its details say who checked it: " + detail, /Status\s*Curated/.test(g.side) && g.side.indexOf("Detail" + detail) >= 0 && g.row.indexOf("Not curated") < 0, g.side.slice(0, 500));
   }
   check("(15) ⭐ a saved title no longer says that a local title under it waits for a review", !/not reviewed yet/.test((await says("3D Animation 1")).side));
+  check("(15) ⭐ …nor how sure COBI was of a local title under it", !/COBI is \d+ sure/.test((await says("3D Animation 1")).side));
   const un = await says("Untouched 1");
+  check("(15) …while a title nobody has checked keeps that figure beside each local title", /COBI is 60 sure/.test(un.side) && /COBI is 45 sure/.test(un.side), un.side.slice(0, 700));
   check("(15) ⭐ a title nobody has checked is not curated, and says how sure COBI is of it at its least sure", /Status\s*Not curated/.test(un.side) && /COBI is 45% sure of this name, and no one has checked it yet/.test(un.side), un.side.slice(0, 500));
   check("(15) …and it still counts the local titles that wait", /Local titles not reviewed yet\s*2/.test(un.side), un.side.slice(0, 700));
   check("(15) ⭐ …and it proposes nothing, because the name would be its own", !/Proposed title/.test(un.side) && un.row.split("Untouched 1").length === 2, un.row);

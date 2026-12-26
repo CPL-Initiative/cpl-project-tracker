@@ -1613,14 +1613,14 @@
         if (sure != null && sure < by[u].least) by[u].least = sure;
         by[u].locals.push({ title: local.trim(), sure: sure, curated: !!rec.reviewed_at });
         var at = spacingOf(local); if (at.length) by[u].spacing.push({ title: local, at: at.join("; ") });
-        if (rec.reviewed_at) by[u].by = Math.max(by[u].by || 0, rec.review_kind === "ai_checked" ? 1 : /bot/i.test(rec.reviewed_by || "") ? 2 : 3); else by[u].open += 1;
+        if (rec.reviewed_at) by[u].by = Math.max(by[u].by || 0, rec.review_kind === "ai_checked" ? 1 : /@bot$/i.test(rec.reviewed_by || "") ? 2 : 3); else by[u].open += 1;
         if (rec.quality_flag) by[u].flagged = true;
       });
       var rows = Object.keys(by).map(function (u) {
         var g = by[u], F = (state.exhFacts || {})[u] || {};
         g.locals.sort(function (a, b) { return (a.sure == null ? 101 : a.sure) - (b.sure == null ? 101 : b.sure) || (a.title < b.title ? -1 : 1); });
         return {
-          title: u, locals: g.locals, spacing: g.spacing, flagged: g.flagged, least: g.least, finds: g.locals.map(function (x) { return x.title; }).join(" "),
+          title: u, locals: F.saved ? g.locals.map(function (x) { return { title: x.title, sure: null, curated: x.curated }; }) : g.locals, spacing: g.spacing, flagged: g.flagged, least: g.least, finds: g.locals.map(function (x) { return x.title; }).join(" "),
           statusRaw: EXH_BY[Math.max(g.by || 0, F.saved ? F.saved + 1 : 0)] ||
             (g.locals.some(function (x) { return x.sure != null; }) ? "COBI is " + g.least + "% sure of this name, and no one" : "No one") + " has checked it yet",
           openTitles: F.saved ? 0 : g.open,
@@ -2386,6 +2386,28 @@
     document.body.appendChild(tip);
   }
 
+  /* The light (Sam, 2026-12-26). On the CO blue band it falls from the corner where the title stands: "the light coming down from the
+     college collections corner". A chosen card carries "a milder version of the same thing", in the CO yellow. Each is layers over one flat color, which
+     stays exact underneath: where the light lands, a fade back to that color, a glow in the corner, the rays, a soft halo. A number is a
+     share in percent; a ray is [degrees from level, share]; a size is [across, down]. The words stand on it, so
+     tests/cc_one_view.test.js works out from these same numbers how readable each stays. */
+  var RAYS = [[0, 0], [3, 16], [6, 46], [9, 20], [13.5, 92], [18, 34], [23, 100], [28.5, 28], [34, 66], [40, 16], [47, 46], [55, 10], [63, 24], [74, 0]];
+  var LIGHT = {
+    band: { base: "--seal-blue", beam: "--cmn-beam", soft: "--cmn-beam-deep", at: [-20, -46], rays: 47, halo: ["62%", "300px", 40], fade: ["124%", "560px", 12, 30, 90], glow: ["158px", "92px", 95], land: [54, 95] },
+    card: { base: "--cmn-card-sun", beam: "--cmn-card-beam", soft: "--cmn-card-beam", at: [-16, -34], rays: 26, halo: ["80%", "130%", 30], fade: ["112%", "210%", 10, 40, 100] },
+    assist: { base: "--cmn-sun", beam: "--cmn-sun-beam", soft: "--cmn-sun-beam", at: [-10, -16], rays: 62, halo: ["78%", "150%", 58], fade: ["118%", "260%", 12, 34, 96] }
+  };
+  function lightOver(L, k) {
+    function mix(name, share) { return "color-mix(in srgb,var(" + name + ") " + Math.round(share * 10) / 10 + "%,transparent)"; }
+    function pool(size, at, stops) { return "radial-gradient(ellipse " + size[0] + " " + size[1] + " at " + at + "," + stops.join(",") + ")"; }
+    var from = L.at[0] + "px " + L.at[1] + "px", out = [];
+    if (L.land) out.push(pool(["32%", "28px"], L.land[0] + "% calc(100% - 60px)", [mix(L.beam, L.land[1] * k), mix(L.soft, L.land[1] * k * 0.6) + " 45%", mix(L.soft, 0) + " 100%"]));
+    out.push(pool(L.fade, from, [mix(L.base, 0) + " " + L.fade[2] + "%", mix(L.base, L.fade[3]) + " 45%", mix(L.base, L.fade[4]) + " 100%"]));
+    if (L.glow) out.push(pool(L.glow, "0 -10px", ["color-mix(in srgb,color-mix(in srgb,var(" + L.beam + ") 41%,var(--on-seal-blue)) " + L.glow[2] * k + "%,transparent)", mix(L.beam, L.glow[2] * k * 0.62) + " 34%", mix(L.beam, 0) + " 100%"]));
+    out.push("conic-gradient(from 90deg at " + from + "," + RAYS.map(function (r) { return mix(L.beam, L.rays * k * r[1] / 100) + " " + r[0] + "deg"; }).join(",") + "," + mix(L.beam, 0) + " 74deg)");
+    out.push(pool(L.halo, "0 0", [mix(L.soft, L.halo[2] * k), mix(L.soft, 0) + " 100%"]));
+    return out.join(",");   /* an image only: the flat color is the rule's own background, so it shows even where a layer cannot be drawn */
+  }
   function ensureCss() {
     if (document.getElementById("ccol-css")) return;
     var css = [
@@ -2523,10 +2545,17 @@
       ".ccol-head{margin:0 -32px;padding:28px 32px 92px;background:var(--seal-blue);color:var(--on-seal-blue);border-radius:12px 12px 0 0;}",
       ".ccol .ccol-head h2{font-size:38px;line-height:1.1;color:var(--on-seal-blue);}",
       ".ccol-stamp{margin:4px 0 0;font-size:13px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));outline:none;}",
-      ".ccol-intro{margin:6px 0 0;font-size:15px;color:color-mix(in srgb,var(--on-seal-blue) 82%,var(--seal-blue));}",
+      ".ccol-intro{margin:6px 0 0;font-size:15px;color:var(--on-seal-blue);}",
+      /* The light over the CO blue, and a milder one on the chosen card (LIGHT, below). */
+      /* The light's own colors, beside the Commons' palette in commons.js and never in it: only this page draws them. */
+      "#tab-commons{--cmn-beam:#5C9CE4;--cmn-beam-deep:#1671D9;--cmn-card-sun:#FFF8E6;--cmn-card-beam:#F4B300;--cmn-sun:#F6EBCB;--cmn-sun-beam:#E3B341;}",
+      ":root[data-theme=\"dark\"] #tab-commons{--cmn-card-sun:#2B2618;--cmn-card-beam:#6B5010;}",
+      "@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]) #tab-commons{--cmn-card-sun:#2B2618;--cmn-card-beam:#6B5010;}}",
+      ".ccol-head{background-image:" + lightOver(LIGHT.band, 1) + ";}@media (max-width:1180px){.ccol-head{background-image:" + lightOver(LIGHT.band, 0.5) + ";}}",
+      ".ccol .ccol-lc:has(>[aria-current=true]){background-color:var(--cmn-card-sun);background-image:" + lightOver(LIGHT.card, 1) + ";}",
       ".ccol-head .ccol-word,.ccol-head .ccol-hid{color:var(--on-seal-blue);font-size:14px;}",
       ".ccol .ccol-head :focus-visible{outline-color:var(--on-seal-blue);}",
-      "#ccol-ai-open{font-size:14px;padding:8px 18px;background:var(--cmn-gold);border-color:var(--cmn-gold);color:var(--cmn-ask-fg);}",
+      "#ccol-ai-open{font-size:14px;line-height:20px;font-weight:600;letter-spacing:.01em;min-height:0;padding:7px 19px;border:0;border-radius:8px;background-color:var(--cmn-sun);background-image:" + lightOver(LIGHT.assist, 1) + ";color:var(--seal-blue);}",
       ".ccol-frame{margin-top:-64px;position:relative;}",
       /* The bar is the sheet's first row, so it rises out of the masthead with the cards. */
       ".ccol-phase{position:relative;margin:-64px 0 0;padding:10px 16px;background:var(--cmn-surface);border-radius:8px 8px 0 0;border-bottom:1px solid var(--cmn-line);font-size:14px;color:var(--cmn-ink);}.ccol-phase+.ccol-frame{margin-top:0;}",
@@ -2760,7 +2789,7 @@
       { job: "confirm", w: "common courses with a discipline to confirm", o: "common course with a discipline to confirm", p: "Curate", href: "#commons/lists/courses/job/confirm", by: "confirm" },
       { card: "subjects", metric: "courses_held_for_code", w: "practicum, seminar and like courses held", o: "practicum, seminar or like course held", p: "Curate", href: "#commons/lists/held_codes" }],
     courses: [
-      { card: "courses", metric: "cards_ready", left: true, w: "common courses to ready", o: "common course to ready", p: "Curate", href: "#commons/lists/courses/job/remint", by: "remint" },
+      { card: "courses", metric: "cards_ready", left: true, w: "common courses to bring to a confidence score >85%", o: "common course to bring to a confidence score >85%", p: "Curate", href: "#commons/lists/courses/job/remint", by: "remint" },
       { card: "courses", metric: "cards_in_doubt", w: "common courses waiting on a person", o: "common course waiting on a person", p: "Curate", href: "#commons/lists/courses/job/confirm", by: "confirm" },
       { card: "courses", metric: "cards_blank_description", w: "common courses with no description", o: "common course with no description", p: "Collect", href: "#commons/lists/courses/nodesc" }],
     crs: [
@@ -2938,7 +2967,7 @@
   /* How far along a list is, from the Priority List's own measures or the list's own rows; an unread measure shows nothing. The words say what
      was counted, since that is not always the count beside the name (Sam, 2026-12-24: the debut look). */
   var PROGRESS = {
-    programs: ["programs", "programs_collected", "collected"], courses: ["courses", "cards_ready", "ready"],
+    programs: ["programs", "programs_collected", "collected"], courses: ["courses", "cards_ready", "confidence score >85%"],
     exhibits: ["exhibit", "titles_filed", "of titles filed"], crs: ["cr", "cr_pairs_matched", "match ACE"],
     credentials: ["credentials", "credentials_with_credit", "of CPL list earns credit"], course_slos: ["courses-data", "slo_courses", "of courses collected"],
     skills: ["credentials", "industry_skills", "have issuer skills"], connections: ["interconnect", "integrations_live", "live"],
@@ -3166,7 +3195,7 @@
     var R = window.CPL_COMMONS_REFRESH;
     if (REFRESH.btn || !R || typeof R.mount !== "function") return REFRESH;
     REFRESH.btn = el("button", { type: "button", class: "ccol-word", id: "ccol-refresh", "aria-describedby": "ccol-stamp", text: "Refresh" });
-    REFRESH.line = el("p", { class: "ccol-stamp", id: "ccol-stamp", role: "status", "aria-live": "polite", tabindex: "-1" }, [el("span", { "data-refresh-stamp": "" }), " ", el("span", { "data-refresh-msg": "" })]);
+    REFRESH.line = el("p", { class: "ccol-stamp", id: "ccol-stamp", role: "status", "aria-live": "polite", tabindex: "-1" }, [el("span", { "data-refresh-msg": "" })]);
     R.mount(REFRESH.btn, REFRESH.line, { overlays: readAgain, onRebuilt: rebuilt }).then(null, function () { return null; });
     return REFRESH;
   }
@@ -3196,7 +3225,7 @@
     var ai = el("button", { type: "button", class: "ccol-assist", id: "ccol-ai-open", "aria-expanded": state.desk === "assist" ? "true" : "false", text: "AI Assist" });
     ai.addEventListener("click", function () { openAssist(cardOf(state.tab)); });   /* it starts on the open card; "Look at" widens it */
     return el("div", { class: "ccol-head" }, [el("div", {}, [el("h2", { id: "ccol-h", text: "College Collections" }),
-      el("p", { class: "ccol-intro", text: "The shared names behind credit for prior learning." }), R.line]), el("span", { class: "ccol-head-acts" }, [
+      el("p", { class: "ccol-intro", text: "Curated statewide instructional data supporting CPL and credit mobility everywhere." }), R.line]), el("span", { class: "ccol-head-acts" }, [
       wordBtn("Show numbers", function () {
         L.open = [].every.call(state.host.querySelectorAll(".ccol-lc"), function (li) { return li.hasAttribute("data-open"); }) ? [] : TABS.slice();
         keepLayout(); settleRows();
@@ -5065,6 +5094,7 @@
     keyNumbers: keyNumbers,
     assistItems: assistItems,
     LAYOUT_KEY: LAYOUT_KEY,
+    LIGHT: LIGHT, RAYS: RAYS,
     TABS: TABS,
     LISTS: LISTS
   };
