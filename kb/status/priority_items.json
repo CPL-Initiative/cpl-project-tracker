@@ -71,9 +71,9 @@
     "direction": "at_most",
     "threshold": 0,
     "counts_manual_grabs": false,
-    "n": 40,
+    "n": 39,
     "of": null,
-    "value": 40,
+    "value": 39,
     "measured": true,
     "met": false,
     "source": "kb/status/commons.json course facts to_confirm.batch1",
@@ -183,7 +183,7 @@
    },
    {
     "card": "courses",
-    "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range and CIP, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
+    "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range and CIP, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, reaches a confidence score >85% (its subject, title, description, units and member courses), has a confidence score, and every in-doubt card is ruled.",
     "stage": 3,
     "depends_on": [
      "subjects",
@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-26T16:55:14Z",
- "head": "a39867e01e404ad7304682959486b25957752527",
+ "generated_at": "2026-12-26T18:14:57Z",
+ "head": "2d3afe5c870d0a9eb75887bee0b374ff6cb796ac",
  "items": [
   {
    "id": "confirm",
@@ -255,17 +255,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "3,414 cards to confirm under 157 common subjects; 40 in batch 1 of the content remint, listed first; a confirm brings 3,236 to ready",
-   "n": 3414,
+   "metric": "3,364 cards to confirm under 157 common subjects; 39 in batch 1 of the content remint, listed first; a confirm brings 3,191 to ready",
+   "n": 3364,
    "list": "sam",
    "list_n": 1,
    "rank": {
     "unit": "M-ID",
-    "n": 3414,
+    "n": 3364,
     "weight": 5.55,
-    "courses": 18939,
+    "courses": 18661,
     "ready": 1,
-    "score": 18939,
+    "score": 18661,
     "pin": false
    },
    "order": {
@@ -293,14 +293,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 1 of 12 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 3,414 cards to confirm under 157 common subjects; 40 in batch 1 of the content remint, listed first; a confirm brings 3,236 to ready.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject BUSI Business: 170 cards, 4 in batch 1; first card BUSI M1283.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 1 of 12 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 3,364 cards to confirm under 157 common subjects; 39 in batch 1 of the content remint, listed first; a confirm brings 3,191 to ready.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject BUSI Business: 166 cards, 4 in batch 1; first card BUSI M1283.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "6370fe92f5ba1df9817d8802bb9a1a5e96edb03d9a72927fb5a4a93731f18f35",
+   "state_hash": "ef7a0b51b9daa3c09e235be250dac09f33a42681dd93fcacc091af8d0593318e",
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field discipline and discipline_bulk_confirm): an answered item leaves the round"
   },
   {
@@ -4033,10 +4033,10 @@
   },
   {
    "card": "courses",
-   "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range and CIP, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
+   "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range and CIP, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, reaches a confidence score >85% (its subject, title, description, units and member courses), has a confidence score, and every in-doubt card is ruled.",
    "lines": [
     {
-     "label": "Cards that score ready",
+     "label": "Cards with a confidence score >85%",
      "metric": "cards_ready",
      "n": 9887,
      "of": 15996,
@@ -4046,9 +4046,9 @@
     {
      "label": "Cards waiting on a person",
      "metric": "cards_in_doubt",
-     "n": 3415,
+     "n": 3365,
      "of": null,
-     "value": "1 in doubt to rule on and 3414 with a discipline to confirm",
+     "value": "1 in doubt to rule on and 3364 with a discipline to confirm",
      "met": false
     },
     {
@@ -4101,7 +4101,7 @@
     }
    ],
    "open": [
-    "Cards that score ready",
+    "Cards with a confidence score >85%",
     "Cards waiting on a person",
     "Cards missing from the M-ID membership list",
     "Description",
