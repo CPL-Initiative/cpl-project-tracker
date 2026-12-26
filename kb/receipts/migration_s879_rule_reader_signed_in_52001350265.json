@@ -1,0 +1,21 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-26_s879_rule_reader_signed_in.sql",
+ "name": "s879_rule_reader_signed_in",
+ "version": "20261226200614",
+ "sha256": "d78b5a0fbabaecaec673dc32fbf440c808169395d28495a87f56f3194d017ec9",
+ "run": "52001350265",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
