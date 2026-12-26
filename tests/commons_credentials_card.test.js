@@ -124,12 +124,12 @@ async function built(files) {
   check("(C7) the three industry statuses add to the catalog's rows, each row once", real.articulated + real.exhibit_not_articulated + real.not_in_map === real.credentials);
   check("(C7) the three CPL list statuses add to its titles, each title once", realList.credit + realList.rec_only + realList.potential === realList.of, JSON.stringify(realList));
   /* Two files hold skills an issuer published: the catalog, and the Credential Catalog panel's, whose A and B entries count (issuer_skills in the
-     builder). A status file built before both were counted holds the catalog's own number until main rebuilds it. */
+     builder). */
   const PANEL = J("library/adopt/credential_skills.json").skills;
   const panelHas = (r) => { const x = PANEL[((r.issuer || "") + "|" + (r.name || "")).toLowerCase()] || {}; return (x.t === "A" || x.t === "B") && !!(x.s && x.s.length); };
   const once = (has) => new Set(rows.filter(has).map((r) => r.id)).size, own = once((r) => r.skills), either = once((r) => r.skills || panelHas(r));
-  check("(C7) ⭐ the skills count is the rows either issuer file holds skills for, each once", either > own && [either, own].includes(real.with_issuer_skills) && CAT._stats.with_issuer_skills === own,
-    real.with_issuer_skills + " vs " + rows.filter((r) => r.skills).length);
+  check("(C7) ⭐ the skills count is the rows either issuer file holds skills for, each once", either > own && real.with_issuer_skills === either && CAT._stats.with_issuer_skills === own,
+    real.with_issuer_skills + " vs " + either);
 
   const failed = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "PASS " : "FAIL ") + r[0] + (r[1] ? "" : "  [" + r[2] + "]")));

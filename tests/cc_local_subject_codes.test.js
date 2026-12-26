@@ -106,7 +106,7 @@ const num = (n) => n.toLocaleString("en-US");
   const one = credit.filter((r) => said[0] === r.code + (r.name ? " · " + r.name : "") && said[1] === r.college)[0] || {};
   if (row) await p.press(row.querySelector(".ccol-item-btn"));
   const link = p.$("#ccol-code-round"), to = link && link.getAttribute("href");
-  check("(F) a code's details name its common subject as not curated, and offer to change it", row && link && txt(link) === "Change its common subject" && /, not curated/.test(p.all()), one.code + " at " + one.college + ": " + txt(link));
+  check("(F) a code's details name its common subject as not curated, and offer to change it", row && link && txt(link) === "Change its common subject or its name" && /, not curated/.test(p.all()), one.code + " at " + one.college + ": " + txt(link));
   if (to) await p.go(to.slice("#commons/lists/".length));
   check("(F) ⭐ the link opens the round on that code at that college alone", p.round().indexOf(one.code) >= 0 && (p.round().match(new RegExp("Where it is taught:.*?(?=Other names|Some courses|File it|$)")) || [""])[0].indexOf(one.college) >= 0
     && new RegExp("at 1 college, " + num(one.credit) + " credit").test(p.round()), p.round().slice(0, 260));

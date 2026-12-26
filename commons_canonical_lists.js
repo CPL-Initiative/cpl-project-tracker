@@ -3215,7 +3215,7 @@
           roundLive(st, landed.map(function (w) { return { course_id: w.course_id, value: (got.rows.filter(function (y) { return y.course_id === w.course_id && y.field === w.field; })[0] || {}).value }; }));
           res.kept = (res.kept || 0) + (got.kept || 0);
           roundOn(st, "save", K.after(it, ans, res, roundName(st)), { x: x, note: freed ? x.held : "", off: roundRows(st, L.gone, false), again: again,
-            take: landed.filter(function (w) { return !again.some(function (g) { return g.course_id === w.course_id && g.field === w.field; }); }) }, L.item, !!sub || res.refused > 0);
+            take: landed.filter(function (w) { return !again.some(function (g) { return g.course_id === w.course_id && g.field === w.field; }); }) }, L.item, !!sub || res.refused > 0 || !!L.stay);
           if (adds && freed) return saver().put(clear);
         });
       });
@@ -3245,6 +3245,8 @@
         if (!res.ok || !res.taken) { st.msg = res.ok ? refusalText({ reason: "nothing_of_yours" }) : refusalText(res); return; }
         back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + (e.take.some(function (k) { return k.value !== undefined; }) ? ". Someone changed the save since, so the others stay." : ". The others changed since, so they stay.") : "Undone. Your save was taken back.");
         roundRows(st, e.off || [], true);
+        /* A row saved twice in this round has a new time now, so the older save's Undo looks for that one. */
+        (res.rows || []).forEach(function (r) { st.log.forEach(function (o) { (o.take || []).forEach(function (k) { if (k.course_id === r.course_id && k.field === r.field) k.at = r.reviewed_at; }); }); });
         roundLive(st, res.taken === e.take.length ? e.take : null);
         if (e.kind === "hold") e.x.held = e.note;
         /* What the save replaced goes back only when the whole save came back: a part someone changed since is theirs (COBIx on #5483). */
@@ -3290,6 +3292,7 @@
   /* The form's answer in the shape the job saves; a split's subjects run in the order of its courses, the one that keeps the number first. */
   function roundAnswer(st, x) {
     var E = st.edit, ans = { ruling: E.ruling, to: E.to.filter(Boolean), secondary: E.ruling === "move" ? E.secondary.filter(Boolean) : [], words: E.words.trim() };
+    if (E.ruling === "name") ans.name = (E.name == null ? x.name || "" : E.name).trim().replace(/\s+/g, " ");
     if (E.ruling === "split") {
       var subs = E.of.filter(function (n, i, all) { return n && all.indexOf(n) === i; }), keeps = subs.indexOf(E.keeps) >= 0 ? E.keeps : subs[0];
       ans.to = subs.filter(function (n) { return n === keeps; }).concat(subs.filter(function (n) { return n !== keeps; }));
@@ -3317,6 +3320,11 @@
       pick("ccol-round-to", K.to || "Move it to", subjects, E.to[0], function (v) { E.to = [v]; if (E.secondary[0] === v) E.secondary = []; });
       if (K.second) pick("ccol-round-also", "Also list it under (optional)", [["", "No second subject"]].concat(subjects.slice(1).filter(function (o) { return o[0] !== E.to[0]; })), E.secondary[0], function (v) { E.secondary = [v]; });
     }
+    if (E.ruling === "name") {
+      var nm = el("input", { class: "ccol-find", id: "ccol-round-name", maxlength: "100", value: E.name == null ? it.name || "" : E.name });
+      nm.addEventListener("input", function () { E.name = nm.value; });
+      box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: "Its name at " + ((it.open || []).length > 1 ? "these " + it.open.length + " colleges" : "this college") }), nm]));
+    }
     if (E.ruling === "crosslist") pick("ccol-round-to", "Also list it under", subjects, E.to[0], function (v) { E.to = [v]; });
     if (E.ruling === "split") {
       if (E.hint.length) box.appendChild(el("p", { class: "ccol-src", text: "Suggested subjects: " + E.hint.map(function (n) { return st.names[n] || n; }).join(", ") + "." }));
@@ -3330,7 +3338,7 @@
     /* The press reads the form again: typing a reason repaints nothing, so the answer drawn on the button is older than the words. */
     function lacks(ans) { return K.lacks(it, ans) || (E.ruling === "split" && E.of.some(function (n) { return !n; }) ? "Give every course a subject." : ""); }
     var now = roundAnswer(st, x), lack = lacks(now);
-    box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(lack ? "Save" : "Save: " + roundSaid(st, it, now, K), "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint(x.start ? "#ccol-round-to" : "#ccol-round-answer"); } else roundSave(ans, sub); }, true),
+    box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(lack ? "Save" : "Save: " + roundSaid(st, it, now, K), "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint(E.ruling === "name" ? "#ccol-round-name" : x.start ? "#ccol-round-to" : "#ccol-round-answer"); } else roundSave(ans, sub); }, true),
       x.start ? null : press("Cancel", "", function () { st.edit = null; st.msg = ""; repaint("#ccol-round"); })]));
     return box;
   }
@@ -3839,7 +3847,7 @@
       colg.appendChild(el("col", { style: "width:" + px(state.widths.credential || "23%") }));
       colg.appendChild(el("col", state.widths.sure ? { style: "width:" + px(state.widths.sure) } : {}));
     }
-    if (tab === "local_codes") [["stands", "31%"], ["sure", "17%"], ["n", "14%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
+    if (tab === "local_codes") [["stands", "27%"], ["sure", "21%"], ["n", "14%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
     if (tab === "held_codes") ["held", "at"].forEach(function (k) { colg.appendChild(el("col", { style: "width:" + px(state.widths[k] || "18%") })); });
     if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (tab === "ppm" ? "24%" : SUBJECT_COL[tab] ? "30%" : "40%")) } : {}));
     if (showStatus) colg.appendChild(el("col", state.widths.status ? { style: "width:" + px(state.widths.status) } : {}));
@@ -4706,7 +4714,7 @@
     if (tab === "local_codes") {
       if (selected.address) addItem("Catalog page", "", el("p", { class: "ccol-dd" }, [el("a", { href: selected.address, target: "_blank", rel: "noopener noreferrer", text: selected.address, "aria-label": selected.college + "'s catalog page for " + selected.code + ", opens in a new tab" })]));
       if (selected.credit) addItem("Curate it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-code-round", href: jobTable().address("codes") + "/" + encodeURIComponent(selected.code + ", " + selected.college),
-        text: selected.common ? "Change its common subject" : "Give it a common subject" }))]));
+        text: selected.common ? "Change its common subject or its name" : "Give it a common subject or correct its name" }))]));
       if (selected.common) addItem("Every local code under this common subject", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/local_codes/under/" + selected.common, text: selected.stands }))]));
     }
     if (tab === "subjects" && selected.localCodes === 0) addItem("Local subject codes", "No college has a code of its own under it yet.");
