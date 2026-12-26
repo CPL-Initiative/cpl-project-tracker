@@ -77,11 +77,11 @@
     names: { crs: "Credit recommendations" },   /* a slide has the room the card's face lacks */
     credentials: "Each exhibit carries one or more recommendations of credit for prior learning (CPL), and each college decides the credit it awards.",
     results: "The work of college CPL teams, faculty and counselors across the system",
-    close: { title: "Next steps toward Vision 2030", lead: "Clear, connected pathways at every college, with credit for the learning each student brings.",
-      steps: [["Colleges", "Review your courses, programs and outcomes in College Collections, and send us what has changed."],
-        ["CPL teams", "Adopt the credit other colleges already award for the same credential."],
-        ["Faculty workgroups", "Choose the common course titles and units that statewide credit recommendations will carry."],
-        ["Partners", "Connect your system, so every student sees one clear path from first class to career."]],
+    close: { title: "Bringing Vision 2030 together", lead: "College Collections does the heavy lifting from records colleges already keep, so colleges save time and more students finish.",
+      steps: [["Align our investments", "Connect CCCStart, COCI modernization, the Career Passport, the Credential Registry and eTranscript California to this one shared layer."],
+        ["Scale what works", "Grow CPL Finder with N2N from the Santiago Canyon and American River pilot to colleges statewide, so apprenticeship learning becomes credit and completions."],
+        ["Share the stewardship", "Set light-touch governance for the shared lists, so colleges stop rebuilding the same work and no college takes on a new review."],
+        ["Measure the gains", "Track completions and the funding that follows them, so leadership can see what the shared layer unlocks."]],
       thanks: "With thanks to the faculty, curriculum committees and CPL teams whose work fills every page." },
     appendix: "Procedures, safeguards, governance and the database, for the teams that build and review College Collections."
   };
@@ -98,12 +98,12 @@
     pathway: "One student, one college, from high school to a bachelor\u2019s degree. Press a course to open its outcomes, its common course and its credit.",
     steps: "The first four steps gather and the last three bring people to a shared answer. A person makes every decision that counts.",
     figures: "These are the colleges\u2019 results. Start with the students, then the colleges that made it possible.",
-    close: "Ask each group for its one step, and offer to take the first one together this month."
+    close: "Four things leadership can align, scale, steward and measure. Colleges are asked for nothing new: the work here starts from records they already keep."
   };
   /* The systems and partners a student's record passes through, by role. A tag stands only where a system is not fully in use. */
   var PARTNERS = [
     { role: "Student entry and records", wide: 1, of: [
-      ["CCCStart", "The Chancellor\u2019s Office\u2019s new student application, taking over from CCCApply as districts move in waves through June 2027.", "Rolling out"],
+      ["CCCStart", "The new application to California\u2019s community colleges, taking over from CCCApply as districts move in waves through June 2027.", "Rolling out"],
       ["eTranscript California", "The statewide exchange that sends electronic transcripts among participating community college, California State University (CSU), University of California (UC) and other campuses."],
       ["Mapping Articulated Pathways (MAP) platform", "The platform where colleges record credit for prior learning (CPL), and the nightly source of the exhibits and credit recommendations here."]] },
     { role: "Curriculum and pathways", wide: 2, of: [
@@ -118,7 +118,7 @@
       ["California Credential Registry", "A Chancellor\u2019s Office registry of credentials in a shared format that other systems can read, with support from Credential Engine.", "Forthcoming"],
       ["Cradle-to-Career Data System", "The state\u2019s linked data on education and work, and a partner in the Career Passport."]] },
     { role: "Artificial intelligence (AI) and apprenticeship", wide: 1, of: [
-      ["CPL Finder with N2N", "An AI-assisted tool that matches apprentices\u2019 training to college courses for staff review, piloted at Santiago Canyon and American River colleges.", "Pilot"],
+      ["CPL Finder with N2N", "An AI-assisted tool that finds journeyworkers who completed an apprenticeship, so colleges can award the credit, certificates and completions they earned. Santiago Canyon College leads the pilot, and American River College is next.", "Pilot"],
       ["LAUNCH Apprenticeship Network", "A network that helps community colleges and employers start registered apprenticeships and works with the MAP platform on credit for prior learning."],
       ["American Council on Education (ACE)", "College credit recommendations for military and workplace training, which reach this collection through the MAP platform."]] }
   ];
