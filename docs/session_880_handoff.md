@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (23:35Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (23:36Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **23:36Z: 4a IS PR #5560** (draft, `cobix-review`, head `a48ebca6`, one commit). LEFT: accessibility on `exhibits-rules exhibits-requests exhibits-cpl-ai exhibits-list` and their dark twins (`a11y_lean.txt`) into the body (`pr_lean.md`, A11Y_HERE), then ready + Ready line.
 - **23:35Z: THE CARD LINE FIX IS #5559** (draft, `cobix-review`, head `f63bf85a`). Its Ready line: `post_ready.sh 5559 f63bf85a6638c25dd18b5d866d5f150f725c201b ready_fit.md`, then mark ready. Background b72aavx0d runs its wide run (`sweep_fit`) and accessibility (`a11y_fit.txt`).
 - **23:35Z: THE CARD LINE FITS:** branch `claude/cc-card-line-fits` (`wt_ans`), one commit, measured at five widths (nothing past the arrow; Credit Recs wraps to two lines at 1440). Wide run going: `cc1/sweep_fit`. Then a draft PR, `cobix-review`, Ready line.
 - **23:33Z: SLO AND PLO CARDS LOOKED AT LIVE (23:33Z), Sam told, task 48 done.** FOUND: the Credit Recs card face, *97% of local and statewide CRs curated*, runs past the card at 1440 wide (#5553). FIX NEXT, a tiny PR of its own (`cobix-review`): let the line wrap, with a check.
