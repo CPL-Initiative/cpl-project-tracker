@@ -82,7 +82,27 @@
     appendix: "Procedures, safeguards, governance and the database, for the teams that build and review College Collections."
   };
   /* The systems and partners a student's record passes through, by role. A tag stands only where a system is not fully in use. */
-  var PARTNERS = [/*PARTNERS*/];
+  var PARTNERS = [
+    { role: "Student entry and records", wide: 1, of: [
+      ["CCCStart", "The new CCCApply, the first step for students at a California community college. Colleges move over in waves through June 2027.", "Rolling out"],
+      ["eTranscript California", "The statewide exchange for electronic transcripts among the community colleges, the California State University (CSU), the University of California (UC) and other institutions."],
+      ["Mapping Articulated Pathways (MAP) platform", "The system where college teams record credit for prior learning, and the source of the exhibits and credit recommendations here."]] },
+    { role: "Curriculum and pathways", wide: 2, of: [
+      ["Chancellor\u2019s Office Curriculum Inventory (COCI)", "The statewide record of courses and programs, and a main source for College Collections.", "Modernizing"],
+      ["C-ID and Common Course Numbering", "Shared course identifiers written by faculty, so a course carries the same meaning from college to college."],
+      ["Program Pathways Mapper", "Program maps that lay out each program\u2019s courses term by term, ready to show the place of credit for prior learning."],
+      ["California Virtual Campus", "Online classes at one college opened to students at another, linked from the course cards here."],
+      ["ASSIST", "The official record of course transfer and articulation from the community colleges to CSU and UC."]] },
+    { role: "Transfer and careers", wide: 1, of: [
+      ["CSU Transfer Planner", "A free CSU tool for community college students to track their courses against transfer requirements."],
+      ["California Career Passport", "A secure record of a person\u2019s education, verified skills and credentials, controlled and shared by that person.", "Website launched"],
+      ["Credential Registry", "A shared, machine-readable record of credentials, built with Credential Engine so other systems can find and link them.", "Forthcoming"],
+      ["Cradle-to-Career Data System", "The state\u2019s linked education and workforce data."]] },
+    { role: "Artificial intelligence (AI) and apprenticeship", wide: 1, of: [
+      ["CPL Finder with N2N", "An AI-assisted tool that finds journeyworkers who completed an apprenticeship, so colleges can award the credit, certificates and completions they earned. Santiago Canyon College leads the pilot, and American River College is next.", "Pilot"],
+      ["LAUNCH Apprenticeship Network", "Help for community colleges to build registered apprenticeships and connect them to credit for prior learning."],
+      ["American Council on Education (ACE)", "Credit recommendations for military training and other learning outside college."]] }
+  ];
   /* The page's cards on two slides: what colleges teach, and what people bring to it. A card with no place here joins the second. */
   var TAUGHT = ["programs", "subjects", "courses", "slos", "course_slos", "plos", "program_plos", "ppm"];
   function cardsOf(o, taught) {
