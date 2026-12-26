@@ -13,6 +13,8 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 ## The live notes (18:55Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **SAM, 18:55Z (about 10:57 AM PT), typed mid-turn on the seal picture, verbatim:** *"love the seal on there! bring it down and over a bit more"* → redraw with `cc1/seal/mock.js`: the upper right one moved down and to the left, and the upper left one moved down and to the right (more than a quarter shows), one picture, two rows; then the guide's rule and the question whether it is cleared for use.
+- #5540: wide run and planted mistakes both ENDED (read `cc1/sweep_how3`, `cc1/breaks_how_2.txt`), then `body71.py`, PATCH, ready, Ready line.
 - **18:55Z: second mending fix settled and safe** (private list, *FIX 2, CALLERS*): write its migration right after #5541 merges. Then the student-record plan for Sam. #5540 left: `sweep_how3` to *done*, `breaks_how_2.txt` to its end, `body71.py`, PATCH, ready, Ready line.
 - **18:54Z: second mending piece read, one small fix found** (in `cc1/private_findings.txt`, *FIX 2, RESULT*): find its callers, then one small migration after #5541 merges.
 - **18:54Z: the second mending piece is under way;** its working list is in `cc1/private_findings.txt` (local only, read it first). #5540: planted mistakes running in `cc1/wt_pr4` (`cc1/breaks_how_2.txt`), wide run `cc1/sweep_how3`; then `python3 cc1/how/body71.py "<sweep line>" "<breaks line>"` writes `cc1/pr_how_2.md` for the PATCH; ready; Ready line.
