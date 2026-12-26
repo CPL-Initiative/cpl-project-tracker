@@ -1156,7 +1156,7 @@
   var DECIDER = "a ruling";                /* never a person's name, the same words for every viewer */
   var MACHINE_SLACK = 1.5;                     /* commons.js: a machine stamp older than 1.5 cadences reads stale */
   var SESSION_STALE_HOURS = 7 * 24;            /* commons.js: a run log a week old reads stale */
-  var ROUTE_WORDS = { credentials: "the List view", rules: "the Rules view", list: "the List view", progress: "the Progress view", queue: "the Queue view", requests: "the Requests view",
+  var ROUTE_WORDS = { credentials: "the List view", rules: "the Rules view", list: "the List view", requests: "the Requests view",
     "cpl-ai": "the CPL-AI recommendations view" };
 
   function commonsFresh() {
@@ -3532,13 +3532,6 @@
     ".exh-line { margin:0; display:flex; flex-wrap:wrap; gap:4px 0; align-items:baseline; color:var(--text-strong); }",
     ".exh-sep { color:var(--text-muted); margin:0 .55em; }",
     ".exh-fold[hidden] { display:none; }",
-    ".exh-qs, .exh-qb { margin:12px 0; }",
-    ".exh-qb { border-left:3px solid var(--border); padding:4px 0 4px 12px; }",
-    ".exh-qh { font-size:1rem; margin:8px 0 4px; color:var(--text-strong); }",
-    ".exh-ql { list-style:none; margin:4px 0; padding:0; }",
-    ".exh-qe { margin:6px 0; line-height:1.5; }",
-    ".exh-qn { font-variant-numeric:tabular-nums; }",
-    "button.exh-w.exh-qw { display:inline-block; min-width:24px; text-align:center; }",
     ".exh-view-on { color:var(--text-strong); font-weight:600; text-decoration:underline; text-decoration-thickness:3px; text-decoration-color:var(--seal-blue-text); text-underline-offset:3px; }",
     ".exh-n { color:var(--text-muted); font-weight:400; }",
     ".exh-wrap a { color:var(--cobalt); text-underline-offset:3px; }",
