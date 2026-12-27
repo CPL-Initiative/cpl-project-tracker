@@ -50,7 +50,7 @@
       ".bridge-state{fill:" + MIX(10) + ";stroke:" + MIX(44) + ";stroke-width:.9;stroke-linejoin:round;}.bridge-ready{fill:var(--seal-blue);stroke:" + MIX(72) + ";stroke-width:.9;}.bridge-lit{fill:" + SUN + ";}.bridge-end{margin:calc(var(--u)*1.1) 0 0;font-size:max(19px,calc(var(--u)*1.86));line-height:1.35;font-weight:600;text-wrap:balance;}",
       "@media screen and (prefers-reduced-motion:no-preference){.bridge-wave{animation:bridge-light .6s ease-out both;}}@keyframes bridge-light{from{opacity:0;}}",
       /* credit from another college: six moments on one line, and a lit panel behind the ones College Collections already serves */
-      ".deck-slide:has(.rev){max-width:calc(var(--u)*94);}.deck-slide:has(.rev) h3{margin-bottom:calc(var(--u)*.9);font-size:max(28px,calc(var(--u)*3.5));}.deck-plan{margin:0 .7em 0 0;border-style:dashed;}",
+      ".deck-slide:has(.rev){max-width:calc(var(--u)*94);}.deck-slide:has(.rev) h3{margin-bottom:calc(var(--u)*.9);font-size:max(28px,calc(var(--u)*3.5));}.deck-plan{border-style:dashed;}.deck-more .deck-plan,.deck-foot .deck-plan{margin:0 .7em 0 0;}",
       ".rev{position:relative;display:grid;grid-template-columns:minmax(0,8.6fr) minmax(0,10fr) minmax(0,25.4fr) minmax(0,19.8fr) minmax(0,10fr) minmax(0,7.2fr);gap:0 calc(var(--u)*1.8);margin:calc(var(--u)*3) 0 0;padding:calc(var(--u)*2.2) 0 calc(var(--u)*1.8);list-style:none;}.rev p{margin:0;font-size:max(15px,calc(var(--u)*1.24));line-height:1.42;color:" + MIX(90) + ";}",
       ".rev::before{content:\"\";grid-area:1/3/2/6;margin:calc(var(--u)*-2.2) calc(var(--u)*-1.2) calc(var(--u)*-1.8);border:1px solid " + SUN + ";border-radius:calc(var(--u)*1.1);background:color-mix(in srgb," + SUN + " 9%,transparent);}.rev::after{content:\"\";position:absolute;left:0;right:0;top:calc(var(--u)*2.2 + 7px);height:1px;background:" + MIX(46) + ";}",
       ".rev>li{position:relative;z-index:1;grid-area:1/var(--n);padding-top:30px;}.rev>li::before{content:\"\";position:absolute;left:0;top:0;box-sizing:border-box;width:16px;height:16px;border:2px solid " + MIX(70) + ";border-radius:50%;background:var(--seal-blue);}.rev>.rev-cc::before{border-color:" + SUN + ";background:" + SUN + ";}.rev-own p{text-wrap:balance;}.rev-name{display:block;margin-bottom:calc(var(--u)*.6);font-size:max(18px,calc(var(--u)*1.5));line-height:1.2;font-weight:600;}",
@@ -113,9 +113,9 @@
       floor: "One shared course list", under: "College Collections joins the same course across colleges under one shared ID, with its descriptions, learning outcomes and programs." },
     results: "The work of college CPL teams, faculty and counselors across the system",
     close: { title: "Bringing Vision 2030 together", lead: "College Collections does the heavy lifting from records colleges already keep, so colleges save time and more students finish.",
-      steps: [["Align our investments", "Connect CCCStart, COCI modernization, the Career Passport, the Credential Registry and eTranscript California to this one shared layer."],
+      steps: [["Align our investments", "Connect CCCStart, COCI, the Career Passport, the Credential Registry, eTranscript California and the planned review of credit from another college to one shared layer."],
         ["Scale what works", "Grow CPL Finder with N2N from the Santiago Canyon and American River pilot to colleges statewide, so apprenticeship learning becomes credit and completions."],
-        ["Share the stewardship", "Set light-touch governance for the shared lists, so colleges stop rebuilding the same work and no college takes on a new review."],
+        ["Share the stewardship", "Set light-touch governance for the shared lists, so credit from another college rests on evidence already gathered and no college takes on a new review."],
         ["Measure the gains", "Track completions and the funding that follows them, so leadership can see what the shared layer unlocks."]],
       thanks: "With thanks to the faculty, curriculum committees and CPL teams whose work fills every page." },
     appendix: "Procedures, safeguards, governance and the database, for the teams that build and review College Collections."
@@ -128,26 +128,32 @@
     people: "Name the people in the room who did this work. Every record here began with a faculty member, a curriculum committee or a CPL team.",
     programs: "Each card sets the raw total beside what it comes down to. The courses show the point: many local names, far fewer common courses, and no college loses its own title.",
     bridge: "This is the reason for the whole collection. C-ID has no course in Linux, so the shared ID here is an M-ID. It asks only that courses be similar enough for credit for prior learning, so it promises no transfer and waits on no transfer approval. State law now has each community college accept the credit another has transcribed, and the shared ID shows which course it matches. This is one example; the same path is open to every credential.",
+    review: "Evaluators do this work today, one course at a time. The shared ID puts the evidence in front of them once, and they still decide, with faculty. The review itself is planned, and the Chancellor\u2019s Office Digital Center is a planned partner. The student\u2019s record stays in the college\u2019s own system throughout. Some courses share an M-ID in place of a C-ID. An M-ID is a reference for credit for prior learning and promises no transfer, so here it is evidence for the evaluator.",
+    doors: "Start at the floor: one list of courses, each under its shared ID. The first and third doors are open today. The middle one is planned, with the Chancellor\u2019s Office Digital Center as a planned partner.",
     credentials: "These lists hold what people bring with them. Each college still decides the credit it awards.",
-    systems: "Each of these systems belongs to the agency that runs it. A tag marks one that is still on its way.",
+    systems: "Each of these systems belongs to the agency that runs it. A tag marks one that is still on its way. eTranscript California and ASSIST are here for what they could bring to a credit review; College Collections holds no records from either one today.",
     partners: "The path continues past the college, to transfer, to a career and to the apprentice who already did the learning.",
     pathway: "One student, one college, from high school to a bachelor\u2019s degree. Press a course to open its outcomes, its common course and its credit.",
     steps: "The first four steps gather and the last three bring people to a shared answer. A person makes every decision that counts.",
     figures: "These are the colleges\u2019 results. Start with the students, then the colleges that made it possible.",
-    close: "Four things leadership can align, scale, steward and measure. Colleges are asked for nothing new: the work here starts from records they already keep."
+    close: "Four things leadership can align, scale, steward and measure. Colleges are asked for nothing new: the work here starts from records they already keep. The review of credit from another college is planned, with the Chancellor\u2019s Office Digital Center as a planned partner.",
+    schema: "The solid tables are in use today and the dashed ones are planned. A transcript stays in the reviewing college\u2019s own system. The shared side would hold the decision about a course and its reason, with nothing about the student.",
+    governance: "Partners who build the shared lists would each hold a named role. The roles are a draft until the partners agree to them."
   };
   /* The systems and partners a student's record passes through, by role. A tag stands only where a system is not fully in use. */
   var PARTNERS = [
     { role: "Student entry and records", wide: 1, of: [
       ["CCCStart", "The new application to California\u2019s community colleges, taking over from CCCApply as districts move in waves through June 2027.", "Rolling out"],
-      ["eTranscript California", "The statewide exchange that sends electronic transcripts among participating community college, California State University (CSU), University of California (UC) and other campuses."],
+      ["eTranscript California", "The statewide exchange that sends electronic transcripts among participating community college, California State University (CSU), University of California (UC) and other campuses. It could bring a student\u2019s earlier courses to a credit review."],
+      ["Credit for Being You", "The student portal for adding prior learning, seeing matches and asking a college for credit."],
       ["Mapping Articulated Pathways (MAP) platform", "The platform where colleges record credit for prior learning (CPL), and the nightly source of the exhibits and credit recommendations here."]] },
     { role: "Curriculum and pathways", wide: 2, of: [
       ["Chancellor\u2019s Office Curriculum Inventory (COCI)", "The statewide record of courses and programs, a main source for College Collections, now taking course outlines as structured data.", "Modernizing"],
       ["C-ID and Common Course Numbering", "Shared identifiers for comparable courses: C-ID from the Academic Senate, and Common Course Numbering led by the Chancellor\u2019s Office with faculty workgroups.", "Numbering rolling out"],
       ["Program Pathways Mapper", "Program maps, begun at Bakersfield College, that lay out courses term by term and can mark credit for prior learning."],
       ["California Virtual Campus", "Online classes at one college opened to students at another, linked from the course cards in CPL Pathways."],
-      ["ASSIST", "The official system for course transfer from the community colleges to CSU and UC, and the requirements each course meets."]] },
+      ["ASSIST", "The official system for course transfer from the community colleges to CSU and UC. Its agreements, and the requirements each course meets, could be evidence in a credit review."],
+      ["Chancellor\u2019s Office Digital Center", "The Digital Center for Innovation, Transformation and Equity, a planned partner in the review of credit from another college.", "Planned"]] },
     { role: "Transfer and careers", wide: 1, of: [
       ["CSU Transfer Planner", "A free CSU tool for community college students to track their courses against CSU transfer requirements."],
       ["California Career Passport", "A secure digital record of a person\u2019s education, skills and credit for prior learning, controlled by that person. The passport itself is expected in 2027.", "Website live"],
@@ -185,7 +191,7 @@
   function roles(list, wide) {
     return el("div", { class: "deck-roles", style: "grid-template-columns:" + wide }, list.map(function (g) {
       return el("section", { class: "deck-role" }, [el("h4", { text: g.role }), el("div", { class: "deck-set deck-" + g.wide }, g.of.map(function (x) {
-        return el("div", {}, [el("h5", { text: x[0] }), x[2] ? el("span", { class: "deck-tag", text: x[2] }) : null, el("p", { text: x[1] })]);
+        return el("div", {}, [el("h5", { text: x[0] }), x[2] ? el("span", { class: "deck-tag" + (x[2] === "Planned" ? " deck-plan" : ""), text: x[2] }) : null, el("p", { text: x[1] })]);
       }))]);
     }));
   }
@@ -328,7 +334,7 @@
     }
     /* key: the word a slide's address carries, so a link stays with its slide when one is added or left out */
     function add(key, title, kids, has) { if (has !== false) out.push({ key: key, title: title, kids: kids }); }
-    function steps(title, x, wide) { add(x.id, title, [set(x.steps, wide)], x.steps.length > 0); }
+    function steps(title, x, wide, under) { add(x.id, title, [set(x.steps, wide), under], x.steps.length > 0); }
     function stages(key, title, ids) {
       add(key, title, [set(ids.map(function (id) { var s = byId(H.STAGES, id); return [s.name, s.line, el("div", {}, [el("p", { text: s.steps.map(function (y) { return y[0]; }).join(" \u00b7 ") }), el("p", { class: "deck-tools", text: (s.tools || []).join(", ") })])]; }), ids.length)]);
     }
@@ -353,10 +359,10 @@
     stages("collection", "Collection procedures", ["sources", "connect", "collect", "store"]);
     stages("curation", "Curation and publishing procedures", ["align", "curate", "publish"]);
     H.SUPPORTS.forEach(function (x) { var own = x.steps.filter(function (s) { return TOLD_BY_SCHEDULE.indexOf(s[0]) < 0; }); steps(x.name, { id: x.id, steps: own }, own.length); });
-    steps("Data governance", byId(H.BANDS, "governance"), 3);
+    steps("Data governance", byId(H.BANDS, "governance"), 3, el("p", { class: "deck-more deck-under" }, [el("span", { class: "deck-tag deck-plan", text: "Planned" }), document.createTextNode(H.PARTNER_ROLES)]));
     steps("Change procedures", byId(H.BANDS, "change"), 3);
     steps("Security and privacy checks", byId(H.BANDS, "checks"), 3);
-    add("schema", "Database schema", [el("p", { class: "deck-more how-lead", text: H.STORED + (o.paper ? "" : " Select a key for the tables it joins.") }), H.schema(o.paper), el("p", { class: "how-foot", text: H.CHATBOX })]);
+    add("schema", "Database schema", [el("p", { class: "deck-more how-lead", text: H.STORED + (o.paper ? "" : " Select a key for the tables it joins.") + " " + H.PLANNED_TABLES }), H.schema(o.paper), el("p", { class: "how-foot", text: H.STUDENT_RECORDS + " " + H.CHATBOX })]);
     steps("Supporting services", byId(H.BANDS, "services"), 3);
     steps("Gaps to fill next", byId(H.BANDS, "gaps"), 3);
     var F = o.numbers && o.numbers.counted_at ? (o.numbers.rows || []).filter(function (r) { return typeof r.n === "number" && r.says && ["colleges", "outcomes", "links"].indexOf(r.id) < 0; }) : [];

@@ -78,22 +78,27 @@
     { id: "college", name: "college", home: "program_source_registry", says: "College of record: the college that keeps the original." }
   ];
   var PUB = "public read", REV = "reviewers save", JOB = "jobs only", GIT = "versioned file";
-  function home(t) { return t.who === GIT ? "Git" : "Supabase"; }   /* where a table lives (Sam, 2026-12-27: "tag onto things ... where the data lives? eg, supabase or git") */
+  function home(t) { return t.planned ? "Planned" : t.who === GIT ? "Git" : "Supabase"; }   /* where a table lives (Sam, 2026-12-27: "tag onto things ... where the data lives? eg, supabase or git") */
   var GROUPS = [
     { name: "Programs", tables: [
       { t: "program_source_registry", who: PUB, pk: ["college"], on: { college: "college" }, more: "catalog_url, catalog_year" },
       { t: "coci_college_programs", who: PUB, pk: ["id"], on: { program: "control_number", college: "college" }, more: "award, cip_code, status" },
       { t: "program_requirement_records", who: PUB, pk: ["college", "control_number"], on: { program: "control_number", college: "college" }, more: "record jsonb, checks jsonb" }] },
+    /* The three planned tables serve credit from another college (Sam, 2026-12-27). None is built. The first stays with the college, as its student records do. */
+    { name: "Transcripts", under: "Programs", tables: [
+      { t: "transcript_course_lines", planned: true, who: "stays at the college", pk: ["line_id"], on: { code: "course_code", college: "college" }, more: "term, title, units" }] },
     { name: "Courses", tables: [
       { t: "coci_program_courses", who: PUB, pk: ["college", "program_control_number", "course_control_number"], on: { program: "program_control_number", code: "course_code", course: "course_control_number", college: "college" }, more: "units, cid" },
       { t: "chatbox_college_courses", who: PUB, pk: ["id"], on: { code: "subject + course_number", course: "control_number", college: "college" }, more: "course_title, units, credit_type" },
       { t: "course_outcomes", who: PUB, pk: ["id"], on: { code: "course_code", college: "college" }, more: "outcomes jsonb, source_url" }] },
     { name: "Common courses", tables: [
       { t: "unified_courses", who: GIT, pk: ["mid"], on: { mid: "mid", code: "members[].code", college: "members[].college" }, more: "title, units" },
+      { t: "earlier_course_numbers", planned: true, who: PUB, pk: ["college", "earlier_number", "first_term"], on: { code: "earlier_number", course: "course_control_number", college: "college" }, more: "last_term" },
       { t: "receipts", who: GIT, pk: ["file name"], on: {}, more: "rows added, prior values, undo step" }] },
     { name: "Decisions", tables: [
       { t: "kb_curation", who: REV, pk: ["course_id", "field"], on: { mid: "course_id", credential: "course_id" }, more: "value, reviewed_at, validated_at" },
-      { t: "cr_reference_decisions", who: REV, pk: ["group_key"], on: {}, more: "decision, canonical, members jsonb" }] },
+      { t: "cr_reference_decisions", who: REV, pk: ["group_key"], on: {}, more: "decision, canonical, members jsonb" },
+      { t: "credit_review_decisions", planned: true, who: "evaluators decide", pk: ["id"], on: { course: "course_control_number", mid: "mid", program: "program_control_number", college: "college" }, more: "decision, reason, decided_at" }] },
     { name: "Credentials", tables: [
       { t: "chatbox_credentials", who: PUB, pk: ["unified_title"], on: { credential: "unified_title" }, more: "issuer, cpl_types[]" },
       { t: "chatbox_credential_recs", who: PUB, pk: ["unified_title"], on: { credential: "unified_title" }, more: "recs jsonb" },
@@ -110,6 +115,9 @@
     ["Change control", "A plan and an undo receipt required for every bulk change, with table changes reviewed before they are applied"],
     ["Access levels", "Public reading, reviewer saving and automated loading, each with its own permission"]
   ];
+  /* Partners in the review of credit from another college (Sam, 2026-12-27). Planned: each role takes effect when the partner agrees to it. */
+  var PARTNER_ROLES = "Partners who build the shared lists will each hold a named role, with every change reviewed and student records kept out.";
+  var PLANNED_TABLES = "Dashed tables are planned, for credit from another college.", STUDENT_RECORDS = "Student records stay in the reviewing college\u2019s own system.";
   /* Sam, 2026-12-26: "note in the dba schema how you and cobix collaborate and interact through the procedures". Internal names stay off the page. */
   var CHANGE = [
     ["Human direction", "Each ruling recorded in the person\u2019s own words, with its date, before work begins"],
@@ -183,9 +191,9 @@
       ".how-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}.how-view[hidden]{display:none;}",
       ".how-keys{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin:0 0 6px;}.how-keys p{margin:0;font-size:13px;line-height:24px;color:" + MIX(78) + ";}.how-key{padding:2px 0;min-height:26px;background:none;border:0;font-size:13.5px;line-height:22px;color:var(--on-seal-blue);cursor:pointer;text-decoration:underline;text-decoration-color:" + MIX(50) + ";text-underline-offset:5px;}.how-key[aria-pressed=true]{font-weight:700;text-decoration-color:" + SUN + ";text-decoration-thickness:2px;}",
       ".how-says{margin:0 0 12px;font-size:15px;line-height:22px;min-height:22px;color:" + MIX(90) + ";}",
-      ".how-db{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;}.how h3:focus{outline:none;}.how-says .how-code{font-size:12.5px;}.how-db h4{margin:0 0 7px;font-size:16px;line-height:22px;font-weight:600;}.how-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}.how-wires path{fill:none;stroke:" + MIX(28) + ";stroke-width:1;}.how-wires path.on{stroke:" + SUN + ";stroke-width:1.6;}",
+      ".how-db{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;}.how h3:focus{outline:none;}.how-says .how-code{font-size:12.5px;}.how-db h4{margin:0 0 7px;font-size:16px;line-height:22px;font-weight:600;}.how-t+h4{margin-top:3px;}.how-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}.how-wires path{fill:none;stroke:" + MIX(28) + ";stroke-width:1;}.how-wires path.on{stroke:" + SUN + ";stroke-width:1.6;}",
       ".how-t{position:relative;box-sizing:border-box;margin:0 0 7px;padding:5px 9px 6px;border:1px solid " + MIX(34) + ";border-radius:5px;background:color-mix(in srgb,var(--on-seal-blue) 6%,var(--seal-blue));font-size:11.5px;line-height:16px;overflow-wrap:anywhere;}.how-t[data-on]{border-color:" + SUN + ";box-shadow:0 0 18px color-mix(in srgb," + SUN + " 22%,transparent);}",
-      ".how-t h5{margin:0;font:inherit;font-weight:600;color:var(--on-seal-blue);}.how-t p{margin:0;color:" + MIX(80) + ";}.how-t b{font-weight:400;color:" + SUN + ";}.how-home{display:inline-block;margin-right:2px;padding:0 6px;border-radius:4px;background:" + MIX(20) + ";color:var(--on-seal-blue);font-weight:600;}.how-t .how-acc{font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;font-size:12px;color:" + MIX(80) + ";}",
+      ".how-plan{border-style:dashed;border-color:" + MIX(58) + ";background:var(--seal-blue);}.how-plan .how-home{background:none;box-shadow:inset 0 0 0 1px " + MIX(58) + ";}.how-t h5{margin:0;font:inherit;font-weight:600;color:var(--on-seal-blue);}.how-t p{margin:0;color:" + MIX(80) + ";}.how-t b{font-weight:400;color:" + SUN + ";}.how-home{display:inline-block;margin-right:2px;padding:0 6px;border-radius:4px;background:" + MIX(20) + ";color:var(--on-seal-blue);font-weight:600;}.how-t .how-acc{font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;font-size:12px;color:" + MIX(80) + ";}",
       "@media (max-width:1000px){.how-top{flex-wrap:wrap;}.how-base{margin-left:-30px;}.how-flow>.how-panel{margin-left:-30px;}.how-db{grid-template-columns:minmax(0,1fr);}.how-db h4{margin-top:12px;}.how-wires{display:none;}.how-t{font-size:12.5px;line-height:19px;}}",
       "@media (prefers-reduced-motion:reduce){.how-track::after{animation:none;display:none;}}"
     ].join("\n");
@@ -263,12 +271,12 @@
         var b = el("button", { type: "button", class: "how-key how-code", "data-k": k.id, "aria-pressed": "false", text: k.name });
         b.addEventListener("click", function () { choose(k); }); return b;
       }))), el("p", { class: "how-says", role: "status" })]).concat([
-      el("div", { class: "how-db" }, (paper ? [] : [wires]).concat(GROUPS.map(function (g) {
-        return el("div", {}, [el("h4", { text: g.name })].concat(g.tables.map(function (t) {
+      el("div", { class: "how-db" }, (paper ? [] : [wires]).concat(GROUPS.filter(function (g) { return !g.under; }).map(function (c) {
+        return el("div", {}, [].concat.apply([], GROUPS.filter(function (g) { return g === c || g.under === c.name; }).map(function (g) { return [el("h4", { text: g.name })].concat(g.tables.map(function (t) {
           var joins = Object.keys(t.on).map(function (k) { return t.on[k]; }).filter(function (c, i, a) { return t.pk.indexOf(c) < 0 && a.indexOf(c) === i; });
-          return el("div", { class: "how-t how-code", "data-t": t.t }, [el("h5", { text: t.t }), el("p", { class: "how-acc" }, [el("span", { class: "how-home", text: home(t) }), document.createTextNode(" " + t.who)]),
+          return el("div", { class: "how-t how-code" + (t.planned ? " how-plan" : ""), "data-t": t.t }, [el("h5", { text: t.t }), el("p", { class: "how-acc" }, [el("span", { class: "how-home", text: home(t) }), document.createTextNode(" " + t.who)]),
             el("p", {}, [el("b", { text: "PK " }), document.createTextNode(t.pk.join(", "))])].concat(joins.length ? [el("p", {}, [el("b", { text: "join " }), document.createTextNode(joins.join(", "))])] : [], [el("p", { text: t.more })]));
-        })));
+        })); })));
       })))]));
     if (paper) return v;
     choose(key);
@@ -310,5 +318,5 @@
     return d;
   }
   function away() { if (live) live.away(true); }
-  window.CPL_COMMONS_HOW = { open: open, away: away, schema: schemaView, home: home, CHATBOX: CHATBOX, STAGES: STAGES, SUPPORTS: SUPPORTS, KEYS: KEYS, GROUPS: GROUPS, BANDS: BANDS, STORED: STORED };
+  window.CPL_COMMONS_HOW = { open: open, away: away, schema: schemaView, home: home, CHATBOX: CHATBOX, STAGES: STAGES, SUPPORTS: SUPPORTS, KEYS: KEYS, GROUPS: GROUPS, BANDS: BANDS, STORED: STORED, PARTNER_ROLES: PARTNER_ROLES, PLANNED_TABLES: PLANNED_TABLES, STUDENT_RECORDS: STUDENT_RECORDS };
 })();
