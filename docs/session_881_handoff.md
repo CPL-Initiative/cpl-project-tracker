@@ -24,6 +24,9 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 50 (18:07Z)
+- **THE SLIDES ARE LIVE** (#5604 merged 18:03Z, seen on the site 18:05Z, six slides wide and two on a phone, no page error, no sideways scroll): https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/slides/review . Told Sam. Outcomes for MUS 100 now read 106 of 132 there (the private page says 104, counted earlier: say *as of December 27* at its next edit). Lane line *UNDER WAY: the slides* becomes LIVE at the next lane change; worktree `deck2` can go.
+
 ## NEWEST STATE, 49 (18:04Z)
 - **#5604 (slides) is cleared by COBIx** on `8a0ae70d7`; the workflow merges it. Its student portal link opens in a real browser (answered on the pull request). Once merged and published: look at slides 7, 8, 10, 15, 22 and 25 live, then tell Sam. For the deck's next change: name the shared example once in `a11y.config.js`; *Planned* as the only status word on the doors, partners and schema slides.
 
