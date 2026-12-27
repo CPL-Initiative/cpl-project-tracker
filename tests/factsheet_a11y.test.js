@@ -224,10 +224,13 @@ check("the recs toggle uses First Light's link blue, never the undefined --accen
   /\.sw-rec-tg\{[^}]*color:var\(--cobalt\)/.test(RECS) && !/--accent/.test(RECS));
 check("the recs toggle reaches the 24px floor", /\.sw-rec-tg\{[^}]*min-height:24px/.test(RECS));
 // S436 UI pass: the Controls rule (Sam, 2026-10-09) reached the recs toggle and the curator's editor.
-check("the recs toggle is an underlined word at rest, with no caret glyph",
-  /\.sw-rec-tg\{[^}]*text-decoration:underline/.test(RECS) && !/sw-rec-ar/.test(RECS) && !/\u25b8|▸/.test(RECS));
-check("the editor's controls are underlined words: no border, no fill, 24px tall",
-  /\.fs-btn\{[^}]*min-height:24px;border:0;[^}]*background:none;[^}]*text-decoration:underline/.test(EDIT)
+// Blue says clickable (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable").
+check("the recs toggle and the Request Adopt link are blue words with no line at rest and no caret glyph; the line returns under the pointer and at keyboard focus",
+  [".sw-rec-tg", ".sw-rec-adopt"].every((k) => new RegExp("\\" + k + "\\{[^}]*color:var\\(--cobalt\\)[^}]*text-decoration:none").test(RECS) &&
+    RECS.includes(k + ":is(:hover,:focus-visible){text-decoration:underline;}")) && !/sw-rec-ar/.test(RECS) && !/\u25b8|▸/.test(RECS));
+check("the editor's controls are blue words: no border, no fill, no line at rest, 24px tall",
+  /\.fs-btn\{[^}]*min-height:24px;border:0;[^}]*background:none;color:var\(--cobalt\);[^}]*text-decoration:none/.test(EDIT) &&
+  EDIT.includes(".fs-btn:is(:hover,:focus-visible){text-decoration:underline;}") && !/\.fs-reset\{/.test(EDIT)
   && !/\.fs-primary\{[^}]*background:var\(--cobalt\)/.test(EDIT));
 check("resource titles reach 24px", /\.res a\.res-title \{[^}]*min-height: 24px/.test(CSS));
 check("team emails reach 24px", /\.person \.pe a \{[^}]*min-height: 24px/.test(CSS));

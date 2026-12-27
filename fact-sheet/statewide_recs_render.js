@@ -98,11 +98,12 @@
     if (document.getElementById('sw-rec-css')) return;
     var css = ''
       + '.sw-rec{display:block;margin:3px 0 2px;}'
-      // Controls are underlined words (Sam, 2026-10-09): underlined at rest, no caret (S436 UI pass).
+      // Controls are blue words with no caret, and the line returns under the pointer and at keyboard focus (Sam, 2026-10-09 and 2026-12-27:
+      // "take off the underlines on the links and just rely on the blue to indicate clickable").
       + '.sw-rec-tg{font:inherit;font-size:.78rem;font-weight:600;color:var(--cobalt);background:none;border:0;'
         + 'padding:1px 0;min-height:24px;cursor:pointer;display:inline-flex;align-items:center;'
-        + 'text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}'
-      + '.sw-rec-tg:hover{text-decoration-thickness:2px;}'
+        + 'text-decoration:none;text-underline-offset:3px;}'
+      + '.sw-rec-tg:is(:hover,:focus-visible){text-decoration:underline;}'
       + '.sw-rec-list{list-style:none;margin:4px 0 6px;padding:6px 0 4px 14px;'
         + 'border-left:2px solid var(--border-strong);}'
       + '.sw-rec-list li{margin:2px 0;font-size:.8rem;line-height:1.4;color:var(--muted);}'
@@ -111,12 +112,12 @@
         + 'border:1px solid var(--border-strong);border-radius:4px;padding:0 4px;margin-right:2px;}'
       + '.sw-rec-t{color:var(--ink);}'
       + '.sw-rec-u{color:var(--muted);white-space:nowrap;}'
-      // A control is an underlined word, 24px tall (Sam, 2026-10-09). position:relative
+      // A control is a blue word, 24px tall (Sam, 2026-10-09). position:relative
       // keeps the screen-reader span inside the link.
       + '.sw-rec-adopt{position:relative;display:inline-flex;align-items:center;min-height:24px;'
         + 'margin-left:4px;font-size:.76rem;font-weight:600;color:var(--cobalt);white-space:nowrap;'
-        + 'text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}'
-      + '.sw-rec-adopt:hover{text-decoration-thickness:2px;}'
+        + 'text-decoration:none;text-underline-offset:3px;}'
+      + '.sw-rec-adopt:is(:hover,:focus-visible){text-decoration:underline;}'
       + '.sw-rec-adopt:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}'
       + '.sw-rec-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;'
         + 'clip:rect(0 0 0 0);white-space:nowrap;border:0;}'
