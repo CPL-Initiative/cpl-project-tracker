@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze the social processes that foster inequality and disempowerment for women, women of color, and members of the LGBTQ community, as well as those social processes that challenge inequality and lead to empowerment of those same populations",
+    "Analyze the ways that social processes are amenable to transformation through strategic planning and constituent mobilization",
+    "Apply leadership skills, such as group facilitation, strategic planning, consensus-building and generating buy-in from community stakeholders, with the aim of fostering social justice and empowerment, particularly for women and members of the LGBTQ commun"
+   ],
    "careers": [
     "entry-level community organizer",
     "staff person at a nonprofit organization that serves women or members of the LGBTQ community"
@@ -352,5 +356,49 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/women-s-studies-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Women's Studies",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "35661",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "women-s-studies-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze the social processes that foster inequality and disempowerment for women, women of color, and members of the LGBTQ community, as well as those social processes that challenge inequality and lead to empowerment of those same populations",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze the ways that social processes are amenable to transformation through strategic planning and constituent mobilization",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply leadership skills, such as group facilitation, strategic planning, consensus-building and generating buy-in from community stakeholders, with the aim of fostering social justice and empowerment, particularly for women and members of the LGBTQ commun",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

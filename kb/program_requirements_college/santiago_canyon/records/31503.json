@@ -100,7 +100,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Meet the related and supplemental instruction requirements for operating engineer apprentices to become journeyworkers.",
+    "Have a foundation for furthering their college education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -189,5 +192,45 @@
   },
   "staged_sha256": "e5f4189a6c268279b272b1cf1f61b0a3c8f98edad6d4ed01170ad1139caaf5c7",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=90",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Operating Engineers, Construction Safety Inspector, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "31503",
+   "printed_sets": [
+    "Apprenticeship Operating Engineers, Construction Safety Inspector, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "625c1fa2-46da-11e9-a36f-096ee4b3bb58"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Meet the related and supplemental instruction requirements for operating engineer apprentices to become journeyworkers.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a foundation for furthering their college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
  }
 }

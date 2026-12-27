@@ -2966,6 +2966,17 @@ def cq_text(html_text: str) -> str:
     return "\n".join(ln for ln in lines if ln)
 
 
+# A tag that stands inside a line. cq_text puts a space for every tag, and Rio Hondo's catalog sets the first letter of
+# some outcomes in a tag of its own (<li><span>S</span>tudents will think critically ...; page read 52159988192, 13 of
+# 1,027 items), so cq_text reads "S tudents". A browser adds no space for these, and cq_line adds none.
+CQ_INLINE = re.compile(r"</?(?:a|abbr|b|big|em|font|i|mark|o:p|s|small|span|strong|sub|sup|u)\b[^>]*>", re.I)
+
+
+def cq_line(html_text: str | None) -> str:
+    """One printed item on one line, as a browser reads it."""
+    return " ".join(cq_text(CQ_INLINE.sub("", html_text or "")).split())
+
+
 # Norco (S741; college-page-reads 45835049303 and 45840110369): a curriculum block's rows nest. A row that opens a
 # group ("Select one of the following:", "Choose one course"; data-is-group-with-condition="true") holds its
 # members in a child wrapper (data-child-type="block-entry-children"), and a row that follows the group sits
@@ -3325,9 +3336,9 @@ def cq_outcomes(page: dict | None) -> dict | None:
                     if start is not None:
                         items.append(src[start:t.start()])
                     break
-            outcomes = [o for o in (" ".join(cq_text(i).split()) for i in items) if o]
+            outcomes = [o for o in map(cq_line, items) if o]
             if outcomes:
-                heading = " ".join(cq_text(head.group(1)).split())
+                heading = cq_line(head.group(1))
                 return {"heading": heading, "lines": [heading] + outcomes, "outcomes": outcomes}
     return None
 
@@ -3728,13 +3739,13 @@ def el_outcomes(html_text: str | None) -> dict | None:
         return None
     end = EL_OUT_END.search(page, mark.end())
     block = page[heads[-1].start():end.start() if end else len(page)]
-    items = [" ".join(cq_text(a or b).split()) for a, b in EL_OUT_ITEM.findall(block)]
+    items = [cq_line(a or b) for a, b in EL_OUT_ITEM.findall(block)]
     items = [EL_OUT_NUMBER.sub("", t) for t in items]
     items = [t for t in items if re.search(r"[^\W\d_]", t)]
     if not items:
         return None
-    return {"heading": " ".join(cq_text(heads[-1].group(2)).split()),
-            "lines": cq_text(EL_STRIP.sub(" ", block)).split("\n"), "outcomes": items}
+    return {"heading": cq_line(heads[-1].group(2)),
+            "lines": cq_text(CQ_INLINE.sub("", EL_STRIP.sub(" ", block))).split("\n"), "outcomes": items}
 
 
 def el_page(start: str, slug: str, html_text: str, sep: str = "/") -> dict | None:

@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will accurately utilize industry-specific nomenclature of the craft in written or oral communication.",
+    "Students will demonstrate a working knowledge of core equipment, safety, and installation procedures within the carpentry field.",
+    "Students will demonstrate the ability to interpret project plans, utilize software and technology, and determine the appropriate construction methods and building techniques.",
+    "Students will accurately perform basic, trade-related installations and maintenance."
+   ],
    "careers": [
     "carpentry industry"
    ]
@@ -233,5 +238,56 @@
    "Career field taken from the program description ('careers in the carpentry industry'); 'construction industry' mention appears only in a course description and was not recorded."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CARPENTRY: GENERAL",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CARPENTRY: GENERAL – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will accurately utilize industry-specific nomenclature of the craft in written or oral communication.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate a working knowledge of core equipment, safety, and installation procedures within the carpentry field.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate the ability to interpret project plans, utilize software and technology, and determine the appropriate construction methods and building techniques.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will accurately perform basic, trade-related installations and maintenance.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

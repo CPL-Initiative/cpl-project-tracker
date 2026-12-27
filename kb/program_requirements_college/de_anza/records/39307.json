@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate requirement analysis, design and coding skills in languages commonly used in data management with large scale databases",
+    "Apply skills for business analysis to convert data into information in real time, allowing business owners to make effective just-in-time decisions"
+   ],
    "careers": [
     "data analyst",
     "business analyst",
@@ -335,5 +338,42 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/database-development-practitioner-fall-2026v2",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Database Development Practitioner",
+   "printed_award": "Certificate of Achievement-Advanced (COA-A)",
+   "printed_control_number": "39307",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "database-development-practitioner-fall-2026v2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate requirement analysis, design and coding skills in languages commonly used in data management with large scale databases",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply skills for business analysis to convert data into information in real time, allowing business owners to make effective just-in-time decisions",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

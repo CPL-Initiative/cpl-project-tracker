@@ -127,7 +127,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify the responsibilities of each component of the criminal justice system in relation to laws, investigations and rules of evidence",
+    "Describe cyber network components and application of technologies",
+    "Obtain skills to detect, retrieve digital data from and protect cyber systems from intrusion, data theft and corruption",
+    "Prepare to investigate illicit activities and deter intrusions within computer network systems",
+    "Prepare students for cyber security, hacking forensic investigator or examiner credentials"
+   ],
    "careers": []
   },
   "blocks": [
@@ -248,5 +254,63 @@
    "No careers were recorded. The description mentions employment 'within the criminal justice system outside of the traditional law enforcement careers' and 'professional law enforcement and private investigative personnel', which a reviewer may consider as career fields."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/cyber-forensics-and-investigations-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Cyber Forensics and Investigations",
+   "printed_award": "Certificate of Achievement-Advanced (COA-A)",
+   "printed_control_number": "36776",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "cyber-forensics-and-investigations-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify the responsibilities of each component of the criminal justice system in relation to laws, investigations and rules of evidence",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe cyber network components and application of technologies",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Obtain skills to detect, retrieve digital data from and protect cyber systems from intrusion, data theft and corruption",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Prepare to investigate illicit activities and deter intrusions within computer network systems",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Prepare students for cyber security, hacking forensic investigator or examiner credentials",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

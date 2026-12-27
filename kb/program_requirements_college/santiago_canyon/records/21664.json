@@ -153,7 +153,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Begin a career as a journeyworker carpenter.",
+    "Continue their college education, using the units earned."
+   ],
    "careers": [
     "Drywall/Lathers"
    ]
@@ -391,5 +394,45 @@
   "ACA83",
   "ACA89"
  ],
- "source_coverage": 0.522
+ "source_coverage": 0.522,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Carpentry, Drywall/Lather (Interior Systems), CA",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "21664",
+   "printed_sets": [
+    "Apprenticeship Carpentry, Drywall/Lather, COA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "497b0f42-310e-11f0-8768-b37fa4450249"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Begin a career as a journeyworker carpenter.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Continue their college education, using the units earned.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

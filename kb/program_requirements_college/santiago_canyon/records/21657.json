@@ -125,7 +125,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Be eligible to work as a Concrete journeyworker.",
+    "Have a basis for further college education."
+   ],
    "careers": [
     "Concrete finishers"
    ]
@@ -345,5 +348,45 @@
   "ACA29C",
   "ACA95"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Carpentry, Concrete, CA",
+   "printed_award": "Certificate requiring 18 to fewer than 30 semester units (valid only through 2018-2019)",
+   "printed_control_number": "21657",
+   "printed_sets": [
+    "Apprenticeship Carpentry, Concrete, COA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "fc87196c-469e-11e9-82d5-8b996aff9eb6"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Be eligible to work as a Concrete journeyworker.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a basis for further college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

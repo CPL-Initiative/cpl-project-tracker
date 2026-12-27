@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create algorithms to solve introductory-level problems using C programming language through the stages of coding, documenting, debugging, reading and testing with various tools",
+    "Identify networking components and protocols in the context of architectures and technologies for LAN, WAN and Internet networks"
+   ],
    "careers": [
     "computer support",
     "network technician"
@@ -179,5 +182,42 @@
    "The description's 'further study in either network administration or programming' was read as fields of further study, not careers, and not recorded."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/network-basics-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Network Basics",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "31549",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "network-basics-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create algorithms to solve introductory-level problems using C programming language through the stages of coding, documenting, debugging, reading and testing with various tools",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify networking components and protocols in the context of architectures and technologies for LAN, WAN and Internet networks",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

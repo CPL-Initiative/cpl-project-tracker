@@ -125,7 +125,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate and explain the anatomical alignment points and physiological benefits of key poses in each category of hatha yoga asana/postures: standing/balancing poses, forward bends, backbends, and inversions.",
+    "Students will demonstrate and explain the form and function of four basic meditation techniques used in hatha yoga; following the breath, visualization, loving kindness, and mantra meditation.",
+    "Students will demonstrate and explain the form and functions of four basic yogic breath control techniques; diaphragmic breath, ujjayi breath, Nadi shodana, and breath of fire.",
+    "Students will design and teach a beginning hatha yoga class and utilize best practices for curing, assisting, and giving adjustments.",
+    "Students will summarize the history and contemporary context of hatha yoga. Include the ethics of yoga in Patanjali's \"Yoga Sutras\" and how this can be implemented in the contemporary student-teacher relationship."
+   ],
    "careers": [
     "certified yoga instructor"
    ]
@@ -196,5 +202,64 @@
    "Workplaces named in the description (gyms, recreational centers, colleges, after school programs, private studios) are not recorded as careers."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_spelled",
+  "why": "the page says YOGA TEACHING TRAINING CERTIFICATION",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/YOGA TEACHER TRAINING",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/YOGA TEACHER TRAINING – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate and explain the anatomical alignment points and physiological benefits of key poses in each category of hatha yoga asana/postures: standing/balancing poses, forward bends, backbends, and inversions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate and explain the form and function of four basic meditation techniques used in hatha yoga; following the breath, visualization, loving kindness, and mantra meditation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate and explain the form and functions of four basic yogic breath control techniques; diaphragmic breath, ujjayi breath, Nadi shodana, and breath of fire.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will design and teach a beginning hatha yoga class and utilize best practices for curing, assisting, and giving adjustments.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will summarize the history and contemporary context of hatha yoga. Include the ethics of yoga in Patanjali's \"Yoga Sutras\" and how this can be implemented in the contemporary student-teacher relationship.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

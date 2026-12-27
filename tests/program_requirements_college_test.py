@@ -2150,6 +2150,12 @@ check(C.cq_outcomes({"body": [{"text": "<h5>Learning Outcome(s)</h5><p>Outcomes 
       and C.cq_outcomes({"body": [{"text": None}, {"navlist": []}]}) is None and C.cq_outcomes(None) is None
       and "outcomeTabs" not in PGQ["got"],
       "a heading with no list right after it, and a page with no heading, hand over no outcomes block")
+# Rio Hondo sets the first letter of some outcomes in a tag of its own (page read 52159988192); a break is still a space.
+CQ_SPLIT = CQ_LIST % ("Program Learning Outcome(s):", "<li><span>S</span>tudents will <strong>think</strong> critically."
+                                                      "</li><li>Compare<br/>two works</li>")
+check((C.cq_outcomes({"body": [{"text": CQ_SPLIT}]}) or {}).get("outcomes")
+      == ["Students will think critically.", "Compare two works"],
+      "an inline tag inside a word adds no space, and a line break does")
 
 # ── eLumen: a menu of departments, each listing its programs (Cabrillo, S381) ──
 # Capture 38432112848 read no program: Cabrillo's menu links departments

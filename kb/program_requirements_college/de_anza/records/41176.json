@@ -127,7 +127,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Comprehend, analyze and respond to intermediate-level reading and listening materials",
+    "Write a group of topic-related sentences using intermediate-level grammar and vocabulary",
+    "Demonstrate understanding and usage of intermediate-level grammar and vocabulary in reading, writing, listening and speaking"
+   ],
    "careers": []
   },
   "blocks": [
@@ -175,5 +179,49 @@
    "No program learning outcomes or careers are printed for this award."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/english-as-a-second-language-intermediate-level-fall-2024",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "English as a Second Language Intermediate Level",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": "41176",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "english-as-a-second-language-intermediate-level-fall-2024"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Comprehend, analyze and respond to intermediate-level reading and listening materials",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Write a group of topic-related sentences using intermediate-level grammar and vocabulary",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate understanding and usage of intermediate-level grammar and vocabulary in reading, writing, listening and speaking",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

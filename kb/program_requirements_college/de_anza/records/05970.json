@@ -148,7 +148,14 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate advanced skills in both dry (digital) and wet (analog) darkroom methods as well as commercial studio techniques",
+    "Create photographs that visually communicate ideas and concepts while engaging the practices, theories and materials of the medium",
+    "Critically analyze and assess diverse historical and contemporary photographic works",
+    "Present commercially viable photographic works for peer, professional or academic review",
+    "Demonstrate understanding of basic business principles and relevant industry practices",
+    "Communicate effectively in written and oral formats"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -339,5 +346,70 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/professional-photography-film-and-digital-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Professional Photography (Film and Digital)",
+   "printed_award": "Associate in Arts (A.A.) Degree",
+   "printed_control_number": "05970",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "professional-photography-film-and-digital-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate advanced skills in both dry (digital) and wet (analog) darkroom methods as well as commercial studio techniques",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create photographs that visually communicate ideas and concepts while engaging the practices, theories and materials of the medium",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critically analyze and assess diverse historical and contemporary photographic works",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Present commercially viable photographic works for peer, professional or academic review",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate understanding of basic business principles and relevant industry practices",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Communicate effectively in written and oral formats",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

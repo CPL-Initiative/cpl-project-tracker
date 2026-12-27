@@ -71,6 +71,10 @@ UNRUN = {
         "run by tests/sjcc_outline_slo_end_test.py",
     "curriqunet_wrapped_outcome_lines_test.py":
         "run by tests/sjcc_outline_slo_end_test.py",
+    "program_outcomes_add_test.py":
+        "run by tests/taft_plo_handover_s819_test.py",
+    "elumen_guest_programs_test.py":
+        "run by tests/taft_plo_handover_s819_test.py",
     "harvest_gap_census_keyset_test.py":
         "run by tests/harvest_gap_census_test.py",
 }

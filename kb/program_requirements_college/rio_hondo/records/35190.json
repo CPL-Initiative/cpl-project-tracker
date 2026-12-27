@@ -125,7 +125,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to analyze and solve operational problems in the water and wastewater industry, including performing necessary sample collection, mathematical calculations, and laboratory testing.",
+    "Students will gain practical, working knowledge of operators' roles in maintaining water and wastewater instruments, systems, and treatment and distribution plants."
+   ],
    "careers": [
     "water management field",
     "environmental field"
@@ -250,5 +253,42 @@
    "Careers recorded from the description's 'enter the water management field' and 'work in the environmental field'; reviewer may judge whether these count as career fields."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ENVIRONMENTAL TECHNOLOGY/WATER MANAGEMENT",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ENVIRONMENTAL TECHNOLOGY/WATER MANAGEMENT – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to analyze and solve operational problems in the water and wastewater industry, including performing necessary sample collection, mathematical calculations, and laboratory testing.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will gain practical, working knowledge of operators' roles in maintaining water and wastewater instruments, systems, and treatment and distribution plants.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

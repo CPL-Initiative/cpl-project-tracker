@@ -121,7 +121,17 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will apply the definitions of local, state, and federal legal statutes as well as constitutional principles addressed in the California Commission’s Peace Officer Standards and Training (POST) Learning Domains as they relate to law enforcement work.",
+    "Given realistic scenario scripts, students will demonstrate proficiency in handling situations that involve a variety of law enforcement-related incidents common in the day-to- day duties of a police officer.",
+    "Students will analyze situations that involve ethical dilemmas encountered in law enforcement, and determine what the correct ethical choice should be in each case.",
+    "Students will correctly demonstrate self-defense skills and tactics in a safe and proficient manner.",
+    "Students will demonstrate firearms skills and tactics in a safety and proficient manner.",
+    "Students will demonstrate emergency vehicle operations and tactics in a safety and proficient manner.",
+    "Students will utilize the concepts and tenets associated with the use of procedural justice.",
+    "Students will assess a given situation and prepare an accurate and complete arrest report that meets the requirements of law enforcement agencies.",
+    "Students will use the certificate as a platform for a career as a peace officer."
+   ],
    "careers": [
     "entry-level police officers"
    ]
@@ -164,5 +174,91 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "POLICE ACADEMY MODULE I",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "POLICE ACADEMY MODULE I – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will apply the definitions of local, state, and federal legal statutes as well as constitutional principles addressed in the California Commission’s Peace Officer Standards and Training (POST) Learning Domains as they relate to law enforcement work.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Given realistic scenario scripts, students will demonstrate proficiency in handling situations that involve a variety of law enforcement-related incidents common in the day-to- day duties of a police officer.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will analyze situations that involve ethical dilemmas encountered in law enforcement, and determine what the correct ethical choice should be in each case.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will correctly demonstrate self-defense skills and tactics in a safe and proficient manner.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate firearms skills and tactics in a safety and proficient manner.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will demonstrate emergency vehicle operations and tactics in a safety and proficient manner.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Students will utilize the concepts and tenets associated with the use of procedural justice.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Students will assess a given situation and prepare an accurate and complete arrest report that meets the requirements of law enforcement agencies.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Students will use the certificate as a platform for a career as a peace officer.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

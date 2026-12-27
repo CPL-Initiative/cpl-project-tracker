@@ -141,7 +141,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate proficiency in preparing and filing various federal and state tax returns for individuals and businesses, and accurately process payroll, including tax calculations, reporting, and compliance with payroll tax regulations.",
+    "Students will use computerized accounting systems to manage financial records and process payroll transactions, while analyzing financial data to ensure accurate tax preparation and payroll accounting.",
+    "Students will demonstrate ethical standards and confidentiality in tax preparation and payroll accounting, while offering volunteer tax assistance, showcasing effective communication and real-world application of learned skills."
+   ],
    "careers": [
     "tax preparation",
     "payroll"
@@ -218,5 +222,49 @@
    "Careers are taken from the description: 'the tax preparation and/or payroll field'. These were read as two career fields."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ACCOUNTING/INCOME TAX AND PAYROLL",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ACCOUNTING/INCOME TAX AND PAYROLL – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate proficiency in preparing and filing various federal and state tax returns for individuals and businesses, and accurately process payroll, including tax calculations, reporting, and compliance with payroll tax regulations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will use computerized accounting systems to manage financial records and process payroll transactions, while analyzing financial data to ensure accurate tax preparation and payroll accounting.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate ethical standards and confidentiality in tax preparation and payroll accounting, while offering volunteer tax assistance, showcasing effective communication and real-world application of learned skills.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

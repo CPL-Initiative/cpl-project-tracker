@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify the basic electrical circuits and diagnose automotive electrical systems",
+    "Apply the basic principles of physics as they work in the automotive industry"
+   ],
    "careers": [
     "entry-level technicians in vehicle electrical systems repairs"
    ]
@@ -179,5 +182,42 @@
    "Text is cut off at the end ('Stage')."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/basic-engine-performance-technology-fall-2022",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Basic Engine Performance Technology",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "30959",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "basic-engine-performance-technology-fall-2022"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify the basic electrical circuits and diagnose automotive electrical systems",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply the basic principles of physics as they work in the automotive industry",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

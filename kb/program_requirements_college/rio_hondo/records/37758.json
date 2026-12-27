@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will apply critical-thinking and problem-solving skills in a cloud computing environment.",
+    "Students will learn installation and configuration of cloud computing resources for an enterprise environment.",
+    "Students will understand the architectural principles required to build a cloud system that meets identified technical requirements.",
+    "Students will demonstrate basic knowledge of the cybersecurity principles of confidentiality, integrity, and availability (CIA)."
+   ],
    "careers": [
     "Cloud Architect",
     "Cloud Support Associate",
@@ -246,5 +251,56 @@
    "Catalog title for CIT 173 is 'Compute Engines in Amazon Web Services'; state file truncates to 'Compute Engines in Amazon Web'."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "COMPUTER INFORMATION TECHNOLOGY/CLOUD COMPUTING PRACTITIONER",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "COMPUTER INFORMATION TECHNOLOGY/CLOUD COMPUTING PRACTITIONER – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will apply critical-thinking and problem-solving skills in a cloud computing environment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will learn installation and configuration of cloud computing resources for an enterprise environment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will understand the architectural principles required to build a cloud system that meets identified technical requirements.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate basic knowledge of the cybersecurity principles of confidentiality, integrity, and availability (CIA).",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

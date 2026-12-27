@@ -125,7 +125,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficiency in computer equipment office skills used including data entry, word processing, spreadsheets, and machine operation.",
+    "Work efficiently with Windows-based applications using common, cross-application keyboard shortcuts; e.g., save, open, print, copy, paste, etc"
+   ],
    "careers": [
     "Clerk typist",
     "credit clerk",
@@ -218,5 +221,45 @@
   "VBUS262",
   "WKPR500"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "heading": "Learning Outcomes",
+   "printed_title": "General Office Clerk, CC",
+   "printed_award": "Non-Credit award requiring from 288 to fewer than 480 hours",
+   "printed_control_number": "24095",
+   "printed_sets": [
+    "General Office Clerk, CC"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "e5c59a2b-481b-11e9-a36f-05577c685bec"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency in computer equipment office skills used including data entry, word processing, spreadsheets, and machine operation.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Work efficiently with Windows-based applications using common, cross-application keyboard shortcuts; e.g., save, open, print, copy, paste, etc",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

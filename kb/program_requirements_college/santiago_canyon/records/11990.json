@@ -102,7 +102,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Begin a career as a journeyworker party chief surveyor.",
+    "Have a basis for further college education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -205,5 +208,45 @@
   },
   "staged_sha256": "50e514c734c0ed532c32ee1c35d897e397e45f121e83b9f14e3a7bd03398d97e",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=92",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Surveying, Chief of Party, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11990",
+   "printed_sets": [
+    "Apprenticeship Surveying, Chief of Party, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "dd1aa438-46e0-11e9-a36f-3f9aefa2783a"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Begin a career as a journeyworker party chief surveyor.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a basis for further college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
  }
 }

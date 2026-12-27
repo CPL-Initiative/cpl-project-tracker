@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and solve mathematical problems using concepts and techniques from differential and integral calculus, sequences and series, and multivariable calculus",
+    "Apply the principles of linear algebra—including vector spaces, matrices, linear transformations and eigenvalues—to abstract and applied problems",
+    "Demonstrate proficiency in logic, proof techniques and set theory to construct and validate mathematical arguments in discrete structures",
+    "Construct rigorous mathematical proofs and justify conclusions using definitions, theorems and logical reasoning across various areas of pure mathematics",
+    "Synthesize mathematical ideas across multiple topics (e.g., calculus, algebra and discrete math) to explore open-ended problems or original investigations in a special project",
+    "Communicate mathematical reasoning and solutions clearly in both written and oral form, using appropriate notation and formal structure"
+   ],
    "careers": []
   },
   "blocks": [
@@ -233,5 +240,70 @@
    "No program learning outcomes or careers are printed; the 'Program Goal' field is empty."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/pure-mathematics-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Pure Mathematics",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "46314",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "pure-mathematics-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and solve mathematical problems using concepts and techniques from differential and integral calculus, sequences and series, and multivariable calculus",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply the principles of linear algebra—including vector spaces, matrices, linear transformations and eigenvalues—to abstract and applied problems",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate proficiency in logic, proof techniques and set theory to construct and validate mathematical arguments in discrete structures",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Construct rigorous mathematical proofs and justify conclusions using definitions, theorems and logical reasoning across various areas of pure mathematics",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Synthesize mathematical ideas across multiple topics (e.g., calculus, algebra and discrete math) to explore open-ended problems or original investigations in a special project",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Communicate mathematical reasoning and solutions clearly in both written and oral form, using appropriate notation and formal structure",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

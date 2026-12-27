@@ -136,7 +136,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Río Hondo photography majors will create properly exposed photographs that demonstrate effective control of aperture, shutter speed, and ISO settings in various lighting situations.",
+    "Students will demonstrate an understanding of the safe and proper use of equipment including cameras, darkroom, lighting, and digital equipment.",
+    "Students will identify basic principles of photographic composition and apply these elements in the creation of photographic images.",
+    "Students will recognize and identify important historic photographic genres based on their formal and conceptual elements.",
+    "Students will demonstrate visual literacy by verbally analyzing both the formal and conceptual properties of photographic works utilizing appropriate photographic vocabulary.",
+    "Students will create a portfolio of photographic work that demonstrates an understanding of print finishing and presentation."
+   ],
    "careers": []
   },
   "blocks": [
@@ -263,5 +270,70 @@
    "No program learning outcomes or careers printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "PHOTOGRAPHY",
+   "printed_award": "AA DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "PHOTOGRAPHY – AA DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Río Hondo photography majors will create properly exposed photographs that demonstrate effective control of aperture, shutter speed, and ISO settings in various lighting situations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate an understanding of the safe and proper use of equipment including cameras, darkroom, lighting, and digital equipment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will identify basic principles of photographic composition and apply these elements in the creation of photographic images.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will recognize and identify important historic photographic genres based on their formal and conceptual elements.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate visual literacy by verbally analyzing both the formal and conceptual properties of photographic works utilizing appropriate photographic vocabulary.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will create a portfolio of photographic work that demonstrates an understanding of print finishing and presentation.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

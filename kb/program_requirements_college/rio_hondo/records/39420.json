@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to demonstrate an understanding of how the music business functions and the role of professionals in the industry.",
+    "Students will be able to use digital audio workstation (DAW) software for recording and non-linear audio editing.",
+    "Students will be able to set up, record, and document a recording session.",
+    "Students will be able to collaborate effectively through group project-based learning."
+   ],
    "careers": [
     "music and media industries"
    ]
@@ -197,5 +202,56 @@
    "Asterisks in the requirements table mark corequisite (**) and prerequisite (*) courses; they do not change the requirement rule."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "MUSIC TECHNOLOGY/ RECORDING ENGINEER",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "MUSIC TECHNOLOGY/ RECORDING ENGINEER – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to demonstrate an understanding of how the music business functions and the role of professionals in the industry.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to use digital audio workstation (DAW) software for recording and non-linear audio editing.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to set up, record, and document a recording session.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to collaborate effectively through group project-based learning.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

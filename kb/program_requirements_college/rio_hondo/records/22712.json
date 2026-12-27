@@ -121,7 +121,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate Proficiency in Multiple Welding Processes: Students will demonstrate proficiency in multiple welding processes, including gas metal arc welding (GMAW), shielded metal arc welding (SMAW), and flux cored arc welding (FCAW) on ferrous and non-ferrous metals, as required by the City of Los Angeles Department of Building and Safety (LADBS) certification standards.",
+    "Apply Safety Standards and Procedures in Welding Practices: Upon completion of the certificate program, students will apply industry-standard safety practices and procedures in welding operations, ensuring compliance with occupational health and safety regulations.",
+    "Interpret and Execute Welding Specifications and Codes: Graduates will be able to interpret and execute welding specifications, codes, and procedures specific to structural steel, light gauge steel, and structural aluminum, meeting the requirements for LADBS certification.",
+    "Perform Welding Inspections and Non-Destructive Testing (NDT): Students will perform welding inspections and basic non-destructive testing (NDT) techniques to assess weld quality and integrity, aligning with industry standards and certification requirements.",
+    "Prepare for and Pass LADBS Structural Steel Certified Welder Examination: Completion of the program will prepare students to successfully pass the City of Los Angeles Department of Building and Safety (LADBS) Structural Steel Certified Welder Examination, demonstrating competency in structural steel, light gauge steel, and structural aluminum welding.",
+    "Apply Metallurgical Knowledge in Welding Applications: Graduates will apply fundamental metallurgical knowledge to understand the properties of metals and alloys, optimizing welding techniques and procedures for specific materials used in structural welding.",
+    "Demonstrate Proficiency in Written and Practical Welding Skills: Students will demonstrate proficiency in both written comprehension of welding specifications and practical application of welding techniques, meeting the standards required for LADBS certification and industry employment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -182,5 +190,78 @@
    "Courses must be completed with a grade of 'C' or better."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_spelled",
+  "why": "the page drops a letter: CERTIFICATON",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "WELDING TECHNOLOGY/LADBS STRUCTURAL STEEL CERTIFICATION PROGRAM",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "WELDING TECHNOLOGY/LADBS STRUCTURAL STEEL CERTIFICATION PROGRAM – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate Proficiency in Multiple Welding Processes: Students will demonstrate proficiency in multiple welding processes, including gas metal arc welding (GMAW), shielded metal arc welding (SMAW), and flux cored arc welding (FCAW) on ferrous and non-ferrous metals, as required by the City of Los Angeles Department of Building and Safety (LADBS) certification standards.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply Safety Standards and Procedures in Welding Practices: Upon completion of the certificate program, students will apply industry-standard safety practices and procedures in welding operations, ensuring compliance with occupational health and safety regulations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Interpret and Execute Welding Specifications and Codes: Graduates will be able to interpret and execute welding specifications, codes, and procedures specific to structural steel, light gauge steel, and structural aluminum, meeting the requirements for LADBS certification.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Perform Welding Inspections and Non-Destructive Testing (NDT): Students will perform welding inspections and basic non-destructive testing (NDT) techniques to assess weld quality and integrity, aligning with industry standards and certification requirements.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Prepare for and Pass LADBS Structural Steel Certified Welder Examination: Completion of the program will prepare students to successfully pass the City of Los Angeles Department of Building and Safety (LADBS) Structural Steel Certified Welder Examination, demonstrating competency in structural steel, light gauge steel, and structural aluminum welding.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Apply Metallurgical Knowledge in Welding Applications: Graduates will apply fundamental metallurgical knowledge to understand the properties of metals and alloys, optimizing welding techniques and procedures for specific materials used in structural welding.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Demonstrate Proficiency in Written and Practical Welding Skills: Students will demonstrate proficiency in both written comprehension of welding specifications and practical application of welding techniques, meeting the standards required for LADBS certification and industry employment.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

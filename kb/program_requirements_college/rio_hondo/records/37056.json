@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "In a health education lecture, articulate the application of health and wellness principles to health conditions and special populations.",
+    "Value individual differences in needs and goals in developing health and wellness plans.",
+    "As a role model for health, be able to develop a personal vision and philosophy towards lifelong wellness.",
+    "For professional development, seek opportunities for lifelong learning and enhancement of the six dimensions of wellness.",
+    "Using technology for video creating, demonstrate knowledge by educating community members in principles of health and wellness.",
+    "In an emergency, understand basic procedures and situational awareness."
+   ],
    "careers": [
     "health professionals",
     "medical",
@@ -281,5 +288,70 @@
   ]
  },
  "extracted_run": 43154073220,
- "read_run": "38843465712"
+ "read_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/COMMUNITY HEALTH WORKER",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/COMMUNITY HEALTH WORKER – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "In a health education lecture, articulate the application of health and wellness principles to health conditions and special populations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Value individual differences in needs and goals in developing health and wellness plans.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "As a role model for health, be able to develop a personal vision and philosophy towards lifelong wellness.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "For professional development, seek opportunities for lifelong learning and enhancement of the six dimensions of wellness.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Using technology for video creating, demonstrate knowledge by educating community members in principles of health and wellness.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "In an emergency, understand basic procedures and situational awareness.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

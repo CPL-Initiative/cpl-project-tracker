@@ -1,0 +1,1221 @@
+{
+ "_readme": "Program outcomes as De Anza College's public eLumen view gives them, read by kb/_elumen_guest_programs.py. One row a program, whether or not it holds outcomes. No staff name is kept.",
+ "college": "De Anza College",
+ "slug": "de_anza",
+ "road": "elumen_public_view",
+ "source": "https://deanza.elumenapp.com/public/",
+ "read_date": "2026-12-27",
+ "walk": {
+  "tenant": "deanza",
+  "signed_in": true,
+  "departments": 88,
+  "departments_unread": 0,
+  "listed": 259,
+  "deactivated": 0,
+  "read": 31,
+  "unread": 0,
+  "stopped": null,
+  "complete": false,
+  "title": "environmental resource|energy management|database development|mathematics|graphic design|cyber ?security|production|facility and sustainable|leadership and social|illustration"
+ },
+ "counts": {
+  "programs": 31,
+  "with_outcomes": 31,
+  "with_control_number": 31,
+  "outcomes": 131
+ },
+ "programs": [
+  {
+   "key": "14cf6913-3105-11f0-a264-2f55bf55f944",
+   "title": "Graphic Design",
+   "control_number": "05971",
+   "award": null,
+   "award_type": "Associate in Arts (A.A.) Degree",
+   "department": "ARTS - Visual Arts and Design",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 90.0,
+   "units_max": 90.0,
+   "published": "2025-05-14",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/14cf6913-3105-11f0-a264-2f55bf55f944?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=28",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "AA_Graphic Design",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Demonstrate awareness of the computer as an effective and important mode of visual communication used by artists and designers today",
+      "Demonstrate the creative potential of art and design software",
+      "Analyze and interpret the elements and principles of graphic design as applied to the practice of visual communication and current graphic production techniques",
+      "Demonstrate an understanding of the design process",
+      "Analyze styles in typographic design, type selection and type specification in relation to new computer technology and the internet",
+      "Demonstrate an understanding of the range of business practices currently used by artists and designers in the visual communications industry"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Demonstrate awareness of the computer as an effective and important mode of visual communication used by artists and designers today",
+    "Demonstrate the creative potential of art and design software",
+    "Analyze and interpret the elements and principles of graphic design as applied to the practice of visual communication and current graphic production techniques",
+    "Demonstrate an understanding of the design process",
+    "Analyze styles in typographic design, type selection and type specification in relation to new computer technology and the internet",
+    "Demonstrate an understanding of the range of business practices currently used by artists and designers in the visual communications industry"
+   ]
+  },
+  {
+   "key": "328ee2e3-3914-11f1-9983-e7d6b713112d",
+   "title": "Film/TV: Production",
+   "control_number": "07090",
+   "award": null,
+   "award_type": "Associate in Arts (A.A.) Degree",
+   "department": "F/TV - Film and TV Prod.",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 90.0,
+   "units_max": 90.0,
+   "published": "2026-05-12",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/328ee2e3-3914-11f1-9983-e7d6b713112d?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=30",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "AA_Film/TV: Production",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Develop pre-production skills including screenwriting, location scouting, scheduling and budgeting",
+      "Apply dramatic skills to cast, evaluate and direct talent",
+      "Utilize narrative techniques and visual storytelling to communicate",
+      "Operate a film camera, sound and lighting equipment in a remote or studio shoot",
+      "Use and apply principles of editing and post-production techniques",
+      "Develop a distribution plan for a film or video",
+      "Identify film and television’s greater role in the current global media context"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Develop pre-production skills including screenwriting, location scouting, scheduling and budgeting",
+    "Apply dramatic skills to cast, evaluate and direct talent",
+    "Utilize narrative techniques and visual storytelling to communicate",
+    "Operate a film camera, sound and lighting equipment in a remote or studio shoot",
+    "Use and apply principles of editing and post-production techniques",
+    "Develop a distribution plan for a film or video",
+    "Identify film and television’s greater role in the current global media context"
+   ]
+  },
+  {
+   "key": "aa9f1e23-3104-11f0-a264-754696cb8ad7",
+   "title": "Environmental Resource Management and Pollution Prevention",
+   "control_number": "07099",
+   "award": null,
+   "award_type": "Associate in Arts (A.A.) Degree",
+   "department": "E S - Environmental Studies",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 90.0,
+   "units_max": 90.0,
+   "published": "2025-05-14",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/aa9f1e23-3104-11f0-a264-754696cb8ad7?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "AA_Environmental Resource Management and Pollution Prevention",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Identify both fundamental and advanced environmental management/pollution prevention issues and apply sustainable solutions",
+      "Understand and appreciate the broader context of their work in terms of achieving a sustainable society"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Identify both fundamental and advanced environmental management/pollution prevention issues and apply sustainable solutions",
+    "Understand and appreciate the broader context of their work in terms of achieving a sustainable society"
+   ]
+  },
+  {
+   "key": "b623ced0-31ca-11f0-83ca-c370832f6af1",
+   "title": "Energy Management and Building Science",
+   "control_number": "10137",
+   "award": null,
+   "award_type": "Associate in Science (A.S.) Degree",
+   "department": "E S - Environmental Studies",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 90.0,
+   "units_max": 90.0,
+   "published": "2025-05-15",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/b623ced0-31ca-11f0-83ca-c370832f6af1?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "AS_Energy Management and Building Science",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Investigate and analyze energy use and its relationship to non-renewable energy extraction, production, distribution, consumption and greenhouse gas emissions",
+      "Apply an understanding of energy management and building science principles, techniques and strategies, the laws of thermodynamics and the sustainable use of resources supporting the built environment",
+      "Demonstrate knowledge of the above objectives and strategically conceptualize and implement efficient and sustainable energy management policies, procedures and systems in residential and commercial buildings",
+      "Engage with key stakeholders in energy management and building science occupations including the public, government agencies, public industry, manufacturing and non profits to enhance, improve and advocate for global, cultural, social and environmental he"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Investigate and analyze energy use and its relationship to non-renewable energy extraction, production, distribution, consumption and greenhouse gas emissions",
+    "Apply an understanding of energy management and building science principles, techniques and strategies, the laws of thermodynamics and the sustainable use of resources supporting the built environment",
+    "Demonstrate knowledge of the above objectives and strategically conceptualize and implement efficient and sustainable energy management policies, procedures and systems in residential and commercial buildings",
+    "Engage with key stakeholders in energy management and building science occupations including the public, government agencies, public industry, manufacturing and non profits to enhance, improve and advocate for global, cultural, social and environmental he"
+   ]
+  },
+  {
+   "key": "694aade9-3103-11f0-a264-49710c138d4c",
+   "title": "Cybersecurity",
+   "control_number": "16975",
+   "award": null,
+   "award_type": "Associate in Arts (A.A.) Degree",
+   "department": "CIS - Computer Sci and Info Systems",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 90.0,
+   "units_max": 90.0,
+   "published": "2025-06-17",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/694aade9-3103-11f0-a264-49710c138d4c?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=20",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "AA_Cybersecurity",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Describe network components, protocols, architectures and the application of current communication and networking technologies",
+      "Define properties of all modern network types",
+      "Determine, at a more advanced level, how to detect and stop security breaches in network and application layer",
+      "Help organizations increase awareness of security policies and procedures"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Describe network components, protocols, architectures and the application of current communication and networking technologies",
+    "Define properties of all modern network types",
+    "Determine, at a more advanced level, how to detect and stop security breaches in network and application layer",
+    "Help organizations increase awareness of security policies and procedures"
+   ]
+  },
+  {
+   "key": "e1e6c02b-c736-11ec-8e2b-3f9db6b6691a",
+   "title": "Environmental Resource Management and Pollution Prevention",
+   "control_number": "19521",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "E S - Environmental Studies",
+   "start_term": "Fall 2022",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 20.0,
+   "units_max": 20.0,
+   "published": "2025-05-01",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/e1e6c02b-c736-11ec-8e2b-3f9db6b6691a?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Environmental Resource Management and Pollution Prevention",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Identify fundamental environmental management/pollution prevention issues and apply sustainable solutions"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Identify fundamental environmental management/pollution prevention issues and apply sustainable solutions"
+   ]
+  },
+  {
+   "key": "42892b96-31b6-11f0-83ca-5fccccb1da5e",
+   "title": "Energy Management and Building Science",
+   "control_number": "19531",
+   "award": null,
+   "award_type": "Certificate of Achievement-Advanced (COA-A)",
+   "department": "E S - Environmental Studies",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 38.0,
+   "units_max": 38.0,
+   "published": "2025-05-15",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/42892b96-31b6-11f0-83ca-5fccccb1da5e?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COAA_Energy Management and Building Science",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Investigate and analyze energy use and its relationship to non-renewable energy extraction, production, distribution, consumption and greenhouse gas emissions",
+      "Apply an understanding of energy management and building science principles, techniques and strategies, the laws of thermodynamics and the sustainable use of resources supporting the built environment",
+      "Demonstrate knowledge of the above objectives and strategically conceptualize and implement efficient and sustainable energy management policies, procedures and systems in residential and commercial buildings"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Investigate and analyze energy use and its relationship to non-renewable energy extraction, production, distribution, consumption and greenhouse gas emissions",
+    "Apply an understanding of energy management and building science principles, techniques and strategies, the laws of thermodynamics and the sustainable use of resources supporting the built environment",
+    "Demonstrate knowledge of the above objectives and strategically conceptualize and implement efficient and sustainable energy management policies, procedures and systems in residential and commercial buildings"
+   ]
+  },
+  {
+   "key": "1cdcd5fa-2f48-11ef-81e7-0556306ec1cf",
+   "title": "Energy Management and Building Science",
+   "control_number": "19532",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "E S - Environmental Studies",
+   "start_term": "Fall 2024",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 19.0,
+   "units_max": 19.0,
+   "published": "2024-06-20",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/1cdcd5fa-2f48-11ef-81e7-0556306ec1cf?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Energy Management and Building Science",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Investigate and analyze energy use and its relationship to non-renewable energy extraction, production, distribution, consumption and greenhouse gas emissions",
+      "Apply an understanding of energy management and building science principles, techniques and strategies, the laws of thermodynamics and the sustainable use of resources supporting the built environment"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Investigate and analyze energy use and its relationship to non-renewable energy extraction, production, distribution, consumption and greenhouse gas emissions",
+    "Apply an understanding of energy management and building science principles, techniques and strategies, the laws of thermodynamics and the sustainable use of resources supporting the built environment"
+   ]
+  },
+  {
+   "key": "0eb3071b-4bb6-11f0-bbbc-d18437912555",
+   "title": "Database Development Practitioner",
+   "control_number": "19846",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "CIS - Computer Sci and Info Systems",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 26.0,
+   "units_max": 26.5,
+   "published": "2025-06-17",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/0eb3071b-4bb6-11f0-bbbc-d18437912555?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=20",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Database Development Practitioner",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Prepare and review a database design that includes logical and system representations",
+      "Design, code and debug SQL and PL/SQL programs",
+      "Apply performance tuning techniques to large-scale database applications",
+      "Create, design and debug intermediate level programs with basic C programming language",
+      "Create a database that is optimized to meet defined technical requirements"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Prepare and review a database design that includes logical and system representations",
+    "Design, code and debug SQL and PL/SQL programs",
+    "Apply performance tuning techniques to large-scale database applications",
+    "Create, design and debug intermediate level programs with basic C programming language",
+    "Create a database that is optimized to meet defined technical requirements"
+   ]
+  },
+  {
+   "key": "05a870bf-3914-11f1-9983-996a0ef0a331",
+   "title": "Film/TV: Production",
+   "control_number": "23067",
+   "award": null,
+   "award_type": "Certificate of Achievement-Advanced (COA-A)",
+   "department": "F/TV - Film and TV Prod.",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 44.0,
+   "units_max": 44.5,
+   "published": "2026-05-12",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/05a870bf-3914-11f1-9983-996a0ef0a331?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=30",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COAA_Film/TV: Production",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Develop pre-production skills including screenwriting, location scouting, scheduling and budgeting",
+      "Apply dramatic skills to cast, evaluate and direct talent",
+      "Utilize narrative techniques and visual storytelling to communicate",
+      "Operate a film camera, sound and lighting equipment in a remote or studio shoot",
+      "Use and apply principles of editing and post-production techniques",
+      "Develop a distribution plan for a film or video",
+      "Identify film and television’s greater role in the current global media context"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Develop pre-production skills including screenwriting, location scouting, scheduling and budgeting",
+    "Apply dramatic skills to cast, evaluate and direct talent",
+    "Utilize narrative techniques and visual storytelling to communicate",
+    "Operate a film camera, sound and lighting equipment in a remote or studio shoot",
+    "Use and apply principles of editing and post-production techniques",
+    "Develop a distribution plan for a film or video",
+    "Identify film and television’s greater role in the current global media context"
+   ]
+  },
+  {
+   "key": "bb0cfe72-4bb5-11f0-bbbc-85394439b2ca",
+   "title": "Cybersecurity",
+   "control_number": "23073",
+   "award": null,
+   "award_type": "Certificate of Achievement-Advanced (COA-A)",
+   "department": "CIS - Computer Sci and Info Systems",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 32.0,
+   "units_max": 32.0,
+   "published": "2025-06-17",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/bb0cfe72-4bb5-11f0-bbbc-85394439b2ca?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=20",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COAA_Cybersecurity",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Describe network components, protocols, architectures and the application of current communication and networking technologies",
+      "Define properties of all modern network types",
+      "Detect and stop security breaches in network and application layers",
+      "Help organizations increase awareness of security policies and procedures"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Describe network components, protocols, architectures and the application of current communication and networking technologies",
+    "Define properties of all modern network types",
+    "Detect and stop security breaches in network and application layers",
+    "Help organizations increase awareness of security policies and procedures"
+   ]
+  },
+  {
+   "key": "e439a9a1-2da6-11ef-aa07-e1dfb140f1bb",
+   "title": "Graphic Design",
+   "control_number": "23090",
+   "award": null,
+   "award_type": "Certificate of Achievement-Advanced (COA-A)",
+   "department": "ARTS - Visual Arts and Design",
+   "start_term": "Fall 2024",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 50.0,
+   "units_max": 50.0,
+   "published": "2024-06-18",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/e439a9a1-2da6-11ef-aa07-e1dfb140f1bb?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=28",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COAA_Graphic Design",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Demonstrate awareness of the computer as an effective and important mode of visual communication used by artists and designers today",
+      "Demonstrate the creative potential of art and design software",
+      "Analyze and interpret the elements and principles of graphic design as applied to the practice of visual communication and current graphic production techniques",
+      "Demonstrate an understanding of the design process",
+      "Analyze styles in typographic design, type selection and type specification in relation to new computer technology and the internet",
+      "Demonstrate an understanding of the range of business practices currently used by artists and designers in the visual communications industry"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Demonstrate awareness of the computer as an effective and important mode of visual communication used by artists and designers today",
+    "Demonstrate the creative potential of art and design software",
+    "Analyze and interpret the elements and principles of graphic design as applied to the practice of visual communication and current graphic production techniques",
+    "Demonstrate an understanding of the design process",
+    "Analyze styles in typographic design, type selection and type specification in relation to new computer technology and the internet",
+    "Demonstrate an understanding of the range of business practices currently used by artists and designers in the visual communications industry"
+   ]
+  },
+  {
+   "key": "d0298df8-2da6-11ef-aa07-7326fbb136e9",
+   "title": "Graphic Design",
+   "control_number": "30931",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "ARTS - Visual Arts and Design",
+   "start_term": "Fall 2024",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 23.0,
+   "units_max": 23.0,
+   "published": "2024-06-18",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/d0298df8-2da6-11ef-aa07-7326fbb136e9?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=28",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Graphic Design",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Demonstrate awareness of the computer as an effective and important mode of visual communication used by artists and designers today",
+      "Demonstrate the creative potential of art and design software",
+      "Analyze and interpret the elements and principles of graphic design as applied to the practice of visual communication and current graphic production techniques",
+      "Demonstrate an understanding of the design process",
+      "Analyze styles in typographic design, type selection and type specification in relation to new computer technology and the internet",
+      "Demonstrate an understanding of the range of business practices currently used by artists and designers in the visual communications industry"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Demonstrate awareness of the computer as an effective and important mode of visual communication used by artists and designers today",
+    "Demonstrate the creative potential of art and design software",
+    "Analyze and interpret the elements and principles of graphic design as applied to the practice of visual communication and current graphic production techniques",
+    "Demonstrate an understanding of the design process",
+    "Analyze styles in typographic design, type selection and type specification in relation to new computer technology and the internet",
+    "Demonstrate an understanding of the range of business practices currently used by artists and designers in the visual communications industry"
+   ]
+  },
+  {
+   "key": "7f140f31-4bb5-11f0-bbbc-ff776539beda",
+   "title": "Cybersecurity",
+   "control_number": "30944",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "CIS - Computer Sci and Info Systems",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 23.0,
+   "units_max": 23.0,
+   "published": "2025-06-17",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/7f140f31-4bb5-11f0-bbbc-ff776539beda?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=20",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Cybersecurity",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Describe network components, protocols, architectures and the application of current communication and networking technologies",
+      "Define properties of all modern network types",
+      "Detect and stop security breaches in network and application layers",
+      "Help organizations increase awareness of security policies and procedures"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Describe network components, protocols, architectures and the application of current communication and networking technologies",
+    "Define properties of all modern network types",
+    "Detect and stop security breaches in network and application layers",
+    "Help organizations increase awareness of security policies and procedures"
+   ]
+  },
+  {
+   "key": "d125069c-3104-11f0-a264-e78977a0b416",
+   "title": "Film/TV: Production",
+   "control_number": "31504",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "F/TV - Film and TV Prod.",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 24.0,
+   "units_max": 24.0,
+   "published": "2025-05-14",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/d125069c-3104-11f0-a264-e78977a0b416?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=30",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Film/TV: Production",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Develop pre-production skills including screenwriting, location scouting, scheduling and budgeting",
+      "Utilize narrative techniques and visual storytelling to communicate a message",
+      "Operate a film/video camera, sound and lighting equipment on a remote or studio shoot",
+      "Use and apply principles of editing and post-production techniques",
+      "Identify film and television’s greater role in the current global media context"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Develop pre-production skills including screenwriting, location scouting, scheduling and budgeting",
+    "Utilize narrative techniques and visual storytelling to communicate a message",
+    "Operate a film/video camera, sound and lighting equipment on a remote or studio shoot",
+    "Use and apply principles of editing and post-production techniques",
+    "Identify film and television’s greater role in the current global media context"
+   ]
+  },
+  {
+   "key": "f5daef4f-c736-11ec-8e2b-91238d9e7525",
+   "title": "Environmental Resource Management and Pollution Prevention",
+   "control_number": "35730",
+   "award": null,
+   "award_type": "Certificate of Achievement-Advanced (COA-A)",
+   "department": "E S - Environmental Studies",
+   "start_term": "Fall 2022",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 32.0,
+   "units_max": 32.0,
+   "published": "2025-05-01",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/f5daef4f-c736-11ec-8e2b-91238d9e7525?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COAA_Environmental Resource Management and Pollution Prevention",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Identify both fundamental and advanced environmental management/pollution prevention issues and apply sustainable solutions"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Identify both fundamental and advanced environmental management/pollution prevention issues and apply sustainable solutions"
+   ]
+  },
+  {
+   "key": "282f8217-3280-11f0-a793-43e3f7c8b7bc",
+   "title": "Facility and Sustainable Building Management",
+   "control_number": "35922",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "E S - Environmental Studies",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 25.0,
+   "units_max": 25.0,
+   "published": "2025-05-16",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/282f8217-3280-11f0-a793-43e3f7c8b7bc?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Facility and Sustainable Building Management",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Assess the roles and responsibilities of Facility Managers and understand the technical and business skills required in the Facility Management profession"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Assess the roles and responsibilities of Facility Managers and understand the technical and business skills required in the Facility Management profession"
+   ]
+  },
+  {
+   "key": "368edbc4-3280-11f0-a793-ef391baf0462",
+   "title": "Facility and Sustainable Building Management",
+   "control_number": "35923",
+   "award": null,
+   "award_type": "Certificate of Achievement-Advanced (COA-A)",
+   "department": "E S - Environmental Studies",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 40.0,
+   "units_max": 40.0,
+   "published": "2025-05-16",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/368edbc4-3280-11f0-a793-ef391baf0462?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COAA_Facility and Sustainable Building Management",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Assess the roles and responsibilities of Facility Managers and understand the technical and business skills required in the Facility Management profession",
+      "Analyze and understand the basics of building management and energy efficiency systems"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Assess the roles and responsibilities of Facility Managers and understand the technical and business skills required in the Facility Management profession",
+    "Analyze and understand the basics of building management and energy efficiency systems"
+   ]
+  },
+  {
+   "key": "6f8e528a-31c2-11f0-bd96-1f356f5ed7cc",
+   "title": "Facility and Sustainable Building Management",
+   "control_number": "35924",
+   "award": null,
+   "award_type": "Associate in Science (A.S.) Degree",
+   "department": "E S - Environmental Studies",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 90.0,
+   "units_max": 90.0,
+   "published": "2025-05-15",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/6f8e528a-31c2-11f0-bd96-1f356f5ed7cc?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=11",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "AS_Facility and Sustainable Building Management",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Assess the roles and responsibilities of Facility Managers and understand the technical and business skills required in the Facility Management profession",
+      "Analyze and understand the basics of building automation and sustainable building systems",
+      "Understand the cross-functional nature of the successful facility manager and be able to identify internal and external stakeholders",
+      "Demonstrate the ability to track internal and external customer relationships in facility management"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Assess the roles and responsibilities of Facility Managers and understand the technical and business skills required in the Facility Management profession",
+    "Analyze and understand the basics of building automation and sustainable building systems",
+    "Understand the cross-functional nature of the successful facility manager and be able to identify internal and external stakeholders",
+    "Demonstrate the ability to track internal and external customer relationships in facility management"
+   ]
+  },
+  {
+   "key": "b756d26d-390b-11f1-9983-2dca36e28c3c",
+   "title": "Database Development Practitioner",
+   "control_number": "39307",
+   "award": null,
+   "award_type": "Certificate of Achievement-Advanced (COA-A)",
+   "department": "CIS - Computer Sci and Info Systems",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 44.0,
+   "units_max": 44.5,
+   "published": "2026-04-15",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/b756d26d-390b-11f1-9983-2dca36e28c3c?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=20",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COAA_Database Development Practitioner",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Demonstrate requirement analysis, design and coding skills in languages commonly used in data management with large scale databases",
+      "Apply skills for business analysis to convert data into information in real time, allowing business owners to make effective just-in-time decisions"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Demonstrate requirement analysis, design and coding skills in languages commonly used in data management with large scale databases",
+    "Apply skills for business analysis to convert data into information in real time, allowing business owners to make effective just-in-time decisions"
+   ]
+  },
+  {
+   "key": "ca705a06-390b-11f1-9983-7f4dc3eaaec7",
+   "title": "Database Development Practitioner",
+   "control_number": "39308",
+   "award": null,
+   "award_type": "Associate in Arts (A.A.) Degree",
+   "department": "CIS - Computer Sci and Info Systems",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 90.0,
+   "units_max": 90.0,
+   "published": "2026-04-15",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/ca705a06-390b-11f1-9983-7f4dc3eaaec7?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=20",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "AA_Database Development Practitioner",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Demonstrate requirement analysis, design and coding skills in languages commonly used in data management with large scale databases",
+      "Apply skills for business analysis to convert data into information in real time, allowing business owners to make effective just-in-time decisions"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Demonstrate requirement analysis, design and coding skills in languages commonly used in data management with large scale databases",
+    "Apply skills for business analysis to convert data into information in real time, allowing business owners to make effective just-in-time decisions"
+   ]
+  },
+  {
+   "key": "b7538409-4e2b-11f1-a3ff-edd1ff41f2eb",
+   "title": "Photographic Retouching and Digital Post-Production",
+   "control_number": "41161",
+   "award": null,
+   "award_type": "Certificate of Completion",
+   "department": "PHTG - Photography",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 300.0,
+   "units_max": 300.0,
+   "published": "2026-05-12",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/b7538409-4e2b-11f1-a3ff-edd1ff41f2eb?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=32",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COCL_Photographic Retouching and Digital Post-Production",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Apply retouching and photographic compositing techniques in the creation of a portfolio of images",
+      "Create an online digital portfolio of images that showcase the students photographic editing abilities"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Apply retouching and photographic compositing techniques in the creation of a portfolio of images",
+    "Create an online digital portfolio of images that showcase the students photographic editing abilities"
+   ]
+  },
+  {
+   "key": "2727dedb-2da6-11ef-aa07-27def3d18414",
+   "title": "Additive Manufacturing Technology: 3D Design and Production",
+   "control_number": "42186",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "DMT - Design and Mfg. Tech.",
+   "start_term": "Fall 2024",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 21.0,
+   "units_max": 21.0,
+   "published": "2026-03-27",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/2727dedb-2da6-11ef-aa07-27def3d18414?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=8",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Additive Manufacturing Technology: 3D Design and Production",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Apply knowledge of additive manufacturing (AM)/3D printing to analyze, compare, and utilize multiple 3D printing processes and materials to design, prototype, and fabricate components and products for industry",
+      "Analyze AM/3D printing design and production considerations to evaluate and determine the optimal processes and materials to meet industry standards and client specifications",
+      "Demonstrate the skills required for each of the different roles within an AM product development and production facility: CAD designer, AM technician, applications engineer, and quality control",
+      "Produce prototypes and components for fabrication utilizing Design for Additive Manufacturing (DfAM) concepts based on current industry standards and practices"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Apply knowledge of additive manufacturing (AM)/3D printing to analyze, compare, and utilize multiple 3D printing processes and materials to design, prototype, and fabricate components and products for industry",
+    "Analyze AM/3D printing design and production considerations to evaluate and determine the optimal processes and materials to meet industry standards and client specifications",
+    "Demonstrate the skills required for each of the different roles within an AM product development and production facility: CAD designer, AM technician, applications engineer, and quality control",
+    "Produce prototypes and components for fabrication utilizing Design for Additive Manufacturing (DfAM) concepts based on current industry standards and practices"
+   ]
+  },
+  {
+   "key": "c841bcd1-8293-11f0-a310-654d1960a915",
+   "title": "Illustration",
+   "control_number": "45561",
+   "award": null,
+   "award_type": "Certificate of Achievement-Advanced (COA-A)",
+   "department": "ARTS - Visual Arts and Design",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 51.0,
+   "units_max": 52.0,
+   "published": "2025-08-26",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/c841bcd1-8293-11f0-a310-654d1960a915?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=28",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COAA_Illustration",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Demonstrate proficiency in both traditional analog techniques and digital illustration tools, mastering a diverse range of media, including drawing, painting, printmaking and digital software such as Adobe Photoshop, Illustrator and other emerging digital tools",
+      "Exhibit a strong foundation in artistic expression and visual storytelling, leveraging their understanding of composition, color theory and narrative development to create engaging and impactful illustrations across various genres and media",
+      "Demonstrate the ability to seamlessly integrate analog and digital media, utilizing traditional techniques alongside digital enhancements to push the boundaries of creativity and explore innovative approaches to illustration",
+      "Demonstrate adaptability and innovation in their artistic practice, embracing emerging technologies and experimenting with new tools and techniques to continuously evolve and expand their creative repertoire",
+      "Employ critical thinking and problem-solving skills to conceptualize, plan and execute illustration projects, analyzing visual challenges and developing creative solutions that effectively communicate concepts, emotions and narratives",
+      "Exhibit professionalism and collaboration in their interactions with clients, colleagues and collaborators, effectively communicating ideas, receiving and incorporating feedback, and meeting project deadlines and requirements",
+      "Develop a professional portfolio showcasing their illustration projects, demonstrating their technical skills, creativity and versatility as visual storytellers, and effectively presenting their work to potential clients, employers and artistic communities",
+      "Demonstrate awareness of ethical considerations and cultural perspectives in illustration, respecting diverse viewpoints, representing characters and narratives authentically and sensitively, and adhering to industry standards and best practices"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in both traditional analog techniques and digital illustration tools, mastering a diverse range of media, including drawing, painting, printmaking and digital software such as Adobe Photoshop, Illustrator and other emerging digital tools",
+    "Exhibit a strong foundation in artistic expression and visual storytelling, leveraging their understanding of composition, color theory and narrative development to create engaging and impactful illustrations across various genres and media",
+    "Demonstrate the ability to seamlessly integrate analog and digital media, utilizing traditional techniques alongside digital enhancements to push the boundaries of creativity and explore innovative approaches to illustration",
+    "Demonstrate adaptability and innovation in their artistic practice, embracing emerging technologies and experimenting with new tools and techniques to continuously evolve and expand their creative repertoire",
+    "Employ critical thinking and problem-solving skills to conceptualize, plan and execute illustration projects, analyzing visual challenges and developing creative solutions that effectively communicate concepts, emotions and narratives",
+    "Exhibit professionalism and collaboration in their interactions with clients, colleagues and collaborators, effectively communicating ideas, receiving and incorporating feedback, and meeting project deadlines and requirements",
+    "Develop a professional portfolio showcasing their illustration projects, demonstrating their technical skills, creativity and versatility as visual storytellers, and effectively presenting their work to potential clients, employers and artistic communities",
+    "Demonstrate awareness of ethical considerations and cultural perspectives in illustration, respecting diverse viewpoints, representing characters and narratives authentically and sensitively, and adhering to industry standards and best practices"
+   ]
+  },
+  {
+   "key": "836ce2fa-8293-11f0-a310-21feefbbf868",
+   "title": "Illustration",
+   "control_number": "45564",
+   "award": null,
+   "award_type": "Associate in Arts (A.A.) Degree",
+   "department": "ARTS - Visual Arts and Design",
+   "start_term": "Fall 2025",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 90.0,
+   "units_max": 90.0,
+   "published": "2025-08-26",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/836ce2fa-8293-11f0-a310-21feefbbf868?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=28",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "AA_Illustration",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Demonstrate proficiency in both traditional analog techniques and digital illustration tools, mastering a diverse range of media, including drawing, painting, printmaking and digital software such as Adobe Photoshop, Illustrator and other emerging digital tools",
+      "Exhibit a strong foundation in artistic expression and visual storytelling, leveraging their understanding of composition, color theory and narrative development to create engaging and impactful illustrations across various genres and media",
+      "Demonstrate the ability to seamlessly integrate analog and digital media, utilizing traditional techniques alongside digital enhancements to push the boundaries of creativity and explore innovative approaches to illustration",
+      "Demonstrate adaptability and innovation in their artistic practice, embracing emerging technologies and experimenting with new tools and techniques to continuously evolve and expand their creative repertoire",
+      "Employ critical thinking and problem-solving skills to conceptualize, plan and execute illustration projects, analyzing visual challenges and developing creative solutions that effectively communicate concepts, emotions and narratives",
+      "Exhibit professionalism and collaboration in their interactions with clients, colleagues and collaborators, effectively communicating ideas, receiving and incorporating feedback, and meeting project deadlines and requirements",
+      "Develop a professional portfolio showcasing their illustration projects, demonstrating their technical skills, creativity and versatility as visual storytellers, and effectively presenting their work to potential clients, employers and artistic communities",
+      "Demonstrate awareness of ethical considerations and cultural perspectives in illustration, respecting diverse viewpoints, representing characters and narratives authentically and sensitively, and adhering to industry standards and best practices"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in both traditional analog techniques and digital illustration tools, mastering a diverse range of media, including drawing, painting, printmaking and digital software such as Adobe Photoshop, Illustrator and other emerging digital tools",
+    "Exhibit a strong foundation in artistic expression and visual storytelling, leveraging their understanding of composition, color theory and narrative development to create engaging and impactful illustrations across various genres and media",
+    "Demonstrate the ability to seamlessly integrate analog and digital media, utilizing traditional techniques alongside digital enhancements to push the boundaries of creativity and explore innovative approaches to illustration",
+    "Demonstrate adaptability and innovation in their artistic practice, embracing emerging technologies and experimenting with new tools and techniques to continuously evolve and expand their creative repertoire",
+    "Employ critical thinking and problem-solving skills to conceptualize, plan and execute illustration projects, analyzing visual challenges and developing creative solutions that effectively communicate concepts, emotions and narratives",
+    "Exhibit professionalism and collaboration in their interactions with clients, colleagues and collaborators, effectively communicating ideas, receiving and incorporating feedback, and meeting project deadlines and requirements",
+    "Develop a professional portfolio showcasing their illustration projects, demonstrating their technical skills, creativity and versatility as visual storytellers, and effectively presenting their work to potential clients, employers and artistic communities",
+    "Demonstrate awareness of ethical considerations and cultural perspectives in illustration, respecting diverse viewpoints, representing characters and narratives authentically and sensitively, and adhering to industry standards and best practices"
+   ]
+  },
+  {
+   "key": "372c3e0d-3445-11f1-ba17-e1c93d7da0e9",
+   "title": "Applied Mathematics",
+   "control_number": "46311",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "MATH - Mathematics",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 21.0,
+   "units_max": 23.0,
+   "published": "2026-07-21",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/372c3e0d-3445-11f1-ba17-e1c93d7da0e9?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=70",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Applied Mathematics",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Apply statistical and probabilistic methods to model and analyze real-world phenomena in science, engineering and technology",
+      "Solve first- and higher-order differential equations using analytical, numerical and qualitative techniques relevant to modeling dynamic systems",
+      "Analyze complex data sets using techniques from engineering statistics, including control charts, design of experiments and quality improvement tools",
+      "Integrate concepts from statistics and differential equations to formulate mathematical models and interpret their solutions in applied contexts",
+      "Design and complete a special project in applied mathematics that involves mathematical modeling, computational tools and critical evaluation of results",
+      "Communicate applied mathematical reasoning, findings and modeling outcomes effectively using appropriate terminology, notation and software tools"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Apply statistical and probabilistic methods to model and analyze real-world phenomena in science, engineering and technology",
+    "Solve first- and higher-order differential equations using analytical, numerical and qualitative techniques relevant to modeling dynamic systems",
+    "Analyze complex data sets using techniques from engineering statistics, including control charts, design of experiments and quality improvement tools",
+    "Integrate concepts from statistics and differential equations to formulate mathematical models and interpret their solutions in applied contexts",
+    "Design and complete a special project in applied mathematics that involves mathematical modeling, computational tools and critical evaluation of results",
+    "Communicate applied mathematical reasoning, findings and modeling outcomes effectively using appropriate terminology, notation and software tools"
+   ]
+  },
+  {
+   "key": "4a3103c7-3445-11f1-ba17-e1f75023744a",
+   "title": "Elementary Mathematics Education",
+   "control_number": "46312",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "MATH - Mathematics",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 20.0,
+   "units_max": 20.0,
+   "published": "2026-07-21",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/4a3103c7-3445-11f1-ba17-e1f75023744a?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=70",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Elementary Mathematics Education",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Display increasing confidence in their ability to use a range of speaking, listening and collaboration skills",
+      "Explain fundamental mathematical concepts—including number systems, operations, algebra, geometry and probability—in a way that supports conceptual understanding for elementary learners",
+      "Design and relate messages clearly for effective and appropriate oral communication",
+      "Apply problem-solving strategies and mathematical reasoning to real-world scenarios relevant to elementary education and everyday decision-making",
+      "Analyze, evaluate and respond competently to discourse by weighing research, examining evidence and using critical reasoning; use visual models, manipulatives and representations to support mathematical thinking and communication, particularly in the context of elementary math instruction",
+      "Demonstrate fluency with key topics from finite mathematics and liberal arts math, including logic, set theory, combinatorics and basic financial mathematics",
+      "Interpret and analyze data using basic statistical techniques relevant to classroom assessment and educational research",
+      "Communicate mathematical ideas clearly and accurately using appropriate language, notation and pedagogical techniques for diverse learners"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Display increasing confidence in their ability to use a range of speaking, listening and collaboration skills",
+    "Explain fundamental mathematical concepts—including number systems, operations, algebra, geometry and probability—in a way that supports conceptual understanding for elementary learners",
+    "Design and relate messages clearly for effective and appropriate oral communication",
+    "Apply problem-solving strategies and mathematical reasoning to real-world scenarios relevant to elementary education and everyday decision-making",
+    "Analyze, evaluate and respond competently to discourse by weighing research, examining evidence and using critical reasoning; use visual models, manipulatives and representations to support mathematical thinking and communication, particularly in the context of elementary math instruction",
+    "Demonstrate fluency with key topics from finite mathematics and liberal arts math, including logic, set theory, combinatorics and basic financial mathematics",
+    "Interpret and analyze data using basic statistical techniques relevant to classroom assessment and educational research",
+    "Communicate mathematical ideas clearly and accurately using appropriate language, notation and pedagogical techniques for diverse learners"
+   ]
+  },
+  {
+   "key": "595052f1-3445-11f1-ba17-a1fea56c87e4",
+   "title": "Mathematics for Business and Social Sciences",
+   "control_number": "46313",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "MATH - Mathematics",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 22.5,
+   "units_max": 24.5,
+   "published": "2026-07-27",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/595052f1-3445-11f1-ba17-a1fea56c87e4?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=70",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Mathematics for Business and Social Sciences",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Apply statistical techniques to analyze data and make informed decisions in business and social science contexts",
+      "Solve problems involving systems of equations, linear programming, matrices and logic as they relate to business and social sciences",
+      "Use concepts from business calculus—including marginal analysis, optimization and exponential growth/decay—to model and interpret real-world scenarios",
+      "Integrate quantitative methods from multiple disciplines to develop and interpret models relevant to finance, economics, management or social policy",
+      "Complete a capstone project involving a real-world application of mathematical tools to a business or social science problem, including data analysis and modeling",
+      "Communicate quantitative reasoning, findings and recommendations clearly in both oral and written formats for diverse audiences"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Apply statistical techniques to analyze data and make informed decisions in business and social science contexts",
+    "Solve problems involving systems of equations, linear programming, matrices and logic as they relate to business and social sciences",
+    "Use concepts from business calculus—including marginal analysis, optimization and exponential growth/decay—to model and interpret real-world scenarios",
+    "Integrate quantitative methods from multiple disciplines to develop and interpret models relevant to finance, economics, management or social policy",
+    "Complete a capstone project involving a real-world application of mathematical tools to a business or social science problem, including data analysis and modeling",
+    "Communicate quantitative reasoning, findings and recommendations clearly in both oral and written formats for diverse audiences"
+   ]
+  },
+  {
+   "key": "65f15b6d-3445-11f1-ba17-af1a65f6be58",
+   "title": "Pure Mathematics",
+   "control_number": "46314",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "MATH - Mathematics",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 21.0,
+   "units_max": 23.0,
+   "published": "2026-07-27",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/65f15b6d-3445-11f1-ba17-af1a65f6be58?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=70",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Pure Mathematics",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Analyze and solve mathematical problems using concepts and techniques from differential and integral calculus, sequences and series, and multivariable calculus",
+      "Apply the principles of linear algebra—including vector spaces, matrices, linear transformations and eigenvalues—to abstract and applied problems",
+      "Demonstrate proficiency in logic, proof techniques and set theory to construct and validate mathematical arguments in discrete structures",
+      "Construct rigorous mathematical proofs and justify conclusions using definitions, theorems and logical reasoning across various areas of pure mathematics",
+      "Synthesize mathematical ideas across multiple topics (e.g., calculus, algebra and discrete math) to explore open-ended problems or original investigations in a special project",
+      "Communicate mathematical reasoning and solutions clearly in both written and oral form, using appropriate notation and formal structure"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Analyze and solve mathematical problems using concepts and techniques from differential and integral calculus, sequences and series, and multivariable calculus",
+    "Apply the principles of linear algebra—including vector spaces, matrices, linear transformations and eigenvalues—to abstract and applied problems",
+    "Demonstrate proficiency in logic, proof techniques and set theory to construct and validate mathematical arguments in discrete structures",
+    "Construct rigorous mathematical proofs and justify conclusions using definitions, theorems and logical reasoning across various areas of pure mathematics",
+    "Synthesize mathematical ideas across multiple topics (e.g., calculus, algebra and discrete math) to explore open-ended problems or original investigations in a special project",
+    "Communicate mathematical reasoning and solutions clearly in both written and oral form, using appropriate notation and formal structure"
+   ]
+  },
+  {
+   "key": "82e3599b-5dd9-11f1-9607-113f0e4781da",
+   "title": "Leadership and Social Change",
+   "control_number": "46513",
+   "award": null,
+   "award_type": "Certificate of Achievement (COA)",
+   "department": "CETH - Comparative Ethnic Studies",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 18.0,
+   "units_max": 18.0,
+   "published": "2026-07-21",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/82e3599b-5dd9-11f1-9607-113f0e4781da?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=97",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "COA_Leadership and Social Change",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Analyze the social processes that foster inequality and disempowerment, and those that challenge inequality and lead to empowerment",
+      "Analyze the ways that social processes are amenable to transformation through strategic planning and constituent mobilization",
+      "Apply leadership skills, such as meeting facilitation, strategic planning, consensus-building and generating buy-in from stakeholders, with the aim of fostering social justice and empowerment"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Analyze the social processes that foster inequality and disempowerment, and those that challenge inequality and lead to empowerment",
+    "Analyze the ways that social processes are amenable to transformation through strategic planning and constituent mobilization",
+    "Apply leadership skills, such as meeting facilitation, strategic planning, consensus-building and generating buy-in from stakeholders, with the aim of fostering social justice and empowerment"
+   ]
+  },
+  {
+   "key": "a6899aaa-7ecc-11f1-af62-4bc6a2ff6abd",
+   "title": "Mathematics 2.0 for Transfer",
+   "control_number": "46684",
+   "award": null,
+   "award_type": "Associate in Science for Transfer (A.S.-T.) Degree",
+   "department": "MATH - Mathematics",
+   "start_term": "Fall 2026",
+   "end_term": null,
+   "status": "Approved",
+   "units_min": 90.0,
+   "units_max": 90.0,
+   "published": "2026-07-21",
+   "address": "https://api-prod.elumenapp.com/curriculum/api/programs/a6899aaa-7ecc-11f1-af62-4bc6a2ff6abd?tenant=deanza.elumenapp.com",
+   "page": "https://deanza.elumenapp.com/public/?orgEntityId=70",
+   "heading": "Learning Outcomes",
+   "sets": [
+    {
+     "name": "AST_Associate in Science in Mathematics 2.0 for Transfer",
+     "general_education": false,
+     "outside_standard": false,
+     "additional": false,
+     "retired": 0,
+     "outcomes": [
+      "Apply mathematical techniques and critical thinking to formulate, model and solve real-world and theoretical problems",
+      "Demonstrate the ability to analyze and apply symbolic, graphical, numerical, functional programming and written representations of mathematical ideas"
+     ]
+    }
+   ],
+   "outcomes": [
+    "Apply mathematical techniques and critical thinking to formulate, model and solve real-world and theoretical problems",
+    "Demonstrate the ability to analyze and apply symbolic, graphical, numerical, functional programming and written representations of mathematical ideas"
+   ]
+  }
+ ]
+}

@@ -146,7 +146,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate using basic terminology, interpret spatial patterns as inidicated on maps, graphs and charts, and utilize tabular and textual information as a means to produce basic maps.",
+    "Apply knowledge of the fundamentals of global and regional political, economic, social, and cultural systems to academic, professional and everyday endeavors.",
+    "Integrate fundamentals of physical and social sciences within a spatial network of human-environment interactions."
+   ],
    "careers": [
     "urban planning",
     "market research",
@@ -381,5 +385,52 @@
   "GEOG150",
   "GEOG155"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=143",
+   "heading": "Learning Outcomes",
+   "printed_title": "Geography, AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32364",
+   "printed_sets": [
+    "Geography, AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "4f346e8a-46e2-11e9-82d5-b5140d6ce9de"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate using basic terminology, interpret spatial patterns as inidicated on maps, graphs and charts, and utilize tabular and textual information as a means to produce basic maps.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply knowledge of the fundamentals of global and regional political, economic, social, and cultural systems to academic, professional and everyday endeavors.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate fundamentals of physical and social sciences within a spatial network of human-environment interactions.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

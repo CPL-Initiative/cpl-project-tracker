@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the concepts and skills of medical billing using industry-standard software; e.g., using TotalMD software.",
+    "Demonstrate effective workforce skills, including oral and written communication, and resume and interview preparation."
+   ],
    "careers": [
     "medical billing position"
    ]
@@ -187,5 +190,45 @@
   "VMED91",
   "WKPR500"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "heading": "Learning Outcomes",
+   "printed_title": "Medical Billing, CC",
+   "printed_award": "Non-Credit award requiring from 192 to fewer than 288 hours",
+   "printed_control_number": "24052",
+   "printed_sets": [
+    "Medical Billing, CC"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "4e00ffb3-5ef5-11ed-8bb5-057e51cdd6e4"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the concepts and skills of medical billing using industry-standard software; e.g., using TotalMD software.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate effective workforce skills, including oral and written communication, and resume and interview preparation.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

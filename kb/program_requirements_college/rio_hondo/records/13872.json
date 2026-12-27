@@ -135,7 +135,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate an understanding of concepts, theories, and techniques that are foundational to the practice of addiction treatment.",
+    "Students will demonstrate an understanding of assessment methods, treatment planning, and case management.",
+    "Students will demonstrate an understanding of recovery-oriented behavior in addiction treatment management.",
+    "Students will demonstrate an understanding of ethical practices in addiction treatment."
+   ],
    "careers": [
     "helping professions"
    ]
@@ -338,5 +343,56 @@
    "Catalog text is cut off at the PSYC C1000H course description."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "DRUG STUDIES",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "DRUG STUDIES – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate an understanding of concepts, theories, and techniques that are foundational to the practice of addiction treatment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate an understanding of assessment methods, treatment planning, and case management.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate an understanding of recovery-oriented behavior in addiction treatment management.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate an understanding of ethical practices in addiction treatment.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

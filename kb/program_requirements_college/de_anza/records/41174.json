@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate mathematical concepts, skills and numeracy",
+    "Demonstrate and apply a systematic and logical approach to solving arithmetic and geometric problems",
+    "Evaluate real-world situations and distinguish between and apply linear and quadratic function models",
+    "Evaluate real-world situations and distinguish between and apply exponential, logarithmic, rational and discrete function models appropriately",
+    "Analyze, interpret and communicate results of exponential, logarithmic and rational models in a logical manner from four points of view - visual, formula, numerical, and written"
+   ],
    "careers": []
   },
   "blocks": [
@@ -169,5 +175,63 @@
    "The program description says MATH 314 Intermediate Algebra satisfies the Mathematics proficiency requirement for the De Anza AA/AS degree. That is a proficiency, not a career or an outcome."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/math-basic-skills-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Math Basic Skills",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": "41174",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "math-basic-skills-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate mathematical concepts, skills and numeracy",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate and apply a systematic and logical approach to solving arithmetic and geometric problems",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate real-world situations and distinguish between and apply linear and quadratic function models",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate real-world situations and distinguish between and apply exponential, logarithmic, rational and discrete function models appropriately",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze, interpret and communicate results of exponential, logarithmic and rational models in a logical manner from four points of view - visual, formula, numerical, and written",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

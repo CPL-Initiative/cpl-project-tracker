@@ -130,7 +130,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge and practice of CIS systems and computer science.",
+    "Demonstrate knowledge of software applications."
+   ],
    "careers": [
     "information systems",
     "computer programming",
@@ -287,5 +290,45 @@
   "CMPR213",
   "PBLC110"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=98",
+   "heading": "Learning Outcomes",
+   "printed_title": "Computer Information Systems, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11902",
+   "printed_sets": [
+    "Computer Information Systems, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "3f4cb74c-473d-11e9-a36f-8bf8eb1bc2c0"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge and practice of CIS systems and computer science.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge of software applications.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -95,7 +95,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficient skills in basic writing, mathematics, reading and spelling used in high school courses, GED Preparation, and college courses."
+   ],
    "careers": []
   },
   "blocks": [
@@ -182,5 +184,38 @@
   },
   "staged_sha256": "05d75ca8411a9d483ccdc77f19305ccaf939b6adfdfea08c30391ed3b8a7c2a8",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=206",
+   "heading": "Learning Outcomes",
+   "printed_title": "Adult Basic Education, COM",
+   "printed_award": "Non-Credit award requiring from 192 to fewer than 288 hours",
+   "printed_control_number": "33421",
+   "printed_sets": [
+    "Adult Basic Education, COM"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "06002a10-469b-11e9-82d5-e72614fb7747"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficient skills in basic writing, mathematics, reading and spelling used in high school courses, GED Preparation, and college courses.",
+    "lines": [
+     2
+    ]
+   }
+  ]
  }
 }

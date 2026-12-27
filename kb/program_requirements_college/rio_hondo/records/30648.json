@@ -152,7 +152,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students will understand the foundations of Sociology as a discipline.",
+    "Students will have a broad understanding of society and social behavior.",
+    "Students will understand the importance of social and historical contexts.",
+    "Students will demonstrate basic social analysis skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -336,5 +341,56 @@
    "words": "Cal-GETC Pattern (units will vary) (https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22170: SUMMED FROM THE AREAS, no total is printed: Rio Hondo AA-T and AS-T pages print 'Cal-GETC Pattern (units will vary)' (Sociology AA-T 30648; college page read 43137946308); section 8 prints 1A, 1B, 1C, Area 2 and Area 6 'One course of 3 semester/4 quarter units', Areas 3 and 4 '6 semester/8 quarter units' and Area 5 '(7 semester/9 quarter units.)'; 3 + 3 + 3 + 3 + 6 + 6 + 7 + 3 = 34, the pattern's least (college page read 43139467468; Sam's count, Open Asks Sheet 180 card 4, extended in S639))"
   }
  ],
- "read_run": "38843465712"
+ "read_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "SOCIOLOGY",
+   "printed_award": "AA-T DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "SOCIOLOGY – AA-T DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will understand the foundations of Sociology as a discipline.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will have a broad understanding of society and social behavior.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will understand the importance of social and historical contexts.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate basic social analysis skills.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

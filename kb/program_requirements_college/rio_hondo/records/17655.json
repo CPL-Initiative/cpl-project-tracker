@@ -128,7 +128,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will (1) define and explain the basic terms and concepts in the field of Chicana/o/x Studies; (2) identify and analyze at minimum two contemporary issues affecting the Chicana/o/x/ Latinx community."
+   ],
    "careers": [
     "the arts",
     "education",
@@ -333,5 +335,35 @@
    "Catalog text is cut off at the end in the HUM 125H course description."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CHICANA/O/X STUDIES",
+   "printed_award": "AA DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CHICANA/O/X STUDIES – AA DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will (1) define and explain the basic terms and concepts in the field of Chicana/o/x Studies; (2) identify and analyze at minimum two contemporary issues affecting the Chicana/o/x/ Latinx community.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

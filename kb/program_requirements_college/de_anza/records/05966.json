@@ -144,7 +144,12 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate, through successful public performance, a synthesis of technique, memory, musicality and stage presence in both group and solo presentations",
+    "Demonstrate proficiency equivalent to national lower-division curriculum standards in music literacy for all historical periods, ear training and keyboard harmony",
+    "Distinguish musical cultures, historical periods, forms and composers from each other while demonstrating an understanding of the roles of music in human culture",
+    "Produce, notate and perform music using contemporary technologies"
+   ],
    "careers": [
     "musical entertainment industry"
    ],
@@ -598,5 +603,56 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/music-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Music",
+   "printed_award": "Associate in Arts (A.A.) Degree",
+   "printed_control_number": "05966",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "music-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate, through successful public performance, a synthesis of technique, memory, musicality and stage presence in both group and solo presentations",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency equivalent to national lower-division curriculum standards in music literacy for all historical periods, ear training and keyboard harmony",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Distinguish musical cultures, historical periods, forms and composers from each other while demonstrating an understanding of the roles of music in human culture",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Produce, notate and perform music using contemporary technologies",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

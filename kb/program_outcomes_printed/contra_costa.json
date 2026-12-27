@@ -1,0 +1,1305 @@
+{
+ "_readme": "The learning outcomes Contra Costa College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Contra Costa College",
+ "slug": "contra_costa",
+ "road": "catalog_page",
+ "source": "each record's own page, through https://api-prod.elumenapp.com",
+ "read_date": "2026-12-27",
+ "pages_not_read": [],
+ "counts": {
+  "programs": 56,
+  "with_outcomes": 55,
+  "with_control_number": 0,
+  "outcomes": 184
+ },
+ "programs": [
+  {
+   "key": "accounting-technician-fall-2022",
+   "title": "Accounting Technician",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/accounting-technician-fall-2022",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Accounting Technician-Certificate",
+    "Read, analyze, and create financial statements.",
+    "Produce reports and other written correspondence.",
+    "Understand business policies and procedures."
+   ],
+   "outcomes": [
+    "Read, analyze, and create financial statements.",
+    "Produce reports and other written correspondence.",
+    "Understand business policies and procedures."
+   ],
+   "page_sha256": "8adfcdca318d92a0e019182ae0d8700eeb3d7232d4125f4ddeeb39325923beed"
+  },
+  {
+   "key": "administration-of-justice-correctional-specialist-fall-2020",
+   "title": "Administration of Justice: Correctional Specialist",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-correctional-specialist-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "ADJUS: Correctional Specialist - Certificate",
+    "Effectively use oral and written communication skills as required by criminal justice professionals in a correctional setting.",
+    "Demonstrate an understanding of correctional policies and procedures, as well as terminology and organizational structures."
+   ],
+   "outcomes": [
+    "Effectively use oral and written communication skills as required by criminal justice professionals in a correctional setting.",
+    "Demonstrate an understanding of correctional policies and procedures, as well as terminology and organizational structures."
+   ],
+   "page_sha256": "3a8309e804beae610e122594f38d8713a1e09f6501e9ddefbcf8860213d63ce9"
+  },
+  {
+   "key": "administration-of-justice-police-records-and-services-technician-fall-2020",
+   "title": "Administration of Justice: Police Records and Services Technician",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-police-records-and-services-technician-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "ADJUS: Police Records and Services Tech - C.A.",
+    "Perform a variety of routine clerical, secretarial, and administrative work in support of law enforcement",
+    "activities.",
+    "Assist in the preparation of a variety of reports and records including accident reports, tow-in reports,",
+    "citation reports, offense reports, arrest/booking reports, reports of investigation, field interrogation",
+    "reports, alcohol reports, influence reports, vehicle impoundment form, traffic hazard report, and other",
+    "reports of a similar nature.",
+    "Provide a variety of police related information to the public and governmental agencies. Receive",
+    "incoming calls, determines nature and urgency of calls, and coordinates appropriate response.",
+    "Serve as a personal assistant to command staff and provides a variety of administrative assistance as",
+    "needed.",
+    "Compose a variety of correspondence, reports and other materials requiring independent judgment as",
+    "to content, accuracy and completeness."
+   ],
+   "outcomes": [
+    "Perform a variety of routine clerical, secretarial, and administrative work in support of law enforcement activities.",
+    "Assist in the preparation of a variety of reports and records including accident reports, tow-in reports, citation reports, offense reports, arrest/booking reports, reports of investigation, field interrogation reports, alcohol reports, influence reports, vehicle impoundment form, traffic hazard report, and other reports of a similar nature.",
+    "Provide a variety of police related information to the public and governmental agencies. Receive incoming calls, determines nature and urgency of calls, and coordinates appropriate response.",
+    "Serve as a personal assistant to command staff and provides a variety of administrative assistance as needed.",
+    "Compose a variety of correspondence, reports and other materials requiring independent judgment as to content, accuracy and completeness."
+   ],
+   "page_sha256": "57a1be2231f95aeb52f01221d9ef4d015a3e84bad6748f211e2dbef2177dd6d3"
+  },
+  {
+   "key": "african-american-studies-spring-2022",
+   "title": "African American Studies",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/african-american-studies-spring-2022",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "African American Studies",
+    "Successfully complete an exit exam that demonstrates competency in the core courses of the major courses in the degree program"
+   ],
+   "outcomes": [
+    "Successfully complete an exit exam that demonstrates competency in the core courses of the major courses in the degree program"
+   ],
+   "page_sha256": "2558ed594c6a3b9bf59b4dbbd1064f36face23402eb44556d3e57ec4615f7d43"
+  },
+  {
+   "key": "art-history-fall-2026",
+   "title": "Art History",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/art-history-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Art History AA-T",
+    "Demonstrate an understanding of the elements and principles used in the art form under study.",
+    "Demonstrate sensitivity to and creativity with the medium chosen.",
+    "Art - A.A. degree",
+    "Demonstrate an understanding of the elements and principles used in the art form under study",
+    "Demonstrate sensitivity to and creativity with the medium chosen."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of the elements and principles used in the art form under study.",
+    "Demonstrate sensitivity to and creativity with the medium chosen.",
+    "Demonstrate an understanding of the elements and principles used in the art form under study",
+    "Demonstrate sensitivity to and creativity with the medium chosen."
+   ],
+   "page_sha256": "42a8b845fe7c228d1f962cf6f2b7b7b3ce3b5664fa029357bbae2d0bae57e8fa"
+  },
+  {
+   "key": "automotive-collision-repair-technology-fall-2020",
+   "title": "Automotive Collision Repair Technology",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-technology-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Auto Collision Repair Tech - Certificate",
+    "Be prepared for entry-level positions in the automotive industry",
+    "Be prepared for industry certification exams - Automotive Service Excellence (ASE) and Inter-Industry Conference on Auto Collision Repair (ICAR)",
+    "Successfully complete the safety and pollution exams."
+   ],
+   "outcomes": [
+    "Be prepared for entry-level positions in the automotive industry",
+    "Be prepared for industry certification exams - Automotive Service Excellence (ASE) and Inter-Industry Conference on Auto Collision Repair (ICAR)",
+    "Successfully complete the safety and pollution exams."
+   ],
+   "page_sha256": "3419b0e391ed776d49adf1645fc6dc196b324657e588c57423bd6cf290a9657b"
+  },
+  {
+   "key": "automotive-collision-repair-technology-fall-2020v2",
+   "title": "Automotive Collision Repair Technology",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-technology-fall-2020v2",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Auto Collision Repair Tech - A.S. Degree",
+    "Be prepared for entry-level positions in the automotive industry",
+    "Be prepared for industry certification exams - Automotive Service Excellence (ASE) and Inter-Industry Conference on Auto Collision Repair (ICAR)",
+    "At least 70% of the students will meet the minimum standards in the Student Learning Outcome (SLO) assessments of the associated courses.",
+    "Successfully complete the safety and pollution exams."
+   ],
+   "outcomes": [
+    "Be prepared for entry-level positions in the automotive industry",
+    "Be prepared for industry certification exams - Automotive Service Excellence (ASE) and Inter-Industry Conference on Auto Collision Repair (ICAR)",
+    "At least 70% of the students will meet the minimum standards in the Student Learning Outcome (SLO) assessments of the associated courses.",
+    "Successfully complete the safety and pollution exams."
+   ],
+   "page_sha256": "ded3cdf111dda451ec952a60482291e479748fbb06f93e583a02433d69cdb06f"
+  },
+  {
+   "key": "automotive-hybrid-technician-spring-2022",
+   "title": "Automotive Hybrid Technician",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-hybrid-technician-spring-2022",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Automotive Hybrid Technician",
+    "Students earning a Certificate of Achievement as an Automotive Hybrid Technician will be prepared to successfully pass the Automotive Service Excellence (ASE) exam - L3 Hybrid Electric Vehicles"
+   ],
+   "outcomes": [
+    "Students earning a Certificate of Achievement as an Automotive Hybrid Technician will be prepared to successfully pass the Automotive Service Excellence (ASE) exam - L3 Hybrid Electric Vehicles"
+   ],
+   "page_sha256": "f727dd765a2e06f6bd2b686cb4890af513033dac464843864e5b4295b5919308"
+  },
+  {
+   "key": "automotive-service-technician-fall-2024",
+   "title": "Automotive Service Technician",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-service-technician-fall-2024",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Automotive Service Technician - Certificate",
+    "demonstrate competency in service and repair of automotive brake, suspension and steering systems.",
+    "demonstrate competency in service and repair of automotive engine, air conditioning and drive train systems.",
+    "demonstrate competency in diagnosing and repairing of automotive electrical and engine performance problems.",
+    "demonstrate competency in service, repair and diagnoses of hybrid electric vehicles."
+   ],
+   "outcomes": [
+    "demonstrate competency in service and repair of automotive brake, suspension and steering systems.",
+    "demonstrate competency in service and repair of automotive engine, air conditioning and drive train systems.",
+    "demonstrate competency in diagnosing and repairing of automotive electrical and engine performance problems.",
+    "demonstrate competency in service, repair and diagnoses of hybrid electric vehicles."
+   ],
+   "page_sha256": "6f4e85606261adfb2cd835155b5307bc2d7d11877fbb011e4842d95f38432aa4"
+  },
+  {
+   "key": "beginning-esl-fall-2020",
+   "title": "Beginning ESL",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/beginning-esl-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Beginning ESL - Competency",
+    "Demonstrate basic sentence writing skills.",
+    "Demonstrate beginning level reading skills.",
+    "Demonstrate beginning level oral communication skills.",
+    "Demonstrate readiness for high-beginning level ESL."
+   ],
+   "outcomes": [
+    "Demonstrate basic sentence writing skills.",
+    "Demonstrate beginning level reading skills.",
+    "Demonstrate beginning level oral communication skills.",
+    "Demonstrate readiness for high-beginning level ESL."
+   ],
+   "page_sha256": "5ffaaeb467eaede8f69a9e4ce8faf91f3f0e80f9758521e3e2c8ff5be98f8c52"
+  },
+  {
+   "key": "biological-manufacturing-technician-fall-2025",
+   "title": "Biological Manufacturing Technician",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biological-manufacturing-technician-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Biological Manufacturing Technician",
+    "Provide routine facility support, including preparation of solutions and media.",
+    "Students will demonstrate understanding of bioprocessing and purification methods.",
+    "Maintain a safe and productive work environment, including recognition of hazards and interpretation of technical documents.",
+    "Perform Mathematical manipulations, including accurate preparation solutions and dilutions.",
+    "Perform measurements, tests or assays and present data in an appropriate manner.",
+    "Comply with applicable Regulations and Standards, including good documentation and labeling."
+   ],
+   "outcomes": [
+    "Provide routine facility support, including preparation of solutions and media.",
+    "Students will demonstrate understanding of bioprocessing and purification methods.",
+    "Maintain a safe and productive work environment, including recognition of hazards and interpretation of technical documents.",
+    "Perform Mathematical manipulations, including accurate preparation solutions and dilutions.",
+    "Perform measurements, tests or assays and present data in an appropriate manner.",
+    "Comply with applicable Regulations and Standards, including good documentation and labeling."
+   ],
+   "page_sha256": "73ac8565674cd559811e6cb7adf7996d01ab1003465adf1b1ae9bf39f1b0664a"
+  },
+  {
+   "key": "biological-science-fall-2020",
+   "title": "Biological Science",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biological-science-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Biological Science - A.S. degree",
+    "Demonstrate an understanding of chemistry and physics as they relate to biological systems.",
+    "Students will demonstrate knowledge of organ systems, cells and DNA with an understanding of how they function in living organisms and contribute to the diversity of life.",
+    "Students who complete the program will be able to demonstrate how organismal function is maintained and controlled through diverse regulatory mechanisms."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of chemistry and physics as they relate to biological systems.",
+    "Students will demonstrate knowledge of organ systems, cells and DNA with an understanding of how they function in living organisms and contribute to the diversity of life.",
+    "Students who complete the program will be able to demonstrate how organismal function is maintained and controlled through diverse regulatory mechanisms."
+   ],
+   "page_sha256": "d51bb8c96d8d38109a36f44ea1ceb0803237fda252d3205ebc5e5c9e4e229b99"
+  },
+  {
+   "key": "biotechnology-assistant-fall-2025",
+   "title": "Biotechnology Assistant",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-assistant-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Biotechnology Assistant - Certificate",
+    "Make lab notebook entries correctly according to a Standard Operating Procedure (SOP).",
+    "Demonstrate ability to maintain a safe and productive work environment.",
+    "Perform mathematical manipulations such as: Determine the equation (in y=mx+b form) of a linear function from its graphs or construct, use, and interpret mathematical models, specifically linear functions of x, y, log x, log y, to represent and understand relationships in quantitative data.",
+    "Manage and communicate information by writing body paragraphs that are well organized and cohesive, and communicate effectively in writing.",
+    "Be able to communicate the alignment between their interests and abilities and employment in the biotechnology workforce."
+   ],
+   "outcomes": [
+    "Make lab notebook entries correctly according to a Standard Operating Procedure (SOP).",
+    "Demonstrate ability to maintain a safe and productive work environment.",
+    "Perform mathematical manipulations such as: Determine the equation (in y=mx+b form) of a linear function from its graphs or construct, use, and interpret mathematical models, specifically linear functions of x, y, log x, log y, to represent and understand relationships in quantitative data.",
+    "Manage and communicate information by writing body paragraphs that are well organized and cohesive, and communicate effectively in writing.",
+    "Be able to communicate the alignment between their interests and abilities and employment in the biotechnology workforce."
+   ],
+   "page_sha256": "67e51ed0bef5fa693ad304e767aa0e37c725359ac3e60cdf250ef58b90a43e24"
+  },
+  {
+   "key": "biotechnology-fall-2025",
+   "title": "Biotechnology",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Biotechnology - A.S. degree",
+    "Manage and communicate information related to core biological concepts of biotechnology including; molecular biology/genetic engineering, applications of biotechnology, central dogma, recombinant DNA, transgenic organisms, what is a protein, including continuous improvement and presentations.",
+    "Perform measurements, tests, and assays, and use mathematical manipulations for analysis and preparation.",
+    "Provide routine facility support, including preparation of solutions and media",
+    "Students will maintain a safe and productive work environment, including recognition of hazards and interpretation of technical documents"
+   ],
+   "outcomes": [
+    "Manage and communicate information related to core biological concepts of biotechnology including; molecular biology/genetic engineering, applications of biotechnology, central dogma, recombinant DNA, transgenic organisms, what is a protein, including continuous improvement and presentations.",
+    "Perform measurements, tests, and assays, and use mathematical manipulations for analysis and preparation.",
+    "Provide routine facility support, including preparation of solutions and media",
+    "Students will maintain a safe and productive work environment, including recognition of hazards and interpretation of technical documents"
+   ],
+   "page_sha256": "b2d81074a2e9c7681e31a7b64ec7e3e38a0d4df0da43b362da6b6f55b376f641"
+  },
+  {
+   "key": "biotechnology-technician-fall-2025",
+   "title": "Biotechnology Technician",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-technician-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Biotechnology Technician - Certificate",
+    "Comply with applicable Regulations and Standards, including good documentation and labeling",
+    "Perform Mathematical manipulations, including accurate preparation solutions and dilutions",
+    "Maintain a safe and productive work environment",
+    "Perform measurements, tests or assays and present data in an appropriate manner"
+   ],
+   "outcomes": [
+    "Comply with applicable Regulations and Standards, including good documentation and labeling",
+    "Perform Mathematical manipulations, including accurate preparation solutions and dilutions",
+    "Maintain a safe and productive work environment",
+    "Perform measurements, tests or assays and present data in an appropriate manner"
+   ],
+   "page_sha256": "9211301294bc2e8e053293770e3e9d1fbad1f10c4a8c6993f2509f13469c7218"
+  },
+  {
+   "key": "business-administration-fall-2026",
+   "title": "Business Administration",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Business Administration - A.S. Degree",
+    "Demonstrate an understanding of business-related terms/issues so that they can communicate",
+    "effectively in an organizational context.",
+    "Demonstrate an understanding of business situations after reviewing existing industry-related media or",
+    "case studies, and discern the bigger picture problem(s) existing in the business.",
+    "Determine, based on the context of business situations, the general legal principles that apply, and",
+    "discern whether a crime has or is being committed against a business.",
+    "Demonstrate, based on their studies and research, the functional framework(s) needed to behave",
+    "ethically in business relationships.",
+    "Conceptualize the four management functions universally accepted, and used in the management of",
+    "organizations.",
+    "Conceptualize in a business industry article or situation, the salient issue(s) crucial to business",
+    "effectiveness and problem resolution.",
+    "Analyze and identify the critical mistakes made by managers in the management of certain",
+    "organizations, and be able to prescribe a solution(s) that will help place the organization on the right",
+    "track."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context.",
+    "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business.",
+    "Determine, based on the context of business situations, the general legal principles that apply, and discern whether a crime has or is being committed against a business.",
+    "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships.",
+    "Conceptualize the four management functions universally accepted, and used in the management of organizations.",
+    "Conceptualize in a business industry article or situation, the salient issue(s) crucial to business effectiveness and problem resolution.",
+    "Analyze and identify the critical mistakes made by managers in the management of certain organizations, and be able to prescribe a solution(s) that will help place the organization on the right track."
+   ],
+   "page_sha256": "dd3a06d6c15e21d67417322e409e623a1ffeba10ade10370554a5170f65c95a4"
+  },
+  {
+   "key": "business-administration-fall-2026v2",
+   "title": "Business Administration",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026v2",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "page_sha256": "3ecb34288a157668a0aee11465fe2649d033f72db2b044bb2acb034c19430020"
+  },
+  {
+   "key": "business-office-technology-administrative-assistant-fall-2020",
+   "title": "Business Office Technology: Administrative Assistant",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "BOT: Administrative Assistant - Certificate",
+    "Students who complete the program will be able to identify the appropriate software application and",
+    "type, save, format, edit and print various business documents; type at 35 words per minute with no",
+    "more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary."
+   ],
+   "outcomes": [
+    "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents; type at 35 words per minute with no more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary."
+   ],
+   "page_sha256": "4bb399c2f6ceed89c3e4a6d44e73f98a048d9b7164ad4ed5ee7985a8c4858bbe"
+  },
+  {
+   "key": "business-office-technology-business-information-worker-fall-2020",
+   "title": "Business Office Technology: Business Information Worker",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-business-information-worker-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Business Information Worker - Certificate of Achievement",
+    "Show proficiency in desktop applications.",
+    "Proficiency in online resources",
+    "Proficiency in document and file management",
+    "Proficiency in customer relationship management"
+   ],
+   "outcomes": [
+    "Show proficiency in desktop applications.",
+    "Proficiency in online resources",
+    "Proficiency in document and file management",
+    "Proficiency in customer relationship management"
+   ],
+   "page_sha256": "ee9aab1e40eac6a8e01925068950c4d076a873414767fd49fd1bde02614b2379"
+  },
+  {
+   "key": "business-office-technology-general-office-fall-2020",
+   "title": "Business Office Technology: General Office",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-general-office-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "BOT: General Office",
+    "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents; type at 35 words per minute with no more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary."
+   ],
+   "outcomes": [
+    "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents; type at 35 words per minute with no more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary."
+   ],
+   "page_sha256": "8bb35bab96b5de23f2cc2d9a19915f1ce66bdb5c756a019edc7b76fbbb1de85d"
+  },
+  {
+   "key": "business-office-technology-general-office-fall-2020v2",
+   "title": "Business Office Technology: General Office",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-general-office-fall-2020v2",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "BOT: General Office - Certificate",
+    "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents; type at 35 words per minute with no more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary."
+   ],
+   "outcomes": [
+    "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents; type at 35 words per minute with no more than four errors; access information using the internet; prepare an oral presentation using appropriate media and technology; and interpret proofreading marks and identify appropriate business vocabulary."
+   ],
+   "page_sha256": "cbeef6ad7ea4973f2364c50114904fa22a8c3beee0c50ac765bd5fb3a952ce33"
+  },
+  {
+   "key": "chassis-level-i-technician-fall-2024",
+   "title": "Chassis Level I Technician",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/chassis-level-i-technician-fall-2024",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Chassis Level I Technician - Certificate",
+    "Students completing the Chassis Level I Technician's Certificate of Achievement will demonstrate competency in service and repair in automotive brakes, steering and suspension systems."
+   ],
+   "outcomes": [
+    "Students completing the Chassis Level I Technician's Certificate of Achievement will demonstrate competency in service and repair in automotive brakes, steering and suspension systems."
+   ],
+   "page_sha256": "9554a7540c70bbf753382081d8d9ec834b83dcbb9b672ab32ad7b00ab59920d7"
+  },
+  {
+   "key": "college-level-reading-and-writing-proficiency-summer-2021",
+   "title": "College Level Reading and Writing Proficiency",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/college-level-reading-and-writing-proficiency-summer-2021",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "College Level Reading and Writing Proficiency",
+    "Demonstrate knowledge of college-level reading and writing skills relevant to academic and professional success."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of college-level reading and writing skills relevant to academic and professional success."
+   ],
+   "page_sha256": "bb7f4a18041e558dfa1a85249cea9d48d4c4faf408c6d421c9390686f4cb9c64"
+  },
+  {
+   "key": "computer-user-support-specialist-spring-2021",
+   "title": "Computer User Support Specialist",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-user-support-specialist-spring-2021",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Computer User Support Specialist - Certificate of Achievement",
+    "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems."
+   ],
+   "outcomes": [
+    "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems."
+   ],
+   "page_sha256": "7077a07a2429156bfc6c4229baf8a86d3005f992f49ec08da67f34bab1b35bdc"
+  },
+  {
+   "key": "culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020v2",
+   "title": "Culinary Arts: Classical/Modern Food Preparation and Restaurant Training",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020v2",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Classic/Modern Food Preparation and Restaurant Training - Certificate",
+    "Students who complete the program will be attractive candidates for job openings and promotions in the culinary artsfield through the development of a strong personal work ethic and outstanding demonstration of acquired culinary skills."
+   ],
+   "outcomes": [
+    "Students who complete the program will be attractive candidates for job openings and promotions in the culinary artsfield through the development of a strong personal work ethic and outstanding demonstration of acquired culinary skills."
+   ],
+   "page_sha256": "0d25d87fda794595a579a79f60cb0318a288de3c0b599ad2db588f8f56a78e58"
+  },
+  {
+   "key": "early-childhood-education-associate-teacher-infant-and-toddler-fall-2026",
+   "title": "Early Childhood Education: Associate Teacher Infant and Toddler",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-infant-and-toddler-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "ECHD: Associate Teacher Infant and Toddler - Certificate of Achievement",
+    "Apply knowledge of developmental theories to design a play-based curriculum which supports children using developmental, inclusive and anti-bias principles.",
+    "Apply knowledge of development from conception to three years of age to provide responsive, relationship-based based care for infants and toddlers.",
+    "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity",
+    "Successfully gain employment in the field",
+    "ECHD: Assoc. Teacher-Preschool",
+    "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity",
+    "Successfully gain employment in the field"
+   ],
+   "outcomes": [
+    "Apply knowledge of developmental theories to design a play-based curriculum which supports children using developmental, inclusive and anti-bias principles.",
+    "Apply knowledge of development from conception to three years of age to provide responsive, relationship-based based care for infants and toddlers.",
+    "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity",
+    "Successfully gain employment in the field",
+    "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity",
+    "Successfully gain employment in the field"
+   ],
+   "page_sha256": "00df361d0eaef71e953d44843aa8b363609f9f050eb0e62d14cde3b8f845d3ba"
+  },
+  {
+   "key": "early-childhood-education-montessori-education-preschool-teacher-fall-2020",
+   "title": "Early Childhood Education: Montessori Education Preschool Teacher",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-preschool-teacher-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "ECHD: Montessori Education Preschool Teacher",
+    "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity.",
+    "Successfully gain employment in the field."
+   ],
+   "outcomes": [
+    "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity.",
+    "Successfully gain employment in the field."
+   ],
+   "page_sha256": "b81a560b6c6e9a413468acf66431ec06754e9cb537aaf6cf13579d1eba74c053"
+  },
+  {
+   "key": "early-childhood-education-montessori-education-preschool-teacher-fall-2020v2",
+   "title": "Early Childhood Education: Montessori Education Preschool Teacher",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-preschool-teacher-fall-2020v2",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "ECHD: Montessori Education Preschool Teacher",
+    "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity",
+    "Successfully gain employment in the field"
+   ],
+   "outcomes": [
+    "Accomplish an understanding of techniques, strategies and practices that support the child within the context of family and community while being sensitive to cultural diversity",
+    "Successfully gain employment in the field"
+   ],
+   "page_sha256": "727f139a5ed1b3bf41299c11b87c87d2b841e306aebf18286652a4c51b6d9318"
+  },
+  {
+   "key": "emed-paramedic-studies-spring-2021",
+   "title": "EMED: Paramedic Studies",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/emed-paramedic-studies-spring-2021",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "EMED: Paramedic Studies - Certificate",
+    "Demonstrate competency in the paramedic medical cognitive domain sufficient to successfully",
+    "complete the National Registry written exam.",
+    "Demonstrate competency in the paramedic psychomotor skills domain to satisfy the requirements of",
+    "the national registry exam.",
+    "Demonstrate professional behavior consistent for employment as a licensed paramedic."
+   ],
+   "outcomes": [
+    "Demonstrate competency in the paramedic medical cognitive domain sufficient to successfully complete the National Registry written exam.",
+    "Demonstrate competency in the paramedic psychomotor skills domain to satisfy the requirements of the national registry exam.",
+    "Demonstrate professional behavior consistent for employment as a licensed paramedic."
+   ],
+   "page_sha256": "4b15aa097541397b7ed2c5f16bad235c698e11ce577a0f2291122fd4556b6bbc"
+  },
+  {
+   "key": "esl-pronunciation-fall-2020v2",
+   "title": "ESL Pronunciation",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/esl-pronunciation-fall-2020v2",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "ESL Pronunciation - noncredit",
+    "Demonstrate confidence and skills in English pronunciation",
+    "Demonstrate confidence and skills in listening to and understanding English",
+    "Demonstrate skills in English conversations and professional presentations."
+   ],
+   "outcomes": [
+    "Demonstrate confidence and skills in English pronunciation",
+    "Demonstrate confidence and skills in listening to and understanding English",
+    "Demonstrate skills in English conversations and professional presentations."
+   ],
+   "page_sha256": "be03fb808da3aa2da0e60b735743b7405963259c600f75c5493eabb682c72066"
+  },
+  {
+   "key": "ethnic-studies-summer-2022",
+   "title": "Ethnic Studies",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/ethnic-studies-summer-2022",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Ethnic Studies AA Degree",
+    "Distinguish key theoretical concepts critical to the analysis of the experiences of racial & ethnic groups in the U.S.",
+    "Evaluate social constructions of race in a domestic and/or international context.",
+    "Discuss historical racial-ethnic conflicts and the strategies used by members of diverse racial, ethnic, or national groups to secure justice.",
+    "Analyze representations and cultural practices as means to construct or sustain cultural identities.",
+    "Evaluate the production of and responses to social inequities and forms of discrimination experienced by racial and ethnic groups."
+   ],
+   "outcomes": [
+    "Distinguish key theoretical concepts critical to the analysis of the experiences of racial & ethnic groups in the U.S.",
+    "Evaluate social constructions of race in a domestic and/or international context.",
+    "Discuss historical racial-ethnic conflicts and the strategies used by members of diverse racial, ethnic, or national groups to secure justice.",
+    "Analyze representations and cultural practices as means to construct or sustain cultural identities.",
+    "Evaluate the production of and responses to social inequities and forms of discrimination experienced by racial and ethnic groups."
+   ],
+   "page_sha256": "e0b2ea29ee0a273ff9275d0a4e2bf458140ea110c9f88933cfd634bb427c337f"
+  },
+  {
+   "key": "high-beginning-esl-fall-2020v2",
+   "title": "High-Beginning ESL",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/high-beginning-esl-fall-2020v2",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "High-Beginning ESL - noncredit",
+    "Demonstrate basic paragraph writing skills",
+    "Demonstrate high-beginning level reading skills",
+    "Demonstrate high-beginning level oral communication skills;",
+    "Demonstrate readiness for intermediate level ESL"
+   ],
+   "outcomes": [
+    "Demonstrate basic paragraph writing skills",
+    "Demonstrate high-beginning level reading skills",
+    "Demonstrate high-beginning level oral communication skills;",
+    "Demonstrate readiness for intermediate level ESL"
+   ],
+   "page_sha256": "d46a4187ce7038a2c71558600c7f579eb887207eaf9769f80e5213136cfd02e1"
+  },
+  {
+   "key": "high-intermediate-esl-fall-2020",
+   "title": "High-Intermediate ESL",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/high-intermediate-esl-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "High-Intermediate ESL - noncredit",
+    "Demonstrate college-level essay writing skills.",
+    "Demonstrate college-level critical reading skills.",
+    "Demonstrate college-level oral communication skills.",
+    "Demonstrate critical thinking skills and readiness for more advanced college-level courses."
+   ],
+   "outcomes": [
+    "Demonstrate college-level essay writing skills.",
+    "Demonstrate college-level critical reading skills.",
+    "Demonstrate college-level oral communication skills.",
+    "Demonstrate critical thinking skills and readiness for more advanced college-level courses."
+   ],
+   "page_sha256": "7a340c77960e04f7f4b24ae4c914e4b6e47129c2559fa07b50c30ad1791b5980"
+  },
+  {
+   "key": "humanities-fall-2023",
+   "title": "Humanities",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/humanities-fall-2023",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "PSLOs for Certificate of Achievement in Humanities",
+    "Students will demonstrate ability to identify and define key terms in the Humanities (Religion, Literature, Philosophy, the Arts, etc.)",
+    "Students will demonstrate ability to describe and explain key concepts in the Humanities (Religion, Literature, Philosophy, the Arts, etc.)",
+    "Students will demonstrate ability to think critically about - apply, analyze, evaluate, synthesize - key concepts and issues in the Humanities (Religion, Literature, Philosophy, the Arts, etc.)",
+    "Philosophy - Certificate of Achievement",
+    "Students will demonstrate ability to identify and define key philosophical terms orally and in writing.",
+    "Students will demonstrate ability to explain key philosophical concepts, theories, questions, issues, thinkers, principles, and methods orally and in writing.",
+    "Students will demonstrate ability to apply philosophical terms, concepts, theories, questions, issues, thinkers, principles, and methods to themselves, others, and the world around them.",
+    "Students will demonstrate capacity for critical thinking, including analysis, evaluation, and synthesis, in a range of contexts about diverse perspectives in Philosophy and beyond."
+   ],
+   "outcomes": [
+    "Students will demonstrate ability to identify and define key terms in the Humanities (Religion, Literature, Philosophy, the Arts, etc.)",
+    "Students will demonstrate ability to describe and explain key concepts in the Humanities (Religion, Literature, Philosophy, the Arts, etc.)",
+    "Students will demonstrate ability to think critically about - apply, analyze, evaluate, synthesize - key concepts and issues in the Humanities (Religion, Literature, Philosophy, the Arts, etc.)",
+    "Students will demonstrate ability to identify and define key philosophical terms orally and in writing.",
+    "Students will demonstrate ability to explain key philosophical concepts, theories, questions, issues, thinkers, principles, and methods orally and in writing.",
+    "Students will demonstrate ability to apply philosophical terms, concepts, theories, questions, issues, thinkers, principles, and methods to themselves, others, and the world around them.",
+    "Students will demonstrate capacity for critical thinking, including analysis, evaluation, and synthesis, in a range of contexts about diverse perspectives in Philosophy and beyond."
+   ],
+   "page_sha256": "6a9ba4f33c0ac63d1465ae186eebea4774f33366307bc0a7ba0c01aba69e3b0e"
+  },
+  {
+   "key": "information-technology-summer-2021",
+   "title": "Information Technology",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/information-technology-summer-2021",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Information Technology - A.S. Degree",
+    "Provide assistance concerning the use of computer hardware and software, including printing,",
+    "installation, word processing, electronic mail, and operating systems.",
+    "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area network (LAN), wide",
+    "area network (WAN), and Internet systems or a segment of a network system.",
+    "Perform network maintenance to ensure networks operate correctly with minimal interruption."
+   ],
+   "outcomes": [
+    "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems.",
+    "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area network (LAN), wide area network (WAN), and Internet systems or a segment of a network system.",
+    "Perform network maintenance to ensure networks operate correctly with minimal interruption."
+   ],
+   "page_sha256": "4284676f171b831c0960cabc4ceee72c9a708942e509bbe2b1f1de4b470ea3bf"
+  },
+  {
+   "key": "information-technology-summer-2021v2",
+   "title": "Information Technology",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/information-technology-summer-2021v2",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Information Technology - Certificate",
+    "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems.",
+    "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area network (LAN), wide area network (WAN), and Internet systems or a segment of a network system.",
+    "Perform network maintenance to ensure networks operate correctly with minimal interruption."
+   ],
+   "outcomes": [
+    "Provide assistance concerning the use of computer hardware and software, including printing, installation, word processing, electronic mail, and operating systems.",
+    "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area network (LAN), wide area network (WAN), and Internet systems or a segment of a network system.",
+    "Perform network maintenance to ensure networks operate correctly with minimal interruption."
+   ],
+   "page_sha256": "a7043d004bfdb47b120845fd12980e1f946e0a72d21461a03bf9301f11261ac3"
+  },
+  {
+   "key": "intermediate-esl-fall-2020",
+   "title": "Intermediate ESL",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/intermediate-esl-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Intermediate ESL - Noncredit",
+    "Demonstrate paragraph writing skills",
+    "Demonstrate intermediate level reading skills",
+    "Demonstrate intermediate level oral communication skills",
+    "Demonstrate critical thinking skills and readiness for college level courses"
+   ],
+   "outcomes": [
+    "Demonstrate paragraph writing skills",
+    "Demonstrate intermediate level reading skills",
+    "Demonstrate intermediate level oral communication skills",
+    "Demonstrate critical thinking skills and readiness for college level courses"
+   ],
+   "page_sha256": "dd11745eb1dc2f2b51677d4594c5ec0b1803988e2a58884d001d21477f8c65b8"
+  },
+  {
+   "key": "journalism-fall-2026",
+   "title": "Journalism",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/journalism-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Journalism - A.A.",
+    "Students will effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+    "Students will gather news and other information according to the ethical guidelines of the Society of Professional Journalists.",
+    "Students will write (or produce photographs, video, design, etc., depending on student specialty) news, feature and opinion pieces that adhere to the basic standards of accuracy and clarity and in the style dictated by the Associated Press Stylebook and Libel Manual.",
+    "Students will apply their journalistic skills, ethics and decision-making abilities to perform their journalistic duties in media when they transfer to four-year universities and as media professionals."
+   ],
+   "outcomes": [
+    "Students will effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+    "Students will gather news and other information according to the ethical guidelines of the Society of Professional Journalists.",
+    "Students will write (or produce photographs, video, design, etc., depending on student specialty) news, feature and opinion pieces that adhere to the basic standards of accuracy and clarity and in the style dictated by the Associated Press Stylebook and Libel Manual.",
+    "Students will apply their journalistic skills, ethics and decision-making abilities to perform their journalistic duties in media when they transfer to four-year universities and as media professionals."
+   ],
+   "page_sha256": "126263cc85329d11bb6ef3229503511b9077f63cfd51bf67d6431ec33747fb72"
+  },
+  {
+   "key": "la-raza-studies-spring-2021",
+   "title": "La Raza Studies",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/la-raza-studies-spring-2021",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "La Raza Studies - A.A. degree",
+    "Explain the cultural experience and contributions of Chicanos/as and Latino/as in the U.S.",
+    "Explain the history of Chicano/a and Latino/a struggles for political empowerment and access to U.S. political institution.",
+    "Demonstrate an understanding of Chicanos/as and Latinos/as as a distinct group, and within a political, social, and personal context.",
+    "Explain processes of Latino racial and ethnic formations."
+   ],
+   "outcomes": [
+    "Explain the cultural experience and contributions of Chicanos/as and Latino/as in the U.S.",
+    "Explain the history of Chicano/a and Latino/a struggles for political empowerment and access to U.S. political institution.",
+    "Demonstrate an understanding of Chicanos/as and Latinos/as as a distinct group, and within a political, social, and personal context.",
+    "Explain processes of Latino racial and ethnic formations."
+   ],
+   "page_sha256": "fcdee740fcc1f82a611bcf1dfdd9c01120ab9a73437d55d8bacfefb8d7327e2f"
+  },
+  {
+   "key": "law-enforcement-spring-2022",
+   "title": "Law Enforcement",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/law-enforcement-spring-2022",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Law Enforcement",
+    "Students who complete the program will be able to effectively use interpersonal communications skills as required by criminal justice professionals.",
+    "Students who complete the program will be prepared to successfully create writing assignments related to employment in the Criminal Justice System.",
+    "Students who complete the program can apply good ethics and leadership to their decision making process as it relates to performing their jobs.",
+    "Students who complete the program can successfully complete state training requirements for criminal justice professionals.",
+    "Students who complete the program and pass POST background procedures can successfully find employment in criminal justice system careers."
+   ],
+   "outcomes": [
+    "Students who complete the program will be able to effectively use interpersonal communications skills as required by criminal justice professionals.",
+    "Students who complete the program will be prepared to successfully create writing assignments related to employment in the Criminal Justice System.",
+    "Students who complete the program can apply good ethics and leadership to their decision making process as it relates to performing their jobs.",
+    "Students who complete the program can successfully complete state training requirements for criminal justice professionals.",
+    "Students who complete the program and pass POST background procedures can successfully find employment in criminal justice system careers."
+   ],
+   "page_sha256": "032212d30ecf85ca40debe421aef2dd46c9cb05475b2ee2dd58d9710a73ec519"
+  },
+  {
+   "key": "medical-assisting-summer-2022",
+   "title": "Medical Assisting",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/medical-assisting-summer-2022",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Medical Assisting - Certificate of Achievement",
+    "Demonstrate foundational knowledge of medical terminology related to body systems, anatomical structures and medical specialties.",
+    "Demonstration a functional knowledge of basic clinical skills applicable to patient care in an ambulatory setting.",
+    "Demonstrate functional knowledge of the components of Electronic Health Records.",
+    "Demonstrate functional knowledge of and model behaviors for professionalism in the healthcare setting.",
+    "Demonstration functional knowledge of basic administrative skills applicable to patient care and practice management in an ambulatory setting."
+   ],
+   "outcomes": [
+    "Demonstrate foundational knowledge of medical terminology related to body systems, anatomical structures and medical specialties.",
+    "Demonstration a functional knowledge of basic clinical skills applicable to patient care in an ambulatory setting.",
+    "Demonstrate functional knowledge of the components of Electronic Health Records.",
+    "Demonstrate functional knowledge of and model behaviors for professionalism in the healthcare setting.",
+    "Demonstration functional knowledge of basic administrative skills applicable to patient care and practice management in an ambulatory setting."
+   ],
+   "page_sha256": "5154f8c3330e0955e28d0c0828d8c0a649b1b35e1dc8a0636418043196dc20e1"
+  },
+  {
+   "key": "music-fall-2020",
+   "title": "Music",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/music-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Music - A.A.-T",
+    "Be able to demonstrate the ability to read music by playing the written notation of their",
+    "major instrument.",
+    "Be able to demonstrate a basic familiarity with music theory.",
+    "Possess the ability to express personal responses to aural listening, verbally,",
+    "intellectually, and intuitively.",
+    "Possess the ability to make valid assessments of quality of expression in music.",
+    "Possess the ability to understand and evaluate contemporary thinking about music."
+   ],
+   "outcomes": [
+    "Be able to demonstrate the ability to read music by playing the written notation of their major instrument.",
+    "Be able to demonstrate a basic familiarity with music theory.",
+    "Possess the ability to express personal responses to aural listening, verbally, intellectually, and intuitively.",
+    "Possess the ability to make valid assessments of quality of expression in music.",
+    "Possess the ability to understand and evaluate contemporary thinking about music."
+   ],
+   "page_sha256": "557bcd50d02d7bed092493775a0c65119885f5759f708cbecf0b6b63b5d31468"
+  },
+  {
+   "key": "music-fall-2023",
+   "title": "Music",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/music-fall-2023",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Music - A.A. Degree",
+    "Possess the ability to express personal responses to aural listening, verbally, intellectually, and intuitively",
+    "Possess the ability to make valid assessments of quality of expression in music.",
+    "Be able to demonstrate a basic familiarity with music theory.",
+    "Students who complete the program will be able to demonstrate the ability to read music by playing the written",
+    "notation on their major instrument.",
+    "Possess the ability to understand and evaluate contemporary thinking about music"
+   ],
+   "outcomes": [
+    "Possess the ability to express personal responses to aural listening, verbally, intellectually, and intuitively",
+    "Possess the ability to make valid assessments of quality of expression in music.",
+    "Be able to demonstrate a basic familiarity with music theory.",
+    "Students who complete the program will be able to demonstrate the ability to read music by playing the written notation on their major instrument.",
+    "Possess the ability to understand and evaluate contemporary thinking about music"
+   ],
+   "page_sha256": "e60742491cffe1ac0da430e484debb84fc017679f15f6aeb3aa66ae9b67693a4"
+  },
+  {
+   "key": "network-and-security-specialist-spring-2021",
+   "title": "Network and Security Specialist",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/network-and-security-specialist-spring-2021",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Network and Security Specialist - Certificate of Achievement",
+    "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area network (LAN), wide area network (WAN), and Internet systems or a segment of a network system.",
+    "Perform network maintenance to ensure networks operate correctly with minimal interruption."
+   ],
+   "outcomes": [
+    "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area network (LAN), wide area network (WAN), and Internet systems or a segment of a network system.",
+    "Perform network maintenance to ensure networks operate correctly with minimal interruption."
+   ],
+   "page_sha256": "7f4ab36120d02b91ec325475a63d14ac4e6dfd38bc63a4386a8ceb6b4d1f227c"
+  },
+  {
+   "key": "philosophy-spring-2023",
+   "title": "Philosophy",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/philosophy-spring-2023",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Philosophy - Certificate of Achievement",
+    "Students will demonstrate ability to identify and define key philosophical terms orally and in writing.",
+    "Students will demonstrate ability to explain key philosophical concepts, theories, questions, issues, thinkers, principles, and methods orally and in writing.",
+    "Students will demonstrate ability to apply philosophical terms, concepts, theories, questions, issues, thinkers, principles, and methods to themselves, others, and the world around them.",
+    "Students will demonstrate capacity for critical thinking, including analysis, evaluation, and synthesis, in a range of contexts about diverse perspectives in Philosophy and beyond."
+   ],
+   "outcomes": [
+    "Students will demonstrate ability to identify and define key philosophical terms orally and in writing.",
+    "Students will demonstrate ability to explain key philosophical concepts, theories, questions, issues, thinkers, principles, and methods orally and in writing.",
+    "Students will demonstrate ability to apply philosophical terms, concepts, theories, questions, issues, thinkers, principles, and methods to themselves, others, and the world around them.",
+    "Students will demonstrate capacity for critical thinking, including analysis, evaluation, and synthesis, in a range of contexts about diverse perspectives in Philosophy and beyond."
+   ],
+   "page_sha256": "eff7b109dc1a853aceccb1a61546556359d4b03d5ec5c39eabe8e8939e842879"
+  },
+  {
+   "key": "philosophy-spring-2024",
+   "title": "Philosophy",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/philosophy-spring-2024",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Philosophy - A.A.-T",
+    "Students will demonstrate ability to identify and define key philosophical terms orally and in writing.",
+    "Students will demonstrate ability to explain key philosophical concepts, theories, questions, issues, thinkers, principles, and methods orally and in writing.",
+    "Students will demonstrate ability to apply philosophical terms, concepts, theories, questions, issues, thinkers, principles, and methods to themselves, others, and the world around them.",
+    "Students will demonstrate capacity for critical thinking, including analysis, evaluation, and synthesis, in a range of contexts about diverse perspectives in Philosophy and beyond."
+   ],
+   "outcomes": [
+    "Students will demonstrate ability to identify and define key philosophical terms orally and in writing.",
+    "Students will demonstrate ability to explain key philosophical concepts, theories, questions, issues, thinkers, principles, and methods orally and in writing.",
+    "Students will demonstrate ability to apply philosophical terms, concepts, theories, questions, issues, thinkers, principles, and methods to themselves, others, and the world around them.",
+    "Students will demonstrate capacity for critical thinking, including analysis, evaluation, and synthesis, in a range of contexts about diverse perspectives in Philosophy and beyond."
+   ],
+   "page_sha256": "439274191b4b63f56147a147da31215b3fa525564389e9e42f50595e0ce50e55"
+  },
+  {
+   "key": "physical-education-kinesiology-spring-2021",
+   "title": "Physical Education/Kinesiology",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/physical-education-kinesiology-spring-2021",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Physical Education/Kinesiology - A.S. degree",
+    "Demonstrate foundational knowledge and skills related to body systems, physical activity, exercise, and sport.",
+    "Integrate perspectives from biological sciences, humanities and social, behavioral, and life sciences.",
+    "Apply content knowledge to design and evaluate within disciplinary practice.",
+    "Demonstrate critical thinking, writing, reading, oral communication, and information management skills to physical activity related questions.",
+    "Demonstrate professional dispositions and be committed to social justice for physical activity participants.",
+    "Articulate the importance of a commitment to life-long physical activity."
+   ],
+   "outcomes": [
+    "Demonstrate foundational knowledge and skills related to body systems, physical activity, exercise, and sport.",
+    "Integrate perspectives from biological sciences, humanities and social, behavioral, and life sciences.",
+    "Apply content knowledge to design and evaluate within disciplinary practice.",
+    "Demonstrate critical thinking, writing, reading, oral communication, and information management skills to physical activity related questions.",
+    "Demonstrate professional dispositions and be committed to social justice for physical activity participants.",
+    "Articulate the importance of a commitment to life-long physical activity."
+   ],
+   "page_sha256": "2f0150f4dca641249f4d7a0b99b3da1b72640db38af6ccc18a93e4ead13ef976"
+  },
+  {
+   "key": "political-science-fall-2026",
+   "title": "Political Science",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/political-science-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Political Science - A.A. Degree",
+    "Analytical and conceptual skills.",
+    "Knowledge of the institutions of government and politics at the local, state, national and international level.",
+    "Knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+    "Ability to compare and contrast alternative economic and political systems.",
+    "Basic knowledge and values obtained from the political science curriculum needed for responsible and active citizenship participation."
+   ],
+   "outcomes": [
+    "Analytical and conceptual skills.",
+    "Knowledge of the institutions of government and politics at the local, state, national and international level.",
+    "Knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+    "Ability to compare and contrast alternative economic and political systems.",
+    "Basic knowledge and values obtained from the political science curriculum needed for responsible and active citizenship participation."
+   ],
+   "page_sha256": "26e71d8b831e1f136251782ef48705628454c240190dbfb7e4dcfd3e623568eb"
+  },
+  {
+   "key": "powertrains-level-i-technician-fall-2024",
+   "title": "Powertrains Level I Technician",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/powertrains-level-i-technician-fall-2024",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Powertrains Level I Technician",
+    "Students completing the Automotive Service Technician’s Certificate of Achievement will demonstrate competency in service and repair of automotive engines and drivetrain systems."
+   ],
+   "outcomes": [
+    "Students completing the Automotive Service Technician’s Certificate of Achievement will demonstrate competency in service and repair of automotive engines and drivetrain systems."
+   ],
+   "page_sha256": "a2eb07414d9117dcf5979590dc9aa18b9824b684b7e2ee419156c3f7f8d11018"
+  },
+  {
+   "key": "public-health-fall-2026",
+   "title": "Public Health",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/public-health-fall-2026",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "AS-T Public Health",
+    "Demonstrate foundational knowledge related to body systems.",
+    "Be able to apply content knowledge to critique and evaluate within disciplinary practice.",
+    "Demonstrate professional disposition and commitment to social justice for all groups within the public health arena.",
+    "Be able to articulate the importance of a commitment to public health.",
+    "Demonstrate critical thinking, writing, reading, oral communication, and information management skills to public health related questions.",
+    "Integrate perspectives from biological, psychological, health, social, economic, and life sciences into public health considerations."
+   ],
+   "outcomes": [
+    "Demonstrate foundational knowledge related to body systems.",
+    "Be able to apply content knowledge to critique and evaluate within disciplinary practice.",
+    "Demonstrate professional disposition and commitment to social justice for all groups within the public health arena.",
+    "Be able to articulate the importance of a commitment to public health.",
+    "Demonstrate critical thinking, writing, reading, oral communication, and information management skills to public health related questions.",
+    "Integrate perspectives from biological, psychological, health, social, economic, and life sciences into public health considerations."
+   ],
+   "page_sha256": "728f1b96903c4dbca687dccd3271ec10fd0be743640df84682e16c4525d54499"
+  },
+  {
+   "key": "real-estate-fall-2020",
+   "title": "Real Estate",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/real-estate-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Real Estate - A.A. Degree",
+    "Possess the fundamental tools needed for additional study towards a 4-year degree in the real estate",
+    "field",
+    "Be prepared to take the California Department of Real Estate Salesperson Examination"
+   ],
+   "outcomes": [
+    "Possess the fundamental tools needed for additional study towards a 4-year degree in the real estate field",
+    "Be prepared to take the California Department of Real Estate Salesperson Examination"
+   ],
+   "page_sha256": "49e84ac1a890458ee2107c8cad7c869d72354c47c975ce8a539e3bfac9489593"
+  },
+  {
+   "key": "real-estate-fall-2020v2",
+   "title": "Real Estate",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/real-estate-fall-2020v2",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Real Estate - Certificate",
+    "Possess the fundamental tools required to gain employment in the real estate field.",
+    "Be prepared to take the California Department of Real Estate Salesperson Examination."
+   ],
+   "outcomes": [
+    "Possess the fundamental tools required to gain employment in the real estate field.",
+    "Be prepared to take the California Department of Real Estate Salesperson Examination."
+   ],
+   "page_sha256": "d297e6087ec2a46607ab1ee504cc4dcddc6a9c955b493386c08d2aec0ec5d6eb"
+  },
+  {
+   "key": "registered-nursing-fall-2020",
+   "title": "Registered Nursing",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/registered-nursing-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Registered Nursing - A.S. degree",
+    "Students who complete the program will be eligible to take the National Council Licensure Examination Registered Nurse (NCLEX-RN) and, having passed, earn the title of Registered Nurse and be qualified for an entry level position in health care facilities."
+   ],
+   "outcomes": [
+    "Students who complete the program will be eligible to take the National Council Licensure Examination Registered Nurse (NCLEX-RN) and, having passed, earn the title of Registered Nurse and be qualified for an entry level position in health care facilities."
+   ],
+   "page_sha256": "7bb49cd22b09fbcef90a1c02912ce3e65ed76de742b85e646ccb404bb240c64e"
+  },
+  {
+   "key": "spanish-fall-2020",
+   "title": "Spanish",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/spanish-fall-2020",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Spanish - A.A.-T",
+    "Demonstrate communicative competence in the Spanish language at a high-intermediate level and above on the ACTFL scale (American Council on the Teaching of Foreign Languages)",
+    "Demonstrate knowledge and understanding of the Hispanic cultures and interpret Spanish-language texts according to their cultural, literary and/or linguistic content."
+   ],
+   "outcomes": [
+    "Demonstrate communicative competence in the Spanish language at a high-intermediate level and above on the ACTFL scale (American Council on the Teaching of Foreign Languages)",
+    "Demonstrate knowledge and understanding of the Hispanic cultures and interpret Spanish-language texts according to their cultural, literary and/or linguistic content."
+   ],
+   "page_sha256": "c4c1ba74ed3be8ef52d99835a64138857a7e3040abdc7a84bc339a7546e3fa26"
+  },
+  {
+   "key": "spanish-fall-2020v2",
+   "title": "Spanish",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/spanish-fall-2020v2",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Spanish - A.A. degree",
+    "Students who complete the program will be able to speak at the high-intermediate level in Spanish and be prepared for an AA Degree and/or transfer to a four-year college or university.",
+    "Students who complete the program will be able to write at the high-intermediate level in Spanish and be prepared for an AA Degree and/or transfer to a four-year college or university.",
+    "Students will increase their knowledge of cultural diversity, history and geography of Spanish speaking countries."
+   ],
+   "outcomes": [
+    "Students who complete the program will be able to speak at the high-intermediate level in Spanish and be prepared for an AA Degree and/or transfer to a four-year college or university.",
+    "Students who complete the program will be able to write at the high-intermediate level in Spanish and be prepared for an AA Degree and/or transfer to a four-year college or university.",
+    "Students will increase their knowledge of cultural diversity, history and geography of Spanish speaking countries."
+   ],
+   "page_sha256": "0900bcf08b369450f5edd4f2a6ee44a21e306c9122d79e95bf0d117f171eb6b7"
+  },
+  {
+   "key": "theatre-arts-fall-2025",
+   "title": "Theatre Arts",
+   "award": null,
+   "control_number": null,
+   "department": null,
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/theatre-arts-fall-2025",
+   "heading": "Program Outcomes",
+   "lines": [
+    "Program Outcomes",
+    "Theatre Arts Transfer PSLOS",
+    "Student will be able to perform in front of an audience"
+   ],
+   "outcomes": [
+    "Student will be able to perform in front of an audience"
+   ],
+   "page_sha256": "a1fcdff64b5b34423c387a9ed7104b5a1acbc2cc033e016cbabccfbe32d31648"
+  }
+ ]
+}

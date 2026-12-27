@@ -134,7 +134,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate a high level of confidence in communicating using ASL in all environments.",
+    "Students will have an in-depth knowledge of the Deaf culture and community, and will be able to apply this knowledge in social, professional, and academic settings.",
+    "Students will meet the entrance expectations for a bachelor's degree in Deaf studies in fields such as Deaf education."
+   ],
    "careers": [
     "education",
     "nursing",
@@ -230,5 +234,49 @@
    "A career mention in the ASL 250 course description (Deaf education or ASL pedagogy) was not used as a source. 'ASL pedagogy' was taken from the program description."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "AMERICAN SIGN LANGUAGE: DEAF STUDIES",
+   "printed_award": "AA DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "AMERICAN SIGN LANGUAGE: DEAF STUDIES – AA DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate a high level of confidence in communicating using ASL in all environments.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will have an in-depth knowledge of the Deaf culture and community, and will be able to apply this knowledge in social, professional, and academic settings.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will meet the entrance expectations for a bachelor's degree in Deaf studies in fields such as Deaf education.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -122,7 +122,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate foundational knowledge and comprehension of the natural sciences, social and behavioral sciences, and humanities.",
+    "Demonstrate proficiency in the core math concepts from arithmetic through geometry.",
+    "Demonstrate effective written communication skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -169,5 +173,52 @@
   "ABE9",
   "HSS400"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "heading": "Learning Outcomes",
+   "printed_title": "High School Equivalency Test (HiSET), COM",
+   "printed_award": "Non-Credit award requiring from 288 to fewer than 480 hours",
+   "printed_control_number": "33941",
+   "printed_sets": [
+    "High School Equivalency Test (HiSET), COM"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "b3675ac7-481c-11e9-a36f-4fe916828bd8"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate foundational knowledge and comprehension of the natural sciences, social and behavioral sciences, and humanities.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in the core math concepts from arithmetic through geometry.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate effective written communication skills.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

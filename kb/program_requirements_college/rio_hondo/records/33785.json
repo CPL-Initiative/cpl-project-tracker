@@ -196,7 +196,12 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students should have an increased understanding that effective human service professionals see clients as whole people influenced by their family, culture, and community.",
+    "Students should apply knowledge of human behavior and diversity to guide fair and meaningful assessments.",
+    "Students should apply research-based practices to their work and learning.",
+    "Students should demonstrate critical thinking and the application of social work ethics and values when making decisions."
+   ],
    "careers": [
     "social work",
     "human services",
@@ -484,5 +489,57 @@
    "Careers taken from the program description ('fields of social work, human services, counseling'); CSU major names listed are not recorded as careers."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_printed_under_another_award",
+  "confidence": 60,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_other_award",
+  "why": "the record is the A.A. degree and shares the transfer degree's page",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "SOCIAL WORK AND HUMAN SERVICES",
+   "printed_award": "AA-T DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "SOCIAL WORK AND HUMAN SERVICES – AA-T DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students should have an increased understanding that effective human service professionals see clients as whole people influenced by their family, culture, and community.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students should apply knowledge of human behavior and diversity to guide fair and meaningful assessments.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students should apply research-based practices to their work and learning.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students should demonstrate critical thinking and the application of social work ethics and values when making decisions.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

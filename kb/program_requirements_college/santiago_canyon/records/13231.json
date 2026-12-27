@@ -133,7 +133,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Begin a career as a journeyworker carpenter.",
+    "Have a basis for further college education."
+   ],
    "careers": [
     "Finish carpenters"
    ]
@@ -284,5 +287,45 @@
   "ACA34D",
   "ACA35C"
  ],
- "source_coverage": 0.929
+ "source_coverage": 0.929,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Carpentry, Finish Carpentry, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "13231",
+   "printed_sets": [
+    "Apprenticeship Carpentry, Finish Carpentry, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "af36969e-46a1-11e9-82d5-d5cd32918f77"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Begin a career as a journeyworker carpenter.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a basis for further college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

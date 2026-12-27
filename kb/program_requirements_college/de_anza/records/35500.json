@@ -156,7 +156,10 @@
     "max": 58
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Develop a critical way of thinking with the goal of optimal decision-making in everyday life",
+    "Demonstrate the ability to analyze and understand the current economic situation using diverse economic theories and how they impact society’s well-being"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -520,5 +523,42 @@
    "now": true,
    "words": "electives as needed to reach at least 90 units"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/economics-for-transfer-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Economics for Transfer",
+   "printed_award": "Associate in Arts for Transfer (A.A.-T.) Degree",
+   "printed_control_number": "35500",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "economics-for-transfer-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop a critical way of thinking with the goal of optimal decision-making in everyday life",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to analyze and understand the current economic situation using diverse economic theories and how they impact society’s well-being",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

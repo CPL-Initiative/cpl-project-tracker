@@ -144,7 +144,13 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Construct and inspect machined projects using CNC equipment with word address programs",
+    "Apply geometric dimensioning and tolerance standards to inspect drawings and inspect parts using a coordinate measuring machine",
+    "Differentiate and analyze the materials and processes used in manufacturing",
+    "Produce tool paths with constructed and imported geometry using Mastercam",
+    "Apply advanced machining skills by independently contracting projects"
+   ],
    "careers": [
     "CNC setup persons",
     "machine operators"
@@ -389,5 +395,63 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/cnc-machinist-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "CNC Machinist",
+   "printed_award": "Associate in Science (A.S.) Degree",
+   "printed_control_number": "18850",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "cnc-machinist-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Construct and inspect machined projects using CNC equipment with word address programs",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply geometric dimensioning and tolerance standards to inspect drawings and inspect parts using a coordinate measuring machine",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Differentiate and analyze the materials and processes used in manufacturing",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Produce tool paths with constructed and imported geometry using Mastercam",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply advanced machining skills by independently contracting projects",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

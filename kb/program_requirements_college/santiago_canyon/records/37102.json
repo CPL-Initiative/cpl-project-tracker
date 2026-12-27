@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Assess the laws and procedures related to code enforcement for Substandard Housing, Zoning, and Vehicle Abatement.",
+    "Formulate the elements for preparation and documentation for Administrative Hearings and prosecution in court."
+   ],
    "careers": [
     "Code Enforcement Officer"
    ]
@@ -246,5 +249,45 @@
   "PBLC61",
   "PBLC85"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "heading": "Learning Outcomes",
+   "printed_title": "Code Enforcement and Compliance, CA",
+   "printed_award": "Certificate requiring 18 to fewer than 30 semester units (valid only through 2018-2019)",
+   "printed_control_number": "37102",
+   "printed_sets": [
+    "Code Enforcement and Compliance, CA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "7668ef63-f421-11ed-8742-81c507f5ba45"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Assess the laws and procedures related to code enforcement for Substandard Housing, Zoning, and Vehicle Abatement.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Formulate the elements for preparation and documentation for Administrative Hearings and prosecution in court.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -128,7 +128,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze drinking water distribution systems and practices with respect to their ability to achieve compliance with California public health standards."
+   ],
    "careers": [
     "public health field of drinking water distribution"
    ]
@@ -259,5 +261,38 @@
   "WATR146",
   "WATR155"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=111",
+   "heading": "Learning Outcomes",
+   "printed_title": "Water Distribution, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11907",
+   "printed_sets": [
+    "Water Distribution, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "32c439a4-8817-11ee-bab6-31b73188991f"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze drinking water distribution systems and practices with respect to their ability to achieve compliance with California public health standards.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

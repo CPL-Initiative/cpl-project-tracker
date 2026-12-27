@@ -147,7 +147,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate foundational knowledge and comprehension of the natural sciences, social and behavioral sciences, and humanities.",
+    "Demonstrate proficiency in the core concepts from the student's selected mathematics courses.",
+    "Demonstrate effective written communication skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1027,5 +1031,52 @@
   "MATHCE206",
   "MATHCE255"
  ],
- "source_coverage": 0.988
+ "source_coverage": 0.988,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "heading": "Learning Outcomes",
+   "printed_title": "Secondary Education, COM",
+   "printed_award": "Non-Credit award requiring 960 hours or more",
+   "printed_control_number": "36914",
+   "printed_sets": [
+    "Secondary Education, COM"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "5a37b79d-fa96-11e9-92f3-81812944625e"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate foundational knowledge and comprehension of the natural sciences, social and behavioral sciences, and humanities.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in the core concepts from the student's selected mathematics courses.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate effective written communication skills.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

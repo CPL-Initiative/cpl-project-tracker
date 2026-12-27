@@ -124,7 +124,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Practice Industry Safety and Professionalism: Develop a strong understanding of safety procedures, including the use of Personal Protective Equipment (PPE), and recognize the importance of continued professional development in a fast-evolving technical field.",
+    "Understand Digital and Microcomputer Systems: Analyze and design combinational and sequential logic circuits, and demonstrate a fundamental knowledge of microcomputer architecture and assembly language programming.",
+    "Master Diagnostic Equipment: Demonstrate the proper and safe use of common laboratory equipment, including meters, oscilloscopes, and signal generators, for signal tracing and troubleshooting.",
+    "Demonstrate Hands-on Proficiency: Apply theory through laboratory work to design, construct, and test basic and advanced electronic circuits, including solid-state devices and digital systems.",
+    "Interpret Technical Documentation: Correctly identify circuit and device symbols, arrange circuit diagrams, and use wiring schematics and device data sheets to understand and design systems.",
+    "Analyze and Solve Technical Problems: Use basic and advanced network analysis methods to analyze circuits and solve complex electrical and electronic problems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -206,5 +213,71 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_spelled",
+  "why": "the page says ELECTRONICS TECHNOLOGY",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ELECTRONIC TECHNOLOGY",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ELECTRONIC TECHNOLOGY – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Practice Industry Safety and Professionalism: Develop a strong understanding of safety procedures, including the use of Personal Protective Equipment (PPE), and recognize the importance of continued professional development in a fast-evolving technical field.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Understand Digital and Microcomputer Systems: Analyze and design combinational and sequential logic circuits, and demonstrate a fundamental knowledge of microcomputer architecture and assembly language programming.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Master Diagnostic Equipment: Demonstrate the proper and safe use of common laboratory equipment, including meters, oscilloscopes, and signal generators, for signal tracing and troubleshooting.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate Hands-on Proficiency: Apply theory through laboratory work to design, construct, and test basic and advanced electronic circuits, including solid-state devices and digital systems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Interpret Technical Documentation: Correctly identify circuit and device symbols, arrange circuit diagrams, and use wiring schematics and device data sheets to understand and design systems.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Analyze and Solve Technical Problems: Use basic and advanced network analysis methods to analyze circuits and solve complex electrical and electronic problems.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

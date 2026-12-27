@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate essential reading, writing, listening, and speaking skills with a focus on writing in English."
+   ],
    "careers": []
   },
   "blocks": [
@@ -167,5 +169,38 @@
   "ESL260",
   "ESL502"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "heading": "Learning Outcomes",
+   "printed_title": "Enhanced Intermediate ESL Skills, COM",
+   "printed_award": "Non-Credit award requiring from 144 to fewer than 192 hours",
+   "printed_control_number": "30647",
+   "printed_sets": [
+    "Enhanced Intermediate ESL Skills, COM"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "2bccebd0-2f7e-11f0-8589-8d11b036d55f"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate essential reading, writing, listening, and speaking skills with a focus on writing in English.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

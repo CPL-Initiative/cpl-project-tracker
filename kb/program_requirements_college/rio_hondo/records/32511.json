@@ -158,7 +158,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Employ the latest media technology techniques and tools to produce engaging multimedia content for publication.",
+    "Identify various legal issues and apply the professional code of ethics in both print and broadcast content.",
+    "Collaborate in developing, designing, and completing a multimedia project and post it to the web.",
+    "Write a complete story using proper structure, style, and grammar, and have the story published.",
+    "Produce timely, accurate, and thorough news or feature articles that result in publication."
+   ],
    "careers": []
   },
   "blocks": [
@@ -439,5 +445,63 @@
    "words": "Cal-GETC Pattern (units will vary) (https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22170: SUMMED FROM THE AREAS, no total is printed: Rio Hondo AA-T and AS-T pages print 'Cal-GETC Pattern (units will vary)' (Sociology AA-T 30648; college page read 43137946308); section 8 prints 1A, 1B, 1C, Area 2 and Area 6 'One course of 3 semester/4 quarter units', Areas 3 and 4 '6 semester/8 quarter units' and Area 5 '(7 semester/9 quarter units.)'; 3 + 3 + 3 + 3 + 6 + 6 + 7 + 3 = 34, the pattern's least (college page read 43139467468; Sam's count, Open Asks Sheet 180 card 4, extended in S639))"
   }
  ],
- "read_run": "38843465712"
+ "read_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "JOURNALISM",
+   "printed_award": "AA-T DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "JOURNALISM – AA-T DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Employ the latest media technology techniques and tools to produce engaging multimedia content for publication.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify various legal issues and apply the professional code of ethics in both print and broadcast content.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Collaborate in developing, designing, and completing a multimedia project and post it to the web.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write a complete story using proper structure, style, and grammar, and have the story published.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Produce timely, accurate, and thorough news or feature articles that result in publication.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

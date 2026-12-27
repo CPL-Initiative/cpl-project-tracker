@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the concepts of safety standards and hazardous materials used for custodial work in a private and public facility."
+   ],
    "careers": [
     "custodial technician"
    ]
@@ -170,5 +172,38 @@
   "VCST101",
   "VCST102"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=220",
+   "heading": "Learning Outcomes",
+   "printed_title": "Custodial Technician, CC",
+   "printed_award": "Non-Credit award requiring from 96 to fewer than 144 hours",
+   "printed_control_number": "36900",
+   "printed_sets": [
+    "Custodial Technician, CC"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "326e4625-4828-11e9-a36f-81dc0f875243"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the concepts of safety standards and hazardous materials used for custodial work in a private and public facility.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

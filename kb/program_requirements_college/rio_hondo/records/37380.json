@@ -128,7 +128,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate a basic understanding of the numerous subdisciplines within the field of Civil Engineering and common tasks required of each.",
+    "Fields include geotechnical, transportation, environmental, construction, water resources, and structural engineering.",
+    "Students will demonstrate an understanding of and ability to accomplish engineering survey field measurements, calculations, and other related tasks.",
+    "Students will demonstrate the ability to use hand tools and/or computer drafting and modeling software to prepare basic civil engineering drawings in areas such as structural, transportation, grading, etc.",
+    "Students will demonstrate a basic understanding of the materials of construction and interconnection of components that are common parts of civil development projects.",
+    "Students will demonstrate experience in preparation and reading of drawings related to construction projects including those for architectural, civil, structural, and other trades as well as the development of cost estimates from plans."
+   ],
    "careers": [
     "design and construction of civil engineering projects",
     "civil engineers"
@@ -291,5 +298,70 @@
    "Careers taken from the program description ('careers involving the design and construction of civil engineering projects'; 'path to licensure as civil engineers'); reviewer may check whether these should count as named careers."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CIVIL DESIGN",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CIVIL DESIGN – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate a basic understanding of the numerous subdisciplines within the field of Civil Engineering and common tasks required of each.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Fields include geotechnical, transportation, environmental, construction, water resources, and structural engineering.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate an understanding of and ability to accomplish engineering survey field measurements, calculations, and other related tasks.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate the ability to use hand tools and/or computer drafting and modeling software to prepare basic civil engineering drawings in areas such as structural, transportation, grading, etc.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate a basic understanding of the materials of construction and interconnection of components that are common parts of civil development projects.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will demonstrate experience in preparation and reading of drawings related to construction projects including those for architectural, civil, structural, and other trades as well as the development of cost estimates from plans.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

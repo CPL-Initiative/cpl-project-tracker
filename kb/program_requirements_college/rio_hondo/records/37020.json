@@ -133,7 +133,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "When completing a graphic art or design project, students will be able to demonstrate fluency in the visual vocabulary and technical skills relevant to graphic art and graphic design.",
+    "When assigned a graphic design project, students will demonstrate an understanding of the design process through research, ideation, development, and presentation of graphic art and graphic design.",
+    "When considering the context of a graphic art and/or graphic design solution, students will understand the cultural, social, and economic environment in which their ideas, products, and strategic solutions apply.",
+    "When evaluating graphic design, students will be able to demonstrate through critiques, discussions, and coursework the principles and elements of design.",
+    "When creating a portfolio of graphic art and/or graphic design work, students will apply professional awareness and understand the physical preparation needed to enter the graphic design workspace."
+   ],
    "careers": []
   },
   "blocks": [
@@ -237,5 +243,63 @@
    "No degree total or GE unit figure is printed; total_units 27 is the major total."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "GRAPHIC ART AND DESIGN",
+   "printed_award": "AA DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "GRAPHIC ART AND DESIGN – AA DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "When completing a graphic art or design project, students will be able to demonstrate fluency in the visual vocabulary and technical skills relevant to graphic art and graphic design.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "When assigned a graphic design project, students will demonstrate an understanding of the design process through research, ideation, development, and presentation of graphic art and graphic design.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "When considering the context of a graphic art and/or graphic design solution, students will understand the cultural, social, and economic environment in which their ideas, products, and strategic solutions apply.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "When evaluating graphic design, students will be able to demonstrate through critiques, discussions, and coursework the principles and elements of design.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "When creating a portfolio of graphic art and/or graphic design work, students will apply professional awareness and understand the physical preparation needed to enter the graphic design workspace.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

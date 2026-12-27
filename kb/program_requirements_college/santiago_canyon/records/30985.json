@@ -127,7 +127,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate competence in a variety of Windows-based applications.",
+    "Complete job applications and prepare for the interviewing process."
+   ],
    "careers": [
     "receptionist",
     "information clerk"
@@ -203,5 +206,45 @@
   "VBUS121",
   "WKPR500"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "heading": "Learning Outcomes",
+   "printed_title": "Receptionist/Information Clerk, CC",
+   "printed_award": "Non-Credit award requiring from 96 to fewer than 144 hours",
+   "printed_control_number": "30985",
+   "printed_sets": [
+    "Receptionist/Information Clerk, CC"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "4d1643f9-ea72-11ee-9e99-19a78817ad3d"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate competence in a variety of Windows-based applications.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Complete job applications and prepare for the interviewing process.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

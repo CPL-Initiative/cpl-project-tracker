@@ -99,7 +99,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Begin a career as a journeyworker maintenance mechanic.",
+    "Have a basis for further college education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -202,5 +205,45 @@
   },
   "staged_sha256": "2ba3d438813f177b819cf76ba9966a45ddb4af0ee89ddc4072420a7d05608f52",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=89",
+   "heading": "Learning Outcomes",
+   "printed_title": "Maintenance Mechanic, CA",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "21651",
+   "printed_sets": [
+    "Maintenance Mechanic, CA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "d771a233-072e-11ea-a8f8-71636aca46bf"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Begin a career as a journeyworker maintenance mechanic.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a basis for further college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
  }
 }

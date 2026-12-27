@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "When given a concept design problem, students will employ digital and traditional methods to develop and communicate a concept that is original and visually engaging.",
+    "When given an animation problem, students will employ the use of industry-standard 3D software to create an animation that exhibits a knowledge and understanding of the principles of animation.",
+    "When given a specific topic, students will employ the latest digital visualization tools to develop and create a project suitable for a portfolio in the entertainment industry."
+   ],
    "careers": [
     "animators",
     "game development industry"
@@ -177,5 +181,49 @@
    "Total of 14.0 units printed both as the Required Courses block units and as 'Total : 14.0'."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ANIMATION FOR GAMES",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ANIMATION FOR GAMES – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "When given a concept design problem, students will employ digital and traditional methods to develop and communicate a concept that is original and visually engaging.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "When given an animation problem, students will employ the use of industry-standard 3D software to create an animation that exhibits a knowledge and understanding of the principles of animation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "When given a specific topic, students will employ the latest digital visualization tools to develop and create a project suitable for a portfolio in the entertainment industry.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

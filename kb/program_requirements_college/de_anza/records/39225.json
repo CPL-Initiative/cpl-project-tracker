@@ -123,7 +123,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze concerns that animate Asian American and Pacific Islander communities in the context of social relations of power as well as Asian American and Pacific Islander histories",
+    "Assess the strategies, tactics, and complexities of community formation and community empowerment for Asian Americans and Pacific Islanders pan-ethnically and for specific populations",
+    "Employ analytical skills of the social sciences, interpretive methods of the humanities, leadership resources of community organizing, and the creative impulses of social change toward promoting greater social justice and equity, with particular attention to Asian American and Pacific Islander communities"
+   ],
    "careers": [
     "community organizing",
     "nonprofit organizations",
@@ -495,5 +499,49 @@
    "Careers taken from the description's list of professional pursuits (community organizing, nonprofit organizations, public policy, public service, business); reviewer may confirm these count as career fields."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/asian-american-studies-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Asian American Studies",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "39225",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "asian-american-studies-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze concerns that animate Asian American and Pacific Islander communities in the context of social relations of power as well as Asian American and Pacific Islander histories",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Assess the strategies, tactics, and complexities of community formation and community empowerment for Asian Americans and Pacific Islanders pan-ethnically and for specific populations",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Employ analytical skills of the social sciences, interpretive methods of the humanities, leadership resources of community organizing, and the creative impulses of social change toward promoting greater social justice and equity, with particular attention to Asian American and Pacific Islander communities",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "When given a heavy machine, students will carry out a machine performance test and determine if all systems operate as intended.",
+    "When given a heavy machine, students will carry out electrical performance tests and determine if the electrical system operates as intended.",
+    "When given a heavy machine, students will carry out hydraulic performance tests and determine if the hydraulic system operates as intended.",
+    "When given a heavy machine, students will carry out powertrain performance tests and determine if the powertrain system operates as intended.",
+    "When given a heavy machine, students will carry out engine performance tests and determine if the engine operates as intended.",
+    "When given a heavy machine, students will document all service events and communicate them to the interested parties in accordance with industry standards."
+   ],
    "careers": [
     "heavy equipment maintenance technicians"
    ]
@@ -210,5 +217,70 @@
    "The description also mentions 'other positions within a heavy equipment repair facility'; not recorded as a distinct career since no title is named."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "HEAVY EQUIPMENT MAINTENANCE TECHNICIAN",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "HEAVY EQUIPMENT MAINTENANCE TECHNICIAN – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "When given a heavy machine, students will carry out a machine performance test and determine if all systems operate as intended.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "When given a heavy machine, students will carry out electrical performance tests and determine if the electrical system operates as intended.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "When given a heavy machine, students will carry out hydraulic performance tests and determine if the hydraulic system operates as intended.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "When given a heavy machine, students will carry out powertrain performance tests and determine if the powertrain system operates as intended.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "When given a heavy machine, students will carry out engine performance tests and determine if the engine operates as intended.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "When given a heavy machine, students will document all service events and communicate them to the interested parties in accordance with industry standards.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

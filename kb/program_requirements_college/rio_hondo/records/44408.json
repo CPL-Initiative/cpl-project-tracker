@@ -127,7 +127,17 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will apply concepts related to the entire spectrum of EMS care including: airway, ventilation, oxygenation, trauma, cardiology, medical, and EMS operations",
+    "Students will competently perform patient assessment (medical and trauma) psychomotor skills.",
+    "Students will competently perform upper airway adjuncts and suctioning psychomotor skills.",
+    "Students will competently perform oxygen and bag-valve mask (apneic patient) psychomotor skills.",
+    "Students will competently perform cardiac arrest management and AED psychomotor skills.",
+    "Students will competently perform bleeding control and shock psychomotor skills.",
+    "Students will competently perform spinal immobilization psychomotor skills.",
+    "Students will competently perform fracture and dislocation immobilization psychomotor skills",
+    "Students will competently perform pre-hospital childbirth psychomotor skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -171,5 +181,92 @@
    "Careers left empty: the program description names employers (fire departments, ambulance companies, hospitals, medical offices) rather than job titles; job titles such as 'ambulance EMT' appear only in the EMT 110 course description and are excluded per instructions."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 65,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_renamed",
+  "why": "the page says EMERGENCY MEDICAL SERVICES; its two courses are EMT 100 and EMT 110",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "EMERGENCY MEDICAL TECHNICIAN",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "EMERGENCY MEDICAL TECHNICIAN – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will apply concepts related to the entire spectrum of EMS care including: airway, ventilation, oxygenation, trauma, cardiology, medical, and EMS operations",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will competently perform patient assessment (medical and trauma) psychomotor skills.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will competently perform upper airway adjuncts and suctioning psychomotor skills.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will competently perform oxygen and bag-valve mask (apneic patient) psychomotor skills.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will competently perform cardiac arrest management and AED psychomotor skills.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will competently perform bleeding control and shock psychomotor skills.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Students will competently perform spinal immobilization psychomotor skills.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Students will competently perform fracture and dislocation immobilization psychomotor skills",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Students will competently perform pre-hospital childbirth psychomotor skills.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

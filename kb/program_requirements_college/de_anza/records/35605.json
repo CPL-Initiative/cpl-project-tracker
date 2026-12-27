@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Synthesize critical, empathetic, creative, cooperative and independent thinking skills",
+    "Demonstrate the ability, both orally and in writing, to analyze meaning within various modes of cultural production in relation to their political, economic, social and religious context",
+    "Formulate knowledge of the deep connections between and within the complexities of diverse historical periods and cultural traditions as a framework for a dynamic understanding of the contemporary world",
+    "Develop the practice of thinking through moral and ethical problems and examining one’s own assumptions",
+    "Deepen sources of wisdom through a complex understanding of how others have dealt with failures, successes, adversities and triumphs",
+    "Cultivate the capacity for personal, as well as social change"
+   ],
    "careers": []
   },
   "blocks": [
@@ -243,5 +250,70 @@
    "No program learning outcomes are printed in the text; the description mentions 'professional careers' generally but names no specific career."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/humanities-fall-2022",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Humanities",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "35605",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "humanities-fall-2022"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Synthesize critical, empathetic, creative, cooperative and independent thinking skills",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability, both orally and in writing, to analyze meaning within various modes of cultural production in relation to their political, economic, social and religious context",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Formulate knowledge of the deep connections between and within the complexities of diverse historical periods and cultural traditions as a framework for a dynamic understanding of the contemporary world",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop the practice of thinking through moral and ethical problems and examining one’s own assumptions",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Deepen sources of wisdom through a complex understanding of how others have dealt with failures, successes, adversities and triumphs",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Cultivate the capacity for personal, as well as social change",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

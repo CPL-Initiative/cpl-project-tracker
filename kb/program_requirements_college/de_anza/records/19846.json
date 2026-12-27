@@ -141,7 +141,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Prepare and review a database design that includes logical and system representations",
+    "Design, code and debug SQL and PL/SQL programs",
+    "Apply performance tuning techniques to large-scale database applications",
+    "Create, design and debug intermediate level programs with basic C programming language",
+    "Create a database that is optimized to meet defined technical requirements"
+   ],
    "careers": [
     "data analyst",
     "business analyst",
@@ -352,5 +358,66 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/public/?orgEntityId=20",
+   "heading": "Learning Outcomes",
+   "printed_title": "Database Development Practitioner",
+   "printed_award": null,
+   "printed_control_number": "19846",
+   "printed_sets": [
+    "COA_Database Development Practitioner"
+   ],
+   "filed_in": "kb/program_outcomes_printed/de_anza_public_view.json",
+   "key": "0eb3071b-4bb6-11f0-bbbc-d18437912555"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Prepare and review a database design that includes logical and system representations",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design, code and debug SQL and PL/SQL programs",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply performance tuning techniques to large-scale database applications",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Create, design and debug intermediate level programs with basic C programming language",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Create a database that is optimized to meet defined technical requirements",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

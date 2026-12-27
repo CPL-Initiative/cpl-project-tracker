@@ -130,7 +130,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "In an oral presentation, students will display effective speech delivery.",
+    "When engaging in a critical discussion or debate, students should demonstrate critical thinking and understanding of a debate position, including the position's reasoning.",
+    "Students will demonstrate communication competence from an intercultural setting.",
+    "When in a communication interaction, students will demonstrate their communication competency in personal and professional relationships."
+   ],
    "careers": []
   },
   "blocks": [
@@ -240,5 +245,56 @@
    "No program learning outcomes or named careers are printed for this award; occupations mentioned (e.g., law, negotiation) appear only in course descriptions and were not recorded."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "COMMUNICATION STUDIES",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "COMMUNICATION STUDIES – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "In an oral presentation, students will display effective speech delivery.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "When engaging in a critical discussion or debate, students should demonstrate critical thinking and understanding of a debate position, including the position's reasoning.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate communication competence from an intercultural setting.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "When in a communication interaction, students will demonstrate their communication competency in personal and professional relationships.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

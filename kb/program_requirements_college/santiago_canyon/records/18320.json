@@ -147,7 +147,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Think critically about how individuals are influenced by political, economic, cultural and family institutions in various cultural settings.",
+    "Experience using social science methods of data collection and analysis in order to draw logical conclusions about individuals and society.",
+    "Discuss, compare and contrast, and analyze U.S. and world political systems in various historical periods."
+   ],
    "careers": []
   },
   "blocks": [
@@ -986,5 +990,52 @@
   "STATC1000E",
   "STATC1000H"
  ],
- "source_coverage": 0.98
+ "source_coverage": 0.98,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "heading": "Learning Outcomes",
+   "printed_title": "Liberal Arts: Social and Behavioral Sciences, AA",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "18320",
+   "printed_sets": [
+    "Liberal Arts: Social and Behavioral Sciences, AA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "7e4038a4-31a8-11f0-a70e-9f50bbf894f4"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Think critically about how individuals are influenced by political, economic, cultural and family institutions in various cultural settings.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Experience using social science methods of data collection and analysis in order to draw logical conclusions about individuals and society.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Discuss, compare and contrast, and analyze U.S. and world political systems in various historical periods.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

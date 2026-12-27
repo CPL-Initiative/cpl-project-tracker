@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a working command of a core vocabulary of approximately 1500 Vietnamese words and essential sentence structures necessary to request and provide information, both orally and in writing, and to engage in meaningful communication with native Vietnamese speakers, using appropriate language, style, sensitivity and respectfulness in high-frequency situations within familiar contexts",
+    "Demonstrate an increasingly accurate grasp of social protocols and contributions of Vietnamese-speaking cultures by analyzing and comparing them to their own cultures"
+   ],
    "careers": [
     "local, state or federal civil service",
     "private sector"
@@ -281,5 +284,42 @@
    "Source URL references fall-2025 while catalog year is 2026-2027; reviewer may confirm version."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/vietnamese-language-and-culture-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Vietnamese Language and Culture",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "45189",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "vietnamese-language-and-culture-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a working command of a core vocabulary of approximately 1500 Vietnamese words and essential sentence structures necessary to request and provide information, both orally and in writing, and to engage in meaningful communication with native Vietnamese speakers, using appropriate language, style, sensitivity and respectfulness in high-frequency situations within familiar contexts",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an increasingly accurate grasp of social protocols and contributions of Vietnamese-speaking cultures by analyzing and comparing them to their own cultures",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

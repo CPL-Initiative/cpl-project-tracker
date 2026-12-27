@@ -134,7 +134,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of the basic theories of biology.",
+    "Demonstrate a knowledge of and an ability to apply and effectively communicate the scientific method."
+   ],
    "careers": [
     "teaching",
     "medicine",
@@ -234,5 +237,45 @@
   "CHEM200AH",
   "CHEM200B"
  ],
- "source_coverage": 0.667
+ "source_coverage": 0.667,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "heading": "Learning Outcomes",
+   "printed_title": "Biology, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11856",
+   "printed_sets": [
+    "Biology, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "f207a7c5-63c0-11ea-b501-8bcb41030c9d"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of the basic theories of biology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate a knowledge of and an ability to apply and effectively communicate the scientific method.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

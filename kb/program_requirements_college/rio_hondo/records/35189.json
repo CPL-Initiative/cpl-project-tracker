@@ -129,7 +129,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to describe the liabilities and best practices for complying with laws and regulations regarding waste and hazardous waste management.",
+    "Students will be able to make rational evaluations and collaborative decisions through skill competency including sampling, analysis, and interpretation of data.",
+    "Students will gain a practical, working knowledge of the principles and practices of the waste and hazardous waste management industry, including the operation, management, and compliance and enforcement of regulations."
+   ],
    "careers": [
     "waste management field",
     "environmental field"
@@ -222,5 +226,49 @@
    "Careers recorded are career fields named in the program description ('enter the waste management field', 'work in the environmental field')."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ENVIRONMENTAL TECHNOLOGY/WASTE MANAGEMENT",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ENVIRONMENTAL TECHNOLOGY/WASTE MANAGEMENT – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to describe the liabilities and best practices for complying with laws and regulations regarding waste and hazardous waste management.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to make rational evaluations and collaborative decisions through skill competency including sampling, analysis, and interpretation of data.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will gain a practical, working knowledge of the principles and practices of the waste and hazardous waste management industry, including the operation, management, and compliance and enforcement of regulations.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

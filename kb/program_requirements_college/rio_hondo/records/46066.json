@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Provided a hypothetical situation, students will identify prominent community problems and issues that need to be addressed.",
+    "Given a problem, students will identify prominent stakeholders and their explicit and implied needs.",
+    "Students will identify the essential components of an effective business plan and demonstrate each part of the business plan."
+   ],
    "careers": []
   },
   "blocks": [
@@ -280,5 +284,49 @@
    "No program learning outcomes or careers are printed in the program section; career mentions in individual course descriptions were not used."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "INNOVATION, INVENTION, AND ENTREPRENEURSHIP",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "INNOVATION, INVENTION, AND ENTREPRENEURSHIP – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Provided a hypothetical situation, students will identify prominent community problems and issues that need to be addressed.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Given a problem, students will identify prominent stakeholders and their explicit and implied needs.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will identify the essential components of an effective business plan and demonstrate each part of the business plan.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

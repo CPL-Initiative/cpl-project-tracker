@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Produce comprehensible high-intermediate spoken English on academic topics through one-on-one, group and public speaking situations",
+    "Demonstrate listening comprehension of a variety of high-intermediate materials, including academic lectures, newscasts, dialogues and interviews, by taking notes and answering questions",
+    "Develop high-intermediate English reading comprehension skills and vocabulary building skills in extended written materials",
+    "Demonstrate understanding and usage of high-intermediate vocabulary in readings and writing",
+    "Write well-developed, single and connected narrative, descriptive and explanatory paragraphs demonstrating high-intermediate grammar and vocabulary in response to reading materials",
+    "Evaluate own writing for rhetorical structure, clarity, organization and grammatical correctness by means of revision and editing"
+   ],
    "careers": []
   },
   "blocks": [
@@ -162,5 +169,70 @@
    "No program learning outcomes or careers are printed in the text. The catalog text is cut off at the end (program metadata section)."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/english-as-a-second-language-high-intermediate-level-fall-2024",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "English as a Second Language High Intermediate Level",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": "44021",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "english-as-a-second-language-high-intermediate-level-fall-2024"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Produce comprehensible high-intermediate spoken English on academic topics through one-on-one, group and public speaking situations",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate listening comprehension of a variety of high-intermediate materials, including academic lectures, newscasts, dialogues and interviews, by taking notes and answering questions",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop high-intermediate English reading comprehension skills and vocabulary building skills in extended written materials",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate understanding and usage of high-intermediate vocabulary in readings and writing",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Write well-developed, single and connected narrative, descriptive and explanatory paragraphs demonstrating high-intermediate grammar and vocabulary in response to reading materials",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Evaluate own writing for rhetorical structure, clarity, organization and grammatical correctness by means of revision and editing",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

@@ -123,7 +123,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a consistent working command of essential vocabulary (recognize and reproduce at least 600-800 Korean characters) and language structures necessary to request and provide, orally and in writing, and be able to communicate with native speakers of Korean, using the appropriate language, style, sensitivity and level of respectfulness on a more complex/abstract range of information relating to high-frequency situations in a familiar context",
+    "Demonstrate an increasingly accurate grasp of social protocols and contributions of Korean-speaking cultures, by analyzing and comparing them to one’s own cultures(s)"
+   ],
    "careers": [
     "civil service",
     "private sector"
@@ -309,5 +312,42 @@
    "No program learning outcomes appear in the provided text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/korean-language-and-culture-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Korean Language and Culture",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "41861",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "korean-language-and-culture-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a consistent working command of essential vocabulary (recognize and reproduce at least 600-800 Korean characters) and language structures necessary to request and provide, orally and in writing, and be able to communicate with native speakers of Korean, using the appropriate language, style, sensitivity and level of respectfulness on a more complex/abstract range of information relating to high-frequency situations in a familiar context",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an increasingly accurate grasp of social protocols and contributions of Korean-speaking cultures, by analyzing and comparing them to one’s own cultures(s)",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

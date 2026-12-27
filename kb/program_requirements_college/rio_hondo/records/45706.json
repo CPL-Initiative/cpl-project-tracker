@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to use appropriate technology to solve mathematical problems and/or interpret data, and judge the reasonableness of their results.",
+    "Students will be able to create, interpret, and analyze graphical representations of data and/or equations.",
+    "Students will apply critical-thinking and problem-solving skills in a programming environment.",
+    "Students will design and write usable and effective computer programs using a high-level language.",
+    "Students will be able to solve quantitative problems in statistics focused on probability, hypothesis testing, and confidence intervals."
+   ],
    "careers": [
     "data analytics industry"
    ]
@@ -201,5 +207,63 @@
    "Career entry 'data analytics industry' is taken from the description ('prepares students for work in the data analytics industry'); the description also mentions 'a data science profession', which a reviewer may also count as a career field."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "DATA ANALYTICS",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "DATA ANALYTICS – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to use appropriate technology to solve mathematical problems and/or interpret data, and judge the reasonableness of their results.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to create, interpret, and analyze graphical representations of data and/or equations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will apply critical-thinking and problem-solving skills in a programming environment.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will design and write usable and effective computer programs using a high-level language.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to solve quantitative problems in statistics focused on probability, hypothesis testing, and confidence intervals.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will describe international trade processes and the functions of the foreign exchange market.",
+    "Students will apply integrated marketing strategies with customers, partners, and regulators in the global marketplace.",
+    "Students will analyze management ethical issues and cultural sensitivities in global business.",
+    "Students will strengthen their skills to present a thorough review of the potential benefits, costs, and risks of doing business abroad and how the political, economic, and legal systems of countries vary."
+   ],
    "careers": [
     "international business",
     "management position in international business"
@@ -217,5 +222,57 @@
    "Careers taken from the certificate description: 'pursue a career in international business' and 'can lead to a management position in international business'; a reviewer may decide whether the second counts as a job title."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_printed_under_another_award",
+  "confidence": 60,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_other_award",
+  "why": "the record is the certificate; the section prints the same four outcomes for International Business Management",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "INTERNATIONAL BUSINESS",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "INTERNATIONAL BUSINESS – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will describe international trade processes and the functions of the foreign exchange market.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will apply integrated marketing strategies with customers, partners, and regulators in the global marketplace.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will analyze management ethical issues and cultural sensitivities in global business.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will strengthen their skills to present a thorough review of the potential benefits, costs, and risks of doing business abroad and how the political, economic, and legal systems of countries vary.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

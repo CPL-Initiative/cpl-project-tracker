@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Be prepared for careers in Geographical Information Systems (GIS), Land Surveying, and Digital Photogrammetry."
+   ],
    "careers": [
     "Geographic Information Systems",
     "Land Surveying",
@@ -212,5 +214,38 @@
   "SURV229",
   "SURV230"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=108",
+   "heading": "Learning Outcomes",
+   "printed_title": "Land Surveying, CA",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "21668",
+   "printed_sets": [
+    "Land Surveying, COA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "c85320b5-46d5-11e9-82d5-df058590d715"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Be prepared for careers in Geographical Information Systems (GIS), Land Surveying, and Digital Photogrammetry.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }
