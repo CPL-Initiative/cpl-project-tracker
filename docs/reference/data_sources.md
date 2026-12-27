@@ -387,8 +387,8 @@ needed to read. Nothing is loaded or shown; whether to show it is Sam's call. La
 
 ### San Diego College of Continuing Education's outcomes page
 Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at
-https://slo.sdcce.edu/, one public page. What it holds: *Program Student Learning Outcomes* for about ten departments, four
-or so each (Automotive, Skilled and Technical Trades; Business, Computers and Information Technology; Child Development).
+https://slo.sdcce.edu/, one public page. What it holds: 35 program outcomes under ten departments (Automotive, Skilled
+and Technical Trades; Business, Computers and Information Technology; Child Development; and seven more).
 They belong to a department and not to one program. Plug-in: outcomes for its 100 program records that hold none, flag
 `outcomes_set_by_the_department`, confidence 50. Connection: one page read through `kb/_college_page_read.py`
 (run 52151792359; the plan is on `claude/sdcce-outcomes-read-s880`). Its course outcomes sit in an assessment system that
