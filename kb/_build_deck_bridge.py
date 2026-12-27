@@ -123,10 +123,17 @@ def drawn(root, pick, colleges, lit):
             "dots": [[round(x, 1), round(y, 1), turn[i]] for i, (x, y) in enumerate(P)]}
 
 
+def listed_title(root, i):
+    """The title the live Courses list shows for a shared ID (unified_courses_index.js: id, title, subject, kind)."""
+    with open(os.path.join(root, "unified_courses_index.js"), encoding="utf-8") as f:
+        return json.loads(re.search(r'\["%s",("(?:[^"\\]|\\.)*")' % re.escape(i), f.read()).group(1))
+
+
 def awarding(root, pick, mine):
     ad = read(root, "kb/exhibits_adoption.json")
     got = ad["credentials"][pick["credential"]]["a"]
-    return {ad["colleges"][int(i)] for i, v in got.items() if v and any((ad["colleges"][int(i)], code(c)) in mine for c, _ in v[1])}
+    at = [pick["one_college"].get(c.strip(), c.strip()) for c in ad["colleges"]]
+    return {at[int(i)] for i, v in got.items() if v and any((at[int(i)], code(c)) in mine for c, _ in v[1])}
 
 
 def outcomes(root, pick, listed):
@@ -153,18 +160,20 @@ def build(root=ROOT, pick=None):
     pick = pick or read(root, "kb/reference/deck_bridge_example.json")
     mem = js(root, "unified_courses_members.js")
     rows, one = mem["members"][pick["id"]], pick["one_college"]
-    listed = [(mem["colleges"][x["c"]], code(x["n"])) for x in rows]
+    listed = [(mem["colleges"][x["c"]].strip(), code(x["n"])) for x in rows]   # one name in the file ends in a space
     name = [one.get(c, c) for c, _ in listed]
     mine = {(n, c) for n, (_, c) in zip(name, listed)}
     colleges = sorted(set(name))
     today = maybe("the colleges that award the credit", lambda: awarding(root, pick, mine)) or set()
-    official = maybe("the statewide description", lambda: next(d for d in read(root, "kb/reference/cid_descriptors.json")["descriptors"] if d["descriptor"] == pick["id"]))
+    cids = maybe("the C-ID descriptors", lambda: read(root, "kb/reference/cid_descriptors.json")["descriptors"]) or []
+    official = next((d for d in cids if d["descriptor"] == pick["id"]), None)
+    title = official["title"] if official else maybe("the course's title in the list", lambda: listed_title(root, pick["id"]))
     align = maybe("the issuer's skills", lambda: read(root, "library/adopt/adopt_align.json"))
     skills = maybe("the issuer's skills", lambda: align["align"][pick["credential"]]["skills"]) if align else None
     reach = maybe("the programs", lambda: programs(root, {x["cn"] for x in rows if x.get("cn")})) or (None, None, None)
     return {"schema": 1, "counted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "id": pick["id"], "id_kind": pick["id_kind"], "course": pick["course"], "credential": pick["credential"], "issuer": pick["issuer"],
-            "title": official["title"] if official else None, "names_credential": bool(official) and pick["credential"] in official["description"],
+            "title": title, "no_cid": bool(cids) and not official and not [d for d in cids if pick["credential"] in (d.get("description") or "")], "names_credential": bool(official) and pick["credential"] in official["description"],
             "courses": len(rows), "colleges": len(colleges), "titles": len({re.sub(r"\s+", " ", x["t"]).strip().lower() for x in rows}),
             "outcomes": maybe("the outcomes collected", lambda: outcomes(root, pick, listed)), "skills": [s["domain"] for s in skills] if skills else None,
             "illustrative": "illustrative" in align.get("method", "") if align else None, "today": len(today) or None,

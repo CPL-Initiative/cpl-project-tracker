@@ -2723,7 +2723,8 @@
   function openWords() {
     var tab = state.tab, words = state.words, rows = bagFor(tab).rows;
     if (!words) return Promise.resolve();
-    function named(t) { return rows.filter(function (r) { return esc(r.title) === t; })[0]; }
+    /* a row answers to its title, and a course to its shared ID, which outlives a new title */
+    function named(t) { return rows.filter(function (r) { return esc(r.title) === t; })[0] || (tab === "courses" && rows.filter(function (r) { return esc(r.code) === t; })[0]); }
     function open(row) { state.words = state.query = esc(row.title); state.picked[tab] = rowKey(tab, row); }
     if (named(words)) { open(named(words)); return Promise.resolve(); }
     var A = window.CPL_COMMONS_ASE;
