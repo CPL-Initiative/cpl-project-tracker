@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _card_descriptions as cards  # noqa: E402
+import alias_chain  # noqa: E402
 import official_descriptions as official  # noqa: E402
 
 STORE = os.path.join(HERE, "drafted_descriptions.json")
@@ -37,7 +38,7 @@ BRIEF = """You write short, plain descriptions of community college courses. Eac
 For each course the page gives:
 - SHARED: topics that at least a third of the colleges' texts name, each with the number of texts that name it.
 - SOME: topics that only a few name.
-- Up to five of the colleges' texts, to show how the topics fit together.
+- Up to four of the colleges' texts, to show how the topics fit together.
 
 Write two things for each course.
 
@@ -50,9 +51,13 @@ Write two things for each course.
    - When the title and the topics disagree, follow the topics.
 2. "some_also": one sentence that opens "Some colleges also include" and names up to seven real topics from SOME. Leave it an empty string when SOME holds only general words.
 
+Two slips to avoid from the first draft on:
+- No sentence lists more than eight items. When SHARED is long, keep the twelve most named and put them in two or three sentences, like with like.
+- Words such as role, issues, perspectives, views, forces, concerns, change, awareness, comparison, society, world, period and projects are topics too. Use one only when it stands on the SHARED line. The closing sentence takes its topics from SOME word for word.
+
 Read each sentence back before you keep it. Every item must be something a student studies or does: "patient care" is, "clients", "lecture", "subjects", "groups" and "the auditor" alone are not, so join them to what they belong to in the texts (counseling clients, auditing) or leave them out. Say an idea once. The main sentences read as one plain catalog description, not as a list of index terms.
 
-Never write a college's name, a brand or product name, a course number, units, hours, a prerequisite, or who may enroll. Never copy eight words in a row from a text. American spelling.
+Never write a college's name, a brand or product name (even one on the SHARED line: say spreadsheet software), a course number, units, hours, a prerequisite, or who may enroll. Never copy eight words in a row from a text. American spelling.
 
 Write one JSON array, in page order, with one object a course: {"id": "...", "description": "...", "some_also": "..."}. The id is the first item of the course's heading line."""
 
@@ -84,7 +89,8 @@ def stem(w):
 FRAME = {stem(w) for w in """apply applies applied application applications practice practices practical skill skills knowledge work works working prepare prepares preparing preparation
 gain gains build builds building area areas field fields key main real situation situations setting settings way ways method methods technique techniques process processes create creates
 creating perform performs performing career careers understand understanding identify describe discuss related current common needed necessary professional ability activities
-covering considers surveys survey surveying throughout many every relation linked""".split()}
+covering considers surveys survey surveying throughout many every relation linked
+aspects elements examples involving around applying special times""".split()}
 
 
 def tokens(text):
@@ -170,7 +176,7 @@ def shared(texts, share=None):
     return sorted(out[0], key=lambda x: (-x[0], x[1])), sorted(out[1], key=lambda x: (-x[0], x[1]))[:10]
 
 
-def page(courses, most=5, share=None):
+def page(courses, most=4, share=None):
     """The writer's one page: for each course its title, the counted topics and its few most typical texts. No college is named."""
     lines = []
     for i, title, texts in courses:
@@ -178,7 +184,7 @@ def page(courses, most=5, share=None):
         words = {w for _, t in both for w in content(t)}
         typical = sorted(texts, key=lambda t: (-len(words & content(t)), len(t)))[:most]
         lines += ["## %s | %s | %d texts" % (i, title, len(texts)), "SHARED: " + "; ".join("%s %d" % (w, c) for c, w in both),
-                  "SOME: " + "; ".join("%s %d" % (w, c) for c, w in some)] + ["- " + " ".join(t.split()[:90]) for t in typical] + [""]
+                  "SOME: " + "; ".join("%s %d" % (w, c) for c, w in some)] + ["- " + " ".join(t.split()[:75]) for t in typical] + [""]
     return "\n".join(lines)
 
 
@@ -281,7 +287,7 @@ def store(folder):
                 drafts[i] = {"d": " ".join(one["description"].split()), "also": " ".join((one.get("some_also") or "").split()), "from": numbers}
     doc = {"_what": "Drafted descriptions of M-IDs, written from the catalog texts of five or more colleges (kb/draft_descriptions.py). "
                     "d: the main sentences. also: what a few colleges add. from: the control numbers of the texts used.",
-           "drafts": drafts, "held": held}
+           "ids_through": list(alias_chain.ALIAS_MAPS)[-1], "drafts": drafts, "held": held}
     with open(STORE, "w", encoding="utf-8") as f:
         f.write(json.dumps(doc, ensure_ascii=False, indent=0) + "\n")
     why = collections.Counter(re.sub(r"\d+|:.*", "", b[0]).strip() for b in held.values())

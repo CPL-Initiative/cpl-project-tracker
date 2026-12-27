@@ -67,11 +67,28 @@ def official(course_id, table):
     return None
 
 
+def _today(doc):
+    """The drafts under today's ids. The store names the last re-mint its ids know; a later one is followed (kb/alias_chain.py), and where two
+    courses became one, the draft that stands on more texts is kept."""
+    drafts, through = doc.get("drafts") or {}, doc.get("ids_through")
+    if not through:
+        return drafts
+    import alias_chain
+    maps, out = alias_chain.load_maps(alias_chain.pending_maps([], baseline_through=through)[0]), {}
+    for old, one in drafts.items():
+        i = alias_chain.resolve_id(old, maps) if maps else old
+        if i and (i not in out or len(one["from"]) > len(out[i]["from"])):
+            out[i] = one
+    return out
+
+
 def drafted(path=DRAFTS):
     """{M-ID: {"d", "s"}} of the drafted descriptions, each labeled a draft with the number of college texts behind it."""
     if path not in _drafted:
-        doc = _read(*os.path.split(path)).get("drafts") or {}
-        _drafted[path] = {i: {"d": (one["d"] + " " + (one.get("also") or "")).strip(), "s": DRAFT % len(one["from"])} for i, one in doc.items()}
+        doc, now = _read(*os.path.split(path)), {}
+        for i, one in _today(doc).items():
+            now[i] = {"d": (one["d"] + " " + (one.get("also") or "")).strip(), "s": DRAFT % len(one["from"])}
+        _drafted[path] = now
     return _drafted[path]
 
 
