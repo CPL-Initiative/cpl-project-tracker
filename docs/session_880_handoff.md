@@ -13,6 +13,7 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 ## The live notes (00:47Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **00:47Z: MAIN IS RED. Nothing merges until it is fixed (the merge workflow says so for #5557, #5562, #5563).** Find the red test in the newest *JS tests* run on `main`, fix it, label the PR `fixes-main`.
 - **00:47Z: TASK 47: THE GUARDS ARE IN** (`language`, `generic`, `cert-name`, `abbreviation`, `common-course`, the ASE family's own form), each with its case; WIP pushed. A find for Sam later, by his Rule 5c: about 26 names whose course carries a C-ID or CCN under another title, such as *Introduction to Administration of Justice* to *Introduction to Criminal Justice* (AJ 110), *General Logic* to *Introduction to Logic*, *Cultural Anthropology* to *Introduction to Cultural Anthropology*. LEFT: the step in `js-tests.yml` (shard 4, beside *Exhibit AI-checked stamp (D13)*), planted mistakes, `sweep.sh wt_p4m origin/main sweep_names`, docs index check, PR with `cobix-review`.
 - **00:45Z: TASK 47: ALL 582 PASSING NAMES THAT ARE NOT CARPENTER MODULES ARE READ (names only). Do not print them again.** The reading asks for these guards, each with its case in the test:
   1. `language`: a name that is only a language (*Spanish*) needs its level (Rule 5h).
