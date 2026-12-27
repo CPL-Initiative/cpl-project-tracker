@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 78 (written Dec 27, about 20:36Z)
+
+- **COBIx cleared #5614** (head `57b1e0f11`, `main` merged in by the workflow) **and #5610** (head `07393c059`), so #5610 needs no Ready line. Both merge once #5615 is in and their `test` is green.
+- **Small follow-ups, after those two merge:** (1) the life slide keeps Sam's heading *Model curriculum*, and its first line says *one course descriptor, the paper behind a C-IDx* (the handbook's word; told Sam); a limit on the drawing's dots, about 60. (2) Undo in find and replace: one read of every title before the loop, and *taken back in part* when some rows went back.
+- **The line on #3358 is posted** for the twenty-second to twenty-fifth compacts. The check-in is armed for 21:24Z.
+- **Next work of my own:** the exhibit names follow-up to #5583, then Sierra's page (the blue header), then the cheaper way to draft descriptions.
+
 ## NEWEST STATE, 77 (written Dec 27, about 20:40Z)
 
 - **[#5616](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5616), the receipts** (`claude/receipts-outlines-moves-s880`, worktree `$S/verify`, head `18d0885bc`): live reads for Yuba, Canyons, Ventura, Moorpark, Oxnard and the 40 moves; the Library record's receipt without its link; two tracked rows closed. High-risk path (`kb/migrations/`), so it needs *Ready for COBIx review on <head>* once `test` is green, which waits on #5615.
