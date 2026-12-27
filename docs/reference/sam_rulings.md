@@ -1,7 +1,7 @@
 ---
 title: Sam's rulings — one place to look up what he has ruled, in his words
 date: 2026-11-14
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [reference, rulings, governance-team-enablement, decide-and-record]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -37,6 +37,7 @@ Columns: **Date** · **Sam's words** · **Where** · **Governs** · **`cpl_memor
 
 | Date | Sam's words | Where | Governs | `cpl_memory` | Replaced by |
 |---|---|---|---|---|---|
+| 2026-12-27 | (pasted from COBIx's note) "M-IDs carry a deliberately lower bar: no transfer guarantee and no implication of transferability — strictly a reference that local courses under different titles or codes are equivalent enough for CPL purposes." | Pasted by Sam in session, S880, about 5:25 AM PT, from COBIx's note of Sam's voice message at 5:13 AM PT | Why M-IDs exist, the bar they set, the law that gives them force and the bridge to credentials: [`mid-strategy-cpl-equivalency`](../kb-notes/mid-strategy-cpl-equivalency.md). The name *M-ID* stays open | — | |
 | 2026-12-26 | "What else we have on our punch list for now? I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data and cors data needed as well as new procedures to write all the synthetic disrupters still needed." | In session, S879, about 5:20 PM PT (by voice: *synthetic disrupters* are the synthesized descriptions) | The next run is the missing pieces: catalogs, course outlines and a procedure that writes descriptions: [plan](../plans/missing_pieces_run_plan.md), [harvest](lanes/program-requirements-harvest.md) | `r-missing-pieces-run-next-sam-2026-12-26` | |
 | 2026-12-26 | (pasted from COBIx's note) "Asking colleges to 'review your courses, programs and outcomes... and send us what has changed' gives homework to staff who are already overloaded. The audience is mainly Chancellor's Office leadership, so the close should say what CO leadership can align, sponsor and unlock, and that colleges are asked for nothing new." | Pasted by Sam in session, S879, about 2:50 PM PT | The deck closes on *Bringing Vision 2030 together*: align, scale, share the stewardship, measure; no slide asks a college for new work; [commons](lanes/commons.md) | `r-deck-close-speaks-to-leadership-nothing-new-for-colleges-sam-2026-12-26` | |
 | 2026-12-26 | (pasted from COBIx's note) "Sam approved all seven deck-wide recommendations ... Add a closing slide ... that brings the story back to Vision 2030"; "Split into a main story and a technical appendix"; "Move figures ... and lead with student, college, and system outcome figures" | Pasted by Sam in session, S879, 2:05 to 2:06 PM PT, from COBIx's review of the live deck | The Slide deck tells its story in about twelve slides, closes on a next step, and keeps the technical slides in an appendix; [commons](lanes/commons.md) | `r-deck-main-story-then-technical-appendix-sam-2026-12-26` | |

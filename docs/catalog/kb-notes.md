@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-633 document(s).
+634 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -618,6 +618,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [For "which colleges offer X", start at the course file, not the program file](../kb-notes/reference-course-level-mis-beats-program-level-coci.md) | reference | published | 2026-08-12 | 2026-08-12 |
 | [Hand it over in place: the hand-over box, where it writes, and the reader's pickup](../kb-notes/reference-commons-hand-over.md) | reference | internal | 2026-11-20 | 2026-11-23 |
 | [Issuing-agency authority sources for CER exhibit canonicalization](../kb-notes/reference-issuing-agency-authority-sources.md) | reference | published | 2026-07-07 |  |
+| [M-ID strategy: one shared ID for equivalent courses, for credit for prior learning](../kb-notes/mid-strategy-cpl-equivalency.md) | reference | published | 2026-12-27 | 2026-12-27 |
 | [MAP's landing page takes an exhibit code in its address](../kb-notes/reference-map-landing-page-exhibit-parameter.md) | reference | published | 2026-11-27 | 2026-11-27 |
 | [Our exhibit table keeps one exhibit ID per college and title, and reads the Articulation College column](../kb-notes/reference-exhibit-table-keeps-one-id-per-title.md) | reference | internal | 2026-12-16 | 2026-12-16 |
 | [Postgres full-text search pitfalls on freehand credential titles](../kb-notes/reference-postgres-fts-pitfalls-for-credential-titles.md) | reference | published | 2026-08-06 | 2026-08-06 |
