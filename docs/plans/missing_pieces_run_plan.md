@@ -1,0 +1,116 @@
+---
+title: "Missing pieces run: catalogs, course outlines and written descriptions (plan)"
+created: 2026-12-27
+updated: 2026-12-27
+tags: [plan, commons, college-collections, harvest]
+kb-status: internal
+related:
+  - "[[blocked_sources]]"
+  - "[[collection_rules]]"
+  - "[[program-requirements-harvest]]"
+  - "[[college_collections_plan]]"
+---
+
+# Missing pieces run: catalogs, course outlines and written descriptions
+
+**Sam's words (in session, S879, 2026-12-26, about 5:20 PM PT):** *"I would like to make another run at the missing
+pieces of our college collections next. Maybe there are untried options to get the remaining catalog data and cors
+data needed as well as new procedures to write all the synthetic disrupters still needed."* (By voice: *synthetic
+disrupters* are the synthesized descriptions.)
+
+**State: a plan. Nothing in it has started.** Every figure was read live on 2026-12-27 between 01:23Z and 01:30Z, for
+COCI's active programs and their courses. Count again before the first batch.
+
+## Counts
+
+| Piece | On file | Missing | The largest gaps |
+|---|---|---|---|
+| Catalog records of active programs | 18,450 of 20,282 | 1,832 | San Francisco 92, Skyline 50, Ohlone 48, Mt. San Antonio 45, then Glendale, Golden West, Los Angeles Southwest and San Diego Continuing Education with 41 each |
+| Program learning outcomes | 15,317 of 20,282 | 4,965 | 1,832 have no record; 3,133 have a record that holds no outcomes (Rio Hondo 295, Glendale 185, Victor Valley 173, El Camino 160, Mt. San Jacinto 108, San Diego Continuing Education 97, North Orange Continuing Education 79) |
+| Student learning outcomes of courses | 56,686 of 88,735 | 32,049 | 26 colleges hold none, 16,057 courses; the other 15,992 are at colleges that hold some |
+| Course objectives | 44,341 of 88,735 | 44,394 | not split by college yet |
+| Descriptions of common courses | 15,363 of 15,920 joined by two or more local courses | 557 | 14,871 of them show one college's own words; 2,769 of those join five or more local courses |
+| Descriptions of common subjects | 182 drafts of 247 | 65 | |
+| Descriptions of programs, exhibits, credentials | none found for programs; exhibits and credentials to be counted | | the detail panel says *No synthesized description is on file for this record* |
+
+## Step 1. Leads a session can work now (5,907 courses at 13 colleges)
+
+The route for each college is on file in `kb/reference/college_collection_paths.json` (472 rows, one per college and
+data type, with what blocked it). Start there, never from the hunt list alone. Ranked by courses freed:
+
+| College | Courses with no outcomes | Lead on file | First move |
+|---|---|---|---|
+| Ventura, Moorpark, Oxnard | 867, 845, 510 | The district's public *Course Outlines of Record* search, `https://catalog.vcccd.edu/course-search/`, with a details API | Work out the request from the page, one request at a time, for ACCT V01A, V01B and V02. Its robots.txt closes `/js/`, `/search/` and `/pdf/` |
+| Mendocino, Yuba, Barstow, Woodland | 537, 443, 302, 242 | *eLumen possible view* (Sam's list of November 29); no address confirmed | Find each address, then read it as the public or with the guest sign-in |
+| Imperial Valley, Madera, San Diego Continuing Education | 560, 471, 267 | Public curriQunet outlines whose one sampled page printed no outcomes. Chaffey's same verdict came from a bad sample. San Diego's rows disagree: the census says outcomes print, the path registry says none | Open three outlines at each. Imperial's Simple Syllabus library has 34 syllabi, about 19 of its courses |
+| Compton, Calbright | 491, 30 | eLumen trial shells, never read; the address is not in the registry | The guest sign-in, the one sign-in ruled for a session (Sam, 2026-11-29; [`blocked_sources`](../reference/blocked_sources.md)) |
+| Palo Verde | 342 | `https://www.paloverde.edu/accreditation/slo.html` lists 501 outcomes for 174 courses under older codes; archived 2025-26 course pages exist | Match the older codes, and mark the rows with their year |
+
+## Step 2. Colleges that need a person or a partner (10,150 courses at 13 colleges)
+
+| Colleges | Courses | On file |
+|---|---|---|
+| Fullerton, Cypress, North Orange Continuing Education | 1,409, 1,070, 309 | Sam is working on this district himself. Ask him where it stands |
+| Santa Monica | 1,343 | No automated reads (Sam); its robots.txt closes the host |
+| Pasadena, MiraCosta | 1,318, 528 | Behind a sign-in; Pasadena's access is asked for |
+| Canyons, Taft | 1,188, 356 | Sam emailed both about December 11; recheck December 29 |
+| Citrus | 1,007 | Waits for a CourseLeaf API (Sam, 2026-12-08) |
+| Ohlone, Copper Mountain | 739, 192 | The outline host refuses |
+| Cañada, Skyline | 425, 266 | The district's outline host is closed by robots.txt; Skyline shows three outlines |
+
+A refusal, a robots.txt rule or a sign-in is never routed around, and an archive's copy of such a page is the same thing.
+Three routes stay open, and none is on file as tried:
+
+- **A state copy, by partnership.** To confirm first: ASSIST and C-ID receive the outlines colleges submit for review,
+  and COCI holds each course's record. One agreement would answer for many colleges, which is the move from manual
+  collection to API integrations Sam described on December 26.
+- **The curriculum system's own export.** A curriculum office can hand over all its outcomes in one file, or allow its
+  vendor (curriQunet, eLumen, CourseLeaf) to share them. The note to eLumen about its API is drafted and unsent.
+- **Syllabus libraries other than Simple Syllabus,** such as Concourse. The Simple Syllabus libraries were looked up on
+  December 8.
+
+Sam makes each ask; COBI drafts it and sends nothing.
+
+Steps 1 and 2 cover all 26 colleges with no outcomes (16,057 courses). The 15,992 courses at colleges that hold some
+stay in the outline queue (`python3 scripts/next_slo_colleges.py --all`); 36 colleges lack 200 or more, led by Cerritos
+573 and Mt. San Antonio 541.
+
+## Step 3. Catalogs and program outcomes
+
+1. List the 1,832 programs by the reason on file and open three real ones per reason. `collect_hunts.json` holds 25
+   rows held for a person, 18 pages not found, 7 wrong sections and 6 tool gaps.
+2. Start with San Francisco (92) and Skyline (50).
+3. For the 3,133 records with no outcomes, open two program pages at each of the seven colleges named in the table. Either
+   the catalog prints none, or the reader misses the heading. A reader fix frees a whole college.
+
+## Step 4. A procedure that writes descriptions
+
+**Order.** The 2,769 common courses that join five or more local courses and show one college's words, then the rest of
+the 14,871, the 65 subjects with no draft, programs, exhibits and credentials.
+
+**Sources.** Every member course's own catalog description, its outcomes and its objectives. Where a C-ID or common
+course number has an official descriptor, that text stands as it is. The detail panel already promises that nothing is
+written from the title, and the procedure keeps that promise.
+
+1. **Gather** the members' texts, and keep the list of courses each draft rests on.
+2. **Find the shared topics:** the ones at least half of the members name.
+3. **Draft** two or three plain sentences, with no college's name, brand or unit count.
+4. **Check by machine:** each topic in the draft stands in at least two members' texts.
+5. **Second reading** by another model, draft against sources.
+6. **Load as a draft** with a bare flag, a 0 to 100 confidence and a receipt. The panel says *Synthesized draft* until a
+   person reviews it, and a person's edit is never overwritten.
+7. **Show Sam the first ten.**
+
+**Test before the first batch:** 20 common courses that have an official C-ID descriptor. Draft each from its members
+alone and compare it with the descriptor. Measure the cost on those 20; a cost above a standing limit is Sam's call.
+
+**Beside it:** Sam also wants the unique outcomes consolidated to *"their most basic forms."* The live lists hold
+274,352 SLO statements in 223,665 wordings and 62,470 PLO statements in 43,242. That needs its own plan on
+[#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358) first.
+
+## First session's order
+
+1. Count again. 2. The Ventura district's three sample courses, since one reader frees 2,222. 3. Three outlines each at
+Imperial Valley, Madera and San Diego Continuing Education. 4. Palo Verde's own page. 5. The eLumen six: Mendocino, Yuba,
+Barstow, Woodland, Compton and Calbright. 6. The test of 20 descriptions, beside the reads. 7. The missing catalog
+records by reason. 8. One card for Sam on the state copies, with the North Orange question.

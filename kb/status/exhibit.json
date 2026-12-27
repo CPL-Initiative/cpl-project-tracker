@@ -99,11 +99,11 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-26T21:31:15Z",
+  "written_at": "2026-12-27T01:09:48Z",
   "project": "exhibit",
   "next_step": {
-    "title": "The names nobody has touched yet",
-    "text": "A recheck of about 400 exhibit titles on evidence comes next, and only the doubtful ones go to a person. A quiet label after each title will show its kind of credit."
+    "title": "The rest of the names nobody has touched",
+    "text": "226 of 461 exhibit names pass a check on evidence and leave the list after the next nightly. The numbered modules and the certifications come next, and only the doubtful ones go to a person."
   },
   "changes": [
     {
@@ -225,6 +225,10 @@
     {
       "at": "2026-12-26T20:12:00Z",
       "text": "Every exhibit title shows its CPL type as a chip that opens the list of titles with that type (PR 5546)."
+    },
+    {
+      "at": "2026-12-26T23:59:00Z",
+      "text": "The Exhibits tab gave up its Queue and Progress pages, whose work is in College Collections (PR 5560)."
     }
   ]
 }
