@@ -24,7 +24,7 @@ There are **two** layers:
 | `common_courses.json` | Course | Catalog of common courses (identifier + title + official MQ discipline). | `course_id` (a CCN-ID, C-ID, or M-ID) |
 | `course_crosswalk.json` | Course | Map each local college course → a `course_id`. Many-to-one. | `"<college> :: <course_code> :: <local_title>"` |
 | `reference/cid_descriptors.json` | Reference | Official C-ID approved course descriptors (495). Read-only authority. | — |
-| `reference/ccn_courses.json` | Reference | Approved AB 1111 Common Course Numbers (58 so far), from COCI. Read-only authority. | — |
+| `reference/ccn_courses.json` | Reference | Approved AB 1111 Common Course Numbers (58 so far), from COCI, each with its official description from the Chancellor's Office template (`_read_ccn_templates.py`). Read-only authority. A C-ID or CCN course shows the official text everywhere: `official_descriptions.py`. | — |
 | `reference/mq_disciplines.json` | Reference | Official CCC discipline titles (19th Ed. Minimum Qualifications Disciplines Index) — **248 titles** (re-validated 2026-07-11 by a positional PDF re-parse; the prior text parse had dropped 8, incl. Accounting; #746). Controlled vocabulary for the `discipline` field + the CCR fire-gate. Companion `reference/mq_sections.json` carries per-discipline `mq_list` (masters / not_masters / both_lists / noncredit_53412) — the faculty-qualification signal the CSR renders as 🎓/🔧 chips and the CCR scanner feeds adjudicators. | — |
 | `reference/subject_discipline_map.json` | Reference | Subject-code → MQ discipline lookup used by the M-ID consolidation generator (STAGING draft; 309 unambiguous codes mapped, ambiguous/bucket codes deliberately left null). Built by `_seed_subject_discipline_map.py`. | normalized subject code |
 | `status/<project>.json` | Commons | One Progress-view status file per common reference, what no anon read can know (the last run, the next step, the calls waiting on Sam, what changed, the headline history, the whole measure), written at every checkpoint by `scripts/queue_status.py --project <id>` (S419; `program-requirements.json` first, formerly `kb/queue_status.json`). Read by the shared `commons_progress.js`. | `project` |
@@ -673,6 +673,8 @@ precedence above). Each value describes one common course:
   Populated from the official C-ID descriptor text; cross-listed M-ID
   mirrors inherit their C-ID sibling's description. CCN and synthetic M-ID
   descriptions are `null` for now — M-ID synthesis is deferred to Phase 3.
+  What a page shows for a C-ID or CCN is chosen by `official_descriptions.py`,
+  from the two reference files, never from this field.
 - `id_system` ∈ `{"CCN-ID", "C-ID", "M-ID"}`; `ccn_id` / `c_id` hold the
   official descriptor when matched, else `null`. For an `M-ID` entry both
   are `null` and the key carries the synthetic descriptor.

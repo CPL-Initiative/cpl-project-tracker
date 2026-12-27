@@ -39,7 +39,7 @@
       "owner": "a runner, then a session",
       "rule": "The C-ID subject codes come from c-id.net's final descriptors and the CCN subject codes from the COCI extract's Common Course Number column. Each quarter a runner refreshes both reference files and rebuilds the attribution table; where the two authorities name the same subject differently, CCN wins.",
       "steps": [
-        "Refresh kb/reference/cid_descriptors.json from the c-id.net descriptor export and kb/reference/ccn_courses.json from the COCI Summary's Common Course Number column, on a runner.",
+        "Refresh kb/reference/cid_descriptors.json from the c-id.net descriptor export and kb/reference/ccn_courses.json from the COCI Summary's Common Course Number column, on a runner. Keep each CCN's description and template, and read a new number's with kb/_read_ccn_templates.py DIR --fetch.",
         "Rebuild kb/reference/authority_subject_codes.json with kb/_seed_authority_codes.py, which attributes every code to a discipline from the promotions evidence and the rulings.",
         "List the codes the refresh added or retired; a new four-letter authority code for a discipline on a CSR code is a re-key candidate under the authority rule and goes to a card.",
         "Where a CCN code and a C-ID code differ for one subject, the CCN code is the Common SUBJ and the C-ID code rides the chip."

@@ -450,10 +450,14 @@ and reports agreement no two colleges have); ⚠️ **ordered by position in the
 source, not by support**; ⚠️ **the catalog's administration is stripped FIRST**
 and is the most-agreed text in the corpus — a numeric heading is stripped and its
 sentence KEPT, a prose-valued key takes its sentence with it; ⚠️ **placeholder
-text never enters a derived layer**; ⚠️ **C-ID/CCN is NOT HANDLED and the card
-says so** — MAP holds the designation, not the descriptor text (541 identities),
-so loading them is a data feed. Measurements:
+text never enters a derived layer**. Measurements:
 [`methodology-consolidate-sentences-not-documents`](../../kb-notes/methodology-consolidate-sentences-not-documents.md).
+
+⭐ **A C-ID or CCN course shows the OFFICIAL TEXT, word for word, never the
+consolidation** (Sam, 2026-12-27: *"any time there is a CID or CCN, we just go
+with the official text"*). `olOfficial` reads the two files the course list's
+builder reads; the rule is `kb/official_descriptions.py`'s. No official text on
+file, or a file that cannot be read: the card says which, above the consolidation.
 
 ⭐ Sam's MAP-Generated sentence prints verbatim. ⭐ Two level axes, neither
 derived. ⚠️ Confidence is agreement BETWEEN colleges. ⭐ A reviewer may add a

@@ -1496,11 +1496,9 @@ now names the mistake it actually catches (dismissing on the session url).
 
 ### Where the run left the lane
 
-All six reports are closed. **C-ID/CCN is the one ask not built**: Sam wants the
-statewide descriptor where one exists, and MAP holds the DESIGNATION, not the
-descriptor text (541 of 49,896 — 484 C-ID, 57 CCN). Those cards now name the
-descriptor as the authority and say MAP does not hold it. Loading them is a data
-feed, not a rendering change.
+All six reports are closed. The one ask left open that day, the official text on
+a C-ID or CCN course, was built on 2026-12-27 (`kb/official_descriptions.py`). The
+C-ID text had been on file the whole time, in `kb/reference/cid_descriptors.json`.
 
 **CPL mode is scoped, not built.** Sam's words are in the lane's NEXT verbatim: a
 second universe whose entities are exhibits, with CER titles as identities, local
