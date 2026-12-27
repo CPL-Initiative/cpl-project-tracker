@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 35 (17:21Z)
+- **The Ventura district is read whole: 2,363 outlines** (Ventura 870, Moorpark 853, Oxnard 640), 2,349 with outcomes, 2,345 with objectives. Draft pull request **#5603** (branch `claude/slo-vcccd-s880`, worktree `vcccd`, head `316a393e0`, label `cobix-review`, subscribed): once `test` is green mark it ready with the Ready line on its head. After its merge, three loads one at a time (`host=vcccd_ventura`/`vcccd_moorpark`/`vcccd_oxnard`, `slugs=ventura`/`moorpark`/`oxnard`; 1,734, 1,697 and 1,263 rows rehearsed), then live counts on the receipts.
+- **#5602** marked ready (17:18Z, `test` green, low risk). **#5600** still in tests.
+- Line for compact 17 posted on #3358 (8125948684). `cpl_memory` rows: 1 written, 1 corrected, 2 logged.
+
 ## NEWEST STATE, 34 (17:16Z, compacted 17 times; re-read: rules, 8 memories, shared memory, my notes, rulings to Dec 27, COBIx's comments; lanes not yet)
 - **#5600: COBIx says No blockers on `a4017330a`** (17:11Z). It merges by the workflow once `test` is green on that head; push nothing to it. Live read 17:11Z: 47,966 rows, 0 saved since 13:38Z, 0 of the cohorts.
 - **The 40 moves are filed** on local branch `claude/courses-40-moves-s880` (small worktree `moves40`, commit `f99adf906`, not pushed: it stands on #5600's commits). Files: `kb/_file_courses_moves_dec27.py`, `kb/migrations/2026-12-27_s880_courses_moves{.sql,_rollback.sql,_receipt.json}`, 8 checks in `tests/courses_dec27_filer_test.py` (24 of 24), the rulings row, the tracked row's answer. Live check: 39 of 39 rows match, 0 already there, BUSI M1434 as read. **When #5600 is merged:** `git rebase --onto origin/main a4017330a`, push, draft pull request, label `cobix-review`, Ready line once `test` is green. Its apply comes third.
