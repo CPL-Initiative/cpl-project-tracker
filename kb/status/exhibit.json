@@ -99,13 +99,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T15:36:46Z",
+  "written_at": "2026-12-27T19:46:20Z",
   "project": "exhibit",
   "next_step": {
-    "title": "The rest of the names nobody has touched",
-    "text": "Three more kinds of evidence now clear an exhibit name, and the count follows the next nightly. The numbered modules and the certifications come next, and only the doubtful ones go to a person."
+    "title": "The count after the nightly, then find and replace",
+    "text": "The list of exhibit names not curated should fall from 235 to about 207 after the next nightly. Find and replace across exhibit titles is in review, with one mend left."
   },
   "changes": [
+    {
+      "at": "2026-12-27T19:26:00Z",
+      "text": "Find and replace across exhibit titles is built and in review: it shows each change before it is saved, 200 at a time, with an Undo (PR 5610)."
+    },
     {
       "at": "2026-12-27T14:27:00Z",
       "text": "More exhibit names pass a check on evidence: the title less its agency, a short form written out, and the issuer's own name (PR 5583)."

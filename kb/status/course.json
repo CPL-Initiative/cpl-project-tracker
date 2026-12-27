@@ -103,13 +103,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T16:27:33Z",
+  "written_at": "2026-12-27T19:46:20Z",
   "project": "course",
   "next_step": {
-    "title": "The ruled courses go in, then the renumbering",
-    "text": "3,674 rulings on courses are approved and are going into the live list, one file at a time. The next renumbering then moves the misfiled courses to their subjects, when it is approved."
+    "title": "The ruled course moves, then the renumbering",
+    "text": "40 more courses move next to the subject first ruled for them. The renumbering of the misfiled courses then waits for its approval."
   },
   "changes": [
+    {
+      "at": "2026-12-27T19:34:00Z",
+      "text": "The rulings on 3,184 courses are in the live list: 2,685 at 17:48 UTC and 499 now (PRs 5598, 5600 and 5606). The other 490 were saved by hand that same morning, and 40 of those move next."
+    },
+    {
+      "at": "2026-12-27T19:31:00Z",
+      "text": "40 courses are filed to move to the subject first ruled for them (PR 5607). They go into the live list next."
+    },
     {
       "at": "2026-12-27T16:21:00Z",
       "text": "The 3,674 rulings on courses were approved. The first file, 2,920 rows, waits for its review (PR 5598)."

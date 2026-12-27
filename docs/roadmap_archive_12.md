@@ -478,6 +478,7 @@ while a pathway is open, and accepted that the statewide search retires with *Al
 
 ## Moved from INDEX.md, *Update history* (S880 checkpoint)
 
+- 2026-12-26 (Sky 879, Sam's session, light checkpoint): #5476 to #5507 (College Collections, the one Commons view, steps 0 to 8, live at `#commons`), #5497 (the last of the 130 misfiled courses ruled), #5488 (the fold list follows the renumberings), #5508 (the Commons opens lighter, open). Skipped: `README.md`, `kb/README.md`, the Pipeline tab, a new KB note. Handoff `session_880_handoff.md`.
 - 2026-12-25 (Sky 877, Sam's session, full checkpoint): #5427 (the friction step), #5426 (student counts nightly), #5431, #5435 and #5444 (courses under a C-ID they do not match), #5438 (list cards open by the row), #5441 (`main` repaired), #5440 (My CPL Stories off the visitors' menu), #5439, #5443 and #5446 (faster checks). Handoff `session_878_handoff.md`.
 - 2026-12-25 (Sky 876, Sam's session, light checkpoint): #5419 (nightly refresh of Sierra's student counts, not turned on yet), #5420 (the lists page, a number on every card), #5422 (noncredit category picker), #5423 (two course claims kept out of Sierra), #5421 (two lanes as one note each). Handoff `session_877_handoff.md`.
 

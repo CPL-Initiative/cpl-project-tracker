@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 879,
-  "moniker": "Sky 879",
+  "session": 880,
+  "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_880_handoff.md",
+  "handoff": "docs/session_881_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-26T12:01:45Z",
+  "written_at": "2026-12-27T19:46:20Z",
   "project": "subjects",
   "next_step": {
     "title": "The renumbering of the misfiled courses",
     "text": "All 130 misfiled courses are ruled. The next renumbering moves them to their subjects, once it is approved."
   },
   "changes": [
+    {
+      "at": "2026-12-27T19:34:00Z",
+      "text": "Every subject on the list of disciplines to confirm is ruled, and the rulings are in the live Courses list (PRs 5598 and 5606)."
+    },
     {
       "at": "2026-12-25T02:20Z",
       "text": "Proposed subjects are written for misfiled courses 115 to 130."
