@@ -16,6 +16,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 23 (about 16:37Z)
+- **#5596 (checkpoint) is marked ready at `838b6ee30`;** `check_generated.sh` current; friction issue #5599 filed (a worktree takes 1.8 GB). LEFT of the checkpoint: the vault's `wiki/concepts/shared-memory.md` lines (links, header) and the #3358 line for the 13th and 14th compacts.
+- **Loads:** Woodland live (642 posted, 642 inserted). Palo Verde loading, run 52138294729 (828 rows expected).
+
 ## NEWEST STATE, 22 (about 16:36Z): THE PLAN FOR THE OTHER SEVEN CPL PATHWAYS VIEWS IS IN
 - `docs/plans/cpl_pathways_live_build.md` on `claude/pathways-build-plan-s880` (`7c6838c81`, 1,586 words; it goes up with pull request 1). **Order:** 1 pathway and any other program · 2 course, get credit, the student's list · 3 search and college · 4 Request Adopt. 1 first, 2 and 3 together, 4 last. The rule finds 3,278 pathways at 115 colleges, 35 reaching a bachelor's.
 - **Two untrue lines on today's live page** go first as a mend (helper id `a2fb45058b2614c55`): *Every course carries in* (345 of 4,194 pairs) and *Same field* by CIP alone. Helper on `brief_ladders.md`, worktree `ladders`, branch `claude/pathway-rule-s880`; it also adds the pathway rule to `kb/_build_program_ladders.py`.
