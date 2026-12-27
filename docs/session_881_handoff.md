@@ -29,7 +29,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
-## NEWEST STATE, 106 (Dec 27, 21:56Z by the clock; the times on 103 to 105 ran about 15 minutes fast)
+## NEWEST STATE, 107 (Dec 27, about 22:05Z)
+
+- **Sam was answered** on the funding page (picture sent) and asked once whether his "yes" also covered Sierra's blue header. #5623 stays a draft until a plain yes.
+- **THE COURSES FOLD (task 7):** pushed as work in progress on `claude/courses-rulings-fold-s880` (worktree `fold`; no pull request yet). Tests mended: `foldlook_rulings` 19/19 and `foldretire_rulings` 17/17, both starting from the saved state `tests/fixtures/cid_pattern_folds_before_rulings.json`, with new checks on the live files. The stale status files are rebuilt (`outline_hunt`, `statewide_subject_codes` and the family after them). **Left:** `tests/cid_pattern_folds.test.js` (1) and (2) name Santa Ana ART 233: read the example from the file instead; `tests/cid_pattern_folds_test.py` (5), three checks: add the `kept` list to the union of the CSV's rows, see how a newly folded row is dated and ruled, and the unplaced rows; then `check_generated.sh` once more in the background, then a small low-risk pull request.
+- **#5622 merged 21:49Z;** the front page helper was told to take it in, with the plan's wrong Rio Hondo sentence corrected.
+
+## NEWEST STATE, 106 (Dec 27, 21:52Z by the clock; the times on 103 to 105 ran about 15 minutes fast)
 
 - **THE FUNDING PAGE'S LINKS ARE BUILT: #5624, a draft,** branch `claude/funding-links-plain-s880` (worktree `links`), head `82bbcb15e`, label `cobix-review`. Picture sent to Sam (`$S/walk_mock/20261227_Funding_page_without_underlines.png`). Measured: 48 lined words to 0, 227 words, nothing moved, six boxes with figures; memo 8 to 0; links test 91/91 with six planted faults caught; accessibility passes on both pages at nine widths. **Left:** 62 tests that name these files run in the background (`$S/fltests/result.txt`, ends *done*); then mark ready, and when `test` is green on the head post *Ready for COBIx review on <full sha>*.
 - **#5621 (program outcomes):** COBIx says *No blockers* on its present head `b9c8b4f09` (21:40Z and 21:42Z), so it merges by itself once `test` is green. No Ready line is owed. Then the two applies (NEWEST STATE 103).
