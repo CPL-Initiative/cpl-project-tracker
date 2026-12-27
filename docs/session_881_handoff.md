@@ -8,9 +8,9 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 # Session 881 handoff (from Sky 880, 2026-12-27 UTC)
 
-Spend: not available; 2026-12-27T12:54Z to 2026-12-27T20:12Z.
+Spend: not available; 2026-12-27T12:54Z to 2026-12-27T20:21Z.
 
-You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (12:12 PM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note (one rule joined an existing note); the vault note comes at the close. Friction: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB. The running notes, newest first, are on `claude/s881-notes`.
+You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (12:21 PM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note (one rule joined an existing note); the vault note comes at the close. Friction: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB. The running notes, newest first, are on `claude/s881-notes`.
 
 **Read in order:** this file · [`commons`](reference/lanes/commons.md) · [`my-college-action-page`](reference/lanes/my-college-action-page.md) · [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) · [`common-subjects-reference`](reference/lanes/common-subjects-reference.md) · [the missing pieces plan](plans/missing_pieces_run_plan.md) · the December 27 rows of [`sam_rulings`](reference/sam_rulings.md) · COBIx's newest comments on the open pull requests and [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358).
 
@@ -18,7 +18,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 1. Restart the COBIx watcher in the background: `bash scripts/cobix_watch.sh <state dir>`. Clone with `--filter=blob:none`, never whole, and make a small work copy (`--no-checkout`, then sparse).
 2. The COBIx merge workflow merges; sessions do not. A high-risk or `cobix-review` pull request takes *Ready for COBIx review on <head SHA>* once `test` passes. Merge `main` in only on a real conflict, once. Never push to a cleared one, never commit `commons_data.json`, `priority_items.json` or `collect_hunts.json`.
 3. Collection comes first (`r-collection-first-sam-2026-11-20`), ranked by the M-ID cards it unblocks (`r-collect-for-mids-work-order-sam-2026-11-20`).
-4. **Merge order now:** #5613 (approved credit beside an M-ID, on the slide) · #5610 (find and replace), after its mend.
+4. **Merge order now:** #5610 (find and replace), after its mend. The slide on the life of an M-ID opens next.
 
 ## Sam's words, December 27
 - **Newest, just after noon PT:** *"can you add a slide to illustrate the lifecycle of a MID, bot how it takes shape currently and is used and how in the future it is envisioned as the model curricula reference to submit a new CIDx application."*
@@ -29,17 +29,17 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 
 ## What shipped
 - **Courses:** Sam's rulings are live, 2,685 rows (#5598) and 499 (#5606), after #5600 took out the 451 he had saved himself that morning. His 40 moves were written at 20:07Z (#5607 filed them, #5612 wrote them). #5580 filed the last two batches. **Official course text** (#5605): all 539 courses with a C-ID or a common course number show the official description word for word, in the course list from the next daily build.
-- **Course outlines live at ten colleges, 7,665 outlines:** Mendocino, Barstow, Woodland and Palo Verde (#5587 read them, #5601 their receipts), Imperial Valley and Madera (#5591, #5602), Yuba and College of the Canyons (#5608), Ventura and Moorpark (#5603). #5590 lets a course outside every program stand on its own state number.
+- **Course outlines live at eleven colleges, 8,305 outlines:** Mendocino, Barstow, Woodland and Palo Verde (#5587 read them, #5601 their receipts), Imperial Valley and Madera (#5591, #5602), Yuba and College of the Canyons (#5608), Ventura, Moorpark and Oxnard (#5603). #5590 lets a course outside every program stand on its own state number.
 - **The College Collections header** is live on the funding page (#5595) and 25 more public pages (#5609); Sierra's ridgeline logo is on every *Ask Sierra* button (#5597).
-- **The slides:** courses joined to credentials (#5582), the interactive database schema (#5589), one shared course list and the three doors to it (#5604), and an approved C-ID that counts with no new review (#5611).
+- **The slides:** courses joined to credentials (#5582), the interactive database schema (#5589), one shared course list and the three doors to it (#5604), an approved C-ID that counts with no new review (#5611), and approved CPL as evidence for an M-ID (#5613).
 - **CPL Pathways mends:** a CPL chip keeps the reader's place (#5585), a pathway has an address to share (#5586), the front page shows its figures in 6 seconds, from 27 (#5588), and the first press on a program counts (#5592).
 - **Also:** more exhibit names pass on evidence (#5583), a daily limit on the rows the public forms add (#5584), the note on why M-IDs exist (#5581), `main` mended (#5593), the first saving checkpoint (#5596).
 
 ## Next, in order
-1. **The slides** ([`commons`](reference/lanes/commons.md)): #5613, then the one Sam asked for, the life of an M-ID (`claude/m-id-life-slide-s880`; its pull request opens once #5613 merges): how it takes shape, how it is used, and one day the model curriculum for a new C-IDx application, marked *Envisioned* until the Academic Senate agrees ([strategy](kb-notes/mid-strategy-cpl-equivalency.md)). Then see all three on the live site.
+1. **The slides** ([`commons`](reference/lanes/commons.md)): the one Sam asked for, the life of an M-ID (`claude/m-id-life-slide-s880`): how it takes shape, how it is used, and one day the model curriculum for a new C-IDx application, marked *Envisioned* until the Academic Senate agrees ([strategy](kb-notes/mid-strategy-cpl-equivalency.md)). Then see it, #5611 and #5613 on the live site.
 2. **After the 40 moves:** a live read on the receipt (51,189 rows expected), close `hunt-courses-rulings-confirmed-since-s880`, and refresh the fold list ([`common-subjects-reference`](reference/lanes/common-subjects-reference.md)).
 3. **#5610's mend:** *Undo this replace* takes back one title at a time. Then the old Exhibits list leaves the tab.
-4. **The last outline load, Oxnard,** from `claude/outline-loads-2-s880`; then a live count on each of the five receipts and their one pull request ([`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md)).
+4. **The outline loads are done.** Left: a live count on each of the last five receipts and their one pull request, from `claude/outline-loads-2-s880` ([`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md)).
 5. **Program outcomes:** found at 22 of 25 colleges for 2,606 of 2,826 empty records (`claude/program-outcomes-s880`). The first three colleges up to the load, a second reader, then the load.
 6. **The live CPL Pathways pages** ([`my-college-action-page`](reference/lanes/my-college-action-page.md)): first the mend of two claims the records do not prove (`claude/pathway-rule-s880`), then the front page and Sierra's guide (`claude/pathways-live-front-s880`), then the other seven views by the plan (`claude/pathways-build-plan-s880`). Sierra's own header, and the links without underlines (`claude/public-links-s880`; rebase it onto `main` past `bbfa7c30c`).
 7. **Exhibit names:** after the nightly the *Not curated* filter should read about 207, from 235. Tell Sam then. In `kb/exhibit_name_check.py`: hold a name whose words are only reordered, unless the level word ends it after a colon; hold a bare program name left when a high or adult school comes out; the dry run lists new passes by kind.
