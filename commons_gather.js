@@ -324,7 +324,9 @@
     }
     function titleCell(kind, r, name) {
       var key = kind === "m" ? r.id : r.ctrl, d = S.descs[kind][key], kids = [el("span", { cls: "cg-t", text: name })];
-      if (S.showDesc) kids.push(el("span", { cls: "cg-d", text: d == null ? "Reading…" : d ? (d.length > 420 ? d.slice(0, 420) + "…" : d) : "No catalog description on file." }));
+      // Cut to keep the rows short, but never on a C-ID or CCN course: its description is the official text, shown whole (Sam, 2026-12-27).
+      var cut = d && d.length > 420 && (kind === "l" || / M\d/.test(r.id));
+      if (S.showDesc) kids.push(el("span", { cls: "cg-d", text: d == null ? "Reading…" : cut ? d.slice(0, 420) + "…" : d || "No catalog description on file." }));
       if (kind === "l" && D.outcomes) {
         var ok = "o:" + key;
         kids.push(word(S.open[ok] ? "Hide SLOs and objectives" : "SLOs and objectives", function () {
