@@ -156,7 +156,8 @@ const tileOf = (r, code) => r.root.querySelector('.cplpw-rmap .cplpw-rtile[data-
   check("(d) beside the frame, the CPL for this course", bar && /CPL for this course/.test(bar.querySelector(".list").textContent) &&
     bar.querySelectorAll(".list li").length === ex50.length);
   check("(d) the control says the bar is open", cpl.getAttribute("aria-expanded") === "true" && cpl.getAttribute("aria-controls") === bar.id);
-  check("(d) the bar stays at the bottom of the window", /"\.cplpw-gbar \{ position:sticky; bottom:0;/.test(SRC));
+  // The host sticks, not the bar inside it: a bar stuck inside a host of its own size sat at the end of the page.
+  check("(d) the bar stays at the bottom of the window", /"\.cplpw-gbar-host \{ position:sticky; bottom:0;/.test(SRC) && !/"\.cplpw-gbar \{[^}]*sticky/.test(SRC));
   fire(w, bar.querySelector(".cplpw-gbar-close"), "click");
   check("(d) Close shuts it and hands focus back", !root.querySelector(".cplpw-gbar") && w.document.activeElement === cpl && cpl.getAttribute("aria-expanded") === "false");
   const amp = tileOf(r, "IWAP 41.09");

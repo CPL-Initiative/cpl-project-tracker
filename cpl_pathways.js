@@ -2102,7 +2102,7 @@
      record view, stays at the bottom of the window while the view scrolls, and its top row (Get credit at the college,
      the course, Close) stays put. MAP's landing page sends no X-Frame-Options or CSP, so it frames. Beside the frame,
      the exhibits that give the credit. No landing page on file: the bar says so, with no frame and no other link. */
-  var getBar = { host: null, opener: null };
+  var getBar = { host: null, opener: null, quiet: null };
   // The course that opened the bar stays in sight above it: scroll by what the bar covers, and no more.
   function keepInSight(opener, bar) {
     if (!opener || !bar || typeof bar.getBoundingClientRect !== "function" || typeof window.scrollBy !== "function") return;
@@ -2118,7 +2118,11 @@
     var back = getBar.opener;
     getBar.opener = null;
     if (back && back.hasAttribute && back.hasAttribute("aria-expanded")) back.setAttribute("aria-expanded", "false");
-    if (back && document.contains(back)) { try { back.focus({ preventScroll: true }); } catch (e) { /* best effort */ } }
+    if (back && document.contains(back)) {
+      getBar.quiet = back;
+      try { back.focus({ preventScroll: true }); } catch (e) { /* best effort */ }
+      getBar.quiet = null;
+    }
   }
   /* o: { college, what, exhibits, opener, via, listHead } — the bar opens on o.exhibits' passing codes; via says how
      the page opened when no code passes, listHead (or listTitle) heads the exhibit list. With o.url the bar frames that
@@ -2696,12 +2700,8 @@
     function hide() { tip.hidden = true; }
     btn.addEventListener("mouseenter", show);
     btn.addEventListener("mouseleave", hide);
-    // Focus given back after a press (the bar's Close) shows no note: it stood over the card below and took its clicks.
-    btn.addEventListener("focus", function () {
-      var keys = true;
-      try { keys = btn.matches(":focus-visible"); } catch (e) { /* an engine without it shows the note */ }
-      if (keys) show();
-    });
+    // Focus handed back by the bar's Close shows no note: it stood over the card below (closeGetCreditBar).
+    btn.addEventListener("focus", function () { if (getBar.quiet !== btn) show(); });
     btn.addEventListener("blur", hide);
     btn.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tip.hidden) { hide(); e.stopPropagation(); } });
   }

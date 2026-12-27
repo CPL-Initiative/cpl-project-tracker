@@ -112,6 +112,23 @@ const srcOf = (f) => (f && f.frame ? f.frame.getAttribute("src") : null);
     nc && nc.bar && !nc.frame && !nc.bar.querySelector("a") && /has no MAP landing page on file/.test(nc.bar.textContent),
     nc && nc.bar && nc.bar.textContent.slice(0, 200));
 
+  // The reader keeps their place (2026-12-27): opening the bar scrolls by what it covers and no more, and Close hands
+  // focus back without a jump and without the chip's note, which stood over the Adopt word on the card below.
+  const k = await render([{ college: "Cerritos College", landing_page_url: "" }]);
+  const chip = tileOf(k, "IWAP 40.50").querySelector(".cplpw-rcpl"), tip = tileOf(k, "IWAP 40.50").querySelector(".cplpw-rtip"), asks = [], moved = [];
+  const focus = k.w.HTMLElement.prototype.focus;
+  k.w.HTMLElement.prototype.focus = function (o) { asks.push([this.tagName, !!(o && o.preventScroll)]); return focus.call(this, o); };
+  k.w.scrollBy = (x, y) => moved.push(y);
+  k.w.Element.prototype.getBoundingClientRect = function () {
+    return this.classList.contains("cplpw-gbar") ? { top: 350, bottom: 900 } : this.classList.contains("cplpw-rtile") ? { top: 390, bottom: 480 } : { top: 0, bottom: 0 };
+  };
+  await frameFor(k, "IWAP 40.50");
+  check("⭐ (e) opening the bar never jumps to it, and the course ends just above it", asks.length === 1 && asks[0][1] === true && moved.length === 1 && moved[0] === 480 + 8 - 350, [asks, moved]);
+  k.root.querySelector(".cplpw-gbar-close").dispatchEvent(new k.w.Event("click", { bubbles: true }));
+  check("⭐ (e) Close hands focus back to the chip, with no jump and no note over the next card", k.w.document.activeElement === chip && asks[1] && asks[1][1] === true && tip.hidden === true, [asks, tip.hidden]);
+  chip.blur(); chip.focus();
+  check("(e) a reader who comes to the chip by keyboard still gets the note", tip.hidden === false);
+
   let failed = 0;
   for (const [name, ok, why] of results) {
     if (!ok) { failed++; console.log("FAIL " + name + (why !== undefined ? "  [" + (typeof why === "string" ? why : JSON.stringify(why)) + "]" : "")); }
