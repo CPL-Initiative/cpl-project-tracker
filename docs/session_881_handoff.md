@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 48 (18:01Z)
+- **With COBIx, Ready lines posted 17:59Z:** #5604 (slides, `8a0ae70d7`), #5605 (official course text, `071f6ab7e`), #5606 (Courses group 2, `36896c916`); and #5603 (Ventura, since 17:39Z). Push nothing to any of them.
+- **Still in tests, drafts:** #5607 (the 40 moves, `3b76035c6`) and **[#5608](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5608)** (Yuba 801 outlines, 1,600 rows; College of the Canyons 1,960, 3,914 rows; `7a4729fb8`, label `cobix-review`, worktree `verify`, tests and both rehearsals pass; `scripts/check_generated.sh` runs in the background, log `scratchpad/mv/gen_yc.log`, last line *exit 0* wanted; then tick its box). Ready line for each once `test` is green.
+- **Loads after their merges, one at a time from a `claude/**` branch:** the three Ventura ones (`host=vcccd_ventura slugs=ventura`, `vcccd_moorpark`/`moorpark`, `vcccd_oxnard`/`oxnard`), then `host=elumen_yc slugs=yuba` and `host=elumen_canyons slugs=college_of_the_canyons`. After Canyons is live, close `hunt-courses-canyons-outlines-emailed`.
+- **Told Sam at the end of this turn:** group 1 is live.
+- Free disk: `deck2`, `official`, `apply27`, `moves40` can go once their pull requests merge.
+
 ## NEWEST STATE, 47 (18:02Z)
 - **Yuba and College of the Canyons, the plan:** a fresh branch `claude/slo-yuba-canyons-s880` from `main` (the old one, `claude/slo-elumen-yuba-s880`, has no shared history here; print no `--name-only` of its older commit, it lists the whole tree). Bring over only `kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json`, `_p2of2.json`, `kb/course_outcomes/elumen_yc/read_52124287558_*`, `kb/course_outcomes/elumen_walk_52124287558.json`, and the two names in `GUEST_TENANTS` (`kb/_laccd_elumen_read.py`, commit `28749c52b`), then settle with `settle_guest` (`main`'s file, about line 1175; its option is among the last `add_argument` lines). Then a dry load, the pull request, two loads.
 - Nothing else is unpushed.
