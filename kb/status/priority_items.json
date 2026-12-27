@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-27T15:32:45Z",
- "head": "c5367e3aef3aba0161e79527e4fbbaebe9ef6c21",
+ "generated_at": "2026-12-27T16:06:16Z",
+ "head": "f6c60f70d292fcdef980c2487a0cc874b79b350c",
  "items": [
   {
    "id": "confirm",
@@ -474,9 +474,10 @@
      "k": "load",
      "status": "cobi",
      "reason": "A read is on file; queued on COBI to load",
-     "n": 8,
+     "n": 9,
      "names": [
       "Barstow Community College",
+      "College of the Canyons",
       "Imperial Valley College",
       "Madera College",
       "Mendocino College",
@@ -516,9 +517,8 @@
      "k": "hunt",
      "status": "cobi",
      "reason": "COBI keeps hunting, by your ruling",
-     "n": 5,
+     "n": 4,
      "names": [
-      "College of the Canyons",
       "Moorpark College",
       "Oxnard College",
       "Santa Monica College",

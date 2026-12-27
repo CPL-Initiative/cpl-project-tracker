@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-27T15:48:26Z",
+  "written_at": "2026-12-27T16:05:45Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -27434,9 +27434,13 @@
           "name": "College of San Mateo"
         },
         "college_of_the_canyons": {
-          "why": "group",
-          "group": "none_found",
-          "words": "No COR source found yet",
+          "why": "read_on_branch",
+          "words": "read on a branch, not merged (claude/slo-elumen-yuba-s880, December 27, 2026)",
+          "reads": [
+            "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json",
+            "kb/course_outcomes/elumen_canyons/read_52124287558_p2of2.json"
+          ],
+          "branch": "claude/slo-elumen-yuba-s880",
           "name": "College of the Canyons"
         },
         "compton": {
