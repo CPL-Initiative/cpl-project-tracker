@@ -226,6 +226,11 @@ function click(m, sel) { const b = m.doc.querySelector(sel); if (b) b.dispatchEv
     const btn = w.document.querySelector("#nm button.sh-name");
     check("S4: ⭐ the name is an underlined button that says it opens a dialog", !!btn && btn.textContent === "John" && btn.getAttribute("aria-haspopup") === "dialog" &&
       /\.sh-name\{[^}]*text-decoration:underline/.test(w.document.getElementById("shm-css").textContent));
+    // The popup's words (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable").
+    const popCss = w.document.getElementById("shm-css").textContent, word = (sel) => (popCss.match(new RegExp("\\" + sel + "\\{[^}]*\\}")) || [""])[0];
+    check("S4b: Close and More CPL stories are link blue with no line at rest; it returns under the pointer and at keyboard focus",
+      [".shm-more", ".shm-close"].every((sel) => /color:var\(--link/.test(word(sel)) && /text-decoration:none/.test(word(sel))) &&
+      popCss.includes(":is(.shm-more,.shm-close):is(:hover,:focus-visible){text-decoration:underline;}"));
     const live0 = api.state.live;
     btn.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
     const dlg = w.document.querySelector(".shm[role='dialog'][aria-modal='true']");

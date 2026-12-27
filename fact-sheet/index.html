@@ -48,8 +48,9 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
 :root[data-theme="dark"] .cplh-logo .cplh-dark{display:block}
 .cplh-end{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem}
 .cplh a{color:var(--cplh-link)}
-.cplh-word,.cplh-theme button{background:none;border:0;padding:0 2px;min-height:25px;min-width:25px;font:inherit;font-weight:600;color:var(--cplh-link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.cplh-word[aria-expanded="true"]{color:var(--cplh-strong);text-decoration-thickness:2px}
+.cplh-word,.cplh-theme button{background:none;border:0;padding:0 2px;min-height:25px;min-width:25px;font:inherit;font-weight:600;color:var(--cplh-link);text-decoration:none;text-underline-offset:3px;cursor:pointer}
+.cplh-word:is(:hover,:focus-visible),.cplh-theme button:is(:hover,:focus-visible){text-decoration:underline}
+.cplh-word[aria-expanded="true"]{color:var(--cplh-strong);text-decoration:underline 2px}
 .cplh-panel{box-sizing:border-box;position:absolute;top:100%;right:max(22px,env(safe-area-inset-right,0px));width:min(38rem,calc(100% - 44px));margin-top:1px;background:var(--cplh-bg);border:1px solid var(--cplh-line);box-shadow:var(--shadow);padding:.35rem 1rem}
 .cplh-panel[hidden]{display:none}
 .cplh-nav{margin:0;padding:0;list-style:none}
@@ -59,7 +60,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
 .cplh-desc{color:var(--cplh-muted);font-size:.9rem}
 .cplh-theme{display:flex;gap:.9rem;align-items:center}
 .cplh-theme span{color:var(--cplh-fg)}
-.cplh-theme button[aria-pressed="true"]{color:var(--cplh-strong);text-decoration-thickness:2px}
+.cplh-theme button[aria-pressed="true"]{color:var(--cplh-strong);text-decoration:underline 2px}
 .cplh a:focus-visible,.cplh button:focus-visible{outline:2px solid var(--cplh-link);outline-offset:2px}
 @media (max-width:560px){.cplh-logo img{height:32px}.cplh-end{margin-left:0}.cplh-nav li{grid-template-columns:minmax(0,1fr)}}
 @media print{.cplh{display:none}}

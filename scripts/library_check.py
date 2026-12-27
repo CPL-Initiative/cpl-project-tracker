@@ -68,14 +68,16 @@ DEFAULT_SETTINGS = {"division": "cobi", "standard": "WCAG 2.1 AA and Section 508
 # ── The footer line ───────────────────────────────────────────────────────────────────────────────────────────────
 # One marked block, before the Ask Sierra chip's script (which stays last in <body>, tests/library_pages.test.js),
 # else before </body>. Its colors are the public header's tokens, which every Library page carries for Light and Dark,
-# with inherit as the fallback; the link is an underlined word. No glyph, no style attribute and no backslash, so
+# with the page's own link color and then inherit as the fallbacks; the link is a blue word. No glyph, no style attribute and no backslash, so
 # library_publish.py's risk counts read it the same before and after a revision.
 START = "<!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->"
 END = "<!-- /cpl-library-check -->"
 BLOCK = re.compile(r"<!-- cpl-library-check:[\s\S]*?<!-- /cpl-library-check -->\n?")
 STYLE = ("<style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;"
          "font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}"
-         ".cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style>")
+         # A blue word with no line at rest, bolder inside its sentence; the line returns under the pointer and at keyboard focus (Sam, 2026-12-27).
+         ".cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}"
+         ".cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style>")
 SIERRA_MARK = "<!-- Ask Sierra:"
 
 

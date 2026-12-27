@@ -224,10 +224,13 @@ check("the recs toggle uses First Light's link blue, never the undefined --accen
   /\.sw-rec-tg\{[^}]*color:var\(--cobalt\)/.test(RECS) && !/--accent/.test(RECS));
 check("the recs toggle reaches the 24px floor", /\.sw-rec-tg\{[^}]*min-height:24px/.test(RECS));
 // S436 UI pass: the Controls rule (Sam, 2026-10-09) reached the recs toggle and the curator's editor.
-check("the recs toggle is an underlined word at rest, with no caret glyph",
-  /\.sw-rec-tg\{[^}]*text-decoration:underline/.test(RECS) && !/sw-rec-ar/.test(RECS) && !/\u25b8|▸/.test(RECS));
-check("the editor's controls are underlined words: no border, no fill, 24px tall",
-  /\.fs-btn\{[^}]*min-height:24px;border:0;[^}]*background:none;[^}]*text-decoration:underline/.test(EDIT)
+// Blue says clickable (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable").
+check("the recs toggle and the Request Adopt link are blue words with no line at rest and no caret glyph; the line returns under the pointer and at keyboard focus",
+  [".sw-rec-tg", ".sw-rec-adopt"].every((k) => new RegExp("\\" + k + "\\{[^}]*color:var\\(--cobalt\\)[^}]*text-decoration:none").test(RECS) &&
+    RECS.includes(k + ":is(:hover,:focus-visible){text-decoration:underline;}")) && !/sw-rec-ar/.test(RECS) && !/\u25b8|▸/.test(RECS));
+check("the editor's controls are blue words: no border, no fill, no line at rest, 24px tall",
+  /\.fs-btn\{[^}]*min-height:24px;border:0;[^}]*background:none;color:var\(--cobalt\);[^}]*text-decoration:none/.test(EDIT) &&
+  EDIT.includes(".fs-btn:is(:hover,:focus-visible){text-decoration:underline;}") && !/\.fs-reset\{/.test(EDIT)
   && !/\.fs-primary\{[^}]*background:var\(--cobalt\)/.test(EDIT));
 check("resource titles reach 24px", /\.res a\.res-title \{[^}]*min-height: 24px/.test(CSS));
 check("team emails reach 24px", /\.person \.pe a \{[^}]*min-height: 24px/.test(CSS));
@@ -317,6 +320,9 @@ check("the program reads CPL Initiative, outside Sam's title",
   const back = (sel) => (rules.find(([s]) => s === `${sel}:hover, ${sel}:focus-visible`) || [])[1] || "";
   check("(i1) CSS: ⭐ the underline returns under the pointer and at keyboard focus, on a link and on a control",
     ["a", ".btn"].every((sel) => /text-decoration:\s*underline/.test(back(sel))) && /text-decoration:\s*none/.test((rules.find(([s]) => s === ".btn") || [])[1] || ""));
+  // On its card a resource's title is the one word to press, and navy is the ink of the headings above it.
+  check("(i1) CSS: ⭐ a resource's title is link blue, apart from a heading's navy",
+    /color:\s*var\(--cobalt\)/.test((rules.find(([s]) => s === ".res a.res-title") || [])[1] || ""));
   const OPT_OUT = [".toc a", ".person .pe a", ".res a.res-title", ".skip-link"];
   const offenders = rules.filter(([sel, body]) => /font-weight:(?!\s*600\b)/.test(body) &&
     sel.split(",").map((s) => s.trim()).some((s) => /(^|[\s>+~])a([.:#\[]|$)|\.skip-link/.test(s) && OPT_OUT.indexOf(s) < 0));

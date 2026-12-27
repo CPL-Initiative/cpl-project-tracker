@@ -163,8 +163,9 @@ PUBLIC_HEADER = r"""<!-- cpl-public-header:start -->
 .cplh-end{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem}
 .cplh a{color:var(--cplh-link)}
 /* 25px, one past the 24px floor (S641): a control sized at exactly 24 reads 23.9 at a browser zoom of 90% or 133%. */
-.cplh-word,.cplh-theme button{background:none;border:0;padding:0 2px;min-height:25px;min-width:25px;font:inherit;font-weight:600;color:var(--cplh-link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.cplh-word[aria-expanded="true"]{color:var(--cplh-strong);text-decoration-thickness:2px}
+.cplh-word,.cplh-theme button{background:none;border:0;padding:0 2px;min-height:25px;min-width:25px;font:inherit;font-weight:600;color:var(--cplh-link);text-decoration:none;text-underline-offset:3px;cursor:pointer}
+.cplh-word:is(:hover,:focus-visible),.cplh-theme button:is(:hover,:focus-visible){text-decoration:underline}
+.cplh-word[aria-expanded="true"]{color:var(--cplh-strong);text-decoration:underline 2px}
 .cplh-panel{box-sizing:border-box;position:absolute;top:100%;right:max(16px,env(safe-area-inset-right,0px));width:min(38rem,calc(100% - 32px));margin-top:1px;background:var(--cplh-bg);border:1px solid var(--cplh-line);box-shadow:var(--shadow);padding:.35rem 1rem}
 .cplh-panel[hidden]{display:none}
 .cplh-nav{margin:0;padding:0;list-style:none}
@@ -174,7 +175,7 @@ PUBLIC_HEADER = r"""<!-- cpl-public-header:start -->
 .cplh-desc{color:var(--cplh-muted);font-size:.9rem}
 .cplh-theme{display:flex;gap:.9rem;align-items:center}
 .cplh-theme span{color:var(--cplh-fg)}
-.cplh-theme button[aria-pressed="true"]{color:var(--cplh-strong);text-decoration-thickness:2px}
+.cplh-theme button[aria-pressed="true"]{color:var(--cplh-strong);text-decoration:underline 2px}
 .cplh a:focus-visible,.cplh button:focus-visible{outline:2px solid var(--cplh-link);outline-offset:2px}
 @media (max-width:560px){.cplh-logo img{height:32px}.cplh-end{margin-left:0}.cplh-nav li{grid-template-columns:minmax(0,1fr)}}
 /* COBI's Military Partnerships frame (?embed=1) shows the map bare: the head script sets
@@ -347,7 +348,11 @@ __FONTS__
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.5}
-a{color:var(--cobalt)}
+/* A clickable word is blue, with no line at rest; the line returns under the pointer and at keyboard focus (Sam, 2026-12-27: "take off the underlines
+   on the links and just rely on the blue to indicate clickable"). The chosen region, the chosen theme and an open Links menu keep theirs, as the mark
+   of a state. The button on a college's panel (.cta) is told by its shape. */
+a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
+:is(a:not(.cta,.skip),.btn,.linkbtn):is(:hover,:focus-visible){text-decoration-line:underline}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .skip{position:absolute;left:16px;top:-80px;z-index:60;background:var(--surface);color:var(--cobalt);border:2px solid var(--cobalt);
   border-radius:8px;padding:9px 14px;font-weight:700;text-decoration:none}
@@ -364,9 +369,8 @@ header .lede{margin:0;font-size:clamp(1rem,.95rem + .25vw,1.15rem);color:var(--b
 .group-lab{font-size:.85rem;font-weight:600;color:var(--muted);margin-right:4px}
 .btn{font:inherit;font-size:.9rem;font-weight:500;min-height:25px;padding:2px 0;cursor:pointer;
   border:0;background:none;color:var(--cobalt);
-  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.btn:hover{text-decoration-thickness:2px}
-.btn[aria-pressed="true"]{font-weight:700;color:var(--ink);text-decoration-thickness:2px}
+  text-decoration:none;text-underline-offset:3px}
+.btn[aria-pressed="true"]{font-weight:700;color:var(--ink);text-decoration:underline 2px}
 .zoom{margin-left:auto}
 label.toggle{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 4px;font-size:.92rem;color:var(--body);cursor:pointer}
 label.toggle input{width:18px;height:18px;accent-color:var(--cobalt);margin:0}
@@ -410,7 +414,7 @@ svg.grabbing{cursor:grabbing}
 .near{list-style:none;margin:0;padding:0;counter-reset:near}
 .near li{padding:9px 0;border-top:1px solid var(--border)}
 .near li:first-child{border-top:0}
-.near a,.linkbtn{font:inherit;font-weight:700;color:var(--cobalt);text-decoration:underline;text-underline-offset:2px}
+.near a,.linkbtn{font:inherit;font-weight:700;color:var(--cobalt);text-underline-offset:2px}
 .linkbtn{background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:25px}
 .meta{font-size:.88rem;color:var(--muted);margin-top:2px}
 .search{width:100%;font:inherit;font-size:.95rem;min-height:40px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:10px;

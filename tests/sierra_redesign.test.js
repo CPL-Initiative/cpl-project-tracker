@@ -325,11 +325,14 @@ function ask(w, text) {
     // no header row, so in the bar the footer's row of links and controls stands down.
     check("(8) ⭐ in the bar the footer's row stands down whole, About Sierra and its panel with it",
       /:root\[data-panel\] \.s-foot-row, :root\[data-panel\] \.s-about-panel \{ display: none; \}/.test(CSS));
-    check("(8) ⭐ the starters and the link words read in regular weight; a theme pick keeps its bold (Sam, 2026-10-25)",
-      [".s-try-q", ".s-word", ".s-about", ".s-theme-btn"].every(function (sel) {
-        const m = new RegExp("\\" + sel + " \\{[^}]*font: (\\d+) ").exec(CSS);
-        return m && m[1] === "400";
-      }) && /\.s-theme-btn\[aria-pressed="true"\] \{[^}]*font-weight: 700/.test(CSS));
+    const weightOf = function (sel) { const m = new RegExp("\\" + sel + " \\{[^}]*font: (\\d+) ").exec(CSS); return m && m[1]; };
+    check("(8) ⭐ the starters and New question read in regular weight; a theme pick keeps its bold (Sam, 2026-10-25)",
+      [".s-try-q", ".s-word"].every(function (sel) { return weightOf(sel) === "400"; }) &&
+      /\.s-theme-btn\[aria-pressed="true"\] \{[^}]*font-weight: 700/.test(CSS));
+    // On the navy band a word to press and a plain word share one light blue-white, so no color says which can be pressed (Sam, 2026-12-27).
+    check("(8) ⭐ on the footer's navy band the words to press are weight 600 beside the plain words' 400",
+      [".s-about", ".s-theme-btn"].every(function (sel) { return weightOf(sel) === "600"; }) &&
+      /\n\.s-foot a \{[^}]*font-weight: 600/.test(CSS) && !/\.s-links a \{[^}]*font-weight/.test(CSS));
     // Blue says clickable (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable").
     check("(8) ⭐ a starter and New question carry no underline at rest; it returns under the pointer and at keyboard focus",
       [".s-try-q", ".s-word"].every(function (sel) {

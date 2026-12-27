@@ -1,10 +1,12 @@
-// The veteran map's controls are underlined words (S435's UI pass).
+// The veteran map's controls are blue words (S435's UI pass).
 //
-// First Light's Controls rule (Sam, 2026-10-09): a control that acts is an
-// underlined cobalt word with no border and no fill; a toggle in a set marks
-// its pick with weight and aria-pressed, never color alone. The map's Zoom in,
-// Zoom out, Reset and region buttons were pills with a seal-blue fill on the
-// pick until this pass.
+// First Light's Controls rule (Sam, 2026-10-09): a control that acts is a cobalt
+// word with no border and no fill; a toggle in a set marks its pick with weight
+// and aria-pressed, never color alone. The map's Zoom in, Zoom out, Reset and
+// region buttons were pills with a seal-blue fill on the pick until this pass.
+// Since 2026-12-27 a word rests with no line (Sam: "take off the underlines on
+// the links and just rely on the blue to indicate clickable"); the line returns
+// under the pointer and at keyboard focus, and the pick keeps its own.
 //
 // A pill still works and still passes AA, so nothing errors when a border or
 // fill comes back. jsdom has no layout, so this reads the built page's CSS;
@@ -31,7 +33,10 @@ check(".btn has a base rule", b.length > 0, "no rule found");
 check(".btn draws no border", /border:\s*(0|none)\s*;/.test(b) && !/border:\s*1px/.test(b), b.trim());
 check(".btn paints no fill", /background:\s*(none|transparent)\s*;/.test(b), b.trim());
 check(".btn is a cobalt word", /color:\s*var\(--cobalt\)/.test(b), b.trim());
-check(".btn is underlined at rest", /text-decoration:\s*underline/.test(b), b.trim());
+check(".btn rests with no line", /text-decoration:\s*none/.test(b), b.trim());
+const back = /:is\(([^{}]*)\):is\(:hover,:focus-visible\)\{text-decoration-line:underline\}/.exec(css);
+check("a link, .btn and .linkbtn take the line back under the pointer and at keyboard focus",
+  back && ["a:not(.cta,.skip)", ".btn", ".linkbtn"].join(",") === back[1], back ? back[1] : "no such rule");
 check(".btn has no pill radius", !/border-radius/.test(b), b.trim());
 const mh = /min-height:\s*(\d+)px/.exec(b);
 // A public page's controls take the public header's 25px floor, never exactly 24: a 24px box
@@ -44,7 +49,7 @@ const da = rule(".dir a");
 const dm = /min-height:\s*(\d+)px/.exec(da);
 check(".dir a (the CPL page link) fills its 44px row", dm && +dm[1] >= 44 && /display:\s*inline-flex/.test(da), da.trim());
 const on = rule('.btn[aria-pressed="true"]');
-check("the pick is marked by weight", /font-weight:\s*700/.test(on), on.trim());
+check("the pick is marked by weight and by a line under it", /font-weight:\s*700/.test(on) && /text-decoration:\s*underline/.test(on), on.trim());
 check("the pick paints no fill", !/background/.test(on), on.trim());
 const gap = /gap:\s*\d+px\s+(\d+)px/.exec(rule(".group"));
 check(".group spaces its words 18px apart", gap && +gap[1] >= 18, gap ? gap[0] : rule(".group").trim());

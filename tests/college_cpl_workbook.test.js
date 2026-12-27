@@ -290,7 +290,12 @@ check("with no short-name helper a chip shows the full college name",
     .swRows.find(function (r) { return r.title === "CompTIA Network+"; }).chips[0].short === "West Los Angeles College");
 check("the shareable page loads the short-name helper before the builder",
   page.indexOf('src="../../college_short_names.js"') > 0 && page.indexOf('src="../../college_short_names.js"') < page.indexOf('src="../../college_cpl_workbook.js"'));
-check("a chip is a 24px target with an underline", /\.cpo-chip \{[^}]*min-height: 24px;[^}]*text-decoration: underline;/.test(page));
+// Blue says clickable (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable").
+check("a chip is a 24px target in link blue, with no line at rest", /\.cpo-chip \{[^}]*min-height: 24px;[^}]*color: var\(--link\);[^}]*text-decoration: none;/.test(page));
+check("a card's figure is link blue and its line comes under the pointer and at keyboard focus", /\.cpo-fig \{[^}]*color: var\(--link\);/.test(page) && /\.cpo-card:is\(:hover, :focus-visible\) \.cpo-fig \{ text-decoration: underline 1px; \}/.test(page));
+check("the page's words rest with no line, the line returns, and a chosen view or filter keeps it as its mark",
+  /html :is\(a, \.cpo-act, \.cpo-word, \.cpo-rowbtn, \.cpladp-chip, \.cpladp-word, \.cpladp-send\):is\(:hover, :focus-visible\) \{ text-decoration: underline; \}/.test(page) &&
+  /html \.cpo-word\[aria-pressed="true"\] \{[^}]*font-weight: 700; text-decoration: underline 3px var\(--accent\); \}/.test(page));
 
 // 10. The visual in the Commons format (Sam, 2026-11-06): figure cards over one course list, a side panel per course.
 const rows10 = W.courseRows(b);
