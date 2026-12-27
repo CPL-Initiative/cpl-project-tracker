@@ -8,7 +8,7 @@
 // rule, or a new script a page loads, brings one back. jsdom draws nothing, so this reads the styles: each page's <style>
 // blocks, and every style sheet and script the page loads from this repository. It fails on
 //   (1) a rule that draws a line at rest and is not on the KEPT list below, and an entry there that no page uses any more;
-//   (2) a page that leaves the browser's own line on its links, or never gives the line back;
+//   (2) a page that leaves the browser's own line on its links, never gives the line back, or gives it to the pointer and not to the keyboard;
 //   (3) a page whose links inside a sentence are no bolder than the words around them;
 //   (4) a Library page that is neither read here nor dressed by library/piece_header.js.
 // It reads rules, not pixels: `npm run a11y` measures the color of each word against its ground.
@@ -75,6 +75,9 @@ const SENTENCE = {
   "library/adopt/index.html": ".panel p > a", "library/cpl-opportunity/index.html": ".cpo-notes a", "library/my-cpl-story/index.html": "footer a",
   "fact-sheet/index.html": "a", "kb-portal/index.html": ".markdown-body p a", "sierra/index.html": ".s-bubble a", "prototype/skyview.html": "p > a",
 };
+// The name of a column that sorts its table: plain dark blue and never a line (Sam, 2026-12-16: "I don't want the link look on the headers, just plain dark
+// blue text").
+const HEADS = ["button.fs-sort"];
 // The Showcase's links are boxes with a border, not words in a line, so one rule of theirs stands for the base rule.
 const BOXES = { "library/cpl-innovation-showcase/index.html": ".links a" };
 
@@ -121,9 +124,19 @@ function expand(sel) {
 const bare = (sel) => { let s = sel, t; do { t = s; s = s.replace(/:not\([^()]*\)/g, ""); } while (s !== t); return s; };
 const answering = (sel) => /:(hover|focus|focus-visible|focus-within|active)\b/.test(bare(sel));
 const DRAWS = /(?:^|[;\s])(?:text-decoration(?:-line)?\s*:[^;]*\bunderline\b|border-bottom\s*:[^;]*\b(?:dotted|dashed)\b)/;
-const resting = (rules) => rules.filter((r) => DRAWS.test(r.body) && !r.around.some((a) => /^@media print\b/.test(a))).flatMap((r) => expand(r.sel).filter((s) => !answering(s)));
+// A word to press with one border, under it: a line by another name.
+const bordered = (body) => /(?:^|[;\s])cursor\s*:\s*pointer/.test(body) && /(?:^|[;\s])border\s*:\s*(?:0|none)\b/.test(body) && /(?:^|[;\s])border-bottom\s*:(?![^;]*transparent)[^;]*\bsolid\b/.test(body);
+const resting = (rules) => rules.filter((r) => (DRAWS.test(r.body) || bordered(r.body)) && !r.around.some((a) => /^@media print\b/.test(a))).flatMap((r) => expand(r.sel).filter((s) => !answering(s)));
+// The words whose line answers the pointer and never the keyboard. ".card:hover .go" has its twin in ".card:focus-visible .go", in ".card:has(a:focus-visible) .go" or in ".card .go:focus-visible".
+const still = (sel) => sel.replace(/:has\([^()]*(?:\([^()]*\)[^()]*)*\)/g, "").replace(/:(?:hover|focus-visible|focus-within|focus)\b/g, "");
+function pointerOnly(rules) {
+  const on = rules.filter((r) => ON.test(r.body)).flatMap((r) => expand(r.sel)), keys = new Set(on.filter((s) => /:focus/.test(bare(s))).map(still));
+  return [...new Set(on.filter((s) => /:hover\b/.test(bare(s)) && !keys.has(still(s))))];
+}
 
-module.exports = { blocks, strings, expand, resting };
+const OFF = /(?:^|[;\s])text-decoration(?:-line)?\s*:\s*none\b/, ON = /(?:^|[;\s])text-decoration(?:-line)?\s*:[^;]*\bunderline\b/, BOLD = /(?:^|[;\s])font(?:-weight)?\s*:\s*(?:600|700|bold)\b/;
+
+module.exports = { blocks, strings, expand, resting, pointerOnly };
 if (require.main !== module) return;
 
 // The reader catches what it must, and lets the rest be.
@@ -138,13 +151,20 @@ const SAMPLES = [
   ["a line that answers the pointer or the keyboard", ":is(a,.x):is(:hover,:focus-visible){text-decoration:underline}", ""],
   ["a line on paper", "@media print{a{text-decoration:underline}}", ""],
   ["a line taken off", "a{text-decoration:none;text-underline-offset:3px}", ""],
+  ["a border under a word to press, where the other sides are off", ".x{border:0;border-bottom:1px solid var(--ink);cursor:pointer}", ".x"],
+  ["a tab's clear border, kept for the chosen one", ".x{border:0;border-bottom:3px solid transparent;cursor:pointer}", ""],
   ["a rule between two boxes", ".x{border-bottom:1px solid var(--line)}", ""],
 ];
 for (const [what, css, want] of SAMPLES) check("the reader, on " + what, caught(css) === want, "read: " + caught(css));
+const LEFT_OUT = [
+  ["a line for the pointer alone", ".x a{text-decoration:none}.x a:hover{text-decoration:underline}a:focus-visible{text-decoration:underline}", ".x a:hover"],
+  ["a line for both", ".x:is(:hover,:focus-visible){text-decoration:underline}", ""],
+  ["a card that lines its word, and the twin that looks inside it", ".c:hover .go,.c:has(h2 a:focus-visible) .go{text-decoration:underline}", ""],
+];
+for (const [what, css, want] of LEFT_OUT) check("the keyboard's reader, on " + what, pointerOnly(blocks(css)).join() === want, "read: " + pointerOnly(blocks(css)).join());
 check("the reader finds a line inside a script's strings", resting(blocks(strings("var CSS = '.x{color:red;' +\n  // Sam's words\n  'text-decoration:underline}';"))).join() === ".x");
 
 // ── The pages ──
-const OFF = /(?:^|[;\s])text-decoration(?:-line)?\s*:\s*none\b/, ON = /(?:^|[;\s])text-decoration(?:-line)?\s*:[^;]*\bunderline\b/, BOLD = /(?:^|[;\s])font(?:-weight)?\s*:\s*(?:600|700|bold)\b/;
 const plain = (sel) => bare(sel).replace(/^(?:html|body|:root) /, "").trim();
 const says = (rules, what, sel) => rules.some((r) => what.test(r.body) && !r.around.some((a) => /print/.test(a)) && expand(r.sel).some((s) => plain(s) === sel));
 const local = (doc, dir) => [...doc.querySelectorAll('link[rel="stylesheet"][href], script[src]')].map((e) => e.getAttribute("href") || e.getAttribute("src"))
@@ -164,6 +184,9 @@ for (const [file, name] of Object.entries(PAGES)) {
   for (const [f, css] of texts.filter(([f]) => /\.js$/.test(f))) if (/style="[^"]*text-decoration[^;"]*underline/.test(css)) left.add(f + " a style attribute");
   check("(1) " + name + " draws no line at rest outside the kept ones", !left.size, [...left].join(" · "));
   check("(1) " + name + " takes the line off what it shares with COBI", !unlifted.length, unlifted.join(" · "));
+  const mute = pointerOnly(rules), off = rules.filter((r) => OFF.test(r.body)).flatMap((r) => expand(r.sel)).filter((s) => answering(s) && !HEADS.includes(bare(s).replace(/:(?:hover|focus-visible)$/, "")));
+  check("(2) " + name + ": a line that answers the pointer answers the keyboard too", !mute.length, mute.join(" · "));
+  check("(2) " + name + " never switches the line off under the pointer or at keyboard focus", !off.length, off.join(" · "));
   if (BOXES[file]) check("(2) " + name + ": every link is a box with no line", says(rules, OFF, BOXES[file]) && [...doc.querySelectorAll("a[href]")].every((a) => a.closest(".links")));
   else check("(2) " + name + " takes the browser's own line off a link, and gives it back under the pointer and at keyboard focus",
     says(rules, OFF, "a") && says(rules, ON, "a:hover") && says(rules, ON, "a:focus-visible"));
@@ -182,6 +205,10 @@ const lost = pages.filter((f) => !PAGES[f] && !APART[f]).filter((f) => {
   return !(/^library\/[a-z0-9-]+\/index\.html$/.test(f) && doc.querySelector("header.cplh .cplh-in") && doc.querySelector('script[src$="sierra/sidebar.js"]') && !doc.querySelector(".cpl-band"));
 });
 check("(4) every other Library page is dressed by library/piece_header.js", pages.length > 10 && !lost.length, lost.join(" · "));
+// A line drawn as a border is not the text's own line, so that script names the words that have one: the program map page's.
+const CLEARED = { "library/cpl-pathways-partners-ppm-cvc-assist/index.html": [".chip", ".close"] };
+const drawn = pages.filter((f) => !PAGES[f] && !APART[f]).flatMap((f) => [...new JSDOM(read(f)).window.document.querySelectorAll("style")].flatMap((s) => blocks(s.textContent)).filter((r) => bordered(r.body)).flatMap((r) => expand(r.sel)).filter((s) => !(CLEARED[f] || []).includes(s)).map((s) => f.split("/")[1] + " " + s));
+check("(4) and clears the border of each word that has one for its line", !drawn.length && /\.chips > \.chip[^']*#barClose\)\{[^}]*border-bottom-color:transparent\}/.test(strings(read("library/piece_header.js"))), drawn.join(" · "));
 check("(4) which takes the line off a piece's links", /:is\(a,button,summary\)/.test(read("library/piece_header.js")) && /\{text-decoration-line:none\}/.test(strings(read("library/piece_header.js"))));
 
 let failed = 0;
