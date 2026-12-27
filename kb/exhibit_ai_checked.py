@@ -10,6 +10,10 @@ A title is stamped when its kb/unified_titles.json entry
   - carries no review stamp (no `reviewed_at`, no `reviewed_by`),
   - is still listed in MAP (not in kb/exhibit_left_map.json), and
   - has no person's saved assignment in kb/unclassified_assignments.json (a person's word is the record).
+A title is also stamped, whatever the May pass thought of it, when kb/exhibit_name_check.py passes its name: exact
+evidence from outside the May pass for every MAP title under the name, and no naming rule that would change it (Sam,
+2026-12-26: "keep looking. And hopefully that number will shrink, shrink, shrink down to very small."). A title MAP
+stopped listing counts here, since Sam kept those (Dec 15). Its receipt row says which evidence.
 The stamp writes `reviewed_at` (the day), `reviewed_by` COHORT and `review_kind` "ai_checked". It writes repo files
 only, never a Supabase row, and a receipt under kb/receipts/exhibit_ai_checked/ names every title it touched.
 
@@ -42,6 +46,8 @@ ROOT = os.path.dirname(HERE)
 
 RULING = ("D13 (Sam's Dec 16 Commons rulings): the nightly stamp marks May-classified exhibit titles at 0.9+ "
           "confidence as reviewed, counted as AI-checked partial credit (0.75), with human override and undo")
+NAMES_RULING = ("Sam, 2026-12-26: \"keep looking. And hopefully that number will shrink, shrink, shrink down to very small.\" "
+                "A row with `evidence` is a name kb/exhibit_name_check.py passed")
 COHORT = "exhibit-ai-checked-d13@bot"
 KIND = "ai_checked"
 MONTH = "2026-05"
@@ -113,6 +119,18 @@ def plan(ut, left, persons):
     return stamp, hand
 
 
+def name_checks(root, persons):
+    """raw -> the kinds of exact evidence, for each unstamped MAP title whose name passes kb/exhibit_name_check.py."""
+    sys.path.insert(0, HERE)
+    import exhibit_name_check
+    c, out = exhibit_name_check.Check(root), {}
+    for name, raws in c.open_names().items():
+        conf, ev, _ = c.judge(name, raws)
+        if conf:
+            out.update({r: ev[r] for r in raws if r.strip() not in persons and not c.ut[r].get("reviewed_by")})
+    return out
+
+
 def _write(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -123,12 +141,12 @@ def _write(path, obj):
 def _receipt(root, mode, now, rows):
     ts = now.strftime("%Y-%m-%dT%H-%M-%SZ")
     path = os.path.join(root, RECEIPTS_REL, "%s_%s.json" % (mode, ts))
-    _write(path, {"mode": mode, "at": ts, "ruling": RULING, "cohort": COHORT, "file": UT_REL.replace(os.sep, "/"),
+    _write(path, {"mode": mode, "at": ts, "ruling": RULING, "names_ruling": NAMES_RULING, "cohort": COHORT, "file": UT_REL.replace(os.sep, "/"),
                   "count": len(rows), "rows": rows})
     return path
 
 
-def apply(root=ROOT, now=None, write=True, out=print, resolver=None):
+def apply(root=ROOT, now=None, write=True, out=print, resolver=None, names=True):
     """The nightly. Returns a summary; writes kb/unified_titles.json and a receipt only when something changes."""
     now = now or datetime.now(timezone.utc)
     if os.path.exists(os.path.join(root, HOLD_REL)):
@@ -138,13 +156,16 @@ def apply(root=ROOT, now=None, write=True, out=print, resolver=None):
     left = set(((_load(root, LEFT_REL, {}) or {}).get("titles") or {}))
     persons = person_saves(_load(root, OVERLAY_REL, {}), resolver or (lambda t: t))
     stamp, hand = plan(ut, left, persons)
+    checked = name_checks(root, persons) if names else {}
+    stamp = sorted(set(stamp) | set(checked))
     day = now.strftime("%Y-%m-%d")
     rows = []
     for raw in stamp:
         e = ut[raw]
         rows.append({"raw": raw, "unified_title": e.get("unified_title"), "confidence_title": e.get("confidence_title"),
                      "classified_at": e.get("classified_at"), "before": {"reviewed_at": None, "reviewed_by": None},
-                     "after": {"reviewed_at": day, "reviewed_by": COHORT, "review_kind": KIND}})
+                     "after": {"reviewed_at": day, "reviewed_by": COHORT, "review_kind": KIND},
+                     **({"evidence": checked[raw]} if raw in checked else {})})
         e.update(reviewed_at=day, reviewed_by=COHORT, review_kind=KIND)
     for raw in hand:
         e, p = ut[raw], persons[raw.strip()]
@@ -153,10 +174,10 @@ def apply(root=ROOT, now=None, write=True, out=print, resolver=None):
                      "after": {"reviewed_at": p["at"], "reviewed_by": p["by"]}})
         e.pop("review_kind", None)
         e.update(reviewed_at=p["at"], reviewed_by=p["by"])
-    summary = {"held": False, "stamped": len(stamp), "handed": len(hand),
+    summary = {"held": False, "stamped": len(stamp), "handed": len(hand), "on_evidence": len(checked),
                "ai_checked": sum(1 for e in ut.values() if is_ai_checked(e))}
-    out("exhibit AI-checked stamp: %d stamped, %d handed to a person's save; %d titles carry the AI-checked stamp%s"
-        % (len(stamp), len(hand), summary["ai_checked"], "" if write else " (dry run: nothing written)"))
+    out("exhibit AI-checked stamp: %d stamped (%d on evidence for the name), %d handed to a person's save; %d titles carry the AI-checked stamp%s"
+        % (len(stamp), len(checked), len(hand), summary["ai_checked"], "" if write else " (dry run: nothing written)"))
     if write and rows:
         _write(os.path.join(root, UT_REL), ut)
         summary["receipt"] = _receipt(root, "stamp", now, rows)
