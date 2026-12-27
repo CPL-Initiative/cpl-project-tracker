@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 37 (17:27Z)
+- **#5600's `suite (6)` failed, and it is mine:** `tests/commons_hunts.test.js` (1), the tracked row had no `actions` (nor `examples`, `from`, `pillar`). Fixed in `refile_wt`, commit `2885af9ce` (**not pushed yet**; the row now also carries Sam's answer and recheck 2026-12-28). It is being tested in a full copy joined with `main` (`scratchpad/verify`, results `scratchpad/verify_logs/summary.txt`, script `verify_run.sh`): every test that reads the hunts files. Push once when all are 0, then a Ready line on the new head. **Count one miss for the grounding test** (a second fix to my own fix, the same row).
+- `moves40` changes the same row: when it is rebased, drop its change to `area_hunt_seeds.json` (this one says it).
+- Removed four merged full copies (`press`, `names2`, `fast`, `elumen`); 12 GB free before `verify`.
+
 ## NEWEST STATE, 36 (17:24Z)
 - **#5600: two COBIx reviews crossed.** 17:11Z *No blockers* on the current head `a4017330a`; 17:12Z *Blockers* on the older `aa353387af`, for the shape that `a4017330a` already mends. Asked at 17:17Z (comment 8126000845) to restate on the current head, since the merge reads the newest comment. Push nothing.
 - Its third point (check 12 could not fail for a closed row) is mended on `claude/courses-40-moves-s880` (`3cbfab117`, 19 of 19, tried on an open and a closed row).
