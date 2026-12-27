@@ -144,6 +144,11 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   check("(22) ⭐ paper carries both maps of the bridge, and no link it could not follow", printed.span[0] === 2 && printed.span[1] === 0, printed.span);
   check("(11) ⭐ the pages carry the yellow and the light's own colors, and paper never takes the phone's layout", /--cmn-sun-beam/.test(printed && printed.style || "") && !/@media \(max-width/.test(d.getElementById("commons-deck-css").textContent), printed && printed.style);
   w.dispatchEvent(new w.Event("afterprint")); check("(11) a saved PDF is named for the deck, and the page is as it was once the print window closes", printed.named === "College Collections slide deck" && d.title !== printed.named && !d.getElementById("commons-deck-print") && !d.documentElement.classList.contains("deck-prints"));
+  {
+    /* the course's link carries its shared ID, which outlives a new title: it opens that course and no other */
+    await M.go(P, "#commons/lists/courses/" + encodeURIComponent(SPAN.id)); const box = () => { const q = d.querySelector("#ccol-search, .ccol-search input, input[type=search]"); return q ? q.value : null; };
+    await until(() => box() === SPAN.title, 15000); check("(22) ⭐ the M-ID on the slide opens its own course in the live list", !deck() && box() === SPAN.title, [box(), w.location.hash]);
+  }
   await M.go(P, "#activities"); await until(() => !deck(), 3000);
   check("(12) ⭐ another tab puts the slides away, and its own address stands", !deck() && w.location.hash.indexOf("#activities") === 0, w.location.hash);
   answer({ ok: false, status: 404 }, false);   /* the file is built at publish: a page served without it leaves the slide out */
