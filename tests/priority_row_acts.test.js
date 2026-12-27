@@ -55,8 +55,8 @@ const FILES = { "kb/ccr_doubt.json": DOUBT, "kb/reference/rulings_waiting.json":
   check("(A2) ⭐ the remint and Disciplines to confirm are on the list, and neither carries it", sam.indexOf(itOf("remint")) >= 0 && sam.indexOf(itOf("confirm")) >= 0 && !/KINE M1108/.test(said("remint")) && !/KINE M1108/.test(said("confirm")), [said("remint"), said("confirm")]);
   check("(A2) ⭐ no job on the curator's list carries it: its job is off the list", sam.every((it) => !/KINE M1108/.test(said(it.key))), sam.filter((it) => /KINE M1108/.test(said(it.key))).map((it) => it.key));
 
-  /* ── (A3) the Copper Mountain line ── */
-  const owners = all.filter((it) => F.rowActs(it).some((a) => /Copper Mountain/.test(a.what))).map((it) => it.key);
+  /* ── (A3) the Copper Mountain line, by its own words: a ruling on one of that college's courses is another job's act (S880) ── */
+  const owners = all.filter((it) => F.rowActs(it).some((a) => /Copper Mountain College for an export/.test(a.what))).map((it) => it.key);
   check("(A3) ⭐ the Copper Mountain line belongs to the cor job alone", owners.join() === "cor", owners);
   check("(A3) ⭐ Sources COBI cannot read and Colleges with no course outlines loaded do not carry it", !!itOf("hunts") && !!itOf("stuck") && !/Copper Mountain College for an export/.test(said("hunts") + said("stuck")), [said("hunts"), said("stuck")]);
   check("(A3) the three jobs share the Colleges card, which is why the card's acts cannot key a row", ["cor", "hunts", "stuck"].every((k) => F.JOB_CARD[k] === "colleges"));
@@ -64,8 +64,8 @@ const FILES = { "kb/ccr_doubt.json": DOUBT, "kb/reference/rulings_waiting.json":
   /* ── (A4) each row's line is its own latest ── */
   check("(A4) rowActs runs newest first", all.every((it) => F.rowActs(it).every((a, i, L) => i === 0 || String(L[i - 1].date) >= String(a.date))));
   const doc = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: FILES });
-  check("(A4) ⭐ the built file's sam_acted is each job's own list", doc.items.every((x) => JSON.stringify(x.sam_acted) === JSON.stringify(F.rowActs(itOf(x.id)))) && doc.items.find((x) => x.id === "cor").sam_acted.some((a) => /Copper Mountain/.test(a.what))
-    && doc.items.filter((x) => x.sam_acted.some((a) => /Copper Mountain|KINE M1108/.test(a.what))).map((x) => x.id).join() === "cor");
+  check("(A4) ⭐ the built file's sam_acted is each job's own list", doc.items.every((x) => JSON.stringify(x.sam_acted) === JSON.stringify(F.rowActs(itOf(x.id)))) && doc.items.find((x) => x.id === "cor").sam_acted.some((a) => /Copper Mountain College for an export/.test(a.what))
+    && doc.items.filter((x) => x.sam_acted.some((a) => /Copper Mountain College for an export|KINE M1108/.test(a.what))).map((x) => x.id).join() === "cor");
 
   /* ── (A5) older than the current state ── */
   const rm = itOf("remint"), ra = F.rowActs(rm);

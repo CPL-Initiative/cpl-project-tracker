@@ -8,7 +8,7 @@
 //   (1) ⭐ the committed (empty) file leaves n at the emptied count (85), sam_acted empty, the prompt in the unruled
 //       template, and live_overlay named. Red when an empty file moves the job, or LIVE_OVERLAY loses the entry;
 //   (2) ⭐ one retire on AGAS M1090: n 84, the tail "Acted on 1 more: AGAS M1090 Dec 6, 2026", Start with moves past it,
-//       the act "retired AGAS M1090", and the prompt opens with Sam's acts. Red when a ruling does not leave the count;
+//       the act "ruled AGAS M1090 to retire", and the prompt opens with Sam's acts. Red when a ruling does not leave the count;
 //   (3) a keep also drops n and reads "kept <mid> (why it stays)";
 //   (4) a ruling on an M-ID no longer emptied is an act and moves no figure;
 //   (5) every emptied M-ID ruled: the job stays at n 0 with the acts until the fold file is rebuilt;
@@ -59,8 +59,8 @@ const START = (ruled) => "\nStart with: " + EMPTIED.filter((x) => ruled.indexOf(
   check("(2) ⭐ one retire on AGAS M1090: n 84 and the tail Acted on 1 more", it2 && it2.n === 84
     && it2.metric === "84 M-IDs with no member left, to retire; acted on 1 more: AGAS M1090 Dec 6, 2026", it2 && it2.metric);
   check("(2) ⭐ Start with no longer names AGAS M1090", it2 && START([]).indexOf("AGAS M1090") > 0 && it2.prompt.indexOf(START(["AGAS M1090"])) >= 0, it2 && it2.prompt);
-  check("(2) ⭐ the act reads retired AGAS M1090 and the prompt opens with it", it2 && it2.sam_acted.length === 1 && it2.sam_acted[0].what === "retired AGAS M1090"
-    && /\nActed on this Dec 6, 2026: retired AGAS M1090\.\n/.test(it2.prompt), it2 && it2.sam_acted);
+  check("(2) ⭐ the act reads ruled AGAS M1090 to retire (a ruling retires nothing by itself) and the prompt opens with it", it2 && it2.sam_acted.length === 1 && it2.sam_acted[0].what === "ruled AGAS M1090 to retire"
+    && /\nActed on this Dec 6, 2026: ruled AGAS M1090 to retire\.\n/.test(it2.prompt), it2 && it2.sam_acted);
 
   /* ── unit cases on one page ── */
   const page = await B.loadPage({ files: BEFORE });
@@ -75,7 +75,7 @@ const START = (ruled) => "\nStart with: " + EMPTIED.filter((x) => ruled.indexOf(
   use([row("KINE M9999", "retire", AT)]);
   const o = job();
   check("(4) a ruling on an M-ID no longer emptied is an act and moves no figure", o.n === 85 && !/acted on/i.test(o.metric)
-    && F.jobActs({ key: "foldretire" }).some((a) => a.what === "retired KINE M9999"), [o.n, o.metric]);
+    && F.jobActs({ key: "foldretire" }).some((a) => a.what === "ruled KINE M9999 to retire"), [o.n, o.metric]);
 
   use(EMPTIED.map((x) => row(x.mid, "retire", AT)));
   const all = job();
