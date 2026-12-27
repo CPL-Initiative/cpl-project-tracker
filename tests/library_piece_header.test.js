@@ -80,14 +80,14 @@ async function open(html, team) {
     !/cpl-band/.test(css.slice(0, css.indexOf("@media screen"))));
   w.CPL_PIECE_HEADER = false; w.eval(SRC); await settle();
   check("a header that already carries the class is left alone", links().length === 1);
-  // Links (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable"): on a piece this script dressed, no line
+  // Links (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable"): on every piece, no line
   // at rest, the page's own line back under the pointer and at keyboard focus, and a chosen tab, sort, theme or open menu keeping its line as its mark.
   const rest = (screen.match(/:root\[data-piece-links\]:not\(#_\) :is\(a,button,summary\):not\([^{]*\{text-decoration-line:none\}/) || [""])[0];
   check("⭐ a clickable word on a piece carries no line at rest", d.documentElement.hasAttribute("data-piece-links") && !!rest, screen.slice(0, 300));
   check("the line returns under the pointer and at keyboard focus, and stays where it marks a state",
     [":hover", ":focus-visible", '[aria-pressed="true"]', '[aria-selected="true"]', "[aria-current]", '.cplh-word[aria-expanded="true"]', '[aria-sort="ascending"]', '[aria-sort="descending"]'].every((k) => rest.includes(k)), rest);
   check("a figure or a column's name that was dark over a line is the page's link blue", /:is\(\.fact a,\.fig b a,\.sortbtn\)\{color:var\(--link,var\(--cobalt\)\)/.test(screen));
-  check("⭐ a link inside a sentence is a little bolder, in the room it took", /:is\(p,li,dd,figcaption,footer,li > span\) > a:not\(\.where a,nav a\)\{font-weight:600;letter-spacing:-\.01em\}/.test(screen));
+  check("⭐ a link inside a sentence is a little bolder, in the room it took", /:is\(p,li,dd,figcaption,footer,li > span\) > a:not\(\.where a,nav a,\[data-piece-band\] a\)\{font-weight:600;letter-spacing:-\.01em\}/.test(screen));
   check("paper keeps its lines", !/data-piece-links/.test(css.slice(0, css.indexOf("@media screen"))));
   // The Credential Catalog and My CPL Story carry the class in their own markup and color their own words: "Counted for the filters below." sits on a white
   // chip there, and read white on white while these rules reached every band.
@@ -96,7 +96,11 @@ async function open(html, team) {
 {
   const w = await open(PIECE.replace(/class="hero"/, 'class="opening"'), false);
   check("a piece with no header of its own gets no blue", !w.document.querySelector(".cpl-band") && !w.document.querySelector('link[href$="/public_band.css"]'));
-  check("and keeps its own links", !w.document.documentElement.hasAttribute("data-piece-links"));
+  check("⭐ and its links rest with no line all the same", w.document.documentElement.hasAttribute("data-piece-links"));
+}
+{
+  const w = await open(PIECE.replace(/class="hero"/, 'class="hero cpl-band"'), false);
+  check("a page whose markup carries the class keeps its own rule for its links", !w.document.documentElement.hasAttribute("data-piece-links") && !w.document.querySelector("[data-piece-band]"));
 }
 // sidebar.js loads it on a piece page and nowhere else.
 const rx = (BAR.match(/if \((\/\\\/library[^\n]*?\$\/)\.test\(location\.pathname\)/) || [])[1];
