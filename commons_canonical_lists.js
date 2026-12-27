@@ -3757,7 +3757,7 @@
     st.msg = ""; repaint(st.K.one && x.open.length > 1 ? "#ccol-round-course" : "#ccol-round-answer");
   }
   function editFrom(st, x, ans) {
-    var to = ans.to || [], one = !!st.K.one, first = one ? st.K.one(x, x.open[0].id, function () { return ""; }).other : x.other;
+    var to = ans.to || [], one = !!st.K.one && !(st.K.all && x.open.length > 1), first = one ? st.K.one(x, x.open[0].id, function () { return ""; }).other : x.other;
     st.edit = { ruling: first || ans.ruling, to: to.slice(0, 1), secondary: [], words: "", lines: {}, of: (x.courses || []).map(function () { return ans.ruling === "split" ? "" : to[0] || x.now; }), keeps: ans.ruling === "split" ? to[0] : "", hint: ans.ruling === "split" ? to : [],
       course: one ? x.open[0].id : "" };
   }
@@ -3787,21 +3787,29 @@
     for (var i = 0; i < many; i++) box.appendChild(line(i));
   }
   function roundForm(st, x, press, titleOf) {
-    var E = st.edit, sub = st.K.one ? st.K.one(x, E.course, titleOf) : null, it = sub || x, K = sub ? sub.round : st.K, box = el("div", { class: "ccol-round-form", role: "group", "aria-label": "Your answer" }), subjects = [["", "Choose a common subject"]].concat(Object.keys(st.names).map(function (n) { return [n, st.names[n]]; }));
+    var E = st.edit, sub = st.K.one && (E.course || !st.K.all) ? st.K.one(x, E.course, titleOf) : null, it = sub || x, K = sub ? sub.round : st.K, box = el("div", { class: "ccol-round-form", role: "group", "aria-label": "Your answer" }), subjects = [["", "Choose a common subject"]].concat(Object.keys(st.names).map(function (n) { return [n, st.names[n]]; }));
     function pick(id, label, opts, val, on) {
       var s = el("select", { id: id, "aria-label": label });
-      opts.forEach(function (o) { s.appendChild(el("option", { value: o[0], text: o[1] })); });
+      /* A third word on a choice is the heading it stands under. */
+      opts.forEach(function (o) { (!o[2] ? s : s.lastChild && s.lastChild.label === o[2] ? s.lastChild : s.appendChild(el("optgroup", { label: o[2] }))).appendChild(el("option", { value: o[0], text: o[1] })); });
       s.value = val || "";
       s.addEventListener("change", function () { on(s.value); st.msg = ""; repaint("#" + id); });
       box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: label }), s]));
     }
-    if (sub && x.open.length > 1) {
-      box.appendChild(el("p", { text: "Give one course an answer of its own. The others stay in this item." }));
-      pick("ccol-round-course", "Course", x.open.map(function (c) { return [c.id, c.name || c.id + " " + titleOf(c.id)]; }), E.course, function (v) { E.course = v; });
+    if (st.K.one && x.open.length > 1) {
+      var all = st.K.all ? [["", x.open.length === 2 ? "Both courses" : "All " + x.open.length + " courses"]] : [];
+      box.appendChild(el("p", { text: all.length ? "One answer covers them all, or give one course an answer of its own." : "Give one course an answer of its own. The others stay in this item." }));
+      pick("ccol-round-course", "Course", all.concat(x.open.map(function (c) { return [c.id, c.name || c.id + " " + titleOf(c.id)]; })), E.course, function (v) { E.course = v; if (st.K.all) E.ruling = v ? st.K.one(x, v, titleOf).other : x.other; });
     }
     var own = it.answers || K.answers;
     if (!own.some(function (a) { return a[0] === E.ruling; })) E.ruling = own[0][0];   /* the course chosen may allow fewer answers (COBIx on #5489) */
     if (own.length > 1) pick("ccol-round-answer", "Your answer", own, E.ruling, function (v) { E.ruling = v; });
+    var into = (K.into || {})[E.ruling];
+    if (into) {
+      var places = into.of(it);
+      if (!places.some(function (o) { return o[0] === E.to[0]; })) E.to = [];
+      pick("ccol-round-to", into.label, [["", "Choose one"]].concat(places), E.to[0], function (v) { E.to = [v]; });
+    }
     if (E.ruling === "move") {
       pick("ccol-round-to", K.to || "Move it to", subjects, E.to[0], function (v) { E.to = [v]; if (E.secondary[0] === v) E.secondary = []; });
       if (K.second) pick("ccol-round-also", "Also list it under (optional)", [["", "No second subject"]].concat(subjects.slice(1).filter(function (o) { return o[0] !== E.to[0]; })), E.secondary[0], function (v) { E.secondary = [v]; });
@@ -3832,7 +3840,7 @@
       if (reach) { reach.textContent = ""; K.reach(it, ans).forEach(function (t) { reach.appendChild(el("p", { text: t })); }); }
     }
     function lacks(ans) { return K.lacks(it, ans) || (E.ruling === "split" && E.of.some(function (n) { return !n; }) ? "Give every course a subject." : ""); }
-    save = press("Save", "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint(E.ruling === "name" ? "#ccol-round-name" : (K.lines || {})[E.ruling] ? "#ccol-round-line-0" : x.start ? "#ccol-round-to" : "#ccol-round-answer"); } else roundSave(ans, sub); }, true);
+    save = press("Save", "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint(E.ruling === "name" ? "#ccol-round-name" : (K.lines || {})[E.ruling] ? "#ccol-round-line-0" : x.start || into ? "#ccol-round-to" : "#ccol-round-answer"); } else roundSave(ans, sub); }, true);
     typed();
     box.appendChild(el("div", { class: "ccol-ai-acts" }, [save, x.start ? null : press("Cancel", "", function () { st.edit = null; st.msg = ""; repaint("#ccol-round"); })]));
     return box;
@@ -3882,7 +3890,7 @@
           return r.ruling === "split" ? press("Split it", i ? "" : "a", function () { roundEdit(st, x, r); }, true, !i) : press("Save: " + roundSaid(st, x, r), i ? "" : "a", function () { roundSave(r); }, true, !i);
         });
         box.appendChild(el("div", { class: "ccol-ai-acts" }, acts));
-        box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(K.one && x.open.length > 1 ? "Change one course" : "Change", "c", function () { roundEdit(st, x, x.reads[0]); }, true), press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
+        box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(K.one && !K.all && x.open.length > 1 ? "Change one course" : "Change", "c", function () { roundEdit(st, x, x.reads[0]); }, true), press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
         box.appendChild(el("p", { class: "ccol-src", text: "Keys: a takes the first answer, c Change, s Skip, h Hold, u Undo. " + K.note }));
       }
       if (state.jobRead[it.id].offline) say("The latest rulings could not be read, so a " + K.noun + " someone already ruled on may show here. Each save reads them again first.");

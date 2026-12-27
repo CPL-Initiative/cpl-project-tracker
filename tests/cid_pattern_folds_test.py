@@ -219,11 +219,20 @@ mini = {"_source": {}, "_rekeyed_through": ["m0"], "counts": {"with_support_neve
         "unplaced": [], "emptied_mids": [], "folded": [fold_row("MATH 010", "OLD M1", "CCC1"), fold_row("MATH 20", "GONE M1", "CCC2"),
                                    fold_row("ART 1", "KEEP M1", "CCC3"), fold_row("ART 9", "KEEP M1", None)],
         "flagged_for_review": [fold_row("ART 2", "KEEP M1", "CCC4", person_flags="Honors variant")]}
+COURSES = {"rows": [{"id": "MATH 150", "title": "College Algebra", "id_system": "C-ID"}, {"id": "MATH C1000", "title": "Algebra", "id_system": "CCN-ID"},
+                    {"id": "KEEP M1", "title": "Mine", "id_system": "M-ID"}]}
+
+
+def at_hand(path):
+    return COURSES if path.endswith("unified_courses_data.js") else fx
+
+
 real = B.load_js, B.load_maps, B.load_index
-B.load_js, B.load_maps, B.load_index = lambda path: fx, lambda paths: era[:len(paths)], lambda root: {"NEW M2": "Follows"}
+B.load_js, B.load_maps, B.load_index = lambda path: at_hand(path), lambda paths: era[:len(paths)], lambda root: {"NEW M2": "Follows"}
 once = B.refresh(mini, chain=["m0", "m1", "m2"])
 twice = B.refresh(once, chain=["m0", "m1", "m2"])
 B.load_js, B.load_maps, B.load_index = real
+check("(10) the refresh lists the C-IDs and CCNs on file for the page, and no M-ID", once["groups"] == {"MATH 150": "College Algebra", "MATH C1000": "Algebra"}, once.get("groups"))
 check("(7) ⭐ a course follows its M-ID through each re-mint in turn, and its emptied M-ID carries the new number",
       [(r["course"], r["from_mid"]) for r in once["folded"]] == [("MATH 010", "NEW M2")]
       and [x["mid"] for x in once["emptied_mids"]] == ["NEW M2"] and once["_rekeyed_through"] == ["m0", "m1", "m2"], once)
@@ -257,7 +266,7 @@ check("(8) a live row whose key names another course is no ruling",
 
 
 def carried(look=None, retire=None, start=mini):
-    B.load_js, B.load_maps, B.load_index = lambda path: fx, lambda paths: era[:len(paths)], lambda root: {"NEW M2": "Follows"}
+    B.load_js, B.load_maps, B.load_index = lambda path: at_hand(path), lambda paths: era[:len(paths)], lambda root: {"NEW M2": "Follows"}
     try:
         return B.refresh(start, chain=["m0", "m1", "m2"], rulings=(look or {}, retire or {}))
     finally:
@@ -293,6 +302,37 @@ lost = sorted({r["from_mid"] for r in folded + flagged} - set(now))
 if lost:  # a re-mint landed since: the Priority List's foldstale job counts it, and no pull request turns red for it
     print("NOTE (7) %d M-IDs in the fold file are gone, for example %s: run python3 kb/_build_cid_pattern_folds.py --refresh"
           % (len(lost), ", ".join(lost[:3])))
+
+# (10) a ruling may send a held course to another C-ID than the one the build proposed (the Courses rulings, 2026-12-26)
+held10 = {"college": "Palomar College", "course": "WTE 272", "title": "Wastewater Treatment 2", "from_mid": "ENVS M1043", "target": "WWTR 130 X",
+          "target_title": "Wastewater Treatment 1", "person_flags": "level word", "evidence": {}}
+ask = dict({k: held10[k] for k in ("college", "course", "from_mid", "target")}, ruling="fold", to="WWTR 140 X", date="2026-12-26", who="A reviewer", words="")
+named = {"WWTR 130 X": "Wastewater Treatment 1", "WWTR 140 X": "Wastewater Treatment 2", "WWTR 140 S": "Wastewater Treatment 2 with Support"}
+at10 = B.fold_rulings.key("foldlook", ask)
+
+
+def carried(rows, said):
+    return B.carry(dict({"folded": [], "kept": [], "flagged_for_review": []}, **rows), {at10: said}, named)
+
+
+f, h, k, n = carried({"flagged_for_review": [held10]}, ask)
+check("(10) ⭐ it folds into the C-ID the ruling names, and keeps the one the build proposed", (len(f), h, k, n) == (1, [], [], 1)
+      and (f[0]["target"], f[0]["target_title"], f[0]["proposed"], f[0]["label"]) == ("WWTR 140 X", "Wastewater Treatment 2", "WWTR 130 X", B.cpf.label("WWTR 140 X")), f)
+check("(10) ⭐ the next refresh finds its ruling again and changes nothing", carried({"folded": f}, ask) == (f, [], [], 0), carried({"folded": f}, ask))
+g, h, k, n = carried({"folded": f}, {x: v for x, v in ask.items() if x != "to"})
+check("(10) ⭐ a later fold that names no C-ID sends it to the group the build proposed, under that group's name, and counts as a move",
+      (h, k, n) == ([], [], 1) and (g[0]["target"], g[0]["label"], "proposed" in g[0]) == ("WWTR 130 X", B.cpf.label("WWTR 130 X"), False), g)
+f, h, k, n = carried({"folded": f}, {x: v for x, v in dict(ask, ruling="keep").items() if x != "to"})
+check("(10) a later keep brings it back, on the group the build proposed", (f, h, len(k), n) == ([], [], 1, 1) and k[0]["target"] == "WWTR 130 X" and "proposed" not in k[0], k)
+check("(10) ⭐ a C-ID that is not on file moves nothing, and the course stays held", carried({"flagged_for_review": [held10]}, dict(ask, to="WWTR 999")) == ([], [held10], [], 0))
+check("(10) a With Support group still takes no fold", carried({"flagged_for_review": [held10]}, dict(ask, to="WWTR 140 S"))[:3] == ([], [held10], []))
+was10 = {"folded": [], "kept": [], "flagged_for_review": [held10]}
+check("(10) the refresh's report follows a course to its new group, and counts only a new number",
+      (B.renumbered(was10, {"folded": carried(was10, ask)[0]}), B.renumbered(was10, {"kept": [dict(held10, from_mid="ENVS M1050")]})) == (0, 1))
+disk = json.load(open(os.path.join(ROOT, "kb", "reference", "cid_pattern_folds.json"), encoding="utf-8"))
+check("(10) ⭐ the file the page reads lists every C-ID and CCN on file, the ones a ruling may name", disk.get("groups") == B.official_titles() and len(disk["groups"]) > 500)
+live = {"course_id": "_CID_FOLD_LOOK::" + at10, "field": "cid_pattern_fold_look", "reviewed_at": "2026-12-26T20:00:00+00:00", "reviewer_email": "x@example.org", "value": json.dumps(ask)}
+check("(10) a press on the page carries the C-ID it named", B.fold_rulings.from_live("foldlook", live)["to"] == "WWTR 140 X")
 
 print("%d failed" % len(FAILS) if FAILS else "all passed")
 sys.exit(1 if FAILS else 0)

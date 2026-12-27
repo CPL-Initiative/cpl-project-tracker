@@ -396,7 +396,7 @@ function mount(opt) {
   const FO = (college, code, title, from, target, flags, cos) => ({ college, course: code, title, units: 3, from_mid: from, target, target_title: "Introduction to " + target, control_number: "CCC1", person_flags: flags, with_support: /Support/.test(flags), evidence: { catalog_description_vs_descriptor_cos: cos } });
   const done = (from, cos, t, m) => ({ college: "D College", course: "Z 1", title: "Old", from_mid: from, target: "ARTS 210", target_title: "Introduction to ARTS 210", evidence: { catalog_description_vs_descriptor_cos: cos, pattern_title_match: t, margin_over_second: m } });
   const LATER = "sequence part (II) vs single-course descriptor; different level / lab / sequence step";
-  const FOLDS = { flagged_for_review: [FO("A College", "ART 2", "Painting II", "BIOL M1001", "ARTS 210", LATER, 0.9), FO("B College", "ART 12", "Painting II", "BIOL M1001", "ARTS 210", LATER, 0.1), FO("A College", "PHA 1", "Pharmacology I", "BIOL M1002", "HIT 107", "sequence part (I) vs single-course descriptor", 0.8),
+  const FOLDS = { groups: { "ARTS 210": "Introduction to ARTS 210", "ARTS 215": "Painting Two", "ARTS 100": "Drawing", "ARTS 230": "Painting with Support", "BIOL 5": "Cells", "HIT 107": "Pharmacology", "HIT 200": "Coding", "MATH C1000": "Algebra" }, flagged_for_review: [FO("A College", "ART 2", "Painting II", "BIOL M1001", "ARTS 210", LATER, 0.9), FO("B College", "ART 12", "Painting II", "BIOL M1001", "ARTS 210", LATER, 0.1), FO("A College", "PHA 1", "Pharmacology I", "BIOL M1002", "HIT 107", "sequence part (I) vs single-course descriptor", 0.8),
     FO("A College", "SOC 1H", "Social Problems - Honors", "BIOL M1003", "SOCI 115", "Honors variant", 0.8), FO("A College", "MAT 1S", "Algebra with Support", "BIOL M1004", "MATH 150", "with Support / co-requisite variant", 0.95), { college: "A College", course: "", from_mid: "BIOL M1005", target: "ARTS 210" }],
     folded: [done("BIOL M1010", 0.2, 1, 1), done("BIOL M1010", 0.4, 1, 0.8), done("BIOL M1011", 0.6, 0.75, 0.1), done("BIOL M1012", 0.7, 1, 0.5)],
     emptied_mids: [{ mid: "BIOL M1011", title: "Doubtful", members_before: 1 }, { mid: "BIOL M1010", title: "Sure", members_before: 2 }] };
@@ -417,6 +417,30 @@ function mount(opt) {
   check("(L) ⭐ Undo takes both rows back", p.live.length === 0 && p.item().indexOf("BIOL M1001") === 0, p.said());
   await p.press(p.key("c")); await p.pick("#ccol-round-course", "B College|ART 12|BIOL M1001|ARTS 210"); await p.press(p.$(".ccol-round-form .ccol-next"));
   check("(L) ⭐ one course takes its own answer, the other one, and the rest stay in hand", last(p).body.length === 1 && /B College\|ART 12/.test(last(p).body[0].course_id) && JSON.parse(last(p).body[0].value).ruling === "fold" && p.item().indexOf("BIOL M1001") === 0 && !!p.btn("Save: keep A College ART 2 in BIOL M1001"), p.all().slice(0, 400));
+  /* Fold it into another C-ID (COBIx for Sam, 2026-12-26): all the courses in one press, or one of them. */
+  p = await FL(); await p.press(p.key("c"));
+  const into = () => p.$("#ccol-round-to"), said1 = () => p.$(".ccol-round-form .ccol-next").textContent;
+  check("(L) ⭐ Change opens on another C-ID for both courses, own subject first, with no With Support group and not the one it was held from", p.$("#ccol-round-course").options[0].textContent === "Both courses" && p.$("#ccol-round-answer").value === "another"
+    && Array.from(into().querySelectorAll("optgroup")).map((g) => g.label + ": " + Array.from(g.children).map((o) => o.value).join()).join(" | ") === "Same subject: ARTS 100,ARTS 215,BIOL 5 | Other subjects: HIT 107,HIT 200,MATH C1000", into() && into().textContent);
+  check("(L) the letters it was held from come ahead of its own number's", LK.into.another.of(at4("BIOL M1002")).slice(0, 2).map((o) => o[0]).join() === "HIT 200,BIOL 5", LK.into.another.of(at4("BIOL M1002")).map((o) => o[0]).join());
+  await p.press(p.$(".ccol-round-form .ccol-next"));
+  check("(L) ⭐ with none chosen it asks for one and saves nothing", p.writes().length === 0 && p.said() === "Choose the C-ID it folds into." && said1() === "Save", p.said());
+  await p.pick("#ccol-round-to", "ARTS 215");
+  check("(L) the button says where both go", said1() === "Save: fold both courses into ARTS 215 Painting Two", said1());
+  await p.press(p.$(".ccol-round-form .ccol-next"));
+  const tv = last(p).body.map((r) => JSON.parse(r.value));
+  check("(L) ⭐ each course saves the same fold row, under the group it was held from, with the C-ID a person named", tv.length === 2 && last(p).body[0].course_id === "_CID_FOLD_LOOK::A College|ART 2|BIOL M1001|ARTS 210"
+    && tv.every((v) => v.ruling === "fold" && v.to === "ARTS 215" && v.target === "ARTS 210") && p.said() === "Saved: 2 courses fold into ARTS 215 Painting Two at the next build of the fold file.", p.said() + JSON.stringify(tv));
+  check("(L) read back, the saved row says where it went", LK.said(Object.assign({}, at4("BIOL M1001"), { open: at4("BIOL M1001").open.slice(0, 1) }), tv[0]) === "fold A College ART 2 into ARTS 215 Painting Two");
+  await p.press(p.btn("Undo"));
+  check("(L) ⭐ Undo takes both back", p.live.length === 0 && p.item().indexOf("BIOL M1001") === 0, p.said());
+  await p.press(p.key("c")); await p.pick("#ccol-round-course", "B College|ART 12|BIOL M1001|ARTS 210");
+  check("(L) one course opens on the other answer, and may name another C-ID too", p.$("#ccol-round-answer").value === "fold" && Array.from(p.$("#ccol-round-answer").options).map((o) => o.value).join() === "fold,keep,another", p.$("#ccol-round-answer").value);
+  await p.pick("#ccol-round-answer", "another"); await p.pick("#ccol-round-to", "HIT 107"); await p.press(p.$(".ccol-round-form .ccol-next"));
+  check("(L) ⭐ and only that course goes there", last(p).body.length === 1 && /B College/.test(last(p).body[0].course_id) && JSON.parse(last(p).body[0].value).to === "HIT 107" && !!p.btn("Save: keep A College ART 2 in BIOL M1001"), p.said());
+  await p.press(p.key("a"));
+  check("(L) a plain answer names no other C-ID", last(p).body.length === 1 && !("to" in JSON.parse(last(p).body[0].value)));
+  check("(L) a fold file from before this list offers the two answers it had", LK.items(Object.assign({}, FOLDS, { groups: undefined }), null).filter((x) => x.key === "BIOL M1001")[0].answers.map((a) => a[0]).join() === "fold,keep");
   p = await FL(); p.live.push({ course_id: "_CID_FOLD_LOOK::A College|ART 2|BIOL M1001|ARTS 210", field: "cid_pattern_fold_look", value: JSON.stringify({ ruling: "fold" }), reviewed_at: "2026-12-25T18:00:00Z" }); await p.press(p.key("a"));
   check("(L) ⭐ a course somebody ruled on meanwhile keeps that answer", last(p).body.length === 1 && /B College/.test(last(p).body[0].course_id) && /1 course already held a saved answer and stayed as saved\./.test(p.said()) && JSON.parse(p.live[0].value).ruling === "fold", p.said());
   FOLDS.flagged_for_review.push(FO("C College", "ART 2H", "Painting II - Honors", "BIOL M1001", "ARTS 210", "Honors variant", 0.9));
@@ -434,6 +458,9 @@ function mount(opt) {
   const kv = last(p) && JSON.parse(last(p).body[0].value);
   check("(T) ⭐ the reason saves with it, and the default retires in one row", kv && kv.ruling === "keep" && kv.words === "A college still offers it" && last(p).body[0].course_id === "_CID_FOLD_RETIRE::BIOL M1010" && last(p).body[0].field === "cid_pattern_fold_retire", JSON.stringify(kv));
   await p.press(p.key("a"));
+  /* a course a person sent to another C-ID is sure: what is on file about it speaks of the first C-ID */
+  const row = (o) => Object.assign({ from_mid: "ENVS M1", target: "WWTR 130 X", evidence: { pattern_title_match: 0.2, margin_over_second: 0.02 } }, o), items = (r) => J.rounds.foldretire.items({ folded: [r], emptied_mids: [{ mid: "ENVS M1", members_before: 1 }] }, null)[0];
+  check("(T) ⭐ a course a person sent to another C-ID retires its number as surely as a person can say it", items(row({ proposed: "WWTR 130 X", target: "WWTR 140 X" })).conf === 100 && items(row({})).conf < 50, [items(row({ proposed: "WWTR 130 X" })).conf, items(row({})).conf]);
   check("(T) a retirement says nothing is deleted", JSON.parse(last(p).body[0].value).ruling === "retire" && /BIOL M1011 retires at the next re-mint\. Nothing is deleted\./.test(p.said()), p.said());
 
   /* (N) nosubj: the credentials with no common subject. */
