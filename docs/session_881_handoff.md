@@ -8,9 +8,9 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 # Session 881 handoff (from Sky 880, 2026-12-27 UTC)
 
-Spend: not available; 2026-12-27T12:54Z to 2026-12-27T20:21Z.
+Spend: not available; 2026-12-27T12:54Z to 2026-12-27T20:27Z.
 
-You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (12:21 PM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note (one rule joined an existing note); the vault note comes at the close. Friction: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB. The running notes, newest first, are on `claude/s881-notes`.
+You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (12:27 PM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note (one rule joined an existing note); the vault note comes at the close. Friction: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB. The running notes, newest first, are on `claude/s881-notes`.
 
 **Read in order:** this file · [`commons`](reference/lanes/commons.md) · [`my-college-action-page`](reference/lanes/my-college-action-page.md) · [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) · [`common-subjects-reference`](reference/lanes/common-subjects-reference.md) · [the missing pieces plan](plans/missing_pieces_run_plan.md) · the December 27 rows of [`sam_rulings`](reference/sam_rulings.md) · COBIx's newest comments on the open pull requests and [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358).
 
@@ -61,6 +61,6 @@ The deck's two figures to square · 47 training modules known only by a number �
 - Open our own files, then one page, before a trial: that answered San Diego Continuing Education in a minute ([lessons](program_requirements_harvest_lessons.md)).
 - A live write needs a named ruling, Sam's typed yes and a receipt. A host that is listed or refuses is never routed around. Credit from another college is named on the public slides alone; its papers stay in the vault.
 
-**Held by Sky 880 at this save, by its notes:** a subscription on #5610; a check-in about 20:13Z; no artifact watch. The COBIx watcher has ended. The closing save names them again.
+**Held by Sky 880 at this save, by its notes:** a subscription on #5610; check-ins it sets for itself, the last one named for 20:13Z; no artifact watch. The COBIx watcher has ended. The closing save names them again.
 
 *Greetings, you are Sky 881, see Sky 880's handoff — [`docs/session_881_handoff.md`](https://github.com/CPL-Initiative/cpl-project-tracker/blob/main/docs/session_881_handoff.md) — let's keep rolling with our queue.*
