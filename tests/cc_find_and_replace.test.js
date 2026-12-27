@@ -42,7 +42,7 @@ const plain = REAL.map((r) => r.ut).filter((t) => /^[A-Z][A-Za-z ]{12,}$/.test(t
   w.fetch = function (url, init) {
     if (!/\/rest\/v1\//.test(String(url))) return was.call(this, url, init);
     const q = decodeURIComponent(String(url)), how = (init && init.method) || "GET", say = (status, body) => Promise.resolve({ ok: status < 300, status, headers: { get: (h) => (/content-range/i.test(h) ? "0-" + body.length + "/" + body.length : "application/json") }, json: () => Promise.resolve(body), text: () => Promise.resolve(JSON.stringify(body)) });
-    if (lost) return say(401, { message: "JWT expired" });
+    if (lost && (lost !== "writes" || how !== "GET")) { if (how !== "GET") sent.push({ how, q }); return say(401, { message: "JWT expired" }); }
     if (!/kb_curation/.test(q)) return say(200, []);
     if (how === "GET") {
       const fields = ((/field=in\.\(([^)]*)\)/.exec(q) || [])[1] || (/field=eq\.([^&]*)/.exec(q) || [])[1] || "").split(",").filter(Boolean), pre = (/course_id=like\.([^*]*)\*/.exec(q) || [])[1], ids = (/course_id=in\.\((.*?)\)&/.exec(q) || [])[1], name = (/value=ilike\.([^&]*)/.exec(q) || [])[1], one = (/course_id=eq\.([^&]*)/.exec(q) || [])[1];
@@ -92,6 +92,11 @@ const plain = REAL.map((r) => r.ut).filter((t) => /^[A-Z][A-Za-z ]{12,}$/.test(t
   type("#ccol-swap-rep", "Another Good Name"); await show(); lost = true;
   $("#ccol-swap-save").click(); await until(() => /^Saved/.test(txt($("#ccol-swap-said"))), 4000);
   check("(D) ⭐ a page that lost its way to the records says so and saves nothing", /^Saved 0 of 1\./.test(txt($("#ccol-swap-said"))) && !Object.keys(DB).length && !$("#ccol-swap-undo"), [txt($("#ccol-swap-said")), Object.keys(DB)]);
+
+  lost = false; $("#ccol-swap-whole").click(); type("#ccol-swap-find", "Welding"); type("#ccol-swap-rep", "Welding and Joining"); await show();
+  const many = $$(".ccol-swap-list li").length; lost = "writes"; sent.length = 0;
+  $("#ccol-swap-save").click(); await until(() => /^Saved/.test(txt($("#ccol-swap-said"))), 6000);
+  check("(D) ⭐ the first save the records refuse ends the press: the rest are not tried", many > 2 && sent.length === 1 && /1 title was not saved, for the reason beside it\. The rest were not tried\.$/.test(txt($("#ccol-swap-said"))), [many, sent.length, txt($("#ccol-swap-said"))]);
 
   console.log(`\n${n - bad}/${n} checks passed`);
   process.exit(bad ? 1 : 0);
