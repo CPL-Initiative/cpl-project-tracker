@@ -58,9 +58,18 @@ def stem(w):
     return w
 
 
+def tokens(text):
+    """Every word of a text, a possessive cut and a hyphened word whole."""
+    return re.findall(r"[A-Za-z][A-Za-z'-]+", re.sub(r"['’]s\b", "", text or ""))
+
+
 def content(text):
-    """The content words of a text, by stem."""
-    return {stem(w) for w in re.findall(r"[A-Za-z][A-Za-z'-]+", re.sub(r"['’]s\b", "", text or "")) if w.lower() not in STOP and len(w) > 2}
+    """The content words of a text, by stem. A hyphened word counts whole, joined and by its parts, so "non-fiction" in one
+    text and "nonfiction" in the next are one word."""
+    out = set()
+    for w in tokens(text):
+        out.update(stem(x) for x in [w, w.replace("-", "")] + w.split("-") if x.lower() not in STOP and len(x) > 2)
+    return out
 
 
 def in_order(text):
@@ -120,7 +129,8 @@ PART = re.compile(r"[,.;:()/]|\s(?:and|or|including|such as|as well as)\s", re.I
 # Words that carry the sentence and name no topic, so no count is asked of them.
 FRAME = {stem(w) for w in """apply applies applied application applications practice practices practical skill skills knowledge work works working prepare prepares preparing preparation
 gain gains build builds building area areas field fields key main real situation situations setting settings way ways method methods technique techniques process processes create creates
-creating perform performs performing career careers understand understanding identify describe discuss related current common needed necessary professional ability activities""".split()}
+creating perform performs performing career careers understand understanding identify describe discuss related current common needed necessary professional ability activities
+covering considers surveys survey surveying throughout many every relation linked""".split()}
 
 
 SHARE = 2   # one text in SHARE names a topic of the main sentences: 2 is half of them, 3 is a third
@@ -178,24 +188,25 @@ def judge_lean(one, texts, share=None):
     count = collections.Counter(w for ws in have for w in ws)
     main, also = one.get("description") or "", one.get("some_also") or ""
     for where, text, floor in (("main", main, need(len(texts), share)), ("closing", also, 2)):
-        thin = sorted({"%s %d" % (w.lower(), count[stem(w)]) for w in re.findall(r"[A-Za-z][A-Za-z'-]+", text)
-                       if w.lower() not in STOP and len(w) > 2 and stem(w) not in FRAME and count[stem(w)] < floor})
+        few = lambda w: w.lower() not in STOP and len(w) > 2 and stem(w) not in FRAME and count[stem(w)] < floor
+        thin = sorted({"%s %d" % (w.lower(), count[stem(w)]) for w in tokens(text)
+                       if few(w) and few(w.replace("-", "")) and any(few(x) for x in w.split("-"))})
         if thin:
             out.append("%s sentence, words in fewer than %d of %d texts: %s" % (where, floor, len(texts), ", ".join(thin)))
-    if not 20 <= len(main.split()) <= 110:
-        out.append("%d words, outside 20 to 110" % len(main.split()))
+    if not 14 <= len(main.split()) <= 110:   # few shared topics make a short description, never a padded one
+        out.append("%d words, outside 14 to 110" % len(main.split()))
     for bad, say in ((NOT_COURSE, "a unit, hour, limit or transfer word"), (BRAND, "a brand name")):
-        m = bad.search(main + " " + also)
+        m = next((m for m in bad.finditer(main + " " + also) if m.group(0) != "HiSET"), None)   # an exam, not a product
         if m:
             out.append("%s: %s" % (say, m.group(0)))
     if also and not also.startswith("Some colleges also include"):
         out.append("the closing sentence opens another way")
-    ws = re.findall(r"\w+", main.lower())
-    for t in texts:
-        own = " ".join(re.findall(r"\w+", t.lower()))
-        run = next((" ".join(ws[j:j + 8]) for j in range(len(ws) - 7) if " ".join(ws[j:j + 8]) in own), None)
-        if run:
-            out.append("eight words in a row from one text: " + run)
+    # Eight words in a row that a third of the texts share is the colleges' common wording; fewer, and it is a copy.
+    ws, own = re.findall(r"\w+", main.lower()), [" ".join(re.findall(r"\w+", t.lower())) for t in texts]
+    for j in range(len(ws) - 7):
+        run = " ".join(ws[j:j + 8])
+        if 0 < sum(run in t for t in own) < need(len(texts), share):
+            out.append("eight words in a row that only %d of %d texts use: %s" % (sum(run in t for t in own), len(texts), run))
             break
     return out
 
