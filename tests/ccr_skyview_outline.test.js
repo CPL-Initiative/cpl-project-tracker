@@ -134,6 +134,12 @@ const DESCS = {
   9201: ["Welders practice aluminum brazing.", "Brazing", 2],
   9202: ["Welders practice aluminum brazing and titanium soldering.", "Brazing", 2],
   9203: ["Titanium soldering and copper flaring.", "Brazing", 2],
+  /* ⭐ CHEM 101, SOCI C1000 and "CHEM 150, CHEM 160 S" — the OFFICIAL TEXT case
+     (Sam, 2026-12-27: "any time there is a CID or CCN, we just go with the
+     official text"). Their colleges agree with one another, so a consolidation
+     has a sentence to offer; the official files below are the real ones. */
+  9301: ["Colleges describe this course in words of their own.", "College course", 3],
+  9302: ["Colleges describe this course in words of their own.", "College course", 3],
 };
 const U = { counts: { identities: 3, standalone: 0 },
   bounds: { x0: -60, x1: 160, y0: -60, y1: 60 }, islands: [
@@ -147,7 +153,10 @@ const U = { counts: { identities: 3, standalone: 0 },
       { i: "WELD M10CN", t: "Mobile Hydraulics",                  x: 36, y: 0, s: 0, u: 3, n: 4 },
       { i: "WELD M10AD", t: "Special Topics in Welding",          x: 42, y: 0, s: 0, u: 1, n: 3 },
       { i: "WELD M10HD", t: "Shop Safety",                        x: 48, y: 0, s: 1, u: 2, n: 3 },
-      { i: "WELD M10CH", t: "Brazing and Soldering",              x: 54, y: 0, s: 0, u: 2, n: 3 } ] },
+      { i: "WELD M10CH", t: "Brazing and Soldering",              x: 54, y: 0, s: 0, u: 2, n: 3 },
+      { i: "CHEM 101", t: "Survey of Chemistry",                  x: 60, y: 0, s: 1, u: 3, n: 2 },
+      { i: "SOCI C1000", t: "Introduction to Sociology",          x: 66, y: 0, s: 2, u: 3, n: 2 },
+      { i: "CHEM 150, CHEM 160 S", t: "Organic Chemistry",        x: 72, y: 0, s: 1, u: 5, n: 2 } ] },
   { d: "Nursing", sh: "nursing", x: 90, y: 0, r: 40, p: [
       { i: "NRSR M1101", t: "Fundamentals of Nursing", x: 90, y: 0, s: 0, u: 4, n: 3 } ] },
 ]};
@@ -163,7 +172,10 @@ const MEM = { colleges: ["Alpha College", "Beta College", "Gamma College", "Delt
        "WELD M10CN": [[8001,"WELD 60A",0],[8002,"WELD 60B",1],[8003,"WELD 60C",2],[8004,"WELD 60D",3]],
        "WELD M10AD": [[9001,"WELD 70",0],[9002,"WELD 71",1],[9003,"WELD 72",2]],
        "WELD M10HD": [[9101,"WLD 51",0],[9102,"WLD 52",1],[9103,"WLD 53",2]],
-       "WELD M10CH": [[9201,"WLD 61",0],[9202,"WLD 62",1],[9203,"WLD 63",2]] } };
+       "WELD M10CH": [[9201,"WLD 61",0],[9202,"WLD 62",1],[9203,"WLD 63",2]],
+       "CHEM 101": [[9301,"CHEM 1",0],[9302,"CHEM 1",1]],
+       "SOCI C1000": [[9301,"SOC 1",0],[9302,"SOC 1",1]],
+       "CHEM 150, CHEM 160 S": [[9301,"CHEM 8",0],[9302,"CHEM 8",1]] } };
 const ATLAS = { _generated_from: "2026-09-06 15:35", totals: { decision_components: 0, identities_inbrowser: 3,
   suggestion_groups: 0, member_rows: 11 }, disciplines: [
   { name: "Welding", decisions: 0, ids: 2, members: 8, flagged: 0, reviewed: 0 },
@@ -184,7 +196,11 @@ function fakeCtx() {
            strokeText: noop, fillText: noop, measureText: (t) => ({ width: String(t).length * 6 }),
            fillStyle: "", strokeStyle: "", lineWidth: 1, font: "", textAlign: "", textBaseline: "" };
 }
-const dom = new JSDOM(html, {
+/* The two official files the outline of a C-ID or CCN course reads, as the site serves them; `blocked` serves neither. */
+const OFFICIAL = {};
+["cid_descriptors.json", "ccn_courses.json"].forEach((f) => {
+  OFFICIAL["../kb/reference/" + f] = JSON.parse(fs.readFileSync(path.join(ROOT, "kb/reference", f), "utf8")); });
+const mount = (blocked) => new JSDOM(html, {
   runScripts: "dangerously", pretendToBeVisual: true,
   url: "https://example.org/prototype/skyview.html",
   beforeParse(window) {
@@ -201,11 +217,14 @@ const dom = new JSDOM(html, {
     window.HTMLCanvasElement.prototype.getContext = function () { return fakeCtx(); };
     // The description shards, served rather than 404'd: two of the six layers
     // have nothing to say without them.
-    window.fetch = (url) => /welding|nursing/.test(String(url))
-      ? Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(DESCS) })
-      : Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+    window.fetch = (url) => {
+      const body = /welding|nursing/.test(String(url)) ? DESCS : !blocked && OFFICIAL[String(url)];
+      return Promise.resolve(body ? { ok: true, status: 200, json: () => Promise.resolve(body) }
+        : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+    };
   },
 });
+const dom = mount(false);
 const w = dom.window, d = w.document;
 const q = (s) => d.querySelector(s);
 const qa = (s) => [...d.querySelectorAll(s)];
@@ -718,13 +737,13 @@ const css = tpl;                                  // the stylesheet, as authored
      * actually wrote is DELETED rather than merely mis-ordered. */
     check("(13g) ⭐ the sentence behind a cross-reference survives, rather than going with it",
       /Torch cutting is introduced/.test(body), body.slice(0, 300));
-    /* Sam: "when a course is a CID or CCN the description should come from the
-     * template (assuming we have those in our dataset)." We hold the
-     * designation, not the descriptor text — 541 of 49,896 identities. Say so
-     * rather than presenting a consolidation as the statewide text. */
-    check("(13h) ⭐ a C-ID identity names the descriptor as the authority and says MAP lacks it",
-      /C-ID/.test(desc.textContent) && /statewide descriptor is the authority/.test(desc.textContent) &&
-      /not the descriptor text/.test(desc.textContent), desc.textContent.slice(0, 320));
+    /* This C-ID is in no official file, so the consolidation stands, and the
+     * card says why rather than letting it read as the statewide text. */
+    check("(13h) ⭐ a C-ID with no official text on file says so, by name, above the consolidation",
+      /No official text is on file for WELD M10HD, so what follows is consolidated from the colleges/
+        .test((desc.querySelector(".ol-note") || {}).textContent) &&
+      !/word for word|official text\.?$/.test((desc.querySelector(".ol-src") || {}).textContent) &&
+      !/Its description is the official text/.test(q(".ol-gen").textContent), desc.textContent.slice(0, 320));
   }
   /* (13i) ⭐ THE CHAIN. Complete-link, not single-link: a sentence joins a
    * cluster only if it clears the bar against EVERY member. "Welders practice
@@ -748,8 +767,63 @@ const css = tpl;                                  // the stylesheet, as authored
 
   w.__ccrOutline("WELD M1012");
   await tick(); await tick(); await tick();
-  check("(13h) …and an M-ID identity carries no such note",
-    !/statewide descriptor is the authority/.test(q("#ol-desc").textContent));
+  check("(13h) …and an M-ID identity carries no such note, and no claim to an official text",
+    !q("#ol-desc .ol-note") && !/official/i.test(q("#ol-desc").textContent + q(".ol-gen").textContent));
+
+  /* ── (16) ⭐ A C-ID OR CCN COURSE SHOWS THE OFFICIAL TEXT, WORD FOR WORD ─────
+   * Sam, 2026-12-27: "any time there is a CID or CCN, we just go with the
+   * official text." The card used to say MAP did not hold it and show a
+   * consolidation of the colleges' sentences instead; both official files were
+   * on the site all along or are now. */
+  const said = (doc) => [...doc.querySelectorAll("#ol-desc .ol-desc")].map((e) => e.textContent);
+  const cidText = (n) => OFFICIAL["../kb/reference/cid_descriptors.json"].descriptors.find((r) => r.descriptor === n).description;
+  const ccnText = (n) => OFFICIAL["../kb/reference/ccn_courses.json"].courses.find((r) => r.ccn === n).description;
+  const college = /words of their own/;
+  const official = (label, id, want, what) => {
+    const desc = q("#ol-desc");
+    check("(16) ⭐ " + label + " shows the official text, letter for letter, and nothing else",
+      JSON.stringify(said(d)) === JSON.stringify(want) && !college.test(desc.textContent), id + ": " + JSON.stringify(said(d)).slice(0, 240));
+    check("(16) …" + label + " says which text it is, and that MAP reworded none of it",
+      desc.querySelector(".ol-src").textContent.includes(what) && /word for word/.test(desc.querySelector(".ol-src").textContent) &&
+      desc.querySelector(".ol-lh .chip").textContent === "official" && !desc.classList.contains("empty") &&
+      /Its description is the official text/.test(q(".ol-gen").textContent), desc.querySelector(".ol-src").textContent);
+  };
+  /* A CCN first: its file is still unread (WELD M10HD above read the C-ID one). */
+  w.__ccrOutline("SOCI C1000");
+  check("(16) while the official file is on its way the card says so and shows no college's words",
+    /Reading the official text/.test(q("#ol-desc").textContent) && !said(d).length && !college.test(q("#ol-desc").textContent),
+    q("#ol-desc").textContent.slice(0, 200));
+  await tick(); await tick(); await tick();
+  official("a CCN course", "SOCI C1000", [ccnText("SOCI C1000")], "official common course numbering (CCN) template");
+  w.__ccrOutline("CHEM 101");
+  await tick(); await tick(); await tick();
+  official("a C-ID course", "CHEM 101", [cidText("CHEM 101")], "official C-ID descriptor");
+  w.__ccrOutline("CHEM 150, CHEM 160 S");
+  await tick(); await tick(); await tick();
+  official("a course with two numbers", "CHEM 150, CHEM 160 S",
+    ["CHEM 150", "CHEM 160 S"].map((n) => n + " " + cidText(n)), "2 numbers. Each description is the official C-ID descriptor");
+  /* The sheet over the map is the other door to the same outline. */
+  w.__ccrUniverse({ solo: true });
+  await tick();
+  w.__ccrOutline("CHEM 101");
+  await tick(); await tick(); await tick();
+  check("(16) the outline opened over the map shows it too",
+    !!q("#u-sheet-body #ol-desc") && said(d)[0] === cidText("CHEM 101") && !college.test(q("#ol-desc").textContent),
+    said(d).join(" | ").slice(0, 200));
+
+  /* A page that cannot read the file (opened from a disk, say) never passes the consolidation off as official. */
+  const off = mount(true).window;
+  await new Promise((r) => { if (off.document.readyState === "complete") r(); else off.addEventListener("load", r); });
+  off.__ccrOutline("CHEM 101");
+  for (let i = 0; i < 5; i++) await tick();
+  {
+    const desc = off.document.querySelector("#ol-desc");
+    check("(16) when the official file cannot be read the card says so and calls nothing official",
+      /The official C-ID descriptor could not be read, so what follows is consolidated from the colleges/
+        .test((desc.querySelector(".ol-note") || {}).textContent) && college.test(said(off.document).join("")) &&
+      (desc.querySelector(".ol-lh .chip") || {}).textContent !== "official" &&
+      !/official text/.test(off.document.querySelector(".ol-gen").textContent), desc.textContent.slice(0, 320));
+  }
 
   done();
 })().catch((e) => { console.error(e); process.exit(1); });

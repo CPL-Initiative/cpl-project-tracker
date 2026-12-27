@@ -51,6 +51,8 @@ UNRUN = {
         "run by tests/pile_mint_dryrun_test.py",
     "coci_subject_folds_test.py":
         "run by tests/coci_campus_letter_test.py",
+    "official_descriptions_test.py":
+        "run by tests/coci_desc_clean_test.py",
     "content_remint_test.py":
         "run by tests/course_card_evidence.test.js",
     "lattc_worklist_page_test.py":

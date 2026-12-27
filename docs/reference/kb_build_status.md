@@ -309,7 +309,8 @@ description fallback. (Bug history: without the filter, M-ID A 100 "Undergraduat
 Research Experience" listed every college's MATH 31 — Plane Trig, Precalc, etc.)
 
 **Descriptions.** ⓘ modal shows the full record + an **editable description**.
-Precedence per id: curated (`kb_curation` field **`description`** — added to
+A C-ID or CCN shows its official text, always (Sam, 2026-12-27; `kb/official_descriptions.py`).
+Elsewhere, precedence per id: curated (`kb_curation` field **`description`** — added to
 `_apply_curation.py` FIELDS) > existing layer (minted "representative/modal",
 synthesized cluster, C-ID/CCN reference) > **raw `CatalogDescription` fallback**.
 Stand-alones are included so ~54k get a description. The pending-sync badge

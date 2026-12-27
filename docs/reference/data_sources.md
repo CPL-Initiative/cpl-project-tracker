@@ -72,6 +72,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | The course outline of record's MQ discipline | Assessed | Subjects (the CSR and the MQ view), Courses | Keep the field in the SLO pass's reader and file it per course |
 | LACCD's class schedule search (PeopleSoft guest), each subject code beside its printed title at the nine LACCD colleges | Found (Sam, 2026-11-26) | Subjects (local subject titles), Courses | Read each college's subject list from the guest search on the runners; file the titles through `kb/_file_found_subject_titles.py` with the page as the finding |
 | MAP College Contacts report: IT Contact, Lead Manager, Primary Contact Phone, the VRC official from the MAP cohort application (each with its email) | Found (Sam's screenshot, 2026-11-24); the sync reads the report's other 22 fields | Student-contact routing, the CSM Workspace | Add the fields to `CONTACTS_FIELD_MAP` in `map/sync_map_users.py` after a value-signature probe confirms each exact API name (MAP rejects the whole report on an unknown column), with columns on `map_college_contacts`; the Noncredit CPL Lead field follows when ITPI adds it (Sam is asking Pedro) |
+| The Chancellor's Office's CCN templates, the official description of each common course number | Connected, by hand (2026-12-27) | Courses | Read a new number's template when COCI lists it: `python3 kb/_read_ccn_templates.py DIR --fetch` |
 | The MAP website's CPL Success Stories page | Connected, by hand (S822) | My CPL Stories | Kristen loads new stories in the manager first, so the page becomes a check, not a source |
 | The Ventura district's public course search | Connected, its three colleges read whole (S880, #5603) | Courses (outcomes, objectives) | Three loads: Ventura, Moorpark, Oxnard |
 | CSU San Bernardino's list of course outline sites | Connected, read once (S880) | Courses | Look a college up here before asking it where its outlines are |
@@ -367,6 +368,16 @@ description, outcomes, objectives, control number and start term. Its robots.txt
 `source_vcccd_course_search`, confidence 85. Connection: none needed; `kb/_vcccd_course_search_read.py` (#5603) asks for
 one course every few seconds and has read all 2,363. Lane:
 [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### The Chancellor's Office's CCN templates
+Found by a Sky 880 helper, 2026-12-27, for Sam's ruling that a C-ID or CCN course shows the official text. Holder: the
+Chancellor's Office, on its course outline of record page
+(https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Educational-Services-and-Support/course-outline-of-records-submission/).
+What it holds: one PDF per common course number, whose identical elements were *"established by the discipline faculty and
+the Academic Senate"* (the page's words): title, description, topics and objectives. The page listed 66 that day, all 58
+numbers COCI lists and 8 more. Plug-in: the official description of every CCN course, where the pages had shown one college's
+text. The topics and objectives are not read yet. Connection: none needed; `kb/_read_ccn_templates.py` reads the page by hand,
+and `--check` compares the file with the PDFs.
 
 ### CSU San Bernardino's list of course outline sites
 Found by Sky 880 in a web search, 2026-12-27. Holder: the articulation office at California State University, San
