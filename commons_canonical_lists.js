@@ -96,7 +96,7 @@
     training_agencies: { list: [{ id: "nocredit", label: "No credit yet", is: statusIs(/no articulation/) }, { id: "unnamed", label: "Name no agency", is: statusIs(/^Placeholder/) }], name: "Show", all: "All training agencies" },
     connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
-      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" },
+      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }, { id: "waiting", label: "Combinations waiting" },
       { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
       { id: "nocredit", label: "No college in MAP gives credit", file: true }, { id: "noagency", label: "No issuing agency", file: true },
       { id: "statewide", label: "Statewide credit recommendation", file: true }, { id: "flagged", label: "Reads like a course title", is: function (r) { return !!r.flagged; } },
@@ -118,6 +118,28 @@
     if (id === "all") return !(tab === "offerings" && r.queues && r.queues.national_online_catalog);
     var f = QUEUES[tab] && QUEUES[tab].list.filter(function (x) { return x.id === id; })[0];
     return f && f.is ? f.is(r) : !!(r.queues && r.queues[id]);
+  }
+  /* A row of the table as a row of a spreadsheet: its title, the small words under it, then each column's words. */
+  function sheetWords(n) {
+    var kids = [].filter.call(n.childNodes, function (k) { return String(k.textContent || "").trim(); });
+    return kids.length > 1 ? kids.map(sheetWords).join("; ") : kids.length && kids[0].nodeType === 1 ? sheetWords(kids[0]) : String(n.textContent || "").trim();
+  }
+  function sheetCells(tr) {
+    var title = tr.querySelector(".ccol-item-btn"), first = tr.children[0], under = first.cloneNode(true), own = under.querySelector(".ccol-item-btn");
+    own.parentNode.removeChild(own);
+    return [title.textContent, sheetWords(under)].concat([].slice.call(tr.children, 1).map(function (td) { return sheetWords(td).replace(/^—$/, ""); }));
+  }
+  function sheetHeads(hr) { return ["Item", "Under it"].concat([].slice.call(hr.children, 1).map(function (th) { return sheetWords(th); })); }
+  /* Text a spreadsheet would read as a formula is marked as text; the mark at the front of the file keeps é and – as they are. */
+  function saveSheet(name, heads, rows) {
+    function q(v) { v = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    var text = "\ufeff" + [heads].concat(rows).map(function (r) { return r.map(q).join(","); }).join("\r\n") + "\r\n";
+    try {
+      var url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })), a = el("a", { href: url, download: name + "-" + new Date().toISOString().slice(0, 10) + ".csv" });
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      return "Downloaded " + fmt(rows.length) + (rows.length === 1 ? " row." : " rows.");
+    } catch (e) { return "This browser could not make the file."; }
   }
   /* The jobs' own table (commons_jobs.js): each job's home list, its items and its prompt. */
   function jobTable() { return window.CPL_COMMONS_JOBS || null; }
@@ -618,7 +640,7 @@
     EXH_SUPERSEDES = "unified_title_supersedes", EXH_KEPT = "title_sweep_kept";
   /* A title already in the reference that waits for a new name (kb/exhibits_related.json, one batch an issuer). Its rows
      are the credential override the daily rename dry run reads, and the keep that takes it out of the next batch. */
-  var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept";
+  var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept", CRED_JOIN = "unified_title_merge_confirm";
   var EXH_CONFLICT = "Conflict with the reference";
   /* An ASE certification's title brings ASE as its issuer. The same two patterns as exhibits.js, which
      tests/canonical_lists_exhibits.test.js holds equal; that copy goes when the Exhibits tab's Review does. */
@@ -811,7 +833,7 @@
   /* The live saves behind the waiting exhibit titles: their own keys only, 40 to a request, and the holds. A read with
      no answer in 20 seconds fails, and a failed read turns saving off (exhStop). */
   function readExhibitSaves(rows) {
-    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"])], timer = null;
+    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"]), readCuration(CRED_PREFIX, [CRED_TITLE, CRED_JOIN])], timer = null;
     rows.forEach(function (r) {
       if (!r.pending) return;
       if (r.pending.kind === "rename") ids.push(CRED_PREFIX + r.pending.current);
@@ -857,6 +879,14 @@
       row.statusRaw = "Reviewed by a person";
       row.queues = {};
       if (title) row.fields = [{ label: "Saved title", value: title }].concat(row.fields || []);
+    });
+    /* A combination a person saved, not yet joined by the build: its title is still listed here. A title that belongs to a family of that
+       name stays its own title (Sam, 2026-11-11: each ASE bundle does), so it never waits. */
+    rows.forEach(function (row) {
+      var join = by[CRED_PREFIX + row.title + "|" + CRED_JOIN], name = by[CRED_PREFIX + row.title + "|" + CRED_TITLE], to = join ? esc(join.value).trim() : "";
+      if (row.pending || !to || !name || esc(name.value).trim() !== to || to === row.title || (state.famOf || {})[row.title] === to) return;
+      row.queues = Object.assign({}, row.queues, { waiting: true });
+      row.fields = [{ label: "Combination waiting", value: "Saved as one title with " + to + ". The nightly build joins them, and this row leaves the list then." }].concat(row.fields || []);
     });
   }
   function holdNote(v) {
@@ -1604,7 +1634,9 @@
           ["Colleges that articulate it", r.adopted ? fmt(r.adopted) : "None in MAP"]]);
       });
     });
+    state.famOf = {};
     Object.keys(rel.families || {}).forEach(function (name) {
+      Object.keys(rel.families[name].members || {}).forEach(function (t) { state.famOf[t] = name; });
       (rel.families[name].exceptions || []).forEach(function (e) {
         add({ current: e.title, proposed: "", issuer: rel.families[name].issuer }, "the parser cannot read its mix" + (e.why ? ", " + e.why : ""), [
           ["Family", name], ["Its mix as written", e.mix], ["ASE tests", (e.tests || []).join(", ")], ["With", (e.with || []).join(", ")]]);
@@ -3246,10 +3278,11 @@
 
   /* A chip is a link that looks like a tag: a press opens the list at that filter and never chooses the row under it. A path the table has no
      filter for still shows, by the file's own word, as plain text. */
+  var pathN = {};   /* each filter's count is taken once a drawing: 3,000 rows would ask for it 5,000 times */
   function pathChips(r, counts) {
     return el("span", { class: "ccol-chips" }, pathsOf(r).map(function (p) {
       if (!PATHS[p[0]]) return el("span", { class: "ccol-chip", text: pathWord(p[0]) + (counts ? " " + fmt(p[1]) : "") });
-      var id = "path/" + p[0], q = counted("exhibits", id), n = q && q.n;
+      var id = "path/" + p[0], q = pathN[id] || (pathN[id] = counted("exhibits", id)), n = q && q.n;
       var a = el("a", { class: "ccol-chip", href: "#commons/lists/exhibits/" + id, "aria-label": "Filter: " + PATHS[p[0]] + (n == null ? "" : ", " + fmt(n) + (n === 1 ? " title" : " titles")) + (counts ? "; " + fmt(p[1]) + " here" : ""),
         text: PATHS[p[0]] + (counts ? " " + fmt(p[1]) : "") });
       a.addEventListener("click", function (e) { e.stopPropagation(); });
@@ -4080,6 +4113,7 @@
   /* A read that lands later draws the page again: what had the focus keeps it, its caret too, and a job or a list opened from the page lands on its
      heading, on the first screen: with the cards' numbers showing, the list stands far below them (the click-through, 2026-12-25). */
   function paint() {
+    pathN = {};
     var on = document.activeElement, id = on && on.id && state.host && state.host.contains(on) ? on.id : "", caret = null;
     if (id) try { caret = on.selectionStart; } catch (e) { /* not a text box */ }
     draw(); settleRows(); watchRows();
@@ -4274,6 +4308,14 @@
     var wrap = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.wrap ? "true" : "false", text: "Wrap text" });
     wrap.addEventListener("click", function () { state.wrap = !state.wrap; paint(); });
     note.appendChild(wrap);
+    /* The rows as they are filtered and sorted, in the columns on show (Sam, 2026-12-26, kept from the old Exhibits list). */
+    if (rowsAll.length) {
+      var sheet = el("button", { type: "button", class: "ccol-word", id: "ccol-download", text: "Download " + (rowsAll.length === 1 ? "this row" : "these " + fmt(rowsAll.length)) + " as a spreadsheet" }), got = el("span", { role: "status" });
+      sheet.addEventListener("click", function () {
+        got.textContent = saveSheet("college-collections-" + tab.replace(/_/g, "-"), sheetHeads(hr), rowsAll.map(function (r) { return sheetCells(rowTr(r)); }));
+      });
+      note.appendChild(sheet); note.appendChild(got);
+    }
     var cols = el("span", { class: "ccol-cols", role: "group", "aria-label": "Columns" });
     if (hideableCols(tab).length) cols.appendChild(el("span", { text: "Columns:" }));
     hideableCols(tab).forEach(function (col) {
@@ -4356,7 +4398,7 @@
     thead.appendChild(hr);
     table.appendChild(thead);
     var tb = el("tbody");
-    shown.forEach(function (r) {
+    function rowTr(r) {
       var k = rowKey(tab, r);
       var active = state.picked[tab] === k;
       var tr = el("tr", { "aria-current": active ? "true" : false });
@@ -4402,8 +4444,9 @@
       }
       if (showProposed) tr.appendChild(el("td", { class: "ccol-left", text: rowProposed(tab, r) || "—" }));
       if (showStatus) tr.appendChild(el("td", { class: "ccol-center", text: rowStatus(tab, r) }));
-      tb.appendChild(tr);
-    });
+      return tr;
+    }
+    shown.forEach(function (r) { tb.appendChild(rowTr(r)); });
     table.appendChild(tb);
     scroller.appendChild(table);
     var remaining = rowsAll.length - shown.length;
@@ -5305,7 +5348,7 @@
     if (state.host) bootAgain();
   });
 
-  window.CPL_CANONICAL_LISTS = {
+  window.CPL_CANONICAL_LISTS = { sheet: saveSheet,
     boot: boot,
     _spacing: spacingOf,
     address: address,
