@@ -96,7 +96,7 @@
     training_agencies: { list: [{ id: "nocredit", label: "No credit yet", is: statusIs(/no articulation/) }, { id: "unnamed", label: "Name no agency", is: statusIs(/^Placeholder/) }], name: "Show", all: "All training agencies" },
     connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
-      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" },
+      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }, { id: "waiting", label: "Combinations waiting" },
       { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
       { id: "nocredit", label: "No college in MAP gives credit", file: true }, { id: "noagency", label: "No issuing agency", file: true },
       { id: "statewide", label: "Statewide credit recommendation", file: true }, { id: "flagged", label: "Reads like a course title", is: function (r) { return !!r.flagged; } },
@@ -118,6 +118,28 @@
     if (id === "all") return !(tab === "offerings" && r.queues && r.queues.national_online_catalog);
     var f = QUEUES[tab] && QUEUES[tab].list.filter(function (x) { return x.id === id; })[0];
     return f && f.is ? f.is(r) : !!(r.queues && r.queues[id]);
+  }
+  /* A row of the table as a row of a spreadsheet: its title, the small words under it, then each column's words. */
+  function sheetWords(n) {
+    var kids = [].filter.call(n.childNodes, function (k) { return String(k.textContent || "").trim(); });
+    return kids.length > 1 ? kids.map(sheetWords).join("; ") : kids.length && kids[0].nodeType === 1 ? sheetWords(kids[0]) : String(n.textContent || "").trim();
+  }
+  function sheetCells(tr) {
+    var title = tr.querySelector(".ccol-item-btn"), first = tr.children[0], under = first.cloneNode(true), own = under.querySelector(".ccol-item-btn");
+    own.parentNode.removeChild(own);
+    return [title.textContent, sheetWords(under)].concat([].slice.call(tr.children, 1).map(function (td) { return sheetWords(td).replace(/^—$/, ""); }));
+  }
+  function sheetHeads(hr) { return ["Item", "Under it"].concat([].slice.call(hr.children, 1).map(function (th) { return sheetWords(th); })); }
+  /* Text a spreadsheet would read as a formula is marked as text; the mark at the front of the file keeps é and – as they are. */
+  function saveSheet(name, heads, rows) {
+    function q(v) { v = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    var text = "\ufeff" + [heads].concat(rows).map(function (r) { return r.map(q).join(","); }).join("\r\n") + "\r\n";
+    try {
+      var url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })), a = el("a", { href: url, download: name + "-" + new Date().toISOString().slice(0, 10) + ".csv" });
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      return "Downloaded " + fmt(rows.length) + (rows.length === 1 ? " row." : " rows.");
+    } catch (e) { return "This browser could not make the file."; }
   }
   /* The jobs' own table (commons_jobs.js): each job's home list, its items and its prompt. */
   function jobTable() { return window.CPL_COMMONS_JOBS || null; }
@@ -618,7 +640,7 @@
     EXH_SUPERSEDES = "unified_title_supersedes", EXH_KEPT = "title_sweep_kept";
   /* A title already in the reference that waits for a new name (kb/exhibits_related.json, one batch an issuer). Its rows
      are the credential override the daily rename dry run reads, and the keep that takes it out of the next batch. */
-  var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept";
+  var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept", CRED_JOIN = "unified_title_merge_confirm";
   var EXH_CONFLICT = "Conflict with the reference";
   /* An ASE certification's title brings ASE as its issuer. The same two patterns as exhibits.js, which
      tests/canonical_lists_exhibits.test.js holds equal; that copy goes when the Exhibits tab's Review does. */
@@ -811,7 +833,7 @@
   /* The live saves behind the waiting exhibit titles: their own keys only, 40 to a request, and the holds. A read with
      no answer in 20 seconds fails, and a failed read turns saving off (exhStop). */
   function readExhibitSaves(rows) {
-    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"])], timer = null;
+    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"]), readCuration(CRED_PREFIX, [CRED_TITLE, CRED_JOIN])], timer = null;
     rows.forEach(function (r) {
       if (!r.pending) return;
       if (r.pending.kind === "rename") ids.push(CRED_PREFIX + r.pending.current);
@@ -857,6 +879,14 @@
       row.statusRaw = "Reviewed by a person";
       row.queues = {};
       if (title) row.fields = [{ label: "Saved title", value: title }].concat(row.fields || []);
+    });
+    /* A combination a person saved, not yet joined by the build: its title is still listed here. A title that belongs to a family of that
+       name stays its own title (Sam, 2026-11-11: each ASE bundle does), so it never waits. */
+    rows.forEach(function (row) {
+      var join = by[CRED_PREFIX + row.title + "|" + CRED_JOIN], name = by[CRED_PREFIX + row.title + "|" + CRED_TITLE], to = join ? esc(join.value).trim() : "";
+      if (row.pending || !to || !name || esc(name.value).trim() !== to || to === row.title || (state.famOf || {})[row.title] === to) return;
+      row.queues = Object.assign({}, row.queues, { waiting: true });
+      row.fields = [{ label: "Combination waiting", value: "Saved as one title with " + to + ". The nightly build joins them, and this row leaves the list then." }].concat(row.fields || []);
     });
   }
   function holdNote(v) {
@@ -1604,7 +1634,9 @@
           ["Colleges that articulate it", r.adopted ? fmt(r.adopted) : "None in MAP"]]);
       });
     });
+    state.famOf = {};
     Object.keys(rel.families || {}).forEach(function (name) {
+      Object.keys(rel.families[name].members || {}).forEach(function (t) { state.famOf[t] = name; });
       (rel.families[name].exceptions || []).forEach(function (e) {
         add({ current: e.title, proposed: "", issuer: rel.families[name].issuer }, "the parser cannot read its mix" + (e.why ? ", " + e.why : ""), [
           ["Family", name], ["Its mix as written", e.mix], ["ASE tests", (e.tests || []).join(", ")], ["With", (e.with || []).join(", ")]]);
@@ -3170,12 +3202,16 @@
       ["State and local agencies in labor, workforce, finance and government operations", "opening the way to work"]],
     after: "Bringing their work together here, for everyone to see and use"
   };
-  function visionNow() {
-    var n = ["programs", "courses", "course_slos"].map(tabCount);
-    return session() && n.every(function (x) { return /^[1-9]/.test(x || ""); }) ? ": " + n[0] + " programs, " + n[1] + " common courses and what students learn in " + n[2] + " courses, with more checked every day." : ".";
+  /* A figures file the last publish built. Where it is not there, null: the page then leaves its figures out. */
+  function published(file) { return Promise.resolve().then(function () { return fetch("kb/status/" + file + ".json"); }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  /* The statement's last line carries the counts of the last publish, the same for everyone (Sam, 2026-12-26). No file, no counts. */
+  function visionNow(got) {
+    function n(id, key) { var p = ((got || {}).pairs || []).filter(function (x) { return x.id === id; })[0]; return p && typeof p[key] === "number" ? fmt(p[key]) : ""; }
+    var L = [n("programs", "n"), n("courses", "n"), n("slos", "raw")];
+    return L.every(Boolean) ? ": " + L[0] + " programs, " + L[1] + " common courses and " + L[2] + " learning outcomes written by local faculty, with more checked every day." : ".";
   }
   function openVision() {
-    var old = document.getElementById("ccol-vision"), now = visionNow();
+    var old = document.getElementById("ccol-vision"), last;
     if (old) old.parentNode.removeChild(old);
     var d = el("dialog", { class: "ccol-vision", id: "ccol-vision", "aria-labelledby": "ccol-vision-h" });
     function done() { if (d.parentNode) d.parentNode.removeChild(d); var b = document.getElementById("ccol-vision-open"); if (b) b.focus(); }
@@ -3189,7 +3225,8 @@
           p(VISION.employers)]),
         part("ccol-vision-now", VISION.nowTitle, [p(VISION.aim), p(VISION.before),
           el("ul", {}, VISION.work.map(function (w) { return el("li", {}, [el("strong", { text: w[0] }), document.createTextNode(" " + w[1])]); })),
-          p(VISION.after + now)])])]));
+          last = p(VISION.after + visionNow())])])]));
+    published("deck_numbers").then(function (got) { last.textContent = VISION.after + visionNow(got); });
     d.addEventListener("close", done);
     d.addEventListener("click", function (e) { if (e.target === d) shut(); });
     (state.host.closest("#tab-commons") || document.body).appendChild(d);
@@ -3218,8 +3255,9 @@
   /* The same story as slides (Sam, 2026-12-26: "add a slide deck button to a deck based on all this. start with vision and basics and move progressively to
      technical"). commons_deck.js draws them from the words above, from the drawings' own and from the figures counted at publish; each slide has its address,
      #commons/lists/slides/<word>. */
+  var deckTurn = 0;   /* the newest opening of the deck: an older one whose files come late is never shown over it */
   function openDeck(slide) {
-    function read(file) { return Promise.resolve().then(function () { return fetch(file); }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; }); }
+    var turn = ++deckTurn;
     /* The learning outcomes of the example slide's courses, from the college's own syllabi. */
     function outcomes(college, codes) {
       return restGet("course_outcomes?select=course_code,kind,outcomes,source_url&college=eq." + encodeURIComponent(college) + "&course_code=in.(" + encodeURIComponent(codes.map(function (c) { return '"' + c + '"'; }).join(",")) + ")")
@@ -3228,9 +3266,9 @@
     }
     function show(got) {
       var numbers = got[0];
-      if (!state.deck) return;
+      if (turn !== deckTurn || !state.deck) return;
       if (!window.CPL_COMMONS_DECK || !window.CPL_COMMONS_HOW) { state.deck = ""; noteAddress(); return; }
-      CPL_COMMONS_DECK.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), at: state.deck, how: CPL_COMMONS_HOW, vision: VISION, numbers: numbers, example: got[1], outcomes: outcomes, subtitle: SUBTITLE,
+      CPL_COMMONS_DECK.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), at: state.deck, how: CPL_COMMONS_HOW, vision: VISION, numbers: numbers, example: got[1], deck: got[2], outcomes: outcomes, subtitle: SUBTITLE,
         cards: function () { return shownLists().filter(function (k) { return META[k].mission; }).map(function (k) { var n = session() ? tabCount(k) : ""; return { key: k, name: META[k].label, line: META[k].mission + ".", count: /^[1-9]/.test(n) ? n : "" }; }); },
         draw: function (view) { openHow(view); }, moved: function (key) { state.deck = key; noteAddress(); }, closed: function (left) {
           state.deck = ""; if (left) return;
@@ -3240,16 +3278,17 @@
     }
     state.deck = slide || "cover"; noteAddress();
     onPress("commons_how.js", "CPL_COMMONS_HOW", function () { onPress("commons_deck.js", "CPL_COMMONS_DECK", function () {
-      Promise.all([read("kb/status/how_numbers.json"), read("kb/status/deck_example.json")]).then(show);   /* no file, no slide */
+      Promise.all(["how_numbers", "deck_example", "deck_numbers"].map(published)).then(show);   /* no file, no slide */
     }); });
   }
 
   /* A chip is a link that looks like a tag: a press opens the list at that filter and never chooses the row under it. A path the table has no
      filter for still shows, by the file's own word, as plain text. */
+  var pathN = {};   /* each filter's count is taken once a drawing: 3,000 rows would ask for it 5,000 times */
   function pathChips(r, counts) {
     return el("span", { class: "ccol-chips" }, pathsOf(r).map(function (p) {
       if (!PATHS[p[0]]) return el("span", { class: "ccol-chip", text: pathWord(p[0]) + (counts ? " " + fmt(p[1]) : "") });
-      var id = "path/" + p[0], q = counted("exhibits", id), n = q && q.n;
+      var id = "path/" + p[0], q = pathN[id] || (pathN[id] = counted("exhibits", id)), n = q && q.n;
       var a = el("a", { class: "ccol-chip", href: "#commons/lists/exhibits/" + id, "aria-label": "Filter: " + PATHS[p[0]] + (n == null ? "" : ", " + fmt(n) + (n === 1 ? " title" : " titles")) + (counts ? "; " + fmt(p[1]) + " here" : ""),
         text: PATHS[p[0]] + (counts ? " " + fmt(p[1]) : "") });
       a.addEventListener("click", function (e) { e.stopPropagation(); });
@@ -3724,7 +3763,7 @@
     st.msg = ""; repaint(st.K.one && x.open.length > 1 ? "#ccol-round-course" : "#ccol-round-answer");
   }
   function editFrom(st, x, ans) {
-    var to = ans.to || [], one = !!st.K.one, first = one ? st.K.one(x, x.open[0].id, function () { return ""; }).other : x.other;
+    var to = ans.to || [], one = !!st.K.one && !(st.K.all && x.open.length > 1), first = one ? st.K.one(x, x.open[0].id, function () { return ""; }).other : x.other;
     st.edit = { ruling: first || ans.ruling, to: to.slice(0, 1), secondary: [], words: "", lines: {}, of: (x.courses || []).map(function () { return ans.ruling === "split" ? "" : to[0] || x.now; }), keeps: ans.ruling === "split" ? to[0] : "", hint: ans.ruling === "split" ? to : [],
       course: one ? x.open[0].id : "" };
   }
@@ -3754,21 +3793,29 @@
     for (var i = 0; i < many; i++) box.appendChild(line(i));
   }
   function roundForm(st, x, press, titleOf) {
-    var E = st.edit, sub = st.K.one ? st.K.one(x, E.course, titleOf) : null, it = sub || x, K = sub ? sub.round : st.K, box = el("div", { class: "ccol-round-form", role: "group", "aria-label": "Your answer" }), subjects = [["", "Choose a common subject"]].concat(Object.keys(st.names).map(function (n) { return [n, st.names[n]]; }));
+    var E = st.edit, sub = st.K.one && (E.course || !st.K.all) ? st.K.one(x, E.course, titleOf) : null, it = sub || x, K = sub ? sub.round : st.K, box = el("div", { class: "ccol-round-form", role: "group", "aria-label": "Your answer" }), subjects = [["", "Choose a common subject"]].concat(Object.keys(st.names).map(function (n) { return [n, st.names[n]]; }));
     function pick(id, label, opts, val, on) {
       var s = el("select", { id: id, "aria-label": label });
-      opts.forEach(function (o) { s.appendChild(el("option", { value: o[0], text: o[1] })); });
+      /* A third word on a choice is the heading it stands under. */
+      opts.forEach(function (o) { (!o[2] ? s : s.lastChild && s.lastChild.label === o[2] ? s.lastChild : s.appendChild(el("optgroup", { label: o[2] }))).appendChild(el("option", { value: o[0], text: o[1] })); });
       s.value = val || "";
       s.addEventListener("change", function () { on(s.value); st.msg = ""; repaint("#" + id); });
       box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: label }), s]));
     }
-    if (sub && x.open.length > 1) {
-      box.appendChild(el("p", { text: "Give one course an answer of its own. The others stay in this item." }));
-      pick("ccol-round-course", "Course", x.open.map(function (c) { return [c.id, c.name || c.id + " " + titleOf(c.id)]; }), E.course, function (v) { E.course = v; });
+    if (st.K.one && x.open.length > 1) {
+      var all = st.K.all ? [["", x.open.length === 2 ? "Both courses" : "All " + x.open.length + " courses"]] : [];
+      box.appendChild(el("p", { text: all.length ? "One answer covers them all, or give one course an answer of its own." : "Give one course an answer of its own. The others stay in this item." }));
+      pick("ccol-round-course", "Course", all.concat(x.open.map(function (c) { return [c.id, c.name || c.id + " " + titleOf(c.id)]; })), E.course, function (v) { E.course = v; if (st.K.all) E.ruling = v ? st.K.one(x, v, titleOf).other : x.other; });
     }
     var own = it.answers || K.answers;
     if (!own.some(function (a) { return a[0] === E.ruling; })) E.ruling = own[0][0];   /* the course chosen may allow fewer answers (COBIx on #5489) */
     if (own.length > 1) pick("ccol-round-answer", "Your answer", own, E.ruling, function (v) { E.ruling = v; });
+    var into = (K.into || {})[E.ruling];
+    if (into) {
+      var places = into.of(it);
+      if (!places.some(function (o) { return o[0] === E.to[0]; })) E.to = [];
+      pick("ccol-round-to", into.label, [["", "Choose one"]].concat(places), E.to[0], function (v) { E.to = [v]; });
+    }
     if (E.ruling === "move") {
       pick("ccol-round-to", K.to || "Move it to", subjects, E.to[0], function (v) { E.to = [v]; if (E.secondary[0] === v) E.secondary = []; });
       if (K.second) pick("ccol-round-also", "Also list it under (optional)", [["", "No second subject"]].concat(subjects.slice(1).filter(function (o) { return o[0] !== E.to[0]; })), E.secondary[0], function (v) { E.secondary = [v]; });
@@ -3799,7 +3846,7 @@
       if (reach) { reach.textContent = ""; K.reach(it, ans).forEach(function (t) { reach.appendChild(el("p", { text: t })); }); }
     }
     function lacks(ans) { return K.lacks(it, ans) || (E.ruling === "split" && E.of.some(function (n) { return !n; }) ? "Give every course a subject." : ""); }
-    save = press("Save", "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint(E.ruling === "name" ? "#ccol-round-name" : (K.lines || {})[E.ruling] ? "#ccol-round-line-0" : x.start ? "#ccol-round-to" : "#ccol-round-answer"); } else roundSave(ans, sub); }, true);
+    save = press("Save", "a", function () { var ans = roundAnswer(st, x), miss = lacks(ans); if (miss) { st.msg = miss; repaint(E.ruling === "name" ? "#ccol-round-name" : (K.lines || {})[E.ruling] ? "#ccol-round-line-0" : x.start || into ? "#ccol-round-to" : "#ccol-round-answer"); } else roundSave(ans, sub); }, true);
     typed();
     box.appendChild(el("div", { class: "ccol-ai-acts" }, [save, x.start ? null : press("Cancel", "", function () { st.edit = null; st.msg = ""; repaint("#ccol-round"); })]));
     return box;
@@ -3849,7 +3896,7 @@
           return r.ruling === "split" ? press("Split it", i ? "" : "a", function () { roundEdit(st, x, r); }, true, !i) : press("Save: " + roundSaid(st, x, r), i ? "" : "a", function () { roundSave(r); }, true, !i);
         });
         box.appendChild(el("div", { class: "ccol-ai-acts" }, acts));
-        box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(K.one && x.open.length > 1 ? "Change one course" : "Change", "c", function () { roundEdit(st, x, x.reads[0]); }, true), press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
+        box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(K.one && !K.all && x.open.length > 1 ? "Change one course" : "Change", "c", function () { roundEdit(st, x, x.reads[0]); }, true), press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
         box.appendChild(el("p", { class: "ccol-src", text: "Keys: a takes the first answer, c Change, s Skip, h Hold, u Undo. " + K.note }));
       }
       if (state.jobRead[it.id].offline) say("The latest rulings could not be read, so a " + K.noun + " someone already ruled on may show here. Each save reads them again first.");
@@ -4080,6 +4127,7 @@
   /* A read that lands later draws the page again: what had the focus keeps it, its caret too, and a job or a list opened from the page lands on its
      heading, on the first screen: with the cards' numbers showing, the list stands far below them (the click-through, 2026-12-25). */
   function paint() {
+    pathN = {};
     var on = document.activeElement, id = on && on.id && state.host && state.host.contains(on) ? on.id : "", caret = null;
     if (id) try { caret = on.selectionStart; } catch (e) { /* not a text box */ }
     draw(); settleRows(); watchRows();
@@ -4274,6 +4322,14 @@
     var wrap = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.wrap ? "true" : "false", text: "Wrap text" });
     wrap.addEventListener("click", function () { state.wrap = !state.wrap; paint(); });
     note.appendChild(wrap);
+    /* The rows as they are filtered and sorted, in the columns on show (Sam, 2026-12-26, kept from the old Exhibits list). */
+    if (rowsAll.length) {
+      var sheet = el("button", { type: "button", class: "ccol-word", id: "ccol-download", text: "Download " + (rowsAll.length === 1 ? "this row" : "these " + fmt(rowsAll.length)) + " as a spreadsheet" }), got = el("span", { role: "status" });
+      sheet.addEventListener("click", function () {
+        got.textContent = saveSheet("college-collections-" + tab.replace(/_/g, "-"), sheetHeads(hr), rowsAll.map(function (r) { return sheetCells(rowTr(r)); }));
+      });
+      note.appendChild(sheet); note.appendChild(got);
+    }
     var cols = el("span", { class: "ccol-cols", role: "group", "aria-label": "Columns" });
     if (hideableCols(tab).length) cols.appendChild(el("span", { text: "Columns:" }));
     hideableCols(tab).forEach(function (col) {
@@ -4356,7 +4412,7 @@
     thead.appendChild(hr);
     table.appendChild(thead);
     var tb = el("tbody");
-    shown.forEach(function (r) {
+    function rowTr(r) {
       var k = rowKey(tab, r);
       var active = state.picked[tab] === k;
       var tr = el("tr", { "aria-current": active ? "true" : false });
@@ -4402,8 +4458,9 @@
       }
       if (showProposed) tr.appendChild(el("td", { class: "ccol-left", text: rowProposed(tab, r) || "—" }));
       if (showStatus) tr.appendChild(el("td", { class: "ccol-center", text: rowStatus(tab, r) }));
-      tb.appendChild(tr);
-    });
+      return tr;
+    }
+    shown.forEach(function (r) { tb.appendChild(rowTr(r)); });
     table.appendChild(tb);
     scroller.appendChild(table);
     var remaining = rowsAll.length - shown.length;
@@ -4445,7 +4502,7 @@
     LISTS.forEach(function (key) {
       var b = bagFor(key);
       var m = META[key];
-      var count = b.inList != null ? fmt(b.inList) : b.total != null ? (m.read ? readFrom(key, b.total) : fmt(b.total)) : onFile(key) != null ? fmt(onFile(key)) : (b.ready ? fmt(b.rows.length) : (m.asOf || "Not loaded yet"));
+      var count = b.inList != null ? fmt(b.inList) : b.total != null ? (m.read ? readFrom(key, b.total) : fmt(b.total)) : onFile(key) != null ? fmt(onFile(key)) : (b.ready ? fmt(b.rows.length) : "Not loaded yet");
       var tr = el("tr");
       tr.appendChild(el("th", { scope: "row", text: m.label }));
       tr.appendChild(el("td", { text: count }));
@@ -5235,6 +5292,7 @@
     var p = String(tab || "").split("/"), at = location.hash, how = document.getElementById("commons-how"), deck = document.getElementById("commons-deck");
     if (p[0] === "slides" && deck) { CPL_COMMONS_DECK.go(p[1]); return null; }
     if (deck) CPL_COMMONS_DECK.away();
+    else if (p[0] !== "slides" && state.deck) { state.deck = ""; deckTurn += 1; }   /* gone elsewhere while the deck was still loading: it stays shut */
     if (p[0] === "slides") { if (how) CPL_COMMONS_HOW.away(); return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openDeck(p[1]); return v; }); }
     if (p[0] === "procedures" && how) { CPL_COMMONS_HOW.turn(p[1]); return null; }   /* one drawing is open: its address turns to the other */
     if (p[0] === "procedures") return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openHow(p[1]); return v; });
@@ -5305,7 +5363,7 @@
     if (state.host) bootAgain();
   });
 
-  window.CPL_CANONICAL_LISTS = {
+  window.CPL_CANONICAL_LISTS = { sheet: saveSheet,
     boot: boot,
     _spacing: spacingOf,
     address: address,
