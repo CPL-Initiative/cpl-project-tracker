@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (01:10Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (01:12Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **01:12Z: `cc1/wait_main.sh` RUNS IN THE BACKGROUND:** it waits for main's run 52035571039, starts `live-data-checks.yml` once if green, and marks #5558 ready the moment #5557 merges. The vault note is merged (#1118); the checkpoint is #5568. NOW ON: find and replace's PR text and the next exhibit names.
 - **01:10Z: THE CHECKPOINT IS #5568** (low risk, merges by itself). #5567 failed on the same missed count, on the commit before the fix: once main is green, dispatch `live-data-checks.yml` once; a green run closes it. LEFT: the vault note.
 - **01:10Z: THE CHECKPOINT IS COMMITTED AND PUSHED** (`claude/s879-checkpoint-5`; five memory rows written). LEFT: its PR, the vault note. **LOOK AT OPEN ISSUES NAMED *Failing:* EVERY TURN:** #5561 (*JS tests*, 00:14Z) had said main was red 33 minutes before I saw it. **#5567 (*Live data checks*, 01:07Z) is open: reading it now.**
 - **01:08Z: A LIGHT SAVING CHECKPOINT IS BEING WRITTEN** (count was 7) in `cc1/wt_pin`, branch `claude/s879-checkpoint-5`: the handoff and the lane line are in (`handoff_88.py`, applied, never rerun). LEFT: the memory rows, `kb/status/program-requirements.json` and `exhibit.json`, INDEX history line and rebuild, lint --apply, the vault note, one friction issue (the fast run that never compared counts), PR.
