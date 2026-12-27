@@ -69,12 +69,22 @@
   var KEY_W = 'cpl_sierra_bar_w';
   var ASK_MAX = 1000; // sierra.js keeps the same cap on ?ask=
 
+  // Sierra's logo (sierra/whitney-mark.svg, path for path): the ridge and its snow (Sam, 2026-12-27: "add the
+  // sierra logo with the ridgeline"). A static string, never input; hidden from a screen reader, since the name is text.
+  var RIDGE = '<svg class="sbar-ridge" viewBox="0 0 120 34" aria-hidden="true" focusable="false"><path d="M2 30 L12 25 21 17 29 9 35 4 40 1 ' +
+    '43 6 46 4 49 9 52 7 55 11 59 15 63 19 66 22 70 18 73 20 76 15 79 13 82 16 85 20 90 24 97 27 105 29 118 30" fill="none" stroke="currentColor" ' +
+    'stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 5.4 L37.4 10.6 38.9 9.6 40 11 41.1 9.5 42.6 10.7 40 5.4 Z" fill="currentColor"/></svg>';
+
   var CSS = [
     'html.sbar-chip-on { scroll-padding-bottom: 88px; }',
     '.sbar-chip { position:fixed; z-index:9000; right:max(16px, env(safe-area-inset-right, 0px)); bottom:max(16px, env(safe-area-inset-bottom, 0px));',
     '  min-height:48px; padding:0 22px; border:0; border-radius:999px; background:var(--sierra-bar-chip-bg, ButtonText); color:var(--sierra-bar-chip-ink, ButtonFace);',
     '  font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer;',
     '  box-shadow:0 6px 18px var(--sierra-bar-shadow, color-mix(in srgb, CanvasText 20%, transparent)); }',
+    // Her logo on the chip, as her own page sets it: Mount Whitney's ridge above her name (sierra.css .s-peak).
+    '.sbar-peak { position:relative; display:inline-block; padding-top:.62em; font-family:Georgia, "Times New Roman", serif; font-size:1.12em; line-height:1; white-space:nowrap;',
+    '  text-decoration:underline; text-underline-offset:3px; }',
+    '.sbar-ridge { position:absolute; left:-4%; top:0; width:108%; height:.72em; overflow:visible; pointer-events:none; }',
     '.sbar-chip:focus-visible, .sbar-close:focus-visible, .sbar-size:focus-visible { outline:2px solid var(--sierra-bar-focus, Highlight); outline-offset:3px; }',
     '.sbar { position:fixed; z-index:9001; top:0; right:0; bottom:0; width:100vw; display:flex; flex-direction:column;',
     '  background:var(--sierra-bar-bg, Canvas); color:var(--sierra-bar-ink, CanvasText); }',
@@ -327,7 +337,7 @@
     chip.type = 'button';
     chip.className = 'sbar-chip';
     chip.id = 'sbar-chip';
-    chip.textContent = 'Ask Sierra';
+    chip.innerHTML = 'Ask <span class="sbar-peak">Sierra' + RIDGE + '</span>';
     chip.setAttribute('aria-haspopup', 'dialog');
     chip.setAttribute('aria-expanded', 'false');
     chip.setAttribute('aria-controls', 'sbar');

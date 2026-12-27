@@ -122,6 +122,13 @@ async function main() {
       all.length === 1 && c.tagName === "BUTTON" && c.type === "button" && c.textContent === "Ask Sierra" &&
       c.getAttribute("aria-haspopup") === "dialog" && c.getAttribute("aria-expanded") === "false" && c.getAttribute("aria-controls") === "sbar");
     const css = (h.d.getElementById("sbar-css") || {}).textContent || "";
+    // Sierra's logo on the chip (Sam, 2026-12-27: "add the sierra logo with the ridgeline"): whitney-mark.svg's own two
+    // paths, above her name, silent to a screen reader so the button still reads Ask Sierra.
+    const norm = (t) => t.replace(/\s+/g, " ").trim(), logo = require("fs").readFileSync(require("path").join(__dirname, "..", "sierra", "whitney-mark.svg"), "utf8");
+    const own = (logo.match(/<path d="([^"]+)"/g) || []).map((m) => norm(m.slice(9, -1))), ridge = c.querySelector(".sbar-peak > svg.sbar-ridge");
+    check("(1b) the chip carries Sierra's ridgeline logo, path for path, and still reads Ask Sierra",
+      !!ridge && own.length === 2 && JSON.stringify(Array.from(ridge.querySelectorAll("path"), (p) => norm(p.getAttribute("d")))) === JSON.stringify(own) &&
+      ridge.getAttribute("aria-hidden") === "true" && c.textContent === "Ask Sierra" && !c.hasAttribute("aria-label"));
     const chipRule = (css.match(/\.sbar-chip \{([\s\S]*?)\}/) || [])[1] || "";
     check("(1b) the chip is fixed in the bottom-right corner, clear of the safe area, at least 48px tall",
       /position:fixed/.test(chipRule) && /right:max\(16px, env\(safe-area-inset-right/.test(chipRule) &&
