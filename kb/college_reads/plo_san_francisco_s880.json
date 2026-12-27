@@ -1,0 +1,20 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 48 of 323 hold none, 33 of them under a printed heading (CNIT: Wireless Networks A.S. 17617 on page 312, Sustainability certificate 39099 on pages 350 and 351; Italian A.A. 16991 on page 175 holds three). Question: does the page the program record was read from print the program's learning outcomes, and under what heading? The catalog is one PDF, so one load prints every page that names an outcome, line for line; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "City College of San Francisco",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "outcomes?"
+ ],
+ "pdf_page_cap": 900,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf"
+  }
+ ]
+}
