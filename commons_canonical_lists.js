@@ -5290,9 +5290,7 @@
      job that needs a person, read once the Priority List is in. #commons/lists/assist opens AI Assist on every list, and so does a job
      nobody knows. */
   function boot(root, tab, opts) {
-    var p = String(tab || "").split("/"), at = location.hash;
-    if (p[0] === "procedures" && p[1] === "database") p = ["slides", "schema"];   /* the schema's first address opens its slide (Sam, 2026-12-27) */
-    var how = document.getElementById("commons-how"), deck = document.getElementById("commons-deck");
+    var p = String(tab || "").split("/"), at = location.hash, how = document.getElementById("commons-how"), deck = document.getElementById("commons-deck");
     if (p[0] === "slides" && deck) { CPL_COMMONS_DECK.go(p[1]); return null; }
     if (deck) CPL_COMMONS_DECK.away();
     else if (p[0] !== "slides" && state.deck) { state.deck = ""; deckTurn += 1; }   /* gone elsewhere while the deck was still loading: it stays shut */

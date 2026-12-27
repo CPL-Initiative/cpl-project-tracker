@@ -86,7 +86,7 @@ const txt = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
   w.addEventListener = function (t, f) { if (ours(t)) held.push(f); return add.apply(this, arguments); };
   w.removeEventListener = function (t, f) { const i = ours(t) ? held.indexOf(f) : -1; if (i > -1) held.splice(i, 1); return drop.apply(this, arguments); };
   w.CPL_COMMONS_HOW.open({}); const one = held.length; w.CPL_COMMONS_HOW.open({}); const two = held.length; w.CPL_COMMONS_HOW.away();
-  check("(8) opened twice and put away, it leaves nothing listening", one > 0 && two === one && held.length === 0 && !dlg(), [one, two, held.length]);
+  check("(8) opened twice and put away, it leaves nothing listening", one === 1 && two === 1 && held.length === 0 && !dlg(), [one, two, held.length]);
   w.addEventListener = add; w.removeEventListener = drop;
   await M.go(P, "#commons/lists/procedures"); await until(dlg, 8000);
   await M.go(P, "#commons/lists/subjects"); await wait(60);
