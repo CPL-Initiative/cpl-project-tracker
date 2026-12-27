@@ -24,6 +24,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 102 (written Dec 27, 21:50Z)
+
+- **THE FOLD IS BUILT, not committed yet:** worktree `$S/fold`, branch `claude/courses-rulings-fold-s880` from `a5e32aaf9`. The 316 rulings rebuilt from the committed SQL match the live rows by md5 (232 `362ae012...`, 84 `a7d65431...`). Filed with `--write`; the refresh ran: 825 folded, 174 kept, 84 M-IDs ruled (nothing retired: `ruled_mids` only waits for the next re-mint), **5 held courses and 2 emptied M-IDs still open**, 4 left out, 3 unplaced. Test logs in `$S/foldwork/*.log`; `check_generated.sh` log `$S/foldwork/gen.log` (ends with *exit N*). **Next:** read the logs, commit, push, open the small pull request (low risk), close task 7.
+
 ## NEWEST STATE, 101 (written Dec 27, 21:46Z)
 
 - **THE COURSES RULINGS' FOLD, IN HAND (task 7).** `kb/fold_rulings.py` reads only two fields: live rows are **232 `cid_pattern_fold_look`** (174 keep, 58 fold) and **84 `cid_pattern_fold_retire`** (83 retire, 1 keep), all `cc-folds-s879@bot`, `reviewed_at` 2026-12-27 17:49:24.542955+00. Both files in `kb/reference/` (`foldlook_rulings.json`, `foldretire_rulings.json`) hold 0 rulings today.
