@@ -5069,7 +5069,7 @@
      its control number (at the named college when one is). none: No pathway chosen. term and public: a catalog
      record's By term and Student or public. curate: the CCR and membership views' college side. mine: the My College
      section open. The bare #cpl-pathways, what the side menu and every other tab's link write, opens as before. */
-  if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("cpl-pathways", function () {
+  function addressOf() {
     var L = lastRender;
     if (!L) return "cpl-pathways";
     var p = [];
@@ -5086,7 +5086,35 @@
     if (ccrWho === "college" && L.root && L.root.querySelector && L.root.querySelector(".cplccr")) p.push("curate");
     if (mineOpen && pickedCollege) p.push("mine");
     return ["cpl-pathways"].concat(p.map(function (x) { return encodeURIComponent(String(x)); })).join("/");
+  }
+  if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("cpl-pathways", addressOf);
+  /* The address bar names the view on screen, so a student or a counselor can copy a link to a pathway (2026-12-27).
+     A college or a pathway opened is a step, so the browser's Back returns to the List; a change of layout, viewer or
+     fold rewrites the step in hand. A pathway still waited for keeps the address it came by. */
+  function writeAddress() {
+    var now = String(location.hash || ""), next = "#" + addressOf();
+    if (!/^#cpl-pathways(\/|$)/.test(now) || now === next || wantPath || !lastRender || !window.history || !history.replaceState) return;
+    var place = function (h) { return h.replace(/\/(none|term|public|curate|mine)(?=\/|$)/g, ""); };
+    try {
+      if (place(now) === place(next)) history.replaceState(history.state, "", next);
+      else {
+        if (now === "#cpl-pathways") history.replaceState({ cplpw: "front" }, "", now);
+        history.pushState(null, "", next);
+      }
+    } catch (e) { return; }
+    seenHash = next;
+  }
+  // Back to the step marked above is the front page: every college, nothing open. The side menu writes the same bare
+  // address with no mark, and it leaves the view as it is.
+  window.addEventListener("popstate", function (e) {
+    var L = lastRender;
+    if (!e.state || e.state.cplpw !== "front" || !L || String(location.hash || "") !== "#cpl-pathways") return;
+    pickedCollege = ""; shownIdent = null; shownItem = null; wantPath = null; seenHash = "#cpl-pathways";
+    render(L.root, L.data, L.live, L.dir, L.liveNote);
   });
+  // On the way down: the page redraws on a press, and a word already taken off the page cannot say where it stood.
+  document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#" + ROOT_ID)) setTimeout(writeAddress, 0); }, true);
+  document.addEventListener("change", function (e) { if (e.target && e.target.closest && e.target.closest("#" + ROOT_ID)) setTimeout(writeAddress, 0); }, true);
   /* The pathway an address names, held until a render lists it: a catalog record can arrive with the table's list,
      after the first render. Any pick of the reader's drops it. */
   var wantPath = null, arrivedCollege = false;

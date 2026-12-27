@@ -57,7 +57,7 @@ function visit(p, hash) {
   p.w.dispatchEvent(new p.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } }));
 }
 
-(function () {
+(async function () {
   const D = new JSDOM("", { runScripts: "outside-only" }).window;
   D.eval(DATA); D.eval(ROEP); D.eval(BACC);
   const featured = D.CPL_PATHWAYS.programs, bacc = D.CPL_BACCALAUREATES.programs, recs = D.CPL_PATHWAYS_ROEP.programs;
@@ -125,12 +125,34 @@ function visit(p, hash) {
   const u = page("#cpl-pathways/pathway/no-such-pathway/record/00000");
   check("(4) an unknown id opens no pathway and asks for a college", pathText(u) === "" && colOf(u) === "", pathText(u));
 
-  // (5) the address is never written, nothing is stored
-  check("(5) nothing is written to the address", a.w.location.hash === "#cpl-pathways/pathway/" + F2.id && r.w.location.hash.indexOf("/term/public") > 0);
+  // (5) an arrival keeps the address it came by, nothing is stored
+  check("(5) an arrival rewrites nothing in the address", a.w.location.hash === "#cpl-pathways/pathway/" + F2.id && r.w.location.hash.indexOf("/term/public") > 0);
   check("(5) nothing about the view is stored",
     [a, r, b, m].every((p) => !Object.keys(p.local).some((k) => k !== "cpl_sb_return_tab" && /path|view|college|record/i.test(k))));
 
-  [bare, a, n, r, b, m, u].forEach((p) => p.w.close());
+  // (6) the address bar names the view on screen (2026-12-27), so a pathway can be shared by copying it
+  const Dr = require("./cpl_pathways_drive.js"), tick = () => new Promise((go) => setTimeout(go, 5)), s = page("#cpl-pathways");
+  const steps0 = s.w.history.length, at = () => s.w.location.hash, titles = () => Dr.listTitles(s.root);
+  const college = [...Dr.colSelect(s.root).options].map((o) => o.value).find((c) => c === "Cerritos College");
+  Dr.chooseCollege(s.w, s.root, college); await tick();
+  check("⭐ (6) a college chosen is a step with its address", at() === "#cpl-pathways/college/Cerritos%20College" && s.w.history.length === steps0 + 1, at());
+  const title = titles().find((t) => t === "Apprenticeship: Field Ironworkers") || titles()[0];
+  Dr.openPathway(s.w, s.root, null, title); await tick();
+  const opened = at();
+  check("⭐ (6) a pathway opened is a step with its address", /^#cpl-pathways\/college\/Cerritos%20College\/(record|pathway)\/[^/]+$/.test(opened) && s.w.history.length === steps0 + 2, opened);
+  const who = s.root.querySelector('.cplpw-rseg button[data-value="public"]');
+  if (who) { who.dispatchEvent(new s.w.Event("click", { bubbles: true })); await tick(); }
+  check("(6) a change of viewer rewrites the step in hand", !who || at() === opened + "/public" && s.w.history.length === steps0 + 2, at());
+  Dr.back(s.w, s.root); await tick();
+  check("(6) the page's own Back names the college's list again", at() === "#cpl-pathways/college/Cerritos%20College", at());
+  s.w.history.replaceState({ cplpw: "front" }, "", "#cpl-pathways");
+  s.w.dispatchEvent(new s.w.PopStateEvent("popstate", { state: null }));
+  check("⭐ (6) the side menu's bare address, with no mark, leaves the college on screen", Dr.colSelect(s.root).value === college);
+  s.w.dispatchEvent(new s.w.PopStateEvent("popstate", { state: { cplpw: "front" } }));
+  check("⭐ (6) the browser's Back to the marked step shows every college", Dr.colSelect(s.root).value === "" && !s.root.querySelector(".cplpw-rprog"), Dr.colSelect(s.root).value);
+  check("(6) and nothing is stored", !Object.keys(s.local).some((k) => k !== "cpl_sb_return_tab" && /path|view|college|record/i.test(k)));
+
+  [bare, a, n, r, b, m, u, s].forEach((p) => p.w.close());
   let pass = 0;
   for (const [nm, ok, why] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + nm + (!ok && why ? "  — " + why : "")); if (ok) pass++; }
   console.log(`\n${pass}/${results.length} checks passed`);
