@@ -1,3 +1,3 @@
-host=elumen_mendocino
-slugs=mendocino
-run=2026-12-27T16:22Z S880 Mendocino College outline read 52113989532, settled by #5590 (insert-only; 992 outlines read, 982 with an SLO list; an active course outside every program loads at 90 with its flag)
+host=elumen_barstow
+slugs=barstow_community
+run=2026-12-27T16:26Z S880 Barstow Community College outline read 52113989532, settled by #5590 (insert-only; 462 outlines read, 460 with an SLO list; an active course outside every program loads at 90 with its flag)
