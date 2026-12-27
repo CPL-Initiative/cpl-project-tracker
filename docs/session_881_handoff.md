@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 101 (written Dec 27, 21:46Z)
+
+- **THE COURSES RULINGS' FOLD, IN HAND (task 7).** `kb/fold_rulings.py` reads only two fields: live rows are **232 `cid_pattern_fold_look`** (174 keep, 58 fold) and **84 `cid_pattern_fold_retire`** (83 retire, 1 keep), all `cc-folds-s879@bot`, `reviewed_at` 2026-12-27 17:49:24.542955+00. Both files in `kb/reference/` (`foldlook_rulings.json`, `foldretire_rulings.json`) hold 0 rulings today.
+  - **Do not print the rows** (103 KB). Build `rows.json` from the committed file `kb/migrations/2026-12-26_s879_courses_rulings.sql` (its rows for those two fields), then compare an md5 of `course_id|field|value` in order with the same md5 read live.
+  - Then `python3 kb/fold_rulings.py --live rows.json --write`, then **read what `kb/_build_cid_pattern_folds.py --refresh --stdout` would change BEFORE writing it.** ⚠️ **The 83 retirements and the re-mint of the 130 stay on hold (Sam's yes did not cover them):** filing the rulings is fine; the refresh may only change the worklist, never an M-ID, a member or a title. If it would carry a retirement out, stop and leave the refresh for Sam's go.
+  - Branch `claude/courses-rulings-fold-s880` in a sparse copy (the disk has 28 GB free); its own small pull request, no `.apply`.
+
 ## NEWEST STATE, 100 (written Dec 27, 21:42Z)
 
 - **#5621: COBIx found no blockers on the FIRST head** (`f4aa58208`, comment 8131102844; live check about 21:50Z by its clock: all 788 keys match one row each, all still empty; the rollbacks undo exactly what the loads add). **The head is now `b9c8b4f09`** (two lines in `.github/pages_allowlist.txt`), so the verdict must name it: when `test` is green there, post *Ready for COBIx review on* and the full sha, say the only change is those two lines, and that its item 6 (recheck rows in `kb/program_outcomes_leads.json`) is carried by the next round's branch (the helper has it).
