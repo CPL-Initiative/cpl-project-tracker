@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 53 (18:36Z)
+- **[#5609](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5609)**, draft, label `cobix-review`, head `bbfa7c30c`: the header on 25 more public pages. Its eight tests pass here; my own accessibility sample is in `scratchpad/mv/band_a11y.log`. When `test` is green: tick the boxes (`scratchpad/posts/pr_band.md`), mark ready, Ready line.
+- **Asked Sam:** does Sierra's page take the blue header behind her greeting (recommended), or stay white with no header row as he ruled October 24 and 27? Picture `walk_mock/20261227_Sierra_header_two_ways.png`, drawn by `scratchpad/sierra_hdr/draw.js`. Nothing on Sierra changes without a typed answer. If yes: the band behind `.s-hello` and `.s-frame` on arriving only, a gold *Ask* on it, never in the side bar (`data-panel`), and the footer stays.
+- `CLAUDE.md` still says *Controls are underlined words (Sam, 2026-10-09)*; his Dec 27 ruling replaces it. Change that line at the next checkpoint or with the links change (task 14).
+- The line on #3358 for compacts 19 and 20 is posted.
+
 ## NEWEST STATE, 52 (18:20Z, after the twentieth compact)
 - **All five with COBIx, `test` green on each:** #5603 (Ventura, since 17:39Z), #5605 (official text), #5606 (Courses group 2) since 17:59Z; **#5607** (the 40 moves, files only) and **#5608** (Yuba 801 and College of the Canyons 1,960) since 18:14Z. Push nothing to any of them.
 - **Header picture corrected** (its title said *every public page*; it now says 25 more pages and names what is not in it). It goes to Sam next, then the draft pull request for `claude/public-band-pages-s880`.
