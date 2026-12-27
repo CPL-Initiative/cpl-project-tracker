@@ -8,9 +8,9 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 # Session 881 handoff (from Sky 880, 2026-12-27 UTC)
 
-Spend: not available; 2026-12-27T12:54Z to 2026-12-27T20:30Z.
+Spend: not available; 2026-12-27T12:54Z to 2026-12-27T20:36Z.
 
-You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (12:30 PM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note (one rule joined an existing note); the vault note comes at the close. Friction: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB. The running notes, newest first, are on `claude/s881-notes`.
+You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (12:36 PM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note (one rule joined an existing note); the vault note comes at the close. Friction: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB. The running notes, newest first, are on `claude/s881-notes`.
 
 **Read in order:** this file · [`commons`](reference/lanes/commons.md) · [`my-college-action-page`](reference/lanes/my-college-action-page.md) · [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) · [`common-subjects-reference`](reference/lanes/common-subjects-reference.md) · [the missing pieces plan](plans/missing_pieces_run_plan.md) · the December 27 rows of [`sam_rulings`](reference/sam_rulings.md) · COBIx's newest comments on the open pull requests and [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358).
 
@@ -18,7 +18,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 1. Restart the COBIx watcher in the background: `bash scripts/cobix_watch.sh <state dir>`. Clone with `--filter=blob:none`, never whole, and make a small work copy (`--no-checkout`, then sparse).
 2. The COBIx merge workflow merges; sessions do not. A high-risk or `cobix-review` pull request takes *Ready for COBIx review on <head SHA>* once `test` passes. Merge `main` in only on a real conflict, once. Never push to a cleared one, never commit `commons_data.json`, `priority_items.json` or `collect_hunts.json`.
 3. Collection comes first (`r-collection-first-sam-2026-11-20`), ranked by the M-ID cards it unblocks (`r-collect-for-mids-work-order-sam-2026-11-20`).
-4. **`main` is red on one test,** `tests/priority_items.test.js` (I10), since 20:16Z, and every open pull request inherits it. **Merge order now:** #5615, which mends it · #5614 (the slide on the life of an M-ID) · #5610 (find and replace), after its mend.
+4. **`main` is red on one test,** `tests/priority_items.test.js` (I10), since 20:16Z, and every open pull request inherits it. **Merge order now:** #5615, which mends it · #5616 (receipts for what went live today) · #5614 (the slide on the life of an M-ID) · #5610 (find and replace), mended, waiting on COBIx.
 
 ## Sam's words, December 27
 - **Newest, about 12:30 PM PT, on the private page about credit from another college:** *"the private page looks great. put it in the team library"*. The record is in, for the team only. Its link never enters this public repository.
@@ -38,16 +38,15 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 
 ## Next, in order
 1. **The slides** ([`commons`](reference/lanes/commons.md)): #5614, the life of an M-ID: how it takes shape, how it is used, and one day the model curriculum for a new C-IDx application, marked *Envisioned* until the Academic Senate agrees ([strategy](kb-notes/mid-strategy-cpl-equivalency.md)). Then see it and #5613 on the live site.
-2. **After the 40 moves:** put the live read of 20:16Z on their receipt, close `hunt-courses-rulings-confirmed-since-s880`, and refresh the fold list ([`common-subjects-reference`](reference/lanes/common-subjects-reference.md)).
-3. **#5610's mend:** *Undo this replace* takes back one title at a time. Then the old Exhibits list leaves the tab.
-4. **The outline loads are done.** Left: the live counts go on the last five receipts, with one pull request from `claude/outline-loads-2-s880` ([`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md)).
+2. **After the 40 moves:** refresh the fold list with `kb/fold_rulings.py`, then `kb/_build_cid_pattern_folds.py --refresh`; #5616 carries their receipt ([`common-subjects-reference`](reference/lanes/common-subjects-reference.md)).
+3. **Find and replace, #5610:** its one blocker is mended (*Undo this replace* goes title by title) and waits on COBIx. Once it merges, the old Exhibits list leaves the tab.
+4. **The outline loads are done,** and #5616 carries the last five receipts with their live counts ([`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md)).
 5. **Program outcomes:** found at 22 of 25 colleges for 2,606 of 2,826 empty records (`claude/program-outcomes-s880`). The first three colleges up to the load, a second reader, then the load.
 6. **The live CPL Pathways pages** ([`my-college-action-page`](reference/lanes/my-college-action-page.md)): first the mend of two claims the records do not prove (`claude/pathway-rule-s880`), then the front page and Sierra's guide (`claude/pathways-live-front-s880`), then the other seven views by the plan (`claude/pathways-build-plan-s880`). Sierra's own header, and the links without underlines (`claude/public-links-s880`; rebase it onto `main` past `bbfa7c30c`).
 7. **Exhibit names:** after the nightly the *Not curated* filter should read about 207, from 235. Tell Sam then. In `kb/exhibit_name_check.py`: hold a name whose words are only reordered, unless the level word ends it after a colon; hold a bare program name left when a high or adult school comes out; the dry run lists new passes by kind.
 8. **Descriptions:** the writer skips the 539 courses with an official text, then a cheaper way before its cost goes to Sam (`claude/synth-descriptions-s880`).
 9. **CPL Pathways' parts the walk never pressed,** then the walk's own pull request.
 10. **A fresh count of the missing pieces,** then the missing catalog records by reason.
-11. **A receipt for the team Library's new record,** without its link.
 
 ## Waiting on Sam
 - **Nothing blocks.** If he corrects the reading of his 11:36 words, Sierra's page stays white with no header row, as he ruled October 24 and 27, and no new CPL Pathways view goes live.
