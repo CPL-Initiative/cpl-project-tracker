@@ -106,7 +106,7 @@
       planned: "The review of credit from another college, with the Chancellor\u2019s Office Digital Center as a planned partner.",
       own: "The college\u2019s own system", from: "From College Collections today", reasons: "Four reasons beside each match", left: "Program requirements show which classes are still needed.", end: "Faculty and evaluators make every decision." },
     /* Each door: its name, the words under it with the names that open a page, and a tag where it is still to come. */
-    doors: { title: "Three doors to one shared course list", lead: "A student can start from any of the three, with the same courses behind each one.",
+    doors: { title: "Three doors to one shared course list", lead: "A student will be able to start from any of the three, with the same courses behind each one.",
       of: [["Learning outside college", ["A student adds training, certifications and other learning on ", ["Credit for Being You", "https://creditforbeingyou.org/"], " and asks a college for credit. Colleges record the credit on the ", ["MAP platform", "https://map.rccd.edu/"], "."]],
         ["A course at another college", ["A student will bring a transcript, and an evaluator will see the evidence for each match. The Chancellor\u2019s Office Digital Center is a planned partner."], "Planned"],
         ["The program it counts toward", [["CPL Pathways", "#cpl-pathways"], " shows a college\u2019s programs, the courses each one asks for and where prior learning can count toward them."]]],
