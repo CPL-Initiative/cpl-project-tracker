@@ -16,6 +16,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 21 (about 16:31Z)
+- **Checkpoint (#5596, worktree `agent-aa806a86ba3032b6f`, branch `claude/s880-checkpoint`):** the `CLAUDE.md` patch is applied (links rule, header standard; docs audit test 171 of 171), Sam's two new rulings are in the log, lanes and handoff; the status files carry today's live figures (20,282 active, 15,841 complete, 118 colleges, 64,810 courses with outcomes); **21 memory rows written and matched by md5, the October underline row superseded.** LEFT: run `scripts/check_generated.sh` in the background (`CPL_VAULT_ROOT=/home/user/CPLBrain`), up to 2 friction issues or none, mark #5596 ready; add the links and header rules to the vault's `wiki/concepts/shared-memory.md` (a line replaces a line, under 16 KB); one line on #3358 for the 13th and 14th compacts.
+- **Loads:** Barstow is live (920 posted, 920 inserted). Woodland is loading (run 52137687620); then Palo Verde (`host=elumen_pvc`, `slugs=palo_verde`, 414 outlines read, all with an SLO list, 828 rows expected). Then one live SELECT per college on the receipts and one draft PR from `claude/elumen-loads-s880` (its `.load` and four receipts).
+- **#5598** waits on `fast` and `test`; then the Ready line on its head `ddec8c1ad`.
+
 ## NEWEST STATE, 20 (about 16:28Z, compacted 14 times)
 - **Loads:** Mendocino is live: 1,974 rows posted, 1,974 inserted, 0 kept; one live SELECT reads 1,974 rows, 991 courses (982 outcome rows, 992 objective rows), 525 of them at 90. Receipt on the branch. Barstow is loading (run 52137165046); then Woodland, then Palo Verde.
 - **Courses rulings:** #5598 is subscribed; `test` running. `main` read green at 15:57Z (`f6c60f70d`), so #5591 and #5597 should clear on their own runs.
