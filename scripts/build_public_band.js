@@ -9,6 +9,12 @@ const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, ".
 // plain link (one with no class) and the student's name; a box, a chip or a button keeps its own look. The keyboard's ring is white: blue vanishes on blue.
 const LINK = ":root .cpl-band.cpl-band :is(a:not([class]),.sh-name)", WORDS = ":root .cpl-band.cpl-band a:not([class]){color:var(--on-band);font-weight:600}\n" + LINK + "{text-decoration-line:none}\n" +
   LINK + ":is(:hover,:focus-visible){text-decoration-line:underline}\n:root .cpl-band.cpl-band :is(a,button,summary,input,select):focus-visible{outline-color:var(--on-band)}\n";
+// Where a line of words crosses the light on the band's floor, the header also takes class cpl-band-words: a 38 percent shade of the band over that light,
+// in the light's own shape, so white keeps 5.1 to 1 there and no box shows. At 1180px and under the light is at half strength and needs none. A header that
+// sets its own position keeps it (:where).
+const shade = (light) => { const p = need(/radial-gradient\(ellipse ([\d.]+)% ([\d.]+)px at ([^,]+),/.exec(light), "the light on the band's floor (LIGHT.band.land)", CODE), W = ":root .cpl-band.cpl-band-words";
+  return "@media screen and (min-width:1181px){:where(.cpl-band-words){position:relative}\n" + W + "{isolation:isolate}\n" + W + "::before{content:\"\";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse " +
+    (+p[1] + 3) + "% " + (+p[2] + 6) + "px at " + p[3] + ",color-mix(in srgb,var(--band) 38%,transparent) 55%,transparent)}}\n"; };
 // Where each value lives. One that is missing stops the build by name, so a change in the source explains itself; no color is written here.
 const CODE = "commons_canonical_lists.js", TOKENS = "CPL_Dashboard.html", read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const need = (v, name, file) => { if (v === undefined || v === null || v === "") throw new Error("the public header needs " + name + ", which is missing from " + file + "; library/public_band.css was left as it was"); return v; };
@@ -22,7 +28,7 @@ function css(from) {
   const blue = color(page, "--seal-blue", TOKENS), words = color(page, "--on-seal-blue", TOKENS), gold = color(dark, "--lib-sig-mark", TOKENS), beam = color(code, "--cmn-beam", CODE), deep = color(code, "--cmn-beam-deep", CODE);
   const own = (x) => x.replace(/url\(/g, "url(../").replace(/--cmn-beam-deep/g, "--band-deep").replace(/--cmn-beam/g, "--band-beam").replace(/--on-seal-blue/g, "--on-band").replace(/--seal-blue/g, "--band");
   return "/* Written by scripts/build_public_band.js from commons_canonical_lists.js. Do not edit here. On paper a header keeps its own ground. */\n@media screen{\n" +
-    ".cpl-band{--band:" + blue + ";--band-beam:" + beam + ";--band-deep:" + deep + ";--on-band:" + words + ";--band-gold:" + gold + ";}\n:root .cpl-band.cpl-band{color:var(--on-band);background-color:var(--band);" + own(f[0]) + "}\n" + WORDS + "}\n" +
+    ".cpl-band{--band:" + blue + ";--band-beam:" + beam + ";--band-deep:" + deep + ";--on-band:" + words + ";--band-gold:" + gold + ";}\n:root .cpl-band.cpl-band{color:var(--on-band);background-color:var(--band);" + own(f[0]) + "}\n" + WORDS + "}\n" + shade(f[0]) +
     "@media screen and (max-width:1180px){:root .cpl-band.cpl-band{" + own(f[1]) + "}}\n@media screen and (max-width:560px){:root .cpl-band.cpl-band{" + own(f[2]) + "}}\n";
 }
 module.exports = { css, OUT };

@@ -214,8 +214,8 @@ check("the old address forwards to the library's, keeping ?college= and #section
   /var to = "\.\.\/library\/cpl-opportunity\/" \+ \(location\.search \|\| ""\) \+ \(location\.hash \|\| ""\);/.test(oldPage) &&
   /location\.replace\(to\)/.test(oldPage) && /<a href="\.\.\/library\/cpl-opportunity\/">/.test(oldPage));
 check("…and names itself in an h1 before a college is chosen (UI pass S446)",
-  /<div id="cpo-root"><div class="cpo-hero cpl-band"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis<\/h1>/.test(page) &&
-  /root\.innerHTML = '<div class="cpo-hero cpl-band"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis<\/h1><p class="cpo-lede">/.test(page));
+  /<div id="cpo-root"><div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis<\/h1>/.test(page) &&
+  /root\.innerHTML = '<div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis<\/h1><p class="cpo-lede">/.test(page));
 check("the shareable page reads its college from ?college=", /get\("college"\)/.test(page) && /"\.\.\/\.\.\/college_cpl_workbook\.js"/.test(page) && /base: "\.\.\/\.\.\/"/.test(page));
 
 // the My College controls

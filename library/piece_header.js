@@ -11,8 +11,12 @@
  *   - For the team, the header row leads with Back to Team Library, an underlined word that opens the Library tab
  *     (#library). The team is a reader whose browser holds the team phrase (cpl_team_pass, the Library tab's own
  *     key, on the same site); the public copy keeps its public header and shows no such link.
+ *   - The piece's own header stands on the College Collections blue, with its light and the seal (public_band.css; Sam,
+ *     2026-12-27: "a new standard for all of our public views"). Every word, card and field stays where it was; only the
+ *     ground and the colors of what stands on it change. A piece with no header of its own, or one whose markup already
+ *     carries cpl-band, is left alone, and paper keeps the light ground.
  *
- * Test: tests/library_piece_header.test.js.
+ * Tests: tests/library_piece_header.test.js, tests/public_band.test.js.
  */
 (function () {
   'use strict';
@@ -21,12 +25,24 @@
 
   var script = document.currentScript;
   var TEAM_KEY = 'cpl_team_pass';
-  var LIBRARY = new URL('../#library', (script && script.src) || new URL('../../library/', location.href).href).href;
+  var HERE = (script && script.src) || new URL('../../library/', location.href).href;
+  var LIBRARY = new URL('../#library', HERE).href;
+  var BAND = new URL('./public_band.css', HERE).href;
+  var PIECE_HEAD = '.hero, main > header.top';
 
   var CSS = '.cplh-in.cplh-flush{max-width:none;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}' +
     '.cplh-back{display:inline-flex;align-items:center;min-height:25px;min-width:25px;padding:0 2px;font-weight:600;' +
     'color:var(--cplh-link);text-decoration:underline;text-underline-offset:3px}' +
-    '.cplh-back:focus-visible{outline:2px solid var(--cplh-link);outline-offset:2px}';
+    '.cplh-back:focus-visible{outline:2px solid var(--cplh-link);outline-offset:2px}' +
+    // The words on the band; a figure card or a field keeps its own ground and colors.
+    '@media screen{.cpl-band.cpl-band :is(h1,p,label,.eyebrow,.note){color:var(--on-band)}' +
+    '.cpl-band.cpl-band :is(.title-accent,.rule){background:var(--band-gold)}' +
+    // A header with no ground of its own (header.top) reaches the page's edges and the logo row; its words do not move.
+    'main > header.top.cpl-band{--pad:clamp(1.5rem,4vw,3rem);margin:calc(-1*var(--pad)) calc(50% - 50vw) -1rem;padding:var(--pad) calc(50vw - 50%) 1rem}' +
+    'body:has(> main > header.top.cpl-band){overflow-x:clip}}' +
+    // Where a piece's small first line stands in the light's brightest corner, a 38 percent shade of the band behind it.
+    '@media screen and (min-width:1181px){.hero.cpl-band .top > .eyebrow,header.hero.cpl-band > .eyebrow{--shade:color-mix(in srgb,var(--band) 38%,transparent);' +
+    'justify-self:start;background:var(--shade);box-shadow:0 0 6px 5px var(--shade)}}';
 
   function isTeam() {
     try { return !!window.localStorage.getItem(TEAM_KEY); } catch (e) { return false; }
@@ -36,6 +52,17 @@
     return Array.prototype.some.call(document.querySelectorAll('style'), function (s) { return /--gutter-l\s*:/.test(s.textContent || ''); });
   }
 
+  // The class goes on once the stylesheet is in, so the white words and the blue under them arrive together.
+  function band() {
+    var head = document.querySelector(PIECE_HEAD);
+    if (!head || document.querySelector('.cpl-band')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = BAND;
+    link.onload = function () { head.classList.add('cpl-band', 'cpl-band-words'); };
+    document.head.appendChild(link);
+  }
+
   function run() {
     var row = document.querySelector('header.cplh .cplh-in');
     if (!row) return;
@@ -43,6 +70,7 @@
     style.setAttribute('data-piece-header', '');
     style.textContent = CSS;
     document.head.appendChild(style);
+    band();
     if (hasGutter()) row.classList.add('cplh-flush');
     if (!isTeam() || row.querySelector('.cplh-back')) return;
     var end = row.querySelector('.cplh-end');

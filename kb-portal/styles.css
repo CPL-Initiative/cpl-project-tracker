@@ -104,6 +104,13 @@ header.brand .sub { font-size: 0.82rem; opacity: 0.85; }
 .actions { row-gap: 8px; column-gap: 20px; }
 header.brand .btn { color: var(--on-seal); }
 header.brand .btn:focus-visible { outline-color: var(--on-seal); }
+/* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): on its own, the portal's header
+   carries the College Collections light and seal (../library/public_band.css). Its small words stand in the light's brightest
+   corner, on a 38 percent shade of the band, and its link shows its underline under the pointer and the keyboard only. */
+@media screen { header.brand.cpl-band a.btn:not(:hover, :focus-visible) { text-decoration-line: none; } }
+@media screen and (min-width: 1181px) {
+  header.brand.cpl-band > div:first-child { --shade: color-mix(in srgb, var(--band) 38%, transparent); background: var(--shade); box-shadow: 0 0 8px 5px var(--shade); }
+}
 
 .status-banner { padding: 12px 16px; border-radius: 6px; font-size: 0.92rem; }
 .status-banner.info    { background: var(--tint-info); color: var(--seal-blue); border: 1px solid var(--border); }

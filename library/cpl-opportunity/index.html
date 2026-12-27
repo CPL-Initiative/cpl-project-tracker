@@ -167,8 +167,6 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
      seal come from ../public_band.css, and only the colors of what stands on it follow. On paper the light ground stays. */
   @media screen {
     .cpo-hero.cpl-band { --title: var(--on-band); --heading: var(--on-band); --muted: var(--on-band); --link: var(--on-band); --gold: var(--band-gold); }
-    /* The light pools near the header's foot, where the shareable link is: a 38 percent shade of the band behind it (its spread takes no room). */
-    .cpo-hero.cpl-band .cpo-share { --shade: color-mix(in srgb, var(--band) 38%, transparent); background: var(--shade); box-shadow: 0 0 6px 6px var(--shade); border-radius: 2px; }
     /* The address is heavier now that it carries no underline; drawn a hair closer, it takes the lines it took (measured for all 119 colleges). */
     .cpo-hero.cpl-band .cpo-share a { letter-spacing: -.02em; }
   }
@@ -299,7 +297,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
     <select id="cpo-college" disabled><option value="">Loading the college list…</option></select>
     <span class="cpo-status" id="cpo-status" role="status"></span>
   </div>
-  <div id="cpo-root"><div class="cpo-hero cpl-band"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis</h1></div></div></div>
+  <div id="cpo-root"><div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis</h1></div></div></div>
 </main>
 <script src="../../college_short_names.js"></script>
 <script src="../../map_links.js"></script>
@@ -360,7 +358,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
       clearInterval(built.timer);
       built.timer = setInterval(tickClock, 1000);
     }
-    root.innerHTML = '<div class="cpo-hero cpl-band"><div class="cpo-hero-in">' +
+    root.innerHTML = '<div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in">' +
       (college ? '<p class="cpo-eyebrow">CPL Opportunity Analysis</p><h1>' + esc(college) + "</h1>" : "<h1>CPL Opportunity Analysis</h1>") +
       '<div class="cpo-build" id="cpo-build"><p class="cpo-lede">' +
       (college ? "Building this college's CPL visual. " : "Reading the data the visual is built from. ") +
@@ -411,7 +409,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
     try { return new URLSearchParams(location.search).get("college") || ""; } catch (e) { return ""; }
   }
   function show(college) {
-    if (!college) { stopBuild(); built.seq++; root.innerHTML = '<div class="cpo-hero cpl-band"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis</h1><p class="cpo-lede">Choose a college to see its CPL opportunities.</p></div></div>'; return; }
+    if (!college) { stopBuild(); built.seq++; root.innerHTML = '<div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis</h1><p class="cpo-lede">Choose a college to see its CPL opportunities.</p></div></div>'; return; }
     var seq = startBuild(college, first);
     W.prepare({ college: college, loadScript: loadScript, base: "../../", onStep: function (step) { setStep(seq, step); } }, function (err, b) {
       if (seq !== built.seq) return; // the reader picked another college meanwhile

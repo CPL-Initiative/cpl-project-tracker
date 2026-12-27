@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CPL Knowledge Base — Team Portal</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="../library/public_band.css">
 </head>
 <body>
 
 <a class="skip-link" href="#main-start">Skip to the content</a>
-<header class="brand">
+<header class="brand cpl-band">
   <div>
     <h1>CPL Knowledge Base</h1>
     <div class="sub">California Community Colleges, CPL Initiative, team portal</div>
@@ -26,6 +27,8 @@
     </div>
   </div>
 </header>
+<!-- On its own the portal wears the public header's light and seal (../library/public_band.css); inside COBI's Library tab the header stays plain. -->
+<script>if (window.self !== window.top) document.querySelector("header.brand").classList.remove("cpl-band");</script>
 <div id="main-start" tabindex="-1"></div>
 
 <!-- ───────────────────────── Boot / loading ───────────────────────── -->

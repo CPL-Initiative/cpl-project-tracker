@@ -922,7 +922,7 @@
     var views = '<div class="cpo-views" role="group" aria-label="View">'
       + '<button type="button" class="cpo-word" data-act="view" data-v="courses"' + pressed(courses) + ">Courses</button>"
       + '<button type="button" class="cpo-word" data-act="view" data-v="programs"' + pressed(!courses) + ">Programs</button></div>";
-    var hero = '<div class="cpo-hero cpl-band"><div class="cpo-hero-in"><span class="cpo-eyebrow">CPL Opportunity Analysis · ' + e(b.today) + "</span><h1>" + e(b.college) + "</h1>"
+    var hero = '<div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in"><span class="cpo-eyebrow">CPL Opportunity Analysis · ' + e(b.today) + "</span><h1>" + e(b.college) + "</h1>"
       + '<div class="cpo-rule" aria-hidden="true"></div>'
       + '<p class="cpo-lede">Where ' + e(b.college) + "'s courses already carry credit for prior learning, where a statewide credit recommendation could be adopted, and where peer colleges award credit it does not yet. Each figure below opens its courses; a course opens its detail beside the list.</p>"
       + '<div class="cpo-acts"><button type="button" class="cpo-act" id="cpo-download">Download CPL Extract</button>'

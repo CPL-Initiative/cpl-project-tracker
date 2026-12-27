@@ -65,6 +65,25 @@ async function open(html, team) {
   const w = await open("<!doctype html><html><head></head><body><main>No header</main></body></html>", true);
   check("a page with no public header is left alone", !w.document.querySelector(".cplh-back") && !w.document.querySelector("style[data-piece-header]"));
 }
+// The piece's own header stands on the public header's blue (Sam, 2026-12-27: "a new standard for all of our public views"): library/public_band.css and
+// its class arrive together, so no word is ever white on white; a figure card and a field keep their own colors; paper keeps the light ground.
+{
+  const w = await open(PIECE, false), d = w.document, hero = d.querySelector(".hero"), links = () => d.querySelectorAll('link[href$="/library/public_band.css"]');
+  check("⭐ a piece's header brings in library/public_band.css", links().length === 1 && links()[0].href === "https://cpl-initiative.github.io/cpl-project-tracker/library/public_band.css", links().length);
+  check("⭐ the header stays as it was until the stylesheet is in", hero && !hero.classList.contains("cpl-band"));
+  links()[0].dispatchEvent(new w.Event("load"));
+  check("⭐ then it takes the blue, and the shade where its words cross the light", hero.classList.contains("cpl-band") && hero.classList.contains("cpl-band-words"), hero.className);
+  check("no word of the piece changed", d.querySelector("main") && d.body.textContent === new JSDOM(PIECE).window.document.body.textContent);
+  const css = d.querySelector("style[data-piece-header]").textContent, screen = css.slice(css.indexOf("@media screen"));
+  check("the words on it are white, the short line gold, on screen only", /\.cpl-band\.cpl-band :is\(h1,p,label,\.eyebrow,\.note\)\{color:var\(--on-band\)\}/.test(screen) && /:is\(\.title-accent,\.rule\)\{background:var\(--band-gold\)\}/.test(screen) &&
+    !/cpl-band/.test(css.slice(0, css.indexOf("@media screen"))));
+  w.CPL_PIECE_HEADER = false; w.eval(SRC); await settle();
+  check("a header that already carries the class is left alone", links().length === 1);
+}
+{
+  const w = await open(PIECE.replace(/class="hero"/, 'class="opening"'), false);
+  check("a piece with no header of its own gets no blue", !w.document.querySelector(".cpl-band") && !w.document.querySelector('link[href$="/public_band.css"]'));
+}
 // sidebar.js loads it on a piece page and nowhere else.
 const rx = (BAR.match(/if \((\/\\\/library[^\n]*?\$\/)\.test\(location\.pathname\)/) || [])[1];
 const RE = rx ? eval(rx) : null;

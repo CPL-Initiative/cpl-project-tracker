@@ -261,6 +261,10 @@ a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-
    ("Picture 2: CPL logo only") and the page's controls (Sam, S653b, 2026-11-14). */
 .masthead .mh-text { min-width: 240px; flex: 1; }
 .masthead h1 { margin: 4px 0 2px; font-size: 1.9rem; line-height: 1.15; color: var(--seal-blue-text); }
+/* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): on screen the masthead
+   stands on the College Collections blue, its light and the seal (../library/public_band.css), and its title takes the band's
+   white. On paper it keeps the ground above. */
+@media screen { .masthead.cpl-band h1 { color: inherit; } }
 
 /* ── Section + headings ────────────────────────────────────────────────── */
 main { padding: 8px 0 60px; }

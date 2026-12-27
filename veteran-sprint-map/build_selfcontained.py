@@ -28,6 +28,8 @@ Inputs:
   military_by_college.json- served counts (refresh: python3 extract_military.py)
   california.geojson      - state boundary polygon
   ../sierra/fonts/        - the two First Light faces (OFL, self-hosted for Sierra)
+  ../library/public_band.css, ../commons_seal.svg
+                          - the public header's blue, light and seal (Sam, 2026-12-27)
 
 Output:
   ca_cpl_map_selfcontained.html   (python3 build_selfcontained.py)
@@ -269,6 +271,25 @@ PUBLIC_HEADER = (PUBLIC_HEADER.replace("__LOGO_NAVY__", png("cpl-initiative-logo
                  .replace("__LOGO_WHITE__", png("cpl-initiative-logo-480.png")))
 
 
+
+# ----- The public header's ground (Sam, 2026-12-27: "a new standard for all of our public views") -----
+# The College Collections blue, its light and the seal, from library/public_band.css (written by
+# scripts/build_public_band.js), with the seal as a data URI so the page still loads nothing.
+# COBI's Military Partnerships frame (?embed=1) drops the class and keeps its plain ground.
+def band():
+    here = lambda *p: os.path.join(HERE, "..", *p)
+    with open(here("library", "public_band.css"), encoding="utf-8") as f:
+        css = f.read()
+    with open(here("commons_seal.svg"), "rb") as f:
+        seal = "url(data:image/svg+xml;base64," + base64.b64encode(f.read()).decode("ascii") + ")"
+    start = ".cpl-band{--band:"
+    if css.count(start) != 1 or "url(../commons_seal.svg)" not in css:
+        raise SystemExit("library/public_band.css no longer opens with " + start + " or no longer draws "
+                         "commons_seal.svg: update band() in build_selfcontained.py")
+    # The page keeps every color in a :root block, so the band's go there too.
+    return css.replace("url(../commons_seal.svg)", "var(--band-seal)").replace(start, ":root{--band-seal:" + seal + ";--band:")
+
+
 HTML = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -450,12 +471,20 @@ label.toggle:focus-within,.dir .row:focus-visible,.mk:focus-visible{outline:3px 
   .embed footer{margin-top:10px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+__BAND__
+/* The header stands on it, out to the page's edges and up to the logo row, with every word where it was. On paper the light ground stays. */
+@media screen{
+  main>header.cpl-band{--top:28px;margin:calc(-1*var(--top)) calc(50% - 50vw) -14px;padding:var(--top) calc(50vw - 50%) 14px}
+  main>header.cpl-band :is(h1,.lede,.n,.l){color:var(--on-band)}
+  :root:not(.embed) body{overflow-x:clip}
+}
+@media screen and (max-width:560px){main>header.cpl-band{--top:20px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#side">Skip to the details panel</a>
 __PUBLIC_HEADER__<main class="wrap">
-  <header>
+  <header class="cpl-band cpl-band-words">
     <h1>California community colleges and military installations</h1>
     <p class="lede">Where a college and a nearby installation can partner to award Credit for Prior Learning to service members and veterans.</p>
     <ul class="figures">
@@ -464,6 +493,7 @@ __PUBLIC_HEADER__<main class="wrap">
       <li id="f-mil-li"><span class="n" id="f-mil"></span><span class="l" id="f-mil-l"></span></li>
     </ul>
   </header>
+  <script>if(document.documentElement.classList.contains("embed"))document.querySelector("main>header").className="";</script>
 
   <div class="toolbar">
     <div class="group" role="group" aria-labelledby="reg-lab"><span class="group-lab" id="reg-lab">Region</span><span id="regions" class="group"></span></div>
@@ -783,7 +813,7 @@ buildColList(""); buildBaseList(""); renderDefault(); applyVB();
 # scripts/check_generated.sh run it.
 if __name__ == "__main__":
     import sys
-    page = HTML.replace("__FONTS__", FONTS).replace("__DATA_JS__", DATA_JS).replace("__PUBLIC_HEADER__", PUBLIC_HEADER)
+    page = HTML.replace("__FONTS__", FONTS).replace("__DATA_JS__", DATA_JS).replace("__PUBLIC_HEADER__", PUBLIC_HEADER).replace("__BAND__", band())
     out = os.path.join(HERE, "ca_cpl_map_selfcontained.html")
     if "--check" in sys.argv[1:]:
         with open(out, encoding="utf-8") as f:
