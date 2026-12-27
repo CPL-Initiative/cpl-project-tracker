@@ -5203,10 +5203,11 @@
     sideNamed = null;
     roepView.who = F.say.view === "student" ? "public" : "college";
   }
-  /* The List a press, a search or an address opens: fresh, or, with keep, as the reader left it. */
+  /* The List a press, a search or an address opens: fresh, or, with keep, as the reader left it. An address says which
+     list it is, the programs when it names none; the trail's own words for a college do not. */
   function openList(college, to, keep) {
     var words = String(to.words || "").replace(/\s+/g, " ").trim(), L = listMem.L;
-    if (keep && listMem.college === college && (L.found ? L.q : "") === words && (L.f || "") === (to.f || "") && (!to.lens || L.lens === to.lens)) return;
+    if (keep && listMem.college === college && (L.found ? L.q : "") === words && (L.f || "") === (to.f || "") && (to.lens === undefined || (L.lens || "programs") === (to.lens || "programs"))) return;
     listMem = { college: college, L: { f: to.f || "", q: words, found: !!words, lens: to.lens || null } };
     if (college && to.lens === "creds" && !words) listMem.L.credL = { sort: [{ col: 4, dir: -1 }] };   // what earns credit here first
   }
@@ -5226,7 +5227,7 @@
     viewerAsSaid();
     render(L.root, L.data, L.live, L.dir, L.liveNote);
     owed = !!wantPath;
-    writeAddress();
+    writeAddress(false, true);
     arrived();
   }
   /* A view just opened starts at the top, with its title, or its way back, in the keyboard's hands. A List opened on some
@@ -5315,17 +5316,18 @@
   if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("cpl-pathways", addressOf);
   /* The address bar names the view on screen, so a student or a counselor can copy a link to a pathway (2026-12-27).
      A list, a college or a pathway opened is a step, so the browser's Back returns to where it was opened from; a change
-     of filter, layout, viewer or fold rewrites the step in hand, as rename does. A pathway still waited for keeps the
-     address it came by. */
+     of filter, layout, viewer or fold rewrites the step in hand, as rename does. opened: a press that opened a view, a
+     step even from one list to another (a search to every program). A pathway still waited for keeps the address it came
+     by. */
   function placeOf(h) {
     h = h.replace(/\/(none|term|public|curate|mine)(?=\/|$)/g, "").replace(/\/(search\/[^\/]+|programs(\/[^\/]+)?|credentials|colleges)(?=\/|$)/g, "/list");
     return h.replace(/(\/list)+$/, /\/college\//.test(h) ? "" : "/list");
   }
-  function writeAddress(rename) {
+  function writeAddress(rename, opened) {
     var now = String(location.hash || ""), next = "#" + addressOf();
     if (!/^#cpl-pathways(\/|$)/.test(now) || now === next || wantPath || !lastRender || !window.history || !history.replaceState) return;
     try {
-      if (rename === true || placeOf(now) === placeOf(next)) history.replaceState(history.state, "", next);
+      if (rename === true || opened !== true && placeOf(now) === placeOf(next)) history.replaceState(history.state, "", next);
       else history.pushState(null, "", next);
     } catch (e) { return; }
     seenHash = next;
@@ -5333,8 +5335,12 @@
   // The bare address is the front page's alone: a college another tab chose, or a view kept while the reader was in
   // another tab, takes its own.
   function nameHere() { if (viewOf("front") && !viewUp() && String(location.hash || "") === "#cpl-pathways") writeAddress(true); }
-  // On the way down: the page redraws on a press, and a word already taken off the page cannot say where it stood.
-  document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#" + ROOT_ID)) setTimeout(writeAddress, 0); }, true);
+  // On the way down: the page redraws on a press, and a word already taken off the page cannot say where it stood. A link
+  // to another view brings its own address, read a moment later (arrive), so nothing is written over it.
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (t && t.closest("#" + ROOT_ID) && !t.closest('a[href^="#"]')) setTimeout(writeAddress, 0);
+  }, true);
   document.addEventListener("change", function (e) { if (e.target && e.target.closest && e.target.closest("#" + ROOT_ID)) setTimeout(writeAddress, 0); }, true);
   /* The pathway an address names, held until a render lists it: a catalog record can arrive with the table's list,
      after the first render. Any pick of the reader's drops it. */

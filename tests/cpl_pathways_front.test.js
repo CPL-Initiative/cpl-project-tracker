@@ -170,6 +170,53 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("(a) the page threw nothing", !p.errors.length, p.errors);
   p.w.close();
 
+  // A press that opens a list under another title is a step of its own; a change inside a list rewrites the step in hand.
+  p = await V.open();
+  await p.press("Welding");
+  let was = [p.at(), p.title(), p.rows().join()].join(" ");
+  const back = async () => { await p.back(); return [p.at(), p.title(), p.rows().join()].join(" "); };
+  await p.press("See every program");
+  check("(i) a search opens every program", p.at() === "#cpl-pathways/programs" && p.rows().length === V.ROWS.length, p.at());
+  let now = await back();
+  check("⭐ (i) and Back from there is the search again, not the page before it", now === was, [now, was]);
+  await p.back();
+  await p.choose(p.root.querySelector(".cplpf-front select"), "Cerritos College"); await p.press("Welding");
+  was = [p.at(), p.title(), p.rows().join()].join(" ");
+  for (const [words, name] of [["All of Cerritos College", "the link beside the switch"], ["Cerritos College", "the trail"]]) {
+    await p.press(words);
+    const there = p.at();
+    now = await back();
+    check("⭐ (i) the same at a college, by " + name, there === "#cpl-pathways/college/Cerritos%20College" && now === was, [there, now, was]);
+  }
+  await p.press(/^Credentials/);
+  const creds = p.at();
+  await p.back();
+  check("(i) programs to credentials is one list, so Back leaves it", /\/search\/Welding\/credentials$/.test(creds) && p.at() === "#cpl-pathways", [creds, p.at()]);
+  const lens = () => txt(p.root.querySelector('.cplpw-lens [aria-pressed="true"]'));
+  await p.press("Welding"); await p.press(/^Credentials/);
+  const then = lens();
+  p.w.location.hash = creds.replace(/\/credentials$/, ""); await V.tick(20); await p.settle();
+  check("⭐ (i) an address that names no list shows the programs, whichever list was on screen", /^Credentials/.test(then) && /^Programs/.test(lens()) && p.rows().join() === "Welding", [then, lens(), p.at()]);
+  await p.press("All of Cerritos College"); await p.press(/^Credentials/); await p.press("CPL Pathways"); await p.back();
+  check("(i) and Back to a college's credentials is its credentials", /\/college\/Cerritos%20College\/credentials$/.test(p.at()) && /^Credentials/.test(lens()), [p.at(), lens()]);
+  p.w.close();
+
+  // A link inside a page (a stackable program's name) carries its own address, and the page leaves it alone. A browser
+  // moves the address at the press and tells the page after the page's own 0 ms timers; jsdom tells it before them, so
+  // the press here keeps the browser's order, measured in Chromium on 2026-12-27.
+  const PROGRAM = "#cpl-pathways/college/Cerritos%20College/record/";
+  p = await V.open({ hash: PROGRAM + "42158" });
+  const stack = p.root.querySelector("a.st"), leads = stack && stack.getAttribute("href");
+  if (stack) {
+    stack.addEventListener("click", (e) => { e.preventDefault(); p.w.history.pushState(null, "", leads); p.w.setTimeout(() => p.w.dispatchEvent(new p.w.Event("hashchange")), 6); });
+    stack.click();
+  }
+  await V.tick(20); await p.settle();
+  check("⭐ (i) a stackable program's link opens the program it names", leads === PROGRAM + "41001" && p.at() === leads && /Welding/.test(txt(p.root.querySelector(".cplpf-trail"))), [leads, p.at(), txt(p.root.querySelector(".cplpf-trail"))]);
+  await p.back();
+  check("(i) and Back is the program it was pressed on", p.at() === PROGRAM + "42158", p.at());
+  p.w.close();
+
   // ── (g) a reviewer's part ──
   p = await V.open();
   check("⭐ (g) signed out: no record check on the front page, and none among the List's filters", !/Record checks|confirmed/i.test(txt(p.root.querySelector(".cplpf-front"))));
