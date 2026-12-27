@@ -10,14 +10,14 @@
  "totals": {
   "listed": 50,
   "mids": 46,
-  "candidate_mids": 50,
+  "candidate_mids": 49,
   "skipped": {
    "not an M-ID": 562,
    "not CTE": 40419,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5972,
-   "already comparable": 1105
+   "already comparable": 1106
   }
  },
  "courses": [

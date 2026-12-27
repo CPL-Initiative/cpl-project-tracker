@@ -78,22 +78,27 @@
     { id: "college", name: "college", home: "program_source_registry", says: "College of record: the college that keeps the original." }
   ];
   var PUB = "public read", REV = "reviewers save", JOB = "jobs only", GIT = "versioned file";
-  function home(t) { return t.who === GIT ? "Git" : "Supabase"; }   /* where a table lives (Sam, 2026-12-27: "tag onto things ... where the data lives? eg, supabase or git") */
+  function home(t) { return t.planned ? "Planned" : t.who === GIT ? "Git" : "Supabase"; }   /* where a table lives (Sam, 2026-12-27: "tag onto things ... where the data lives? eg, supabase or git") */
   var GROUPS = [
     { name: "Programs", tables: [
       { t: "program_source_registry", who: PUB, pk: ["college"], on: { college: "college" }, more: "catalog_url, catalog_year" },
       { t: "coci_college_programs", who: PUB, pk: ["id"], on: { program: "control_number", college: "college" }, more: "award, cip_code, status" },
       { t: "program_requirement_records", who: PUB, pk: ["college", "control_number"], on: { program: "control_number", college: "college" }, more: "record jsonb, checks jsonb" }] },
+    /* The three planned tables serve credit from another college (Sam, 2026-12-27). None is built. The first stays with the college, as its student records do. */
+    { name: "Transcripts", under: "Programs", tables: [
+      { t: "transcript_course_lines", planned: true, who: "stays at the college", pk: ["line_id"], on: { code: "course_code", college: "college" }, more: "term, title, units" }] },
     { name: "Courses", tables: [
       { t: "coci_program_courses", who: PUB, pk: ["college", "program_control_number", "course_control_number"], on: { program: "program_control_number", code: "course_code", course: "course_control_number", college: "college" }, more: "units, cid" },
       { t: "chatbox_college_courses", who: PUB, pk: ["id"], on: { code: "subject + course_number", course: "control_number", college: "college" }, more: "course_title, units, credit_type" },
       { t: "course_outcomes", who: PUB, pk: ["id"], on: { code: "course_code", college: "college" }, more: "outcomes jsonb, source_url" }] },
     { name: "Common courses", tables: [
       { t: "unified_courses", who: GIT, pk: ["mid"], on: { mid: "mid", code: "members[].code", college: "members[].college" }, more: "title, units" },
+      { t: "earlier_course_numbers", planned: true, who: PUB, pk: ["college", "earlier_number", "first_term"], on: { code: "earlier_number", course: "course_control_number", college: "college" }, more: "last_term" },
       { t: "receipts", who: GIT, pk: ["file name"], on: {}, more: "rows added, prior values, undo step" }] },
     { name: "Decisions", tables: [
       { t: "kb_curation", who: REV, pk: ["course_id", "field"], on: { mid: "course_id", credential: "course_id" }, more: "value, reviewed_at, validated_at" },
-      { t: "cr_reference_decisions", who: REV, pk: ["group_key"], on: {}, more: "decision, canonical, members jsonb" }] },
+      { t: "cr_reference_decisions", who: REV, pk: ["group_key"], on: {}, more: "decision, canonical, members jsonb" },
+      { t: "credit_review_decisions", planned: true, who: "evaluators decide", pk: ["id"], on: { course: "course_control_number", mid: "mid", program: "program_control_number", college: "college" }, more: "decision, reason, decided_at" }] },
     { name: "Credentials", tables: [
       { t: "chatbox_credentials", who: PUB, pk: ["unified_title"], on: { credential: "unified_title" }, more: "issuer, cpl_types[]" },
       { t: "chatbox_credential_recs", who: PUB, pk: ["unified_title"], on: { credential: "unified_title" }, more: "recs jsonb" },
@@ -110,6 +115,9 @@
     ["Change control", "A plan and an undo receipt required for every bulk change, with table changes reviewed before they are applied"],
     ["Access levels", "Public reading, reviewer saving and automated loading, each with its own permission"]
   ];
+  /* Partners in the review of credit from another college (Sam, 2026-12-27). Planned: each role takes effect when the partner agrees to it. */
+  var PARTNER_ROLES = "Partners who build the shared lists will each hold a named role, with every change reviewed and student records kept out.";
+  var PLANNED_TABLES = "Dashed tables are planned, for credit from another college.", STUDENT_RECORDS = "Student records stay in the reviewing college\u2019s own system.";
   /* Sam, 2026-12-26: "note in the dba schema how you and cobix collaborate and interact through the procedures". Internal names stay off the page. */
   var CHANGE = [
     ["Human direction", "Each ruling recorded in the person\u2019s own words, with its date, before work begins"],
@@ -148,7 +156,8 @@
     ["Service interruptions", "Last good build kept online, with an alert for every failed job"]
   ];
   var BANDS = [{ id: "governance", name: "Data governance", steps: GOVERN }, { id: "change", name: "Change procedures", steps: CHANGE }, { id: "checks", name: "Security and privacy checks", steps: CHECKS }, { id: "gaps", name: "Gaps to fill", steps: GAPS }, { id: "services", name: "Supporting services", steps: SERVICES }];
-  var MIX = function (n) { return "color-mix(in srgb,var(--on-seal-blue) " + n + "%,var(--seal-blue))"; }, SUN = "var(--cmn-sun-beam,var(--cmn-sun))";
+  var MIX = function (n) { return "color-mix(in srgb,var(--on-seal-blue) " + n + "%,var(--seal-blue))"; },
+    LINK = "color-mix(in srgb,var(--cobalt-on-dark) 45%,var(--on-seal-blue))", SUN = "var(--cmn-sun-beam,var(--cmn-sun))";
   function css() {
     if (document.getElementById("commons-how-css")) return;
     var s = document.createElement("style"); s.id = "commons-how-css";
@@ -158,7 +167,7 @@
       ".how-in{position:relative;display:flex;flex-direction:column;box-sizing:border-box;max-height:calc(100dvh - 32px);}",
       ".how-grid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(" + MIX(22) + " 1px,transparent 1.4px);background-size:24px 24px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 62%);mask-image:linear-gradient(200deg,#000,transparent 62%);}",
       ".how-top{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:32px 44px 0;}.how h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:34px;line-height:42px;font-weight:700;color:var(--on-seal-blue);}",
-      ".how-close{background:none;border:0;padding:4px 0;min-height:24px;font:inherit;font-size:14px;color:var(--on-seal-blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
+      ".how-close{background:none;border:0;padding:4px 0;min-height:24px;font:inherit;font-size:14px;text-decoration:none;text-underline-offset:3px;cursor:pointer;color:" + LINK + ";}",
       ".how-sub{position:relative;margin:4px 44px 0;font-size:16px;line-height:24px;color:" + MIX(86) + ";}",
       ".how-body{position:relative;overflow:auto;min-height:0;padding:38px 44px 32px;}",
       ".how-flow{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));}.how-stage{display:contents;}.how-stage>h4{margin:0;grid-row:1;font:inherit;}",
@@ -167,26 +176,26 @@
       ".how-b{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;box-sizing:border-box;width:100%;height:100%;padding:0 16px 24px 0;background:none;border:0;border-radius:6px;font:inherit;text-align:left;color:inherit;cursor:pointer;}",
       ".how-who{display:block;font-size:13px;line-height:18px;color:" + MIX(78) + ";}",
       ".how-dot{display:block;box-sizing:border-box;width:15px;height:15px;margin:11px 0 16px;border:1.5px solid " + SUN + ";border-radius:50%;background:var(--seal-blue);}",
-      ".how-name{display:block;font-size:23px;line-height:29px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:" + MIX(50) + ";text-underline-offset:5px;}",
+      ".how-name{display:block;font-size:23px;line-height:29px;font-weight:600;text-decoration:none;text-underline-offset:5px;color:" + LINK + ";}",
       ".how-line{display:block;margin-top:8px;font-size:15px;line-height:22px;color:" + MIX(90) + ";}",
       ".how-tools{display:block;margin-top:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:20px;color:" + SUN + ";}.how-tools span{display:block;}",
-      ".how-b[aria-expanded=true] .how-dot{background:" + SUN + ";box-shadow:0 0 0 6px color-mix(in srgb," + SUN + " 20%,transparent),0 0 26px 4px color-mix(in srgb," + SUN + " 45%,transparent);}.how-b[aria-expanded=true] .how-name{text-decoration-color:" + SUN + ";text-decoration-thickness:2px;}",
+      ".how-b[aria-expanded=true] .how-dot{background:" + SUN + ";box-shadow:0 0 0 6px color-mix(in srgb," + SUN + " 20%,transparent),0 0 26px 4px color-mix(in srgb," + SUN + " 45%,transparent);}.how-b[aria-expanded=true] .how-name{text-decoration-line:underline;text-decoration-color:" + SUN + ";text-decoration-thickness:2px;}",
       ".how-b[aria-expanded=true]::after{content:\"\";position:absolute;left:0;bottom:-1px;width:calc(100% - 28px);height:2px;background:" + SUN + ";}",
-      ".how-b:hover .how-name{text-decoration-color:" + SUN + ";}.how button:focus-visible{outline:2px solid " + SUN + ";outline-offset:4px;}",
+      ".how-b:hover .how-name{text-decoration-line:underline;text-decoration-color:" + SUN + ";}.how button:focus-visible{outline:2px solid " + SUN + ";outline-offset:4px;}",
       ".how-panel{grid-row:3;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:24px 0 4px;border-top:1px solid " + MIX(30) + ";}.how-panel[hidden]{display:none;}",
       ".how-step h5{margin:0;font-size:16px;line-height:22px;font-weight:600;color:var(--on-seal-blue);}.how-step p{margin:5px 0 0;font-size:15px;line-height:22px;color:" + MIX(88) + ";}",
       ".how-foot{margin:26px 0 0;font-size:15px;line-height:22px;color:" + MIX(86) + ";}",
-      "@media (max-width:1000px){.how-top{padding:22px 20px 0;}.how-sub{margin:4px 20px 0;}.how h3{font-size:27px;line-height:34px;}.how-body{padding:24px 20px 24px;}.how-flow{display:block;padding-left:30px;}.how-track{display:none;}.how-stage>*{position:relative;}.how-stage>*::before{content:\"\";position:absolute;left:-23px;top:0;bottom:0;width:1px;background:" + MIX(46) + ";}.how-track+.how-stage>h4::before{top:8px;}.how-b{height:auto;padding:0 0 18px;}.how-b[aria-expanded=true]::after{display:none;}.how-dot{position:absolute;left:-30px;top:6px;margin:0;}.how-tools span{display:inline;}.how-tools span+span::before{content:\" \\00b7\\00a0\";}.how-panel{grid-template-columns:minmax(0,1fr);gap:14px;padding:2px 0 24px;border-top:0;}}",
+      "@media screen and (max-width:1000px){.how-top{padding:22px 20px 0;}.how-sub{margin:4px 20px 0;}.how h3{font-size:27px;line-height:34px;}.how-body{padding:24px 20px 24px;}.how-flow{display:block;padding-left:30px;}.how-track{display:none;}.how-stage>*{position:relative;}.how-stage>*::before{content:\"\";position:absolute;left:-23px;top:0;bottom:0;width:1px;background:" + MIX(46) + ";}.how-track+.how-stage>h4::before{top:8px;}.how-b{height:auto;padding:0 0 18px;}.how-b[aria-expanded=true]::after{display:none;}.how-dot{position:absolute;left:-30px;top:6px;margin:0;}.how-tools span{display:inline;}.how-tools span+span::before{content:\" \\00b7\\00a0\";}.how-panel{grid-template-columns:minmax(0,1fr);gap:14px;padding:2px 0 24px;border-top:0;}}",
       ".how-acts{display:flex;gap:22px;align-items:baseline;flex:none;}",
       ".how-flow>.how-panel,.how-stage>.how-panel{border-top:0;padding-top:4px;}.how-base{grid-row:2;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 34px;padding:13px 0 15px;border-top:1px solid " + MIX(30) + ";}.how-base p{margin:0;font-size:13px;line-height:22px;color:" + MIX(78) + ";}.how-base h4{margin:0;font:inherit;}",
-      ".how-sup{padding:2px 0;min-height:26px;background:none;border:0;font:inherit;font-size:17px;line-height:22px;font-weight:600;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:" + MIX(50) + ";text-underline-offset:5px;}.how-sup:hover{text-decoration-color:" + SUN + ";}.how-sup[aria-expanded=true]{color:" + SUN + ";text-decoration-color:" + SUN + ";text-decoration-thickness:2px;}",
+      ".how-sup{padding:2px 0;min-height:26px;background:none;border:0;font:inherit;font-size:17px;line-height:22px;font-weight:600;cursor:pointer;text-decoration:none;text-underline-offset:5px;color:" + LINK + ";}.how-sup:hover{text-decoration-color:" + SUN + ";}.how-sup[aria-expanded=true]{color:" + SUN + ";text-decoration-color:" + SUN + ";text-decoration-thickness:2px;}",
       ".how-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}.how-view[hidden]{display:none;}",
-      ".how-keys{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin:0 0 6px;}.how-keys p{margin:0;font-size:13px;line-height:24px;color:" + MIX(78) + ";}.how-key{padding:2px 0;min-height:26px;background:none;border:0;font-size:13.5px;line-height:22px;color:var(--on-seal-blue);cursor:pointer;text-decoration:underline;text-decoration-color:" + MIX(50) + ";text-underline-offset:5px;}.how-key[aria-pressed=true]{font-weight:700;text-decoration-color:" + SUN + ";text-decoration-thickness:2px;}",
+      ".how-keys{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin:0 0 6px;}.how-keys p{margin:0;font-size:13px;line-height:24px;color:" + MIX(78) + ";}.how-key{padding:2px 0;min-height:26px;background:none;border:0;font-size:13.5px;line-height:22px;cursor:pointer;text-decoration:none;text-underline-offset:5px;color:" + LINK + ";}.how-close:hover,.how-close:focus-visible,.how-b:focus-visible .how-name,.how-sup:hover,.how-sup:focus-visible,.how-key:hover,.how-key:focus-visible{text-decoration:underline;}.how-key[aria-pressed=true]{font-weight:700;text-decoration-line:underline;text-decoration-color:" + SUN + ";text-decoration-thickness:2px;}",
       ".how-says{margin:0 0 12px;font-size:15px;line-height:22px;min-height:22px;color:" + MIX(90) + ";}",
-      ".how-db{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;}.how h3:focus{outline:none;}.how-says .how-code{font-size:12.5px;}.how-db h4{margin:0 0 7px;font-size:16px;line-height:22px;font-weight:600;}.how-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}.how-wires path{fill:none;stroke:" + MIX(28) + ";stroke-width:1;}.how-wires path.on{stroke:" + SUN + ";stroke-width:1.6;}",
+      ".how-db{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;}.how h3:focus{outline:none;}.how-says .how-code{font-size:12.5px;}.how-db h4{margin:0 0 7px;font-size:16px;line-height:22px;font-weight:600;}.how-t+h4{margin-top:3px;}.how-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}.how-wires path{fill:none;stroke:" + MIX(28) + ";stroke-width:1;}.how-wires path.on{stroke:" + SUN + ";stroke-width:1.6;}",
       ".how-t{position:relative;box-sizing:border-box;margin:0 0 7px;padding:5px 9px 6px;border:1px solid " + MIX(34) + ";border-radius:5px;background:color-mix(in srgb,var(--on-seal-blue) 6%,var(--seal-blue));font-size:11.5px;line-height:16px;overflow-wrap:anywhere;}.how-t[data-on]{border-color:" + SUN + ";box-shadow:0 0 18px color-mix(in srgb," + SUN + " 22%,transparent);}",
-      ".how-t h5{margin:0;font:inherit;font-weight:600;color:var(--on-seal-blue);}.how-t p{margin:0;color:" + MIX(80) + ";}.how-t b{font-weight:400;color:" + SUN + ";}.how-home{display:inline-block;margin-right:2px;padding:0 6px;border-radius:4px;background:" + MIX(20) + ";color:var(--on-seal-blue);font-weight:600;}.how-t .how-acc{font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;font-size:12px;color:" + MIX(80) + ";}",
-      "@media (max-width:1000px){.how-top{flex-wrap:wrap;}.how-base{margin-left:-30px;}.how-flow>.how-panel{margin-left:-30px;}.how-db{grid-template-columns:minmax(0,1fr);}.how-db h4{margin-top:12px;}.how-wires{display:none;}.how-t{font-size:12.5px;line-height:19px;}}",
+      ".how-plan{border-style:dashed;border-color:" + MIX(58) + ";background:var(--seal-blue);}.how-plan .how-home{background:none;box-shadow:inset 0 0 0 1px " + MIX(58) + ";}.how-t h5{margin:0;font:inherit;font-weight:600;color:var(--on-seal-blue);}.how-t p{margin:0;color:" + MIX(80) + ";}.how-t b{font-weight:400;color:" + SUN + ";}.how-home{display:inline-block;margin-right:2px;padding:0 6px;border-radius:4px;background:" + MIX(20) + ";color:var(--on-seal-blue);font-weight:600;}.how-t .how-acc{font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;font-size:12px;color:" + MIX(80) + ";}",
+      "@media screen and (max-width:1000px){.how-top{flex-wrap:wrap;}.how-base{margin-left:-30px;}.how-flow>.how-panel{margin-left:-30px;}.how-db{grid-template-columns:minmax(0,1fr);}.how-db h4{margin-top:12px;}.how-wires{display:none;}.how-t{font-size:12.5px;line-height:19px;}}",
       "@media (prefers-reduced-motion:reduce){.how-track::after{animation:none;display:none;}}"
     ].join("\n");
     document.head.appendChild(s);
@@ -263,12 +272,12 @@
         var b = el("button", { type: "button", class: "how-key how-code", "data-k": k.id, "aria-pressed": "false", text: k.name });
         b.addEventListener("click", function () { choose(k); }); return b;
       }))), el("p", { class: "how-says", role: "status" })]).concat([
-      el("div", { class: "how-db" }, (paper ? [] : [wires]).concat(GROUPS.map(function (g) {
-        return el("div", {}, [el("h4", { text: g.name })].concat(g.tables.map(function (t) {
+      el("div", { class: "how-db" }, (paper ? [] : [wires]).concat(GROUPS.filter(function (g) { return !g.under; }).map(function (c) {
+        return el("div", {}, [].concat.apply([], GROUPS.filter(function (g) { return g === c || g.under === c.name; }).map(function (g) { return [el("h4", { text: g.name })].concat(g.tables.map(function (t) {
           var joins = Object.keys(t.on).map(function (k) { return t.on[k]; }).filter(function (c, i, a) { return t.pk.indexOf(c) < 0 && a.indexOf(c) === i; });
-          return el("div", { class: "how-t how-code", "data-t": t.t }, [el("h5", { text: t.t }), el("p", { class: "how-acc" }, [el("span", { class: "how-home", text: home(t) }), document.createTextNode(" " + t.who)]),
+          return el("div", { class: "how-t how-code" + (t.planned ? " how-plan" : ""), "data-t": t.t }, [el("h5", { text: t.t }), el("p", { class: "how-acc" }, [el("span", { class: "how-home", text: home(t) }), document.createTextNode(" " + t.who)]),
             el("p", {}, [el("b", { text: "PK " }), document.createTextNode(t.pk.join(", "))])].concat(joins.length ? [el("p", {}, [el("b", { text: "join " }), document.createTextNode(joins.join(", "))])] : [], [el("p", { text: t.more })]));
-        })));
+        })); })));
       })))]));
     if (paper) return v;
     choose(key);
@@ -310,5 +319,5 @@
     return d;
   }
   function away() { if (live) live.away(true); }
-  window.CPL_COMMONS_HOW = { open: open, away: away, schema: schemaView, home: home, CHATBOX: CHATBOX, STAGES: STAGES, SUPPORTS: SUPPORTS, KEYS: KEYS, GROUPS: GROUPS, BANDS: BANDS, STORED: STORED };
+  window.CPL_COMMONS_HOW = { open: open, away: away, schema: schemaView, home: home, CHATBOX: CHATBOX, STAGES: STAGES, SUPPORTS: SUPPORTS, KEYS: KEYS, GROUPS: GROUPS, BANDS: BANDS, STORED: STORED, PARTNER_ROLES: PARTNER_ROLES, PLANNED_TABLES: PLANNED_TABLES, STUDENT_RECORDS: STUDENT_RECORDS };
 })();

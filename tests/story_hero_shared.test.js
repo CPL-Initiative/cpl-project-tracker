@@ -147,8 +147,8 @@ const TWO = [
     });
     ["library/index.html", "library/adopt/index.html"].forEach(function (f) {
       const h = read(f);
-      check("(f) " + f + " styles the logo and holds its plate in Light and Dark",
-        /\.sh-logo\s*\{[^}]*height:\s*clamp\(/.test(h) && /object-fit: contain/.test(h) && (h.match(/--logo-plate:/g) || []).length === 2);
+      check("(f) " + f + " styles the logo and holds its plate in Light, in Dark and on the blue header",
+        /\.sh-logo\s*\{[^}]*height:\s*clamp\(/.test(h) && /object-fit: contain/.test(h) && (h.match(/--logo-plate:/g) || []).length === 3 && /\.hero\.cpl-band \{[^}]*--logo-plate: var\(--on-band\)/.test(h));
     });
     const fj = read("funding-model/story_hero.js");
     check("(f) the funding hero styles the logo and holds its plate in Light, in Dark and on the blue header",

@@ -163,7 +163,16 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   @media (max-width: 560px) { .cpo-cards { grid-template-columns: 1fr; } table { min-width: 640px; } .cpo-bar-row { grid-template-columns: 1fr; gap: 4px; } }
   @media print { .cpo-panel, .cpo-pick, .cpo-acts, .cpo-tools, .cpo-views, .cpo-more, .skip { display: none !important; } .cpo-tbl { overflow: visible; } body { background: #fff; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  /* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): the College Collections blue, its light and the
+     seal come from ../public_band.css, and only the colors of what stands on it follow. On paper the light ground stays. */
+  @media screen {
+    .cpo-hero.cpl-band { --title: var(--on-band); --heading: var(--on-band); --muted: var(--on-band); --link: var(--on-band); --gold: var(--band-gold); }
+    /* The address is heavier now that it carries no underline; drawn a hair closer, it takes the lines it took (measured for all 119 colleges). */
+    .cpo-hero.cpl-band .cpo-share a { letter-spacing: -.02em; }
+    .cpo-hero.cpl-band .cpo-meter { color: var(--ink); } /* the meter keeps its own ground, so its words keep their own color */
+  }
 </style>
+<link rel="stylesheet" href="../public_band.css">
 </head>
 <body>
 <a class="skip" href="#cpo-root">Skip to the analysis</a>
@@ -289,7 +298,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
     <select id="cpo-college" disabled><option value="">Loading the college list…</option></select>
     <span class="cpo-status" id="cpo-status" role="status"></span>
   </div>
-  <div id="cpo-root"><div class="cpo-hero"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis</h1></div></div></div>
+  <div id="cpo-root"><div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis</h1></div></div></div>
 </main>
 <script src="../../college_short_names.js"></script>
 <script src="../../map_links.js"></script>
@@ -350,7 +359,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
       clearInterval(built.timer);
       built.timer = setInterval(tickClock, 1000);
     }
-    root.innerHTML = '<div class="cpo-hero"><div class="cpo-hero-in">' +
+    root.innerHTML = '<div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in">' +
       (college ? '<p class="cpo-eyebrow">CPL Opportunity Analysis</p><h1>' + esc(college) + "</h1>" : "<h1>CPL Opportunity Analysis</h1>") +
       '<div class="cpo-build" id="cpo-build"><p class="cpo-lede">' +
       (college ? "Building this college's CPL visual. " : "Reading the data the visual is built from. ") +
@@ -401,7 +410,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
     try { return new URLSearchParams(location.search).get("college") || ""; } catch (e) { return ""; }
   }
   function show(college) {
-    if (!college) { stopBuild(); built.seq++; root.innerHTML = '<div class="cpo-hero"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis</h1><p class="cpo-lede">Choose a college to see its CPL opportunities.</p></div></div>'; return; }
+    if (!college) { stopBuild(); built.seq++; root.innerHTML = '<div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis</h1><p class="cpo-lede">Choose a college to see its CPL opportunities.</p></div></div>'; return; }
     var seq = startBuild(college, first);
     W.prepare({ college: college, loadScript: loadScript, base: "../../", onStep: function (step) { setStep(seq, step); } }, function (err, b) {
       if (seq !== built.seq) return; // the reader picked another college meanwhile
@@ -463,7 +472,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
 <!-- Ask Sierra (Sam, 2026-10-26: "on all visuals"): a chip in the bottom-right corner opens Sierra in a side bar, as on the CPL Library. -->
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 13, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-opportunity/accessibility/20261214-045254Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 27, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-opportunity/accessibility/20261227-173839Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

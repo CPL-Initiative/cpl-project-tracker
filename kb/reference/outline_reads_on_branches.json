@@ -12,6 +12,15 @@
    "slugs": "college_of_the_canyons"
   },
   {
+   "path": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json",
+   "at": "2026-12-27T15:48:29Z",
+   "wanted": 1971,
+   "slice": 980,
+   "trial": false,
+   "branch": "claude/slo-yuba-canyons-s880",
+   "slugs": "college_of_the_canyons"
+  },
+  {
    "path": "kb/course_outcomes/elumen_canyons/read_52124287558_p2of2.json",
    "at": "2026-12-27T15:48:29Z",
    "wanted": 1971,
@@ -21,22 +30,13 @@
    "slugs": "college_of_the_canyons"
   },
   {
-   "path": "kb/course_outcomes/imperial/read_52118488036_p1of1.json",
-   "at": "2026-12-27T14:31:22Z",
-   "wanted": 537,
-   "slice": 537,
+   "path": "kb/course_outcomes/elumen_canyons/read_52124287558_p2of2.json",
+   "at": "2026-12-27T15:48:29Z",
+   "wanted": 1971,
+   "slice": 980,
    "trial": false,
-   "branch": "claude/outline-readers-s880",
-   "slugs": "imperial_valley"
-  },
-  {
-   "path": "kb/course_outcomes/imperial/read_52118488036_p1of1.json",
-   "at": "2026-12-27T14:31:22Z",
-   "wanted": 537,
-   "slice": 537,
-   "trial": false,
-   "branch": "claude/slo-imperial-s880",
-   "slugs": "imperial_valley"
+   "branch": "claude/slo-yuba-canyons-s880",
+   "slugs": "college_of_the_canyons"
   },
   {
    "path": "kb/course_outcomes/trial_52115200890/read.json",
@@ -48,24 +48,6 @@
    "slugs": "imperial_valley"
   },
   {
-   "path": "kb/course_outcomes/madera/read_52119799261_p1of1.json",
-   "at": "2026-12-27T14:46:52Z",
-   "wanted": 459,
-   "slice": 459,
-   "trial": false,
-   "branch": "claude/outline-readers-s880",
-   "slugs": "madera"
-  },
-  {
-   "path": "kb/course_outcomes/madera/read_52119799261_p1of1.json",
-   "at": "2026-12-27T14:46:52Z",
-   "wanted": 459,
-   "slice": 459,
-   "trial": false,
-   "branch": "claude/slo-madera-s880",
-   "slugs": "madera"
-  },
-  {
    "path": "kb/course_outcomes/trial_52115204957/read.json",
    "at": "2026-12-27T13:28:55Z",
    "wanted": 459,
@@ -75,22 +57,22 @@
    "slugs": "madera"
   },
   {
-   "path": "kb/course_outcomes/trial_52119113535/read.json",
-   "at": "2026-12-27T14:02:18Z",
-   "wanted": 459,
-   "slice": 12,
-   "trial": true,
-   "branch": "claude/outline-readers-s880",
-   "slugs": "madera"
+   "path": "kb/course_outcomes/vcccd_moorpark/read_52129237815_p1of1.json",
+   "at": "2026-12-27T16:22:16Z",
+   "wanted": null,
+   "slice": 853,
+   "trial": false,
+   "branch": "claude/slo-vcccd-s880",
+   "slugs": "moorpark"
   },
   {
-   "path": "kb/course_outcomes/trial_52119113535/read.json",
-   "at": "2026-12-27T14:02:18Z",
-   "wanted": 459,
-   "slice": 12,
-   "trial": true,
-   "branch": "claude/slo-madera-s880",
-   "slugs": "madera"
+   "path": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json",
+   "at": "2026-12-27T17:08:11Z",
+   "wanted": null,
+   "slice": 640,
+   "trial": false,
+   "branch": "claude/slo-vcccd-s880",
+   "slugs": "oxnard"
   },
   {
    "path": "kb/course_outcomes/vcccd_ventura/read_52112888985_p1of1.json",
@@ -108,6 +90,15 @@
    "slice": 801,
    "trial": false,
    "branch": "claude/slo-elumen-yuba-s880",
+   "slugs": "yuba"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json",
+   "at": "2026-12-27T15:05:34Z",
+   "wanted": 805,
+   "slice": 801,
+   "trial": false,
+   "branch": "claude/slo-yuba-canyons-s880",
    "slugs": "yuba"
   }
  ],

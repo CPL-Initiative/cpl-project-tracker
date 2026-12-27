@@ -73,6 +73,7 @@ withhold kb/reference/courses_rulings_2026-12-26_folds.csv
 withhold kb/reference/courses_rulings_2026-12-26_subjects.csv
 withhold kb/reference/courses_rulings_2026-12-27_cross_listed.csv
 withhold kb/reference/courses_rulings_2026-12-27_subjects.csv
+withhold kb/reference/courses_rulings_saved_live_2026-12-27.csv
 withhold kb/reference/top500_union_567_known_2026-12-10.json
 withhold kb/reference/top500_union_567_full_2026-12-11.json
 withhold kb/reference/college_collection_paths.json

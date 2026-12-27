@@ -28,7 +28,7 @@ kinds = {}
 for cid, field, name, kind in subjects:
     kinds.setdefault(kind, []).append((cid, field, name))
 check("(1) the committed files say what the two ruling files say", F.main(["--check"], G.files) == 0)
-check("(2) 754 rows, as declared, each key once", len(ROWS) == 754 and len({r[:2] for r in ROWS}) == 754 and "-- declared-rows: public.kb_curation 754\n" in SQL, len(ROWS))
+check("(2) 499 rows, as declared, each key once", len(ROWS) == 499 and len({r[:2] for r in ROWS}) == 499 and "-- declared-rows: public.kb_curation 499\n" in SQL, len(ROWS))
 check("(3) 8 full, 88 single and 657 bulk", {k: len(v) for k, v in kinds.items()} == {"full": 8, "single": 88, "bulk": 657}, {k: len(v) for k, v in kinds.items()})
 check("(3) a full and a single ruling write the common subject itself; a bulk one writes the part-credit field",
       {r[1] for k in ("full", "single") for r in kinds[k]} == {"discipline"} and {r[1] for r in kinds["bulk"]} == {"discipline_bulk_confirm"})
@@ -49,9 +49,35 @@ check("(9) one cohort, INSERT only, and the undo takes that cohort alone", {r[3]
       and not re.search(r"^\s*(update|delete|truncate|drop|alter)\b", SQL, re.I | re.M) and ("reviewer_email in ('%s')" % G.COHORT) in BACK)
 check("(10) the header says the merge applies nothing, here and in the first file", all("-- Merging this file applies nothing" in F.read(o + ".sql") for o in (G.OUT, F.OUT)))
 codes = json.loads(F.read("kb/discipline_canonical_subj4.json"))["disciplines"]
-for out, rows, want in ((F.OUT, F.subject_rows(), 21), (G.OUT, subjects, 88)):
+for out, rows, want in ((F.OUT, F.subject_rows(), 16), (G.OUT, subjects, 52)):
     left = json.loads(F.read(out + "_receipt.json"))["remint_inputs"]["singles_under_another_code"]
     check("(11) the receipt lists the %d single rulings whose number changes at the next re-mint" % want,
           len(left) == want and all(e["to_code"] == codes[e["to_subject"]]["canonical_subj4"] and not e["mid"].startswith(e["to_code"] + " ") for e in left), len(left))
+saved, receipt = F.saved_live(), json.loads(F.read(G.OUT + "_receipt.json"))
+left = receipt["left_out"]
+check("(12) no row repeats a key a person has saved since, and none moves a course the person has since confirmed where it is",
+      not [r for r in ROWS if (r[0], r[1]) in saved or (r[1] == "discipline" and saved.get((r[0], "discipline_bulk_confirm"), r[2]) != r[2])])
+check("(12) every ruling is accounted for: 499 to write, 221 already saved, 34 held for a person",
+      (len(ROWS), left["already_saved_by_a_person"], len(left["held_for_a_person"]), receipt["rulings"]) == (499, 221, 34, 754) and 499 + 221 + 34 == 754)
+check("(12) the two saved under another subject are named, and neither is written", [e["course"] for e in left["saved_under_another_subject"]] == ["BUSI M1434", "BUSI M1365"]
+      and not {"BUSI M1434", "BUSI M1365"} & {r[0] for r in ROWS}, left["saved_under_another_subject"])
+# The 40 courses that move to the common subject first ruled for each (kb/_file_courses_moves_dec27.py).
+import _file_courses_moves_dec27 as M  # noqa: E402
+new, changed = M.moves()
+made = M.files()
+sql, back, rec = made[M.OUT + ".sql"], made[M.OUT + "_rollback.sql"], json.loads(made[M.OUT + "_receipt.json"])
+check("(M1) the three committed files are what the receipts say", F.main(["--check"], M.files) == 0)
+check("(M2) 39 new rows and 1 changed, the count the header declares", (len(new), len(changed), sql.splitlines()[0]) == (39, 1, "-- declared-rows: public.kb_curation 40"))
+check("(M3) every course held for a person is moved, and none of the 40 is in either file of rulings",
+      not {m[0] for m in new + changed} & {l.split("'")[1] for o in (F.OUT, "kb/migrations/2026-12-27_s880_courses_rulings")
+                                          for l in F.read(o + ".sql").splitlines() if l.startswith("  ('") and "', 'discipline', " in l})
+check("(M4) BUSI M1365, saved on its own, stays", M.STAYS not in sql.split("insert into")[1] and M.STAYS in rec["stays"])
+check("(M5) a new row is written only while the group confirm still names the subject it did", "k.field = 'discipline_bulk_confirm' and k.value = m.confirmed_as" in sql and "on conflict do nothing" in sql)
+check("(M6) the changed row is changed only while it is the row that was read, and its value before is on the receipt",
+      "and value = 'Business'" in sql and "reviewed_at = '2026-12-27 13:37:57.179+00'" in sql and rec["before_values"][0]["value"] == "Business")
+check("(M7) the undo takes out this cohort's 39 rows only and gives the changed row its subject back",
+      "reviewer_email = 'cc-subjects-s880b@bot'" in back and "course_id <> 'BUSI M1434'" in back and "set value = 'Business'" in back)
+ADDRESS = __import__("re").compile(r"[A-Za-z0-9._-]+@(?!bot\b)[A-Za-z0-9-]+[.][A-Za-z]")
+check("(M8) no address of a person in any of the three files, and the check sees one", not [t for t in made.values() if ADDRESS.search(t)] and bool(ADDRESS.search("a row by some.one@college.edu")))
 print("%d/%d passed" % (n - bad, n))
 sys.exit(1 if bad else 0)

@@ -1,0 +1,510 @@
+course_id,field,value
+ANTH M1002,discipline_bulk_confirm,Anthropology
+ANTH M1003,discipline_bulk_confirm,Anthropology
+ANTH M1005,discipline_bulk_confirm,Anthropology
+ANTH M1015,discipline_bulk_confirm,Anthropology
+ANTH M1016,discipline_bulk_confirm,Anthropology
+ANTH M1032,discipline_bulk_confirm,Anthropology
+ANTH M1065,discipline_bulk_confirm,Anthropology
+ANTH M1066,discipline_bulk_confirm,Anthropology
+ANTH M1078,discipline_bulk_confirm,Anthropology
+ANTH M1079,discipline_bulk_confirm,Anthropology
+ANTH M1080,discipline_bulk_confirm,Anthropology
+ANTH M1081,discipline,Anthropology
+ANTH M1081,discipline_bulk_confirm,Anthropology
+ANTH M1085,discipline_bulk_confirm,Anthropology
+ANTH M1086,discipline_bulk_confirm,Anthropology
+ANTH M1088,discipline_bulk_confirm,Anthropology
+ANTH M1089,discipline_bulk_confirm,Anthropology
+ANTH M1096,discipline_bulk_confirm,Anthropology
+ANTH M1098,discipline_bulk_confirm,Anthropology
+ANTH M1106,discipline_bulk_confirm,Anthropology
+ANTH M1110,discipline_bulk_confirm,Anthropology
+ANTH M1113,discipline_bulk_confirm,Anthropology
+ANTH M1115,discipline_bulk_confirm,Anthropology
+ANTH M1124,discipline_bulk_confirm,Anthropology
+ANTH M1126,discipline_bulk_confirm,Anthropology
+ANTH M1128,discipline_bulk_confirm,Anthropology
+ANTH M1129,discipline_bulk_confirm,Anthropology
+ANTH M1132,discipline_bulk_confirm,Anthropology
+BUSI M1009,discipline_bulk_confirm,Business
+BUSI M1012,discipline_bulk_confirm,Business
+BUSI M1035,discipline_bulk_confirm,Business
+BUSI M1054,discipline_bulk_confirm,Business
+BUSI M1076,discipline_bulk_confirm,Business
+BUSI M1090,discipline_bulk_confirm,Business
+BUSI M1092,discipline_bulk_confirm,Business
+BUSI M1093,discipline_bulk_confirm,Business
+BUSI M1095,discipline_bulk_confirm,Business
+BUSI M1096,discipline_bulk_confirm,Business
+BUSI M1097,discipline_bulk_confirm,Business
+BUSI M1100,discipline_bulk_confirm,Business
+BUSI M1103,discipline_bulk_confirm,Business
+BUSI M1106,discipline_bulk_confirm,Business
+BUSI M1117,discipline_bulk_confirm,Business
+BUSI M1119,discipline_bulk_confirm,Business
+BUSI M1122,discipline_bulk_confirm,Business
+BUSI M1124,discipline_bulk_confirm,Business
+BUSI M1127,discipline_bulk_confirm,Business
+BUSI M1137,discipline_bulk_confirm,Business
+BUSI M1151,discipline_bulk_confirm,Business
+BUSI M1156,discipline_bulk_confirm,Business
+BUSI M1160,discipline_bulk_confirm,Business
+BUSI M1165,discipline_bulk_confirm,Business
+BUSI M1172,discipline_bulk_confirm,Business
+BUSI M1179,discipline_bulk_confirm,Business
+BUSI M1182,discipline_bulk_confirm,Business
+BUSI M1184,discipline_bulk_confirm,Business
+BUSI M1187,discipline_bulk_confirm,Business
+BUSI M1188,discipline_bulk_confirm,Business
+BUSI M1193,discipline_bulk_confirm,Business
+BUSI M1198,discipline_bulk_confirm,Business
+BUSI M1200,discipline_bulk_confirm,Business
+BUSI M1202,discipline_bulk_confirm,Business
+BUSI M1212,discipline_bulk_confirm,Business
+BUSI M1214,discipline_bulk_confirm,Business
+BUSI M1222,discipline_bulk_confirm,Business
+BUSI M1224,discipline_bulk_confirm,Business
+BUSI M1240,discipline_bulk_confirm,Business
+BUSI M1241,discipline_bulk_confirm,Business
+BUSI M1243,discipline_bulk_confirm,Business
+BUSI M1250,discipline_bulk_confirm,Business
+BUSI M1252,discipline_bulk_confirm,Business
+BUSI M1254,discipline_bulk_confirm,Business
+BUSI M1261,discipline_bulk_confirm,Business
+BUSI M1269,discipline_bulk_confirm,Business
+BUSI M1273,discipline_bulk_confirm,Business
+BUSI M1278,discipline_bulk_confirm,Business
+BUSI M1283,discipline,Business
+BUSI M1283,discipline_bulk_confirm,Business
+BUSI M1291,discipline_bulk_confirm,Business
+BUSI M1295,discipline_bulk_confirm,Business
+BUSI M1304,discipline_bulk_confirm,Business
+BUSI M1312,discipline_bulk_confirm,Business
+BUSI M1315,discipline_bulk_confirm,Business
+BUSI M1317,discipline_bulk_confirm,Business
+BUSI M1324,discipline_bulk_confirm,Business
+BUSI M1325,discipline_bulk_confirm,Business
+BUSI M1335,discipline_bulk_confirm,Business
+BUSI M1336,discipline_bulk_confirm,Business
+BUSI M1338,discipline_bulk_confirm,Business
+BUSI M1339,discipline_bulk_confirm,Business
+BUSI M1341,discipline_bulk_confirm,Business
+BUSI M1351,discipline_bulk_confirm,Business
+BUSI M1355,discipline_bulk_confirm,Business
+BUSI M1364,discipline_bulk_confirm,Business
+BUSI M1365,discipline,Interdisciplinary Studies
+BUSI M1380,discipline_bulk_confirm,Business
+BUSI M1381,discipline_bulk_confirm,Business
+BUSI M1390,discipline_bulk_confirm,Business
+BUSI M1392,discipline_bulk_confirm,Business
+BUSI M1396,discipline,Business
+BUSI M1396,discipline_bulk_confirm,Business
+BUSI M1400,discipline_bulk_confirm,Business
+BUSI M1407,discipline_bulk_confirm,Business
+BUSI M1410,discipline_bulk_confirm,Business
+BUSI M1418,discipline,Business
+BUSI M1418,discipline_bulk_confirm,Business
+BUSI M1423,discipline_bulk_confirm,Business
+BUSI M1424,discipline_bulk_confirm,Business
+BUSI M1434,discipline,Business
+BUSI M1434,discipline_bulk_confirm,Business
+BUSI M1436,discipline_bulk_confirm,Business
+BUSI M1438,discipline_bulk_confirm,Business
+BUSI M1439,discipline_bulk_confirm,Business
+BUSI M1441,discipline_bulk_confirm,Business
+BUSI M1442,discipline_bulk_confirm,Business
+BUSI M1453,discipline_bulk_confirm,Business
+BUSI M1455,discipline_bulk_confirm,Business
+BUSI M1463,discipline_bulk_confirm,Business
+BUSI M1468,discipline_bulk_confirm,Business
+BUSI M1502,discipline_bulk_confirm,Business
+BUSI M1507,discipline_bulk_confirm,Business
+BUSI M1511,discipline_bulk_confirm,Business
+BUSI M1515,discipline_bulk_confirm,Business
+BUSI M1517,discipline_bulk_confirm,Business
+BUSI M1522,discipline_bulk_confirm,Business
+BUSI M9001,discipline_bulk_confirm,Business
+BUSI M9008,discipline_bulk_confirm,Business
+BUSI M9011,discipline_bulk_confirm,Business
+BUSI M9014,discipline_bulk_confirm,Business
+BUSI M9017,discipline_bulk_confirm,Business
+BUSI M9020,discipline_bulk_confirm,Business
+BUSI M9022,discipline_bulk_confirm,Business
+BUSI M9024,discipline_bulk_confirm,Business
+BUSI M9025,discipline_bulk_confirm,Business
+BUSI M9028,discipline_bulk_confirm,Business
+BUSI M9034,discipline_bulk_confirm,Business
+BUSI M9035,discipline_bulk_confirm,Business
+BUSI M9037,discipline_bulk_confirm,Business
+BUSI M9046,discipline_bulk_confirm,Business
+BUSI M9047,discipline_bulk_confirm,Business
+BUSI M9048,discipline_bulk_confirm,Business
+BUSI M9049,discipline_bulk_confirm,Business
+BUSI M9050,discipline_bulk_confirm,Business
+BUSI M9051,discipline_bulk_confirm,Business
+BUSI M9052,discipline_bulk_confirm,Business
+BUSI M9053,discipline_bulk_confirm,Business
+BUSI M9062,discipline_bulk_confirm,Business
+BUSI M9064,discipline_bulk_confirm,Business
+BUSI M9065,discipline_bulk_confirm,Business
+BUSI M9066,discipline_bulk_confirm,Business
+BUSI M9072,discipline_bulk_confirm,Business
+BUSI M9073,discipline_bulk_confirm,Business
+BUSI M9074,discipline_bulk_confirm,Business
+BUSI M9075,discipline_bulk_confirm,Business
+BUSI M9076,discipline_bulk_confirm,Business
+BUSI M9077,discipline_bulk_confirm,Business
+BUSI M9081,discipline_bulk_confirm,Business
+BUSI M9084,discipline_bulk_confirm,Business
+BUSI M9085,discipline_bulk_confirm,Business
+BUSI M9086,discipline_bulk_confirm,Business
+BUSI M9091,discipline_bulk_confirm,Business
+BUSI M9092,discipline_bulk_confirm,Business
+BUSI M9094,discipline_bulk_confirm,Business
+BUSI M9095,discipline_bulk_confirm,Business
+BUSI M9099,discipline_bulk_confirm,Business
+BUSI M9100,discipline_bulk_confirm,Business
+BUSI M9102,discipline_bulk_confirm,Business
+BUSI M9105,discipline_bulk_confirm,Business
+BUSI M9106,discipline_bulk_confirm,Business
+BUSI M9107,discipline_bulk_confirm,Business
+BUSI M9108,discipline_bulk_confirm,Business
+BUSI M9109,discipline_bulk_confirm,Business
+BUSI M9110,discipline_bulk_confirm,Business
+BUSI M9111,discipline_bulk_confirm,Business
+BUSI M9113,discipline_bulk_confirm,Business
+BUSI M9117,discipline_bulk_confirm,Business
+BUSI M9118,discipline_bulk_confirm,Business
+BUSI M9120,discipline_bulk_confirm,Business
+BUSI M9123,discipline_bulk_confirm,Business
+BUSI M9124,discipline_bulk_confirm,Business
+BUSI M9135,discipline_bulk_confirm,Business
+BUSI M9136,discipline_bulk_confirm,Business
+BUSI M9138,discipline_bulk_confirm,Business
+BUSI M9143,discipline_bulk_confirm,Business
+BUSI M9145,discipline_bulk_confirm,Business
+BUSI M9146,discipline_bulk_confirm,Business
+BUSI M9152,discipline_bulk_confirm,Business
+BUSI M9156,discipline_bulk_confirm,Business
+BUSI M9157,discipline_bulk_confirm,Business
+BUSI M9160,discipline_bulk_confirm,Business
+BUSI M9163,discipline_bulk_confirm,Business
+BUSI M9164,discipline_bulk_confirm,Business
+BUSI M9165,discipline_bulk_confirm,Business
+BUSI M9166,discipline_bulk_confirm,Business
+BUSI M9167,discipline_bulk_confirm,Business
+BUSI M9168,discipline_bulk_confirm,Business
+BUSI M9172,discipline_bulk_confirm,Business
+BUSI M9176,discipline_bulk_confirm,Business
+CRIM M1012,discipline_bulk_confirm,Administration of Justice
+CRIM M1029,discipline_bulk_confirm,Administration of Justice
+CRIM M1031,discipline_bulk_confirm,Administration of Justice
+CRIM M1036,discipline_bulk_confirm,Administration of Justice
+CRIM M1041,discipline_bulk_confirm,Administration of Justice
+CRIM M1044,discipline_bulk_confirm,Administration of Justice
+CRIM M1063,discipline_bulk_confirm,Administration of Justice
+CRIM M1064,discipline_bulk_confirm,Administration of Justice
+CRIM M1065,discipline_bulk_confirm,Administration of Justice
+CRIM M1067,discipline_bulk_confirm,Administration of Justice
+CRIM M1068,discipline_bulk_confirm,Administration of Justice
+CRIM M1077,discipline_bulk_confirm,Administration of Justice
+CRIM M1099,discipline_bulk_confirm,Administration of Justice
+CRIM M1104,discipline_bulk_confirm,Administration of Justice
+CRIM M1105,discipline_bulk_confirm,Administration of Justice
+CRIM M1121,discipline_bulk_confirm,Administration of Justice
+CRIM M1123,discipline_bulk_confirm,Administration of Justice
+CRIM M1128,discipline_bulk_confirm,Administration of Justice
+CRIM M1131,discipline_bulk_confirm,Administration of Justice
+CRIM M1159,discipline_bulk_confirm,Administration of Justice
+CRIM M1164,discipline_bulk_confirm,Administration of Justice
+CRIM M1182,discipline_bulk_confirm,Administration of Justice
+CRIM M1189,discipline_bulk_confirm,Administration of Justice
+CRIM M1205,discipline_bulk_confirm,Administration of Justice
+CRIM M1214,discipline_bulk_confirm,Administration of Justice
+CRIM M1221,discipline_bulk_confirm,Administration of Justice
+CRIM M1225,discipline_bulk_confirm,Administration of Justice
+CRIM M1242,discipline_bulk_confirm,Administration of Justice
+CRIM M1246,discipline_bulk_confirm,Administration of Justice
+CRIM M1259,discipline,Administration of Justice
+CRIM M1259,discipline_bulk_confirm,Administration of Justice
+CRIM M1270,discipline_bulk_confirm,Administration of Justice
+CRIM M1276,discipline_bulk_confirm,Administration of Justice
+CRIM M1277,discipline_bulk_confirm,Administration of Justice
+CRIM M1281,discipline_bulk_confirm,Administration of Justice
+CRIM M1285,discipline_bulk_confirm,Administration of Justice
+CRIM M1312,discipline_bulk_confirm,Administration of Justice
+CRIM M1314,discipline_bulk_confirm,Administration of Justice
+CRIM M1330,discipline_bulk_confirm,Administration of Justice
+CRIM M1351,discipline_bulk_confirm,Administration of Justice
+CRIM M1367,discipline_bulk_confirm,Administration of Justice
+CRIM M1376,discipline_bulk_confirm,Administration of Justice
+CRIM M9005,discipline_bulk_confirm,Administration of Justice
+ENGL M1022,discipline_bulk_confirm,English
+ENGL M1031,discipline_bulk_confirm,English
+ENGL M1038,discipline_bulk_confirm,English
+ENGL M1049,discipline_bulk_confirm,English
+ENGL M1058,discipline_bulk_confirm,English
+ENGL M1061,discipline_bulk_confirm,English
+ENGL M1064,discipline_bulk_confirm,English
+ENGL M1066,discipline_bulk_confirm,English
+ENGL M1069,discipline_bulk_confirm,English
+ENGL M1071,discipline_bulk_confirm,English
+ENGL M1081,discipline_bulk_confirm,English
+ENGL M1086,discipline_bulk_confirm,English
+ENGL M1088,discipline_bulk_confirm,English
+ENGL M1089,discipline_bulk_confirm,English
+ENGL M1094,discipline_bulk_confirm,English
+ENGL M1096,discipline_bulk_confirm,English
+ENGL M1100,discipline_bulk_confirm,English
+ENGL M1101,discipline_bulk_confirm,English
+ENGL M1105,discipline_bulk_confirm,English
+ENGL M1120,discipline_bulk_confirm,English
+ENGL M1129,discipline_bulk_confirm,English
+ENGL M1130,discipline_bulk_confirm,English
+ENGL M1132,discipline_bulk_confirm,English
+ENGL M1139,discipline_bulk_confirm,English
+ENGL M1146,discipline_bulk_confirm,English
+ENGL M1148,discipline_bulk_confirm,English
+ENGL M1151,discipline_bulk_confirm,English
+ENGL M1156,discipline_bulk_confirm,English
+ENGL M1161,discipline_bulk_confirm,English
+ENGL M1173,discipline_bulk_confirm,English
+ENGL M1175,discipline_bulk_confirm,English
+ENGL M1176,discipline_bulk_confirm,English
+ENGL M1184,discipline_bulk_confirm,English
+ENGL M1205,discipline_bulk_confirm,English
+ENGL M1208,discipline_bulk_confirm,English
+ENGL M1209,discipline_bulk_confirm,English
+ENGL M1214,discipline_bulk_confirm,English
+ENGL M1218,discipline_bulk_confirm,English
+ENGL M1223,discipline_bulk_confirm,English
+ENGL M1266,discipline,English
+ENGL M1266,discipline_bulk_confirm,English
+ENGL M1274,discipline_bulk_confirm,English
+ENGL M1284,discipline_bulk_confirm,English
+ENGL M1286,discipline_bulk_confirm,English
+ENGL M1292,discipline_bulk_confirm,English
+ENGL M1305,discipline_bulk_confirm,English
+ENGL M1325,discipline_bulk_confirm,English
+ENGL M1336,discipline_bulk_confirm,English
+ENGL M1338,discipline,English
+ENGL M1338,discipline_bulk_confirm,English
+ENGL M1364,discipline_bulk_confirm,English
+ENGL M1370,discipline_bulk_confirm,English
+ENGL M1374,discipline_bulk_confirm,English
+ENGL M1381,discipline_bulk_confirm,English
+ENGL M1385,discipline_bulk_confirm,English
+ENGL M1386,discipline_bulk_confirm,English
+ENGL M1387,discipline_bulk_confirm,English
+ENGL M1396,discipline_bulk_confirm,English
+ENGL M1406,discipline_bulk_confirm,English
+ENGL M1410,discipline_bulk_confirm,English
+ENGL M1414,discipline_bulk_confirm,English
+ENGL M1422,discipline_bulk_confirm,English
+ENGL M1439,discipline_bulk_confirm,English
+ENGL M1443,discipline_bulk_confirm,English
+ENGL M9008,discipline_bulk_confirm,English
+ENGL M9010,discipline_bulk_confirm,English
+ENGL M9014,discipline_bulk_confirm,English
+ENGL M9020,discipline_bulk_confirm,English
+ENGL M9030,discipline_bulk_confirm,English
+ENGL M9031,discipline_bulk_confirm,English
+ENGL M9034,discipline_bulk_confirm,English
+ENGL M9037,discipline_bulk_confirm,English
+ENGL M9039,discipline_bulk_confirm,English
+ENGL M9040,discipline_bulk_confirm,English
+ENGL M9042,discipline_bulk_confirm,English
+ENGL M9052,discipline_bulk_confirm,English
+ENGL M9058,discipline_bulk_confirm,English
+ENVS M1053,discipline_bulk_confirm,Environmental Technologies
+ENVS M1056,discipline_bulk_confirm,Environmental Technologies
+ENVS M1057,discipline_bulk_confirm,Environmental Technologies
+ENVS M1058,discipline_bulk_confirm,Environmental Technologies
+ENVS M1059,discipline_bulk_confirm,Environmental Technologies
+ENVS M1063,discipline_bulk_confirm,Environmental Technologies
+ENVS M1064,discipline,Environmental Technologies
+ENVS M1064,discipline_bulk_confirm,Environmental Technologies
+ENVS M1084,discipline_bulk_confirm,Environmental Technologies
+ENVS M1088,discipline_bulk_confirm,Environmental Technologies
+ENVS M1089,discipline_bulk_confirm,Environmental Technologies
+ENVS M1091,discipline_bulk_confirm,Environmental Technologies
+ENVS M1094,discipline_bulk_confirm,Environmental Technologies
+ENVS M1097,discipline_bulk_confirm,Environmental Technologies
+ENVS M1098,discipline_bulk_confirm,Environmental Technologies
+ENVS M1099,discipline_bulk_confirm,Environmental Technologies
+ENVS M1100,discipline_bulk_confirm,Environmental Technologies
+ENVS M1101,discipline_bulk_confirm,Environmental Technologies
+ENVS M1106,discipline_bulk_confirm,Environmental Technologies
+ENVS M1108,discipline_bulk_confirm,Environmental Technologies
+ETHN M1002,discipline_bulk_confirm,Chicano Studies
+ETHN M1003,discipline_bulk_confirm,Chicano Studies
+ETHN M1004,discipline_bulk_confirm,Chicano Studies
+ETHN M1009,discipline_bulk_confirm,Chicano Studies
+ETHN M1010,discipline_bulk_confirm,Chicano Studies
+ETHN M1011,discipline_bulk_confirm,Chicano Studies
+ETHN M1012,discipline_bulk_confirm,Chicano Studies
+ETHN M1013,discipline_bulk_confirm,Chicano Studies
+ETHN M1017,discipline_bulk_confirm,Chicano Studies
+ETHN M1019,discipline_bulk_confirm,Chicano Studies
+ETHN M1020,discipline_bulk_confirm,Chicano Studies
+ETHN M1022,discipline_bulk_confirm,Chicano Studies
+ETHN M1025,discipline_bulk_confirm,Chicano Studies
+ETHN M1026,discipline_bulk_confirm,Chicano Studies
+ETHN M1027,discipline_bulk_confirm,Chicano Studies
+ETHN M1028,discipline,Chicano Studies
+ETHN M1028,discipline_bulk_confirm,Chicano Studies
+ETHN M1032,discipline_bulk_confirm,Chicano Studies
+ETHN M1033,discipline_bulk_confirm,Chicano Studies
+ETHN M1034,discipline_bulk_confirm,Chicano Studies
+ETHN M1035,discipline_bulk_confirm,Chicano Studies
+ETHN M1036,discipline_bulk_confirm,Chicano Studies
+ETHN M1037,discipline_bulk_confirm,Chicano Studies
+ETHN M1069,discipline_bulk_confirm,Chicano Studies
+ETHN M1070,discipline_bulk_confirm,Chicano Studies
+ETHN M1071,discipline_bulk_confirm,Chicano Studies
+FTVE M1001,discipline_bulk_confirm,Film and Media Studies
+FTVE M1004,discipline_bulk_confirm,Film and Media Studies
+FTVE M1005,discipline_bulk_confirm,Film and Media Studies
+FTVE M1010,discipline_bulk_confirm,Film and Media Studies
+FTVE M1011,discipline_bulk_confirm,Film and Media Studies
+FTVE M1013,discipline,Film and Media Studies
+FTVE M1013,discipline_bulk_confirm,Film and Media Studies
+FTVE M1015,discipline_bulk_confirm,Film and Media Studies
+FTVE M1017,discipline_bulk_confirm,Film and Media Studies
+FTVE M1018,discipline_bulk_confirm,Film and Media Studies
+FTVE M1019,discipline_bulk_confirm,Film and Media Studies
+FTVE M1022,discipline_bulk_confirm,Film and Media Studies
+FTVE M1024,discipline_bulk_confirm,Film and Media Studies
+FTVE M1025,discipline_bulk_confirm,Film and Media Studies
+FTVE M1046,discipline_bulk_confirm,Film and Media Studies
+FTVE M1050,discipline_bulk_confirm,Film and Media Studies
+FTVE M1052,discipline_bulk_confirm,Film and Media Studies
+FTVE M1054,discipline_bulk_confirm,Film and Media Studies
+FTVE M1056,discipline_bulk_confirm,Film and Media Studies
+FTVE M1057,discipline_bulk_confirm,Film and Media Studies
+FTVE M1060,discipline_bulk_confirm,Film and Media Studies
+FTVE M1064,discipline_bulk_confirm,Film and Media Studies
+FTVE M1068,discipline,Film and Media Studies
+FTVE M1068,discipline_bulk_confirm,Film and Media Studies
+FTVE M1074,discipline,Film and Media Studies
+FTVE M1074,discipline_bulk_confirm,Film and Media Studies
+FTVE M1081,discipline_bulk_confirm,Film and Media Studies
+FTVE M1092,discipline_bulk_confirm,Film and Media Studies
+FTVE M1094,discipline_bulk_confirm,Film and Media Studies
+FTVE M1096,discipline_bulk_confirm,Film and Media Studies
+FTVE M1099,discipline_bulk_confirm,Film and Media Studies
+FTVE M1103,discipline_bulk_confirm,Film and Media Studies
+FTVE M1123,discipline_bulk_confirm,Film and Media Studies
+FTVE M1124,discipline_bulk_confirm,Film and Media Studies
+FTVE M1126,discipline_bulk_confirm,Film and Media Studies
+FTVE M1128,discipline_bulk_confirm,Film and Media Studies
+FTVE M1129,discipline_bulk_confirm,Film and Media Studies
+FTVE M1130,discipline_bulk_confirm,Film and Media Studies
+FTVE M1131,discipline_bulk_confirm,Film and Media Studies
+FTVE M1132,discipline_bulk_confirm,Film and Media Studies
+FTVE M1133,discipline_bulk_confirm,Film and Media Studies
+FTVE M1138,discipline_bulk_confirm,Film and Media Studies
+FTVE M1139,discipline_bulk_confirm,Film and Media Studies
+FTVE M1140,discipline_bulk_confirm,Film and Media Studies
+FTVE M1141,discipline_bulk_confirm,Film and Media Studies
+FTVE M1143,discipline_bulk_confirm,Film and Media Studies
+FTVE M1144,discipline_bulk_confirm,Film and Media Studies
+FTVE M1145,discipline_bulk_confirm,Film and Media Studies
+FTVE M1146,discipline_bulk_confirm,Film and Media Studies
+FTVE M1147,discipline_bulk_confirm,Film and Media Studies
+FTVE M1148,discipline_bulk_confirm,Film and Media Studies
+FTVE M1150,discipline_bulk_confirm,Film and Media Studies
+FTVE M1151,discipline_bulk_confirm,Film and Media Studies
+FTVE M1302,discipline_bulk_confirm,Film and Media Studies
+FTVE M1361,discipline_bulk_confirm,Film and Media Studies
+FTVE M1453,discipline_bulk_confirm,Film and Media Studies
+FTVE M1581,discipline_bulk_confirm,Film and Media Studies
+GEOG M1013,discipline_bulk_confirm,Geography
+GEOG M1027,discipline_bulk_confirm,Geography
+GEOG M1028,discipline_bulk_confirm,Geography
+GEOG M1031,discipline_bulk_confirm,Geography
+GEOG M1036,discipline_bulk_confirm,Geography
+GEOG M1042,discipline_bulk_confirm,Geography
+GEOG M1047,discipline_bulk_confirm,Geography
+GEOG M1053,discipline_bulk_confirm,Geography
+GEOG M1061,discipline_bulk_confirm,Geography
+GEOG M1068,discipline_bulk_confirm,Geography
+GEOG M1088,discipline_bulk_confirm,Geography
+GEOG M1090,discipline,Geography
+GEOG M1090,discipline_bulk_confirm,Geography
+GEOG M1091,discipline_bulk_confirm,Geography
+GEOG M1092,discipline_bulk_confirm,Geography
+GEOG M1093,discipline_bulk_confirm,Geography
+GEOG M1103,discipline_bulk_confirm,Geography
+GEOG M1104,discipline_bulk_confirm,Geography
+GEOG M1613,discipline_bulk_confirm,Geography
+GEOG M9006,discipline_bulk_confirm,Geography
+GEOG M9011,discipline_bulk_confirm,Geography
+GEOG M9012,discipline_bulk_confirm,Geography
+HIST M1015,discipline_bulk_confirm,History
+HIST M1029,discipline_bulk_confirm,History
+HIST M1031,discipline_bulk_confirm,History
+HIST M1032,discipline_bulk_confirm,History
+HIST M1041,discipline_bulk_confirm,History
+HIST M1042,discipline,History
+HIST M1042,discipline_bulk_confirm,History
+HIST M1044,discipline_bulk_confirm,History
+HIST M1054,discipline_bulk_confirm,History
+HIST M1055,discipline_bulk_confirm,History
+HIST M1058,discipline_bulk_confirm,History
+HIST M1059,discipline_bulk_confirm,History
+HIST M1061,discipline_bulk_confirm,History
+HIST M1066,discipline_bulk_confirm,History
+HIST M1069,discipline_bulk_confirm,History
+HIST M1078,discipline_bulk_confirm,History
+HIST M1083,discipline_bulk_confirm,History
+HIST M1085,discipline,History
+HIST M1085,discipline_bulk_confirm,History
+HIST M1086,discipline_bulk_confirm,History
+HIST M1087,discipline_bulk_confirm,History
+HIST M1089,discipline_bulk_confirm,History
+HIST M1090,discipline_bulk_confirm,History
+HIST M1091,discipline_bulk_confirm,History
+HIST M1092,discipline_bulk_confirm,History
+HIST M1098,discipline,History
+HIST M1098,discipline_bulk_confirm,History
+HIST M1099,discipline_bulk_confirm,History
+HIST M1100,discipline_bulk_confirm,History
+HIST M1101,discipline_bulk_confirm,History
+HIST M1105,discipline_bulk_confirm,History
+HIST M1115,discipline_bulk_confirm,History
+HIST M1122,discipline_bulk_confirm,History
+HIST M1135,discipline_bulk_confirm,History
+HIST M1157,discipline_bulk_confirm,History
+HIST M1163,discipline_bulk_confirm,History
+HIST M1177,discipline_bulk_confirm,History
+HIST M1178,discipline_bulk_confirm,History
+HIST M1181,discipline_bulk_confirm,History
+HIST M1190,discipline_bulk_confirm,History
+HIST M1194,discipline_bulk_confirm,History
+HIST M1195,discipline_bulk_confirm,History
+HIST M1215,discipline_bulk_confirm,History
+HIST M1221,discipline_bulk_confirm,History
+HIST M1223,discipline_bulk_confirm,History
+HIST M1230,discipline_bulk_confirm,History
+HIST M1235,discipline_bulk_confirm,History
+HIST M9003,discipline_bulk_confirm,History
+HIST M9004,discipline_bulk_confirm,History
+HIST M9050,discipline_bulk_confirm,History
+HTEC M1012,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1014,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1030,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1035,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1044,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1069,discipline,Health Care Ancillaries
+HTEC M1069,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1071,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1075,discipline,Health Care Ancillaries
+HTEC M1075,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1091,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1107,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1108,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M1110,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M9003,discipline_bulk_confirm,Health Care Ancillaries
+HTEC M9021,discipline_bulk_confirm,Health Care Ancillaries

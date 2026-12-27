@@ -5357,6 +5357,12 @@
     var words = !bagFor(state.tab).ready && state.words;
     boot(state.host, state.tab + (words ? "/" + words : jobTail()), { noted: state.noted, again: true });
   }
+  /* Every public page's header is drawn from these same numbers: scripts/build_public_band.js asks for them here and stops. A page has no module, so
+     nothing changes on one. */
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { RAYS: RAYS, LIGHT: LIGHT, lightOver: lightOver, SEAL: SEAL, sealed: sealed };
+    if (typeof window === "undefined") return;
+  }
   window.addEventListener("cpl-team-pass-unlocked", function () {
     if (state.host) bootAgain();
   });

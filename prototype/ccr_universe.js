@@ -3880,7 +3880,7 @@ window.__ccrUniverse = function(opts){
        * users can work more freely") and the other views stay one click away in
        * full screen ("will need links on full screen to navigate to the other
        * views"). Every control is a word. */
-      '<div class="u-top" id="u-top">'+
+      '<div class="u-top cpl-band" id="u-top">'+
         /* ── the 2026-09-05 row, second cut, in the style of Claude's own header
          * (Sam: "further simplify and complete SkyView header components by
          * incorporating features like your own header"): small ghosted icon

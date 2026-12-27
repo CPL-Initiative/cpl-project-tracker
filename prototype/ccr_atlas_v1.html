@@ -1119,11 +1119,25 @@ footer{border-top:1px solid var(--border);margin-top:32px;padding-top:16px;
   .tools{gap:8px}
   .tools input[type=search]{flex:1 1 100%}
 }
+/* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): the College Collections blue, its light and the seal
+   come from ../library/public_band.css, on the map's own top row and on the other views' masthead. The row keeps its height, its words and its chips.
+   Only what stands on the blue itself turns white: the title, the menu's dots and the window's icons. A chip and a menu keep their own ground and
+   colors, so the row hands them the body ink the band would have replaced. By day a pressed chip, seal blue on the blue, takes a white edge where the
+   chips stand in the row; from 1100px down they fold into their own sheet and keep the edge they had. The menu's dots stand nearest the light's
+   brightest corner, on an 18 percent shade of the band. */
+@media screen and (min-width:1181px){ .u-top.cpl-band .u-more>.u-ico:not(:hover){--shade:color-mix(in srgb,var(--band) 18%,transparent);background:var(--shade);box-shadow:0 0 6px 4px var(--shade)} }
+@media screen and (min-width:1101px){ body:not(.u-dark) .u-top.cpl-band :is(.u-modes,.u-seg,.btn[aria-pressed=true]){border-color:var(--on-band)} }
+@media screen{
+  :root .cpl-band.cpl-band:is(.u-top,.mast){color:var(--text-body)}
+  .cpl-band:is(.u-top,.mast) :is(.u-title,.brand,.tag),.u-top.cpl-band :is(.u-more,.u-wins)>.u-ico:not(:hover){color:var(--on-band)}
+  :root .u-top.cpl-band.cpl-band :is(.u-more-panel,.u-show-menu,.u-views-menu,.sug,.askbox) :is(a,button,summary,input,select):focus-visible{outline-color:var(--focus-ring)}
+}
 </style>
+<link rel="stylesheet" href="../library/public_band.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header class="mast"><div class="wrap">
+<header class="mast cpl-band"><div class="wrap">
   <span class="brand">SkyView <span class="tag" id="prov" tabindex="0"></span></span>
   <form class="msearch" id="msearch" role="search">
     <label for="gq" class="sr">Search courses, colleges and disciplines</label>

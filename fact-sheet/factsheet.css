@@ -129,17 +129,19 @@ body {
   font-variant-numeric: lining-nums;
 }
 
-/* A link is an underlined word at rest (WCAG 1.4.1, axe link-in-text-block).
-   Cobalt against the body ink is 1.25-1.35:1, so in a sentence or a list the
-   color alone could not mark it, and 21 links read as plain text. The underline
-   is the cue that is not color. Two kinds of link already carry another cue and
-   opt out below: the Contents list (a column of links and nothing else) and the
-   bold resource titles. A link added anywhere else gets the underline. */
+/* A link is a blue word with no underline at rest (Sam, 2026-12-27: "take off the
+   underlines on the links and just rely on the blue to indicate clickable"); the
+   underline returns under the pointer and at keyboard focus. Cobalt against the
+   body ink is 1.25-1.35:1, so in a sentence or a list the color alone could not
+   mark it, and 21 links read as plain text (WCAG 1.4.1, axe link-in-text-block):
+   weight 600 is the cue that is not color. A link that stands alone keeps its own
+   weight below: the Contents list, an email under a name, the bold resource titles.
+   Paper keeps the weight of the words around it. */
 a {
-  color: var(--cobalt);
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  color: var(--cobalt); font-weight: 600;
+  text-decoration: none; text-underline-offset: 3px;
 }
-a:hover { text-decoration-thickness: 2px; }
+a:hover, a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
 
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
 
@@ -227,11 +229,12 @@ main:focus { outline: none; }
    the `fs-withheld` class from the section and its Contents link. */
 .fs-withheld { display: none !important; }
 
-/* Controls are underlined words (Sam, 2026-10-09, a First Light rule: "Yes,
+/* Controls are words (Sam, 2026-10-09, a First Light rule: "Yes,
    make it a First Light rule", after "our buttons could be simpler and less
    obtrusive ... without boxes and just underlined text"). No border, no fill:
-   the underline is the cue that is not color and stays at rest, cobalt clears
-   4.5:1 in both themes, and 24px of height meets WCAG 2.2 target size (2.5.8).
+   cobalt clears 4.5:1 in both themes, weight 600 is the cue that is not color,
+   and 24px of height meets WCAG 2.2 target size (2.5.8). Since 2026-12-27 the
+   underline shows only under the pointer and at keyboard focus, as on a link.
    They stay <button>s, so a screen reader still names them as buttons.
    docs/kb-notes/reference-ui-design-system.md, "Controls". */
 .btn {
@@ -239,9 +242,9 @@ main:focus { outline: none; }
   border: 0; background: none; color: var(--cobalt);
   border-radius: 2px; padding: 2px 0; min-height: 24px;
   display: inline-flex; align-items: center; gap: 8px;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration: none; text-underline-offset: 3px;
 }
-.btn:hover { text-decoration-thickness: 2px; }
+.btn:hover, .btn:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
 /* `.btn` sets display:inline-flex, which outranks the UA sheet's
    [hidden]{display:none} — so a button shipped hidden (#btn-curate) would
    paint anyway. Declared here rather than in the JS-injected block so the
@@ -261,6 +264,10 @@ a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-
    ("Picture 2: CPL logo only") and the page's controls (Sam, S653b, 2026-11-14). */
 .masthead .mh-text { min-width: 240px; flex: 1; }
 .masthead h1 { margin: 4px 0 2px; font-size: 1.9rem; line-height: 1.15; color: var(--seal-blue-text); }
+/* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): on screen the masthead
+   stands on the College Collections blue, its light and the seal (../library/public_band.css), and its title takes the band's
+   white. On paper it keeps the ground above. */
+@media screen { .masthead.cpl-band h1 { color: inherit; } }
 
 /* ── Section + headings ────────────────────────────────────────────────── */
 main { padding: 8px 0 60px; }
@@ -457,7 +464,7 @@ figure figcaption { font-size: .85rem; color: var(--muted); padding: 8px 14px; b
 .person .pn { font-weight: 700; color: var(--ink); }
 .person .pr { font-size: .86rem; color: var(--muted); }
 .person .pe { font-size: .82rem; }
-.person .pe a { display: inline-flex; align-items: center; min-height: 24px; }
+.person .pe a { display: inline-flex; align-items: center; min-height: 24px; font-weight: 400; }
 
 /* ── Links inside running text (WCAG 2.5.8) ─────────────────────────────
    A link in a line of text is held to the line's height (15-18px here), under
@@ -467,7 +474,7 @@ figure figcaption { font-size: .85rem; color: var(--muted); padding: 8px 14px; b
 
 /* ── TOC ───────────────────────────────────────────────────────────────── */
 .toc { columns: 2; column-gap: 28px; font-size: .94rem; }
-.toc a { display: block; padding: 5px 0; text-decoration: none; }  /* ≥24px target height (WCAG 2.5.8) */
+.toc a { display: block; padding: 5px 0; font-weight: 400; text-decoration: none; }  /* ≥24px target height (WCAG 2.5.8) */
 .toc a:hover { text-decoration: underline; }
 @media (max-width: 560px) { .toc { columns: 1; } }
 
@@ -618,7 +625,7 @@ button.fs-show-all[hidden] { display: none !important; }
   body { background: var(--surface); font-size: 10.5pt; line-height: 1.4; }
   .no-print, .skip-link { display: none !important; }
   .wrap { max-width: none; padding: 0; }
-  a { color: var(--seal-blue); text-decoration: none; }
+  a { color: var(--seal-blue); font-weight: inherit; text-decoration: none; }
   /* Reveal the URL after links in the reference-list contexts so a printed/PDF
      copy keeps the directory usable (NOT every inline prose link — that would
      swamp the dense body text). mailto links already read as their address. */

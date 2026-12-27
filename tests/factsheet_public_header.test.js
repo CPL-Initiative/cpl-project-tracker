@@ -44,7 +44,7 @@ const starts = html.split(START).length - 1, ends = html.split(END).length - 1;
 check("the Fact Sheet carries one public header block", starts === 1 && ends === 1, `starts=${starts} ends=${ends}`);
 const block = starts === 1 ? html.slice(html.indexOf(START), html.indexOf(END)) : "";
 check("the header comes before the masthead and the page's <main>",
-  block && html.indexOf(START) < html.indexOf('class="masthead"') && html.indexOf(START) < html.indexOf("<main"), "order");
+  block && html.indexOf(START) < html.indexOf('class="masthead cpl-band ') && html.indexOf(START) < html.indexOf("<main"), "order");
 check("the skip link stays the first thing in the body", /<body>\s*(<!--[\s\S]*?-->\s*)*<a class="skip-link"/.test(html), "skip link moved");
 check("the public page names no vault path", !/CPLBrain|COG-second-brain/.test(html), "a comment names the vault");
 
