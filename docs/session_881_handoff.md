@@ -24,6 +24,17 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 95 (written Dec 27, about 21:31Z)
+
+- **THE TWO UNTRUE LINES ARE MENDED** (`a2fb45058b2614c55`, done): `claude/pathway-rule-s880`, head `c7ef5889b`, no pull request yet, merges cleanly with `main`. Tests: ladder 136/136, page 30/30, 56 tests that name a changed file, `check_generated.sh` exit 0. Picture `$S/walk_mock/20261227_Rio_Hondo_courses_count.png` (look, then show Sam).
+  - ⚠️ **CORRECT TO SAM:** I said one Rio Hondo certificate has only 3 of its 4 courses count. **Wrong: all 4 count there** (38641 in 32591; its last list also takes *any course not used above*). True cases at Rio Hondo: 2 of 4 in Corrections (03239), 3 of 4 in Homeland Security (36957). I also said 345 of 4,194 pairs; **the full count is 979 of 7,209**: 427 had printed *Every course carries in*, 552 *Most courses carry in*. The plan file on `claude/pathways-build-plan-s880` still has the wrong sentence.
+  - *Same field*: 22 of 45 links gone, 23 say *In the same field*. The rule also drops some real neighbors (Rio Hondo Advanced Engine Performance to Automotive Technology; Ventura Diesel Mechanics to Automotive Career Education); a hand entry brings one back.
+  - Its own addition: 208 pairs say *Every course is listed* or *Most courses are listed*, because the records do not show how many count.
+  - 3,345 pathways at 115 colleges, 41 reach a bachelor's, 110 start before college (the older figures were 3,278 and 35).
+  - Left open: the page misses 192 pairs because it compares codes as filed (`ELTE 105`, `ELTE105`), one line in `build()`; cards past the fourth are marked hidden but still show; Feather River's bachelor's 46533 has no record.
+  - Two refusals, neither got around: a deletion in its own scratch folder (nothing deleted), and Rio Hondo's published catalog blocked by the network settings (it used the filed record).
+- **To do:** its pull request (low risk?), then the front page helper (`a9c67c18017ff2929`) rebases on it.
+
 ## NEWEST STATE, 94 (written Dec 27, 21:27Z)
 
 - **#5621: `lints (6)` failed for a real reason:** `tests/pages_allowlist.test.js`, two new paths had no line in `.github/pages_allowlist.txt`. Mended and **committed in `$S/plo`, NOT pushed yet** (40/40 there; no page reads the two paths, so both are withheld). I let the first run finish to see whether anything else fails, then **push once** with every fix.
