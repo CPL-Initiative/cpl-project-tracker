@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-27T12:41:40Z",
+  "written_at": "2026-12-27T13:35:43Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -27364,9 +27364,12 @@
           "name": "Bakersfield College"
         },
         "barstow_community": {
-          "why": "group",
-          "group": "elumen_possible",
-          "words": "eLumen, possible views",
+          "why": "read_on_branch",
+          "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
+          "reads": [
+            "kb/course_outcomes/elumen_trial_barstow_s880-barstow/read.json"
+          ],
+          "branch": "claude/slo-elumen-guest-s880",
           "name": "Barstow Community College"
         },
         "calbright_credit": {
@@ -27420,21 +27423,40 @@
           "name": "Fullerton College"
         },
         "imperial_valley": {
-          "why": "group",
-          "group": "source_found",
-          "words": "COR source found, not loaded",
+          "partial": {
+            "words": "partial: a trial read 12 of 537 outlines",
+            "basis": "trial",
+            "source": "kb/course_outcomes/trial_52115200890/read.json"
+          },
+          "why": "read_on_branch",
+          "words": "read on a branch, not merged (claude/slo-imperial-s880, December 27, 2026)",
+          "reads": [
+            "kb/course_outcomes/trial_52115200890/read.json"
+          ],
+          "branch": "claude/slo-imperial-s880",
           "name": "Imperial Valley College"
         },
         "madera": {
-          "why": "group",
-          "group": "no_slos_link",
-          "words": "COR source known, no course SLOs on Active-program courses",
+          "partial": {
+            "words": "partial: a trial read 12 of 459 outlines",
+            "basis": "trial",
+            "source": "kb/course_outcomes/trial_52115204957/read.json"
+          },
+          "why": "read_on_branch",
+          "words": "read on a branch, not merged (claude/slo-madera-s880, December 27, 2026)",
+          "reads": [
+            "kb/course_outcomes/trial_52115204957/read.json"
+          ],
+          "branch": "claude/slo-madera-s880",
           "name": "Madera College"
         },
         "mendocino": {
-          "why": "group",
-          "group": "elumen_possible",
-          "words": "eLumen, possible views",
+          "why": "read_on_branch",
+          "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
+          "reads": [
+            "kb/course_outcomes/elumen_trial_mendocino_s880-mendocino/read.json"
+          ],
+          "branch": "claude/slo-elumen-guest-s880",
           "name": "Mendocino College"
         },
         "miracosta": {
@@ -27473,9 +27495,12 @@
             "basis": "named",
             "source": "ruling, 2026-12-10; kb/reference/college_collection_paths.json Palo Verde College course SLOs: www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes), blocker \"only part of the 362 proxy courses match\""
           },
-          "why": "group",
-          "group": "elumen_palo_verde",
-          "words": "eLumen, public catalog: Palo Verde",
+          "why": "read_on_branch",
+          "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
+          "reads": [
+            "kb/course_outcomes/elumen_trial_pvc_s880-pvc/read.json"
+          ],
+          "branch": "claude/slo-elumen-guest-s880",
           "name": "Palo Verde College"
         },
         "pasadena_city": {
@@ -27517,9 +27542,12 @@
           "name": "Ventura College"
         },
         "woodland_community": {
-          "why": "group",
-          "group": "elumen_possible",
-          "words": "eLumen, possible views",
+          "why": "read_on_branch",
+          "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
+          "reads": [
+            "kb/course_outcomes/elumen_trial_wcc_s880-wcc/read.json"
+          ],
+          "branch": "claude/slo-elumen-guest-s880",
           "name": "Woodland Community College"
         },
         "yuba": {
