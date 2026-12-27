@@ -43,10 +43,26 @@ h1{font-size:clamp(1.7rem,1.1rem + 1.9vw,2.6rem);line-height:1.05;letter-spacing
 :focus-visible{outline:3px solid #0D5BC6;outline-offset:3px;border-radius:6px}.links a{min-height:44px}
 @media (max-width:560px){.links a{flex-basis:100%}}
 @media (max-width:900px){.sc-head{flex-wrap:wrap}.big,.card p,.lede,.trades{overflow-wrap:anywhere}}
-</style></head><body>
+</style><style>
+/* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): the top stands on the College Collections blue, its light
+   and the seal (../public_band.css), out to the page's edges and up to the logo row, with every word where it was. The two figure boxes keep their own
+   ground and colors; the small line in the brightest corner, and the lede where it meets the pool of light, stand on a shade of the band. On paper the light
+   ground stays. */
+@media screen{
+:root{--mt:16px;--shade:color-mix(in srgb,var(--navy) 38%,transparent)}
+body{overflow-x:clip}
+.top.cpl-band{margin:calc(-1*var(--mt)) calc(50% - 50vw) 0;padding-top:var(--mt);padding-inline:calc(50vw - 50%)}
+.top.cpl-band :is(h1,.eyebrow,.note){color:var(--on-band)}
+.top.cpl-band .title-accent{background:var(--band-gold)}
+.top.cpl-band .eyebrow{width:fit-content;background:var(--shade);box-shadow:0 0 0 4px var(--shade);border-radius:2px}
+.top.cpl-band .lede{background:var(--shade);box-shadow:0 0 6px 6px var(--shade);border-radius:2px}
+}
+@media screen and (max-height:800px){:root{--mt:10px}}
+@media screen and (max-width:900px){:root{--mt:14px}}
+</style><link rel="stylesheet" href="../public_band.css"></head><body>
 <header class="sc-head"><img src="../../sierra/cpl-initiative-logo-navy.png" alt="California Community Colleges Credit for Prior Learning Initiative, at the Chancellor's Office"><span class="tag">Innovation Showcase · December 8, 2026</span></header>
 <main>
-<section class="top">
+<section class="top cpl-band">
  <div><div class="eyebrow">Credit for Prior Learning Initiative</div>
  <h1>Your investment is turning experience into college credit.</h1><div class="title-accent"></div>
  <p class="lede">We <b>collect, curate and connect</b> the data Californians need to see clear paths to new opportunities, with no-cost college credit for what they already know.</p></div>
