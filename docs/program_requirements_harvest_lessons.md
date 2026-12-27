@@ -558,7 +558,7 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **A tie is not a reason to replace.** Keep-better replaced a filed record with a fresh read of equal score even when the filed one carried later work: a named gap, a renumber, or a run after the first read. On a tie that record now stands (`restored_later_work`, #5316).
 - **A pinned record is restored byte for byte.** A test that names the college and quotes the control number pins the record; 1,183 of 20,081 filed records (6%) at 103 colleges are pinned. Keep-better restores them unchanged (`restored_pinned`) and prints the tests to run before the PR, so a reread never turns a test red on `main`.
 
-## S880 Sky 880 (2026-12-27): the missing pieces run, eleven colleges read and eight live
+## S880 Sky 880 (2026-12-27): the missing pieces run, eleven colleges read and ten live
 
 - **Our own files first, then one page.** San Diego Continuing Education was next for an outline trial. Its 199 outlines were already on file from November 22, and none prints a course outcome, while the same report prints them at City, Mesa and Miramar (588, 1,026 and 615 courses). One public page, read once (run 52151792359), then gave its program outcomes by department. A whole trial would have found nothing.
 - **"Holds no outcomes" was our own cut at 15 of 25 colleges.** The text handed to the model kept 2,500 characters before a program's first listed course and 1,500 after the last, or one tab of a page with two. The outcomes stood outside it, so 1,446 records came back empty from pages that print them. Two pages opened at each college showed it. The mend reads the block as the page marks it (`claude/program-outcomes-s880`).

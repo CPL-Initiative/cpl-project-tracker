@@ -18,9 +18,9 @@ pieces of our college collections next. Maybe there are untried options to get t
 data needed as well as new procedures to write all the synthetic disrupters still needed."* (By voice: *synthetic
 disrupters* are the synthesized descriptions.)
 
-**State (S880, December 27, 11:59 AM PT): eight colleges are loaded, 5,942 outlines,** College of the Canyons among them
-(out of Step 2). The Ventura district's three are read and load one at a time. San Diego Continuing Education's
-outlines print no course outcomes. Step 3 has found where 22 colleges print their program outcomes. Step 4's test of 20
+**State (S880, December 27, 12:12 PM PT): ten colleges are loaded, 7,665 outlines,** College of the Canyons among them
+(out of Step 2). Oxnard, the Ventura district's third, is last. San Diego Continuing Education's outlines print no course
+outcomes. Step 3 has found where 22 colleges print their program outcomes. Step 4's test of 20
 courses is run, and Sam ruled on it. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
 outlines and [`commons`](../reference/lanes/commons.md) for the descriptions.
 
@@ -133,12 +133,12 @@ where no description is reliable (`sam-cor-description-from-slos-2026-11-13`).
 ## The order, and what is next
 
 **Done on December 27 (S880):** the Ventura district read whole; Mendocino, Barstow, Woodland, Palo Verde, Imperial
-Valley, Madera, Yuba and College of the Canyons live; San Diego Continuing Education answered; program outcomes
+Valley, Madera, Yuba, College of the Canyons and Moorpark live, with Ventura; San Diego Continuing Education answered; program outcomes
 found at 22 colleges; the test of 20 descriptions, with Sam's ruling on it.
 
 **Next, in order:**
 
-1. The three loads left, one college at a time, each with its receipt: Ventura, Moorpark, Oxnard.
+1. Oxnard's load, then a live count on each receipt.
 2. Program outcomes (Step 3, item 3): the first three colleges up to the load, a second reader, then the load; San Diego
    Continuing Education's by department.
 3. Count again.

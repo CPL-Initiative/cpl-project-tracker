@@ -21,17 +21,18 @@ it: which courses a learner qualifies for through CPL, and the units saved.
 
 ## Status
 
-**COURSE OUTLINES, the missing pieces run (S880, Dec 27; [plan](../../plans/missing_pieces_run_plan.md)). Eight colleges are LIVE, 5,942 outlines (#5601, #5602, then Yuba and College of the Canyons); three more, 2,363 outlines, are read and load one at a time:**
+**COURSE OUTLINES, the missing pieces run (S880, Dec 27; [plan](../../plans/missing_pieces_run_plan.md)). Ten colleges are LIVE, 7,665 outlines (#5601, #5602, then the five below that load one at a time); Oxnard, 640, is last:**
 
-| College | Outlines | With outcomes | Where it stands (19:59Z) |
+| College | Outlines | With outcomes | Where it stands (20:12Z) |
 |---|---|---|---|
 | Mendocino, Barstow, Woodland, Palo Verde (eLumen's guest view) | 991, 460, 320, 414 | all but 10, at Mendocino | LIVE, 4,362 rows; Woodland's read also carried one Yuba course |
 | Imperial Valley, Madera | 537, 459 | every one | LIVE, 1,963 rows; 430 of Madera's 459 print objectives |
 | Yuba (#5608) | 801 | 800 | LIVE at 19:37Z, 1,598 rows (run 52160477823) |
 | College of the Canyons (#5608) | 1,960 | 1,956 | LIVE at 19:56Z, 3,914 rows (run 52162667387); two outlines print nothing |
-| Ventura, Moorpark, Oxnard (the district's own search, #5603) | 870, 853, 640 | 2,349 of 2,363 | **NEXT:** `vcccd_ventura`/`ventura` (1,734 rows), `vcccd_moorpark`/`moorpark` (1,697), `vcccd_oxnard`/`oxnard` (1,263) |
+| Ventura, Moorpark (the district's own search, #5603) | 870, 853 | 867, 849 | LIVE at 20:06Z and 20:10Z, 1,734 and 1,697 rows (runs 52163877306, 52164393383); three outlines at each print nothing |
+| Oxnard (the same search) | 640 | 633 | **NEXT:** `host=vcccd_oxnard slugs=oxnard`, 1,263 rows |
 
-- **The loads run from `claude/outline-loads-2-s880`,** one host at a time in `kb/course_outcomes/.load`; the job commits its receipt to that branch, and one pull request carries all five with a live count on each, Yuba's and Canyons' owed now. Close `hunt-courses-canyons-outlines-emailed`: Canyons is live. Before anyone pushes `kb/course_outcomes/vcccd_course_search.run` again, clear its two `--full` lines, or Moorpark and Oxnard are read a second time.
+- **The loads run from `claude/outline-loads-2-s880`,** one host at a time in `kb/course_outcomes/.load`; the job commits its receipt to that branch, and one pull request carries all five, and each receipt is owed its live count. Close `hunt-courses-canyons-outlines-emailed`: Canyons is live. Before anyone pushes `kb/course_outcomes/vcccd_course_search.run` again, clear its two `--full` lines, or Moorpark and Oxnard are read a second time.
 - **How they are matched:** an active course outside every active program is matched by its own state course number (#5590), and a rule per college says how its outlines name their headings (`TEMPLATE_BY_HOST`, #5591). The Ventura rows carry `source_vcccd_course_search` at confidence 85. Madera's outlines name their authors, so its page files stay off. **Owed:** eLumen colleges loaded before December 27 may hold rows at 30 that this rule lifts to 90, a guarded update with its own receipt.
 - **San Diego Continuing Education prints no course outcomes.** Its 198 outlines are live with their objectives. Its **program** outcomes stand at `https://slo.sdcce.edu/`, 35 of them under ten departments (run 52151792359, `claude/sdcce-outcomes-read-s880`), for the 100 program records that hold none.
 - **PROGRAM OUTCOMES, found at 22 of the 25 colleges that lack the most** (S880; address, heading and a sample line for each in `kb/program_outcomes_leads.json` on `claude/program-outcomes-s880`). They cover 2,606 of the 2,826 active program records there that hold none. At 15 colleges the record's own page prints them (1,446 records, De Anza 225 and Reedley 192 first): the reader kept the text nearest the course list, or opened one tab of two. At 7 they stand on another page (1,160): Rio Hondo 295, Santiago Canyon 253, Victor Valley 185, El Camino 162, Mt. San Jacinto 114, San Diego Continuing Education 100, Cañada 51. None at Mt. San Antonio (125); Southwestern (51) and Clovis (44) refuse the read, and nobody asks again. A set that belongs to a whole department (685 records) carries `outcomes_set_by_the_department` at 50. North Orange's 81 stay Sam's. **NEXT:** the first three colleges up to the load, a second reader, then the load. An outcome is added, never rewritten.
