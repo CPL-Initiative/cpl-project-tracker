@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (00:26Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (00:29Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **00:29Z: find and replace: 19/19, two accessibility views clean (`commons-lists-replace`, `-dark`), looked at 1440 and 390.** In the background: `breaks_swap.py` (into `breaks_swap.txt`), then `sweep_swap`. A sixth command was refused by the safety check (a heredoc; it deleted nothing; sent again with the Write tool). #5562 is READY (Ready line 00:26Z), green.
 - **00:26Z: TWO DRAFT PRs WAIT FOR THEIR OUTSIDE TEST, each with a background task that posts its Ready line and marks it ready:** [#5562](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5562) (the fold round's *Fold it into another C-ID*, head `2c731f5b`) and [#5563](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5563) (the download on every list and *Combinations waiting*, head `792556e4`). #5557 (the deck's figures) still waits for COBIx.
 - NEXT IN HAND: find and replace (`wt_ans`): floors, look, accessibility, planted mistakes; it opens once #5563 merges.
 - **00:25Z: FIND AND REPLACE IS BUILT AND TESTED** (`wt_ans`, branch `claude/cc-find-and-replace` off the 4b branch, pushed WIP; `tests/cc_find_and_replace.test.js` 18/18; scripts `swap1.py` to `swap4.py` applied). LEFT for it: floors and durations, a look at 1440 and 390, accessibility (a target `commons-lists-replace` in `a11y.config.js`), the click-through and link map rows if a test asks, planted mistakes, rebase after the first 4b PR merges.
