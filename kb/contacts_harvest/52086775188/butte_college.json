@@ -1,0 +1,14 @@
+{
+ "college": "Butte College",
+ "homepage": "https://www.butte.edu/",
+ "read_at": "2026-12-27T09:22:39+00:00",
+ "pages": [
+  {
+   "url": "https://www.butte.edu/",
+   "status": "unreachable",
+   "error": "URLError: <urlopen error timed out>"
+  }
+ ],
+ "unread_links": [],
+ "run": "52086775188"
+}
