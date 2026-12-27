@@ -29,6 +29,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 109 (Dec 27, 22:00Z by the clock)
+
+- **#5625 failed one check** (`lints (1)`, `tests/courses_dec26_filer_test.py`: *the review does not list … Butte College MATH 4s*). Cause: `kb/_file_courses_dec26.py` looked each course up in the open list only, and filing the rulings took them off it. Mended and committed in worktree `fold` (it also reads `kept`, the looked-at `folded` rows and `ruled_mids`); its test 19/19, `--check` still 2,920 and 2,685, the December 27 one 24/24. **Not pushed yet:** 23 tests that read the changed files run first (`$S/foldwork/touch.result`, ends *done*); then one push.
+- **#5623 (Sierra):** every check green on `871669bf5`; still a draft for Sam's yes. Sam was told so.
+- **#5624:** on `82bbcb15e` one `test` run shows *cancelled* and two checks were open at 21:57Z (the label may have restarted it); read it again before the Ready line.
+
 ## NEWEST STATE, 108 (Dec 27, 21:57Z by the clock)
 
 - **#5625, the Courses fold, is open as a draft** (branch `claude/courses-rulings-fold-s880`, head `ccfdf99b1`, worktree `fold`): all four tests mended and passing. `check_generated.sh` runs in the background to `$S/foldwork/gen2.log` (ends *exit N*); on exit 0 and green CI mark it ready (low risk, no COBIx review). Then close task 7: receipt read, hunt row closed if still open.
