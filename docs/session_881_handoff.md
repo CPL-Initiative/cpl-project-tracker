@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 88 (written Dec 27, about 21:16Z)
+
+- **#5614 pushed** with one line changed (*one course descriptor, the paper behind a C-IDx*), because the merge workflow said only a push would move it: it had freshened it while `main` was still red. COBIx told on the pull request. Low risk: it merges when `test` is green. Then see it live and tell Sam.
+- **#5619 is the links pull request.** Open now: #5614, #5616 (Ready line when `test` is green), #5617, #5618, #5619.
+- **Vault #1123 merged** (`8bc8b513a`): three rulings on the shared memory page, and the public header's master copy without underlines. The merge guard counts a read only when the number is typed out, not a variable.
+- Left as a small follow-up on the deck: a cap on the drawings' dots, only when an example has more than 60 courses.
+
 ## NEWEST STATE, 87 (written Dec 27, about 21:14Z)
 
 - **The links pull request is OPEN** (title *Public pages: a clickable word is blue, with no underline at rest*, head `claude/public-links-s880`, rebased on today's `main`, 748 checks pass, low risk, ready; its number is the newest open one). Sam was sent the before-and-after picture. When it is live, look at two pages, then tell Sam. The popup's two words change on the funding page too, because the popup opens from the header Sam asked for; **ask Sam, once: should the funding page's own links lose their underline too?**
