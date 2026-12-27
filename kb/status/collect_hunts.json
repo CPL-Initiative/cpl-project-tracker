@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 324,
+    "rows": 323,
     "frees": 26609,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -11,7 +11,7 @@
       "courses": 26609,
       "credentials": 860,
       "other": 4649,
-      "programs": 2531
+      "programs": 2530
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -63,8 +63,8 @@
         "frees": 259
       },
       "programs_record_on_sibling_page": {
-        "rows": 4,
-        "frees": 253
+        "rows": 3,
+        "frees": 252
       },
       "programs_old_edition": {
         "rows": 1,
@@ -4319,7 +4319,7 @@
         "06051 Graphic and Interactive Design (A.A. Degree): confidence 50: units check is incomplete; the record does not cover every course on the state course list"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 21,
@@ -4332,7 +4332,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 21 of Foothill College's rows from the Dec 14 rounds batch carry public false, the same 21 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "area": "programs",
@@ -4409,7 +4410,7 @@
         "03383 Master Collision Repair (A.S. Degree): confidence 60: units check is unequal; catalog match confidence 70 (one title contains the other (Master Collision Repair vs "
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 19,
@@ -4422,7 +4423,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 19 of College of Marin's rows from the Dec 14 rounds batch carry public false, the same 19 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "kind": "outline_reread",
@@ -4496,7 +4498,7 @@
         "21533 Applied Art and Design: Digital Media (Certificate of Achievement: 18  or great): confidence 50: the record does not cover every course on the state course list"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 19,
@@ -4509,7 +4511,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 19 of Sierra College's rows from the Dec 14 rounds batch carry public false, the same 19 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "area": "programs",
@@ -4555,7 +4558,7 @@
         "38090 Fitness Specialist Certification (Certificate of Achievement requiring 16S): confidence 50: the record does not cover every course on the state course list"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 18,
@@ -4568,7 +4571,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 18 of East Los Angeles College's rows from the Dec 14 rounds batch carry public false, the same 18 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "area": "programs",
@@ -4820,7 +4824,7 @@
         "05011 Cardiovascular Technology: Invasive (A.S. Degree): confidence 50: units check is unequal"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 14,
@@ -4833,7 +4837,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 14 of Grossmont College's rows from the Dec 14 rounds batch carry public false, the same 14 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "kind": "outline_reread",
@@ -4906,7 +4911,7 @@
         "02546 Manufacturing Technology (A.S. Degree): confidence 60: units check is incomplete"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 13,
@@ -4919,7 +4924,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 13 of El Camino College's rows from the Dec 14 rounds batch carry public false, the same 13 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "kind": "outline_reread",
@@ -5002,7 +5008,7 @@
         "02926 Tailoring (Certificate of Achievement: 18  or great): confidence 50: the record places none of the courses on the state course list; the catalog label does not match the COCI titl"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 13,
@@ -5015,7 +5021,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 13 of Los Angeles Trade Technical College's rows from the Dec 14 rounds batch carry public false, the same 13 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "area": "programs",
@@ -5032,7 +5039,7 @@
         "36442 Research and Development (A.S. Degree): confidence 50: the record names 6 course(s) that the state course list does not list for this program (flag course_added), wh"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 13,
@@ -5045,7 +5052,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 13 of MiraCosta College's rows from the Dec 14 rounds batch carry public false, the same 13 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "area": "programs",
@@ -5169,7 +5177,7 @@
       "source": "kb/program_requirements_college/<slug>/held_for_person/<cn>.json",
       "reason": "12 records held for a person with no owner or recheck date; 3 (Cerritos 44984, Crafton Hills 41675, San Bernardino Valley 22768) are not in PR 12. San Jose City 22225 left on 2026-12-06: read with its gaps (#4251) and live by load 47648264485",
       "found_on": "2026-12-02",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "examples": [
         "Napa Valley 19126 Studio Arts-Painting and Drawing Emphasis",
@@ -5192,7 +5200,7 @@
       "rank": null,
       "what_is_unreachable": null,
       "note": "suggested owner in the Programs check: COBI fix 4f (routed, not landed)",
-      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: main holds 15 held_for_person files. Five of those programs hold a live record (Cerritos 44984, loaded Oct 9; Crafton Hills 41675, Oct 18; Golden West 19380, Oct 15; San Bernardino Valley 22768, Nov 24; San Jose City 22225, Dec 6), each an earlier read than the held one except San Jose City's. Ten hold none: Cerro Coso 30793 and 42678, Los Angeles Harbor 44947, Napa Valley 19126, 31158 and 36528, Santa Rosa Junior 37014, Shasta 18153, Ventura 45355, West Los Angeles 46261. No held record was posted."
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): main still holds 15 held_for_person files. The same five programs hold a live record, each from the load the Dec 20 note names (Cerritos 44984, Oct 9; Crafton Hills 41675, Oct 18; Golden West 19380, Oct 15; San Bernardino Valley 22768, Nov 24; San Jose City 22225, Dec 6). The same ten hold none: Cerro Coso 30793 and 42678, Los Angeles Harbor 44947, Napa Valley 19126, 31158 and 36528, Santa Rosa Junior 37014, Shasta 18153, Ventura 45355, West Los Angeles 46261. No held record was posted."
     },
     {
       "area": "subjects",
@@ -5488,7 +5496,7 @@
         "41970 International Business (Certificate of Achievement requiring 16S): confidence 50: units check is unequal; the record places none of the courses on the state course list; the catalog label does"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 10,
@@ -5501,7 +5509,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 10 of College of San Mateo's rows from the Dec 14 rounds batch carry public false, the same 10 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "kind": "programs_blocked_site",
@@ -5696,7 +5705,7 @@
         "37276 Workplace Success II: Creativity and Innovation in the Workplace (Noncredit program): confidence 50: the record places none of the courses on the state course list; the catalog label does not match the COCI titl"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 10,
@@ -5709,7 +5718,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 10 of West Los Angeles College's rows from the Dec 14 rounds batch carry public false, the same 10 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "kind": "programs_blocked_site",
@@ -5857,7 +5867,7 @@
         "32754 Art History (A.A- T Degree): confidence 50: the record does not cover every course on the state course list"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 9,
@@ -5870,7 +5880,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 9 of Southwestern College's rows from the Dec 14 rounds batch carry public false, the same 9 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "area": "programs",
@@ -6035,7 +6046,7 @@
         "38158 Instructional Assistant: Special Education, CA (Certificate of Achievement requiring 16S): confidence 50: units check is unequal; the record does not cover every course on the state course list"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 8,
@@ -6048,7 +6059,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 8 of Santiago Canyon College's rows from the Dec 14 rounds batch carry public false, the same 8 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "area": "credentials",
@@ -6210,7 +6222,7 @@
         "11596 Business: Small Business Mgmt - Level II (Certificate of Achievement: 18  or great): confidence 63: catalog match confidence 63 (close title (Business: Small Business Mgmt - Level II vs Business: Small Business"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 7,
@@ -6223,7 +6235,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 7 of Mt. San Antonio College's rows from the Dec 14 rounds batch carry public false, the same 7 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "kind": "outline_by_hand",
@@ -6466,7 +6479,7 @@
         "46034 Esports Management (Noncredit program): confidence 60: units check is incomplete"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 6,
@@ -6479,7 +6492,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 6 of Ohlone College's rows from the Dec 14 rounds batch carry public false, the same 6 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "area": "programs",
@@ -6495,7 +6509,7 @@
         "18998 Professional Mariner"
       ],
       "found_on": "2026-12-04",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 6,
@@ -6509,7 +6523,7 @@
       ],
       "pillar": "Collect",
       "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
-      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: 03970, 22389, 32235, 42115, 42117 and 18998 each hold the record loaded Dec 4; none was re-paged."
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. 03970, 22389, 32235, 42115, 42117 and 18998 each hold the record loaded Dec 4; none was re-paged."
     },
     {
       "area": "exhibits",
@@ -6859,7 +6873,7 @@
         "30907 High Intermediate ESL for Health Professionals (Noncredit program): staged at confidence 50, left out; an earlier verdict holds it: named a gap in the college's own file (no_record_s713.json, noncredit_not_in_catalog: the 2026-27 catalog print"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 4,
@@ -6872,7 +6886,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 09178, 17952, 30907 and 36386 hold no live row; the staged reads were not filed. No person's ruling on the four is recorded on this row."
     },
     {
       "area": "programs",
@@ -6889,7 +6904,7 @@
         "22728 Medical Administrative Assisting (Certificate of Achievement: 18  or great): confidence 60: units check is unequal"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 4,
@@ -6902,7 +6917,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 4 of City College of San Francisco's rows from the Dec 14 rounds batch carry public false, the same 4 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "kind": "outline_by_hand",
@@ -7322,8 +7338,8 @@
       ],
       "from": "S803n night run, the 11:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-27",
-      "recheck_note": "S847n, 2026-12-20 (the 07:12Z firing): read, not worked. No reader or lookup change since Dec 13 moves the PDF window to the program's own section, so no second paid read of the same window was sent."
+      "recheck_on": "2027-01-03",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 37970, 38172 and 38175 hold no live row. No second paid read of the same PDF window was sent."
     },
     {
       "kind": "outline_by_hand",
@@ -7406,7 +7422,7 @@
         "03148 Fashion (A.S. Degree): confidence 70: catalog match confidence 70 (one title contains the other (Fashion vs Fashion – Design))"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 3,
@@ -7419,7 +7435,8 @@
         "Needs a sign-in",
         "No source"
       ],
-      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)"
+      "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 3 of Pasadena City College's rows from the Dec 14 rounds batch carry public false, the same 3 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "area": "credentials",
@@ -7519,7 +7536,7 @@
         "Adding CPL Coordinator & Noncredit Lead to MAP (adding-cpl-coordinator-noncredit-lead-to-map-mwauxci5, row updated 2026-11-12): the note says the screenshot looks pixelated and asks for the picture 25% smaller",
         "IACA (iaca-mvpmcjyl, 2026-10-26): a regen with no note"
       ],
-      "recheck_on": "2026-12-28",
+      "recheck_on": "2027-01-03",
       "leaves_when": "a firing reads each row's note against the published piece and either carries it out (the version it adds says so) or records on this row that it was already done and clears the note",
       "frees": {
         "n": 3,
@@ -7532,6 +7549,7 @@
         "No source"
       ],
       "key": "hunt-library-revise-notes-not-worked-s880n",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing): step 6's revise query read live at about 10:20Z, each row against its piece. Two were carried out and wait on a person's press, not on the queue. ELL Healthcare Pathways: draft 3 is ready (regen.ready_at 2026-12-12, drafted by S796n) at library/ell-healthcare-pathways-cpl-starting-points-v3-draft/, which answers 200 and carries the adult education starting points link the note asks for; the public page does not carry it yet, and regen.approved_at is not set, so it waits for Sam's Replace the public copy. Adding CPL Coordinator & Noncredit Lead to MAP: a draft made in the Library by Ally Barker has been ready since 2026-11-12 (regen.ready_at, drafted_with library-revise-draft) and waits for her Replace the public copy; whether that draft carries each change the note lists was not read (the draft is stored by id, with no page address): outcome not recorded. IACA (Crystal Nasio, 2026-10-26): the request names no change and no source, and the piece is a PowerPoint in SharePoint, which no session reads until the Microsoft 365 connector is approved; it waits on the requester's note. No note was cleared and nothing was written to cpl_library.",
       "from": "kb/reference/area_hunt_seeds.json"
     },
     {
@@ -7547,7 +7565,7 @@
         "42210"
       ],
       "found_on": "2026-12-03",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 2,
@@ -7561,7 +7579,7 @@
       ],
       "pillar": "Collect",
       "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: 42208 and 42210 hold no record; the loader's hard rule is unchanged."
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. 42208 and 42210 hold no record."
     },
     {
       "id": "hunt-programs-hancock-12129-30363-rereads-held-s803n",
@@ -7591,8 +7609,8 @@
       ],
       "from": "S803n night run, the 06:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-27",
-      "recheck_note": "S847n, 2026-12-20 (the 07:12Z firing): read, not worked. kb/_program_reread_keep_better.py still compares no checks.gaps and no confidence (no line of it names either), so the reread would still drop the filed note. This is a change to the reread's keep step with a second reader, a day session's build; the reread stays unsent."
+      "recheck_on": "2027-01-03",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 12129 and 30363 hold run 38843474519, loaded Oct 16; the two rereads are unsent. Since S865 kb/_program_reread_keep_better.py counts a filed record's named gap as later work when a reread ties (later_work), which the Dec 20 note did not find. These two rereads cover more of their lists and are no tie; whether the gap and confidence carry onto the replacing row was not tested by this firing: outcome not recorded."
     },
     {
       "area": "programs",
@@ -7607,7 +7625,7 @@
         "46464 Nursing 2.0"
       ],
       "found_on": "2026-12-03",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 2,
@@ -7621,7 +7639,7 @@
       ],
       "pillar": "Collect",
       "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-      "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: unchanged. 06362 Nursing A.S. still holds the record read from the Nursing 2.0 page (run 47076021007, loaded Dec 3, flagged places_none_of_list); 46464 Nursing 2.0 holds no record and the state lists it as Approved, not Active. All six Cabrillo pins hold a live record."
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. 06362 Nursing A.S. holds run 47076021007, loaded Dec 3, read from the Nursing 2.0 page; 46464 Nursing 2.0 holds no record."
     },
     {
       "kind": "outline_by_hand",
@@ -7676,8 +7694,8 @@
       ],
       "from": "S803n night run, the 12:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-27",
-      "recheck_note": "S847n, 2026-12-20 (the 07:12Z firing): read, not worked. No reader or lookup change since Dec 13 moves the PDF window to the program's own section, so no second paid read of the same window was sent."
+      "recheck_on": "2027-01-03",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 30793 and 42678 hold no live row. No second paid read of the same PDF window was sent."
     },
     {
       "kind": "outline_by_hand",
@@ -7727,7 +7745,7 @@
         "33431 Life Science A.S. Degree: new window p.138 covers 0.773, the filed p.104 covers 0.909"
       ],
       "found_on": "2026-12-07",
-      "recheck_on": "2026-12-14",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 2,
@@ -7741,7 +7759,8 @@
       ],
       "pillar": "Build",
       "from": "S776n night run, the 06:12Z firing, 2026-12-07",
-      "leaves_when": "each program is pinned to its own section and reread, or closed with a recorded reason"
+      "leaves_when": "each program is pinned to its own section and reread, or closed with a recorded reason",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 33467 Communication holds run 39006155986, loaded Oct 17 (catalog PDF page 111), and 33431 Life Science holds run 44522071814, loaded Nov 19 (page 104). Neither has been read again since the row was written; no pin to either program's own section was added by this firing."
     },
     {
       "id": "hunt-programs-coalinga-15643-20338-filed-on-each-others-page",
@@ -7771,7 +7790,8 @@
       ],
       "from": "S796n night run, the 10:12Z firing of 2026-12-12",
       "found_on": "2026-12-12",
-      "recheck_on": "2026-12-13"
+      "recheck_on": "2027-01-03",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 15643 and 20338 both hold run 39032865307, loaded Oct 17; neither was read again, so the swap the row describes stands."
     },
     {
       "area": "subjects",
@@ -7812,7 +7832,7 @@
       ],
       "found_on": "2026-12-08",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-12",
+      "recheck_on": "2027-01-03",
       "frees": {
         "n": 2,
         "what": "programs bound to another program's page"
@@ -7822,7 +7842,8 @@
       ],
       "pillar": "Build",
       "from": "Sky, the S782n night run (2026-12-08)",
-      "leaves_when": "each of the two is bound to its own page and read, or named not in the current catalog"
+      "leaves_when": "each of the two is bound to its own page and read, or named not in the current catalog",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 10418 Infants and Toddlers and 05061 Preschool Children both hold run 38748833332 (loaded Dec 6 and Oct 15). Neither has a newer read; neither was bound to its own page by this firing."
     },
     {
       "kind": "outline_by_hand",
@@ -7890,7 +7911,7 @@
       ],
       "found_on": "2026-12-08",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-12",
+      "recheck_on": "2027-01-03",
       "frees": {
         "n": 2,
         "what": "general education certificates that place none"
@@ -7900,7 +7921,8 @@
       ],
       "pillar": "Build",
       "from": "Sky, the S782n night run (2026-12-08)",
-      "leaves_when": "the reader places a general education pattern's courses, or both are named gaps with their reason"
+      "leaves_when": "the reader places a general education pattern's courses, or both are named gaps with their reason",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): Los Angeles Trade-Technical 36231 IGETC holds run 39054673977 and Los Angeles Mission 44849 Cal-GETC holds run 44475511939, both loaded Dec 6, the filed records the row names. No reader change places a general education pattern's courses yet."
     },
     {
       "area": "programs",
@@ -7944,7 +7966,7 @@
         "the capture's source entry for 36656 carries the page title 'Chemistry, Associate in Science for UC Transfer < Monterey Peninsula College'"
       ],
       "found_on": "2026-12-24",
-      "recheck_on": "2026-12-26",
+      "recheck_on": "2026-12-28",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 2,
@@ -7960,7 +7982,7 @@
       "from": "S872n night run, 2026-12-24 (the 13:12Z firing; docs/session_873_handoff.md, the night section)",
       "leaves_when": "36656 is live from chemistry-as and 39344 from chemistry-as-uc-t, each with its receipt, and OPEN_WRONG no longer names 36656.",
       "replaces": "hunt-programs-mpc-36656-chemistry-two-pages",
-      "recheck_note": "S878n, 2026-12-25 (the 13:12Z firing): 36656 is pinned to chemistry-as (kb/program_requirements_reconcile.json, site_pages). The read that would have replaced its row (51791132899, only=36656) read no page: robots.txt at catalog.mpc.edu answered a challenge (hunt-programs-mpc-catalog-challenge-s878n). It filed nothing and spent $0; the price step refused it. Both live rows stand as they were (a live read at about 13:15Z: both unchecked, 36656 from run 38675240344, 39344 from run 41192567009). 39344's pin is not written: a hand pin binds only where the page's heading prints the program's title, and 'Chemistry, Associate in Science for UC Transfer' does not print 'UCTP' (site_heading_names and site_heading_title_only both refuse it; hunt-programs-uctp-title-heading-not-matched-s878n). Next, once the catalog answers: dispatch the read with only=36656 on a branch that holds the pin, then step=reread for that one record (Sam's Dec 13 message stops keep-better rereads; this replaces a row known to be wrong, and its receipt holds the before-values)."
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing): one live read of program_requirement_records (database time 10:14Z): 36656 still holds run 38675240344 and 39344 run 41192567009, both loaded Oct 15 and unchecked. The pin of 36656 to chemistry-as was not read: capture 52093485945 met the robots.txt challenge again (\"the pinned page was not read\"). It waits on hunt-programs-mpc-catalog-challenge-s878n."
     },
     {
       "kind": "outline_by_hand",
@@ -8117,7 +8139,7 @@
       ],
       "found_on": "2026-12-08",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-12",
+      "recheck_on": "2027-01-03",
       "frees": {
         "n": 2,
         "what": "programs (two passing rereads; one tie)"
@@ -8130,7 +8152,8 @@
       ],
       "pillar": "Build",
       "from": "Sky, the S781n night run (2026-12-08, the 07:12Z firing)",
-      "leaves_when": "the three rereads are live, or each is closed with a recorded reason"
+      "leaves_when": "the three rereads are live, or each is closed with a recorded reason",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 18625 holds run 44513230805 and 32493 and 33268 hold run 39006384701, all loaded Oct 17. The Dec 8 rereads (read 48010838482) are not live, and the two plans' pins were not changed by this firing."
     },
     {
       "area": "exhibits",
@@ -8287,7 +8310,7 @@
         "reread step 47302849714 replaced 0"
       ],
       "found_on": "2026-12-04",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -8301,7 +8324,7 @@
       ],
       "pillar": "Build",
       "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
-      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: the live row is still the one loaded Oct 16, read from the certificate's page."
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. The live row is run 38979725726, loaded Oct 16, read from the certificate's page (professional-bookkeeping-cert-fall-2026)."
     },
     {
       "area": "programs",
@@ -8331,8 +8354,8 @@
       ],
       "from": "S803n night run, the 11:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-27",
-      "recheck_note": "S847n, 2026-12-20 (the 07:12Z firing): read, not worked. kb/_program_reread_keep_better.py still compares no checks.gaps and no confidence (no line of it names either), so the reread would still drop the filed note. This is a change to the reread's keep step with a second reader, a day session's build; the reread stays unsent."
+      "recheck_on": "2027-01-03",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 37797 Research Skills holds run 39891604919, loaded Oct 16; the reread is unsent. Since S865 keep-better counts a filed record's named gap as later work on a tie (later_work); whether that carries this record's gap and confidence onto a replacing row was not tested by this firing: outcome not recorded."
     },
     {
       "area": "programs",
@@ -8362,8 +8385,8 @@
       ],
       "from": "S803n night run, the 11:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
-      "recheck_on": "2026-12-27",
-      "recheck_note": "S847n, 2026-12-20 (the 07:12Z firing): read, not worked. No page read names 19976 yet; Monday Dec 21's rotation, as the harvest lane's NEXT names it, does not list Berkeley City College, so no fresh capture is due this week."
+      "recheck_on": "2027-01-03",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 19976 holds no live row. No page read names it yet."
     },
     {
       "area": "library",
@@ -8716,7 +8739,7 @@
         "11180 Foreign Language (A.A. Degree): staged at confidence 60, left out of the load; 39406 Foreign Languages (A.A. Degree) owns the page"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -8730,6 +8753,7 @@
         "No source"
       ],
       "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 11180 holds no live row; 39406 Foreign Languages holds run 41055650373, loaded Oct 17. No person's ruling on the pair is recorded on this row.",
       "examples_note": "one item"
     },
     {
@@ -8772,7 +8796,7 @@
       ],
       "found_on": "2026-12-06",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2027-01-03",
       "frees": {
         "n": 1,
         "what": "programs"
@@ -8785,12 +8809,12 @@
       ],
       "pillar": "Build",
       "from": "S776n night run, the 12:12Z firing of 2026-12-06",
-      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: the live row is still the one loaded Oct 15; the held reread was not posted."
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): the live row is still run 38748828247, loaded Oct 15; the held reread (run 47648641736) was not posted, and tail mode sends no keep-better reread."
     },
     {
       "area": "programs",
       "id": "hunt-programs-imperial-valley-38186-page-claimed",
-      "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): a runner read the three addresses on the catalog's own JSON (College page read, run 48279375212, plan kb/college_reads/imperial_valley_38186_pages.json; the sandbox proxy refuses the host). .../8606/8641 answers 200 and is headed MICROSOFT OFFICE AND WINDOWS (CERTIFICATE), so the filed record keeps its page. The two candidates are another program: .../8606/8619 is BUSINESS OFFICE TECHNICIAN (CERTIFICATE) and .../8580/8309 is BUSINESS OFFICE TECHNICIAN (MAJOR - A.S.). The capture's claim is a reader item: entry 8641 is not among the entries its section lists (the read prints it as hidden), so the capture never opens it, and it offers two pages that share CIS codes with the state's list. The page has also changed since the filed read: it now prints CIS 115, 112, 113, 114 and 159 for 13 units, where the filed record found the state's eight (CIS 115, 120, 121, 124, 125, 130, 131, 159); a reread would cover two of the eight, so keep-better keeps the filed record and no reread was sent. It leaves when a capture reads a filed page its section no longer lists before it calls the program page claimed.",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 38186 holds run 39691376155, loaded Oct 21, read from imperial.curriqunet.com/catalog/iq/8518/8606/8641; no newer read.",
       "key": "hunt-programs-imperial-valley-38186-page-claimed",
       "kind": "programs_item1_page_held",
       "college": "Imperial Valley College",
@@ -8802,7 +8826,7 @@
         "candidate .../8518/8580/8309"
       ],
       "found_on": "2026-12-09",
-      "recheck_on": "2026-12-16",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -8857,7 +8881,7 @@
         "Live row, 2026-12-14 2:24 AM PT: section_heading 'Networking Fundamentals (COA)'; checks listed 6, placed 4; CIS 7 and COMP 4 not on the filed page"
       ],
       "found_on": "2026-12-14",
-      "recheck_on": "2026-12-27",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -8871,7 +8895,7 @@
       ],
       "pillar": "Collect",
       "from": "S808n night run, the 08:12Z firing of 2026-12-14",
-      "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: the live row is still the one loaded Oct 16 (the other program's page). The paid read of 43533 alone was not sent: it needs step=reread, which tail mode does not dispatch."
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. The live row is run 38979392604, loaded Oct 16, read from the networking-fundamentals page. The read of 43533 alone was not sent."
     },
     {
       "area": "programs",
@@ -8887,7 +8911,7 @@
       ],
       "found_on": "2026-12-08",
       "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-12",
+      "recheck_on": "2027-01-03",
       "frees": {
         "n": 1,
         "what": "program whose capture page is checked"
@@ -8897,7 +8921,8 @@
       ],
       "pillar": "Build",
       "from": "Sky, the S782n night run (2026-12-08)",
-      "leaves_when": "a capture binds 02686 to its own page, or the reader change that stops a root page from being bound has merged"
+      "leaves_when": "a capture binds 02686 to its own page, or the reader change that stops a root page from being bound has merged",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 02686 Fashion Design holds run 38185403454 from /degrees-certificates/fashion-design/, its own page. No capture was read for the root-page binding: outcome not recorded for that half."
     },
     {
       "area": "programs",
@@ -8957,35 +8982,6 @@
     },
     {
       "area": "programs",
-      "id": "hunt-programs-mpc-36656-chemistry-two-pages",
-      "key": "hunt-programs-mpc-36656-chemistry-two-pages",
-      "kind": "programs_record_on_sibling_page",
-      "college": "Monterey Peninsula College",
-      "source": "tests/program_requirements_found_pages_s748_test.py on #4252 (Monterey Peninsula's fresh capture, read 47643034868)",
-      "reason": "Monterey Peninsula's fresh capture carries the title-and-award lookup, so the college joined the recall test. With no page claimed, the lookup gives 36656 Chemistry (A.S. Degree) the page chemistry-as; its filed record (run 38675240344) was read from chemistry-as-uc-t. The capture files chemistry-as for 39344, the other Chemistry A.S., so in a capture the page is never given to 36656, and the capture's own self test names the pair (catalog_lookup.self_test.no_claims_matches). The test holds the pair by identity (OPEN_WRONG, beside San Bernardino Valley 22830 and Coastline 20356); the recall floor and rule A's floor are untouched. Not judged: which page is 36656's own. Next: read both pages' headings and course lists against the state's list for 36656 and 39344, then either teach the lookup the UC transfer form of the title or record the verdict. It leaves when the lookup's open answer for 36656 is its record's page, or a recorded verdict says which page is its own.",
-      "examples": [
-        "36656 filed from https://catalog.mpc.edu/programs-study/chemistry/chemistry-as-uc-t/",
-        "open-setting answer: https://catalog.mpc.edu/programs-study/chemistry/chemistry-as/ (the capture files it for 39344)"
-      ],
-      "found_on": "2026-12-06",
-      "owner": "COBI (Programs)",
-      "recheck_on": "2026-12-26",
-      "frees": {
-        "n": 1,
-        "what": "programs"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Build",
-      "from": "S776n night run, the 12:12Z firing of 2026-12-06",
-      "recheck_note": "S872n, 2026-12-24 (the 13:12Z firing): the verdict is recorded on hunt-programs-mpc-36656-39344-chemistry-filed-from-each-others-page-s872n, which replaces this row: 36656's own page is chemistry-as, and the two filed records are read from each other's page."
-    },
-    {
-      "area": "programs",
       "id": "hunt-programs-mpc-catalog-challenge-s878n",
       "key": "hunt-programs-mpc-catalog-challenge-s878n",
       "kind": "programs_tool_gap",
@@ -8998,7 +8994,7 @@
         "the pinned page https://catalog.mpc.edu/programs-study/chemistry/chemistry-as/ was listed and not read (skipped_listed, no status)"
       ],
       "found_on": "2026-12-25",
-      "recheck_on": "2026-12-26",
+      "recheck_on": "2026-12-28",
       "owner": "The CPL queue (nightly)",
       "frees": {
         "n": 1,
@@ -9012,7 +9008,8 @@
         "No source"
       ],
       "pillar": "Collect",
-      "from": "S878n night run, the 13:12Z firing of 2026-12-25"
+      "from": "S878n night run, the 13:12Z firing of 2026-12-25",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing): a free capture from a runner (run 52093485945, extract 0, started 10:16:39Z) met the same answer: robots.txt at catalog.mpc.edu answered a challenge, the sitemap listed 0 pages, the index failed, 0 pages were read in 6 seconds and all 205 programs with a course list came back not_found. The run ended green because a capture alone files its preview; the preview is not landed (the branch was set back to main), so main keeps the Dec 6 capture. Two reads two days apart met the challenge, so it is not a passing fault. The session's own network settings refuse the host. Asked of COBIx on #3358 (blocked_sources step 6): a route, or the catalog fetched by hand. Steps 2 to 4 were not tried: the host is the publisher's own (CourseLeaf), and no other host or archive copy was asked."
     },
     {
       "kind": "outline_by_hand",
@@ -9180,8 +9177,8 @@
       ],
       "from": "S796n night run, the 10:12Z firing of 2026-12-12",
       "found_on": "2026-12-12",
-      "recheck_on": "2026-12-27",
-      "recheck_note": "S847n, 2026-12-20 (the 07:12Z firing): read from the filed capture, no page loaded (the session cannot reach catalog.sjcc.edu). The capture names five pages under construction-technology and one for this title, the Level 1 page; no Level 2 page for Residential Carpentry Technology is on it, so the heading's level reads as the catalog's own tier and the pin as the program's page. Rule A refuses it at _sister_words: 'construction' prints before the title's first word. The matcher change (a CourseLeaf title that opens with its department and a colon) is not built: shared reader code, a self-recall run and a second reader, then a free capture and the read."
+      "recheck_on": "2027-01-03",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 18738 holds no live row; no read was sent."
     },
     {
       "area": "courses",
@@ -9577,7 +9574,7 @@
         "35588 Liberal Arts (A.A. Degree): confidence 50: the record does not cover every course on the state course list"
       ],
       "found_on": "2026-12-16",
-      "recheck_on": "2026-12-23",
+      "recheck_on": "2027-01-03",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -9591,6 +9588,7 @@
         "No source"
       ],
       "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
+      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 1 of West Valley College's rows from the Dec 14 rounds batch carry public false, the same 1 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays.",
       "examples_note": "one item"
     },
     {
