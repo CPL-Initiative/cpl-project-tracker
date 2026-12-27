@@ -1,0 +1,10 @@
+const { chromium } = require("playwright"), dir = __dirname;
+(async () => { const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" }), say = [];
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.on("pageerror", (e) => say.push("ERROR " + e.message)); await p.goto("file://" + dir + "/publish/index.html"); await p.waitForTimeout(700);
+  const nm = () => p.textContent("#mast .nm"); const one = await nm(); await p.waitForTimeout(7300); const two = await nm(); say.push("changes by itself: " + one.trim() + " to " + two.trim());
+  await p.click("#mast .pause"); const held = await nm(); await p.waitForTimeout(7300); say.push("Pause holds: " + (held == await nm()) + ", word now " + await p.textContent("#mast .pause"));
+  await p.click("#mast .nm button"); await p.waitForTimeout(400); say.push("the name opens: " + (await p.textContent(".shm h2")) + ", words " + (await p.textContent(".shm-text")).length); await p.screenshot({ path: dir + "/look_story.jpg", type: "jpeg", quality: 70 });
+  await p.keyboard.press("Escape"); say.push("Escape closes: " + !(await p.locator(".shm").count()) + ", still on " + await p.textContent("#title"));
+  await p.click("#tour [data-go=college]"); await p.click("#tour [data-go=front]"); await p.waitForTimeout(300); say.push("back on the front page, slides showing: " + await p.locator("#mast .shh-slide.on").count() + ", titles " + await p.locator("#title").count());
+  const w = await b.newPage({ viewport: { width: 1440, height: 900 } }); await w.emulateMedia({ reducedMotion: "reduce" }); await w.goto("file://" + dir + "/publish/index.html"); await w.waitForTimeout(500); say.push("still for reduced motion: Pause " + (await w.isVisible("#mast .pause") ? "shows" : "is put away"));
+  console.log(say.join("\n")); await b.close(); })();

@@ -1,0 +1,4 @@
+const { chromium } = require("playwright"), dir = __dirname;
+(async () => { const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" }); const url = "file://" + dir + "/publish/index.html";
+  const shot = async (name, w, h, act) => { const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 }); await p.goto(url); await p.addStyleTag({ content: ".tour{display:none!important}" }); await p.waitForTimeout(600); if (act) await act(p); await p.waitForTimeout(1500); await p.screenshot({ path: dir + "/pic_" + name + ".png" }); await p.close(); };
+  await Promise.all([shot("a", 1440, 820), shot("b", 1440, 640, (p) => p.evaluate(() => document.querySelector('#tour [data-go=college]').click())), shot("c", 390, 820), shot("d", 1440, 640, (p) => p.click("#mast .nm button"))]); await b.close(); })();

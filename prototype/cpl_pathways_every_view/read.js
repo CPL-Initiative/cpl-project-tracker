@@ -1,0 +1,8 @@
+const { chromium } = require("playwright"), fs = require("fs"), dir = __dirname;
+(async () => { const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" }), out = [];
+  for (const w of [1440, 1100, 390]) for (const v of ["front", "college", "pathway"]) { const p = await b.newPage({ viewport: { width: w, height: 900 } }); await p.emulateMedia({ reducedMotion: "reduce" });
+    await p.goto("file://" + dir + "/publish/index.html"); if (v != "front") await p.click("#tour [data-go=" + v + "]"); await p.waitForTimeout(900);
+    const items = await p.evaluate(() => [...document.querySelectorAll("#mast h1,#mast .lead,#mast .word,#mast .who span,#mast .trail li>*,#mast .nm,#mast .cap,#mast .hd,#mast .pause")].filter((x) => x.offsetParent && x.textContent.trim()).flatMap((x) => { const g = document.createRange(); g.selectNodeContents(x); const s = getComputedStyle(x); return [...g.getClientRects()].map((r) => ({ t: x.textContent.trim().slice(0, 28), x: r.x, y: r.y, w: r.width, h: r.height, c: s.color, big: parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700) })); }));
+    await p.addStyleTag({ content: "#mast *{color:transparent!important;text-decoration-color:transparent!important}" }); await p.waitForTimeout(150);
+    const f = dir + "/read_" + w + v + ".png"; await p.screenshot({ path: f }); out.push({ f, w, v, items }); await p.close(); }
+  fs.writeFileSync(dir + "/read.json", JSON.stringify(out)); await b.close(); })();
