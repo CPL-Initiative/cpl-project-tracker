@@ -20,6 +20,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 32 (about 17:10Z): COBIx ON #5600, ONE BLOCKER, FIX IT NOW (worktree `refile_wt`, branch `claude/refile-courses-rulings-s880`)
+- Everything else passes: 2,685 and 499 rows, live key join 0 at 9:10 AM PT, tests green. **The blocker: the 39 rulings held for Sam are tracked nowhere, so they would drop out silently.** COBIx offers (a) rename the bucket to *superseded by a newer save* and call them settled, or (b) keep them held with a hunt row and a recheck date that lists the 39 (course, ruled, since confirmed as).
+- **My choice: (b).** Sam was asked at 16:50Z whether to move the 40 (39 and BUSI M1434) and has not answered, so they are open, not settled. File the hunt row (find the hunts' source file; `collect_hunts.json` is generated on `main`), point the SQL headers and receipts at it, `--check`, both filer tests, push once, then a new Ready line on the new head. If Sam answers first, his answer decides it.
+
 ## NEWEST STATE, 31 (about 17:08Z)
 - **#5602** (record of Imperial Valley and Madera): its conflict on `.load` is resolved (head `da61fd6d4`, `main` merged in once); tests running; mark it ready when `test` is green (low risk).
 - **Vault:** samueltlee/CPLBrain#1120 merged (three rules on the shared memory page, the Digital Center note and page source). The local branch `claude/keen-pascal-owk8cq` sits on the vault's new `main`; the remote branch was deleted at the merge, so run `git fetch --prune` and push it anew at the next vault change. **The checkpoint has nothing left.**
