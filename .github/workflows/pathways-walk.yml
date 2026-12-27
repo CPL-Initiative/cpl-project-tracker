@@ -29,11 +29,27 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.62.1
           bash scripts/install_browser.sh node
+      # A line "branch: claude/<name>" in .run tries that branch before it merges: served here with the list its own builder writes.
+      - name: Name the branch to try
+        id: try
+        run: echo "branch=$(sed -nE 's#^branch: (claude/[A-Za-z0-9._-]+)$#\1#p' kb/pathways_walk/.run | head -1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: steps.try.outputs.branch != ''
+        with:
+          ref: ${{ steps.try.outputs.branch }}
+          path: try
+      - name: Serve that branch
+        if: steps.try.outputs.branch != ''
+        run: |
+          cd try && time python3 kb/_build_pathways_index.py --out kb/status/pathways_index.json
+          (python3 -m http.server 8791 --bind 127.0.0.1 > /dev/null 2>&1 &)
+          echo "PAGE=http://127.0.0.1:8791/index.html" >> "$GITHUB_ENV"; echo "REPORT=kb/pathways_walk/try" >> "$GITHUB_ENV"
       - name: Walk the page
         run: |
-          for lane in front phone 0 1 2 3; do (node scripts/pathways_walk.js kb/pathways_walk/latest "$lane" > "/tmp/$lane.log" 2>&1 || true) & done; wait
+          mkdir -p "${REPORT:=kb/pathways_walk/latest}"
+          for lane in front phone 0 1 2 3; do (node scripts/pathways_walk.js "$REPORT" "$lane" $PAGE > "/tmp/$lane.log" 2>&1 || true) & done; wait
           for lane in front phone 0 1 2 3; do echo "== $lane"; cut -c1-500 "/tmp/$lane.log"; done
       - name: File the report
         run: |
           git config user.name github-actions; git config user.email github-actions@github.com
-          git add kb/pathways_walk/latest && git commit -q -m "CPL Pathways walk: the report" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+          git add "${REPORT:-kb/pathways_walk/latest}" && git commit -q -m "CPL Pathways walk: the report" && git push -q origin "HEAD:${GITHUB_REF_NAME}"

@@ -12,7 +12,7 @@ const { chromium } = require("playwright"), fs = require("fs"), path = require("
 const out = process.argv[2] || "walk", LANE = process.argv[3] || "front", BASE = process.argv[4] || "https://cpl-initiative.github.io/cpl-project-tracker/";
 // A college, what to type in its finder, and why it is here.
 const EXAMPLES = [["Cerritos College", "ironworker", "the apprenticeship that leads to a bachelor's degree"],
-  ["Norco College", "cyber", "a program with credentials to adopt"], ["Foothill College", "dental hygiene", "a bachelor's degree the page maps by hand"],
+  ["Norco College", "construction", "a program with credentials to adopt"], ["Foothill College", "dental hygiene", "a bachelor's degree the page maps by hand"],
   ["American River College", "welding", "a trades certificate"]];
 const rows = [], stopped = [], errors = [];
 let page, shot = 0;
@@ -43,8 +43,14 @@ const listed = () => page.evaluate(() => { const l = document.querySelector("#cp
 const shown = (sel) => page.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getBoundingClientRect().height > 0); return e ? e.innerText.replace(/\s+/g, " ").trim().slice(0, 420) : null; }, sel);
 const has = async (sel) => (await page.locator(sel).filter({ visible: true }).count()) > 0;
 async function press(sel, nth) { const e = page.locator(sel).filter({ visible: true }).nth(nth || 0); await e.scrollIntoViewIfNeeded({ timeout: 4000 }); await e.click({ timeout: 6000 }); }
-async function settled() { for (let i = 0; i < 90; i++) { const c = await cards(); if (c.length && !c.some((x) => /Reading/.test(x))) return c; await wait(500); } return cards(); }
+// A college's page is ready when no figure says Reading; a program's page carries no figure and is ready when its text stands.
+async function settled() { for (let i = 0; i < 90; i++) { const c = await cards(); if (c.length ? !c.some((x) => /Reading/.test(x)) : i > 8 && (await page.locator("#cpl-pathways-root h2").count()) > 0) return c; await wait(500); } return cards(); }
+// Kept in the page itself: milliseconds from the page's start to its first listed program and to its last figure.
+const CLOCK = () => { const t = (window.__walk = {}); const iv = setInterval(() => { const n = Math.round(performance.now()); if (!t.list && document.querySelector("#cplpw-list button.cplpwl-open")) t.list = n; const c = [...document.querySelectorAll("#cpl-pathways-root .cplpw-card")]; if (!t.figures && c.length && !c.some((x) => /Reading/.test(x.textContent))) { t.figures = n; clearInterval(iv); } }, 100); };
+let asked = 0;
+const clock = async () => Object.assign({}, await page.evaluate(() => window.__walk || null), { databaseReads: asked });
 async function go(hash) {
+  asked = 0;
   await page.goto("about:blank"); await page.goto(BASE + "#" + hash, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#cpl-pathways-root *", { timeout: 30000 }); await wait(2500);
   const open = page.locator("text=Begin the day"); const first = await open.count();
@@ -76,10 +82,11 @@ async function record(college, words) {
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const open = async (w) => { page = await (await b.newContext({ viewport: { width: w, height: 900 }, acceptDownloads: true })).newPage(); page.on("pageerror", (e) => errors.push(clean(e.message).slice(0, 200)));
+    page.on("request", (q) => { if (/\.supabase\.co\//.test(q.url())) asked++; }); await page.addInitScript(CLOCK);
     await page.route("**/*", (r) => { const q = r.request(); if (q.method() === "GET" || q.method() === "OPTIONS" || q.method() === "HEAD") return r.continue(); stopped.push(q.method() + " " + q.url().split("?")[0].slice(0, 120)); return r.abort(); }); };
   await open(LANE === "phone" ? 390 : 1440);
   if (LANE === "front") {
-  await part("the front page", async () => { const p = await go("cpl-pathways"); const c = await settled(); await picture("front", true); return { ok: c.length > 0 && !c.some((x) => /Reading|TBA/.test(x)), paintingFirst: p, cards: c, list: await listed(), sees: await seen() }; });
+  await part("the front page", async () => { const p = await go("cpl-pathways"); const c = await settled(); await picture("front", true); return { ok: c.length > 0 && !c.some((x) => /Reading|TBA/.test(x)), clock: await clock(), paintingFirst: p, cards: c, list: await listed(), sees: await seen() }; });
   await part("the filter words", async () => { const got = {}; for (const w of ["Degrees", "Certificates", "Noncredit", "CPL here", "Could adopt", "All"]) { await press("#cplpw-list button:has-text('" + w + "')"); await wait(700); got[w] = (await listed()).says; } return { got }; });
   await part("the finder across the state", async () => { const l = await find("welding"); return { ok: l.rows > 0, list: l }; });
   await part("the Credentials side", async () => { await press("#cpl-pathways-root button:has-text('Credentials')"); await wait(3500); await picture("credentials", true); return { list: await listed(), sees: await seen() }; });
@@ -87,7 +94,7 @@ async function record(college, words) {
   if (EXAMPLES[LANE]) { const [c, w] = EXAMPLES[LANE]; await part("the page opens for " + c, async () => { await go("cpl-pathways"); await settled(); return {}; }); await record(c, w); }
   if (LANE === "front") await part("the Cerritos bachelor's degree", async () => { await go("cpl-pathways/college/Cerritos%20College/pathway/cerritos-field-ironworker-bs"); await wait(3000); await picture("cerritos_bs", true); return { sees: await seen() }; });
   if (LANE === "phone") for (const [n, h] of [["front", "cpl-pathways"], ["college", "cpl-pathways/college/Cerritos%20College"], ["degree", "cpl-pathways/college/Cerritos%20College/pathway/cerritos-field-ironworker-bs"]])
-    await part("on a phone: the " + n, async () => { await go(h); await settled(); await picture("phone_" + n, true); const s = await seen(); return { ok: s.sideways <= 1, high: s.high, sideways: s.sideways }; });
+    await part("on a phone: the " + n, async () => { await go(h); await settled(); await picture("phone_" + n, true); const s = await seen(); return { ok: s.sideways <= 1, clock: await clock(), high: s.high, sideways: s.sideways }; });
   await b.close();
   const o = { lane: LANE, walked: new Date().toISOString().slice(0, 16) + "Z", page: BASE, parts: rows.length, failing: rows.filter((r) => !r.ok).length, writesStopped: [...new Set(stopped)], errors: [...new Set(errors)], rows };
   fs.writeFileSync(path.join(out, "walk_" + LANE + ".json"), JSON.stringify(o, null, 1) + "\n");
