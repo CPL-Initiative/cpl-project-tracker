@@ -2513,6 +2513,7 @@
       ".ccol-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
       ".ccol-ai-pick span{display:block;font-size:12px;color:var(--cmn-muted);}",
       ".ccol-ai-pick input{font:inherit;width:100%;box-sizing:border-box;min-height:32px;padding:2px 8px;border:1px solid var(--cmn-muted);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
+      ".ccol-swap-in{grid-column:1/-1;}",
       ".ccol-swap-tick{display:flex;gap:8px;align-items:flex-start;min-height:24px;}",
       ".ccol-swap-tick input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--cmn-accent);}",
       ".ccol-swap-tick span span{display:block;overflow-wrap:anywhere;}",
@@ -4001,7 +4002,7 @@
     SWAP_IN.forEach(function (o) { pick.appendChild(el("option", { value: o[0], text: o[1] })); }); pick.value = F.col;
     pick.addEventListener("change", function () { F.col = pick.value; });
     box.appendChild(el("p", { text: "The words change in " + (titles.length === 1 ? "the one title" : "the " + fmt(titles.length) + " titles") + " the list shows now. Every change is shown first." }));
-    box.appendChild(el("div", { class: "ccol-ai-picks" }, [el("label", { class: "ccol-ai-pick" }, [el("span", { text: "Look in" }), pick]), field("ccol-swap-find", "Find", F.find, function (v) { F.find = v; }), field("ccol-swap-rep", "Replace with", F.rep, function (v) { F.rep = v; })]));
+    box.appendChild(el("div", { class: "ccol-ai-picks" }, [el("label", { class: "ccol-ai-pick ccol-swap-in" }, [el("span", { text: "Look in" }), pick]), field("ccol-swap-find", "Find", F.find, function (v) { F.find = v; }), field("ccol-swap-rep", "Replace with", F.rep, function (v) { F.rep = v; })]));
     box.appendChild(el("div", { class: "ccol-ai-acts" }, [tick("ccol-swap-case", "Match capitals", F.mcase, function (v) { F.mcase = v; }), tick("ccol-swap-whole", "The whole value only", F.whole, function (v) { F.whole = v; })]));
     var ready = mine().length;
     box.appendChild(el("div", { class: "ccol-ai-acts" }, [ready ? press("ccol-swap-save", "Save " + (ready === 1 ? "this change" : "these " + fmt(ready) + " changes"), save, !can, true) : null,
