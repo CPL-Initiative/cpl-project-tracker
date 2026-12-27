@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 82 (written Dec 27, about 20:53Z)
+
+- **The saving checkpoint's documents are done:** branch `claude/s880-checkpoint-2`, head `9a20dda80`, 28 files, no pull request yet. **To do:** read its handoff and rulings rows; file the six memory rows (`$S/cp2_memory_rows.md`) in `cpl_memory` with a `cpl_memory_log` line each, plus two more (the life-of-an-M-ID slide; the exhibit names holds follow Rule 5g); open the pull request (docs only, low risk) once #5615 is in; up to two friction issues for the whole session (candidates: `checkpoint-docs.md` still asks for the retired settings block and a moniker; the docs lint prints the work copy's folder name; tests that read a live status file as if it could not change).
+- **#5616, change before it merges:** its Library receipt names the private page (title, slug, file name). Make it neutral: a file name with no subject, only the table, the id, who added it, when, the count and the undo line. Push that AFTER #5615 merges, so its tests run on a mended `main`; then the Ready line (a new head needs a new COBIx look).
+- **The second mapped re-mint:** its goal is met, and no card asks Sam. Next: re-measure batch 1 with a dry run, then one ask with real examples.
+
 ## NEWEST STATE, 81 (written Dec 27, about 20:49Z)
 
 - **#5610, find and replace for exhibit titles, MERGED** (20:38Z). Follow-ups it opens: the old Exhibits list and its side panel leave the tab; one save call that checks and writes from one read (the Undo race); one read of every title before the loop; look at it live once Pages has built.
