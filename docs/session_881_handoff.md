@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 85 (written Dec 27, about 21:03Z)
+
+- **All 30 tests that read the list or the readiness file pass** with #5615's change, and the generated-files check on the exhibit names branch is clean. `$S/posts/pr_names3.md` is final: **open that pull request the moment #5615 merges** (head `claude/exhibit-names-kinds-s880`, title *Exhibit names: three narrow holds, and a dry run that lists what passes by its evidence*).
+- **When #5615 merges, in one go:** push `$S/verify` (#5616: text, ready), mark #5617 ready, open the exhibit names pull request, look at #5614.
+
 ## NEWEST STATE, 84 (written Dec 27, about 20:58Z)
 
 - **#5616 is a draft again, on purpose,** so the merge workflow cannot take it before its Library receipt is neutral. The change is **committed in `$S/verify`, not pushed** (it waits for #5615, so its tests run once on a mended `main`). After #5615 merges: `git push`, PATCH the text from `$S/posts/pr_rcpt.md`, mark it ready, and when `test` is green post *Ready for COBIx review on <head>*.
