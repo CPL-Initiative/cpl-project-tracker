@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-27T14:46:57Z",
+  "written_at": "2026-12-27T15:03:23Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -169,8 +169,8 @@
     "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
     "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
     "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-    "slo": "Course SLO reads are committed for 75 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-    "objectives": "Course objectives are committed for 60 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, chaffey, citruscollege, clovis, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_glendale, elumen_marin, elumen_mccd, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillscoalinga, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, napa_valley, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, san_mateo, sbcc, sdccd, shasta, sierra, siskiyous, sjcc, victorvalley) under kb/course_outcomes/<host>/, not yet read per college here."
+    "slo": "Course SLO reads are committed for 79 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+    "objectives": "Course objectives are committed for 64 hosts (butte, ccc, cccd, cerritos_simplesyllabus, chabot, chaffey, citruscollege, clovis, cos, craftonhills, cuesta, cuyamaca, elumen_avc, elumen_bakersfield, elumen_barstow, elumen_deanza, elumen_glendale, elumen_marin, elumen_mccd, elumen_mendocino, elumen_porterville, elumen_pvc, elumen_sccollege, elumen_solano, elumen_wcc, elumen_westhillscoalinga, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_el_camino, grok_evergreen_valley, grok_foothill, grok_grossmont, grok_lassen, grok_mt_san_jacinto, grok_santa_rosa_junior, hancockcollege, laccd, lan, laspositas, lbcc_public, monterey_peninsula_handover, msjc_crosslist, mtsac_webcms, napa_valley, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, san_mateo, sbcc, sdccd, shasta, sierra, siskiyous, sjcc, victorvalley) under kb/course_outcomes/<host>/, not yet read per college here."
   },
   "statewide": {
     "colleges": 118,
@@ -5601,7 +5601,9 @@
       },
       "programs_file": null,
       "outcomes_file": "kb/status/commons_data_programs/barstow_community.outcomes.json",
-      "outline_system": null,
+      "outline_system": [
+        "elumen_public_view"
+      ],
       "objectives_printed": null,
       "read_at": "2026-11-20T06:32:05Z",
       "read_kind": "capture",
@@ -5648,7 +5650,13 @@
           "cost_usd": 4.96,
           "platform": "pdf"
         },
-        "slo_read": null,
+        "slo_read": {
+          "run": "52113989532",
+          "at": "2026-12-27T13:58:27Z",
+          "system": "elumen_public_view",
+          "source_kind": "course_outline",
+          "file": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json"
+        },
         "plo_programs": 72,
         "ppm_member": null,
         "maps": {
@@ -6624,7 +6632,8 @@
       "programs_file": "kb/status/commons_data_programs/citrus.json",
       "outcomes_file": "kb/status/commons_data_programs/citrus.outcomes.json",
       "outline_system": [
-        "courseleaf"
+        "courseleaf",
+        "elumen_public_view"
       ],
       "objectives_printed": null,
       "read_at": "2026-12-02T06:22:38Z",
@@ -6678,11 +6687,11 @@
           "platform": "courseleaf"
         },
         "slo_read": {
-          "run": "48120213385",
-          "at": "2026-12-08T17:50:22Z",
-          "system": "courseleaf",
+          "run": "52113989532",
+          "at": "2026-12-27T14:09:03Z",
+          "system": "elumen_public_view",
           "source_kind": "course_outline",
-          "file": "kb/course_outcomes/citruscollege/read_48120213385_p1of1.json"
+          "file": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json"
         },
         "plo_programs": 182,
         "ppm_member": null,
@@ -12425,7 +12434,9 @@
       },
       "programs_file": "kb/status/commons_data_programs/mendocino.json",
       "outcomes_file": "kb/status/commons_data_programs/mendocino.outcomes.json",
-      "outline_system": null,
+      "outline_system": [
+        "elumen_public_view"
+      ],
       "objectives_printed": null,
       "read_at": "2026-11-24T07:27:29Z",
       "read_kind": "capture",
@@ -12472,7 +12483,13 @@
           "cost_usd": 6.76,
           "platform": "pdf"
         },
-        "slo_read": null,
+        "slo_read": {
+          "run": "52113989532",
+          "at": "2026-12-27T13:45:41Z",
+          "system": "elumen_public_view",
+          "source_kind": "course_outline",
+          "file": "kb/course_outcomes/elumen_mendocino/read_52113989532_p1of1.json"
+        },
         "plo_programs": 91,
         "ppm_member": null,
         "maps": {
@@ -14170,7 +14187,9 @@
       },
       "programs_file": null,
       "outcomes_file": "kb/status/commons_data_programs/palo_verde.outcomes.json",
-      "outline_system": null,
+      "outline_system": [
+        "elumen_public_view"
+      ],
       "objectives_printed": null,
       "read_at": "2026-11-30T06:21:24Z",
       "read_kind": "capture",
@@ -14219,7 +14238,13 @@
           "cost_usd": 5.12,
           "platform": "acalog"
         },
-        "slo_read": null,
+        "slo_read": {
+          "run": "52113989532",
+          "at": "2026-12-27T14:22:23Z",
+          "system": "elumen_public_view",
+          "source_kind": "course_outline",
+          "file": "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json"
+        },
         "plo_programs": 65,
         "ppm_member": null,
         "maps": {
@@ -14237,8 +14262,8 @@
       "census_collected": 27,
       "census_set_aside": 0,
       "slo_next": {
-        "state": "held",
-        "why": "its 2026-27 catalog moved to Acalog, where the read has no course page parser; its 2025-26 eLumen pages printed SLOs (S451, 2026-10-23)",
+        "state": "skip",
+        "why": "the census found no course outline system",
         "runnable": false
       }
     },
@@ -17544,7 +17569,9 @@
       },
       "programs_file": "kb/status/commons_data_programs/woodland_community.json",
       "outcomes_file": "kb/status/commons_data_programs/woodland_community.outcomes.json",
-      "outline_system": null,
+      "outline_system": [
+        "elumen_public_view"
+      ],
       "objectives_printed": null,
       "read_at": "2026-11-19T13:04:46Z",
       "read_kind": "capture",
@@ -17590,7 +17617,13 @@
           "cost_usd": 4.72,
           "platform": "pdf"
         },
-        "slo_read": null,
+        "slo_read": {
+          "run": "52113989532",
+          "at": "2026-12-27T14:09:03Z",
+          "system": "elumen_public_view",
+          "source_kind": "course_outline",
+          "file": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json"
+        },
         "plo_programs": 63,
         "ppm_member": null,
         "maps": {
@@ -17638,7 +17671,9 @@
       },
       "programs_file": "kb/status/commons_data_programs/yuba.json",
       "outcomes_file": "kb/status/commons_data_programs/yuba.outcomes.json",
-      "outline_system": null,
+      "outline_system": [
+        "elumen_public_view"
+      ],
       "objectives_printed": null,
       "read_at": "2026-11-26T08:46:50Z",
       "read_kind": "capture",
@@ -17684,7 +17719,13 @@
           "cost_usd": 7.65,
           "platform": "pdf"
         },
-        "slo_read": null,
+        "slo_read": {
+          "run": "52113989532",
+          "at": "2026-12-27T14:09:03Z",
+          "system": "elumen_public_view",
+          "source_kind": "course_outline",
+          "file": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json"
+        },
         "plo_programs": 90,
         "ppm_member": null,
         "maps": {
@@ -27364,15 +27405,12 @@
           "name": "Bakersfield College"
         },
         "barstow_community": {
-          "why": "read_on_branch",
-          "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
+          "why": "read_filed",
+          "words": "read filed December 27, 2026, not loaded",
           "reads": [
             "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json",
-            "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json",
-            "kb/course_outcomes/elumen_trial_barstow_s880-barstow/read.json",
             "kb/course_outcomes/elumen_trial_barstow_s880-barstow/read.json"
           ],
-          "branch": "claude/slo-elumen-guest-s880",
           "name": "Barstow Community College"
         },
         "calbright_credit": {
@@ -27436,31 +27474,24 @@
           "name": "Imperial Valley College"
         },
         "madera": {
-          "partial": {
-            "words": "partial: a trial read 12 of 459 outlines",
-            "basis": "trial",
-            "source": "kb/course_outcomes/trial_52119113535/read.json"
-          },
           "why": "read_on_branch",
-          "words": "read on a branch, not merged (claude/outline-readers-s880, December 27, 2026)",
+          "words": "read on a branch, not merged (claude/slo-madera-s880, December 27, 2026)",
           "reads": [
+            "kb/course_outcomes/madera/read_52119799261_p1of1.json",
             "kb/course_outcomes/trial_52115204957/read.json",
             "kb/course_outcomes/trial_52119113535/read.json",
             "kb/course_outcomes/trial_52119113535/read.json"
           ],
-          "branch": "claude/outline-readers-s880",
+          "branch": "claude/slo-madera-s880",
           "name": "Madera College"
         },
         "mendocino": {
-          "why": "read_on_branch",
-          "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
+          "why": "read_filed",
+          "words": "read filed December 27, 2026, not loaded",
           "reads": [
             "kb/course_outcomes/elumen_mendocino/read_52113989532_p1of1.json",
-            "kb/course_outcomes/elumen_mendocino/read_52113989532_p1of1.json",
-            "kb/course_outcomes/elumen_trial_mendocino_s880-mendocino/read.json",
             "kb/course_outcomes/elumen_trial_mendocino_s880-mendocino/read.json"
           ],
-          "branch": "claude/slo-elumen-guest-s880",
           "name": "Mendocino College"
         },
         "miracosta": {
@@ -27499,15 +27530,12 @@
             "basis": "named",
             "source": "ruling, 2026-12-10; kb/reference/college_collection_paths.json Palo Verde College course SLOs: www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes), blocker \"only part of the 362 proxy courses match\""
           },
-          "why": "read_on_branch",
-          "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
+          "why": "read_filed",
+          "words": "read filed December 27, 2026, not loaded",
           "reads": [
             "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json",
-            "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json",
-            "kb/course_outcomes/elumen_trial_pvc_s880-pvc/read.json",
             "kb/course_outcomes/elumen_trial_pvc_s880-pvc/read.json"
           ],
-          "branch": "claude/slo-elumen-guest-s880",
           "name": "Palo Verde College"
         },
         "pasadena_city": {
@@ -27552,15 +27580,12 @@
           "name": "Ventura College"
         },
         "woodland_community": {
-          "why": "read_on_branch",
-          "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
+          "why": "read_filed",
+          "words": "read filed December 27, 2026, not loaded",
           "reads": [
             "kb/course_outcomes/elumen_trial_wcc_s880-wcc/read.json",
-            "kb/course_outcomes/elumen_trial_wcc_s880-wcc/read.json",
-            "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json",
             "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json"
           ],
-          "branch": "claude/slo-elumen-guest-s880",
           "name": "Woodland Community College"
         },
         "yuba": {
