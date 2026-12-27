@@ -16,6 +16,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 24 (about 16:35Z): #5598 HAS A REAL BLOCKER, FIX IT FIRST
+- **COBIx, 16:32Z: 230 of the 2,920 December 26 keys are already live under Sam's own login** (219 `discipline_bulk_confirm`, saved 5:30 to 5:37 AM PT; 11 `discipline`, 5:37 to 5:38 AM PT), all with the same value as the file. The exact-count guard would roll the whole file back. **My own check at 16:23Z counted only the bot cohorts, not the keys, so "none are there already" was wrong: tell Sam plainly.**
+- **Fix:** a new pull request refiles December 26 from a fresh key read: drop the keys already saved, `declared-rows: public.kb_curation 2690` in the SQL and the rollback, receipt counts and md5, `python3 kb/_file_courses_dec26.py --check`. **Do the same key join for the December 27 file (754 rows) before its apply pull request.** The `.apply` change can ride in the same pull request only if the rules allow it; otherwise #5598 waits for the refile, then its key join again, 0 expected.
+- **#5596:** COBIx says no blockers (on `081e6097e`; the head is now `838b6ee30`, documents only). Its options: take the resting underline out of `kb-portal/styles.css:96`, `fact-sheet/factsheet.css:140,242`, `sierra/sierra.css:180,186` in the public header pull request, with weight 600 inside a sentence; let the docs audit flag a resting underline in public CSS.
+
 ## NEWEST STATE, 23 (about 16:37Z)
 - **#5596 (checkpoint) is marked ready at `838b6ee30`;** `check_generated.sh` current; friction issue #5599 filed (a worktree takes 1.8 GB). LEFT of the checkpoint: the vault's `wiki/concepts/shared-memory.md` lines (links, header) and the #3358 line for the 13th and 14th compacts.
 - **Loads:** Woodland live (642 posted, 642 inserted). Palo Verde loading, run 52138294729 (828 rows expected).
