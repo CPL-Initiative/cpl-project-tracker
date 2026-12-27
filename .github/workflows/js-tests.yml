@@ -3627,6 +3627,10 @@ jobs:
       - name: Bridge slide of the slide deck (kb/_build_deck_bridge.py)
         if: matrix.shard == 4
         run: python3 tests/deck_bridge_test.py
+      # The published list of programs the CPL Pathways front page opens on (Sam, 2026-12-27).
+      - name: The published list of programs (kb/_build_pathways_index.py)
+        if: matrix.shard == 4
+        run: python3 tests/pathways_index_test.py
       # The blocked-catalog hunt: one to-do on the College Data Collection page and the Commons (S678, #3464 item 8).
       - name: Blocked-catalog to-do (kb/_blocked_catalogs.py)
         if: matrix.shard == 5

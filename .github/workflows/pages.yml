@@ -170,6 +170,11 @@ jobs:
       - name: Count the slide deck's bridge from courses to credentials
         run: python3 kb/_build_deck_bridge.py --out _site/kb/status/deck_bridge.json || echo "::warning title=Bridge slide not counted::kb/_build_deck_bridge.py failed; the slide deck leaves the slide out."
 
+      # Every catalog program with its counts, for the front page of CPL Pathways (Sam, 2026-12-27). Read once an hour with the page's own
+      # public key into _site, never committed; with no file the page reads the table itself, 82 requests a visit.
+      - name: List every program for the CPL Pathways front page
+        run: python3 kb/_build_pathways_index.py --out _site/kb/status/pathways_index.json --keep https://cpl-initiative.github.io/cpl-project-tracker/kb/status/pathways_index.json || echo "::warning title=Program list not built::kb/_build_pathways_index.py failed; CPL Pathways reads the table itself, which takes about 25 seconds."
+
       # Cache-bust the published assets. Sam, 2026-08-22: "I fear users may be
       # looking at stale screens." index.html shipped 38 <script> tags with no
       # version query, and COBI lazy-loads 34 more tab modules by name — so a
