@@ -1,0 +1,4778 @@
+[
+ {
+  "id": "ACCT 120",
+  "topics": [
+   {
+    "topic": "use of accounting information by managers",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "decision-making",
+    "in": [
+     1,
+     2,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "controlling",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     7,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "planning",
+    "in": [
+     1,
+     2,
+     4,
+     7,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "managerial accounting concepts",
+    "in": [
+     2,
+     3,
+     6,
+     7,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "costing systems and methods",
+    "in": [
+     2,
+     4,
+     5,
+     7,
+     8,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "cost-volume-profit analysis",
+    "in": [
+     2,
+     4,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "directing operations",
+    "in": [
+     2,
+     4,
+     7,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "budgeting",
+    "in": [
+     1,
+     4,
+     8,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "cost terms and concepts",
+    "in": [
+     2,
+     7,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "cost behavior",
+    "in": [
+     2,
+     7,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "standard costs",
+    "in": [
+     2,
+     4,
+     8,
+     12
+    ]
+   },
+   {
+    "topic": "capital budgeting",
+    "in": [
+     4,
+     8,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "performance evaluation",
+    "in": [
+     1,
+     3,
+     5,
+     7
+    ]
+   },
+   {
+    "topic": "manufacturing and service environments",
+    "in": [
+     2,
+     7,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "cost control",
+    "in": [
+     1,
+     3,
+     7
+    ]
+   },
+   {
+    "topic": "cost structure",
+    "in": [
+     2,
+     7,
+     10
+    ]
+   },
+   {
+    "topic": "profit planning",
+    "in": [
+     2,
+     7,
+     8
+    ]
+   },
+   {
+    "topic": "pricing",
+    "in": [
+     1,
+     4,
+     12
+    ]
+   },
+   {
+    "topic": "variance analysis",
+    "in": [
+     2,
+     11
+    ]
+   },
+   {
+    "topic": "responsibility accounting",
+    "in": [
+     2,
+     4
+    ]
+   },
+   {
+    "topic": "financial statement analysis",
+    "in": [
+     8,
+     12
+    ]
+   },
+   {
+    "topic": "information for internal users",
+    "in": [
+     3,
+     5
+    ]
+   },
+   {
+    "topic": "job order and process costing",
+    "in": [
+     12
+    ]
+   },
+   {
+    "topic": "incremental analysis",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "relevant costs",
+    "in": [
+     11
+    ]
+   },
+   {
+    "topic": "contribution margin",
+    "in": [
+     8
+    ]
+   },
+   {
+    "topic": "cash flow analysis",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "evaluation of business segments",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "ethical issues",
+    "in": [
+     6
+    ]
+   }
+  ],
+  "description": "Managerial accounting concepts and techniques, with a focus on the use of accounting information by managers in planning, in directing and controlling operations, and in decision making. The study of costs includes costing systems and cost-volume-profit analysis.",
+  "some_also": "Some colleges also include budgeting, cost behavior, standard costs, and performance evaluation."
+ },
+ {
+  "id": "AG-AB 104",
+  "topics": [
+   {
+    "topic": "business of the agricultural industry",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "economic aspects of agriculture",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "agricultural producers and consumers",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "management principles",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "operation of an agricultural enterprise",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "decision-making process",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "the food system",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "marketing",
+    "in": [
+     6,
+     9
+    ]
+   },
+   {
+    "topic": "accounting",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "sales",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "leadership",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "consumer demand",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "farm technology",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "forms of business organization",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "credit and capital requirements",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "California farm-related industries",
+    "in": [
+     6
+    ]
+   }
+  ],
+  "description": "Agriculture as a business, including the economic aspects of the industry and their implications for producers, consumers, and the food system. Principles of management are introduced as they relate to day-to-day operations and decision making in an agricultural enterprise.",
+  "some_also": "Some colleges also include marketing."
+ },
+ {
+  "id": "AG-MA 108 L",
+  "topics": [
+   {
+    "topic": "tractor operation",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "use in agriculture",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "maintenance",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "safe operation",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "selection of tractors or equipment",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     9
+    ]
+   },
+   {
+    "topic": "wheel tractors",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     9
+    ]
+   },
+   {
+    "topic": "agricultural machinery or equipment",
+    "in": [
+     1,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "adjustment",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     8
+    ]
+   },
+   {
+    "topic": "track or crawler tractors",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ]
+   },
+   {
+    "topic": "design principles",
+    "in": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "topic": "tractors in the construction industry",
+    "in": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "topic": "laboratory work",
+    "in": [
+     4,
+     5,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "harvesting equipment",
+    "in": [
+     7,
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "implements",
+    "in": [
+     6,
+     7,
+     10
+    ]
+   },
+   {
+    "topic": "machinery management",
+    "in": [
+     6,
+     7,
+     10
+    ]
+   },
+   {
+    "topic": "tillage equipment",
+    "in": [
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "planting equipment",
+    "in": [
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "precision farming",
+    "in": [
+     7,
+     10
+    ]
+   },
+   {
+    "topic": "repair",
+    "in": [
+     8,
+     9
+    ]
+   },
+   {
+    "topic": "efficient operation",
+    "in": [
+     5,
+     6
+    ]
+   },
+   {
+    "topic": "testing and evaluating tractor performance",
+    "in": [
+     5,
+     6
+    ]
+   },
+   {
+    "topic": "spraying or chemical application equipment",
+    "in": [
+     8,
+     9
+    ]
+   },
+   {
+    "topic": "equipment calibration",
+    "in": [
+     8
+    ]
+   },
+   {
+    "topic": "inspection and set-up",
+    "in": [
+     10
+    ]
+   },
+   {
+    "topic": "field layout",
+    "in": [
+     10
+    ]
+   },
+   {
+    "topic": "tractor functions and economics",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "loaders and backhoes",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "landscape equipment",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "forklifts",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "custom farm operations",
+    "in": [
+     7
+    ]
+   }
+  ],
+  "description": "Safe operation, selection, adjustment, and maintenance of the tractors used in agriculture, including both wheel and track type tractors. Other agricultural machinery and equipment are also covered, with emphasis on proper operation and on safe practices in their use.",
+  "some_also": "Some colleges also include design principles, tractors used in construction, machinery management, and harvesting equipment."
+ },
+ {
+  "id": "ALTF 100 X",
+  "topics": [
+   {
+    "topic": "hybrid vehicles",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "topic": "electric vehicles",
+    "in": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "topic": "battery power or storage",
+    "in": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "topic": "high voltage systems",
+    "in": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   {
+    "topic": "vehicle service",
+    "in": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   {
+    "topic": "hybrid generation systems",
+    "in": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "topic": "integrated systems from many manufacturers",
+    "in": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "topic": "safety procedures",
+    "in": [
+     1,
+     2,
+     5
+    ]
+   },
+   {
+    "topic": "maintenance",
+    "in": [
+     3,
+     5
+    ]
+   },
+   {
+    "topic": "physics of battery storage",
+    "in": [
+     3,
+     4
+    ]
+   },
+   {
+    "topic": "alternative fuel systems",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "repair",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "component failure analysis",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "regenerative braking",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "specialized tools and equipment",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "fuel cell power",
+    "in": [
+     1
+    ]
+   },
+   {
+    "topic": "diagnosis",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "vehicle design and operation",
+    "in": [
+     5
+    ]
+   }
+  ],
+  "description": "Hybrid and electric power in vehicles, including battery power and storage, hybrid generation systems, and the integrated systems of many manufacturers. High voltage systems are discussed, along with safety procedures and the service of hybrid and electric vehicles.",
+  "some_also": "Some colleges also include vehicle maintenance and the physics of battery storage."
+ },
+ {
+  "id": "ARTS 200",
+  "topics": [
+   {
+    "topic": "drawing the human figure",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "human anatomy",
+    "in": [
+     1,
+     3,
+     4,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "drawing from observation or live models",
+    "in": [
+     1,
+     2,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "interpretive or expressive drawing",
+    "in": [
+     1,
+     2,
+     3,
+     7,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "structure",
+    "in": [
+     5,
+     6,
+     8,
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "variety of drawing media",
+    "in": [
+     1,
+     7,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "drawing techniques",
+    "in": [
+     1,
+     7,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "historical and contemporary figure drawing",
+    "in": [
+     1,
+     3,
+     7,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "proportion",
+    "in": [
+     1,
+     4,
+     5,
+     9
+    ]
+   },
+   {
+    "topic": "composition",
+    "in": [
+     1,
+     4,
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "studio practice",
+    "in": [
+     1,
+     4,
+     12
+    ]
+   },
+   {
+    "topic": "descriptive approaches",
+    "in": [
+     3,
+     7,
+     10
+    ]
+   },
+   {
+    "topic": "movement",
+    "in": [
+     1,
+     6
+    ]
+   },
+   {
+    "topic": "form",
+    "in": [
+     1,
+     9
+    ]
+   },
+   {
+    "topic": "gesture drawing",
+    "in": [
+     1
+    ]
+   },
+   {
+    "topic": "cross-contour and planar analysis",
+    "in": [
+     1
+    ]
+   },
+   {
+    "topic": "linear and tonal techniques",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "figure in space",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "skeleton study",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "rapid figure indication",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "advertising, fashion, and illustration",
+    "in": [
+     5
+    ]
+   }
+  ],
+  "description": "Drawing of the human figure from observation or from live models, as an introduction to figure drawing. Topics include human anatomy and its use in drawing the figure, along with expressive and interpretive approaches to the human form.",
+  "some_also": "Some colleges also include structure, proportion, a variety of drawing media, and historical and contemporary figure drawing."
+ },
+ {
+  "id": "BSOT 122 X",
+  "topics": [
+   {
+    "topic": "Microsoft Excel",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "intermediate or advanced features",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "pivot tables",
+    "in": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "macros",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "charts",
+    "in": [
+     1,
+     2,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "functions",
+    "in": [
+     1,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "templates",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "data validation",
+    "in": [
+     1,
+     2,
+     4,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "data analysis",
+    "in": [
+     1,
+     7,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "problem solving",
+    "in": [
+     1,
+     3,
+     4,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "multiple worksheets",
+    "in": [
+     1,
+     4,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "pivot charts",
+    "in": [
+     2,
+     4,
+     8,
+     11
+    ]
+   },
+   {
+    "topic": "formulas",
+    "in": [
+     2,
+     4,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "what-if analysis",
+    "in": [
+     7,
+     8,
+     11
+    ]
+   },
+   {
+    "topic": "chart formatting",
+    "in": [
+     1,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "tracking changes",
+    "in": [
+     1,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "resolving conflicts",
+    "in": [
+     1,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "Visual Basic for Applications",
+    "in": [
+     2,
+     4,
+     11
+    ]
+   },
+   {
+    "topic": "creating spreadsheets",
+    "in": [
+     4,
+     5,
+     10
+    ]
+   },
+   {
+    "topic": "formula auditing",
+    "in": [
+     2,
+     4
+    ]
+   },
+   {
+    "topic": "goal seek",
+    "in": [
+     7,
+     8
+    ]
+   },
+   {
+    "topic": "lookup functions",
+    "in": [
+     5,
+     8
+    ]
+   },
+   {
+    "topic": "collaboration tools",
+    "in": [
+     4,
+     7
+    ]
+   },
+   {
+    "topic": "SmartArt images",
+    "in": [
+     2,
+     4
+    ]
+   },
+   {
+    "topic": "business applications",
+    "in": [
+     4,
+     8
+    ]
+   },
+   {
+    "topic": "financial information",
+    "in": [
+     10
+    ]
+   },
+   {
+    "topic": "accounting-based problems",
+    "in": [
+     3
+    ]
+   },
+   {
+    "topic": "importing data",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "data tables",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "logical expressions",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "database use",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "graphic presentations",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "three-dimensional worksheets",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "autofilters",
+    "in": [
+     11
+    ]
+   },
+   {
+    "topic": "integration with other programs",
+    "in": [
+     11
+    ]
+   }
+  ],
+  "description": "Intermediate to advanced features of the Microsoft Excel spreadsheet program, including those used to work with and analyze data. Functions, charts, and pivot tables are covered, along with the use of templates, data validation, and macros in worksheets.",
+  "some_also": "Some colleges also include problem solving, multiple worksheets, formulas, and what-if analysis."
+ },
+ {
+  "id": "CDEV 110",
+  "topics": [
+   {
+    "topic": "child development in societal contexts",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "socialization",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "interrelationship of family, school, and community",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "collaboration between family, community, and schools",
+    "in": [
+     1,
+     2,
+     4,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "supporting children's development",
+    "in": [
+     1,
+     2,
+     4,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "relationships with families",
+    "in": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     10
+    ]
+   },
+   {
+    "topic": "identity development",
+    "in": [
+     2,
+     3,
+     5,
+     6,
+     10
+    ]
+   },
+   {
+    "topic": "historical and sociocultural factors",
+    "in": [
+     2,
+     3,
+     5,
+     6,
+     10
+    ]
+   },
+   {
+    "topic": "supporting and empowering families",
+    "in": [
+     2,
+     3,
+     5,
+     6,
+     10
+    ]
+   },
+   {
+    "topic": "development from birth through adolescence",
+    "in": [
+     4,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "role of the family",
+    "in": [
+     7,
+     8
+    ]
+   },
+   {
+    "topic": "community services for families",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "early childhood practice",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "diversity",
+    "in": [
+     8
+    ]
+   },
+   {
+    "topic": "patterns of family living",
+    "in": [
+     8
+    ]
+   },
+   {
+    "topic": "parenting styles and child-rearing",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "communication",
+    "in": [
+     5
+    ]
+   }
+  ],
+  "description": "Socialization and the development of children in societal contexts, focusing on the interrelated roles of family, school, and community. Collaboration between families, schools, and communities in support of children's development is explored, along with the importance of relationships with families.",
+  "some_also": "Some colleges also include identity development, historical and sociocultural factors, and development from birth through adolescence."
+ },
+ {
+  "id": "COMM 170",
+  "topics": [
+   {
+    "topic": "oral interpretation of literature",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "poetry",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "prose",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "drama",
+    "in": [
+     1,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "analysis of literature",
+    "in": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     8,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "techniques and skills of oral presentation",
+    "in": [
+     2,
+     4,
+     6,
+     7,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "performance of literature",
+    "in": [
+     5,
+     6,
+     7,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "theory of interpretation",
+    "in": [
+     1,
+     5,
+     6,
+     7,
+     8,
+     11
+    ]
+   },
+   {
+    "topic": "communicating the meaning of literature",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     11
+    ]
+   },
+   {
+    "topic": "selection of literature",
+    "in": [
+     1,
+     6,
+     7,
+     12
+    ]
+   },
+   {
+    "topic": "reading literature aloud",
+    "in": [
+     3,
+     4,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "vocal and physical delivery",
+    "in": [
+     6,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "emotional and aesthetic meaning",
+    "in": [
+     1,
+     4,
+     11
+    ]
+   },
+   {
+    "topic": "evaluation of performances",
+    "in": [
+     7,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "appreciation of literature",
+    "in": [
+     5,
+     7,
+     8
+    ]
+   },
+   {
+    "topic": "structure of literature",
+    "in": [
+     2,
+     6,
+     12
+    ]
+   },
+   {
+    "topic": "culturally diverse literature",
+    "in": [
+     7,
+     12
+    ]
+   },
+   {
+    "topic": "editing or excerpting texts",
+    "in": [
+     6,
+     7
+    ]
+   },
+   {
+    "topic": "voice production",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "rehearsing",
+    "in": [
+     1
+    ]
+   },
+   {
+    "topic": "articulation",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "audience analysis",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "group presentation",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "readers theater",
+    "in": [
+     8
+    ]
+   },
+   {
+    "topic": "creating characters",
+    "in": [
+     10
+    ]
+   },
+   {
+    "topic": "social change",
+    "in": [
+     12
+    ]
+   }
+  ],
+  "description": "Oral interpretation of literature, including the analysis and performance of selections of prose, poetry, and drama. Theories of interpretation are also studied, and students develop the skills and techniques of presenting various forms of literature orally.",
+  "some_also": "Some colleges also include communicating the meaning of literature, selecting literature to present, vocal and physical delivery, and evaluating performances."
+ },
+ {
+  "id": "ECE 210",
+  "topics": [
+   {
+    "topic": "supervised student teaching",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "design, implement, and evaluate learning experiences",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "developmentally appropriate teaching or curriculum",
+    "in": [
+     1,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "early childhood teaching competencies",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "connections between theory and practice",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "professional behaviors",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "understanding of children and families",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "practical classroom experience",
+    "in": [
+     1,
+     3,
+     5,
+     6,
+     7,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "promoting development and learning",
+    "in": [
+     1,
+     3,
+     5,
+     6,
+     7,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "curriculum for young children",
+    "in": [
+     3,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "child-centered, play-oriented teaching",
+    "in": [
+     2,
+     3,
+     7,
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "assessment",
+    "in": [
+     2,
+     3,
+     7,
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "program planning",
+    "in": [
+     1,
+     5,
+     6,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "reflective practice",
+    "in": [
+     1,
+     5,
+     6,
+     12
+    ]
+   },
+   {
+    "topic": "career pathways",
+    "in": [
+     5,
+     6,
+     12
+    ]
+   },
+   {
+    "topic": "professional development",
+    "in": [
+     5,
+     6,
+     12
+    ]
+   },
+   {
+    "topic": "teacher responsibilities",
+    "in": [
+     5,
+     6,
+     12
+    ]
+   },
+   {
+    "topic": "teaching goals and strategies",
+    "in": [
+     1
+    ]
+   },
+   {
+    "topic": "caring relationships",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "culturally relevant curriculum",
+    "in": [
+     8
+    ]
+   },
+   {
+    "topic": "portfolio and interview skills",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "resume writing",
+    "in": [
+     11
+    ]
+   },
+   {
+    "topic": "brain and language development",
+    "in": [
+     11
+    ]
+   },
+   {
+    "topic": "community resources for families",
+    "in": [
+     11
+    ]
+   }
+  ],
+  "description": "Supervised student teaching in early childhood settings, with practical classroom experience that connects theory and practice. Students demonstrate developmentally appropriate teaching competencies, develop professional behaviors, and build an understanding of children and families. They design, implement, and evaluate curriculum and learning experiences for young children.",
+  "some_also": "Some colleges also include program planning, child-centered and play-oriented teaching, assessment, and reflective practice."
+ },
+ {
+  "id": "ENGL 180",
+  "topics": [
+   {
+    "topic": "children's literature",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "types or genres of literature",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "cultural and multicultural perspectives",
+    "in": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "critical analysis of literature",
+    "in": [
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "poetry",
+    "in": [
+     1,
+     4,
+     5,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "folk tales or traditional literature",
+    "in": [
+     1,
+     4,
+     5,
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "historical study of children's literature",
+    "in": [
+     4,
+     5,
+     6,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "fiction or novels",
+    "in": [
+     1,
+     5,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "classic and contemporary literature",
+    "in": [
+     2,
+     6,
+     7,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "using literature with children",
+    "in": [
+     1,
+     2,
+     6,
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "criteria for selecting books",
+    "in": [
+     2,
+     6,
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "picture books",
+    "in": [
+     4,
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "themes",
+    "in": [
+     3,
+     5,
+     6,
+     11
+    ]
+   },
+   {
+    "topic": "nonfiction",
+    "in": [
+     1,
+     4,
+     5
+    ]
+   },
+   {
+    "topic": "close reading",
+    "in": [
+     6,
+     8,
+     12
+    ]
+   },
+   {
+    "topic": "analytical writing",
+    "in": [
+     8,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "aesthetic qualities of literature",
+    "in": [
+     8,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "censorship and literacy issues",
+    "in": [
+     5,
+     10
+    ]
+   },
+   {
+    "topic": "myth",
+    "in": [
+     4,
+     7
+    ]
+   },
+   {
+    "topic": "illustrations or pictorial art",
+    "in": [
+     4,
+     5
+    ]
+   },
+   {
+    "topic": "realistic fiction",
+    "in": [
+     1,
+     5
+    ]
+   },
+   {
+    "topic": "world literature",
+    "in": [
+     2,
+     4
+    ]
+   },
+   {
+    "topic": "storytelling techniques",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "literary criticism",
+    "in": [
+     3
+    ]
+   },
+   {
+    "topic": "nursery rhymes",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "literary elements",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "fantasy and science fiction",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "attitudes toward childhood",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "drama",
+    "in": [
+     10
+    ]
+   },
+   {
+    "topic": "important authors",
+    "in": [
+     11
+    ]
+   },
+   {
+    "topic": "graphic narratives",
+    "in": [
+     12
+    ]
+   }
+  ],
+  "description": "Children's literature and its genres, including poetry, folk tales, and other works written for children. Representative texts from diverse cultures are read and analyzed using critical approaches, and children's literature is studied from both cultural and historical perspectives.",
+  "some_also": "Some colleges also include classic and contemporary works, criteria for selecting books, picture books, and techniques for using literature with children."
+ },
+ {
+  "id": "FIRE 251 X",
+  "topics": [
+   {
+    "topic": "value or advantages of ethical behavior",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "topic": "ethical decision-making",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "topic": "State Fire Training instructors",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "topic": "ethical dilemmas",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ]
+   },
+   {
+    "topic": "ethics in instructional settings",
+    "in": [
+     1,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "topic": "influence of ethical norms",
+    "in": [
+     1,
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "topic": "personal perspective and core values",
+    "in": [
+     1,
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "topic": "impact on communication",
+    "in": [
+     1,
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "topic": "ethical decision-making model",
+    "in": [
+     1,
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "topic": "instructor roles and responsibilities",
+    "in": [
+     1,
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "topic": "instructor code of ethics and conduct",
+    "in": [
+     2,
+     7
+    ]
+   },
+   {
+    "topic": "theories of ethical decision-making",
+    "in": [
+     2,
+     7
+    ]
+   },
+   {
+    "topic": "case studies or classroom examples",
+    "in": [
+     2,
+     7
+    ]
+   },
+   {
+    "topic": "leadership role of instructors",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "firefighter and EMS ethics",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "moral dilemmas",
+    "in": [
+     4
+    ]
+   }
+  ],
+  "description": "Ethical behavior and its value for State Fire Training instructors, including the roles and responsibilities they carry out in instructional settings. Ethical norms, personal perspectives, and core values are identified along with their influence on communication and individual ethics. Topics also include the use of a decision-making model when facing an ethical dilemma.",
+  "some_also": "Some colleges also include the instructor code of ethics and conduct and the theories of ethical decision making."
+ },
+ {
+  "id": "GEOG 111",
+  "topics": [
+   {
+    "topic": "laboratory exercises",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "maps",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "physical geography",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "weather",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "landforms",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "biogeography or vegetation",
+    "in": [
+     1,
+     3,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "supplement to physical geography lecture",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "map analysis and interpretation",
+    "in": [
+     1,
+     3,
+     5,
+     6,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "landform processes",
+    "in": [
+     1,
+     3,
+     6,
+     7,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "climate",
+    "in": [
+     3,
+     5,
+     6,
+     7,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "tectonics",
+    "in": [
+     1,
+     6,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "habitat analysis",
+    "in": [
+     1,
+     7,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "field trips",
+    "in": [
+     5,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "Earth-sun relationships",
+    "in": [
+     7,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "rocks or earth materials",
+    "in": [
+     6,
+     7,
+     11
+    ]
+   },
+   {
+    "topic": "collecting or interpreting geographic data",
+    "in": [
+     5,
+     6,
+     8
+    ]
+   },
+   {
+    "topic": "weather prognostication",
+    "in": [
+     1,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "soils",
+    "in": [
+     7,
+     10
+    ]
+   },
+   {
+    "topic": "map reading",
+    "in": [
+     5,
+     8
+    ]
+   },
+   {
+    "topic": "the seasons",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "location drills",
+    "in": [
+     2
+    ]
+   },
+   {
+    "topic": "energy balance",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "natural hazards",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "navigation skills",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "aerial photos",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "globes",
+    "in": [
+     10
+    ]
+   },
+   {
+    "topic": "scientific method",
+    "in": [
+     10
+    ]
+   },
+   {
+    "topic": "erosion and deposition",
+    "in": [
+     10
+    ]
+   },
+   {
+    "topic": "spatial distribution of features",
+    "in": [
+     11
+    ]
+   }
+  ],
+  "description": "Laboratory exercises that supplement the lecture topics of physical geography, among them the analysis and interpretation of maps. Lab activities explore Earth's physical environment through weather and climate, landforms and landform processes, tectonics, and biogeography, including vegetation.",
+  "some_also": "Some colleges also include habitat analysis, Earth-sun relationships, soils, and rocks."
+ },
+ {
+  "id": "HIT 103 X",
+  "topics": [
+   {
+    "topic": "medical terminology",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "body systems",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     7,
+     8,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "spelling",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     11
+    ]
+   },
+   {
+    "topic": "prefixes and suffixes",
+    "in": [
+     1,
+     5,
+     6,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "building medical terms",
+    "in": [
+     3,
+     4,
+     5,
+     6,
+     8,
+     11
+    ]
+   },
+   {
+    "topic": "pronunciation",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     11
+    ]
+   },
+   {
+    "topic": "usage of medical terms",
+    "in": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "anatomy",
+    "in": [
+     2,
+     3,
+     4,
+     5,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "terminology for health care fields",
+    "in": [
+     2,
+     4,
+     5,
+     6,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "surgical or operative terms",
+    "in": [
+     2,
+     3,
+     7,
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "definition or meaning of terms",
+    "in": [
+     1,
+     2,
+     4,
+     8
+    ]
+   },
+   {
+    "topic": "word roots",
+    "in": [
+     1,
+     5,
+     6,
+     12
+    ]
+   },
+   {
+    "topic": "pathology",
+    "in": [
+     2,
+     3,
+     4,
+     10
+    ]
+   },
+   {
+    "topic": "diagnostic terms",
+    "in": [
+     1,
+     3,
+     7,
+     8
+    ]
+   },
+   {
+    "topic": "symptomatic terms",
+    "in": [
+     7,
+     8
+    ]
+   },
+   {
+    "topic": "laboratory or diagnostic tests",
+    "in": [
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "pharmacology",
+    "in": [
+     2,
+     10
+    ]
+   },
+   {
+    "topic": "physiology",
+    "in": [
+     4,
+     10
+    ]
+   },
+   {
+    "topic": "medical abbreviations",
+    "in": [
+     6,
+     11
+    ]
+   },
+   {
+    "topic": "origin of medical terms",
+    "in": [
+     2,
+     5
+    ]
+   },
+   {
+    "topic": "vocabulary of medical specialties",
+    "in": [
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "Greek and Latin word forms",
+    "in": [
+     12
+    ]
+   },
+   {
+    "topic": "health information laws and regulations",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "consent for treatment",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "privacy and security rules",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "ethical practices in health information",
+    "in": [
+     9
+    ]
+   }
+  ],
+  "description": "Medical terminology used in health care, studied in relation to human anatomy and the body systems. Medical terms are built from prefixes, suffixes, and other word forms, with emphasis on correct spelling, pronunciation, and use of the vocabulary.",
+  "some_also": "Some colleges also include word roots, surgical terms, diagnostic terms, and pathology."
+ },
+ {
+  "id": "JOUR 160",
+  "topics": [
+   {
+    "topic": "photography for publication",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "photojournalism",
+    "in": [
+     2,
+     3,
+     4,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "Internet or online media",
+    "in": [
+     2,
+     4,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "news photography",
+    "in": [
+     2,
+     3,
+     4,
+     6,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "feature photography",
+    "in": [
+     2,
+     3,
+     4,
+     6,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "photographic essays",
+    "in": [
+     2,
+     4,
+     6,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "newspapers",
+    "in": [
+     2,
+     6,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "magazines",
+    "in": [
+     2,
+     6,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "practice of photojournalism",
+    "in": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "composition",
+    "in": [
+     2,
+     4,
+     6,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "impact and creativity",
+    "in": [
+     2,
+     4,
+     6,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "camera as a reporting tool",
+    "in": [
+     2,
+     4,
+     6,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "photography techniques or skills",
+    "in": [
+     1,
+     6,
+     7,
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "assignments for campus publications",
+    "in": [
+     3,
+     8,
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "visual storytelling",
+    "in": [
+     3,
+     7,
+     9
+    ]
+   },
+   {
+    "topic": "video or multimedia",
+    "in": [
+     4,
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "digital preparation or editing",
+    "in": [
+     7,
+     12
+    ]
+   },
+   {
+    "topic": "history of photojournalism",
+    "in": [
+     6,
+     8
+    ]
+   },
+   {
+    "topic": "photographing people or portraits",
+    "in": [
+     3,
+     9
+    ]
+   },
+   {
+    "topic": "photography equipment",
+    "in": [
+     1
+    ]
+   },
+   {
+    "topic": "photography markets",
+    "in": [
+     1
+    ]
+   },
+   {
+    "topic": "sports photography",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "audio",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "portfolios",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "social change",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "printing",
+    "in": [
+     12
+    ]
+   },
+   {
+    "topic": "music production",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "music for film and TV",
+    "in": [
+     5
+    ]
+   }
+  ],
+  "description": "Photojournalism and photography for publication, including news photography, feature photography, and photographic essays. Instruction covers the practice of photojournalism and the making of photographs for newspapers and magazines as well as for the Internet and other online media.",
+  "some_also": "Some colleges also include composition, use of the camera as a reporting tool, visual storytelling, and assignments for campus publications."
+ },
+ {
+  "id": "MATH 110",
+  "topics": [
+   {
+    "topic": "probability",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "statistical inference",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "regression",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "use of technology or software",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "applications to business",
+    "in": [
+     1,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "descriptive statistics",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "correlation",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "probability distributions",
+    "in": [
+     1,
+     2,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "hypothesis testing",
+    "in": [
+     2,
+     3,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "sampling",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "interpretation of statistical findings",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "topic": "analysis of variance",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "chi-square",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "decision-making",
+    "in": [
+     2,
+     3,
+     5,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "social or behavioral science applications",
+    "in": [
+     1,
+     4,
+     6,
+     7,
+     8,
+     12
+    ]
+   },
+   {
+    "topic": "t-tests",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     10
+    ]
+   },
+   {
+    "topic": "applications to economics",
+    "in": [
+     1,
+     6,
+     7,
+     11
+    ]
+   },
+   {
+    "topic": "collecting and organizing data",
+    "in": [
+     1,
+     8,
+     9
+    ]
+   },
+   {
+    "topic": "hand calculation",
+    "in": [
+     1,
+     4,
+     9
+    ]
+   },
+   {
+    "topic": "health and life science applications",
+    "in": [
+     4,
+     7,
+     12
+    ]
+   },
+   {
+    "topic": "confidence intervals",
+    "in": [
+     3,
+     9
+    ]
+   },
+   {
+    "topic": "nonparametric methods",
+    "in": [
+     4,
+     11
+    ]
+   },
+   {
+    "topic": "time series analysis",
+    "in": [
+     3,
+     11
+    ]
+   },
+   {
+    "topic": "central tendency and dispersion",
+    "in": [
+     1,
+     11
+    ]
+   },
+   {
+    "topic": "graphs and tables",
+    "in": [
+     1,
+     10
+    ]
+   },
+   {
+    "topic": "multiple regression",
+    "in": [
+     3,
+     8
+    ]
+   },
+   {
+    "topic": "risk",
+    "in": [
+     5,
+     10
+    ]
+   },
+   {
+    "topic": "estimates",
+    "in": [
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "experimental design",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "Bayes' Theorem",
+    "in": [
+     8
+    ]
+   },
+   {
+    "topic": "effect size and power",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "random variables",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "index numbers",
+    "in": [
+     11
+    ]
+   }
+  ],
+  "description": "Descriptive and inferential statistics, including probability, probability distributions, and sampling. Methods studied include hypothesis testing, correlation and regression, chi-square, and analysis of variance. Technology is used to analyze data from business and the social and behavioral sciences, and statistical findings are interpreted to facilitate decision making.",
+  "some_also": "Some colleges also include t-tests, confidence intervals, nonparametric methods, and time series analysis."
+ },
+ {
+  "id": "NUTR 110",
+  "topics": [
+   {
+    "topic": "functions of nutrients in the body",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "scientific concepts of nutrition",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "nutrition in health and disease",
+    "in": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "food sources of nutrients",
+    "in": [
+     1,
+     2,
+     3,
+     6,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "current nutrition issues",
+    "in": [
+     1,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "diet analysis",
+    "in": [
+     1,
+     2,
+     5,
+     7,
+     8,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "individual nutrient needs",
+    "in": [
+     1,
+     5,
+     6,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "disease prevention",
+    "in": [
+     5,
+     6,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "nutrition throughout the lifecycle",
+    "in": [
+     5,
+     6,
+     7,
+     8,
+     12
+    ]
+   },
+   {
+    "topic": "nutrient excesses and deficiencies",
+    "in": [
+     2,
+     3,
+     7
+    ]
+   },
+   {
+    "topic": "metabolism",
+    "in": [
+     2,
+     6,
+     9
+    ]
+   },
+   {
+    "topic": "essential nutrients",
+    "in": [
+     4,
+     8,
+     9
+    ]
+   },
+   {
+    "topic": "nutrient requirements",
+    "in": [
+     5,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "chemistry of foods or nutrients",
+    "in": [
+     6,
+     8,
+     12
+    ]
+   },
+   {
+    "topic": "psychological and social issues",
+    "in": [
+     5,
+     8
+    ]
+   },
+   {
+    "topic": "food safety",
+    "in": [
+     6,
+     7
+    ]
+   },
+   {
+    "topic": "lifestyle",
+    "in": [
+     5,
+     7
+    ]
+   },
+   {
+    "topic": "computer analysis of personal diet",
+    "in": [
+     1,
+     7
+    ]
+   },
+   {
+    "topic": "digestion and absorption",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "meal planning",
+    "in": [
+     1
+    ]
+   },
+   {
+    "topic": "fitness",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "culture and food choices",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "food fads and diet fallacies",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "weight maintenance",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "eating disorders",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "food labeling",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "phytochemicals",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "food technology",
+    "in": [
+     7
+    ]
+   }
+  ],
+  "description": "Scientific concepts of human nutrition, including the food sources of nutrients and their functions in the body. The relationship of nutrition to health and disease is studied, together with individual nutrient needs, current nutrition issues, and the analysis of diets.",
+  "some_also": "Some colleges also include nutrition throughout the lifecycle, metabolism, nutrient excesses and deficiencies, and psychological and social issues."
+ },
+ {
+  "id": "PHIL 110",
+  "topics": [
+   {
+    "topic": "logic",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "deductive reasoning",
+    "in": [
+     1,
+     2,
+     4,
+     6,
+     7,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "inductive reasoning",
+    "in": [
+     1,
+     2,
+     6,
+     7,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "fallacies",
+    "in": [
+     2,
+     3,
+     5,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "arguments or argument forms",
+    "in": [
+     3,
+     5,
+     6,
+     7,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "practical application of reasoning",
+    "in": [
+     1,
+     2,
+     7,
+     8,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "critical thinking",
+    "in": [
+     1,
+     5,
+     7,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "reasoning in everyday life",
+    "in": [
+     1,
+     7,
+     8,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "evaluation of arguments",
+    "in": [
+     5,
+     7,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "validity",
+    "in": [
+     4,
+     5,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "formal logic",
+    "in": [
+     4,
+     5,
+     6,
+     9
+    ]
+   },
+   {
+    "topic": "informal logic",
+    "in": [
+     4,
+     5,
+     7
+    ]
+   },
+   {
+    "topic": "sentential logic",
+    "in": [
+     3,
+     5,
+     9
+    ]
+   },
+   {
+    "topic": "syllogisms or categorical logic",
+    "in": [
+     2,
+     3,
+     12
+    ]
+   },
+   {
+    "topic": "predicate logic",
+    "in": [
+     6,
+     9
+    ]
+   },
+   {
+    "topic": "natural deduction or proof methods",
+    "in": [
+     2,
+     5
+    ]
+   },
+   {
+    "topic": "definition and verification",
+    "in": [
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "use of language",
+    "in": [
+     6,
+     12
+    ]
+   },
+   {
+    "topic": "scientific method or proof",
+    "in": [
+     6,
+     12
+    ]
+   },
+   {
+    "topic": "communication",
+    "in": [
+     2,
+     11
+    ]
+   },
+   {
+    "topic": "argument diagramming",
+    "in": [
+     3
+    ]
+   },
+   {
+    "topic": "truth tables",
+    "in": [
+     5
+    ]
+   },
+   {
+    "topic": "soundness",
+    "in": [
+     9
+    ]
+   },
+   {
+    "topic": "evidence",
+    "in": [
+     10
+    ]
+   },
+   {
+    "topic": "problem solving",
+    "in": [
+     12
+    ]
+   },
+   {
+    "topic": "written argument",
+    "in": [
+     12
+    ]
+   }
+  ],
+  "description": "Logic and the basic principles of reasoning, both deductive and inductive. Arguments and argument forms are studied and analyzed, fallacies in reasoning are examined, and skills in logical thinking are developed through practical application of these principles.",
+  "some_also": "Some colleges also include critical thinking, reasoning in everyday life, validity, and sentential logic."
+ },
+ {
+  "id": "POLS 150",
+  "topics": [
+   {
+    "topic": "study of politics and political science",
+    "in": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "political systems",
+    "in": [
+     1,
+     2,
+     3,
+     5,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "subfields of political science",
+    "in": [
+     2,
+     3,
+     6,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "basic political concepts",
+    "in": [
+     2,
+     3,
+     5,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "political theories",
+    "in": [
+     2,
+     3,
+     4,
+     7,
+     8,
+     11
+    ]
+   },
+   {
+    "topic": "political ideologies",
+    "in": [
+     2,
+     3,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "methods of political science",
+    "in": [
+     1,
+     3,
+     4,
+     7,
+     8,
+     12
+    ]
+   },
+   {
+    "topic": "government",
+    "in": [
+     1,
+     2,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "American government and politics",
+    "in": [
+     1,
+     5,
+     6,
+     10
+    ]
+   },
+   {
+    "topic": "the state",
+    "in": [
+     5,
+     8,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "comparative politics",
+    "in": [
+     1,
+     5,
+     6
+    ]
+   },
+   {
+    "topic": "international relations",
+    "in": [
+     6,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "contemporary political issues",
+    "in": [
+     4,
+     7,
+     10
+    ]
+   },
+   {
+    "topic": "national and state government",
+    "in": [
+     1,
+     2,
+     10
+    ]
+   },
+   {
+    "topic": "political institutions",
+    "in": [
+     2,
+     10
+    ]
+   },
+   {
+    "topic": "the state and the individual",
+    "in": [
+     5,
+     8
+    ]
+   },
+   {
+    "topic": "politics, culture, and economics",
+    "in": [
+     6,
+     12
+    ]
+   },
+   {
+    "topic": "power",
+    "in": [
+     8,
+     10
+    ]
+   },
+   {
+    "topic": "justice",
+    "in": [
+     6,
+     10
+    ]
+   },
+   {
+    "topic": "democracy",
+    "in": [
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "political philosophers",
+    "in": [
+     1
+    ]
+   },
+   {
+    "topic": "constitutions",
+    "in": [
+     12
+    ]
+   },
+   {
+    "topic": "political behavior",
+    "in": [
+     12
+    ]
+   },
+   {
+    "topic": "morality",
+    "in": [
+     6
+    ]
+   },
+   {
+    "topic": "social welfare and liberty",
+    "in": [
+     10
+    ]
+   }
+  ],
+  "description": "Political science as the study of politics, including basic political concepts, theories, and ideologies. Political systems and government are discussed, along with the subfields of political science and the methods and approaches used in the field.",
+  "some_also": "Some colleges also include American government, comparative politics, international relations, and contemporary political issues."
+ },
+ {
+  "id": "SOCI 140",
+  "topics": [
+   {
+    "topic": "culture and gender",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "gender in social institutions",
+    "in": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "social construction of gender",
+    "in": [
+     1,
+     2,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "sociological analysis or perspective",
+    "in": [
+     1,
+     4,
+     6,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "historical and cross-cultural perspectives",
+    "in": [
+     1,
+     2,
+     6,
+     7,
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "intersections with race, ethnicity, and class",
+    "in": [
+     1,
+     2,
+     8,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "masculinity and femininity",
+    "in": [
+     2,
+     6,
+     7,
+     11
+    ]
+   },
+   {
+    "topic": "gender roles or expectations",
+    "in": [
+     1,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "topic": "gender in the family",
+    "in": [
+     1,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "socialization",
+    "in": [
+     4,
+     6,
+     11
+    ]
+   },
+   {
+    "topic": "individual practice of gender",
+    "in": [
+     6,
+     7,
+     11
+    ]
+   },
+   {
+    "topic": "differences between sex and gender",
+    "in": [
+     4,
+     6,
+     8
+    ]
+   },
+   {
+    "topic": "power or oppression",
+    "in": [
+     3,
+     8,
+     12
+    ]
+   },
+   {
+    "topic": "gender and sexuality",
+    "in": [
+     2,
+     8,
+     11
+    ]
+   },
+   {
+    "topic": "media",
+    "in": [
+     1,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "education",
+    "in": [
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "health or health care",
+    "in": [
+     1,
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "politics",
+    "in": [
+     1,
+     10,
+     11
+    ]
+   },
+   {
+    "topic": "workplace or business",
+    "in": [
+     1,
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "religion",
+    "in": [
+     9,
+     11
+    ]
+   },
+   {
+    "topic": "gender inequality",
+    "in": [
+     8,
+     11
+    ]
+   },
+   {
+    "topic": "economic and political change",
+    "in": [
+     6,
+     7
+    ]
+   },
+   {
+    "topic": "social movements",
+    "in": [
+     3,
+     8
+    ]
+   },
+   {
+    "topic": "gender in the United States",
+    "in": [
+     1,
+     5
+    ]
+   },
+   {
+    "topic": "status of women",
+    "in": [
+     3
+    ]
+   },
+   {
+    "topic": "role dynamics",
+    "in": [
+     3
+    ]
+   },
+   {
+    "topic": "bio-cultural anthropology",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "stratification",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "non-binary spectrum",
+    "in": [
+     11
+    ]
+   },
+   {
+    "topic": "queer, feminist, and antiracist frameworks",
+    "in": [
+     12
+    ]
+   }
+  ],
+  "description": "Gender in society, studied from a sociological perspective as a social construction. Topics include the social and cultural forces that shape gender, the role of institutions, and the analysis of gender from historical and cross-cultural perspectives.",
+  "some_also": "Some colleges also include masculinity and femininity, socialization, gender inequality, and the intersections of gender with race, ethnicity, and class."
+ },
+ {
+  "id": "THTR 192",
+  "topics": [
+   {
+    "topic": "scenery or set construction",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "practical work on productions",
+    "in": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "properties",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "lighting",
+    "in": [
+     1,
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "sound or audio",
+    "in": [
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "costumes",
+    "in": [
+     1,
+     2,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "technical production work",
+    "in": [
+     1,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "crew work",
+    "in": [
+     2,
+     4,
+     5,
+     7,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "stage management",
+    "in": [
+     2,
+     5,
+     7,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "house management",
+    "in": [
+     2,
+     5,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "public performance",
+    "in": [
+     4,
+     7,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "makeup",
+    "in": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "supervised assignments",
+    "in": [
+     3,
+     6,
+     8,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "hanging lights",
+    "in": [
+     4,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "topic": "box office",
+    "in": [
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "topic": "design",
+    "in": [
+     1,
+     7,
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "publicity",
+    "in": [
+     1,
+     9,
+     10
+    ]
+   },
+   {
+    "topic": "running crews",
+    "in": [
+     2,
+     5,
+     10
+    ]
+   },
+   {
+    "topic": "directing",
+    "in": [
+     9,
+     12
+    ]
+   },
+   {
+    "topic": "dance performance",
+    "in": [
+     1,
+     12
+    ]
+   },
+   {
+    "topic": "special effects",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "painting",
+    "in": [
+     7
+    ]
+   },
+   {
+    "topic": "projections",
+    "in": [
+     4
+    ]
+   },
+   {
+    "topic": "wigs and crafts",
+    "in": [
+     11
+    ]
+   },
+   {
+    "topic": "work at a theater company",
+    "in": [
+     3
+    ]
+   },
+   {
+    "topic": "theater occupations",
+    "in": [
+     3
+    ]
+   }
+  ],
+  "description": "Technical work in stage production, with practical experience on production crews for public performances. Assignments include the construction of scenery and properties and work with costumes, lighting, and sound, as well as stage management and house management.",
+  "some_also": "Some colleges also include makeup, box office work, design, and publicity."
+ }
+]

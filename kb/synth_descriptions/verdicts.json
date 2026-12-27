@@ -1,0 +1,940 @@
+[
+ {
+  "id": "ACCT 120",
+  "topic": "use of accounting information by managers",
+  "source": "1",
+  "verdict": "yes",
+  "words": "use of accounting data"
+ },
+ {
+  "id": "ACCT 120",
+  "topic": "use of accounting information by managers",
+  "source": "6",
+  "verdict": "yes",
+  "words": "managerial accounting from an information-user"
+ },
+ {
+  "id": "ACCT 120",
+  "topic": "decision-making",
+  "source": "4",
+  "verdict": "yes",
+  "words": "techniques used for decision making"
+ },
+ {
+  "id": "ACCT 120",
+  "topic": "decision-making",
+  "source": "8",
+  "verdict": "yes",
+  "words": "to make business decisions"
+ },
+ {
+  "id": "ACCT 120",
+  "topic": "decision-making",
+  "source": "11",
+  "verdict": "yes",
+  "words": "capital budgeting decisions"
+ },
+ {
+  "id": "ACCT 120",
+  "topic": "controlling",
+  "source": "2",
+  "verdict": "yes",
+  "words": "direct and control operations"
+ },
+ {
+  "id": "ACCT 120",
+  "topic": "controlling",
+  "source": "5",
+  "verdict": "yes",
+  "words": "operational control"
+ },
+ {
+  "id": "ACCT 120",
+  "topic": "planning",
+  "source": "12",
+  "verdict": "yes",
+  "words": "planing"
+ },
+ {
+  "id": "ACCT 120",
+  "topic": "costing systems and methods",
+  "source": "5",
+  "verdict": "yes",
+  "words": "product and customer costing"
+ },
+ {
+  "id": "ACCT 120",
+  "topic": "costing systems and methods",
+  "source": "12",
+  "verdict": "yes",
+  "words": "job order cost accounting"
+ },
+ {
+  "id": "AG-AB 104",
+  "topic": "decision-making process",
+  "source": "5",
+  "verdict": "yes",
+  "words": "decision making processes"
+ },
+ {
+  "id": "AG-MA 108 L",
+  "topic": "use in agriculture",
+  "source": "7",
+  "verdict": "yes",
+  "words": "custom farm operations"
+ },
+ {
+  "id": "BSOT 122 X",
+  "topic": "intermediate or advanced features",
+  "source": "1",
+  "verdict": "yes",
+  "words": "intermediate understanding of Microsoft Excel"
+ },
+ {
+  "id": "BSOT 122 X",
+  "topic": "intermediate or advanced features",
+  "source": "9",
+  "verdict": "yes",
+  "words": "intermediate level of understanding"
+ },
+ {
+  "id": "BSOT 122 X",
+  "topic": "intermediate or advanced features",
+  "source": "11",
+  "verdict": "yes",
+  "words": "intermediate-to-advanced Excel functions"
+ },
+ {
+  "id": "BSOT 122 X",
+  "topic": "intermediate or advanced features",
+  "source": "12",
+  "verdict": "yes",
+  "words": "intermediate understanding of Microsoft Excel"
+ },
+ {
+  "id": "BSOT 122 X",
+  "topic": "pivot tables",
+  "source": "4",
+  "verdict": "yes",
+  "words": "PivotTable reports"
+ },
+ {
+  "id": "BSOT 122 X",
+  "topic": "pivot tables",
+  "source": "11",
+  "verdict": "yes",
+  "words": "PivotTables"
+ },
+ {
+  "id": "BSOT 122 X",
+  "topic": "charts",
+  "source": "4",
+  "verdict": "yes",
+  "words": "PivotChart reports"
+ },
+ {
+  "id": "BSOT 122 X",
+  "topic": "pivot charts",
+  "source": "4",
+  "verdict": "yes",
+  "words": "PivotChart reports"
+ },
+ {
+  "id": "BSOT 122 X",
+  "topic": "tracking changes",
+  "source": "1",
+  "verdict": "yes",
+  "words": "change-tracking"
+ },
+ {
+  "id": "COMM 170",
+  "topic": "oral interpretation of literature",
+  "source": "3",
+  "verdict": "yes",
+  "words": "convey meaning in the written word when it is read aloud"
+ },
+ {
+  "id": "COMM 170",
+  "topic": "oral interpretation of literature",
+  "source": "9",
+  "verdict": "yes",
+  "words": "spoken and literary interpretations of text"
+ },
+ {
+  "id": "COMM 170",
+  "topic": "poetry",
+  "source": "2",
+  "verdict": "yes",
+  "words": "prose and verse literature"
+ },
+ {
+  "id": "COMM 170",
+  "topic": "prose",
+  "source": "4",
+  "verdict": "yes",
+  "words": "short stories and essays"
+ },
+ {
+  "id": "COMM 170",
+  "topic": "communicating the meaning of literature",
+  "source": "3",
+  "verdict": "yes",
+  "words": "convey meaning in the written word"
+ },
+ {
+  "id": "COMM 170",
+  "topic": "vocal and physical delivery",
+  "source": "6",
+  "verdict": "yes",
+  "words": "verbal and nonverbal elements"
+ },
+ {
+  "id": "COMM 170",
+  "topic": "vocal and physical delivery",
+  "source": "10",
+  "verdict": "yes",
+  "words": "facial, vocal, and kinetic methods"
+ },
+ {
+  "id": "COMM 170",
+  "topic": "editing or excerpting texts",
+  "source": "6",
+  "verdict": "yes",
+  "words": "literary selection and excerpting"
+ },
+ {
+  "id": "ECE 210",
+  "topic": "professional behaviors",
+  "source": "3",
+  "verdict": "yes",
+  "words": "professionalism"
+ },
+ {
+  "id": "ECE 210",
+  "topic": "promoting development and learning",
+  "source": "3",
+  "verdict": "yes",
+  "words": "experiences for development and learning"
+ },
+ {
+  "id": "ECE 210",
+  "topic": "curriculum for young children",
+  "source": "9",
+  "verdict": "no",
+  "words": ""
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "types or genres of literature",
+  "source": "1",
+  "verdict": "yes",
+  "words": "poetry, folk and fairy tales, fiction"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "types or genres of literature",
+  "source": "4",
+  "verdict": "yes",
+  "words": "nursery rhymes, poetry, folk tales, myth"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "types or genres of literature",
+  "source": "7",
+  "verdict": "yes",
+  "words": "picture books, folk tales, myth"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "types or genres of literature",
+  "source": "10",
+  "verdict": "yes",
+  "words": "genre-based survey"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "cultural and multicultural perspectives",
+  "source": "3",
+  "verdict": "yes",
+  "words": "cultures depicted in these texts"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "cultural and multicultural perspectives",
+  "source": "5",
+  "verdict": "yes",
+  "words": "multicultural diversity"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "cultural and multicultural perspectives",
+  "source": "6",
+  "verdict": "yes",
+  "words": "different eras and cultures"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "cultural and multicultural perspectives",
+  "source": "7",
+  "verdict": "yes",
+  "words": "cultural, issue-based contexts"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "cultural and multicultural perspectives",
+  "source": "9",
+  "verdict": "yes",
+  "words": "cultural, philosophical"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "cultural and multicultural perspectives",
+  "source": "10",
+  "verdict": "yes",
+  "words": "multicultural diversity"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "cultural and multicultural perspectives",
+  "source": "12",
+  "verdict": "yes",
+  "words": "across genres and cultures"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "critical analysis of literature",
+  "source": "7",
+  "verdict": "yes",
+  "words": "analyzes picture books"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "critical analysis of literature",
+  "source": "8",
+  "verdict": "yes",
+  "words": "close reading and analytical writing skills"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "critical analysis of literature",
+  "source": "9",
+  "verdict": "yes",
+  "words": "Read, analyze, and write on important texts"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "critical analysis of literature",
+  "source": "12",
+  "verdict": "yes",
+  "words": "close reading and analytical writing skills"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "classic and contemporary literature",
+  "source": "10",
+  "verdict": "yes",
+  "words": "past and present"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "criteria for selecting books",
+  "source": "2",
+  "verdict": "yes",
+  "words": "criteria for selection"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "criteria for selecting books",
+  "source": "8",
+  "verdict": "no",
+  "words": ""
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "picture books",
+  "source": "12",
+  "verdict": "yes",
+  "words": "picturebooks"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "nonfiction",
+  "source": "1",
+  "verdict": "yes",
+  "words": "non-fiction"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "nonfiction",
+  "source": "4",
+  "verdict": "yes",
+  "words": "non-fiction"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "illustrations or pictorial art",
+  "source": "4",
+  "verdict": "yes",
+  "words": "pictorial artistry"
+ },
+ {
+  "id": "ENGL 180",
+  "topic": "illustrations or pictorial art",
+  "source": "5",
+  "verdict": "yes",
+  "words": "illustrations and visual elements"
+ },
+ {
+  "id": "FIRE 251 X",
+  "topic": "State Fire Training instructors",
+  "source": "3",
+  "verdict": "yes",
+  "words": "SFT instructor"
+ },
+ {
+  "id": "FIRE 251 X",
+  "topic": "ethics in instructional settings",
+  "source": "7",
+  "verdict": "yes",
+  "words": "classroom situations in which instructors used their leadership role"
+ },
+ {
+  "id": "FIRE 251 X",
+  "topic": "case studies or classroom examples",
+  "source": "2",
+  "verdict": "yes",
+  "words": "case studies and scenarios"
+ },
+ {
+  "id": "GEOG 111",
+  "topic": "laboratory exercises",
+  "source": "5",
+  "verdict": "yes",
+  "words": "Lab topics include"
+ },
+ {
+  "id": "GEOG 111",
+  "topic": "laboratory exercises",
+  "source": "11",
+  "verdict": "yes",
+  "words": "hands-on lab activities"
+ },
+ {
+  "id": "GEOG 111",
+  "topic": "landforms",
+  "source": "2",
+  "verdict": "yes",
+  "words": "geomorphology"
+ },
+ {
+  "id": "GEOG 111",
+  "topic": "supplement to physical geography lecture",
+  "source": "4",
+  "verdict": "no",
+  "words": ""
+ },
+ {
+  "id": "GEOG 111",
+  "topic": "tectonics",
+  "source": "10",
+  "verdict": "yes",
+  "words": "tectonic forces"
+ },
+ {
+  "id": "GEOG 111",
+  "topic": "rocks or earth materials",
+  "source": "7",
+  "verdict": "yes",
+  "words": "soils, and rocks"
+ },
+ {
+  "id": "HIT 103 X",
+  "topic": "terminology for health care fields",
+  "source": "2",
+  "verdict": "yes",
+  "words": "health-related professions"
+ },
+ {
+  "id": "HIT 103 X",
+  "topic": "terminology for health care fields",
+  "source": "5",
+  "verdict": "yes",
+  "words": "used in the healthcare environment"
+ },
+ {
+  "id": "HIT 103 X",
+  "topic": "surgical or operative terms",
+  "source": "2",
+  "verdict": "yes",
+  "words": "surgeries"
+ },
+ {
+  "id": "HIT 103 X",
+  "topic": "definition or meaning of terms",
+  "source": "1",
+  "verdict": "yes",
+  "words": "definition"
+ },
+ {
+  "id": "HIT 103 X",
+  "topic": "diagnostic terms",
+  "source": "1",
+  "verdict": "yes",
+  "words": "disgnoatic work"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "photojournalism",
+  "source": "2",
+  "verdict": "yes",
+  "words": "photographer as a journalist"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "photojournalism",
+  "source": "4",
+  "verdict": "yes",
+  "words": "visualjournalists"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "photojournalism",
+  "source": "6",
+  "verdict": "yes",
+  "words": "photographer as a journalist"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "photojournalism",
+  "source": "10",
+  "verdict": "yes",
+  "words": "photographer as a journalist"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "photojournalism",
+  "source": "12",
+  "verdict": "yes",
+  "words": "press and publications photography"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "Internet or online media",
+  "source": "4",
+  "verdict": "yes",
+  "words": "World Wide Web"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "assignments for campus publications",
+  "source": "8",
+  "verdict": "yes",
+  "words": "photographing for The Telescope"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "assignments for campus publications",
+  "source": "11",
+  "verdict": "yes",
+  "words": "coverage of events for campus news media"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "visual storytelling",
+  "source": "7",
+  "verdict": "yes",
+  "words": "dynamic story telling"
+ },
+ {
+  "id": "JOUR 160",
+  "topic": "history of photojournalism",
+  "source": "6",
+  "verdict": "no",
+  "words": ""
+ },
+ {
+  "id": "MATH 110",
+  "topic": "statistical inference",
+  "source": "10",
+  "verdict": "yes",
+  "words": "inferential statistics"
+ },
+ {
+  "id": "MATH 110",
+  "topic": "use of technology or software",
+  "source": "6",
+  "verdict": "yes",
+  "words": "Computers and calculators will be utilized"
+ },
+ {
+  "id": "MATH 110",
+  "topic": "use of technology or software",
+  "source": "7",
+  "verdict": "yes",
+  "words": "computer-based statistical analysis"
+ },
+ {
+  "id": "MATH 110",
+  "topic": "chi-square",
+  "source": "9",
+  "verdict": "yes",
+  "words": "chi-sq"
+ },
+ {
+  "id": "MATH 110",
+  "topic": "decision-making",
+  "source": "3",
+  "verdict": "yes",
+  "words": "business problem solving and decision making"
+ },
+ {
+  "id": "MATH 110",
+  "topic": "decision-making",
+  "source": "5",
+  "verdict": "yes",
+  "words": "business decision making"
+ },
+ {
+  "id": "MATH 110",
+  "topic": "decision-making",
+  "source": "10",
+  "verdict": "yes",
+  "words": "business decisions"
+ },
+ {
+  "id": "MATH 110",
+  "topic": "social or behavioral science applications",
+  "source": "6",
+  "verdict": "yes",
+  "words": "political science, psychology and sociology"
+ },
+ {
+  "id": "MATH 110",
+  "topic": "collecting and organizing data",
+  "source": "8",
+  "verdict": "yes",
+  "words": "gathering and summarizing data"
+ },
+ {
+  "id": "MATH 110",
+  "topic": "hand calculation",
+  "source": "9",
+  "verdict": "yes",
+  "words": "hand-computation"
+ },
+ {
+  "id": "NUTR 110",
+  "topic": "diet analysis",
+  "source": "8",
+  "verdict": "yes",
+  "words": "evaluate nutrient intake"
+ },
+ {
+  "id": "NUTR 110",
+  "topic": "nutrition throughout the lifecycle",
+  "source": "5",
+  "verdict": "yes",
+  "words": "across the lifespan"
+ },
+ {
+  "id": "NUTR 110",
+  "topic": "nutrition throughout the lifecycle",
+  "source": "7",
+  "verdict": "yes",
+  "words": "from conception through maturity"
+ },
+ {
+  "id": "NUTR 110",
+  "topic": "nutrient excesses and deficiencies",
+  "source": "3",
+  "verdict": "yes",
+  "words": "over and under nutrition"
+ },
+ {
+  "id": "NUTR 110",
+  "topic": "metabolism",
+  "source": "6",
+  "verdict": "yes",
+  "words": "metabolic pathways"
+ },
+ {
+  "id": "NUTR 110",
+  "topic": "chemistry of foods or nutrients",
+  "source": "12",
+  "verdict": "yes",
+  "words": "biochemical functions"
+ },
+ {
+  "id": "NUTR 110",
+  "topic": "psychological and social issues",
+  "source": "5",
+  "verdict": "yes",
+  "words": "psychological and sociological considerations"
+ },
+ {
+  "id": "PHIL 110",
+  "topic": "fallacies",
+  "source": "10",
+  "verdict": "yes",
+  "words": "fallacious reasoning"
+ },
+ {
+  "id": "PHIL 110",
+  "topic": "practical application of reasoning",
+  "source": "7",
+  "verdict": "yes",
+  "words": "evaluating argument presented in everyday context"
+ },
+ {
+  "id": "PHIL 110",
+  "topic": "practical application of reasoning",
+  "source": "8",
+  "verdict": "yes",
+  "words": "reasoning taken from daily life"
+ },
+ {
+  "id": "PHIL 110",
+  "topic": "reasoning in everyday life",
+  "source": "12",
+  "verdict": "yes",
+  "words": "practical applications in everyday situations"
+ },
+ {
+  "id": "PHIL 110",
+  "topic": "syllogisms or categorical logic",
+  "source": "12",
+  "verdict": "yes",
+  "words": "syllogistic argument forms"
+ },
+ {
+  "id": "POLS 150",
+  "topic": "study of politics and political science",
+  "source": "7",
+  "verdict": "yes",
+  "words": "methods of studying and acquiring political knowledge"
+ },
+ {
+  "id": "POLS 150",
+  "topic": "American government and politics",
+  "source": "5",
+  "verdict": "yes",
+  "words": "United States political system"
+ },
+ {
+  "id": "POLS 150",
+  "topic": "the state",
+  "source": "9",
+  "verdict": "yes",
+  "words": "nation-state"
+ },
+ {
+  "id": "POLS 150",
+  "topic": "contemporary political issues",
+  "source": "7",
+  "verdict": "yes",
+  "words": "problems of modern political life"
+ },
+ {
+  "id": "SOCI 140",
+  "topic": "sociological analysis or perspective",
+  "source": "12",
+  "verdict": "yes",
+  "words": "sociological lens"
+ },
+ {
+  "id": "SOCI 140",
+  "topic": "intersections with race, ethnicity, and class",
+  "source": "1",
+  "verdict": "yes",
+  "words": "diverse economic, racial, and ethnic backgrounds"
+ },
+ {
+  "id": "SOCI 140",
+  "topic": "intersections with race, ethnicity, and class",
+  "source": "11",
+  "verdict": "yes",
+  "words": "intersectionality"
+ },
+ {
+  "id": "SOCI 140",
+  "topic": "intersections with race, ethnicity, and class",
+  "source": "12",
+  "verdict": "yes",
+  "words": "intersectional, queer, feminist, and antiracist frameworks"
+ },
+ {
+  "id": "SOCI 140",
+  "topic": "socialization",
+  "source": "6",
+  "verdict": "yes",
+  "words": "how individuals are socialized"
+ },
+ {
+  "id": "SOCI 140",
+  "topic": "socialization",
+  "source": "11",
+  "verdict": "yes",
+  "words": "individuals are socialized into gender"
+ },
+ {
+  "id": "SOCI 140",
+  "topic": "individual practice of gender",
+  "source": "11",
+  "verdict": "yes",
+  "words": "micro-level of how individuals are socialized into gender and how they"
+ },
+ {
+  "id": "SOCI 140",
+  "topic": "power or oppression",
+  "source": "3",
+  "verdict": "yes",
+  "words": "concepts of oppression-liberation"
+ },
+ {
+  "id": "SOCI 140",
+  "topic": "gender in the United States",
+  "source": "1",
+  "verdict": "yes",
+  "words": "gender relations in American society"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "scenery or set construction",
+  "source": "1",
+  "verdict": "yes",
+  "words": "set-prop design, construction"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "scenery or set construction",
+  "source": "6",
+  "verdict": "yes",
+  "words": "scenic and stage property construction"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "scenery or set construction",
+  "source": "7",
+  "verdict": "yes",
+  "words": "scenic construction"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "scenery or set construction",
+  "source": "8",
+  "verdict": "yes",
+  "words": "scenic and prop construction"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "scenery or set construction",
+  "source": "9",
+  "verdict": "yes",
+  "words": "scenic and prop construction"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "scenery or set construction",
+  "source": "11",
+  "verdict": "yes",
+  "words": "constructing sets"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "scenery or set construction",
+  "source": "12",
+  "verdict": "yes",
+  "words": "scenic and prop construction"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "practical work on productions",
+  "source": "5",
+  "verdict": "yes",
+  "words": "Application of production responsibilities"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "practical work on productions",
+  "source": "6",
+  "verdict": "yes",
+  "words": "Supervised participation"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "practical work on productions",
+  "source": "8",
+  "verdict": "yes",
+  "words": "in support of a college production"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "practical work on productions",
+  "source": "9",
+  "verdict": "yes",
+  "words": "in support of a college production"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "practical work on productions",
+  "source": "12",
+  "verdict": "yes",
+  "words": "for actual performance"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "properties",
+  "source": "1",
+  "verdict": "yes",
+  "words": "set-prop design"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "properties",
+  "source": "8",
+  "verdict": "yes",
+  "words": "prop construction"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "properties",
+  "source": "9",
+  "verdict": "yes",
+  "words": "props"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "properties",
+  "source": "12",
+  "verdict": "yes",
+  "words": "prop construction"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "technical production work",
+  "source": "1",
+  "verdict": "yes",
+  "words": "technical expertise and skills"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "makeup",
+  "source": "9",
+  "verdict": "yes",
+  "words": "make-up"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "makeup",
+  "source": "12",
+  "verdict": "yes",
+  "words": "make-up labs"
+ },
+ {
+  "id": "THTR 192",
+  "topic": "supervised assignments",
+  "source": "3",
+  "verdict": "yes",
+  "words": "under the supervision of"
+ }
+]
