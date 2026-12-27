@@ -1,0 +1,93 @@
+{
+ "_about": "The self-recall count for Madera Community College's course outlines at madera.curriqunet.com (kb/_course_outcomes_read.py TEMPLATE_BY_HOST; rows_recall; S880). The outline names its author, so the host keeps no page text. The first trial (52115204957) saved its twelve pages, which were counted by eye before they left the branch; trial 52119113535 read the same twelve courses under the current parser. slugs names the college this count stands for.",
+ "trial": "52119113535",
+ "parser_fingerprint": "09776cf27f06e6a60e8214c10f40f7d4",
+ "slugs": "madera",
+ "host": "madera.curriqunet.com",
+ "pages": {
+  "ACCTG 31": {
+   "slo": 5,
+   "objective": 8,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "ART 13": {
+   "slo": 3,
+   "objective": 10,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "ASTR C1000": {
+   "slo": 3,
+   "objective": 9,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "CDEV 1": {
+   "slo": 3,
+   "objective": 11,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "CSCI 26": {
+   "slo": 7,
+   "objective": 10,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "ENGL 150": {
+   "slo": 3,
+   "objective": 8,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "FILM 1": {
+   "slo": 3,
+   "objective": 4,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "HIST 1": {
+   "slo": 5,
+   "objective": 11,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "INTDS 100": {
+   "slo": 2,
+   "objective": 3,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "LIBSKL 1": {
+   "slo": 7,
+   "objective": 10,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "MATH 10A": {
+   "slo": 3,
+   "objective": 8,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  },
+  "NR 1": {
+   "slo": 3,
+   "objective": 8,
+   "by": "S880",
+   "from": "the page's text as trial 52115204957 saved it, read by eye line by line, apart from the parser; SLOs: each statement under Course Student Learning Outcomes (CSLO), its Expected SLO Performance line not counted; objectives: each Course Objectives line under Objectives",
+   "at": "2026-12-27"
+  }
+ }
+}
