@@ -29,6 +29,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 110 (Dec 27, 22:05Z by the clock)
+
+- **#5621 merged 22:00Z. #5626 applies round 1** (688 records at De Anza, Rio Hondo and Santiago Canyon; marker only; head `e4b4a7d7b0a67d4e225593ef91d6ff64d5198f45`; worktree `plo`, branch `claude/apply-plo-round-1-s880`). When its `test` is green post *Ready for COBIx review on* that sha. Live before it (22:05Z): records with no outcome are De Anza 225, Rio Hondo 295, Santiago Canyon 253, San Diego College of Continuing Education 100; none carries `plo_handover`. After the merge: read back (De Anza 0, Rio Hondo 83, Santiago Canyon 2; 688 handed), then round 2 (100 rows) in its own pull request, then `LIVE_RESULT` in `kb/_program_outcomes_add.py`.
+- **#5625 (Courses fold) pushed to `1c4ce84ce`:** the filer, SkyView's count (767 to 825) and the stray-code rescore. The 23 tests that read the changed files pass once SkyView is rebuilt. `$S/foldwork/gen3.log` (ends *exit N*) rechecks the generated files. Then mark ready.
+- **#5624 (funding links):** 38 of 62 local tests done, none failed.
+- The outcomes helper was told to rebase onto main and leave the marker and the two merged round files alone.
+
 ## NEWEST STATE, 109 (Dec 27, 22:00Z by the clock)
 
 - **#5625 failed one check** (`lints (1)`, `tests/courses_dec26_filer_test.py`: *the review does not list … Butte College MATH 4s*). Cause: `kb/_file_courses_dec26.py` looked each course up in the open list only, and filing the rulings took them off it. Mended and committed in worktree `fold` (it also reads `kept`, the looked-at `folded` rows and `ruled_mids`); its test 19/19, `--check` still 2,920 and 2,685, the December 27 one 24/24. **Not pushed yet:** 23 tests that read the changed files run first (`$S/foldwork/touch.result`, ends *done*); then one push.
