@@ -109,7 +109,7 @@
     lifecycle: { title: "The life of an M-ID", lead: "One reference for local courses today, and the model curriculum for a future C-IDx.",
       shape: ["Takes shape", "Today", ["Descriptions and learning outcomes gather under it, from the outlines college faculty wrote."]],
       use: ["In use", "Today", ["A student can bring it to any college that teaches the course and ask for credit.", "It is evidence for the evaluator, and it promises no transfer.", "Feedback from colleges refines it."]],
-      next: ["Model curriculum", "Envisioned", ["Discipline faculty shape the joined description and outcomes into one model curriculum.", "They submit it for a C-IDx, the C-ID that community college faculty develop and review for career education.", "With the Academic Senate\u2019s approval, the C-IDx takes the M-ID\u2019s place, and a course approved for it counts with no new review."]],
+      next: ["Model curriculum", "Envisioned", ["Discipline faculty shape the joined description and outcomes into one course descriptor, the paper behind a C-IDx.", "They submit it for a C-IDx, the C-ID that community college faculty develop and review for career education.", "With the Academic Senate\u2019s approval, the C-IDx takes the M-ID\u2019s place, and a course approved for it counts with no new review."]],
       end: "College faculty wrote every course an M-ID joins, and faculty would carry it to a C-IDx." },
     /* Credit from another college (Sam, 2026-12-27). The review is planned; the list behind it stands today, and the slide says which is which. */
     review: { title: "One shared course list behind every credit decision",
