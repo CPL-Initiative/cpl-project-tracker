@@ -509,7 +509,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Snapshot-with-stamp fallback for live-data dependencies](../kb-notes/methodology-snapshot-with-stamp-fallback.md) | methodology | published | 2026-05-28 | 2026-05-28 |
 | [Split prose from state — the register is the spine, the narrative cites it](../kb-notes/methodology-register-is-the-spine-narrative-cites-it.md) | methodology | published | 2026-08-05 | 2026-08-05 |
 | [Stable DOM keys must exclude live (data-bound) text](../kb-notes/methodology-stable-dom-keys-exclude-live-text.md) | methodology | published | 2026-06-28 | 2026-06-28 |
-| [Stackable programs are found by course containment, not by CIP](../kb-notes/methodology-stackable-programs-by-course-containment.md) | methodology | published | 2026-11-27 | 2026-11-27 |
+| [Stackable programs are found by course containment, not by CIP](../kb-notes/methodology-stackable-programs-by-course-containment.md) | methodology | published | 2026-11-27 | 2026-12-27 |
 | [Styling a native <details> — keep a visible affordance, drive the toggle in JS](../kb-notes/methodology-styling-native-details-toggle.md) | methodology | published | 2026-06-01 | 2026-06-01 |
 | [SUBJ4-consumer semantics — umbrella allowances and alias families must be mirrored everywhere](../kb-notes/methodology-subj4-consumer-semantics.md) | methodology | published | 2026-06-12 |  |
 | [Surface a finer derived layer on a single-grain reference tab (without breaking the grain)](../kb-notes/methodology-surface-derived-layer-on-single-grain-tab.md) | methodology | published | 2026-06-09 | 2026-06-09 |
