@@ -92,6 +92,12 @@ TAKER = re.compile(r"\b(?:satisf(?:y|ies)|fill|towards?|counts? (?:as|in|for))\b
 LIST_NAME = re.compile(
     r"\b(list|categor(?:y|ie)|group|area|section|concentration)s?\s+((?:[a-h]|\d{1,2}|i{1,3}|iv)\b(?:\s*(?:,|and|or|&|/)\s*"
     r"(?:(?:list|category|group|area|section)\s+)?(?:[a-h]|\d{1,2}|i{1,3}|iv)\b)*)", re.I)
+# The words that name the lists a leftover rule draws on, and where they end.
+THE_CORE = re.compile(r"\bcore\b|\brequired\b(?! (?:units|electives))|\bmajor requirements?\b", re.I)
+GIVEN_END = re.compile(
+    r"\((?!incl)|\b(?:may|can|cannot|also|counts?|towards?|above(?! (?:in |from )?(?:list|categor|group|area)))\b", re.I)
+ALL_EARLIER = re.compile(r"\b(?:above|earlier|preceding|previous) (?:list|categor|group|area|section)"
+                         r"|\b(?:list|category|group|area|section)s?\s+\w\s*[-\u2013]\s*\w\b", re.I)
 COUNT_PRINTED = re.compile(
     r"\b%s\b(?:\s*\(\d\))?\s+(?:additional\s+)?(?:courses?\b|(?:of|from)\s+the\s+following\b)" % _N, re.I)
 # "Select two of the following areas": a student takes two of the group's options.
@@ -339,22 +345,31 @@ def _lead(name):
     return "" if rule or len(lead) < 8 else lead
 
 
+def _rule_at(text, m):
+    """Where the leftover rule starts: after the A of "List A also allows", which is no article."""
+    letter = re.search(r"\b(?:list|category|group|area|section)s?\s+$", text[:m.start()], re.I)
+    return m.start() + bool(letter and re.match(r"\w\b(?!\s+courses?\b)", text[m.start():]))
+
+
+def _own_names(name):
+    """The letter or number a heading gives its own list, not the ones its rule draws on: "List B or any List A course
+    not already used"."""
+    rule = LEFTOVER.search(name)
+    return _list_names(name[:min(_rule_at(name, rule) if rule else 60, 60)])
+
+
 def _takers(lists, choices, clause, m):
     """The choices a note's leftover clause speaks of: by letter or number, by heading, as the electives, or as the
     last. None where it does not say."""
     if len(choices) == 1:
         return choices
-    at = m.start()
-    if re.search(r"\b(?:list|category|group|area|section)s?\s+$", clause[:at], re.I) and re.match(
-            r"\w\s+(?!courses?\b)", clause[at:], re.I):
-        at += 1                                              # the A of "List A also allows", no article
-    to = TAKER.search(clause, m.end())
+    at, to = _rule_at(clause, m), TAKER.search(clause, m.end())
     electives = [i for i in choices if re.search(r"\belectives?\b", lists[i]["name"], re.I)]
     for text in (clause[:at], clause[to.end():] if to else ""):
         name = LIST_NAME.search(text)
         who = _list_names(name.group(0)) if name else set()
-        if any(_list_names(b["name"][:60]) & who for b in lists):
-            return [i for i in choices if _list_names(lists[i]["name"][:60]) & who]
+        if any(_own_names(b["name"]) & who for b in lists):
+            return [i for i in choices if _own_names(lists[i]["name"]) & who]
         hit = [i for i in choices if _lead(lists[i]["name"]) and _lead(lists[i]["name"]) in text.lower()]
         if hit or (len(electives) == 1 and re.search(r"\belectives?\b", text, re.I)):
             return hit or electives
@@ -363,13 +378,17 @@ def _takers(lists, choices, clause, m):
 
 
 def _given(lists, i, clause, m):
-    """The earlier lists whose unused courses the clause gives to list i: the ones it names by letter or number, with
-    the core where it names that too; all of them where it names none, or a range ("Areas 1-4")."""
-    said = clause[max(0, m.start() - 9):m.end() + 25]        # "List A courses not used for List A"
-    names, core = _list_names(said), re.search(r"\b(?:core|required)\b", said, re.I)
-    named = [j for j in range(i) if _list_names(lists[j]["name"][:60]) & names
-             or core and re.search(r"\b(?:core|required)\b", lists[j]["name"], re.I)]
-    return named if names and named and not re.search(r"\b\w\s*[-\u2013]\s*\w\b", said) else list(range(i))
+    """The earlier lists whose unused courses the clause gives to list i. It names them by letter or number, or as the
+    core (each list with no letter), up to a verb, a parenthesis or "above": "any course not used in the core or List A
+    may". All of them where it gives a range ("Areas 1-4") or says "earlier lists", and where it names no letter,
+    unless it says that the courses are the core's ("any core course not already used")."""
+    head = clause[max(0, m.start() - 9):m.end()]                    # "List A courses not used", its name before the rule
+    said = head + GIVEN_END.split(clause[m.end():])[0]
+    owns = [(_own_names(b["name"]), re.search(r"\bcore\b", b["name"], re.I)) for b in lists[:i]]
+    names, core = _list_names(said) & set().union(*(own for own, _ in owns)), THE_CORE.search(said)
+    named = [j for j, (own, is_core) in enumerate(owns) if own & names or core and (is_core or not own)]
+    is_open = ALL_EARLIER.search(said) or not (names or THE_CORE.search(head))
+    return list(range(i)) if is_open or not named else named
 
 
 def _leftover(p):

@@ -184,6 +184,37 @@ OPENED = {"List B also allows any course not already used.": 3, "Unused List A c
           "The plan of study recommends any course not already taken.": 2, "Take any course not already used in any of the lists.": 4}
 check("a leftover rule opens the list it names, to the lists it names, and no other",
       {n: count(CERT, NAMED, notes=[n])[0] for n in OPENED} == OPENED)
+check("a heading in words names its list, too", count(CERT, NAMED[:3] + [one("Law and society", "AJ 111")],
+                                                      notes=["Law and society also takes any course not used above."]) == (3, 4))
+
+
+def drawn(note):
+    """Whether the note gives a later list the leftover course of the core, and of List A."""
+    return [count([lst("Required", "all", codes)], NAMED, notes=[note]) == (2, 2) for codes in (FOUR[:2], FOUR[2:])]
+
+
+DRAWN = {"Unused List A courses may also count toward List B.": [False, True],
+         "List B also allows any List A course not already used (3-4 units).": [False, True],
+         "List B also allows any course not already used above in List A.": [False, True],
+         "List B also allows any core course not already used.": [True, False],
+         "List B also allows any course not selected from List A or from the Required Core.": [True, True],
+         "List B also allows any course not used in the core.": [True, True],
+         "List B also allows 'any course not used above' (an unused List A course).": [True, True],
+         "List B also allows any course not used in List A or an earlier list.": [True, True]}
+check("a rule draws on the lists it names, and on every earlier list where its words leave that open",
+      {n: drawn(n) for n in DRAWN} == DRAWN)
+check("the lists a heading's rule draws on are not its own name", count([lst("Required", "all", FOUR[2:])], [
+    one("List A", *FOUR[:2]), one("List B or any List A course not already used", *FOUR[2:]),
+    one("List C or any List A course not already used", "AJ 110")]) == (1, 2))
+check("nor does a rule in the heading hide its letter", count([lst("Required", "all", FOUR[:2])], [
+    one("Core", "AJ 110"), one("List A (choose a course not already used)", *FOUR[:2]), one("List B", *FOUR[2:]),
+    one("List C or any course from List A or List B not already used", "AJ 111")]) == (2, 2))
+check("and a note on List B says nothing of a list whose rule names List B", count([lst("Required", "all", FOUR[:3])], [
+    one("List A", *FOUR[:3]), one("List B", "AJ 110"), one("List C or any List B course not already used", "AJ 111")],
+    notes=["List B also allows any List A course not already used."]) == (2, 3))
+AREAS = [one("Area 1", "AJ 110"), one("Area 2", *FOUR[:2]), one("Area 3", "AJ 111"), one("Area 4", "AJ 112")]
+check("and a range of lists is every list in it", count([lst("Required", "all", FOUR[:2])], AREAS,
+      notes=["Unused Area 1-3 courses may also count toward Area 4."]) == (2, 2))
 check("the degree's options are read one at a time, the one that takes the most", count(CERT, [
     lst("Option 1", "all", FOUR[:2] + OTHERS, group="Options"), lst("Option 2", "all", FOUR[1:], group="Options")]) == (3, 4))
 check("and so are the certificate's, the shortest where every course of each counts", count([lst("Core", "all", FOUR[:1]),
@@ -299,6 +330,8 @@ check("units no list accounts for prove no count, unless the page says that they
        ["Then complete additional courses from A and/or B."], ["Select 12 units from the following groups."],
        ["Select 6 units from the following groups."], ["The remaining units may come from any of the following courses."])]
       == [False, True, True, True, False, False])
+check("a page that says so also proves that a course is left out",
+      shown(3, ELECTIVES, 9, "The remaining 3 units may come from either list."))
 SIXTY = {"degree_total": {"min": 60, "max": 60}, "ge_units": {"min": 24, "max": 24}, "open_elective_units": 24}
 check("nor do those of a total worked out from the 60", not shown(4, ELECTIVES, None, **SIXTY)
       and shown(4, ELECTIVES, None, "The remaining units may come from either list.", **SIXTY))
