@@ -20,6 +20,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 31 (about 17:08Z)
+- **#5602** (record of Imperial Valley and Madera): its conflict on `.load` is resolved (head `da61fd6d4`, `main` merged in once); tests running; mark it ready when `test` is green (low risk).
+- **Vault:** samueltlee/CPLBrain#1120 merged (three rules on the shared memory page, the Digital Center note and page source). The local branch `claude/keen-pascal-owk8cq` sits on the vault's new `main`; the remote branch was deleted at the merge, so run `git fetch --prune` and push it anew at the next vault change. **The checkpoint has nothing left.**
+- **#5600** still waits on COBIx (Ready line posted 16:59Z). Then the fresh key check, #5598's Ready line on its same head, and the apply.
+- **Told Sam at 17:06Z** the Cerritos check is right and both colleges are live. His two open answers: the mock for the live pages, and the 40 courses.
+
 ## NEWEST STATE, 30 (about 17:08Z)
 - **Shown to Sam at 17:01Z, and one question is open: shall the live CPL Pathways pages follow the updated mock?** The mock artifact is updated (version `1798390753-599d`; Credit for Being You and credit from another college added). The private page for the Digital Center is a private artifact, https://claude.ai/artifact/FH6e5VbWMSV8ubbbpFWgkX (version `1798390767-939a`), source in the vault. **The 40 Courses rulings also still wait for his typed answer.**
 - **Cerritos's general education list is checked against the college's own 2026-27 catalog** (runner read 52141797449, branch `claude/cerritos-cgec-read-s880`, small worktree `cgec`; log in `scratchpad/cgec_log.txt`): ENGL C1000 is in area 1A; areas 1A, 1B and 2 to 7 are as the mock has them; areas 8 and 9 do not apply to a major of 32 units or more (Field Ironworkers is 34 to 38). MUS 100 Music Appreciation is in area 3. Both matches on the mock are right.
