@@ -1205,12 +1205,12 @@ async function seedCommonsLists(page, theme) {
 }
 
 // The SLO card and the PLO card (Sam, 2026-12-26), each with its two tabs: their rows are read live, so a few stand in here,
-// and the first one is opened for its details.
+// and the first one is opened for its details. The program opened holds a department's list, so the line that says so (S880) is there.
 async function seedCommonsOutcomes(page, theme, tab) {
   const slo = (id, code, title, said) => ({ id, college: "Example College", course_code: code, course_title: title, outcomes: said, source_url: "https://example.edu/catalog", source_kind: "catalog", kind: "slo", fingerprint: String(id) });
   const plo = (n, title, said) => ({ college: "Example College", program_title: title, award: "A.S. Degree", control_number: n, plos: said, record: { program: { outcomes: said } } });
   const rows = { course_outcomes: [slo(1, "WELD 100", "Welding Fundamentals", ["Identify the parts of a welding circuit.", "Lay a flat bead to a stated standard."]), slo(2, "ENGL C1000", "Academic Reading and Writing", ["Support a claim with evidence from a text."])],
-    program_requirement_records: [plo("00001", "Welding Technology", ["Read a shop drawing and build the part it shows.", "Work safely in a shop."]), plo("00002", "Automotive Technology", ["Find and repair a fault in a brake system."])] };
+    program_requirement_records: [plo("00001", "Welding Technology", ["Read a shop drawing and build the part it shows.", "Work safely in a shop."]), Object.assign(plo("00002", "Automotive Technology", ["Find and repair a fault in a brake system."]), { plo_flag: "outcomes_set_by_the_department" })] };
   await page.route(/supabase\.co\/rest\/v1\/(course_outcomes|program_requirement_records)/, (r) => { const L = rows[/v1\/(\w+)/.exec(r.request().url())[1]], from = Number(/offset=(\d+)/.exec(r.request().url())?.[1] || (/^(\d+)-/.exec(r.request().headers().range || "") || [])[1] || 0);
     const out = from ? [] : L; return r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-expose-headers": "content-range", "content-range": (out.length ? "0-" + (out.length - 1) : "*") + "/" + L.length }, body: JSON.stringify(out) }); });
   await seedCommonsLists(page, theme);
