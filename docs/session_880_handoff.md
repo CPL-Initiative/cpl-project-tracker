@@ -13,6 +13,7 @@ You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a
 ## The live notes (01:10Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **01:10Z: THE CHECKPOINT IS #5568** (low risk, merges by itself). #5567 failed on the same missed count, on the commit before the fix: once main is green, dispatch `live-data-checks.yml` once; a green run closes it. LEFT: the vault note.
 - **01:10Z: THE CHECKPOINT IS COMMITTED AND PUSHED** (`claude/s879-checkpoint-5`; five memory rows written). LEFT: its PR, the vault note. **LOOK AT OPEN ISSUES NAMED *Failing:* EVERY TURN:** #5561 (*JS tests*, 00:14Z) had said main was red 33 minutes before I saw it. **#5567 (*Live data checks*, 01:07Z) is open: reading it now.**
 - **01:08Z: A LIGHT SAVING CHECKPOINT IS BEING WRITTEN** (count was 7) in `cc1/wt_pin`, branch `claude/s879-checkpoint-5`: the handoff and the lane line are in (`handoff_88.py`, applied, never rerun). LEFT: the memory rows, `kb/status/program-requirements.json` and `exhibit.json`, INDEX history line and rebuild, lint --apply, the vault note, one friction issue (the fast run that never compared counts), PR.
 - **01:06Z: #5566 IS PUSHED WITH THE HOUSE-STYLE ADD** (226 of the 461 pass, 461 falls to **235**; 806 MAP titles; 36 of 36; no new card; text and title updated). Ready it once its `test` is green.
