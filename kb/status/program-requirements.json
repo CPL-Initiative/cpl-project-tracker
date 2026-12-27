@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-27T01:09:46Z",
-  "session": 879,
-  "moniker": "Sky 879",
+  "written_at": "2026-12-27T16:28:17Z",
+  "session": 880,
+  "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_880_handoff.md",
+  "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "The missing pieces run",
-    "text": "Catalog records, course outlines and written descriptions that are still missing, starting with thirteen colleges that have a lead on file."
+    "title": "Loading the course outlines just read",
+    "text": "Course outlines read at nine colleges wait to be loaded, one college at a time, and two more colleges are being read. The missing catalog records come after."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -349,6 +349,38 @@
   },
   "changes": [
     {
+      "at": "2026-12-27T15:48:00Z",
+      "text": "No program record moved in this stretch. Course outlines were read at Mendocino, Barstow, Woodland, Palo Verde, Imperial Valley, Madera, Ventura, Yuba and College of the Canyons, and wait to be loaded (PRs 5587, 5590 and 5591)."
+    },
+    {
+      "at": "2026-12-27T15:07:00Z",
+      "text": "CPL Pathways opens on a list built at each publish, so its figures show in seconds (PR 5588)."
+    },
+    {
+      "at": "2026-12-27T01:04:00Z",
+      "text": "Every change waited an hour on one wrong test count, which is mended (PR 5564)."
+    },
+    {
+      "at": "2026-12-26T22:42:00Z",
+      "text": "No program record moved in this stretch. The learning outcomes of courses and of programs each have one card with two tabs, every statement and the unique ones (PR 5554)."
+    },
+    {
+      "at": "2026-12-26T21:29:00Z",
+      "text": "No program record moved in this stretch. College Collections gained a slide deck with the Cerritos ironworker pathway as its example."
+    },
+    {
+      "at": "2026-12-26T19:10:00Z",
+      "text": "No program record moved in this stretch. College Collections gained a vision statement and two drawings of its procedures and its database."
+    },
+    {
+      "at": "2026-12-26T12:05:00Z",
+      "text": "No program record moved in this stretch. The old course and subject pages retired into College Collections."
+    },
+    {
+      "at": "2026-12-26T09:09:35Z",
+      "text": "No program record moved in this stretch. The Commons views were worked on, and the full test run was repaired (PR 5518)."
+    },
+    {
       "at": "2026-12-25T18:51Z",
       "text": "No program record moved in the day session 879. It built the first rounds for ruling on courses, on the Commons lists page."
     },
@@ -399,6 +431,10 @@
     {
       "at": "2026-12-18T14:30Z",
       "text": "Session 838 put the night run's index on the program records' load date into use, so the Commons build's day-by-day counts read the index instead of the whole table (pull request 5071)."
+    },
+    {
+      "at": "2026-12-17T23:55:00Z",
+      "text": "The funding page changes shipped and the course lookup was refreshed; the harvest itself did not move this run."
     },
     {
       "at": "2026-12-17T17:59Z",
@@ -461,12 +497,24 @@
       "text": "Session 812 opened pull request 4834, which sets the programs tail aside as ruled on Dec 13 (the Dec 15 headline then reads 0 programs left) and dates every Commons job from a 14-day burndown that never moves later on a day the work left fell."
     },
     {
+      "at": "2026-12-15T03:05Z",
+      "text": "Loaded 102 hand-read program records at seven colleges, 84 of them public (#4817, runs 49450698296 to 49450755851); the title read, the curriQunet certificate fix, pins and PDF title matching."
+    },
+    {
+      "at": "2026-12-15T02:40Z",
+      "text": "Not complete yet now splits into still to pass, collected with a gap and set aside (#4818)."
+    },
+    {
       "at": "2026-12-14T16:15:00Z",
       "text": "Session 808 loaded the new-only outline rereads at four colleges (Allan Hancock 123 rows, Cuesta 4, City College of San Francisco 2, Long Beach City College 16)."
     },
     {
       "at": "2026-12-14T03:15:00Z",
       "text": "Session 807 found why the outline census of Dec 13 never ran (GitHub dropped most of that Sunday's schedules) and why its rerun lost its results (a generated file conflicted on the push). Pull request 4759 fixed the push; the census is running again."
+    },
+    {
+      "at": "2026-12-14T01:06Z",
+      "text": "Main's tests fixed for found course-outline sources whose recheck passed with no census (#4748); no harvest data changed this run."
     },
     {
       "at": "2026-12-12T23:39:00Z",
@@ -585,16 +633,16 @@
       "text": "PR 14 merged (#4069): the outcomes compare runs nightly and after each load."
     },
     {
-      "at": "2026-12-02T00:35:54Z",
-      "text": "The runner change merged (#4061): an add-only load declares a max, and rows past it go to a holding table, now live."
+      "at": "2026-12-02T01:21:09Z",
+      "text": "The Commons shows what the curator already ruled, and every card reads done of total (#4063, #4064)."
     },
     {
       "at": "2026-12-02T01:18:22Z",
       "text": "The 148 Subjects saves merged and loaded live, none skipped (#4057)."
     },
     {
-      "at": "2026-12-02T01:21:09Z",
-      "text": "The Commons shows what the curator already ruled, and every card reads done of total (#4063, #4064)."
+      "at": "2026-12-02T00:35:54Z",
+      "text": "The runner change merged (#4061): an add-only load declares a max, and rows past it go to a holding table, now live."
     },
     {
       "at": "2026-12-01T16:23:00Z",
@@ -629,176 +677,300 @@
       "text": "Opened the change that replaces 14 hard gates with a confidence bar and flags. A record scores 0 only when a program of a different title was read from the same page; 167 records move from the gap to collected with gaps, 1,967 to 2,114."
     },
     {
+      "at": "2026-11-28T17:20:00Z",
+      "text": "The recommendations to speed up the catalog reads: reread the 17 stale records first, look up program titles and awards by district, find pages per catalog platform, add Southwestern to the Catalogs view, and ask about the 3 parked colleges and the Ohlone, Madera and Mission links."
+    },
+    {
+      "at": "2026-11-28T15:50:00Z",
+      "text": "The change that reads a program's own catalog page is finished and switched off at every college. Its check on live captures at Skyline, San Mateo, Diablo Valley, San Joaquin Delta and Gavilan found one to three wrong pages at each, so no paid read ran. A record read with no state course list no longer reaches CPL Pathways."
+    },
+    {
+      "at": "2026-11-28T15:20:00Z",
+      "text": "Cerritos 02235 and Madera 39810 wait on a person: Cerritos 02235 was confirmed by a person on Oct 15 and is left as confirmed, and Madera 39810's page counts a course it does not print."
+    },
+    {
+      "at": "2026-11-28T15:16:00Z",
+      "text": "The display page now carries the 41 program records collected earlier on Nov 28: 18,753 programs at build 366c5bbc7b2d, after a first apply at Glendale. San Bernardino Valley 31858 and Coastline 43057 gained a display. 32 records stay at three older builds."
+    },
+    {
+      "at": "2026-11-28T10:48:00Z",
+      "text": "Found tonight: 194 programs at 14 colleges have their own catalog page on file and no course list from the state, so nothing reads the page. The change that reads them is built and held for one more review before any paid read."
+    },
+    {
+      "at": "2026-11-28T10:44:00Z",
+      "text": "Eight Mt. San Antonio programs pass after a free reconcile and reread. 41 program records collected tonight: 24 by reviewed plans and 17 by rereads and loads."
+    },
+    {
+      "at": "2026-11-28T08:54:00Z",
+      "text": "San Bernardino Valley 31858, Orange Coast 08626 and 08663, Lassen 18752 and 18756 and College of Alameda 32765 pass, each with its arithmetic equal; Orange Coast 43100 and Fullerton 18749 and 36863 now read their courses as covered. 33 records collected tonight."
+    },
+    {
+      "at": "2026-11-28T08:14:00Z",
+      "text": "24 program records collected by 08:14 UTC: Cuyamaca 18637, San Bernardino Valley 04894 and Coastline 43057 pass from their own pages; Butte, Santa Barbara City, College of the Canyons, El Camino, Orange Coast, East Los Angeles, Allan Hancock, Mt. San Antonio and Sierra records carry a named gap."
+    },
+    {
+      "at": "2026-11-28T07:20:00Z",
+      "text": "Course descriptions from the state course list now read as the catalog wrote them: 78,796 stray carriage-return codes and the garbled punctuation in 26,533 of 130,478 descriptions are repaired when the lookup is built."
+    },
+    {
+      "at": "2026-11-28T06:30:00Z",
+      "text": "The 32 program records still on older display builds were traced: each is an earlier read that no current catalog capture files, 15 at De Anza waiting to be extracted and 17 near misses at Glendale, Los Angeles City and Mt. San Antonio. They stay as read, with their catalog year."
+    },
+    {
+      "at": "2026-11-28T05:04:00Z",
+      "text": "The featured Field Ironworker Supervisor bachelor's page now lays out the associate degree's major as Cerritos's catalog prints it, a core and two options, and counts 38 units of credit for prior learning, up from 31.5."
+    },
+    {
+      "at": "2026-11-28T01:29:00Z",
+      "text": "CPL Pathways' display build now reads MAP's live view of articulated exhibits beside the dated feed: 2,395 programs gained CPL here, 1,573 of them from none, and Cerritos's Field Ironworkers A.S. reads 24 of 24 courses and up to 38 units. Applied to the program records Sierra reads (build 229a759101f7, 18,751 records)."
+    },
+    {
       "at": "2026-11-27T21:30:00Z",
       "text": "CPL Pathways: a program card shows an Industry certs chip, for 1,326 programs at 76 colleges that earn CPL on an industry certification and 634 that prepare for one. The Credentials list opens a bottom bar on the college's own exhibits or the Credential Catalog."
     },
     {
-      "at": "2026-11-26T06:37:00Z",
-      "text": "The display page now carries every filed record: 18,727 programs at build 3a699eddc8c9, after a first apply at Glendale. The four programs that had no display now have one."
+      "at": "2026-11-27T14:39:00Z",
+      "text": "21 program records collected since noon: 8 passing and 13 with a named gap. San Jose City, El Camino, East Los Angeles, Santa Barbara City and Fullerton pass; Cuesta, San Bernardino Valley, Modesto, Santa Monica, Butte, Cabrillo and Gavilan carry a named gap."
     },
     {
-      "at": "2026-11-26T06:55:00Z",
-      "text": "The census on main after the display build: 15,578 of 20,282 active programs pass, 4,175 have no passing record."
+      "at": "2026-11-27T13:04:00Z",
+      "text": "The census on main after the display build: 15,669 of 20,282 programs pass, 3,950 have no passing record and 663 are collected with a named gap."
     },
     {
-      "at": "2026-11-26T08:07:00Z",
-      "text": "Folsom Lake, East Los Angeles and Coastline: 3 programs read from their own catalog pages and loaded, all passing. Cosumnes River 33542 and East Los Angeles 33013 collected with their gaps named. Sacramento City read again with no verdict moved."
+      "at": "2026-11-27T12:59:00Z",
+      "text": "The display page now carries every filed record at build 5b80d4de75e9: 18,747 programs, after a first apply at Glendale."
     },
     {
-      "at": "2026-11-26T09:15:00Z",
-      "text": "El Camino and Modesto Junior: 5 programs read again from filed text and passing (El Camino 02513, 02515, 02517; Modesto 06683, 42664), at no paid read."
+      "at": "2026-11-27T09:36:00Z",
+      "text": "San Diego City 22367 passes: 24 units against 24 from its own entry. 52 program records collected tonight: 28 passing and 24 with a named gap."
     },
     {
-      "at": "2026-11-26T09:23:00Z",
-      "text": "Cheap piles collected with their gaps named or passing on a rename: American River 5, Shasta 12, College of the Canyons 13, Santa Barbara City 3, Los Angeles Trade-Technical 6, Saddleback 2, Long Beach City 1 and Clovis 2."
+      "at": "2026-11-27T09:20:00Z",
+      "text": "Cuyamaca 18634, 18635 and 18636 pass on the catalog's 60 transferable units; 51 records collected tonight."
     },
     {
-      "at": "2026-11-26T09:54:00Z",
-      "text": "Cosumnes River 11 and Orange Coast 4 collected; four Cosumnes River programs pass on a rename to the state list code."
+      "at": "2026-11-27T09:10:00Z",
+      "text": "Fullerton 36798 and 35174 and American River 39341 pass from their own pages; Norco's seven programs pass and five carry a named gap."
     },
     {
-      "at": "2026-11-26T11:11:00Z",
-      "text": "Palo Verde 5, Gavilan 5 and Ventura 7 collected with their gaps named. Orange Coast 41373 went back to its earlier record, since its units sum sits inside the printed range."
+      "at": "2026-11-27T08:56:00Z",
+      "text": "Ventura's seven programs pass after the reader learned to keep a page's tabs; American River 39731 and 39732 pass from their own pages."
+    },
+    {
+      "at": "2026-11-27T08:24:00Z",
+      "text": "San Bernardino Valley 22821 now passes on its own catalog page: 20 units against the printed 20."
+    },
+    {
+      "at": "2026-11-27T07:51:00Z",
+      "text": "Orange Coast, El Camino, East Los Angeles, Shasta and Contra Costa piles collected with their gaps named; 20 records collected tonight."
+    },
+    {
+      "at": "2026-11-27T07:41:00Z",
+      "text": "Solano 30184, 30185 and 38591, San Bernardino Valley 35833 and 22784, and Copper Mountain's reconciled records collected; Copper Mountain 43854 and 14751 now pass on the catalog's minimum degree units."
+    },
+    {
+      "at": "2026-11-27T06:57:00Z",
+      "text": "Santa Ana 31859 and 21789 collected: each sums inside the units range its catalog prints."
+    },
+    {
+      "at": "2026-11-27T06:20:00Z",
+      "text": "The display page now carries every filed record: 18,746 programs at build a143061a2ae2, after a first apply at Glendale."
+    },
+    {
+      "at": "2026-11-26T16:30:00Z",
+      "text": "79 program records collected tonight by 16:30: 29 passing and 50 with a named gap."
+    },
+    {
+      "at": "2026-11-26T16:25:00Z",
+      "text": "Lane 2 collected 23 programs with the gap named, at Gavilan, Orange Coast, Canyons, Cabrillo, El Camino, Santa Monica, Contra Costa, Butte, Shasta and Los Angeles Trade-Technical; Cerritos 44984 and 20504 pass."
+    },
+    {
+      "at": "2026-11-26T16:12:00Z",
+      "text": "Copper Mountain 18519 now passes after a paid read of the reissue; San Jose City has 11 programs passing."
+    },
+    {
+      "at": "2026-11-26T15:44:00Z",
+      "text": "Solano and San Bernardino Valley records reread: six Solano programs and two San Bernardino Valley programs pass; the passes the reread would have lost were kept."
+    },
+    {
+      "at": "2026-11-26T15:01:00Z",
+      "text": "Copper Mountain 41085 and 43132 now pass, read from the college's reissued catalog, and four Santa Ana programs pass after a reread."
+    },
+    {
+      "at": "2026-11-26T14:32:00Z",
+      "text": "Six programs at Gavilan, Orange Coast and College of the Canyons are collected with the gap named: each sums inside its printed range. The new gap kind files only from a reviewed list."
+    },
+    {
+      "at": "2026-11-26T14:03:00Z",
+      "text": "The census on main after the display build: 15,610 of 20,282 active programs pass, 4,082 have no passing record, and 590 are collected with a named gap."
+    },
+    {
+      "at": "2026-11-26T13:54:00Z",
+      "text": "The display page now carries every filed record: 18,743 programs at build 9e28519af71f, after a first apply at Glendale. The 16 programs that had no display now have one."
     },
     {
       "at": "2026-11-26T11:14:00Z",
       "text": "S739 so far: 99 records collected tonight, 22 of them read and loaded and 77 by guarded plans, plus 30 named gaps for programs with no record. Two waves of colleges account for 14 of the 22, 11 of them passing."
     },
     {
-      "at": "2026-11-25T11:23:00Z",
-      "text": "The display page now carries every filed record: 18,723 programs at build 2c8507c058b1, after a first apply at Glendale."
+      "at": "2026-11-26T11:11:00Z",
+      "text": "Palo Verde 5, Gavilan 5 and Ventura 7 collected with their gaps named. Orange Coast 41373 went back to its earlier record, since its units sum sits inside the printed range."
     },
     {
-      "at": "2026-11-25T11:32:00Z",
-      "text": "West Valley: 2 programs read again from their own pages and loaded, both passing. The earlier read had reused a capture made before page counting and filed nothing."
+      "at": "2026-11-26T09:54:00Z",
+      "text": "Cosumnes River 11 and Orange Coast 4 collected; four Cosumnes River programs pass on a rename to the state list code."
     },
     {
-      "at": "2026-11-25T11:32:30Z",
-      "text": "Los Angeles Trade-Technical: 6 programs collected with their gaps named."
+      "at": "2026-11-26T09:23:00Z",
+      "text": "Cheap piles collected with their gaps named or passing on a rename: American River 5, Shasta 12, College of the Canyons 13, Santa Barbara City 3, Los Angeles Trade-Technical 6, Saddleback 2, Long Beach City 1 and Clovis 2."
     },
     {
-      "at": "2026-11-25T11:49:00Z",
-      "text": "The census on main after the display build: 15,562 of 20,282 active programs pass, 4,210 have no passing record and 510 are collected with a named gap."
+      "at": "2026-11-26T09:15:00Z",
+      "text": "El Camino and Modesto Junior: 5 programs read again from filed text and passing (El Camino 02513, 02515, 02517; Modesto 06683, 42664), at no paid read."
     },
     {
-      "at": "2026-11-25T11:57:00Z",
-      "text": "Saddleback: 8 programs collected with their gaps named, under one new gap kind: a course the page waives that the printed total still counts."
+      "at": "2026-11-26T08:07:00Z",
+      "text": "Folsom Lake, East Los Angeles and Coastline: 3 programs read from their own catalog pages and loaded, all passing. Cosumnes River 33542 and East Los Angeles 33013 collected with their gaps named. Sacramento City read again with no verdict moved."
     },
     {
-      "at": "2026-11-25T12:15:00Z",
-      "text": "College of the Redwoods: 2 programs read again from their own pages and replaced."
+      "at": "2026-11-26T06:55:00Z",
+      "text": "The census on main after the display build: 15,578 of 20,282 active programs pass, 4,175 have no passing record."
     },
     {
-      "at": "2026-11-25T12:16:00Z",
-      "text": "Long Beach City: 12 programs collected, 3 passing and 9 with their gaps named."
-    },
-    {
-      "at": "2026-11-25T12:47:00Z",
-      "text": "Antelope Valley: 38 programs read again from their own pages: 37 records replaced and 1 new record, passing."
-    },
-    {
-      "at": "2026-11-25T13:36:00Z",
-      "text": "Allan Hancock: 1 program read from its own page and loaded, passing. At Allan Hancock and East Los Angeles, 3 programs with no record have their gaps named."
-    },
-    {
-      "at": "2026-11-25T13:51:00Z",
-      "text": "The pooled reading collects 7 more programs: 4 passing at Porterville, Modesto Junior and Cuyamaca, and 3 at Modesto Junior with their gaps named."
-    },
-    {
-      "at": "2026-11-25T14:19:00Z",
-      "text": "Saddleback: 7 programs read again with a new repeat step, each now its printed total and passing."
+      "at": "2026-11-26T06:37:00Z",
+      "text": "The display page now carries every filed record: 18,727 programs at build 3a699eddc8c9, after a first apply at Glendale. The four programs that had no display now have one."
     },
     {
       "at": "2026-11-25T15:06:00Z",
       "text": "The closing census on main: 15,577 of 20,282 active programs have complete requirements (15,551 at this run's start), 4,176 have no passing record and 529 are collected with their gaps named."
     },
     {
-      "at": "2026-11-25T06:40:00Z",
-      "text": "The display page now carries every filed record: 18,711 programs at build f4b48370bc11, after a first apply at Glendale."
+      "at": "2026-11-25T14:19:00Z",
+      "text": "Saddleback: 7 programs read again with a new repeat step, each now its printed total and passing."
     },
     {
-      "at": "2026-11-25T07:03:00Z",
-      "text": "The pooled reading moves 11 more programs to passing: 5 at Modesto Junior, 3 at Rio Hondo, 2 at Cuyamaca and 1 at Golden West."
+      "at": "2026-11-25T13:51:00Z",
+      "text": "The pooled reading collects 7 more programs: 4 passing at Porterville, Modesto Junior and Cuyamaca, and 3 at Modesto Junior with their gaps named."
     },
     {
-      "at": "2026-11-25T07:05:00Z",
-      "text": "San Bernardino Valley: 1 program read from its own page and loaded, passing."
+      "at": "2026-11-25T13:36:00Z",
+      "text": "Allan Hancock: 1 program read from its own page and loaded, passing. At Allan Hancock and East Los Angeles, 3 programs with no record have their gaps named."
     },
     {
-      "at": "2026-11-25T07:28:00Z",
-      "text": "Shasta: 4 programs collected with their gaps named."
+      "at": "2026-11-25T12:47:00Z",
+      "text": "Antelope Valley: 38 programs read again from their own pages: 37 records replaced and 1 new record, passing."
     },
     {
-      "at": "2026-11-25T07:38:00Z",
-      "text": "American River: 12 programs collected with their gaps named, under two new gap kinds."
+      "at": "2026-11-25T12:16:00Z",
+      "text": "Long Beach City: 12 programs collected, 3 passing and 9 with their gaps named."
     },
     {
-      "at": "2026-11-25T07:42:00Z",
-      "text": "College of the Canyons: 7 programs collected with their gaps named, one of them a noncredit program filed for the first time, under a new gap kind."
+      "at": "2026-11-25T12:15:00Z",
+      "text": "College of the Redwoods: 2 programs read again from their own pages and replaced."
     },
     {
-      "at": "2026-11-25T08:05:00Z",
-      "text": "Orange Coast: 3 programs read from their own pages and loaded, all passing; 5 programs with no record have their gaps named."
+      "at": "2026-11-25T11:57:00Z",
+      "text": "Saddleback: 8 programs collected with their gaps named, under one new gap kind: a course the page waives that the printed total still counts."
     },
     {
-      "at": "2026-11-25T08:13:00Z",
-      "text": "Southwestern: 1 program read from its own page and loaded, passing."
+      "at": "2026-11-25T11:49:00Z",
+      "text": "The census on main after the display build: 15,562 of 20,282 active programs pass, 4,210 have no passing record and 510 are collected with a named gap."
     },
     {
-      "at": "2026-11-25T08:14:00Z",
-      "text": "Santa Barbara City: 12 programs collected, 6 passing and 6 with their gaps named, one under a new gap kind."
+      "at": "2026-11-25T11:32:30Z",
+      "text": "Los Angeles Trade-Technical: 6 programs collected with their gaps named."
+    },
+    {
+      "at": "2026-11-25T11:32:00Z",
+      "text": "West Valley: 2 programs read again from their own pages and loaded, both passing. The earlier read had reused a capture made before page counting and filed nothing."
+    },
+    {
+      "at": "2026-11-25T11:23:00Z",
+      "text": "The display page now carries every filed record: 18,723 programs at build 2c8507c058b1, after a first apply at Glendale."
     },
     {
       "at": "2026-11-25T08:20:00Z",
       "text": "Antelope Valley: 1 program collected with its gap named, under a new gap kind."
     },
     {
-      "at": "2026-11-24T11:01:00Z",
-      "text": "The display page now carries every filed record: 18,699 programs at build 6de40ebdf2fd, after a first apply at Glendale."
+      "at": "2026-11-25T08:14:00Z",
+      "text": "Santa Barbara City: 12 programs collected, 6 passing and 6 with their gaps named, one under a new gap kind."
     },
     {
-      "at": "2026-11-24T11:29:00Z",
-      "text": "Orange Coast: 3 programs collected with their gaps named."
+      "at": "2026-11-25T08:13:00Z",
+      "text": "Southwestern: 1 program read from its own page and loaded, passing."
     },
     {
-      "at": "2026-11-24T11:46:00Z",
-      "text": "Porterville: 15 programs collected, 14 with their gaps named and one passing on its catalog's own misprint of a course code."
+      "at": "2026-11-25T08:05:00Z",
+      "text": "Orange Coast: 3 programs read from their own pages and loaded, all passing; 5 programs with no record have their gaps named."
     },
     {
-      "at": "2026-11-24T11:48:00Z",
-      "text": "Palo Verde: 15 programs collected with their gaps named, under two new gap kinds."
+      "at": "2026-11-25T07:42:00Z",
+      "text": "College of the Canyons: 7 programs collected with their gaps named, one of them a noncredit program filed for the first time, under a new gap kind."
     },
     {
-      "at": "2026-11-24T12:04:00Z",
-      "text": "Gavilan: 7 programs collected with their gaps named."
+      "at": "2026-11-25T07:38:00Z",
+      "text": "American River: 12 programs collected with their gaps named, under two new gap kinds."
     },
     {
-      "at": "2026-11-24T12:19:00Z",
-      "text": "College of the Redwoods: 3 programs read from their own pages and loaded, 2 passing."
+      "at": "2026-11-25T07:28:00Z",
+      "text": "Shasta: 4 programs collected with their gaps named."
     },
     {
-      "at": "2026-11-24T12:36:00Z",
-      "text": "Butte: 5 programs collected with their gaps named; nine more wait for a reconcile that passes them."
+      "at": "2026-11-25T07:05:00Z",
+      "text": "San Bernardino Valley: 1 program read from its own page and loaded, passing."
     },
     {
-      "at": "2026-11-24T12:55:00Z",
-      "text": "MiraCosta: 1 program read again from its own section and loaded, passing."
+      "at": "2026-11-25T07:03:00Z",
+      "text": "The pooled reading moves 11 more programs to passing: 5 at Modesto Junior, 3 at Rio Hondo, 2 at Cuyamaca and 1 at Golden West."
     },
     {
-      "at": "2026-11-24T13:25:00Z",
-      "text": "Antelope Valley: 8 programs read from their own pages and loaded, all passing."
+      "at": "2026-11-25T06:40:00Z",
+      "text": "The display page now carries every filed record: 18,711 programs at build f4b48370bc11, after a first apply at Glendale."
     },
     {
       "at": "2026-11-24T13:31:00Z",
       "text": "The scorer reads one printed figure over several named lists as one pool: 8 Modesto Junior programs collected, 7 passing, and 7 named gaps at five colleges now pass."
     },
     {
-      "at": "2026-11-24T06:43:00Z",
-      "text": "The display page now carries every filed record: 18,665 programs at build abf1f6396156, after a first apply at Glendale."
+      "at": "2026-11-24T13:25:00Z",
+      "text": "Antelope Valley: 8 programs read from their own pages and loaded, all passing."
     },
     {
-      "at": "2026-11-24T08:02:00Z",
-      "text": "The scorer no longer passes a program through its electives total when the catalog page cuts off part of the course list. Fifteen records that passed that way now read failing, and a reconcile keeps the gaps it has named."
+      "at": "2026-11-24T12:55:00Z",
+      "text": "MiraCosta: 1 program read again from its own section and loaded, passing."
+    },
+    {
+      "at": "2026-11-24T12:36:00Z",
+      "text": "Butte: 5 programs collected with their gaps named; nine more wait for a reconcile that passes them."
+    },
+    {
+      "at": "2026-11-24T12:19:00Z",
+      "text": "College of the Redwoods: 3 programs read from their own pages and loaded, 2 passing."
+    },
+    {
+      "at": "2026-11-24T12:04:00Z",
+      "text": "Gavilan: 7 programs collected with their gaps named."
+    },
+    {
+      "at": "2026-11-24T11:48:00Z",
+      "text": "Palo Verde: 15 programs collected with their gaps named, under two new gap kinds."
+    },
+    {
+      "at": "2026-11-24T11:46:00Z",
+      "text": "Porterville: 15 programs collected, 14 with their gaps named and one passing on its catalog's own misprint of a course code."
+    },
+    {
+      "at": "2026-11-24T11:29:00Z",
+      "text": "Orange Coast: 3 programs collected with their gaps named."
+    },
+    {
+      "at": "2026-11-24T11:01:00Z",
+      "text": "The display page now carries every filed record: 18,699 programs at build 6de40ebdf2fd, after a first apply at Glendale."
+    },
+    {
+      "at": "2026-11-24T09:10:00Z",
+      "text": "34 programs now have records from their own catalog pages, 32 of them passing: San Bernardino Valley 15, Mendocino 6, Los Angeles Southwest 5, American River 5 and Santiago Canyon 3, for $2.01 of reads."
     },
     {
       "at": "2026-11-24T08:49:00Z",
@@ -809,8 +981,12 @@
       "text": "101 held programs at eleven colleges are collected with their gap named and a lower confidence instead of a reread: Fullerton, College of the Sequoias, Clovis, East Los Angeles, Glendale, City College of San Francisco, Santa Monica, Ventura, Cabrillo, Contra Costa and El Camino."
     },
     {
-      "at": "2026-11-24T09:10:00Z",
-      "text": "34 programs now have records from their own catalog pages, 32 of them passing: San Bernardino Valley 15, Mendocino 6, Los Angeles Southwest 5, American River 5 and Santiago Canyon 3, for $2.01 of reads."
+      "at": "2026-11-24T08:02:00Z",
+      "text": "The scorer no longer passes a program through its electives total when the catalog page cuts off part of the course list. Fifteen records that passed that way now read failing, and a reconcile keeps the gaps it has named."
+    },
+    {
+      "at": "2026-11-24T06:43:00Z",
+      "text": "The display page now carries every filed record: 18,665 programs at build abf1f6396156, after a first apply at Glendale."
     },
     {
       "at": "2026-11-23T15:19:00Z",
@@ -925,36 +1101,36 @@
       "text": "The follow-up from the night before merged (PR 3602), filing Berkeley City's and Glendale's reread records; its summary file was rebuilt with the Python version the checks run."
     },
     {
-      "at": "2026-11-20T13:48:00Z",
-      "text": "City College of San Francisco's course outline reader now files only the parsed learning outcomes of each outline, never the whole page, and starts its full read only after a recall count taken by eye from a trial."
-    },
-    {
-      "at": "2026-11-20T14:05:14Z",
-      "text": "Laney, Diablo Valley and Orange Coast were read again where the census found their programs' own pages: 11 program records added, 69 replaced by a better read and 1 restored, for $7.68. Victor Valley, Mt. San Jacinto and Southwestern had no own page to read, so nothing was paid there."
-    },
-    {
-      "at": "2026-11-20T15:05:46Z",
-      "text": "Five colleges of the reread plan, Napa Valley, Cerro Coso, Santa Monica, San Diego College of Continuing Education and Mt. San Antonio, were read again, checked against what is live, posted and loaded: 24 program records added, 60 replaced by a better read and 5 restored, for $7.89. Three Napa Valley records wait for a person, and Butte waits for a fix because its catalog's page addresses changed."
+      "at": "2026-11-20T15:55:33Z",
+      "text": "City College of San Francisco's course outlines were loaded: 1,416 learning outcome rows from 1,417 outline pages, every page read in full. Its outline report prints no course objectives."
     },
     {
       "at": "2026-11-20T15:50:34Z",
       "text": "The course lists printed in sixteen college catalogs were filed for the M-ID work: 17,341 courses, each with the code and title its catalog prints, read by the census reader with no extraction cost. North Orange Continuing Education, Southwestern, Cerritos, Long Beach City, Monterey Peninsula, the nine Los Angeles colleges and Clovis are marked for a nightly read."
     },
     {
-      "at": "2026-11-20T15:55:33Z",
-      "text": "City College of San Francisco's course outlines were loaded: 1,416 learning outcome rows from 1,417 outline pages, every page read in full. Its outline report prints no course objectives."
+      "at": "2026-11-20T15:05:46Z",
+      "text": "Five colleges of the reread plan, Napa Valley, Cerro Coso, Santa Monica, San Diego College of Continuing Education and Mt. San Antonio, were read again, checked against what is live, posted and loaded: 24 program records added, 60 replaced by a better read and 5 restored, for $7.89. Three Napa Valley records wait for a person, and Butte waits for a fix because its catalog's page addresses changed."
     },
     {
-      "at": "2026-11-20T08:19:00Z",
-      "text": "The page checks now read a catalog heading printed with a PDF ligature or a stand-in letter, so a program whose heading prints Certificate that way is no longer refused its own page. A refused program stays marked until a record places its courses, so no later read pays for the refused page again."
+      "at": "2026-11-20T14:05:14Z",
+      "text": "Laney, Diablo Valley and Orange Coast were read again where the census found their programs' own pages: 11 program records added, 69 replaced by a better read and 1 restored, for $7.68. Victor Valley, Mt. San Jacinto and Southwestern had no own page to read, so nothing was paid there."
     },
     {
-      "at": "2026-11-20T08:45:00Z",
-      "text": "Santa Rosa Junior was read again where its certificate headings had been refused: 23 program records added and 6 replaced by a better read, for $4.22. Its gaps in the census fell from 41 to 19."
+      "at": "2026-11-20T13:48:00Z",
+      "text": "City College of San Francisco's course outline reader now files only the parsed learning outcomes of each outline, never the whole page, and starts its full read only after a recall count taken by eye from a trial."
     },
     {
-      "at": "2026-11-20T09:16:00Z",
-      "text": "The reread plan's third ten colleges, Sierra to Madera, were read again, checked against what is live, posted and loaded: 56 program records added and 37 replaced by a better read, for $8.32."
+      "at": "2026-11-20T10:36:00Z",
+      "text": "The harvest gap census counts 5,069 programs still to collect, down from 5,145, with 15,120 of 20,282 passing every check. Programs read with no courses placed fell from 396 to 309."
+    },
+    {
+      "at": "2026-11-20T10:31:04Z",
+      "text": "What CPL Pathways and Sierra show was rebuilt once with the night's records: 18,459 program statements under one build, confirmed by a closing count of the live table."
+    },
+    {
+      "at": "2026-11-20T10:00:00Z",
+      "text": "College of the Desert's eight programs missing from its 2026-27 catalog keep their gap: its 2025-26 catalog is online only in an archive that the college's robots file closes to readers."
     },
     {
       "at": "2026-11-20T09:30:00Z",
@@ -965,40 +1141,40 @@
       "text": "City College of San Francisco's course outlines can now be listed from its public outline site: 1,417 of the 1,469 courses wanted have an outline. Its first outline read waits until the reader files only the outcomes, without the staff names the pages print."
     },
     {
-      "at": "2026-11-20T10:00:00Z",
-      "text": "College of the Desert's eight programs missing from its 2026-27 catalog keep their gap: its 2025-26 catalog is online only in an archive that the college's robots file closes to readers."
+      "at": "2026-11-20T09:16:00Z",
+      "text": "The reread plan's third ten colleges, Sierra to Madera, were read again, checked against what is live, posted and loaded: 56 program records added and 37 replaced by a better read, for $8.32."
     },
     {
-      "at": "2026-11-20T10:31:04Z",
-      "text": "What CPL Pathways and Sierra show was rebuilt once with the night's records: 18,459 program statements under one build, confirmed by a closing count of the live table."
+      "at": "2026-11-20T08:45:00Z",
+      "text": "Santa Rosa Junior was read again where its certificate headings had been refused: 23 program records added and 6 replaced by a better read, for $4.22. Its gaps in the census fell from 41 to 19."
     },
     {
-      "at": "2026-11-20T10:36:00Z",
-      "text": "The harvest gap census counts 5,069 programs still to collect, down from 5,145, with 15,120 of 20,282 passing every check. Programs read with no courses placed fell from 396 to 309."
-    },
-    {
-      "at": "2026-11-20T00:21:30Z",
-      "text": "Cosumnes River's four local degrees now read from the page that prints their heading."
+      "at": "2026-11-20T08:19:00Z",
+      "text": "The page checks now read a catalog heading printed with a PDF ligature or a stand-in letter, so a program whose heading prints Certificate that way is no longer refused its own page. A refused program stays marked until a record places its courses, so no later read pays for the refused page again."
     },
     {
       "at": "2026-11-20T01:12:40Z",
       "text": "Rule D keeps an older read's not-printed mark for a program that a newer, narrower read never covered, so the prior-year read's candidate list holds steady. College of the Desert's eight stand."
     },
     {
-      "at": "2026-11-19T18:07:00Z",
-      "text": "Rereads posted and loaded at nine colleges, American River to MiraCosta: 164 program records replaced by a better read and 45 added, after a live read of every row they touched."
+      "at": "2026-11-20T00:21:30Z",
+      "text": "Cosumnes River's four local degrees now read from the page that prints their heading."
     },
     {
-      "at": "2026-11-19T19:47:00Z",
-      "text": "What CPL Pathways and Sierra show was rebuilt once, 18,380 program statements under one build, and this time the run confirmed every write by its own read."
+      "at": "2026-11-19T20:38:00Z",
+      "text": "Eight College of the Desert programs are not printed in its 2026-27 catalog; they are listed for a prior-year check, not marked discontinued."
     },
     {
       "at": "2026-11-19T20:08:00Z",
       "text": "The harvest gap census counts 5,145 programs still to collect, down from 5,203. It counts a record collected with its gap named as collected, so its figure is below the 5,238 active programs that do not yet pass every check (15,044 of 20,282 pass)."
     },
     {
-      "at": "2026-11-19T20:38:00Z",
-      "text": "Eight College of the Desert programs are not printed in its 2026-27 catalog; they are listed for a prior-year check, not marked discontinued."
+      "at": "2026-11-19T19:47:00Z",
+      "text": "What CPL Pathways and Sierra show was rebuilt once, 18,380 program statements under one build, and this time the run confirmed every write by its own read."
+    },
+    {
+      "at": "2026-11-19T18:07:00Z",
+      "text": "Rereads posted and loaded at nine colleges, American River to MiraCosta: 164 program records replaced by a better read and 45 added, after a live read of every row they touched."
     },
     {
       "at": "2026-11-19T14:31:00Z",
@@ -1049,16 +1225,16 @@
       "text": "Last night's rereads at 15 colleges merged (PR 3544) once two tests on the main branch were repaired: five new issuers registered, and City College of San Francisco's COMM for CMST course alias kept."
     },
     {
+      "at": "2026-11-19T09:19:00Z",
+      "text": "Recorded at the checkpoint: earlier tonight two reviewed plans applied on the go of Nov 18, 99 records labeled with a named gap and 14 course unit rows corrected."
+    },
+    {
       "at": "2026-11-19T09:05:04Z",
       "text": "Rereads and loads at 15 colleges: 133 program rows replaced by a better read and 72 inserted, from 18,240 rows to 18,312. Every load reported no error; the filed run costs came to $25.20."
     },
     {
       "at": "2026-11-19T08:05:00Z",
       "text": "Chabot College's course outlines loaded again with the fixed reader: 1,013 learning outcomes and 1,013 course objectives, filed as two kinds."
-    },
-    {
-      "at": "2026-11-19T09:19:00Z",
-      "text": "Recorded at the checkpoint: earlier tonight two reviewed plans applied on the go of Nov 18, 99 records labeled with a named gap and 14 course unit rows corrected."
     },
     {
       "at": "2026-11-18T23:08:57Z",
@@ -1139,174 +1315,6 @@
     {
       "at": "2026-11-17T14:30:00Z",
       "text": "Six colleges read again so that programs listed without their own requirements take back the catalog page another program had been read from: Cabrillo, College of San Mateo, Crafton Hills, Feather River, Gavilan and Lemoore. 22 more programs now have complete requirements."
-    },
-    {
-      "at": "2026-11-26T13:54:00Z",
-      "text": "The display page now carries every filed record: 18,743 programs at build 9e28519af71f, after a first apply at Glendale. The 16 programs that had no display now have one."
-    },
-    {
-      "at": "2026-11-26T14:03:00Z",
-      "text": "The census on main after the display build: 15,610 of 20,282 active programs pass, 4,082 have no passing record, and 590 are collected with a named gap."
-    },
-    {
-      "at": "2026-11-26T14:32:00Z",
-      "text": "Six programs at Gavilan, Orange Coast and College of the Canyons are collected with the gap named: each sums inside its printed range. The new gap kind files only from a reviewed list."
-    },
-    {
-      "at": "2026-11-26T15:01:00Z",
-      "text": "Copper Mountain 41085 and 43132 now pass, read from the college's reissued catalog, and four Santa Ana programs pass after a reread."
-    },
-    {
-      "at": "2026-11-26T15:44:00Z",
-      "text": "Solano and San Bernardino Valley records reread: six Solano programs and two San Bernardino Valley programs pass; the passes the reread would have lost were kept."
-    },
-    {
-      "at": "2026-11-26T16:12:00Z",
-      "text": "Copper Mountain 18519 now passes after a paid read of the reissue; San Jose City has 11 programs passing."
-    },
-    {
-      "at": "2026-11-26T16:25:00Z",
-      "text": "Lane 2 collected 23 programs with the gap named, at Gavilan, Orange Coast, Canyons, Cabrillo, El Camino, Santa Monica, Contra Costa, Butte, Shasta and Los Angeles Trade-Technical; Cerritos 44984 and 20504 pass."
-    },
-    {
-      "at": "2026-11-26T16:30:00Z",
-      "text": "79 program records collected tonight by 16:30: 29 passing and 50 with a named gap."
-    },
-    {
-      "at": "2026-11-27T06:20:00Z",
-      "text": "The display page now carries every filed record: 18,746 programs at build a143061a2ae2, after a first apply at Glendale."
-    },
-    {
-      "at": "2026-11-27T06:57:00Z",
-      "text": "Santa Ana 31859 and 21789 collected: each sums inside the units range its catalog prints."
-    },
-    {
-      "at": "2026-11-27T07:41:00Z",
-      "text": "Solano 30184, 30185 and 38591, San Bernardino Valley 35833 and 22784, and Copper Mountain's reconciled records collected; Copper Mountain 43854 and 14751 now pass on the catalog's minimum degree units."
-    },
-    {
-      "at": "2026-11-27T07:51:00Z",
-      "text": "Orange Coast, El Camino, East Los Angeles, Shasta and Contra Costa piles collected with their gaps named; 20 records collected tonight."
-    },
-    {
-      "at": "2026-11-27T08:24:00Z",
-      "text": "San Bernardino Valley 22821 now passes on its own catalog page: 20 units against the printed 20."
-    },
-    {
-      "at": "2026-11-27T08:56:00Z",
-      "text": "Ventura's seven programs pass after the reader learned to keep a page's tabs; American River 39731 and 39732 pass from their own pages."
-    },
-    {
-      "at": "2026-11-27T09:10:00Z",
-      "text": "Fullerton 36798 and 35174 and American River 39341 pass from their own pages; Norco's seven programs pass and five carry a named gap."
-    },
-    {
-      "at": "2026-11-27T09:20:00Z",
-      "text": "Cuyamaca 18634, 18635 and 18636 pass on the catalog's 60 transferable units; 51 records collected tonight."
-    },
-    {
-      "at": "2026-11-27T09:36:00Z",
-      "text": "San Diego City 22367 passes: 24 units against 24 from its own entry. 52 program records collected tonight: 28 passing and 24 with a named gap."
-    },
-    {
-      "at": "2026-11-27T12:59:00Z",
-      "text": "The display page now carries every filed record at build 5b80d4de75e9: 18,747 programs, after a first apply at Glendale."
-    },
-    {
-      "at": "2026-11-27T13:04:00Z",
-      "text": "The census on main after the display build: 15,669 of 20,282 programs pass, 3,950 have no passing record and 663 are collected with a named gap."
-    },
-    {
-      "at": "2026-11-27T14:39:00Z",
-      "text": "21 program records collected since noon: 8 passing and 13 with a named gap. San Jose City, El Camino, East Los Angeles, Santa Barbara City and Fullerton pass; Cuesta, San Bernardino Valley, Modesto, Santa Monica, Butte, Cabrillo and Gavilan carry a named gap."
-    },
-    {
-      "at": "2026-11-28T01:29:00Z",
-      "text": "CPL Pathways' display build now reads MAP's live view of articulated exhibits beside the dated feed: 2,395 programs gained CPL here, 1,573 of them from none, and Cerritos's Field Ironworkers A.S. reads 24 of 24 courses and up to 38 units. Applied to the program records Sierra reads (build 229a759101f7, 18,751 records)."
-    },
-    {
-      "at": "2026-11-28T05:04:00Z",
-      "text": "The featured Field Ironworker Supervisor bachelor's page now lays out the associate degree's major as Cerritos's catalog prints it, a core and two options, and counts 38 units of credit for prior learning, up from 31.5."
-    },
-    {
-      "at": "2026-11-28T06:30:00Z",
-      "text": "The 32 program records still on older display builds were traced: each is an earlier read that no current catalog capture files, 15 at De Anza waiting to be extracted and 17 near misses at Glendale, Los Angeles City and Mt. San Antonio. They stay as read, with their catalog year."
-    },
-    {
-      "at": "2026-11-28T07:20:00Z",
-      "text": "Course descriptions from the state course list now read as the catalog wrote them: 78,796 stray carriage-return codes and the garbled punctuation in 26,533 of 130,478 descriptions are repaired when the lookup is built."
-    },
-    {
-      "at": "2026-11-28T08:14:00Z",
-      "text": "24 program records collected by 08:14 UTC: Cuyamaca 18637, San Bernardino Valley 04894 and Coastline 43057 pass from their own pages; Butte, Santa Barbara City, College of the Canyons, El Camino, Orange Coast, East Los Angeles, Allan Hancock, Mt. San Antonio and Sierra records carry a named gap."
-    },
-    {
-      "at": "2026-11-28T08:54:00Z",
-      "text": "San Bernardino Valley 31858, Orange Coast 08626 and 08663, Lassen 18752 and 18756 and College of Alameda 32765 pass, each with its arithmetic equal; Orange Coast 43100 and Fullerton 18749 and 36863 now read their courses as covered. 33 records collected tonight."
-    },
-    {
-      "at": "2026-11-28T10:44:00Z",
-      "text": "Eight Mt. San Antonio programs pass after a free reconcile and reread. 41 program records collected tonight: 24 by reviewed plans and 17 by rereads and loads."
-    },
-    {
-      "at": "2026-11-28T10:48:00Z",
-      "text": "Found tonight: 194 programs at 14 colleges have their own catalog page on file and no course list from the state, so nothing reads the page. The change that reads them is built and held for one more review before any paid read."
-    },
-    {
-      "at": "2026-11-28T17:20:00Z",
-      "text": "The recommendations to speed up the catalog reads: reread the 17 stale records first, look up program titles and awards by district, find pages per catalog platform, add Southwestern to the Catalogs view, and ask about the 3 parked colleges and the Ohlone, Madera and Mission links."
-    },
-    {
-      "at": "2026-11-28T15:16:00Z",
-      "text": "The display page now carries the 41 program records collected earlier on Nov 28: 18,753 programs at build 366c5bbc7b2d, after a first apply at Glendale. San Bernardino Valley 31858 and Coastline 43057 gained a display. 32 records stay at three older builds."
-    },
-    {
-      "at": "2026-11-28T15:50:00Z",
-      "text": "The change that reads a program's own catalog page is finished and switched off at every college. Its check on live captures at Skyline, San Mateo, Diablo Valley, San Joaquin Delta and Gavilan found one to three wrong pages at each, so no paid read ran. A record read with no state course list no longer reaches CPL Pathways."
-    },
-    {
-      "at": "2026-11-28T15:20:00Z",
-      "text": "Cerritos 02235 and Madera 39810 wait on a person: Cerritos 02235 was confirmed by a person on Oct 15 and is left as confirmed, and Madera 39810's page counts a course it does not print."
-    },
-    {
-      "at": "2026-12-14T01:06Z",
-      "text": "Main's tests fixed for found course-outline sources whose recheck passed with no census (#4748); no harvest data changed this run."
-    },
-    {
-      "at": "2026-12-15T03:05Z",
-      "text": "Loaded 102 hand-read program records at seven colleges, 84 of them public (#4817, runs 49450698296 to 49450755851); the title read, the curriQunet certificate fix, pins and PDF title matching."
-    },
-    {
-      "at": "2026-12-15T02:40Z",
-      "text": "Not complete yet now splits into still to pass, collected with a gap and set aside (#4818)."
-    },
-    {
-      "at": "2026-12-17T23:55:00Z",
-      "text": "The funding page changes shipped and the course lookup was refreshed; the harvest itself did not move this run."
-    },
-    {
-      "at": "2026-12-26T09:09:35Z",
-      "text": "No program record moved in this stretch. The Commons views were worked on, and the full test run was repaired (PR 5518)."
-    },
-    {
-      "at": "2026-12-26T12:05:00Z",
-      "text": "No program record moved in this stretch. The old course and subject pages retired into College Collections."
-    },
-    {
-      "at": "2026-12-26T19:10:00Z",
-      "text": "No program record moved in this stretch. College Collections gained a vision statement and two drawings of its procedures and its database."
-    },
-    {
-      "at": "2026-12-26T21:29:00Z",
-      "text": "No program record moved in this stretch. College Collections gained a slide deck with the Cerritos ironworker pathway as its example."
-    },
-    {
-      "at": "2026-12-26T22:42:00Z",
-      "text": "No program record moved in this stretch. The learning outcomes of courses and of programs each have one card with two tabs, every statement and the unique ones (PR 5554)."
-    },
-    {
-      "at": "2026-12-27T01:04:00Z",
-      "text": "Every change waited an hour on one wrong test count, which is mended (PR 5564)."
     }
   ],
   "headline": [
@@ -1870,7 +1878,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-27T06:12:00Z"
+    "at": "2026-12-28T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-27",
@@ -1900,7 +1908,7 @@
       ],
       "outcomes": {
         "slo": [
-          64007,
+          64810,
           88735
         ],
         "plo": [

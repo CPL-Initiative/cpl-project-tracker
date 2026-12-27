@@ -1,7 +1,7 @@
 ---
 title: "UI spec: team views (outline)"
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-27
 status: outline
 tags: [reference, ui, commons, retirement]
 ---
@@ -31,4 +31,4 @@ section is filled, those two files and CLAUDE.md's Presentation rules still gove
 - Bottom bars and the views they open (from the Commons rules in CLAUDE.md).
 - Tables: widths, frozen top rows, sort.
 - AI Assist: grouping, the lightning round, Copy prompt (P0.4).
-- Controls: underlined words, the one filled next step.
+- Controls: blue words with no underline at rest, the one filled next step.

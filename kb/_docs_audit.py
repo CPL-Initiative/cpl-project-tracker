@@ -908,8 +908,10 @@ PRESENTATION_DOCTRINE = {
     "American spelling": (r"american spelling",),
     "no horizontal scroll": (r"horizontal scroll",),
     "text measure": (r"cpl-measure", r"full width"),
-    # Sam, 2026-10-09: a First Light rule.
-    "controls are underlined words": (r"underlined words", r"no border and no fill"),
+    # Sam, 2026-10-09: a First Light rule; 2026-12-27: blue words, the underline on hover and focus only.
+    "controls are blue words": (r"controls are blue words", r"fill or underline at rest"),
+    # Sam, 2026-12-27: the College Collections header is the standard for every public page.
+    "every public page carries the College Collections header": (r"carries the college collections header", r"cpl-band"),
     # Sam, 2026-11-05: "this should be a rule for all visuals".
     "a figure card opens what it counts": (r"opens what it counts",),
     # Sam, 2026-11-11 (#3107): design principles v3.

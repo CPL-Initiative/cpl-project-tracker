@@ -575,10 +575,11 @@ file.
   open their tables this way. Each other card converts at its UI pass (`r-sbbar-views-sam-2026-12-03`).
 - **Confidence is one 0–100 bar (Sam, 2026-11-24):** One component, `CPL_COMMONS.confBar` (`commons.js`),
   its number beside it; each view converts at its UI pass. First built on Subject codes with no title.
-- **Controls are underlined words (Sam, 2026-10-09).** No border and no fill,
-  underlined at rest, 24px tall, a `<button>` where it acts; each view converts
-  at its UI pass. Spec: [`reference-ui-design-system`](docs/kb-notes/reference-ui-design-system.md).
-  **Except the next step (Sam, 2026-12-13):** That one action is a filled button (the Library's Start a New Document).
+- **Controls are blue words (Sam, 2026-12-27).** No border, fill or underline at rest; weight 600 in a sentence or on
+  the blue header; underlined on hover and keyboard focus; 24px tall, a `<button>` where it acts. Each view converts at
+  its next pass: [spec](docs/kb-notes/reference-ui-design-system.md). **Except the next step (Sam, 2026-12-13):** a filled button.
+- **Every public page carries the College Collections header (Sam, 2026-12-27):** class `cpl-band` from
+  `library/public_band.css`, written by `scripts/build_public_band.js`, with the CPL stories where a page has a hero (#5595).
 - **A screen leads with the job; a tool is built to scale (Sam and Malone, 2026-11-11).** Rules and ship
   checks: [`design-principles`](docs/reference/design-principles.md).
 - **American spelling, always** — rendered UI text first. Word list and the

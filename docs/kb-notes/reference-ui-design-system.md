@@ -1,7 +1,7 @@
 ---
 title: Reference — Dashboard UI design system (tokens + canonical components)
 created: 2026-06-04
-updated: 2026-10-09
+updated: 2026-12-27
 tags: [reference, ui, design-system, css, dashboard, aesthetics]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -117,24 +117,50 @@ blind-editing 14k lines of HTML. The in-repo analog is the EACR **versioned
 prototype gallery** (`docs/kb-notes/methodology-versioned-prototype-gallery.md`):
 keep v1, stack v2 beside it, graduate the winner.
 
-## Controls: underlined words (Sam, 2026-10-09)
+## The public header: the College Collections blue (Sam, 2026-12-27)
 
-Sam, on the funding explainer: *"I think our buttons could be simpler and less
-obtrusive. What if we show them without boxes and just underlined text link a
-link? Does that violate any AA or do you have a more elegant option?"* Answered
-that it meets AA with the underline kept, he ruled: *"Yes, make it a First Light
-rule."*
+Every public page carries the header of College Collections: the CO blue, the light
+from the corner and the seal. Sam confirmed it in session
+(`r-college-collections-header-is-the-public-standard-sam-2026-12-27`), then asked
+for it on the public funding page: *"the same blue header with the downlight and
+seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
 
-**The rule: a control that acts is an underlined cobalt word, with no border and
-no fill.** The lead action too: a filled "primary" button is retired, and the
-order of the words carries the lead.
+- **One source.** The drawing lives in `commons_canonical_lists.js` (`RAYS`, `LIGHT`,
+  `SEAL`). `scripts/build_public_band.js` writes `library/public_band.css` from it,
+  and `tests/public_band.test.js` fails when the two differ. A page links that file
+  and puts the class `cpl-band` on its header. Never copy the gradient.
+- **Where a page has a hero, the public CPL stories stand on the blue,** drawn by
+  `library/story_hero.js` as the story manager draws them.
+- **The words are white, and each is measured against the pixels behind it,** because
+  the light changes the ground from place to place. On the funding page the lowest are
+  4.88 to 1 for the large title and 5.53 to 1 for small text. A small word in the
+  brightest corner stands on a 38 percent shade. The keyboard's ring is white here.
+- **On paper the header keeps its light ground,** where white words would vanish.
+- **Rollout.** One page at a time, a picture to Sam before each. What has it and what
+  is next: [`my-college-action-page`](../reference/lanes/my-college-action-page.md).
+
+## Controls: blue words (Sam, 2026-12-27)
+
+Sam, on the pictures of the funding page's header and the CPL Pathways mock: *"I
+think we can take off the underlines on the links and just rely on the blue to
+indicate clickable. will make things look cleaner"*
+(`r-links-carry-no-underline-sam-2026-12-27`). It revises his rule of 2026-10-09,
+when he took the boxes off and kept the underline: *"Yes, make it a First Light
+rule."* It also makes his trial of 2026-12-24 on `#commons/lists` (#5387) the rule
+for every view.
+
+**The rule: a control is a blue word, with no border, no fill and no underline at
+rest.** The underline returns on hover and on keyboard focus. Inside a sentence, or
+on the blue header, the word is also weight 600. One action is the exception: the
+next step on a screen is a filled button (Sam, 2026-12-13).
 
 | Requirement | Why it keeps AA |
 |---|---|
-| Underlined **at rest**, thicker on hover | The underline is the cue that is not color (1.4.1). Underline on hover alone leaves color as the only cue, against First Light's own rule. |
+| Weight 600 inside a sentence or on the blue header | The cue that is not color (1.4.1). Cobalt beside the body text measures 1.35 to 1, where color alone would need 3 to 1, and on the blue header every word is white. A control that stands apart is told by its place. |
+| The underline on `:hover` and `:focus-visible` | The pointer and the keyboard each see that the word acts. |
 | `var(--cobalt)` text | Clears 4.5:1 on white and on the page ground in both themes (the Fact Sheet's dark `--cobalt` is `#7DA1D4`). |
 | `min-height: 24px`, words at least 18px apart | WCAG 2.2 target size, 2.5.8 (AA). The old boxed buttons met the 44px AAA size; AA does not require it. |
-| A visible `:focus-visible` ring | Keyboard focus, 2.4.7. Never `outline:none` inline. |
+| A visible `:focus-visible` ring | Keyboard focus, 2.4.7. The underline joins the ring and never replaces it. Never `outline:none` inline. |
 | `<button>` where it acts, `<a>` where it goes | A screen reader names the role from the element, so the look can change without the meaning changing. |
 
 **Not covered:** a form field keeps its outline (a field needs a boundary to be
@@ -142,20 +168,22 @@ found); a chip is a category, not a control (the glass-quiet chip spec stands); 
 toggle in a set marks its selected state with weight and `aria-pressed`, never
 color alone.
 
-**The CSS** (the Fact Sheet's `.btn`, `fact-sheet/factsheet.css`):
+**The CSS,** the shape a view takes as it converts:
 
 ```css
-.btn { border:0; background:none; color:var(--cobalt); font-weight:600;
-  padding:2px 0; min-height:24px; text-decoration:underline;
+.word { border:0; background:none; color:var(--cobalt); padding:2px 0;
+  min-height:24px; text-decoration:none; }
+p .word, .cpl-band .word { font-weight:600; }
+.word:hover, .word:focus-visible { text-decoration:underline;
   text-decoration-thickness:1px; text-underline-offset:3px; }
-.btn:hover { text-decoration-thickness:2px; }
 ```
 
-**Rollout.** The funding explainer (#1940) and the Fact Sheet with its Sierra
-launcher went first (S353), and `prototype/first_light_theme_v1.html` is v1.7.
-Every other view converts at its UI pass (`/a11y-pass` step 7), measured, rather
-than by a blind sweep: COBI's tabs carry hundreds of boxed buttons, and a target
-that shrinks from 44px to 24px has to be re-measured where it sits.
+**Rollout.** `#commons/lists` has carried it since the trial. Every other view
+converts at its next pass (`/a11y-pass` step 7), measured, rather than by a blind
+sweep: many tests pin the underline of the view they guard, and each changes with
+its view. The boxed buttons of 2026-10-09 went the same way: the funding explainer
+(#1940) and the Fact Sheet with its Sierra launcher first (S353), in
+`prototype/first_light_theme_v1.html` v1.7.
 
 **The CPL chip is a ruled exception (Sam, 2026-11-27).** The CPL control on CPL
 Pathways (`cplControl` in `cpl_pathways.js`) is the word CPL and the MAP pointer

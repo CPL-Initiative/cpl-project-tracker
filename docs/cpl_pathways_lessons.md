@@ -841,3 +841,38 @@ differ from ours (Lassen and Madera carry "Community"), so the ids were read onc
 `kb/reference/cvc_college_ids.json` (115 colleges). The session's two calls, Sam's to revise: an underlined link in
 the card's top row; under 260px a card says *CVC*, and beside Adopt the words show in the sidebar only. Guard
 `tests/cpl_pathways_cvc.test.js` (67 checks). Source entry: `docs/reference/data_sources.md`, *CVC course search*.
+
+## S880 (December 27, 2026): pressing every working part
+
+**Why.** Sam, 6:07 AM PT: *"Really just wanna take a run, at cleaning up and clarifying and simplifying and making sure
+all the different working parts are working on the CPL pathways because that's the working end of all the college
+collections."*
+
+**What shipped.** #5585: the bar a CPL chip opens keeps the course in sight. #5586: the address bar names the program on
+screen, so a pathway can be shared. #5588: the front page opens on a list built at each publish, 26.8 seconds to 6.0 in
+the trial. #5592: a press on a program always counts. What stands and what is next:
+[the lane](reference/lanes/my-college-action-page.md).
+
+**Lessons.**
+- **A walk pressed on a runner sees what a browser here cannot.** The published page reads the live tables, and a session's
+  browser cannot reach them. `scripts/pathways_walk.js` pressed 38 parts on a GitHub runner, signed out. It found a jump
+  of 1,377 pixels, an Adopt word under a note, a front page of 27 seconds, a pathway with no address and a press that did
+  nothing. Every jsdom test had passed.
+- **A list redrawn mid-press loses the press.** At Cerritos the records arrived between the press and its release, and the
+  button was gone. A redraw now waits for the release, and a late file repaints only the chips and cards it changes.
+- **Move heavy counting to the publish.** Each visit asked for 20,041 programs in 41 pages and their counts in 41 more.
+  One read of the list with its counts takes 4.45 seconds, more than a visitor's read is given, so no single call could
+  replace them. The publish step reads it once for everyone.
+- **A list built at publish still asks what changed.** The page then reads only the rows loaded or confirmed since. A count
+  that a job recomputes is the gap: it shows its old value until the next publish (COBIx).
+- **A sticky bar needs a host as tall as the page.** Inside a host of its own size it sat at the end of the page, and taking
+  focus scrolled there.
+- **Focus handed back is not a reader arriving.** Close returned focus to the chip, the chip showed its note again, and the
+  note covered the next card's Adopt.
+- **Read the entry rule before drawing a door.** The 188-hour pre-apprenticeship certificate admits registered apprentices
+  only. The first mock drew it as a way in before college.
+- **Measure words against the light, not the base color.** On the College Collections band small white words fall to 3.8 to 1
+  in the brightest corner. A 38 percent shade behind them clears 4.5.
+- **Parts that work can still fail to join.** 35 of 38 parts did their job. In order, the views showed one table for every
+  reader, a Student or College choice only inside a program, one journey in three entries, a record that opens on its
+  checks, and nothing to take along at the end. A mock of every view, start to end, showed that; the walk could not.

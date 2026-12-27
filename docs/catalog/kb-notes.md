@@ -628,7 +628,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Reference — CCCCO HUMANS principles for responsible AI](../kb-notes/reference-humans-principles.md) | reference | published | 2026-06-25 | 2026-06-25 |
 | [Reference — College short-name dataset + resolver](../kb-notes/reference-college-short-names.md) | reference | published | 2026-06-02 | 2026-11-02 |
 | [Reference — CPL at the pre-apprenticeship stage (three mechanisms, and the CSU catch)](../kb-notes/reference-cpl-at-the-pre-apprenticeship-stage.md) | reference | published | 2026-08-10 | 2026-08-10 |
-| [Reference — Dashboard UI design system (tokens + canonical components)](../kb-notes/reference-ui-design-system.md) | reference | published | 2026-06-04 | 2026-10-09 |
+| [Reference — Dashboard UI design system (tokens + canonical components)](../kb-notes/reference-ui-design-system.md) | reference | published | 2026-06-04 | 2026-12-27 |
 | [Reference — Funding priority metrics, measurability map (2026-07-03 metric set)](../kb-notes/reference-funding-metrics-measurability.md) | reference | published | 2026-07-03 | 2026-07-03 |
 | [Reference — The P1 completion-data gap (why completions aren't in MAP, and the strategy to close it)](../kb-notes/reference-p1-completion-data-gap.md) | reference | published | 2026-06-11 | 2026-06-11 |
 | [Reference — TMC / ADT data model & the C-ID auto-match](../kb-notes/reference-tmc-adt-data-model.md) | reference | published | 2026-06-16 |  |
@@ -637,7 +637,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Statewide Collaborative (CCC) credit recommendations are not housed at one college](../kb-notes/reference-statewide-credit-recommendations.md) | reference | published | 2026-06-25 | 2026-06-25 |
 | [The articulated-and-waiting backlog is almost entirely basic military service credit](../kb-notes/reference-the-waiting-credit-backlog-is-basic-military-service.md) | reference | published | 2026-08-11 | 2026-08-11 |
 | [The authoritative statewide MAP exhibit is the raw row with Collaborative Type == "CCC](../kb-notes/reference-authoritative-statewide-exhibit-signal.md) | reference | published | 2026-06-28 | 2026-11-01 |
-| [The Catalog Commons List norms, what every common reference's List shares and what stays different](../kb-notes/reference-catalog-commons-list-norms.md) | reference | published | 2026-11-01 | 2026-11-03 |
+| [The Catalog Commons List norms, what every common reference's List shares and what stays different](../kb-notes/reference-catalog-commons-list-norms.md) | reference | published | 2026-11-01 | 2026-12-27 |
 | [The CCCCO house voice — how our outward writing should read](../kb-notes/reference-cccco-house-voice.md) | reference | internal | 2026-09-01 | 2026-10-26 |
 | [The CCCCO style guide and brand basics — the usage, names and colors our writing follows](../kb-notes/reference-cccco-style-guide.md) | reference | internal | 2026-09-30 | 2026-09-30 |
 | [The CPL guiding question, and why sufficiency is not equivalence](../kb-notes/reference-the-cpl-guiding-question.md) | reference | published | 2026-09-05 | 2026-09-05 |

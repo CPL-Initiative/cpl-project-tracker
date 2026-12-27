@@ -1,7 +1,7 @@
 ---
 title: The Catalog Commons List norms, what every common reference's List shares and what stays different
 created: 2026-11-01
-updated: 2026-11-03
+updated: 2026-12-27
 tags: [reference, commons, commons-list, ui]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -85,7 +85,7 @@ row is a local course and the fold unit is its M-ID band. Columns are found by n
   and a reviewed apply; CR: at once; Subjects: a code change waits for a re-mint).
 
 **One verb per act, everywhere:** Accept, Confirm, Not a topic, Dismiss, Re-point, Keep this group, Rename, Release,
-Move, Edit, Edit every row, Find and replace. Controls are underlined words.
+Move, Edit, Edit every row, Find and replace. Controls are blue words, underlined on hover and focus.
 
 **One filter order, in each List's own nouns, each with its count:** All, Needs you, Suggested, Waiting, Decided, Your
 flags, Selected, Changed this visit. (Before this note four Lists used four words for "open".) Filters forget across

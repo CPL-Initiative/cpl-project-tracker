@@ -1,7 +1,7 @@
 ---
 title: "College Collections (CC): lessons"
 date: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [lessons, commons, college-collections]
 artifacts:
   - commons_canonical_lists.js
@@ -83,3 +83,22 @@ One view for the Commons, built in small steps from Sam's approved mock (2026-12
 - **A slide's address is a word.** One slide added in the middle moved every later number; numbers still land and turn into the word.
 - **A label a college sees changes in the data dictionary too** (`kb/cdc_data_dictionary.json`), then in its two built files. A shorter label can repeat one the panel already has, so the test looks for repeats.
 - **A card's share comes only from its goal lines** in the built figures file. A new line and the card that reads it land in two pull requests, or the card goes blank in between.
+
+## The bridge, the names and the outlines (S880, 2026-12-27)
+- **An example must need the thing it argues for.** The deck's new slide says why M-IDs exist. Its first example, CompTIA Network+, already has a C-ID (ITIS 150), so no M-ID was needed. Linux+ has none, and an M-ID is what joins its courses (Sam: *"Because it would need an MID."*). A test now fails if a C-ID ever names the certification (#5582).
+- **"Tests pass" in a pull request comes from a run on that head.** #5589 said its link map passed; on its head it was 74 of 75 (COBIx). Paste the count from the run, with the head it ran on.
+- **A check that waits for a retired view moves with the view.** The link map still looked for the separate schema drawing after it became a slide, so it read the old address as dead. An old address belongs in `commons_addresses.js` with the others, so the page and the map agree by construction.
+- **A lost check stops `main` for everyone.** `tests/check_floor.json` records how many checks each file runs. #5589 turned the check that opened a slide into one that read its list, the count fell from 39 to 38, and the suite then failed on every open pull request. #5593 draws the slide again. The count is never lowered to pass.
+- **One refused line must not cost the whole read.** More than 800 Moorpark pages were read and none was filed, because the last one held the words *presented by the instructor:*. A refused line is now withheld and flagged, and the rest is filed.
+- **A skipped host is not a refusing host.** Two capture runs reported a challenge at Monterey Peninsula's catalog. They had never asked: the host was on our own list. A log line says *skipped, listed* or *asked, refused*, never one for the other.
+- **"Prints no outcomes" can mean "prints them under a heading we do not know".** Imperial Valley and Madera print outcomes on every page. A rule read on one college's host alone frees that college and leaves every other college's hand count standing (#5591).
+- **Another college's page can hold the address.** College of the Canyons waited for a reply to an email while its public eLumen page stood on CSU San Bernardino's list of outline sites.
+- **A label must be true of what it labels.** 45,843 of 46,889 common courses show one college's own text under the word *synthesized*. No test read the label against its source.
+
+### Read the title before calling a course misfiled
+The writer in the test of 20 descriptions named 18 college courses as filed under the wrong shared ID, from their texts alone. Checked the same day against the titles, C-ID's own list of approved courses (`kb/cid_articulation_joins.json`) and the state's course list, **none of them is a misfile we made:** 17 carry that C-ID on C-ID's list or the state's record, and the other has the right title.
+- **Two records carry another course's description.** Oxnard HED R120 is *Medical Terminology*, and its text is about health information law. Fullerton JOUR F219 is *Photojournalism*, and its text is about electronic music. Such a text stays out of a draft, and the course stays where it is.
+- **C-ID approves wider courses than one text suggests.** Its *Tractor Operation* (AG-MA 108 L) holds tractor courses and farm machinery courses.
+- **A text that does not fit asks two questions first:** what is the course's title, and who gave it that ID.
+
+**Still to do on the 20 drafts** (texts, sources and second reading in `kb/synth_descriptions/` on the branch `claude/synth-descriptions-s880`, beside the script and its test). Four citations were refused: GEOG 111 source 4, ENGL 180 source 8, JOUR 160 source 6 and ECE 210 source 9. Six topics stand in a main sentence with fewer than half the sources, and the words may have been used in passing, so each is read by hand: ARTS 200 *form*, BSOT 122 X *data tables*, CDEV 110 *role of the family*, COMM 170 *selection of literature*, PHIL 110 *formal logic*, ECE 210 *professional development*.

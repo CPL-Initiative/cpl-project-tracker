@@ -12097,7 +12097,7 @@
      ],
      "title": "Reference \u2014 Dashboard UI design system (tokens + canonical components)",
      "type": "reference",
-     "updated": "2026-10-09"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-07-03",
@@ -12282,7 +12282,7 @@
      ],
      "title": "The Catalog Commons List norms, what every common reference's List shares and what stays different",
      "type": "reference",
-     "updated": "2026-11-03"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-09-01",
@@ -13147,7 +13147,7 @@
      ],
      "title": "College Collections (CC): lessons",
      "type": null,
-     "updated": "2026-12-26"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-06-25",
@@ -16575,7 +16575,7 @@
      ],
      "title": "Roadmap Archive, part 12",
      "type": null,
-     "updated": "2026-12-26"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-06-10",
@@ -17465,7 +17465,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-26"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-08-28",
@@ -17726,7 +17726,7 @@
      ],
      "title": "My College (college action page) / MAP-team queue \u2014 lane state",
      "type": null,
-     "updated": "2026-12-17"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-12-12",
@@ -17807,7 +17807,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-24"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-08-28",
@@ -17950,7 +17950,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-26"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-08-28",
@@ -18159,7 +18159,7 @@
      ],
      "title": "Data sources: the register of datasets that could fill a Commons gap",
      "type": null,
-     "updated": "2026-12-22"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-08-30",
@@ -18208,7 +18208,7 @@
      ],
      "title": "Design principles \u2014 every COBI screen (v3)",
      "type": null,
-     "updated": "2026-11-14"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-09-27",
@@ -18577,7 +18577,7 @@
      ],
      "title": "UI spec: team views (outline)",
      "type": null,
-     "updated": "2026-12-19"
+     "updated": "2026-12-27"
     }
    ],
    "name": "Reference (pull-side)",
@@ -18585,8 +18585,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 829,
+   "count": 830,
    "docs": [
+    {
+     "created": "2026-12-27",
+     "governs": [],
+     "n": 881,
+     "path": "docs/session_881_handoff.md",
+     "status": null,
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 881 handoff (from Sky 880)",
+     "type": null,
+     "updated": "2026-12-27"
+    },
     {
      "created": "2026-12-25",
      "governs": [],
@@ -31875,5 +31889,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1780
+ "total": 1781
 }

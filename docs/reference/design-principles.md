@@ -1,7 +1,7 @@
 ---
 title: Design principles — every COBI screen (v3)
 date: 2026-11-11
-updated: 2026-11-14
+updated: 2026-12-27
 tags: [reference, design, ui, presentation-rules, first-light]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -65,9 +65,9 @@ against short-term clarity. Rule 7 restates Sam's standing look rules. v3 change
    Malone's change 2 (PR #3049).*
 
 5. **Give one lead action and at most 3 visible controls.** Each state gets a reason, one sentence of why, and one lead
-   action. At most 3 controls show, counting the lead. Everything else goes under one quiet *More*. Every control is an
-   underlined word, the lead included. The lead goes first and may be a step larger (`.word.lead`), but it is never a
-   filled button. *Source: Malone's change 4 (PR #3050); Sam: controls are underlined words (Oct 9; see rule 7); one
+   action. At most 3 controls show, counting the lead. Everything else goes under one quiet *More*. Every control is a
+   blue word (rule 7), the lead included. The lead goes first and may be a step larger (`.word.lead`), but it is never a
+   filled button. *Source: Malone's change 4 (PR #3050); Sam: controls are words, never boxes (Oct 9 and Dec 27; see rule 7); one
    lead action at sign-in (PR #3092); #3098 rule 1.*
 
 6. **Use plain words and remove steps.** Use the words a college person would use: no *This visit*, *Action center*,
@@ -89,8 +89,10 @@ against short-term clarity. Rule 7 restates Sam's standing look rules. v3 change
      Let's run with that!"*). Sam, 2026-09-02: *"eliminating any visual noise possible. I want folks to feel calm when
      they open this model."*
    - **Links, not buttons.** Sam, 2026-10-09: *"our buttons could be simpler and less obtrusive. What if we show them
-     without boxes and just underlined text link a link?"*, then *"Yes, make it a First Light rule."* Every control is
-     an underlined word, with no box and no fill.
+     without boxes and just underlined text link a link?"*, then *"Yes, make it a First Light rule."* Sam,
+     2026-12-27: *"I think we can take off the underlines on the links and just rely on the blue to indicate clickable."*
+     Every control is a blue word with no box, no fill and no underline at rest. The underline returns on hover and on
+     keyboard focus, and inside a sentence the word is weight 600.
    - **Badges stay out unless they change what the reader does next.** The row's next-step line usually says enough.
      When a badge stays, it sits on one line (the name wraps instead) and explains itself on hover and keyboard focus,
      in text taken from the rule that sets it. *Sam's ruling (2026-08-29, restated 2026-11-11) supersedes Malone's
