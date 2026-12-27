@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (00:04Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (00:05Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **00:05Z: #5559 and #5560 looked at LIVE, both right** (the Credit Recs line inside its card at 1440; both old Exhibits addresses land on the Exhibits list; tabs left: Rules, Requests, CPL-AI recommendations). Daily limit PR text ready: `cc1/pr_limits.md` (DRY_HERE). Checkpoint (light, saving) right after the deck is live.
 - **00:04Z: #5559 (card line) and #5560 (lean Exhibits tab) MERGED about 00:00Z Dec 27** (`f3785e5f`, `dbff3779`); COBIx re-posted its verdict after I asked (the merge workflow leaves an edited comment alone). **TO DO: look at both live once Pages publishes.**
 - **Fold round rebased on `f3785e5f`, 147 checks, local only since the rebase** (push with `--force-with-lease` when it is squashed); background task runs `breaks_fold.py` (into `breaks_fold.txt`) then `sweep_fold2`. **Daily limit: wide run 35 files, none red.** #5557 still waits for COBIx.
 - **23:58Z: fold round:** wide run `sweep_fold` 73 files, NONE RED; plan line and floor in (`fold92.py`), `foldretireItems` reads a course a person sent elsewhere as 100 (`fold93.py`), both pushed. LEFT: one check for that, planted mistakes, squash, rebase, PR (`pr_fold.md`).
