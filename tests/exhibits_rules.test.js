@@ -3,8 +3,9 @@
 // row that the CPL queue routine builds switched off, dry-runs and returns for Turn on or Discard.
 // These checks pin:
 //   - the view: every procedure with its words, who set it and the last run's tallies; Another look's rules
-//     with their cards; the rules sent to the routine, each in its state; reachable from the views row, from
-//     Another look's rule filter and at #exhibits/rules;
+//     with their cards; the rules sent to the routine, each in its state; reachable from the views row and at
+//     #exhibits/rules, and the view a bare #exhibits opens on since the old List left (2026-12-27);
+//   - a file on its way says so, and says it could not be read only once it failed;
 //   - the writes: Send to the routine writes one request row (cer_procedure_request, JSON); Turn on and Discard
 //     write the request's switch row, merging on its key; signed out, nothing is written;
 //   - Teach a rule is a form in this view, since the Review card that carried it retired;
@@ -72,7 +73,7 @@ function rows() {
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/" + (opts.hash || "#exhibits/held"), runScripts: "dangerously" });
+    { url: "https://example.org/" + (opts.hash || "#exhibits"), runScripts: "dangerously" });
   const w = dom.window;
   const calls = [];
   w.fetch = function (url, init) {
@@ -81,10 +82,9 @@ function load(opts) {
     function ok(obj) { return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(JSON.parse(JSON.stringify(obj))); } }); }
     function bad(status) { return Promise.resolve({ ok: false, status: status, json: function () { return Promise.resolve({}); } }); }
     if (url === "kb/exhibits_review.json") return ok(REVIEW);
-    if (url === "kb/exhibits_sweep.json") return ok(SWEEP);
-    if (url === "kb/cer_procedures.json") return opts.noStore ? bad(404) : ok(STORE);
+    if (url === "kb/exhibits_sweep.json") return opts.noFiles ? bad(404) : ok(SWEEP);
+    if (url === "kb/cer_procedures.json") return opts.noFiles ? bad(404) : ok(STORE);
     if (url === "kb/cer_procedures_out/latest.json") return ok(REPORT);
-    if (/\/rest\/v1\/rpc\/exhibit_title_students$/.test(url)) return ok([]);
     if (/\/rest\/v1\/kb_curation/.test(url) && (init.method || "GET") === "GET") return opts.rowsFail ? bad(503) : ok(opts.rows || rows());
     if (/\/rest\/v1\/kb_curation/.test(url)) return Promise.resolve({ ok: true, status: 201, json: function () { return Promise.resolve(null); } });
     return bad(404);
@@ -200,8 +200,24 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
   // ── a rule's cards open on the Commons Exhibits list ──
   t = load({ hash: "#exhibits/rules" });
   await t.M.boot(); await settle();
-  byText(t.d, "#exh-rules-sweep ~ .exh-rq-list button", "Open them").click(); await settle();
-  check("Open them opens Another look on the Commons Exhibits list", t.w.location.hash === "#commons/lists/exhibits/look", t.w.location.hash);
+  const openThem = byText(t.d, "#exh-rules-sweep ~ .exh-rq-list a", "Open them");
+  check("Open them is a link that opens Another look on the Commons Exhibits list", openThem && openThem.getAttribute("href") === "#commons/lists/exhibits/look");
+  openThem.click(); await settle();
+  check("pressed, it goes there", t.w.location.hash === "#commons/lists/exhibits/look", t.w.location.hash);
+
+  // ── the tab opens here, so a file on its way must not read as a failure ──
+  t = load({ hash: "#exhibits" });
+  const booting = t.M.boot();
+  check("a bare #exhibits opens on Rules", /^Rules/.test(txt(t.d.querySelector('.exh-views [aria-current="page"]'))));
+  check("while the files are on their way, the view says it is reading them",
+    /Reading the procedures…/.test(txt(t.d.getElementById("exhibits-root"))) && /Reading Another look's rules…/.test(txt(t.d.getElementById("exhibits-root")))
+    && !/could not be read/.test(txt(t.d.getElementById("exhibits-root"))));
+  await booting; await settle();
+  check("read, they are listed", t.d.querySelectorAll("#exh-rules-procs ~ .exh-rq-list h4").length === 5 && !/Reading (the procedures|Another look's rules)…/.test(txt(t.d.getElementById("exhibits-root"))));
+  t = load({ hash: "#exhibits", noFiles: true });
+  await t.M.boot(); await settle();
+  check("a rules file that fails says it could not be read",
+    /The procedures could not be read\./.test(txt(t.d.getElementById("exhibits-root"))) && /Another look's rules could not be read\./.test(txt(t.d.getElementById("exhibits-root"))));
 
   // ── rows that cannot be read ──
   t = load({ hash: "#exhibits/rules", rowsFail: true });
