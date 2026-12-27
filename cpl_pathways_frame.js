@@ -1,0 +1,275 @@
+// cpl_pathways_frame.js: what every CPL Pathways view shares (Sam, 2026-12-27, on the mock of the nine views: "looks
+// beautiful! yes, matching the mock is good. I think we can take off the underlines on the links and just rely on the
+// blue to indicate clickable. will make things look cleaner").
+//
+// Loaded by cpl_pathways.js with the two views that open the tab, cpl_pathways_front.js and cpl_pathways_guide.js. It
+// draws nothing by itself. A view names itself with set(), hands over its page with seat(), and builds its page from the
+// shared parts:
+//   set(o)       the blue header: o.trail [[words, open], ...], the last being where the reader is; o.title; o.lead;
+//                o.shape, "tall" (the front page, with a story beside the title), "small" (a view whose first box lifts
+//                over the header's foot), "flat" (a title with the page below it) or "slim" (the trail alone, above a
+//                view that draws its own title); o.views, View as Student or College shows; o.ask, Ask Sierra to guide
+//                me shows; o.hero, the tall header's story.
+//   seat(r, p)   puts the header and the page p in the root r, and takes away any other page.
+//   say          what the visit holds, in memory alone: say.view ("student" or "college") and say.guided. Nothing here is
+//                stored or sent.
+//   change(what) set by the tab: called when View as ("view") or Sierra ("guide") is pressed.
+//   word, next, box, card, strip, peak, face   the link, the filled next step, the white box, the card, Sierra's strip
+//                beside a view, her name under the ridge, and the ridge in a circle.
+//
+// THE LINK RULE: CO blue with no underline at rest; weight 600 inside a sentence or on the header; the underline comes
+// back on hover and on keyboard focus. The header is the public header standard, class cpl-band (library/public_band.css).
+// Test: tests/cpl_pathways_front.test.js, tests/cpl_pathways_guide.test.js.
+(function () {
+  "use strict";
+  if (window.CPL_PATHWAYS_FRAME) return;
+  var TAB = "#tab-cpl-pathways", BAND = TAB + " .cplpf-band", IN = TAB + " .cplpf";
+  var SANS = "\"Source Sans 3\", system-ui, sans-serif", SERIF = "\"Playfair Display\", Georgia, serif";
+  var CSS = [
+    /* The header runs edge to edge under the tab's own gutter (cpl_pathways.js), and its words start where the page does. */
+    TAB + " .main-container { --cplpf-side:clamp(16px, 2vw, 32px); }",
+    BAND + " { position:relative; margin:-2rem calc(-1 * var(--cplpf-side)) 0; color:var(--on-band, var(--white)); background-color:var(--band, var(--seal-blue)); font:16px/1.5 " + SANS + "; }",
+    BAND + " .cplpf-bar { position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:6px 24px; align-items:baseline; justify-content:space-between; padding:14px var(--cplpf-side) 0; }",
+    BAND + " .cplpf-head { position:relative; z-index:2; padding:10px var(--cplpf-side) 74px; }",
+    BAND + " .cplpf-title { margin:0 0 6px; font:700 clamp(2rem, 4vw, 2.9rem)/1.1 " + SERIF + "; color:inherit; overflow-wrap:anywhere; }",
+    BAND + " .cplpf-title:focus { outline:none; }",
+    BAND + " .cplpf-lead { margin:0; max-width:62ch; font:400 1.15rem/1.5 " + SANS + "; color:inherit; }",
+    BAND + " .cplpf-trail { list-style:none; display:flex; flex-wrap:wrap; gap:2px 8px; margin:0; font-size:.96rem; }",
+    BAND + " .cplpf-trail li + li::before { content:\"/\"; margin-right:8px; }",
+    BAND + " .cplpf-trail [aria-current] { font-weight:600; }",
+    BAND + " .cplpf-who { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; margin:0; }",
+    BAND + " .cplpf-as { display:inline-flex; gap:16px; align-items:baseline; }",
+    BAND + " [hidden] { display:none; }",
+    /* The light in the header's corner is brightest behind these words, so they sit on a wash of the header's own blue. */
+    BAND + " .cplpf-trail, " + BAND + " .cplpf-who { padding:1px 12px; margin-left:-12px; border-radius:999px; background:color-mix(in srgb, var(--band, var(--seal-blue)) 38%, transparent); }",
+    BAND + " .cplpf-who > *, " + BAND + " .cplpf-as > * { line-height:24px; }",
+    BAND + " .cplpf-word, " + BAND + " .cplpf-word[aria-pressed=true] { color:inherit; font-weight:600; }",
+    BAND + " .cplpf-word[aria-pressed=true] { font-weight:700; }",
+    BAND + " :focus-visible { outline:3px solid var(--on-band, var(--white)); outline-offset:2px; border-radius:4px; }",
+    BAND + ".is-flat .cplpf-head { padding-bottom:24px; }",
+    BAND + ".is-slim .cplpf-bar { padding-bottom:12px; padding-top:12px; }",
+    BAND + ".is-small + * { position:relative; z-index:3; margin-top:-52px; }",
+    BAND + ".is-tall + * { position:relative; z-index:3; margin-top:26px; }",
+    BAND + ".is-flat + *, " + BAND + ".is-slim + * { margin-top:18px; }",
+    /* The front page's header: the title and a story, in the shared story header (library/story_hero.js). */
+    BAND + ".is-tall { min-height:clamp(440px, 33vw, 540px); }",
+    BAND + ".is-tall .cplpf-bar { position:absolute; left:0; top:0; z-index:4; padding-top:20px; }",
+    BAND + ".is-tall .cplpf-way { display:none; }",
+    BAND + ".is-tall .cplpf-who { margin-left:0; transform:translateX(-12px); }",
+    BAND + ".is-tall .cplpf-head { padding:clamp(56px, 5vw, 72px) 24px 0 var(--cplpf-side); }",
+    BAND + ".is-tall .cplpf-title { font-size:clamp(2.3rem, 1.2rem + 3vw, 3.9rem); line-height:1.02; }",
+    BAND + ".is-tall.no-story { min-height:0; }",
+    BAND + ".is-tall.no-story .cplpf-head { padding-bottom:44px; }",
+    BAND + " .shh { background:none; color:inherit; --title:var(--on-band, var(--white)); --heading:var(--on-band, var(--white)); --sig-mark:var(--band-gold, var(--mustard-on-dark)); --sig-glow:color-mix(in srgb, var(--band, var(--seal-blue)) 95%, transparent); --logo-plate:var(--on-band, var(--white)); --logo-pad:5px 9px; --photo-black:var(--lib-photo-fill-black); --photo-kevin:var(--lib-photo-fill-kevin); min-height:clamp(440px, 33vw, 540px); }",
+    BAND + " .shh-sig { padding-left:var(--cplpf-side); }",
+    BAND + " .shh .sh-name { color:inherit; }",
+    BAND + " .shh-slide { opacity:0; transition:opacity 1.2s; }",
+    BAND + " .shh-slide.on { opacity:1; }",
+    BAND + " .cplpf-pause { position:absolute; z-index:4; right:16px; bottom:12px; min-height:26px; padding:2px 12px; border:0; border-radius:999px; font:400 .92rem/1.5 " + SANS + "; color:inherit; background:color-mix(in srgb, var(--band, var(--seal-blue)) 88%, transparent); text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
+    BAND + " .cplpf-pause:hover, " + BAND + " .cplpf-pause:focus-visible { text-decoration:underline; }",
+    "@media (max-width:760px) {",
+    BAND + ".is-tall { min-height:0; }",
+    BAND + ".is-tall .cplpf-bar { position:relative; padding-top:12px; }",
+    BAND + " .shh { min-height:0; }",
+    BAND + " .shh-photo { background:none; }",
+    BAND + " .shh-slide::after { content:none; }",
+    BAND + " .shh-slide { -webkit-mask:linear-gradient(to right, black 62%, transparent); mask:linear-gradient(to right, black 62%, transparent); }",
+    BAND + ".is-tall .cplpf-head { grid-area:text; padding:14px 16px 18px; }",
+    BAND + " .shh-sig { padding-left:4px; }",
+    BAND + " .cplpf-pause { right:auto; left:10px; }",
+    "}",
+    "@media (prefers-reduced-motion:reduce) { " + BAND + " .shh-slide { transition:none; } }",
+    /* The full story opens over the page, outside the tab, in the page's own roles (Light and Dark). */
+    ".shm { --surface:var(--surface-opaque); --ink:var(--text-body); --title:var(--text-strong); --heading:var(--text-strong); --link:var(--cobalt); --accent:var(--focus-ring); --line:var(--border); --sans:" + SANS + "; }",
+    /* On paper the header is its words. */
+    "@media print { " + BAND + " { margin:0; min-height:0 !important; color:var(--text-strong); background:none; } " + BAND + " .cplpf-who, " + BAND + " .shh-photo, " + BAND + " .shh-sig, " + BAND + " .cplpf-pause { display:none !important; } }",
+
+    /* The page's own parts. */
+    IN + " { container:cplpf / inline-size; color:var(--text-body); font:16px/1.5 " + SANS + "; }",
+    TAB + " .cplpf-word { display:inline-block; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; color:var(--cobalt); text-align:left; text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
+    TAB + " .cplpf-word:hover, " + TAB + " .cplpf-word:focus-visible { text-decoration:underline; }",
+    TAB + " p .cplpf-word { font-weight:600; }",
+    TAB + " .cplpf-word[aria-pressed=true] { color:var(--text-strong); font-weight:700; }",
+    TAB + " .cplpf-word[hidden], " + TAB + " .cplpf-go[hidden] { display:none; }",
+    IN + " :focus-visible, " + TAB + " .cplpf-guide :focus-visible, " + TAB + " .cplpf-guide:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; border-radius:4px; }",
+    TAB + " .cplpf-go { display:inline-block; min-height:46px; padding:12px 22px; border:0; border-radius:8px; background:var(--seal-blue); color:var(--on-seal-blue, var(--white)); font:700 1rem/1.35 " + SANS + "; text-align:center; cursor:pointer; }",
+    TAB + " .cplpf-go:hover { background:var(--lib-primary-hover, var(--seal-blue)); }",
+    IN + " .cplpf-box { margin:20px 0 0; padding:22px clamp(16px, 2.4vw, 30px) 26px; background:var(--surface-opaque); border:1px solid var(--border); border-radius:14px; }",
+    IN + " .cplpf-h2 { margin:0 0 4px; font:700 1.5rem/1.2 " + SANS + "; color:var(--text-strong); }",
+    IN + " .cplpf-h3 { margin:24px 0 10px; font:700 1.02rem/1.5 " + SANS + "; color:var(--text-strong); }",
+    IN + " .cplpf-big { margin:0; font-size:1.08rem; }",
+    IN + " .cplpf-quiet { margin:0 0 6px; font-size:.94rem; color:var(--text-muted); }",
+    IN + " .cplpf-three { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }",
+    IN + " .cplpf-card { padding:14px 16px; border:1px solid var(--border); border-radius:12px; }",
+    IN + " .cplpf-card p { margin:2px 0 0; }",
+    IN + " .cplpf-card .cplpf-word { font-weight:700; font-size:1.08rem; }",
+    IN + " .cplpf-card .cplpf-fig, " + IN + " .cplpf-card .cplpf-word.cplpf-fig { font:700 2rem/1.15 " + SERIF + "; color:var(--seal-blue-text); }",
+    IN + " .cplpf-card .cplpf-wait { display:block; font:400 1.08rem/1.5 " + SANS + "; color:var(--text-muted); }",
+    IN + " label { display:block; font-weight:600; color:var(--text-strong); }",
+    IN + " input, " + IN + " select { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:46px; margin:5px 0 0; padding:11px 12px; font:inherit; font-weight:400; color:var(--text-strong); background:var(--surface-opaque); border:1px solid var(--text-muted); border-radius:8px; }",
+    IN + " select { font-weight:600; }",
+    /* Sierra: her ridge over her name, and her strip beside a view. */
+    TAB + " .cplpf-peak { position:relative; display:inline-block; padding-top:.62em; font-family:Georgia, \"Times New Roman\", serif; font-weight:700; line-height:1; white-space:nowrap; }",
+    TAB + " .cplpf-ridge { position:absolute; left:-4%; top:0; width:108%; height:.78em; overflow:visible; }",
+    TAB + " .cplpf-guide { display:grid; grid-template-columns:44px minmax(0, 1fr) auto; gap:4px 14px; align-items:center; margin:0; padding:12px 18px; border:1px solid var(--cobalt-on-dark); border-radius:12px; background:color-mix(in srgb, var(--cobalt-on-dark) 18%, var(--surface-opaque)); color:var(--text-body); font:16px/1.5 " + SANS + "; }",
+    TAB + " .cplpf-guide p { margin:0; }",
+    TAB + " .cplpf-guide b { color:var(--text-strong); }",
+    TAB + " .cplpf-face { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--seal-blue); color:var(--on-seal-blue, var(--white)); }",
+    TAB + " .cplpf-face svg { width:30px; height:auto; overflow:visible; }",
+    "@media (max-width:900px) { " + TAB + " .cplpf-guide { grid-template-columns:44px minmax(0, 1fr); } " + TAB + " .cplpf-guide .cplpf-word { grid-column:2; justify-self:start; } }",
+    /* One column where the page is narrow, whatever the window: the side rail takes its share first. */
+    "@container cplpf (max-width:760px) { " + IN + " .cplpf-three { grid-template-columns:minmax(0, 1fr); } }",
+    "@media (max-width:900px) { " + IN + " .cplpf-go { width:100%; } }"
+  ].join("\n");
+  // Mount Whitney's ridge, the line over Sierra's name on her own page (sierra/index.html).
+  var RIDGE = "M2 30 L12 25 21 17 29 9 35 4 40 1 43 6 46 4 49 9 52 7 55 11 59 15 63 19 66 22 70 18 73 20 76 15 79 13 82 16 85 20 90 24 97 27 105 29 118 30";
+
+  function ensureCss() {
+    if (!document.getElementById("cplpf-css")) {
+      var st = document.createElement("style");
+      st.id = "cplpf-css"; st.textContent = CSS;
+      document.head.appendChild(st);
+    }
+    // The public header standard, from its own file (scripts/build_public_band.js), so the header follows it.
+    if (!document.getElementById("cplpf-band-css")) {
+      var l = document.createElement("link"), T = window.CPL_TABS;
+      l.id = "cplpf-band-css"; l.rel = "stylesheet";
+      l.href = T && typeof T.assetUrl === "function" ? T.assetUrl("library/public_band.css") : "library/public_band.css";
+      document.head.appendChild(l);
+    }
+  }
+  function el(tag, cls, kids) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    (Array.isArray(kids) ? kids : kids == null ? [] : [kids]).forEach(function (k) {
+      if (k != null) n.appendChild(typeof k === "object" ? k : document.createTextNode(String(k)));
+    });
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  function press(cls, kids, fn) {
+    var b = el("button", cls, kids);
+    b.type = "button";
+    if (fn) b.addEventListener("click", fn);
+    return b;
+  }
+  function word(kids, fn) { return press("cplpf-word", kids, fn); }
+  function next(kids, fn) { return press("cplpf-go", kids, fn); }
+  function box(kids, cls) { return el("section", "cplpf-box" + (cls ? " " + cls : ""), kids); }
+  function card(kids) { return el("li", "cplpf-card", kids); }
+  function ridge(cls) {
+    var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
+    s.setAttribute("viewBox", "0 0 120 34"); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
+    if (cls) s.setAttribute("class", cls);
+    p.setAttribute("d", RIDGE); p.setAttribute("fill", "none"); p.setAttribute("stroke", "currentColor");
+    p.setAttribute("stroke-width", "5"); p.setAttribute("stroke-linejoin", "round"); p.setAttribute("stroke-linecap", "round");
+    s.appendChild(p);
+    return s;
+  }
+  function peak() { return el("span", "cplpf-peak", ["Sierra", ridge("cplpf-ridge")]); }
+  function face() { var f = el("span", "cplpf-face", [ridge()]); f.setAttribute("aria-hidden", "true"); return f; }
+
+  var say = { view: "student", guided: false };
+  var F = { say: say, change: null };
+  function changed(what) { if (typeof F.change === "function") F.change(what); }
+
+  var P = null, now = null;
+  function parts() {
+    if (P) return P;
+    P = {};
+    P.trail = el("ol", "cplpf-trail");
+    P.way = el("nav", "cplpf-way", [P.trail]);
+    P.way.setAttribute("aria-label", "The way here");
+    P.ask = word(["Ask ", peak(), " to guide me"], function () { say.guided = true; changed("guide"); });
+    P.student = word("Student", function () { view("student"); });
+    P.college = word("College", function () { view("college"); });
+    var lab = el("span", null, "View as");
+    lab.id = "cplpf-as";
+    P.as = el("span", "cplpf-as", [lab, P.student, P.college]);
+    P.as.setAttribute("role", "group"); P.as.setAttribute("aria-labelledby", "cplpf-as");
+    P.who = el("div", "cplpf-who", [P.ask, P.as]);
+    P.bar = el("div", "cplpf-bar", [P.way, P.who]);
+    P.title = el("h2", "cplpf-title"); P.title.tabIndex = -1;
+    P.lead = el("p", "cplpf-lead");
+    P.head = el("div", "cplpf-head", [P.title, P.lead]);
+    P.band = el("div", "cplpf-band cpl-band", [P.bar, P.head]);
+    P.hero = null;
+    return P;
+  }
+  function view(v) {
+    if (say.view === v) return;
+    say.view = v;
+    paint();
+    changed("view");
+  }
+  function paint() {
+    var p = parts();
+    p.ask.hidden = !(now && now.ask) || say.guided;
+    p.as.hidden = !(now && now.views);
+    p.who.hidden = p.ask.hidden && p.as.hidden;
+    p.student.setAttribute("aria-pressed", say.view === "student" ? "true" : "false");
+    p.college.setAttribute("aria-pressed", say.view === "college" ? "true" : "false");
+  }
+  // The story stands in the header, and the title moves into it; every other header takes the title back.
+  function seatHero(hero) {
+    var p = parts(), held = document.activeElement === p.title;
+    if (p.hero === hero) return;
+    if (p.hero) { p.band.appendChild(p.head); p.band.removeChild(p.hero); }
+    p.hero = hero || null;
+    if (hero) {
+      var t = hero.querySelector(".shh-text") || hero;
+      p.band.appendChild(hero);
+      t.insertBefore(p.head, t.firstChild);
+    }
+    if (held) p.title.focus({ preventScroll: true });
+  }
+  function set(o) {
+    var p = parts(), was = now;
+    ensureCss();
+    now = o;
+    var words = o.trail.map(function (t) { return t[0]; }), same = was && was.trail.map(function (t) { return t[0]; }).join("\n") === words.join("\n");
+    // The same way here keeps its words on the page, so a redraw never takes one from under a finger or the keyboard.
+    if (!same) {
+      clear(p.trail);
+      words.forEach(function (t, i) {
+        var last = i === words.length - 1, at = last ? el("span", null, t) : word(t, function () { now.trail[i][1](); });
+        if (last) at.setAttribute("aria-current", "page");
+        p.trail.appendChild(el("li", null, [at]));
+      });
+    }
+    p.band.className = "cplpf-band cpl-band is-" + o.shape + (o.shape === "tall" && o.hero === false ? " no-story" : "");
+    seatHero(o.shape === "tall" ? o.hero || null : null);
+    p.head.hidden = !o.title;
+    if (p.title.textContent !== (o.title || "")) p.title.textContent = o.title || "";
+    if (p.lead.textContent !== (o.lead || "")) p.lead.textContent = o.lead || "";
+    p.lead.hidden = !o.lead;
+    paint();
+  }
+  function seat(root, page) {
+    var p = parts();
+    if (p.band.parentNode !== root) { clear(root); root.appendChild(p.band); }
+    var n = p.band.nextSibling;
+    while (n) { var after = n.nextSibling; if (n !== page) root.removeChild(n); n = after; }
+    if (page.parentNode !== root) root.appendChild(page);
+  }
+  // Where a view just opened starts: at the top of the page, with its title in the keyboard's and a screen reader's hands.
+  function arriveAt(focusOn) {
+    if (typeof window.scrollTo === "function") { try { window.scrollTo(0, 0); } catch (e) { /* a page with no layout */ } }
+    var at = focusOn || (P && !P.head.hidden ? P.title : null);
+    if (at && at.focus) at.focus({ preventScroll: true });
+  }
+  // Sierra beside a view: one line, and Go on alone.
+  function strip(line) {
+    var s = el("section", "cplpf-guide", [face(), el("p", null, [el("b", null, "Sierra."), " " + line]),
+      word("Go on alone", function () { say.guided = false; changed("guide"); })]);
+    s.setAttribute("aria-label", "Sierra, your guide");
+    s.tabIndex = -1;
+    return s;
+  }
+
+  F.set = set; F.seat = seat; F.arriveAt = arriveAt; F.strip = strip; F.parts = parts; F.ensureCss = ensureCss;
+  F.el = el; F.clear = clear; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
+  F.onScreen = function (page) { return !!(P && P.band.isConnected && page && page.parentNode === P.band.parentNode); };
+  F.CSS = CSS;
+  window.CPL_PATHWAYS_FRAME = F;
+})();
