@@ -870,6 +870,13 @@ check("to confirm (fixture) ⭐: a course ruled into another subject is not offe
       _r1 == (_all6 - {"ARTS M1", "BUSI M2"}, 4, 2, ["BUSI M1"]), _r1)
 _r2 = _ruled([dict(_mv, ruling="keep", to=None, at="2026-12-24T06:00:00-08:00"), _mv])
 check("to confirm (fixture): the newest ruling on a course stands, whatever its place in the file", _r2[:3] == (_all6, 6, 0), _r2)
+_was = DC.current_map
+DC.current_map = lambda ids, live: {i: {"ARTS M0": "ARTS M1"}.get(i, i) for i in ids}   # ARTS M0 became ARTS M1 at a re-mint
+_r3 = _ruled([dict(_mv, mid="ARTS M0"), dict(_mv, ruling="keep", to=None, at="2026-12-24T06:00:00-08:00")])
+check("to confirm (fixture) ⭐: a newer keep under a course's new number stands over an older move under its old one (COBIx on #5538)", _r3[:3] == (_all6, 6, 0), _r3)
+_r4 = _ruled([dict(_mv, mid="ARTS M0", at="2026-12-24T06:00:00-08:00"), dict(_mv, ruling="keep", to=None)])
+check("to confirm (fixture): and a newer move under the old number stands over an older keep", _r4[:3] == (_all6 - {"ARTS M1"}, 5, 1), _r4)
+DC.current_map = _was
 _live_away = DC.ruled_elsewhere(ROOT, json.load(open(os.path.join(ROOT, DC.COURSES), encoding="utf-8"))["courses"])
 check("to confirm ⭐: no list offers a course under a subject a person ruled it out of",
       not {m[1] for ms in _cs.values() for m in ms} & set(_live_away), sorted({m[1] for ms in _cs.values() for m in ms} & set(_live_away))[:5])

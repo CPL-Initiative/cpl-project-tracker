@@ -26,7 +26,7 @@
     "cc_code_courses.test.js": 22,
     "cc_codes_name_elsewhere.test.js": 20,
     "cc_course_editor.test.js": 29,
-    "cc_slide_deck.test.js": 36,
+    "cc_slide_deck.test.js": 57,
     "cc_title_editor.test.js": 45,
     "cc_local_subject_codes.test.js": 44,
     "cc_subject_handbook.test.js": 32,
@@ -146,7 +146,7 @@
     "commons_eta_one_unit.test.js": 23,
     "commons_follow_data.test.js": 12,
     "commons_hunts.test.js": 33,
-    "commons_job_round.test.js": 135,
+    "commons_job_round.test.js": 147,
     "commons_list_counts.test.js": 16,
     "commons_list_suggest.test.js": 19,
     "commons_loads_less.test.js": 2,
@@ -713,8 +713,10 @@
     "workplan_move.test.js": 39,
     "workplan_rebuild_queue.test.js": 20,
     "workplan_reports_year_pair.test.js": 79,
-    "cc_vision_and_missions.test.js": 30,
+    "cc_vision_and_missions.test.js": 31,
     "cc_direct_headings.test.js": 5,
-    "cc_exhibit_path_chips.test.js": 15
+    "cc_exhibit_path_chips.test.js": 15,
+    "cc_list_download.test.js": 9,
+    "cc_combinations_waiting.test.js": 5
   }
 }

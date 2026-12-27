@@ -121,12 +121,12 @@ def ruled_elsewhere(root, courses):
     subjects still held five he had moved on 2026-12-22). A move names its subject; a split counts where the part that keeps the number goes.
     A ruling to keep the subject, to list it twice, or to split it and keep the number here agrees with a confirm, so those stay offered. Once
     the re-mint gives a course its new subject, it is offered again under that one."""
-    to = {}
-    for r in sorted((_maybe(root, MISFILED) or {}).get("rulings") or [], key=lambda r: str(r.get("at") or "")):
+    rows, to = (_maybe(root, MISFILED) or {}).get("rulings") or [], {}
+    now = current_map({r["mid"] for r in rows}, courses)   # first, so the newest ruling stands whichever number it was made under
+    for r in sorted(rows, key=lambda r: str(r.get("at") or "")):
         where = r.get("to") if r.get("ruling") == "move" else next((p.get("subject") for p in r.get("parts") or [] if p.get("keeps_number")), None) if r.get("ruling") == "split" else None
-        to[r["mid"]] = where
-    now = current_map(to, courses)
-    return {now[i]: where for i, where in to.items() if where and where != ((courses.get(now[i]) or {}).get("discipline") or "")}
+        to[now[r["mid"]]] = where
+    return {i: where for i, where in to.items() if where and where != ((courses.get(i) or {}).get("discipline") or "")}
 
 
 def filings_owed(root):
