@@ -103,24 +103,24 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T19:58:36Z",
+  "written_at": "2026-12-27T20:12:25Z",
   "project": "course",
   "next_step": {
-    "title": "The ruled course moves, then the renumbering",
-    "text": "40 more courses move next to the subject first ruled for them. The renumbering of the misfiled courses then waits for its approval."
+    "title": "The renumbering of the misfiled courses",
+    "text": "The rulings on courses are written. The list of folds is refreshed from them next. The renumbering of the misfiled courses, with 83 retirements, waits for approval."
   },
   "changes": [
+    {
+      "at": "2026-12-27T20:07:00Z",
+      "text": "40 courses moved to the subject first ruled for them: 12 from Business to Accounting, 14 from Business to Office Technologies, 4 from English to Film and Media Studies, and 10 others (PRs 5607 and 5612)."
+    },
     {
       "at": "2026-12-27T19:47:00Z",
       "text": "Every course with a C-ID or a common course number takes the official description, word for word, 539 courses in all (PR 5605). The course list shows it at its next daily build."
     },
     {
       "at": "2026-12-27T19:34:00Z",
-      "text": "The rulings on 3,184 courses are in the live list: 2,685 at 17:48 UTC and 499 now (PRs 5598, 5600 and 5606). The other 490 were saved by hand that same morning, and 40 of those move next."
-    },
-    {
-      "at": "2026-12-27T19:31:00Z",
-      "text": "40 courses are filed to move to the subject first ruled for them (PR 5607). They go into the live list next (PR 5612)."
+      "text": "The rulings on 3,184 courses are in the live list: 2,685 at 17:48 UTC and 499 at 19:34 (PRs 5598, 5600 and 5606). The other 490 were saved by hand that same morning."
     },
     {
       "at": "2026-12-27T16:21:00Z",

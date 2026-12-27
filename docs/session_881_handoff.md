@@ -8,9 +8,9 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 # Session 881 handoff (from Sky 880, 2026-12-27 UTC)
 
-Spend: not available; 2026-12-27T12:54Z to 2026-12-27T19:55Z.
+Spend: not available; 2026-12-27T12:54Z to 2026-12-27T20:12Z.
 
-You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (11:55 AM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note (one rule joined an existing note); the vault note comes at the close. Friction: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB. The running notes, newest first, are on `claude/s881-notes`.
+You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (12:12 PM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note (one rule joined an existing note); the vault note comes at the close. Friction: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB. The running notes, newest first, are on `claude/s881-notes`.
 
 **Read in order:** this file · [`commons`](reference/lanes/commons.md) · [`my-college-action-page`](reference/lanes/my-college-action-page.md) · [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) · [`common-subjects-reference`](reference/lanes/common-subjects-reference.md) · [the missing pieces plan](plans/missing_pieces_run_plan.md) · the December 27 rows of [`sam_rulings`](reference/sam_rulings.md) · COBIx's newest comments on the open pull requests and [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358).
 
@@ -36,7 +36,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 - **Also:** more exhibit names pass on evidence (#5583), a daily limit on the rows the public forms add (#5584), the note on why M-IDs exist (#5581), `main` mended (#5593), the first saving checkpoint (#5596).
 
 ## Next, in order
-1. **The slides** ([`commons`](reference/lanes/commons.md)): #5613, then the one Sam asked for, the life of an M-ID: how it takes shape, how it is used, and one day the model curriculum for a new C-IDx application, marked *Envisioned* until the Academic Senate agrees ([strategy](kb-notes/mid-strategy-cpl-equivalency.md)). Then see all three on the live site.
+1. **The slides** ([`commons`](reference/lanes/commons.md)): #5613, then the one Sam asked for, the life of an M-ID (`claude/m-id-life-slide-s880`; its pull request opens once #5613 merges): how it takes shape, how it is used, and one day the model curriculum for a new C-IDx application, marked *Envisioned* until the Academic Senate agrees ([strategy](kb-notes/mid-strategy-cpl-equivalency.md)). Then see all three on the live site.
 2. **After the 40 moves:** a live read on the receipt (51,189 rows expected), close `hunt-courses-rulings-confirmed-since-s880`, and refresh the fold list ([`common-subjects-reference`](reference/lanes/common-subjects-reference.md)).
 3. **#5610's mend:** *Undo this replace* takes back one title at a time. Then the old Exhibits list leaves the tab.
 4. **The last outline load, Oxnard,** from `claude/outline-loads-2-s880`; then a live count on each of the five receipts and their one pull request ([`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md)).
@@ -54,7 +54,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 - **On hold until he says go:** the 83 retirements and the re-mint of the 130.
 
 ## Carried over, untouched
-The deck's two figures to square · 47 training modules known only by a number · six titles that lose *(Industry Certification)* · the unique outcome lists, plan first · the fold list's nightly refresh · a guard on Undo · 1,345 courses on codes with no title · 22 lane files to sweep. Each as it stood: [`session_880_handoff`](session_880_handoff.md). Lanes that wait: `common-cr-reference`, `org-phrase-scope-auth`, `cer-procedures`, `sierra-false-absences`, `map-users-student-contact`.
+The deck's two figures to square · 47 training modules known only by a number · six titles that lose *(Industry Certification)* · the unique outcome lists, plan first · the fold list's nightly refresh · a guard on Undo · 1,345 courses on codes with no title · 22 lane files to sweep. Each as it stood: [`session_880_handoff`](session_880_handoff.md). The Library's own list is in [`library`](reference/lanes/library.md): Sam's look at the published Module 4.1, the human accessibility review, one live *Revise* on a piece never published, and My CPL Story's two buttons one pixel wide. Lanes that wait: `common-cr-reference`, `org-phrase-scope-auth`, `cer-procedures`, `sierra-false-absences`, `map-users-student-contact`.
 
 ## What worked, what to keep safe
 - Before a write, join its keys to the whole table and read every field it outranks: 451 of the filed rulings were already saved ([note](kb-notes/methodology-live-curation-concurrency.md)).
