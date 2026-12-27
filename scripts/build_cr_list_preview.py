@@ -15,8 +15,19 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
-from build_exhibits_list_preview import script_safe, token_css  # noqa: E402
+
+
+def token_css():
+    """index.html's :root token blocks: light, the prefers-color-scheme dark block, and data-theme dark."""
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    start = html.index("        :root {")
+    end = html.index("        body {", start)
+    return html[start:end]
+
+
+def script_safe(text):
+    return text.replace("</script", "<\\/script")
+
 
 SHIM = r"""
 (function () {
