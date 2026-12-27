@@ -63,9 +63,24 @@ rows = [("AAAA M1", "discipline", "X", "c", "single"), ("AAAA M2", "discipline",
 got = F.leave_out(rows, {("AAAA M1", "discipline"): "Y", ("AAAA M2", "discipline_bulk_confirm"): "Y", ("AAAA M3", "discipline_bulk_confirm"): "X"})
 check("(11) the same key is already saved, another subject is held, and the same subject under the other field is still written",
       ([r[0] for r in got[0]], [r[0] for r in got[1]], [r[0] for r in got[2]]) == (["AAAA M3", "AAAA M4", "_CID_FOLD_LOOK::a"], ["AAAA M1"], ["AAAA M2"]), got)
-hunt = [r for r in json.loads(F.read("kb/reference/area_hunt_seeds.json"))["rows"] if r.get("id") == F.HUNT]
+seeds = json.loads(F.read("kb/reference/area_hunt_seeds.json"))
 both = [h for o in (F.OUT, "kb/migrations/2026-12-27_s880_courses_rulings") for h in json.loads(F.read(o + "_receipt.json"))["left_out"]["held_for_a_person"]]
-check("(12) every held ruling of both batches is on the tracked row, or the row is closed with its reason on record",
-      len(both) == 39 and ((len(hunt) == 1 and hunt[0]["rulings"] == both and hunt[0]["recheck_on"]) or F.HUNT in F.read("kb/reference/area_hunt_seeds.json")), len(hunt))
+
+
+def tracked(d):
+    """The held rulings are on the open row, whole and with a recheck date; or the row is closed, and the record of the close says why."""
+    row = [r for r in d["rows"] if r.get("id") == F.HUNT]
+    shut = [e for e in d.get("_row_edits") or [] if e.get("id") == F.HUNT and e.get("kind") == "close" and e.get("reason")]
+    return (len(row) == 1 and row[0].get("rulings") == both and bool(row[0].get("recheck_on"))) or (not row and len(shut) == 1)
+
+
+check("(12) every held ruling of both batches is on the tracked row, or the row is closed with its reason on record", len(both) == 39 and tracked(seeds))
+short = json.loads(json.dumps(seeds))
+for r in short["rows"]:
+    if r.get("id") == F.HUNT:
+        r["rulings"] = (r.get("rulings") or [])[1:]
+gone = dict(seeds, rows=[r for r in seeds["rows"] if r.get("id") != F.HUNT], _row_edits=[e for e in seeds.get("_row_edits") or [] if e.get("id") != F.HUNT])
+check("(12) a row that lost a ruling fails, and so does a row that is gone with no close on record",
+      not tracked(gone) and (not tracked(short) or F.HUNT not in [r.get("id") for r in seeds["rows"]]))
 print("%d/%d passed" % (n - bad, n))
 sys.exit(1 if bad else 0)
