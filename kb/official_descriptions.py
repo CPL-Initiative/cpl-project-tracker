@@ -14,6 +14,8 @@ THE OFFICIAL TEXT, word for word:
 Not among them: kb/reference/coci_courses.json, whose `description` is the most common college catalog text under a number. The pages showed that
 text under the label "C-ID" until this rule.
 
+AN M-ID shows the description a person saved, else a draft (kb/drafted_descriptions.json, always labeled a draft), else the college text it had.
+
 A row whose id carries two numbers ("CHEM 150, CHEM 160 S") shows both texts, each led by its number. A C-ID or CCN with no official text on
 file keeps the text it had and is labeled NO_OFFICIAL, never as official; the build prints those by name.
 """
@@ -26,6 +28,10 @@ CID = "C-ID descriptor, the official text word for word"
 CCN = "Common course number (CCN) template, the official text word for word"
 EACH = "The official text of each number, word for word"
 NO_OFFICIAL = "College catalog text; no official text is on file for this number"
+CURATED = "curated"   # the builder's word for a description a person saved in the Commons
+DRAFT = "Draft from %d college catalog texts, for faculty to revise"
+DRAFTS = os.path.join(os.path.dirname(REF), "drafted_descriptions.json")   # kb/draft_descriptions.py writes it
+_drafted = {}
 
 
 def _key(number):
@@ -61,9 +67,23 @@ def official(course_id, table):
     return None
 
 
-def choose(course_id, id_system, table, fallback):
-    """What a course shows: the official text; else `fallback` ({"d", "s"} or None), relabeled when the course carries an official number."""
+def drafted(path=DRAFTS):
+    """{M-ID: {"d", "s"}} of the drafted descriptions, each labeled a draft with the number of college texts behind it."""
+    if path not in _drafted:
+        doc = _read(*os.path.split(path)).get("drafts") or {}
+        _drafted[path] = {i: {"d": (one["d"] + " " + (one.get("also") or "")).strip(), "s": DRAFT % len(one["from"])} for i, one in doc.items()}
+    return _drafted[path]
+
+
+def choose(course_id, id_system, table, fallback, drafts=None):
+    """What a course shows: the official text; on an M-ID a description a person saved, then the draft; else `fallback` ({"d", "s"} or None),
+    relabeled when the course carries an official number."""
     said = official(course_id, table)
-    if said or not fallback or id_system not in NUMBERED:
-        return said or fallback
-    return {"d": fallback["d"], "s": NO_OFFICIAL}
+    if said:
+        return said
+    if id_system in NUMBERED:   # an official number never takes a draft, its text on file or not
+        return fallback and {"d": fallback["d"], "s": NO_OFFICIAL}
+    if fallback and fallback.get("s") == CURATED:
+        return fallback
+    draft = (drafted() if drafts is None else drafts).get(course_id) if id_system == "M-ID" else None
+    return dict(draft) if draft else fallback
