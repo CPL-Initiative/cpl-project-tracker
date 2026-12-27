@@ -20,6 +20,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 28 (about 16:56Z)
+- **The private page Sam asked for is built** (`scratchpad/dc_page/`; details, corrected figures and the points for Sam are in the vault note of Dec 27). I look at it, check it says nothing of student rows, then a private artifact.
+- **Helper on Sam's description ruling:** `aea2a614544460e9a`, branch `claude/official-course-text-s880`, small worktree `official`: the official text for every C-ID and common course number. No pull request from it; I open one after its report. The Claude memory for the ruling was sent (*Not yet saved* at 16:51Z; look with memory_list).
+
 ## NEWEST STATE, 27 (about 16:46Z): THE 20 WRITTEN DESCRIPTIONS ARE READY TO LOOK AT
 - Helper `a7d7b9fd56043cd10` is done: branch `claude/synth-descriptions-s880`, worktree `synth`, head `8de5c3b8a` (drafts frozen at `79a7f123c`, before any official text was opened). Page for Sam: `scratchpad/synth_page/20261227_Common_course_descriptions_20_compared.html`; pictures `20261227_page_1440_wide.png` and `20261227_page_390_wide.png` in the same folder. **I look at it first, then give it to Sam as a private artifact with a picture.** All 20 pass the automatic checks; 20 of 20 tests; contrast clean.
 - **To tell Sam plainly:** weaker than the official text on seven (Introduction to Logic, PHIL 110, most: it makes a required topic optional; ALTF 100 X, JOUR 160, ENGL 180, ACCT 120, ECE 210, SOCI 140 lose named topics). The procedure as tested needs five or more college texts, and 2,511 common courses have them. **Cost, at 219,812 tokens a course:** about 552 million tokens for the 2,511, 3.26 billion for all 14,825: a cost above the standing limit, so it is Sam's decision, with a cheaper way tried first.
