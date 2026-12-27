@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-27T16:06:14Z",
+ "written_at": "2026-12-27T16:23:23Z",
  "rows": [
   {
    "key": "requirements",
@@ -2086,7 +2086,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-26T17:40:32Z",
+    "at": "2026-12-26T18:14:58Z",
     "every_hours": null
    },
    "facts": {
@@ -2297,7 +2297,7 @@
     {
      "n": 134738,
      "of": null,
-     "words": "outcomes read from 79,658 courses at 99 colleges",
+     "words": "outcomes read from 79,658 courses at 98 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2319,7 +2319,6 @@
      "cerro_coso_community",
      "chabot",
      "chaffey",
-     "citrus",
      "city_of_san_francisco",
      "clovis_community",
      "coalinga",
