@@ -118,7 +118,7 @@ except ValueError:
 check('(11) one college\'s broken letter is read as it writes its name', B.named('Ca\u00c3\u00b1ada College') == B.named('Ca\u00f1ada College') == 'Ca\u00f1ada College', B.named('Ca\u00c3\u00b1ada College'))
 o, seen = r['no_c_id'], ask['no_c_id']
 check('(11) the course an evaluator looks at has no C-ID: it is an M-ID, C-ID approved none of it, and each count is its own and within its courses',
-      seen['id_kind'] == 'M-ID' and o['id'] == seen['id'] and o['approved'] is None and o['approved_as_of'] is None and 0 < o['descriptions'] <= o['courses'] and 0 < o['outcomes'] <= o['courses'] and 0 < o['colleges'] <= o['courses'], o)
+      seen['id_kind'] == 'M-ID' and o['id'] == seen['id'] and o['approved'] is None and o['approved_as_of'] is None and 0 < o['descriptions'] <= o['courses'] and 0 < o['outcomes'] <= o['courses'] and 0 < o['colleges'] <= o['courses'] and 0 < o['cpl'] <= o['colleges'], o)
 check('(11) with that course gone, only it is left out', (lambda x: x['no_c_id'] is None and x['courses'] == r['courses'])(B.build(pick=dict(pick, review=dict(ask, no_c_id=dict(seen, id='NO SUCH ID'))))['review']))
 
 
