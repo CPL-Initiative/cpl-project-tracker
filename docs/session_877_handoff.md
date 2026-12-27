@@ -4,6 +4,8 @@ created: 2026-12-25
 updated: 2026-12-25
 tags: [handoff, session]
 obsidian-folder: cpl-project-tracker/handoffs
+superseded: true
+superseded_by: session_881_handoff.md
 ---
 
 # Session 877 handoff (from Sky 876, 2026-12-25 UTC)

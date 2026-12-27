@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 879,
-  "moniker": "Sky 879",
+  "session": 880,
+  "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_880_handoff.md",
+  "handoff": "docs/session_881_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,53 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T01:09:48Z",
+  "written_at": "2026-12-27T15:36:45Z",
   "project": "course",
   "next_step": {
-    "title": "The renumbering of the misfiled courses",
-    "text": "All 130 misfiled courses are ruled. The next renumbering moves them to their subjects, once it is approved."
+    "title": "Filing the ruled courses, then the renumbering",
+    "text": "3,674 rulings on courses are built as two files and wait for approval. Once they are filed, the next renumbering moves the misfiled courses to their subjects, when it is approved."
   },
   "changes": [
+    {
+      "at": "2026-12-27T14:40:00Z",
+      "text": "A test wrote descriptions for 20 common courses from what their colleges teach. None is on a page yet."
+    },
+    {
+      "at": "2026-12-27T13:52:00Z",
+      "text": "The confirmations of December 27, 754 courses in the last subjects, are built as a second file that waits for approval (PR 5580)."
+    },
+    {
+      "at": "2026-12-26T23:25:00Z",
+      "text": "The 232 courses that look like a C-ID course and the subject confirmations of December 26 are built as one file that waits for approval (PR 5555)."
+    },
+    {
+      "at": "2026-12-26T18:00:00Z",
+      "text": "The confirm round leaves out a course a person ruled into another subject (PR 5538)."
+    },
+    {
+      "at": "2026-12-26T16:40:00Z",
+      "text": "Advanced AutoCAD is listed under Drafting and under Architecture (PR 5535)."
+    },
+    {
+      "at": "2026-12-26T11:39:10Z",
+      "text": "Gather, which brings courses with the same words into one common course, opens in the Collect bar (PR 5526)."
+    },
+    {
+      "at": "2026-12-26T10:59:02Z",
+      "text": "The old Courses list keeps only its local courses; the rest of its work is in College Collections (PR 5525)."
+    },
+    {
+      "at": "2026-12-26T10:22:41Z",
+      "text": "A common course's details list its local courses, with their colleges (PR 5522)."
+    },
+    {
+      "at": "2026-12-26T10:17:37Z",
+      "text": "Any common course opens in one editor: confirm or change its common subject, or correct its name (PR 5523)."
+    },
+    {
+      "at": "2026-12-25T18:23:18Z",
+      "text": "Courses waiting to be confirmed open by subject in a round of ten, and a save there only adds (PR 5481)."
+    },
     {
       "at": "2026-12-25T03:39Z",
       "text": "77 course titles, 474 courses, leave a C-ID they do not match (pull request 5444)."
@@ -137,6 +177,10 @@
     {
       "at": "2026-12-16T21:52:00Z",
       "text": "Session 822 filed the rulings on four batch-1 cards: Philosophy M1056 and Administration of Justice M1213 keep their discipline, M1378 moves to Office Technologies and M1129 to Aviation, and ten more Philosophy cards about religion also list Religious Studies (41 curation rows, pull request 4945)."
+    },
+    {
+      "at": "2026-12-15T01:50Z",
+      "text": "Blank card descriptions filled from their courses' COCI descriptions, 326 collected descriptions loaded and the rest marked as legacy; the to-do went from 5,303 cards to 537 (#4816)."
     },
     {
       "at": "2026-12-14T16:15:00Z",
@@ -189,42 +233,6 @@
     {
       "at": "2026-12-04T02:45:00Z",
       "text": "The noncredit chip's second part is live (4148, 4153): CPL Pathways names the credit version of a noncredit course, and the display run 47251765331 put it on 19,182 program statements."
-    },
-    {
-      "at": "2026-12-15T01:50Z",
-      "text": "Blank card descriptions filled from their courses' COCI descriptions, 326 collected descriptions loaded and the rest marked as legacy; the to-do went from 5,303 cards to 537 (#4816)."
-    },
-    {
-      "at": "2026-12-25T18:23:18Z",
-      "text": "Courses waiting to be confirmed open by subject in a round of ten, and a save there only adds (PR 5481)."
-    },
-    {
-      "at": "2026-12-26T10:17:37Z",
-      "text": "Any common course opens in one editor: confirm or change its common subject, or correct its name (PR 5523)."
-    },
-    {
-      "at": "2026-12-26T10:22:41Z",
-      "text": "A common course's details list its local courses, with their colleges (PR 5522)."
-    },
-    {
-      "at": "2026-12-26T11:39:10Z",
-      "text": "Gather, which brings courses with the same words into one common course, opens in the Collect bar (PR 5526)."
-    },
-    {
-      "at": "2026-12-26T10:59:02Z",
-      "text": "The old Courses list keeps only its local courses; the rest of its work is in College Collections (PR 5525)."
-    },
-    {
-      "at": "2026-12-26T16:40:00Z",
-      "text": "Advanced AutoCAD is listed under Drafting and under Architecture (PR 5535)."
-    },
-    {
-      "at": "2026-12-26T18:00:00Z",
-      "text": "The confirm round leaves out a course a person ruled into another subject (PR 5538)."
-    },
-    {
-      "at": "2026-12-26T23:25:00Z",
-      "text": "The 232 courses that look like a C-ID course and the subject confirmations of December 26 are built as one file that waits for approval (PR 5555)."
     }
   ]
 }

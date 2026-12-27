@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1802,
-    "bytes": 21956024,
-    "over_budget": 10,
-    "handoff_max": 880,
+    "files": 1804,
+    "bytes": 22010461,
+    "over_budget": 9,
+    "handoff_max": 881,
     "always_loaded_files": 1,
     "always_loaded_bytes": 51005,
     "superseded_files": 0,
@@ -26,46 +26,45 @@
       },
       "other": {
         "files": 200,
-        "bytes": 8123626,
+        "bytes": 8166605,
         "over": 4
       },
       "index": {
         "files": 1,
-        "bytes": 11072,
+        "bytes": 10786,
         "over": 0
       },
       "lessons": {
         "files": 91,
-        "bytes": 3018744,
+        "bytes": 3025570,
         "over": 1
       },
       "kb_note": {
-        "files": 635,
-        "bytes": 3070130,
+        "files": 636,
+        "bytes": 3075097,
         "over": 0
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 539987,
-        "over": 4
+        "bytes": 533124,
+        "over": 3
       },
       "handoff": {
-        "files": 829,
-        "bytes": 7141460,
+        "files": 830,
+        "bytes": 7148274,
         "over": 1
       }
     },
     "by_rule": {
-      "oversized_doc": 10,
+      "oversized_doc": 9,
       "citation_drift": 1,
       "house_voice": 1,
-      "vault_heavy_path": 120,
-      "handoff_drops_active_lane": 1
+      "vault_heavy_path": 121
     },
     "vault": {
-      "files": 35747,
-      "bytes": 1791150166,
-      "heavy_bytes": 1197285311,
+      "files": 35782,
+      "bytes": 1797610192,
+      "heavy_bytes": 1200014666,
       "heavy_share": 0.668,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -152,6 +151,7 @@
         "cpl-project-tracker/kb/exhibit_audit/latest.json",
         "cpl-project-tracker/kb/reference/cip_searchable_260715.xlsx",
         "cpl-project-tracker/kb/reference/cip_searchable_260708.xlsx",
+        "cpl-project-tracker/kb/course_outcomes/elumen_mendocino/read_52113989532_p1of1.json",
         "cpl-project-tracker/kb/status/statewide_subject_codes.json",
         "cpl-project-tracker/library/adopt/adopt_data.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json",
@@ -220,13 +220,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 527059,
+        "bytes": 527324,
         "limit": 150000,
         "lane": "other",
-        "over_by": 377059,
-        "ratio": 3.51
+        "over_by": 377324,
+        "ratio": 3.52
       },
-      "message": "527,059 B is 3.5× the other budget (150,000 B) — candidate for compaction",
+      "message": "527,324 B is 3.5× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -259,19 +259,6 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 22135,
-        "limit": 20000,
-        "lane": "roadmap_lane",
-        "over_by": 2135,
-        "ratio": 1.11
-      },
-      "message": "22,135 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
-      "path": "docs/reference/lanes/program-requirements-harvest.md"
-    },
-    {
-      "rule": "oversized_doc",
-      "fixable": false,
-      "detail": {
         "bytes": 20247,
         "limit": 20000,
         "lane": "roadmap_lane",
@@ -285,13 +272,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 286788,
+        "bytes": 292737,
         "limit": 150000,
         "lane": "other",
-        "over_by": 136788,
-        "ratio": 1.91
+        "over_by": 142737,
+        "ratio": 1.95
       },
-      "message": "286,788 B is 1.9× the other budget (150,000 B) — candidate for compaction",
+      "message": "292,737 B is 2.0× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
@@ -410,10 +397,10 @@
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 17520682,
+        "bytes": 17604677,
         "kind": "dir"
       },
-      "message": "directory totals 17,520,682 B inside the vault"
+      "message": "directory totals 17,604,677 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -470,10 +457,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10298972,
+        "bytes": 10314863,
         "kind": "dir"
       },
-      "message": "directory totals 10,298,972 B inside the vault"
+      "message": "directory totals 10,314,863 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1188,6 +1175,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/course_outcomes/elumen_mendocino/read_52113989532_p1of1.json",
+      "detail": {
+        "bytes": 2627962,
+        "kind": "file"
+      },
+      "message": "2,627,962 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/status/statewide_subject_codes.json",
       "detail": {
         "bytes": 2621334,
@@ -1220,10 +1217,10 @@
       "fixable": false,
       "path": "kb/status/mid_outcomes_compare_2026-12-27.json.gz",
       "detail": {
-        "bytes": 2594995,
+        "bytes": 2595358,
         "kind": "file"
       },
-      "message": "2,594,995 B single file inside the vault"
+      "message": "2,595,358 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1410,10 +1407,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2316546,
+        "bytes": 2317690,
         "kind": "file"
       },
-      "message": "2,316,546 B single file inside the vault"
+      "message": "2,317,690 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1544,18 +1541,6 @@
         "kind": "file"
       },
       "message": "2,010,481 B single file inside the vault"
-    },
-    {
-      "rule": "handoff_drops_active_lane",
-      "fixable": false,
-      "path": "docs/session_880_handoff.md",
-      "detail": {
-        "lanes": [
-          "map-users-student-contact"
-        ],
-        "days": 7
-      },
-      "message": "`docs/session_880_handoff.md` never names 1 lane(s) worked in the last 7 days that still carry a NEXT: map-users-student-contact. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
     }
   ]
 }

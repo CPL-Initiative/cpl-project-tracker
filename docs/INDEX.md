@@ -81,8 +81,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 99 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 126 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 86 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 829 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1780** | |
+| Session handoffs | 830 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1781** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2026-12-27 (Sky 880, a full checkpoint that saves):** the missing pieces run is under way (outlines read, or being read, at eleven more colleges, none loaded yet), CPL Pathways is walked part by part and four breaks are mended, the deck gains its bridge and an interactive schema, 754 more Courses rulings wait for approval, and eight of Sam's rulings are filed ([handoff](session_881_handoff.md)).
 - **2026-12-27 (S879, close):** the plan for the missing pieces run (catalogs, course outlines, written descriptions) and the closing handoff for Sky 880.
 - **2026-12-27 (Sky 879, a light saving checkpoint):** one SLOs card and one PLOs card, the Credit Recs share, the nightly database check, the Exhibits tab without its Queue and Progress pages, the December 26 Courses rulings as a file that waits for approval, and `main` mended after a missed test count ([handoff](session_880_handoff.md)).
 - **2026-12-26, S879 (Sky 879), sixth checkpoint, light:** the slide deck and its Cerritos ironworker pathway, the seal, the CPL type chips, 62 clearer labels and students per credential saved nightly are live; a nightly database check is in review. Handoff: `session_880_handoff.md`.
@@ -140,5 +141,3 @@ Authoritative external sources we've cached:
 - 2026-12-26 (Sky 879, Sam's session, light checkpoint, the third of the day): #5519 (the old Subjects page goes), #5521 and #5524 (a round for codes whose own name points elsewhere), #5522 (a course's details list its local courses), #5523, #5525 and #5526 (one course editor, the old Courses list keeps its local courses, Gather in the Collect bar). Handoff `session_880_handoff.md`.
 - 2026-12-26 (Sky 879, Sam's session, light checkpoint, the second of the day): #5510 to #5516 and #5518 (key numbers that open what they count, story photos, the Subjects page's work moved into the Subjects card, a repaired `main`), #5519 (the old Subjects page goes, open). Handoff `session_880_handoff.md`.
 - 2026-12-26 (Sky 879, Sam's session, light checkpoint): #5476 to #5507 (College Collections, the one Commons view, steps 0 to 8, live at `#commons`), #5497 (the last of the 130 misfiled courses ruled), #5488 (the fold list follows the renumberings), #5508 (the Commons opens lighter, open). Skipped: `README.md`, `kb/README.md`, the Pipeline tab, a new KB note. Handoff `session_880_handoff.md`.
-- 2026-12-25 (Sky 877, Sam's session, full checkpoint): #5427 (the friction step), #5426 (student counts nightly), #5431, #5435 and #5444 (courses under a C-ID they do not match), #5438 (list cards open by the row), #5441 (`main` repaired), #5440 (My CPL Stories off the visitors' menu), #5439, #5443 and #5446 (faster checks). Handoff `session_878_handoff.md`.
-- 2026-12-25 (Sky 876, Sam's session, light checkpoint): #5419 (nightly refresh of Sierra's student counts, not turned on yet), #5420 (the lists page, a number on every card), #5422 (noncredit category picker), #5423 (two course claims kept out of Sierra), #5421 (two lanes as one note each). Handoff `session_877_handoff.md`.
