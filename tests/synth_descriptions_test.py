@@ -3,6 +3,8 @@
 
 Run: python3 tests/synth_descriptions_test.py
 """
+import collections
+import json
 import os
 import sys
 
@@ -57,6 +59,31 @@ check("a description too short or too long is caught", "words, outside" in broke
 check("⭐ eight words in a row from one college are caught", "eight words in a row from source 3" in broken(description=GOOD["description"] + " Color mixing, composition and watercolor brushwork, with paper preparation."))
 check("a simple plural is its singular, and a word that ends in s keeps it", S.stem("maps") == S.stem("map") and S.stem("bass") == "bass" and S.stem("axis") == "axis")
 check("a possessive is its noun, and a connecting word is no topic", S.content("children's health") == S.content("children health") and not S.content("studied along together"))
+
+SHEETS = {"1": "Charts and pivot tables in a spreadsheet.", "2": "Charts, functions and pivot tables in a spreadsheet.", "3": "Pivot tables, charts and pivot charts in a spreadsheet.",
+          "4": "Functions and charts in a spreadsheet."}
+PIVOT = [{"topic": "charts", "in": [1, 2, 3, 4]}, {"topic": "pivot tables", "in": [1, 2, 3]}, {"topic": "pivot charts", "in": [3]}]
+
+
+def sheets(words):
+    return " | ".join(S.judge({"id": "X", "topics": [dict(t) for t in PIVOT], "description": words + " in a spreadsheet." * 9, "some_also": ""}, SHEETS))
+
+
+check("⭐ two words there for topics most colleges share are not a third topic", "main sentences" not in sheets("Functions, charts, and pivot tables"), sheets("Functions, charts, and pivot tables"))
+check("⭐ a topic few colleges teach is caught when its own phrase stands there", "'pivot charts' is in the main sentences with 1 of 4" in sheets("Functions, pivot charts and tables"), sheets("Functions, pivot charts and tables"))
+
+HISTORY = dict(GOOD, topics=[{"topic": "history of the medium", "in": [1, 4]}])
+check("⭐ the second reader's yes counts a source that says it in other words", "cites 2 sources, its words stand in 1" in " | ".join(S.judge(dict(HISTORY), SRC))
+      and S.judge(dict(HISTORY), SRC, {("history of the medium", "1"): True}) == [])
+check("⭐ the second reader's no takes a source away", "cites 2 sources, its words stand in 1" in " | ".join(S.judge(dict(HISTORY), SRC, {("history of the medium", "1"): True, ("history of the medium", "4"): False})))
+
+KEPT = os.path.join(ROOT, "kb", "synth_descriptions")
+src, written, verdicts = (json.load(open(os.path.join(KEPT, k + ".json"), encoding="utf-8")) for k in ("sources", "written", "verdicts"))
+src, read = {t["id"]: t["sources"] for t in src}, collections.defaultdict(dict)
+for v in verdicts:
+    read[v["id"]][(v["topic"], str(v["source"]))] = v["verdict"] == "yes"
+fails = {w["id"]: why for w in written for why in [S.judge(w, src[w["id"]], read[w["id"]])] if why}
+check("⭐ every description kept here passes, with the second reader's answers", len(written) == len(src) == 20 and not fails, fails)
 
 print("synth_descriptions_test.py: %d/%d checks passed" % (ok, ok + bad))
 sys.exit(1 if bad else 0)

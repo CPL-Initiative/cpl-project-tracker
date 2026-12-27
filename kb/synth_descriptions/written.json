@@ -1039,7 +1039,7 @@
     ]
    }
   ],
-  "description": "Drawing of the human figure from observation or from live models, as an introduction to figure drawing. Topics include human anatomy and its use in drawing the figure, along with expressive and interpretive approaches to the human form.",
+  "description": "Drawing of the human figure from observation or from live models, as an introduction to figure drawing. Topics include human anatomy and its use in drawing, along with expressive and interpretive approaches to the figure.",
   "some_also": "Some colleges also include structure, proportion, a variety of drawing media, and historical and contemporary figure drawing."
  },
  {
@@ -1513,7 +1513,7 @@
     ]
    }
   ],
-  "description": "Socialization and the development of children in societal contexts, focusing on the interrelated roles of family, school, and community. Collaboration between families, schools, and communities in support of children's development is explored, along with the importance of relationships with families.",
+  "description": "Socialization and the development of children in societal contexts, including the interrelationship of family, school, and community. Collaboration between families, schools, and communities in support of children's development is explored, along with the importance of relationships with families.",
   "some_also": "Some colleges also include identity development, historical and sociocultural factors, and development from birth through adolescence."
  },
  {
@@ -1758,8 +1758,8 @@
     ]
    }
   ],
-  "description": "Oral interpretation of literature, including the analysis and performance of selections of prose, poetry, and drama. Theories of interpretation are also studied, and students develop the skills and techniques of presenting various forms of literature orally.",
-  "some_also": "Some colleges also include communicating the meaning of literature, selecting literature to present, vocal and physical delivery, and evaluating performances."
+  "description": "Oral interpretation of literature, including the analysis and performance of prose, poetry, and drama. Theories of oral interpretation are also studied, and students develop the skills and techniques of presenting various forms of literature orally.",
+  "some_also": "Some colleges also include communicating the meaning of literature, selecting literature to present, and vocal and physical delivery."
  },
  {
   "id": "ECE 210",
@@ -1899,7 +1899,6 @@
      3,
      7,
      8,
-     9,
      10,
      11
     ]
@@ -2010,8 +2009,8 @@
     ]
    }
   ],
-  "description": "Supervised student teaching in early childhood settings, with practical classroom experience that connects theory and practice. Students demonstrate developmentally appropriate teaching competencies, develop professional behaviors, and build an understanding of children and families. They design, implement, and evaluate curriculum and learning experiences for young children.",
-  "some_also": "Some colleges also include program planning, child-centered and play-oriented teaching, assessment, and reflective practice."
+  "description": "Supervised student teaching in early childhood settings, with practical classroom experience that makes connections between theory and practice. Students demonstrate developmentally appropriate teaching competencies, practice professional behaviors, and build an understanding of children and families. They design, implement, and evaluate learning experiences for young children.",
+  "some_also": "Some colleges also include program planning, curriculum for young children, child-centered and play-oriented teaching, assessment, and reflective practice."
  },
  {
   "id": "ENGL 180",
@@ -2143,7 +2142,6 @@
     "in": [
      2,
      6,
-     8,
      10
     ]
    },
@@ -2432,7 +2430,7 @@
     ]
    }
   ],
-  "description": "Ethical behavior and its value for State Fire Training instructors, including the roles and responsibilities they carry out in instructional settings. Ethical norms, personal perspectives, and core values are identified along with their influence on communication and individual ethics. Topics also include the use of a decision-making model when facing an ethical dilemma.",
+  "description": "Ethical behavior and its value for State Fire Training instructors, including the roles and responsibilities they carry out in instructional settings. Ethical norms, personal perspectives, and core values are studied, along with their influence on communication and individual ethics. Topics also include ethical dilemmas and the use of an ethical decision-making model.",
   "some_also": "Some colleges also include the instructor code of ethics and conduct and the theories of ethical decision making."
  },
  {
@@ -2535,7 +2533,6 @@
      1,
      2,
      3,
-     4,
      6,
      8,
      9,
@@ -2715,7 +2712,7 @@
     ]
    }
   ],
-  "description": "Laboratory exercises that supplement the lecture topics of physical geography, among them the analysis and interpretation of maps. Lab activities explore Earth's physical environment through weather and climate, landforms and landform processes, tectonics, and biogeography, including vegetation.",
+  "description": "Supplemental laboratory exercises on the lecture topics of physical geography, among them the analysis and interpretation of maps. Lab activities explore Earth's physical environment through weather and climate, landforms and landform processes, tectonics, and biogeography, including vegetation.",
   "some_also": "Some colleges also include habitat analysis, Earth-sun relationships, soils, and rocks."
  },
  {
@@ -2955,7 +2952,7 @@
     ]
    }
   ],
-  "description": "Medical terminology used in health care, studied in relation to human anatomy and the body systems. Medical terms are built from prefixes, suffixes, and other word forms, with emphasis on correct spelling, pronunciation, and use of the vocabulary.",
+  "description": "Medical terminology used in health care, including terms related to human anatomy and the body systems. Students build medical terms from prefixes, suffixes, and other word forms, with emphasis on correct spelling, pronunciation, and use of the vocabulary.",
   "some_also": "Some colleges also include word roots, surgical terms, diagnostic terms, and pathology."
  },
  {
@@ -3147,7 +3144,6 @@
    {
     "topic": "history of photojournalism",
     "in": [
-     6,
      8
     ]
    },
@@ -4023,8 +4019,8 @@
     ]
    }
   ],
-  "description": "Logic and the basic principles of reasoning, both deductive and inductive. Arguments and argument forms are studied and analyzed, fallacies in reasoning are examined, and skills in logical thinking are developed through practical application of these principles.",
-  "some_also": "Some colleges also include critical thinking, reasoning in everyday life, validity, and sentential logic."
+  "description": "Logic and the basic principles of reasoning, both deductive and inductive. Arguments are studied and analyzed, fallacies in reasoning are examined, and skills in logical thinking are developed through the practical application of these principles.",
+  "some_also": "Some colleges also include critical thinking, reasoning in everyday life, formal logic, validity, and sentential logic."
  },
  {
   "id": "POLS 150",

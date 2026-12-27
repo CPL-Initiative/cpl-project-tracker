@@ -12,12 +12,13 @@ THE STEPS
   check   reads what the writer returned and holds it to the sources by machine: a topic counts only where its own words
           stand in the source it cites; the main sentences carry only topics half the sources share; the rest go in the
           closing sentence; every other content word must stand in at least two sources; no college, brand, unit or hour.
+          Where a source says a topic in other words, a second reader settles it, and --verdicts brings those answers in.
 The writer returns, for each course: {"id", "topics": [{"topic", "in": [source numbers]}], "description", "some_also"}.
 
 A test on courses that have an official text can be judged against it, which is the only use of that text here.
 
   python3 kb/_synth_descriptions.py pack --out DIR [--pick 20 | --ids "ACCT 110,ITIS 150"]
-  python3 kb/_synth_descriptions.py check --out DIR --written FILE.json
+  python3 kb/_synth_descriptions.py check --out DIR --written FILE.json [--verdicts FILE.json]
 """
 import argparse
 import collections
@@ -60,6 +61,11 @@ def stem(w):
 def content(text):
     """The content words of a text, by stem."""
     return {stem(w) for w in re.findall(r"[A-Za-z][A-Za-z'-]+", re.sub(r"['’]s\b", "", text or "")) if w.lower() not in STOP and len(w) > 2}
+
+
+def in_order(text):
+    """Every word of a text by stem, in order, so a topic's own phrase can be found in it."""
+    return " %s " % " ".join(stem(w) for w in re.findall(r"[A-Za-z]+", text or ""))
 
 
 def course_sentences(text):
@@ -129,22 +135,27 @@ def pack(out, ids=None, n=20):
     return todo, key
 
 
-def judge(one, src):
-    """What a written description breaks, each in a few words; an empty list passes."""
-    out, n = [], len(src)
+def judge(one, src, read=None):
+    """What a written description breaks, each in a few words; an empty list passes. `read` is the second reader's word,
+    {(topic, source): True or False}, on the citations a source's own words do not settle."""
+    out, n, read = [], len(src), read or {}
     have = {k: content(t) for k, t in src.items()}
     main, also = one.get("description") or "", one.get("some_also") or ""
     count = collections.Counter(w for ws in have.values() for w in ws)
-    for t in one.get("topics") or []:
+    topics, said, shared = one.get("topics") or [], content(main), set()
+    for t in topics:
         want, real = content(t["topic"]), []
         for k in map(str, t.get("in") or []):
-            if k in have and want and len(want & have[k]) * 2 >= len(want):
+            if k in have and read.get((t["topic"], k), bool(want) and len(want & have[k]) * 2 >= len(want)):
                 real.append(k)
         t["found"] = real
         if len(real) < len(t.get("in") or []):
             out.append("topic %r cites %d sources, its words stand in %d" % (t["topic"], len(t.get("in") or []), len(real)))
-        said, share = content(main), len(real) / float(n or 1)
-        if share < 0.5 and want and want <= said:
+        if len(real) * 2 >= n:
+            shared |= want
+    for t in topics:   # "charts, and pivot tables" does not say "pivot charts": both words are there for topics most colleges share
+        want, real = content(t["topic"]), t["found"]
+        if len(real) * 2 < n and want and (in_order(t["topic"]) in in_order(main) or want <= said and want - shared):
             out.append("topic %r is in the main sentences with %d of %d sources" % (t["topic"], len(real), n))
     lone = sorted(w for w in content(main) if count[w] < 2)
     if lone:
@@ -169,10 +180,13 @@ def judge(one, src):
     return out
 
 
-def check(out, written):
+def check(out, written, verdicts=None):
     src = {t["id"]: t["sources"] for t in json.load(open(os.path.join(out, "sources.json"), encoding="utf-8"))}
     rows = json.load(open(written, encoding="utf-8"))
-    bad = {r["id"]: judge(r, src[r["id"]]) for r in rows}
+    read = collections.defaultdict(dict)
+    for v in json.load(open(verdicts, encoding="utf-8")) if verdicts else []:
+        read[v["id"]][(v["topic"], str(v["source"]))] = v["verdict"] == "yes"
+    bad = {r["id"]: judge(r, src[r["id"]], read[r["id"]]) for r in rows}
     for i, why in bad.items():
         print("%-10s %s" % (i, "passes" if not why else "; ".join(why)))
     print("%d of %d pass" % (sum(not w for w in bad.values()), len(src)))
@@ -186,11 +200,12 @@ def main(argv=None):
     ap.add_argument("--pick", type=int, default=20)
     ap.add_argument("--ids")
     ap.add_argument("--written")
+    ap.add_argument("--verdicts")
     a = ap.parse_args(argv)
     if a.step == "pack":
         pack(a.out, [x.strip() for x in a.ids.split(",")] if a.ids else None, a.pick)
         return 0
-    return 1 if any(check(a.out, a.written).values()) else 0
+    return 1 if any(check(a.out, a.written, a.verdicts).values()) else 0
 
 
 if __name__ == "__main__":
