@@ -4802,13 +4802,17 @@
    * missing). The full roster is College Identity's (college_short_names.js); a college already listed under a
    * pathway's spelling keeps that spelling, matched by choiceKey, so no college appears twice. */
   function pickerColleges(items) {
-    var colleges = [];
+    // One name a college, the catalog's own where its records are in: the state's list of bachelor's degrees writes
+    // "El Camino" for the catalog's "El Camino College", and seven colleges stood here twice (S880).
+    var seen = {}, listed = {};
     items.forEach(function (it) {
-      var c = it.prog && it.prog.college;
-      if (c && colleges.indexOf(c) < 0) colleges.push(c);
+      var c = it.prog && it.prog.college, own = it.kind === "roep", k;
+      if (!c || seen[own + c]) return;
+      seen[own + c] = true;
+      k = choiceKey(c);
+      if (!listed[k] || (own && !listed[k].own)) listed[k] = { name: c, own: own };
     });
-    var listed = {};
-    colleges.forEach(function (c) { listed[choiceKey(c)] = true; });
+    var colleges = Object.keys(listed).map(function (k) { return listed[k].name; });
     (window.CPL_COLLEGE_SHORT || []).forEach(function (r) {
       var c = r && r.canonical;
       if (!c) return;
@@ -5193,6 +5197,7 @@
     var words = String(to.words || "").replace(/\s+/g, " ").trim(), L = listMem.L;
     if (keep && listMem.college === college && (L.found ? L.q : "") === words && (L.f || "") === (to.f || "") && (!to.lens || L.lens === to.lens)) return;
     listMem = { college: college, L: { f: to.f || "", q: words, found: !!words, lens: to.lens || null } };
+    if (college && to.lens === "creds" && !words) listMem.L.credL = { sort: [{ col: 4, dir: -1 }] };   // what earns credit here first
   }
   /* Every way from one view to another: a step in the browser's history, its address, and the top of the page.
      to: { view: "front" | "guide" }, or { college, id | control }, or { college, words, f, lens } for a List. */

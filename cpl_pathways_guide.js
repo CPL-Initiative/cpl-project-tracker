@@ -65,12 +65,12 @@
       if (at && !counts(rows).length) return out("No program at " + at + " counts credit for prior learning yet. " + many(counts(programs("")).length, "program", "programs") + " at other colleges already count it.", "See those programs", { f: "here" });
       return out("Credit for prior learning already counts in " + many(counts(rows).length, "program", "programs") + (at ? " at " + at : "") + ". Compare them first.", "See the programs", { college: at, f: "here" });
     }
-    // The credentials that earn credit; across the state, the ones a word names.
-    function credentials(words, what) {
+    // The credentials that earn credit; across the state, the ones a word names in the title or the issuer.
+    function credentials(words, from) {
       var set = know.credentials(at);
       if (!set) return know.creditFailed() ? counting() : wait;
       var here = set.here, named = words && !at ? here.filter(know.carries(words)).sort(byMost("n")) : [];
-      if (named.length) return out(many(named.length, "credential names ", "credentials name ") + what + "." + first(named), "See the credentials", { words: words, lens: "creds" });
+      if (named.length) return out(many(named.length, "credential from " + from + " earns", "credentials from " + from + " earn") + " credit." + first(named), "See the credentials", { words: words, lens: "creds" });
       if (at && !here.length) return out("No credential is recorded as earning credit at " + at + " yet. " + many(know.credentials("").here.length, "credential", "credentials") + " earn it at other colleges. Type the name of yours to find it.", "See the credentials", { lens: "creds" });
       return out((at ? at + " awards credit for " + many(here.length, "credential", "credentials") : many(here.length, "credential earns", "credentials earn") + " credit at a California community college") + ". Type the name of yours to find it.", "See the credentials", { college: at, lens: "creds" });
     }
@@ -80,11 +80,18 @@
       var mine = rows.filter(test), all = mine.length || !at ? mine : programs("").filter(test), n = counts(all).length;
       all.forEach(function (r) { seen[r.col] = true; });
       return out((mine.length || !at ? "" : "No program at " + at + " is named an apprenticeship. ") + many(all.length, "apprenticeship program", "apprenticeship programs") + " at " + (mine.length && at ? at : many(Object.keys(seen).length, "college", "colleges")) + "." +
-        (n ? " Credit for prior learning already counts in " + (n === all.length ? "all" : num(n)) + " of them." : ""), "See the programs", { college: mine.length ? at : "", words: "apprenticeship" });
+        (n ? " Credit for prior learning already counts in " + (n < all.length ? num(n) + " of them." : n === 1 ? "it." : "all of them.") : ""), "See the programs", { college: mine.length ? at : "", words: "apprenticeship" });
+    }
+    // A pathway a person drew whole, from before college on (cpl_pathways_data.js, kind "ladder").
+    function whole() {
+      return (know.maps || []).filter(function (p) { return p.kind === "ladder" && (!at || p.college === at) && (p.steps || []).some(function (s) { return s.id === "start"; }); })[0];
+    }
+    function mapOut(m, line) {
+      return out(String(m.program || m.title).replace(/,\s*high school to career\s*$/i, "") + " at " + m.college + ". " + line, "Open the pathway", { college: m.college, id: m.id });
     }
     function fromSchool() {
-      var m = (know.maps || []).filter(function (p) { return p.kind === "ladder" && (!at || p.college === at) && (p.steps || []).some(function (s) { return s.id === "start"; }); })[0];
-      return !m ? counting() : out(String(m.program || m.title).replace(/,\s*high school to career\s*$/i, "") + " at " + m.college + ". A high school or adult school class can earn credit there before college begins.", "Open the pathway", { college: m.college, id: m.id });
+      var m = whole();
+      return m ? mapOut(m, "A high school or adult school class can earn credit there before college begins.") : counting();
     }
     function toAdopt() {
       var set = know.credentials(at), rows = programs(at);
@@ -93,10 +100,23 @@
       var could = rows.filter(function (r) { return r.ad > 0; }).length;
       return could ? out(many(could, "program at " + at + " has", "programs at " + at + " have") + " a course that another college already credits.", "See those programs", { college: at, f: "adopt" }) : page(rows);
     }
+    /* One program, start to end: a whole pathway where one is drawn. Else the program with the greatest share of its courses
+       earning credit, then ready to adopt, among those of four courses or more with one to adopt. */
     function oneProgram() {
-      var rows = programs(at), one = rows && rows.filter(function (r) { return r.kind === "roep"; }).sort(byMost("ad"))[0];
-      if (!rows || !one) return rows ? page(rows) : wait;
-      return out(one.t + " at " + at + ". " + (one.ad ? num(one.ad) + " of its courses could take one more credential." : one.h ? num(one.h) + " of its courses already earn credit." : "Every course it asks for is listed."), "Open the program", { college: at, control: one.ctl });
+      var rows = programs(at), m = whole();
+      if (!rows) return wait;
+      if (m) {
+        var its = rows.filter(function (r) { return r.kind === "roep" && r.ctl && String(r.ctl) === String(m.roep_key || "").replace(/^.*_/, ""); })[0];
+        return mapOut(m, "It runs from high school to a career" + (its && its.ad ? ", and " + num(its.ad) + " of its courses could take one more credential." : "."));
+      }
+      function share(r, k) { return r.n ? (r[k] || 0) / r.n : 0; }
+      var all = rows.filter(function (r) { return r.kind === "roep"; }), fit = all.filter(function (r) { return r.n >= 4 && r.ad > 0; });
+      var one = (fit.length ? fit : all).slice().sort(function (a, b) {
+        return share(b, "h") - share(a, "h") || share(b, "ad") - share(a, "ad") || (b.h || 0) - (a.h || 0) || (b.ad || 0) - (a.ad || 0) || a.t.localeCompare(b.t);
+      })[0];
+      if (!one) return page(rows);
+      return out(one.t + " at " + at + ". " + (one.h ? num(one.h) + " of its " + many(one.n, "course", "courses") + " already " + (one.h === 1 ? "earns" : "earn") + " credit" + (one.ad ? ", and " + num(one.ad) + " could take one more credential." : ".")
+        : one.ad ? num(one.ad) + " of its " + many(one.n, "course", "courses") + " could take a credential that another college already credits." : "Every course it asks for is listed."), "Open the program", { college: at, control: one.ctl });
     }
     function page(rows) {
       return out(rows.length ? "Every program at " + at + " is listed, with the credit each one counts." : "The catalog at " + at + " has not been read yet. Its programs join this list as they are read.", "Open the college\u2019s page", { college: at });
@@ -105,7 +125,7 @@
     if (staff(said)) return goal === ADOPT ? toAdopt() : oneProgram();
     if (have === CARD) return credentials();
     if (have === MILITARY) return at && goal !== CREDIT ? counting() : credentials("military", "military training");
-    if (goal === CREDIT && have !== FRESH) return have === TRADE ? credentials("apprenticeship", "an apprenticeship") : credentials("high school", "a high school");
+    if (goal === CREDIT && have !== FRESH) return have === TRADE ? credentials("apprenticeship", "apprenticeships") : credentials("high school", "high schools");
     return have === TRADE ? apprenticeships() : have === SCHOOL ? fromSchool() : counting();
   }
 
