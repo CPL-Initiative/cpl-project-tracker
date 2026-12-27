@@ -15,13 +15,16 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 (async () => {
   const P = M.page(ROOT, "all"), w = P.w, d = w.document, was = w.fetch;
-  const FIGS = { schema: 1, counted_at: "2026-12-26T18:00:00Z", rows: [{ id: "colleges", n: 118, says: "colleges with catalogs" }, { id: "links", n: 313710, says: "connections" }, { id: "gone", says: "no count" }] };
+  const FIGS = { schema: 1, counted_at: "2026-12-26T18:00:00Z", rows: [{ id: "colleges", n: 118, says: "colleges with catalogs" }, { id: "links", n: 313710, says: "connections" }, { id: "sessions", n: 879, says: "working sessions" }, { id: "gone", says: "no count" }] };
+  /* the counted figures as the publish step writes them (kb/_build_deck_numbers.py), with one pair that has no count */
+  const DECK = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "fixtures", "deck_numbers.json"), "utf8")); DECK.pairs.push({ id: "gone", name: "A pair with no count" });
   /* the example pathway as the publish step writes it, and one course's outcomes as the college's syllabus lists them */
   const tmp = path.join(require("os").tmpdir(), "deck_example_" + process.pid + ".json");
   require("child_process").execFileSync("python3", [path.join(ROOT, "kb", "_build_deck_example.py"), "--out", tmp], { cwd: ROOT });
   const WAY = JSON.parse(fs.readFileSync(tmp, "utf8")), asked = []; fs.unlinkSync(tmp);
   const SAID = [{ course_code: WAY.open, kind: "slo", outcomes: ["Explain safety on the job.", "Measure materials.", "Name hand tools.", "Rig a load.", "Read a plan."], source_url: "https://cerritos.example.org/syllabus" }, { course_code: WAY.columns[0].courses[0].code, kind: "objective", outcomes: ["Wear the right gear."], source_url: "" }];
   const answer = (r, way) => { w.fetch = (u, x) => { const s = String(u); if (/course_outcomes/.test(s) && /course_code=in/.test(s)) { asked.push(s); return Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, json: () => Promise.resolve(SAID), text: () => Promise.resolve(JSON.stringify(SAID)) }); }
+    if (s.indexOf("deck_numbers") >= 0) return Promise.resolve(way === false ? { ok: false, status: 404 } : { ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(DECK))) });
     return s.indexOf("deck_example") >= 0 ? Promise.resolve(way === false ? { ok: false, status: 404 } : { ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(WAY))) }) : s.indexOf("how_numbers") < 0 ? was(u, x) : Promise.resolve(r); }; };
   answer({ ok: true, json: () => Promise.resolve(FIGS) });
   await M.go(P, "#commons"); await until(() => d.querySelector("#ccol-deck-open"), 20000);
@@ -36,16 +39,28 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   const N = Number((/of (\d+)$/.exec(at()) || [])[1]), H = w.CPL_COMMONS_HOW, titles = [], texts = [], hashes = [];
   for (let i = 1; i <= N; i++) { titles.push(title()); texts.push(body()); hashes.push(w.location.hash); if (i === 1) check("(3) the first slide has nothing before it", d.getElementById("commons-deck-prev").disabled && !d.getElementById("commons-deck-next").disabled); key("ArrowRight"); await wait(5); }
   check("(3) ⭐ the arrow keys walk every slide and stop at the last, each at its own address", N > 12 && new Set(titles).size === N && at() === "Slide " + N + " of " + N && d.getElementById("commons-deck-next").disabled && hashes[0] === "#commons/lists/slides" && new Set(hashes).size === N && hashes.slice(1).every((h) => /^#commons\/lists\/slides\/[a-z]+$/.test(h)), [N, at(), hashes]);
-  const order = ["College Collections", "College Collections Vision 2030", "The people building it", "Programs, courses and learning outcomes", "Seven steps from college record to shared answer", "Security", "Data governance", "Database schema", "Supporting services"].map((t) => titles.indexOf(t));
+  const order = ["College Collections", "College Collections Vision 2030", "The people building it", "Programs, courses and learning outcomes", "Seven steps to a shared answer", "Security", "Data governance", "Database schema", "Supporting services"].map((t) => titles.indexOf(t));
   check("(4) ⭐ the vision comes first, then the people and what is collected, and the technical comes last", order.every((x, i) => x >= 0 && (!i || x > order[i - 1])), titles);
   const on = (t) => texts[titles.indexOf(t)] || "";
-  check("(5) ⭐ the steps, the supports, the bands and the tables are the drawings' own words", H.STAGES.every((s) => on("Seven steps from college record to shared answer").indexOf(s.line) > 0 && on("Seven steps from college record to shared answer").indexOf(s.who) > 0)
-    && H.SUPPORTS.every((s) => s.steps.every((y) => on(s.name).indexOf(y[0]) >= 0 && on(s.name).indexOf(y[1]) > 0)) && H.BANDS.filter((b) => b.id !== "gaps").every((b) => b.steps.every((y) => on(b.name).indexOf(y[1]) > 0))
+  check("(5) ⭐ the steps, the supports, the bands and the tables are the drawings' own words", H.STAGES.every((s) => on("Seven steps to a shared answer").indexOf(s.line) > 0 && on("Seven steps to a shared answer").indexOf(s.who) > 0)
+    && H.SUPPORTS.every((s) => s.steps.every((y) => y[0] === "Vulnerability monitoring" ? on(s.name).indexOf(y[0]) < 0 && /scanned for known weak patterns/.test(on("Security and privacy checks")) : on(s.name).indexOf(y[0]) >= 0 && on(s.name).indexOf(y[1]) > 0)) && H.BANDS.filter((b) => b.id !== "gaps").every((b) => b.steps.every((y) => on(b.name).indexOf(y[1]) > 0))
     && H.GROUPS.every((g) => g.tables.every((t) => on("Database schema").indexOf(t.t) > 0)) && H.STORED.length > 20 && on("Database schema").indexOf(H.STORED) > 0, titles);
-  const own = file("commons_canonical_lists.js"), lead = /var VISION = \{[\s\S]*?lead: "([^"]+)"/.exec(own)[1], within = [.../var INSIDE = \{([^}]*)\}/.exec(own)[1].matchAll(/(\w+):/g)].map((m) => m[1]),   /* a list inside a card has its own line on its tab, never on the slide */
-    said = [...own.matchAll(/^ {4}(\w+): \{\n(?: {6}(?!mission).*\n)*? {6}mission: "([^"]+)"/gm)].filter((m) => within.indexOf(m[1]) < 0).map((m) => m[2]), cards = on("Programs, courses and learning outcomes") + on("Credentials, credit and partners");
-  check("(5) ⭐ the vision and each card's line are the page's own words", on("College Collections Vision 2030").indexOf(lead) >= 0 && said.length > 9 && said.every((m) => cards.indexOf(m) > 0), said.filter((m) => cards.indexOf(m) < 0));
-  check("(6) ⭐ the figures come from the file counted at publish, with its date, and one with no count is left out", /118 ?colleges with catalogs/.test(on("Key figures")) && /313,710 ?connections/.test(on("Key figures")) && on("Key figures").indexOf("December 26, 2026") > 0 && on("Key figures").indexOf("no count") < 0, on("Key figures"));
+  const own = file("commons_canonical_lists.js"), lead = /var VISION = \{[\s\S]*?lead: "([^"]+)"/.exec(own)[1], taught = /var TAUGHT = \[([^\]]+)\]/.exec(file("commons_deck.js"))[1], within = [.../var INSIDE = \{([^}]*)\}/.exec(own)[1].matchAll(/(\w+):/g)].map((m) => m[1]),   /* a list inside a card has its own line on its tab, never on the slide */
+    said = [...own.matchAll(/^ {4}(\w+): \{(?:(?!^ {4}\w)[\s\S])*?^ {6}mission: "([^"]+)"/gm)].filter((m) => within.indexOf(m[1]) < 0 && taught.indexOf('"' + m[1] + '"') < 0).map((m) => m[2]), cards = on("Credentials, credit and partners");
+  check("(5) ⭐ the vision and each card's line are the page's own words", on("College Collections Vision 2030").indexOf(lead) >= 0 && said.length === 7 && said.every((m) => cards.indexOf(m) > 0), said.filter((m) => cards.indexOf(m) < 0));
+  const res = on("Results for students and colleges"), pro = on("Process figures");
+  check("(6) ⭐ the results come from the files counted at publish, students first, with their date, and one with no count is left out", /Students64,794students served\$485 millionsaved by students/.test(res.replace(/ (?=\d|\$)|(?<=\d) (?=[a-z]{5,})/g, "").replace("$485million", "$485 million")) || (res.indexOf("Students") < res.indexOf("64,794") && res.indexOf("64,794") < res.indexOf("$485 million") && res.indexOf("$485 million") < res.indexOf("Colleges") && res.indexOf("Colleges") < res.indexOf("111") && res.indexOf("System") < res.indexOf("$1.98 billion")) && /118 ?colleges with catalogs/.test(res) && /313,710 ?connections/.test(res) && res.indexOf("December 26, 2026") > 0, res);
+  check("(6) ⭐ the figures on how it was built stand in the appendix alone, with the day they were counted", /879 ?working sessions/.test(pro) && /Counted at last publication, [A-Z][a-z]+ \d+, \d{4}/.test(pro) && res.indexOf("879") < 0 && pro.indexOf("no count") < 0 && pro.indexOf("313,710") < 0, pro);
+  const pairs = on("Programs, courses and learning outcomes");
+  check("(16) ⭐ each raw total stands beside its consolidated count, from the file, and a pair with no count is left out", DECK.pairs.slice(0, 3).every((p) => { const i = pairs.indexOf(p.raw.toLocaleString("en-US") + " " + p.raw_says + ", " + p.joins); return i >= 0 && pairs.indexOf(p.n.toLocaleString("en-US"), i) > i; })
+    && pairs.indexOf("Target: 2,000 to 2,500 common courses") > 0 && pairs.indexOf("no count") < 0 && !/\d\+/.test(pairs), pairs);
+  check("(16) ⭐ no count is typed in the deck's own script", !/\b\d{1,3},\d{3}\b/.test(file("commons_deck.js")) && !/tabCount\("course_slos"\)|\["programs", "courses", "course_slos"\]/.test(file("commons_canonical_lists.js")));
+  const second = on("Credentials, credit and partners");
+  check("(17) ⭐ everyone sees the cards' published counts, a part of a list never stands for its count, and credit recommendations are spelled out", second.indexOf("3,277") > 0 && second.indexOf("11,461") > 0 && !/\d\+/.test(second) && second.indexOf("Credit recommendations") >= 0 && !/Credit Recs/.test(second), second);
+  const day = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" });
+  check("(18) ⭐ the cover carries the day it is opened or printed", on("College Collections").indexOf(day) > 0, on("College Collections"));
+  const end = on("Bringing Vision 2030 together");
+  check("(18) ⭐ the story closes on Vision 2030 and what leadership can align, scale, steward and measure, with nothing new asked of a college", ["Align our investments", "Scale what works", "Share the stewardship", "Measure the gains", "no college takes on a new review"].every((x) => end.indexOf(x) > 0) && !/send us|Review your/.test(end) && /2030/.test(end), end);
   const all = titles.concat(texts).join(" "), inside = /.{0,24}(\bSky\b|cobix|\bS\d{3}\b).{0,12}/i.exec(all);
   check("(7) ⭐ no internal name reaches a slide, and no title opens on a question word", !inside && titles.every((t) => !/^(how|what|where|when|why|who|which)\b/i.test(t)), [inside && inside[0], titles]);
   key("Home"); check("(3) Home and End reach the first and the last", at().indexOf("Slide 1 of") === 0 && (key("End"), at().indexOf("Slide " + N + " of") === 0), at());
@@ -53,7 +68,7 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   d.getElementById("commons-deck-close").click(); await until(() => !deck(), 2000);
   check("(8) ⭐ Close takes it away, gives the address back and the focus back to the word", !deck() && w.location.hash.indexOf("slides") < 0 && d.activeElement && d.activeElement.id === "ccol-deck-open", [w.location.hash, d.activeElement && d.activeElement.id]);
   await M.go(P, "#commons/lists/slides/steps"); await until(deck, 8000);
-  check("(9) ⭐ a link to one slide opens at that slide", title() === "Seven steps from college record to shared answer" && w.location.hash === "#commons/lists/slides/steps", [title(), w.location.hash]);
+  check("(9) ⭐ a link to one slide opens at that slide", title() === "Seven steps to a shared answer" && w.location.hash === "#commons/lists/slides/steps", [title(), w.location.hash]);
   const slug = () => deck().getAttribute("data-slide"), words = []; key("Home"); for (let i = 0; i < N; i++) { words.push(slug()); key("ArrowRight"); }
   check("(9) ⭐ every slide has its own word, so a link stays with its slide when one is added or left out", words.length === N && new Set(words).size === N && words.every((x) => /^[a-z]+$/.test(x || "")) && words[titles.indexOf(WAY.title)] === "pathway", words);
   await M.go(P, "#commons/lists/slides/3"); await until(() => at().indexOf("Slide 3 of") === 0, 3000);
@@ -61,7 +76,11 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   await M.go(P, "#commons/lists/slides/no-such-slide"); await wait(60); check("(9) a word no slide has opens the first one", at() === "Slide 1 of " + N && w.location.hash === "#commons/lists/slides", [at(), w.location.hash]);
   await M.go(P, "#commons/lists/slides/999"); await wait(60); check("(9) an address past the end stops at the last slide", at() === "Slide " + N + " of " + N, at());
   const L = WAY.columns.reduce((a, c) => a.concat(c.courses || []), []), side = () => deck().querySelector(".way-side"), tiles = () => [...deck().querySelectorAll("button.way-card")];
-  check("(14) ⭐ the example pathway stands between the cards and the steps", words.indexOf("pathway") === words.indexOf("credentials") + 1 && words.indexOf("pathway") < words.indexOf("steps"), words);
+  const STORY = ["cover", "vision", "reach", "people", "programs", "credentials", "systems", "partners", "pathway", "steps", "figures", "close"], TECH = ["appendix", "collection", "curation", "security", "privacy", "accessibility", "governance", "change", "checks", "schema", "services", "gaps", "process"];
+  check("(15) ⭐ a main story first, then its appendix, each slide in its place", words.join(" ") === STORY.concat(TECH).join(" "), words);
+  const told = STORY.map((k) => texts[words.indexOf(k)] || "").join(" "), team = /.{0,30}(chatbox_|\breceipts?\b|Claude|Grok|\bCOBI\b|\bAPIs?\b).{0,12}/i.exec(told);
+  check("(15) ⭐ no working name of the team's tools reaches the story", !team, team && team[0]);
+  check("(14) ⭐ the example pathway stands between the partners and the steps", words.indexOf("pathway") === words.indexOf("partners") + 1 && words.indexOf("pathway") < words.indexOf("steps"), words);
   const asks = asked.length;
   await M.go(P, "#commons/lists/slides/pathway"); await until(() => title() === WAY.title && /syllabus/i.test(txt(side())), 5000);
   check("(14) ⭐ every course of the file is a button, by its code, and one is chosen at first", tiles().length === L.length && L.every((c, i) => txt(tiles()[i]).indexOf(c.code) === 0) && tiles().filter((b) => b.getAttribute("aria-pressed") === "true").length === 1 && txt(side()).indexOf(WAY.open) === 0, [tiles().length, txt(side()).slice(0, 60)]);
@@ -73,6 +92,27 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   tiles()[0].click(); check("(14) ⭐ a course with objectives on file lists them", /Objectives Wear the right gear|ObjectivesWear the right gear/.test(txt(side())), txt(side()).slice(0, 200));
   const wide = w.matchMedia; w.matchMedia = (q) => ({ matches: /max-width:1000px/.test(q), addEventListener() {}, removeEventListener() {} }); tiles()[pick].click();
   check("(14) ⭐ on a phone the panel opens right under the pressed course, and beside the stages on a wide screen", tiles()[pick].nextElementSibling === side() && ((w.matchMedia = wide), tiles()[pick].click(), side().parentNode === deck().querySelector(".way")), side().parentNode.className);
+  const lone = L.findIndex((c) => c.common && c.common.colleges === 1), many = L.findIndex((c) => c.common && c.common.colleges > 1), more = L.findIndex((c) => (c.twins || []).length > 3);
+  tiles()[lone].click(); check("(19) ⭐ a course taught at one college reads M-ID, never common course", /M-ID/.test(txt(side())) && /Taught at Cerritos only so far/.test(txt(side())) && !/Common course/.test(txt(side())), txt(side()).slice(0, 400));
+  tiles()[many].click(); check("(19) ⭐ one taught at several reads common course, with how many", /Common course/.test(txt(side())) && /Taught at \d+ colleges/.test(txt(side())) && !/only so far/.test(txt(side())));
+  if (more >= 0) { tiles()[more].click(); check("(19) a list of related courses cut short says how many more there are", new RegExp("and " + (L[more].twins.length - 3) + " more").test(txt(side())), txt(side()).slice(0, 500)); }
+  check("(19) ⭐ nothing still to come is shown as if it were there", !/to come|Next to be read/i.test(txt(deck())), txt(deck()).slice(0, 300));
+  tiles()[L.findIndex((c) => c.code === SAID[0].course_code)].click();
+  const press = side().querySelector(".way-more"), before = side().querySelectorAll("li").length; press.click();
+  check("(19) ⭐ the rest of the outcomes open on a press, and the focus goes to the first of them", side().querySelectorAll("li").length === before + 1 && txt(d.activeElement) === SAID[0].outcomes[4] && !side().querySelector(".way-more"), txt(side()).slice(0, 500));
+  const here = at(); tiles()[0].dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true })); side().dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }));
+  check("(19) ⭐ an arrow key pressed inside the pathway never turns the slide", at() === here, at());
+  const everySlide = () => d.getElementById("commons-deck-list"), allWord = d.getElementById("commons-deck-all");
+  allWord.click(); const named = [...everySlide().querySelectorAll("button")];
+  check("(20) ⭐ All slides lists each one by name in two groups, with this one marked and holding the focus", !everySlide().hidden && named.length === N && named.map(txt).join("|") === titles.join("|") && everySlide().querySelectorAll("h4").length === 2 && d.activeElement.getAttribute("data-to") === "pathway" && d.activeElement.getAttribute("aria-current") === "true" && allWord.getAttribute("aria-expanded") === "true");
+  named[0].dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); check("(20) ⭐ Escape closes the list, not the deck", everySlide().hidden && !!deck() && d.activeElement === allWord);
+  allWord.click(); named.filter((b) => b.getAttribute("data-to") === "schema")[0].click(); check("(20) ⭐ a press on a name turns to that slide and puts the list away", title() === "Database schema" && everySlide().hidden && w.location.hash === "#commons/lists/slides/schema", title());
+  const says = d.getElementById("commons-deck-notes"), box = () => d.getElementById("commons-deck-note"); says.click();
+  check("(21) ⭐ Notes shows what to say beside this slide, and follows it", !box().hidden && says.getAttribute("aria-expanded") === "true" && /No notes/.test(txt(box())));
+  const quiet = STORY.filter((k) => { [...everySlide().querySelectorAll("button")].filter((b) => b.getAttribute("data-to") === k)[0].click(); return !txt(box()) || /No notes|\d,\d{3}/.test(txt(box())); });
+  check("(21) ⭐ every slide of the story has its notes, with no figure typed in them", !quiet.length, quiet);
+  says.click(); check("(21) and a second press puts them away", box().hidden);
+  [...everySlide().querySelectorAll("button")].filter((b) => b.getAttribute("data-to") === "pathway")[0].click();
   await M.go(P, "#commons/lists/slides/schema"); await wait(60); deck().querySelector("[data-draw]").click(); await until(() => d.getElementById("commons-how"), 5000);
   check("(10) ⭐ the schema slide leads to the drawing itself, and the slides are put away", !deck() && !!d.getElementById("commons-how") && !d.getElementById("how-v-database").hidden && w.location.hash === "#commons/lists/procedures/database", w.location.hash);
   const back = d.getElementById("how-deck"); if (back) back.click(); await until(deck, 5000);
@@ -86,8 +126,17 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   check("(12) ⭐ another tab puts the slides away, and its own address stands", !deck() && w.location.hash.indexOf("#activities") === 0, w.location.hash);
   answer({ ok: false, status: 404 }, false);   /* the file is built at publish: a page served without it leaves the slide out */
   await M.go(P, "#commons/lists/slides"); await until(deck, 8000);
-  check("(6) ⭐ with neither file the two slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 2), at());
+  check("(6) ⭐ with none of the files their four slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 4), at());
   await M.go(P, "#commons/lists/subjects"); await wait(60); check("(12) Back, or another address, puts it away", !deck());
+  /* a reader leaves while the counts are still out: the answer that comes then opens nothing. One who comes back finds the deck, and the older
+     answer, landing last, neither closes nor moves it. */
+  { const now = w.fetch, held = []; let hold = true;
+    w.fetch = (u, x) => { if (String(u).indexOf("deck_numbers") < 0) return now(u, x); if (hold) { hold = false; return new Promise((go) => held.push(() => go({ ok: false, status: 404 }))); } return Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(DECK))) }); };
+    await M.go(P, "#commons/lists/slides/programs"); await until(() => held.length, 3000); await M.go(P, "#commons/lists/subjects"); await wait(80); held.pop()(); await wait(120);
+    const shut = !deck() && w.location.hash === "#commons/lists/subjects"; hold = true;
+    await M.go(P, "#commons/lists/slides/programs"); await until(() => held.length, 3000); await M.go(P, "#commons/lists/subjects"); await wait(60); await M.go(P, "#commons/lists/slides/programs"); await until(deck, 5000); held.forEach((go) => go()); await wait(120);
+    check("(21) ⭐ a deck that loads late never opens over another address, and an older answer never takes a slide away", shut && !!deck() && /^Programs, courses/.test(title()) && w.location.hash === "#commons/lists/slides/programs", [shut, title(), w.location.hash]);
+    w.fetch = now; await M.go(P, "#commons/lists/subjects"); await wait(60); }
   const css = txt(d.getElementById("commons-deck-css"));
   check("(13) ⭐ no color is typed in, and nothing moves for a reader who asks for less motion", css && !/#[0-9a-f]{3,8}\b/i.test(css.replace(/#000\b/g, "")) && /prefers-reduced-motion:reduce\)\{\.deck-gone i\{transition:none/.test(css), css.slice(0, 80));
   check("(13) the site publishes the file", /^publish commons_deck\.js$/m.test(file(".github/pages_allowlist.txt")));

@@ -57,7 +57,7 @@ items in the desk with the prompt. A job in `priority_items.json` with no descri
 | `confirm` | Courses | the automatic check's tags, grouped by common subject | confirm for its first-batch courses, or for all of them | one row a course, as the Courses list saves today (below) |
 | `doubt` | Courses | `kb/ccr_doubt.json` | move, also list, keep | the Courses list's own two rows, unchanged |
 | `misfile` | Courses | `kb/reference/misfile_held.json` | move, also list, split, keep | section 3 |
-| `foldlook` | Courses | `kb/reference/cid_pattern_folds.json`, flagged | fold, keep | `_CID_FOLD_LOOK::` `cid_pattern_fold_look` |
+| `foldlook` | Courses | `kb/reference/cid_pattern_folds.json`, flagged | fold (into the C-ID group, or into another C-ID a person names, saved as `to`), keep | `_CID_FOLD_LOOK::` `cid_pattern_fold_look` |
 | `foldretire` | Courses | the same file, emptied M-IDs | retire, keep | `cid_pattern_fold_retire` |
 | `nosubj` | Exhibits | the credentials with no common subject | set the subject | `_CREDENTIAL_REVIEW::` `subj_override` |
 | `remint`, `foldstale` | Courses | the re-mint readiness file; the fold file | none | shown and prompted; pinning waits for Sam's word |
