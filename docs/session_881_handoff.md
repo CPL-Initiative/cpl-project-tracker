@@ -24,6 +24,15 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 99 (written Dec 27, 21:40Z)
+
+- **THE M-ID LIFE SLIDE IS LIVE,** seen in a browser at 21:38Z: `#commons/lists/slides/lifecycle` (slide 7 of 29; the address word is `lifecycle`, not `life`). Told to Sam this turn, as promised.
+- **Links without underlines are live:** on the Library (7 clickable words) and the Fact Sheet (275), only the chosen *Light* setting keeps its line. The public pages' `index.html` files differ from `main` byte for byte because the deploy stamps them; their styles are the new ones.
+- **#5621 pushed once** (`b9c8b4f09`, the two lines in the pages list) and **marked ready** at 21:38Z. **Next:** the Ready line for COBIx when `test` is green on `b9c8b4f09` (*Ready for COBIx review on b9c8b4f09...*, full sha), after a fresh join of its keys to the live table.
+- **TWO HELPERS STARTED:** (1) `abcf55770d373ab35` retires the old Exhibits list and its side panel (`claude/old-exhibits-list-leaves-s880`, worktree `$S/verify`, picture `$S/walk_mock/20261227_Old_Exhibits_list_leaves.png`); (2) the program outcomes helper `a9294bfa00d1dc55a` resumed for the next colleges (`claude/program-outcomes-2-s880`, worktree `$S/official`): Antelope Valley 65, Contra Costa 56, Merced 144, Glendale 180, San Francisco 48 first, then one read at a time. After #5621 merges: `git rebase --onto origin/main b9c8b4f09`.
+- Still running: the CPL Pathways front page (`a9c67c18017ff2929`).
+- **Open with Sam, one question: Sierra's blue header (#5623).** The funding page's own links come after it.
+
 ## NEWEST STATE, 98 (written Dec 27, 21:37Z)
 
 - **SIERRA'S BLUE HEADER IS BUILT:** [#5623](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5623), a DRAFT held for Sam's yes (`claude/sierra-header-s880`, `871669bf5` on today's `main`, worktree `$S/links`; `sierra_blue_header` 29/29, `public_band` 53/53, `sierra_redesign` 54/54). Picture `$S/walk_mock/20261227_Sierra_header_built.png` sent to Sam at 21:35Z with the question *Shall Sierra's page go live with the blue header?* **Never mark it ready before a typed yes.** After it goes live: one line in `docs/reference/lanes/sierra-page-redesign.md`. The helper `a74865bd88e02bcd2` is done. Dark picture: `$S/bp/sh/20261227_Sierra_header_built_dark.png`.
