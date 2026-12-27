@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-27_s880_courses_rulings.sql
-name=s880_courses_rulings
+file=kb/migrations/2026-12-27_s880_courses_moves.sql
+name=s880_courses_moves
