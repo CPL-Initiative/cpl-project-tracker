@@ -24,8 +24,9 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
-## NEWEST STATE, 80 (written Dec 27, about 20:46Z). DO THIS FIRST
+## NEWEST STATE, 80 (written Dec 27, about 20:52Z)
 
+- **DONE: the second test is mended and pushed** (`15e1daa31`, 40/40; text updated). All 30 tests that read the list or the readiness file are running in the background: `$S/mv/readers.log` (want `exit=0` on each and a last line `done`); any that fail for the same reason get the same mend.
 - **#5615 has a second test with the same fault:** `lints (2)` failed on `tests/priority_order_of_operations.test.js`, checks (O5) line 96 to 99 and (O7): they build on today's live `kb/status/mapped_remint_readiness.json` and expect the Courses gate unmet. **Mend it the same way** in worktree `$S/bandpages` (branch `claude/priority-test-own-state-s880`): give the test its own figures (`pool` 2650, `needs_text` 584, so the gate is unmet) through the builder's `files`, keep (O2) on the live file, and add the met state (526). Then look for any other test that expects it: `grep -lE "remint" tests/*.js` and run those that build the list. Rebuild `kb/status/commons.json` as CI does before running (the step *Commons status rebuilt from this tree, then every test that reads it*). Push, update the pull request's text (`$S/posts/pr_prio.md`).
 - The generated-files check for the exhibit names is still at its last line, *dependency map* (`$S/mv/gen_names.log`).
 
