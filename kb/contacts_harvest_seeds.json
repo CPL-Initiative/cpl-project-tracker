@@ -84,6 +84,18 @@
     "url": "https://www.scccd.edu/",
     "kind": "district_site"
    }
+  ],
+  "Foothill College": [
+   {
+    "url": "https://www.fhda.edu/_chancellor/a-chancellors-office-contact-info.html",
+    "kind": "district_site",
+    "why": "S880n, 2026-12-27: the district chancellor's contact page names the vice chancellor the table holds; two weekly reads (50590981964, 52086789311) left it among 30 unread links, so Foothill was held out of both loads."
+   },
+   {
+    "url": "https://www.foothill.edu/president/leadership.html",
+    "kind": "district_site",
+    "why": "S880n, 2026-12-27: the college's own leadership page (president and vice presidents); with the district seed ahead of it, run 52089038394 left it unread."
+   }
   ]
  },
  "hold": {

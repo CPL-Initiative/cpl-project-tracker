@@ -1,0 +1,122 @@
+{
+ "run": "52089303357",
+ "applied_at": "2026-12-27T09:44:01+00:00",
+ "github_run": "52089817675",
+ "result": {
+  "new": 0,
+  "run": "52089303357",
+  "gone": 0,
+  "colleges": 1,
+  "seen_again": 5
+ },
+ "rollback": "delete the rows whose first_seen is this load's and whose id is not in before; restore every before row's title_as_printed, source_url, seen_run, last_seen, gone_since",
+ "before": [
+  {
+   "id": 87,
+   "college": "Foothill College",
+   "position": "college_ceo",
+   "title_as_printed": "President",
+   "name": "Kristina Whalen, Ph.D.",
+   "email": "whalenkristina@fhda.edu",
+   "source_url": "https://foothill.edu/president/leadership.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 88,
+   "college": "Foothill College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President, Instruction",
+   "name": "Stacy Gleixner, Ph.D.",
+   "email": "gleixnerstacy@fhda.edu",
+   "source_url": "https://foothill.edu/president/leadership.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 89,
+   "college": "Foothill College",
+   "position": "vpss",
+   "title_as_printed": "Vice President, Student Services",
+   "name": "Laurie Scolari, Ed.D.",
+   "email": "scolarilaurie@fhda.edu",
+   "source_url": "https://foothill.edu/president/leadership.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 90,
+   "college": "Foothill College",
+   "position": "district_ceo",
+   "title_as_printed": "Chancellor",
+   "name": "Lee D. Lambert",
+   "email": "",
+   "source_url": "https://www.fhda.edu/_chancellor/",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 91,
+   "college": "Foothill College",
+   "position": "vice_chancellor",
+   "title_as_printed": "Vice Chancellor, Strategy, Institutional Effectiveness, and Engagement",
+   "name": "Gohar Momjian",
+   "email": "",
+   "source_url": "https://www.fhda.edu/_chancellor/a-chancellors-office-contact-info.html",
+   "seen_run": "41315220745",
+   "first_seen": "2026-11-01T14:28:10.319255+00:00",
+   "last_seen": "2026-11-01T14:28:10.319255+00:00",
+   "gone_since": null
+  }
+ ],
+ "rows": [
+  {
+   "college": "Foothill College",
+   "position": "college_ceo",
+   "title_as_printed": "President",
+   "name": "Kristina Whalen, Ph.D.",
+   "email": "whalenkristina@fhda.edu",
+   "source_url": "https://foothill.edu/president/leadership.html"
+  },
+  {
+   "college": "Foothill College",
+   "position": "district_ceo",
+   "title_as_printed": "Chancellor",
+   "name": "Lee D. Lambert",
+   "email": "",
+   "source_url": "https://www.fhda.edu/_chancellor/"
+  },
+  {
+   "college": "Foothill College",
+   "position": "vice_chancellor",
+   "title_as_printed": "Vice Chancellor, Strategy, Institutional Effectiveness, and Engagement",
+   "name": "Gohar Momjian",
+   "email": "",
+   "source_url": "https://www.fhda.edu/_chancellor/a-chancellors-office-contact-info.html"
+  },
+  {
+   "college": "Foothill College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President, Instruction",
+   "name": "Stacy Gleixner, Ph.D.",
+   "email": "gleixnerstacy@fhda.edu",
+   "source_url": "https://foothill.edu/president/leadership.html"
+  },
+  {
+   "college": "Foothill College",
+   "position": "vpss",
+   "title_as_printed": "Vice President, Student Services",
+   "name": "Laurie Scolari, Ed.D.",
+   "email": "scolarilaurie@fhda.edu",
+   "source_url": "https://foothill.edu/president/leadership.html"
+  }
+ ]
+}

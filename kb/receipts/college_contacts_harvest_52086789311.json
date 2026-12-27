@@ -1,0 +1,122 @@
+{
+ "run": "52086789311",
+ "applied_at": "2026-12-27T09:42:56+00:00",
+ "github_run": "52089699271",
+ "result": {
+  "new": 0,
+  "run": "52086789311",
+  "gone": 0,
+  "colleges": 1,
+  "seen_again": 5
+ },
+ "rollback": "delete the rows whose first_seen is this load's and whose id is not in before; restore every before row's title_as_printed, source_url, seen_run, last_seen, gone_since",
+ "before": [
+  {
+   "id": 35,
+   "college": "Antelope Valley College",
+   "position": "vpbs",
+   "title_as_printed": "VP Administrative Services",
+   "name": "Shami Brar",
+   "email": "shami.brar@avc.edu",
+   "source_url": "https://www.avc.edu/directory",
+   "seen_run": "41445485365",
+   "first_seen": "2026-11-01T13:31:49.556057+00:00",
+   "last_seen": "2026-11-02T12:47:02.759664+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 6,
+   "college": "Antelope Valley College",
+   "position": "vpss",
+   "title_as_printed": "Vice President Student Services",
+   "name": "Idania Padron",
+   "email": "idania.padron@avc.edu",
+   "source_url": "https://www.avc.edu/directory",
+   "seen_run": "41445485365",
+   "first_seen": "2026-11-01T10:55:41.463754+00:00",
+   "last_seen": "2026-11-02T12:47:02.759664+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 280,
+   "college": "Antelope Valley College",
+   "position": "vpaa",
+   "title_as_printed": "VP Academic Affairs",
+   "name": "Kathryn Mitchell",
+   "email": "kathryn.mitchell@avc.edu",
+   "source_url": "https://www.avc.edu/directory",
+   "seen_run": "41445485365",
+   "first_seen": "2026-11-02T12:47:02.759664+00:00",
+   "last_seen": "2026-11-02T12:47:02.759664+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 281,
+   "college": "Antelope Valley College",
+   "position": "vrc",
+   "title_as_printed": "Director, Veterans Resource Center",
+   "name": "Jimmy Guevara",
+   "email": "jimmy.guevara@avc.edu",
+   "source_url": "https://www.avc.edu/directory",
+   "seen_run": "41445485365",
+   "first_seen": "2026-11-02T12:47:02.759664+00:00",
+   "last_seen": "2026-11-02T12:47:02.759664+00:00",
+   "gone_since": null
+  },
+  {
+   "id": 5,
+   "college": "Antelope Valley College",
+   "position": "college_ceo",
+   "title_as_printed": "Superintendent/President",
+   "name": "Dr. Jennifer Zellet",
+   "email": "jennifer.zellet@avc.edu",
+   "source_url": "https://www.avc.edu/about-avc/office-superintendentpresident",
+   "seen_run": "s552-presidents-emails",
+   "first_seen": "2026-11-01T10:55:41.463754+00:00",
+   "last_seen": "2026-11-02T14:55:13.384591+00:00",
+   "gone_since": null
+  }
+ ],
+ "rows": [
+  {
+   "college": "Antelope Valley College",
+   "position": "college_ceo",
+   "title_as_printed": "Superintendent/President",
+   "name": "Dr. Jennifer Zellet",
+   "email": "jennifer.zellet@avc.edu",
+   "source_url": "https://www.avc.edu/about-avc/office-superintendentpresident"
+  },
+  {
+   "college": "Antelope Valley College",
+   "position": "vpaa",
+   "title_as_printed": "VP Academic Affairs",
+   "name": "Kathryn Mitchell",
+   "email": "kathryn.mitchell@avc.edu",
+   "source_url": "https://www.avc.edu/directory"
+  },
+  {
+   "college": "Antelope Valley College",
+   "position": "vpbs",
+   "title_as_printed": "VP Administrative Services",
+   "name": "Shami Brar",
+   "email": "shami.brar@avc.edu",
+   "source_url": "https://www.avc.edu/directory"
+  },
+  {
+   "college": "Antelope Valley College",
+   "position": "vpss",
+   "title_as_printed": "Vice President Student Services",
+   "name": "Idania Padron",
+   "email": "idania.padron@avc.edu",
+   "source_url": "https://www.avc.edu/directory"
+  },
+  {
+   "college": "Antelope Valley College",
+   "position": "vrc",
+   "title_as_printed": "Director, Veterans Resource Center",
+   "name": "Jimmy Guevara",
+   "email": "jimmy.guevara@avc.edu",
+   "source_url": "https://www.avc.edu/directory"
+  }
+ ]
+}
