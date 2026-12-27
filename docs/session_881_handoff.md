@@ -41,6 +41,8 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 - **The CPL Pathways front page is live, looked at 23:15Z** (wide and phone, no errors, figures 5,499, 20,041 and 118; *Start with Sierra*, *Find pathways*, *Field Ironworkers* and *College* all work). **Found live:** First Light's daily greeting (`.cplfl-overlay`) opens over it on a first visit. The mock has none, so I decided it stays off this tab: a small pull request, next.
 
+- **The greeting stays off CPL Pathways: PR 5629 69cac4a6f, ready, low risk.** Worktree `fold`. After it merges: open the live page fresh, nothing over it.
+
 ## NEWEST STATE, 116 (Dec 27, 22:39Z by the clock)
 
 - **#5627 merged 22:37Z and round 2 is live, read back at 22:40Z:** 100 records, 322 outcomes. Both rounds: 788 records, 2,451 outcomes. **Left:** fill `LIVE_RESULT` in `kb/_program_outcomes_add.py` for rounds 1 and 2 (rides on the next round's branch).
