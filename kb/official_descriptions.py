@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""The description a common course shows: the official text whenever it carries a C-ID or a common course number (CCN).
+
+Sam, 2026-12-27: "on the course descriptions, any time there is a CID or CCN, we just go with the official text. We only need to draft
+descriptions for MIDs and standalones."
+
+The one place the rule stands. The dashboard's builder asks choose() for every row of unified_courses_details.js, which the Courses List (its
+Move table), Gather and the Commons course list read; SkyView's outline reads the same two files in the browser (olOfficial in
+prototype/ccr_universe.js). A script that drafts a description asks official() first and drafts nothing where it answers.
+
+THE OFFICIAL TEXT, word for word:
+  C-ID   kb/reference/cid_descriptors.json   the approved descriptor's description
+  CCN    kb/reference/ccn_courses.json       the template's description, Part 1 (Identical and Required), read by kb/_read_ccn_templates.py
+Not among them: kb/reference/coci_courses.json, whose `description` is the most common college catalog text under a number. The pages showed that
+text under the label "C-ID" until this rule.
+
+A row whose id carries two numbers ("CHEM 150, CHEM 160 S") shows both texts, each led by its number. A C-ID or CCN with no official text on
+file keeps the text it had and is labeled NO_OFFICIAL, never as official; the build prints those by name.
+"""
+import json
+import os
+
+REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference")
+NUMBERED = ("C-ID", "CCN-ID")   # the id_system of a row that carries an official number
+CID = "C-ID descriptor, the official text word for word"
+CCN = "Common course number (CCN) template, the official text word for word"
+EACH = "The official text of each number, word for word"
+NO_OFFICIAL = "College catalog text; no official text is on file for this number"
+
+
+def _key(number):
+    return " ".join(str(number or "").split()).upper()
+
+
+def _read(ref, name):
+    """A file that is not there holds nothing (the test seam's small folders). A file that is there and broken stops the build."""
+    path = os.path.join(ref, name)
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load(ref=REF):
+    """{number: {"d": the official text, "s": which text it is}}."""
+    cids, ccns = _read(ref, "cid_descriptors.json"), _read(ref, "ccn_courses.json")
+    table = {_key(d["descriptor"]): {"d": d["description"], "s": CID} for d in cids.get("descriptors", []) if d.get("description")}
+    table.update({_key(c["ccn"]): {"d": c["description"], "s": CCN}
+                  for c in ccns.get("courses", []) + ccns.get("templates_only", []) if c.get("description")})
+    return table
+
+
+def official(course_id, table):
+    """The official text for a course id, or None."""
+    key = _key(course_id)
+    if key in table:
+        return dict(table[key])
+    numbers = [n.strip() for n in key.split(",")]
+    if len(numbers) > 1 and all(n in table for n in numbers):
+        return {"d": "\n\n".join("%s: %s" % (n, table[n]["d"]) for n in numbers), "s": EACH}
+    return None
+
+
+def choose(course_id, id_system, table, fallback):
+    """What a course shows: the official text; else `fallback` ({"d", "s"} or None), relabeled when the course carries an official number."""
+    said = official(course_id, table)
+    if said or not fallback or id_system not in NUMBERED:
+        return said or fallback
+    return {"d": fallback["d"], "s": NO_OFFICIAL}

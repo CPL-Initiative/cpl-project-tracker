@@ -11841,8 +11841,12 @@ def export_unified_courses():
     # ---- lazy course-description detail file --------------------------------
     # Descriptions live in a SEPARATE file the tab lazy-loads only when a reviewer
     # opens the row-details modal, keeping unified_courses_data.js lean. Precedence
-    # per id: curated (kb_curation) > existing layer (minted/synthesized/C-ID) >
-    # raw CatalogDescription fallback from the per-college list.
+    # per id: the official text of a C-ID or a CCN, always (Sam, 2026-12-27;
+    # kb/official_descriptions.py) > curated (kb_curation) > existing layer
+    # (minted/synthesized) > raw CatalogDescription fallback from the per-college list.
+    from official_descriptions import (NUMBERED as _numbered, choose as _choose_desc,
+                                       load as _load_official_desc, official as _official_desc)
+    official_text = _load_official_desc(os.path.join(kdir, "reference"))
     coci_ref = (_load(os.path.join("reference", "coci_courses.json")) or {}).get("courses", {})
     base_desc = {}  # course_id -> {"d": text, "s": source}
     for mid, v in cat.items():
@@ -11860,7 +11864,8 @@ def export_unified_courses():
             base_desc[ccid] = {"d": v["description"], "s": v.get("description_source") or ""}
     for ccid, v in coci_ref.items():
         if v.get("description") and ccid not in base_desc:
-            base_desc[ccid] = {"d": v["description"], "s": v.get("id_system") or "COCI"}
+            # The most common college text under the number, never the official one (kb/_seed_coci_courses.py).
+            base_desc[ccid] = {"d": v["description"], "s": "local catalog (most common, COCI)"}
 
     # Emit details for in-browser rows AND stand-alone courses (so their modal has
     # a description too). Iterate in stable order so output key order is stable.
@@ -11872,15 +11877,15 @@ def export_unified_courses():
         if cid in details:
             return
         cd = cur_desc_of(cid)
-        if cd:
-            details[cid] = {"d": cd, "s": "curated"}
-        elif cid in base_desc:
-            details[cid] = base_desc[cid]
-        else:
+        kept = {"d": cd, "s": "curated"} if cd else base_desc.get(cid)
+        if not kept and not _official_desc(cid, official_text):
             rd = _row_rawdesc(r)
             if rd:
-                details[cid] = {"d": rd, "s": "local catalog (COCI)"}
+                kept = {"d": rd, "s": "local catalog (COCI)"}
                 _filled_raw += 1
+        said = _choose_desc(cid, r.get("id_system"), official_text, kept)
+        if said:
+            details[cid] = said
 
     for r in rows:
         _detail_for(r)
@@ -11890,10 +11895,17 @@ def export_unified_courses():
         _detail_for({"id": sid, "id_system": "M-ID"})
     out_det = os.path.join(odir, "unified_courses_details.js")
     with open(out_det, "w", encoding="utf-8") as f:
-        f.write("/* Unified Courses descriptions — id -> {d:description, s:source}. "
-                "Lazy-loaded by the row-details modal. Curated descriptions override the base. */\n"
+        f.write("/* Unified Courses descriptions — id -> {d:description, s:source}. Lazy-loaded by the row-details "
+                "modal. A C-ID or CCN shows its official text; elsewhere curated descriptions override the base. */\n"
                 "window.CPL_UC_DETAILS = " + json.dumps(details, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(f"  Unified Courses: wrote {out_det} ({len(details)} descriptions, {_filled_raw} filled from raw list)")
+    numbered = sorted({r["id"] for r in rows if r.get("id_system") in _numbered})
+    lacking = [c for c in numbered if not _official_desc(c, official_text)]
+    edited = [c for c in numbered if cur_desc_of(c) and c not in lacking]
+    print(f"  Unified Courses: the official description shows on {len(numbered) - len(lacking)} of {len(numbered)} C-ID and CCN "
+          "courses" + (f"; no official text on file for {', '.join(lacking)}" if lacking else ""))
+    if edited:
+        print(f"  Unified Courses: a saved description gives way to the official text on {', '.join(edited)}")
 
     # ---- lazy stand-alone (singleton) rows ----------------------------------
     # The ~57k single-college courses are deliberately kept OUT of the main

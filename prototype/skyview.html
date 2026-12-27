@@ -11227,12 +11227,45 @@ function olDice(a,b){
  * codes; they are the MOST shared sentences in the corpus, because
  * administration is what colleges copy from each other.
  *
- * ⚠️ C-ID AND CCN ARE NOT HANDLED, AND THE CARD SAYS SO. Sam: "when a course is
- * a CID or CCN the description should come from the template (assuming we have
- * those in our dataset)." We do not — we hold the DESIGNATION, not the
- * descriptor text. 541 of 49,896 identities carry one (484 C-ID, 57 CCN). Those
- * cards name the descriptor as the authority and say MAP does not hold it,
- * rather than presenting a consolidation as if it were the statewide text. */
+ * ⚠️ A C-ID OR CCN COURSE NEVER SHOWS A CONSOLIDATION WHERE ITS OFFICIAL TEXT
+ * IS ON FILE: olOfficial, below. */
+
+/* ── the official description of a C-ID or CCN course ──────────────────────
+ * Sam, 2026-12-27: "any time there is a CID or CCN, we just go with the official
+ * text." (First asked 2026-09-10: "the description should come from the
+ * template".) The C-ID descriptors and the CCN templates are both on file, and
+ * these are the files the course list's builder reads; the rule is
+ * kb/official_descriptions.py's, a row with two numbers included: both texts,
+ * each led by its number. Read once, when the first such outline opens. Where
+ * no official text is on file, or the file cannot be read (a page opened from
+ * disk), the card says which and shows the consolidation. */
+var OFFICIAL={
+  1:{name:"C-ID descriptor", file:"cid_descriptors.json", state:"", text:{}, wait:[],
+     rows:function(F){ return (F.descriptors||[]).map(function(r){ return [r.descriptor, r.description]; }); }},
+  2:{name:"common course numbering (CCN) template", file:"ccn_courses.json", state:"", text:{}, wait:[],
+     rows:function(F){ return (F.courses||[]).concat(F.templates_only||[]).map(function(r){ return [r.ccn, r.description]; }); }}};
+function loadOfficial(nd, cb){
+  var O=OFFICIAL[nd.s];
+  if(!O || O.state==="ok" || O.state==="blocked") return;   // an M-ID, or read already
+  O.wait.push(cb);
+  if(O.state) return;
+  O.state="loading";
+  var done=function(state){ O.state=state; O.wait.splice(0).forEach(function(f){ f(); }); };
+  if(typeof fetch!=="function"){ done("blocked"); return; }
+  fetch("../kb/reference/"+O.file).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(F){ O.rows(F).forEach(function(r){ if(r[1]) O.text[r[0]]=r[1]; }); done("ok"); },
+          function(){ done("blocked"); });
+}
+/* {name, said:[[number, text], …]} when the text is here, {name, loading} while
+ * it is read, {note} when there is none to show, and {} for an M-ID. */
+function olOfficial(nd){
+  var O=OFFICIAL[nd.s]; if(!O) return {};
+  if(!O.state || O.state==="loading") return {name:O.name, loading:true};
+  var ns=O.text[nd.i] ? [nd.i] : String(nd.i).split(",").map(function(n){ return n.trim(); });
+  if(ns.every(function(n){ return O.text[n]; })) return {name:O.name, said:ns.map(function(n){ return [n, O.text[n]]; })};
+  return {note:(O.state==="ok" ? "No official text is on file for "+esc(nd.i) : "The official "+O.name+" could not be read")+
+    ", so what follows is consolidated from the colleges."};
+}
 var OL_ABBR=/(?:\b(?:no|nos|e\.g|i\.e|u\.s|dr|mr|mrs|ms|etc|vs|approx|inc|co|st|jr|sr|ph\.d|m\.a|b\.a|a\.a|a\.s)\.)$/i;
 /* A hand-rolled scan rather than a lookbehind split: the same result, and it
  * runs wherever the rest of this file does. */
@@ -11624,10 +11657,11 @@ function openOutlineSheet(nd, isl){
   document.getElementById("u-sheet-back").addEventListener("click", closeOutlineSheet);
   s.addEventListener("keydown", function(e){ if(e.key==="Escape"){ e.stopPropagation(); closeOutlineSheet(); } });
   try{ document.getElementById("u-sheet-close").focus(); }catch(e){}
-  /* Same two late payloads the full page waits for — repaint in place, and only
+  /* The late payloads the full page waits for — repaint in place, and only
    * while this sheet is still the one on screen. */
   var still=function(){ return outlineSheetOpen() && document.getElementById("u-sheet-body")===body; };
   loadDesc(isl, function(){ if(still()){ body.innerHTML=olHtml(nd, isl); olWire(nd, isl); } });
+  loadOfficial(nd, function(){ if(still()){ body.innerHTML=olHtml(nd, isl); olWire(nd, isl); } });
   if(cplState!=="ok") loadCpl(function(){ if(still()){ body.innerHTML=olHtml(nd, isl); olWire(nd, isl); } });
   return true;
 }
@@ -11669,7 +11703,13 @@ window.__ccrOutline=function(id){
     el.innerHTML=olHtml(hit.nd, hit.isl);
     olWire(hit.nd, hit.isl);
   });
-  /* The CPL layer arrives the same way: render without it, again when it lands. */
+  /* The official text and the CPL layer arrive the same way: render without them, again when each lands. */
+  loadOfficial(hit.nd, function(){
+    if(routeKey()!=="outline" || routeArg()!==id) return;
+    var el1=document.getElementById("view"); if(!el1) return;
+    el1.innerHTML=olHtml(hit.nd, hit.isl);
+    olWire(hit.nd, hit.isl);
+  });
   if(cplState!=="ok") loadCpl(function(){
     if(routeKey()!=="outline" || routeArg()!==id) return;
     var el2=document.getElementById("view"); if(!el2) return;
@@ -11712,23 +11752,17 @@ function olHtml(nd, isl){
    * named. */
   if(lit) h+=cplNamesHtml(nd, "u-exl ol-exl");
 
-  /* Sam's sentence, verbatim, above everything it governs. */
+  /* Sam's sentence, verbatim, above everything it governs — and a C-ID or CCN
+   * course's description is the one thing under it that MAP did not generate. */
+  var off=olOfficial(nd);
   h+='<p class="ol-gen"><strong>MAP-Generated</strong> — for faculty consideration '+
      'and revision before use. This outline is assembled from what the colleges '+
-     'already publish. Nothing on this page is written back.</p>';
+     'already publish.'+(off.said?' Its description is the official text.':'')+
+     ' Nothing on this page is written back.</p>';
 
   /* ── layer 1: description ─────────────────────────────────────────────── */
-  var con=descs.length?olConsensus(descs):null, dbody, dcap=8;
-  /* Sam, 2026-09-10: "when a course is a CID or CCN the description should come
-   * from the template (assuming we have those in our dataset)." We do not. Say
-   * that on the card rather than letting a consolidation stand where a
-   * statewide descriptor is the authority. */
-  var tmpl=(nd.s===1||nd.s===2)
-    ? '<p class="ol-note">This identity carries a <strong>'+esc((SYS[nd.s]||[])[2]||"")+
-      '</strong> designation, and its statewide descriptor is the authority for the description. '+
-      'MAP holds the designation, not the descriptor text, so what follows is still consolidated '+
-      'from the colleges — read it as a draft until the descriptor is loaded.</p>'
-    : '';
+  var con=!off.name&&descs.length?olConsensus(descs):null, dbody, dcap=8;
+  var tmpl=off.note?'<p class="ol-note">'+off.note+'</p>':'';
   var alsoHtml=function(list, head){
     if(!list.length) return "";
     return '<p class="ol-also"><b>'+head+'</b></p><ul class="ol-also-l">'+
@@ -11737,8 +11771,11 @@ function olHtml(nd, isl){
       }).join("")+'</ul>'+
       (list.length>dcap?'<p class="sub">Showing '+dcap+' of '+num(list.length)+'.</p>':"");
   };
-  if(loading) dbody='<p class="empty">Loading the catalog descriptions for '+esc(isl.d)+'…</p>';
-  else if(!descs.length) dbody='<p class="empty">None of the '+num(total)+' college course'+
+  if(off.said) dbody=off.said.map(function(p){
+    return '<blockquote class="ol-desc">'+(off.said.length>1?'<b>'+esc(p[0])+'</b> ':'')+esc(p[1])+'</blockquote>'; }).join("");
+  else if(off.loading) dbody='<p class="empty">Reading the official text…</p>';
+  else if(loading) dbody='<p class="empty">Loading the catalog descriptions for '+esc(isl.d)+'…</p>';
+  else if(!descs.length) dbody=tmpl+'<p class="empty">None of the '+num(total)+' college course'+
     (total===1?"":"s")+' under this identity carries a catalog description, so there is nothing to draw a description from.'+
     (descs.stubs
       ? ' '+num(descs.stubs)+' publish'+(descs.stubs===1?"es":"")+' a placeholder instead — the March 2012 migration '+
@@ -11775,7 +11812,11 @@ function olHtml(nd, isl){
     ' under this identity fill the description field with the catalog’s administration — advisories, '+
     'prerequisites, hour counts — and nothing that describes the course. Each is in the member list below, '+
     'as the college published it.</p>';
-  h+=olLayer("desc","Description",
+  if(off.name) h+=olLayer("desc","Description",
+    (off.said&&off.said.length>1?'This course carries '+off.said.length+' numbers. Each description':'The description')+
+    ' is the official '+off.name+'’s, word for word, as discipline faculty wrote it. Nothing here is consolidated or reworded.',
+    dbody, {empty:!off.said, tag:off.said?"official":"", tagClass:"cid"});
+  else h+=olLayer("desc","Description",
     (descs.length
       ? 'MAP-Generated: the colleges’ own sentences, consolidated and de-duplicated. No sentence here was written '+
         'or reworded by MAP, and no college is named — a quoted description would put one college’s wording forward '+

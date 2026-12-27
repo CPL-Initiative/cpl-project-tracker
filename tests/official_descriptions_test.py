@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""A course with a C-ID or a common course number (CCN) shows the official description, word for word (Sam, 2026-12-27).
+
+"on the course descriptions, any time there is a CID or CCN, we just go with the official text. We only need to draft descriptions for MIDs
+and standalones."
+
+THE FAILURE MODE. The builder of unified_courses_details.js filled a C-ID it had no text for from kb/reference/coci_courses.json, whose
+`description` is the most common COLLEGE text under the number, and labeled it "C-ID". So 360 courses showed one college's catalog text as if
+it were the descriptor (CHEM 101, ENGL 100, HOSP 130), and the CCN courses had no official text on file at all.
+
+A. The two official files hold text, and a CCN's says which template it came from.
+B. kb/official_descriptions.py: the official text wins over a saved, minted or college text; two numbers show two texts; a number with no
+   official text keeps what it had under a label that says so; an M-ID is never touched.
+C. kb/_read_ccn_templates.py: a page's header or footer never lands inside a description, Part 2 (the college's own) is never read, and a
+   doubtful template is refused.
+D. The builder, run on a small folder through its UC_KB_DIR / UC_OUT_DIR seam: the file the pages read holds the official text.
+
+Run from the repo root:  python3 tests/official_descriptions_test.py
+"""
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import _read_ccn_templates as templates  # noqa: E402
+import official_descriptions as od  # noqa: E402
+
+fails = []
+
+
+def check(label, got, want=True):
+    ok = got == want
+    print(("  ok   " if ok else "  FAIL ") + label + ("" if ok else "\n         got  %r\n         want %r" % (got, want)))
+    if not ok:
+        fails.append(label)
+
+
+def raises(kind, f, *a):
+    try:
+        f(*a)
+    except kind as e:
+        return str(e) or True
+    return False
+
+
+# ---------------------------------------------------------------------------------------------------------------
+print("A. the official files")
+with open(os.path.join(od.REF, "cid_descriptors.json"), encoding="utf-8") as fh:
+    cids = json.load(fh)["descriptors"]
+with open(os.path.join(od.REF, "ccn_courses.json"), encoding="utf-8") as fh:
+    registry = json.load(fh)
+ccns = registry["courses"] + registry["templates_only"]
+table = od.load()
+check("every C-ID descriptor on file has a description", [d["descriptor"] for d in cids if not (d.get("description") or "").strip()], [])
+without = [c["ccn"] for c in registry["courses"] if not c.get("description")]
+print("       C-IDs %d, CCNs %d; CCNs with no template text on file: %s" % (len(cids), len(ccns), ", ".join(without) or "none"))
+check("a refresh of the CCN list from COCI kept the template text (python3 kb/_read_ccn_templates.py DIR --fetch reads it again)",
+      len(without) * 10 <= len(registry["courses"]))
+check("a CCN's text names the Chancellor's Office PDF it was read from",
+      [c["ccn"] for c in ccns if c.get("description") and not (c["template"]["url"].startswith("https://www.cccco.edu/")
+                                                               and len(c["template"]["sha256"]) == 64)], [])
+check("no page header, footer or form wording is inside a CCN's text",
+      [c["ccn"] for c in ccns if templates.LEFT_OVER.search(c.get("description") or "")], [])
+check("the text a C-ID or CCN course shows is its file's, letter for letter",
+      [d["descriptor"] for d in cids if od.official(d["descriptor"], table)["d"] != d["description"]]
+      + [c["ccn"] for c in ccns if c.get("description") and od.official(c["ccn"], table)["d"] != c["description"]], [])
+
+# ---------------------------------------------------------------------------------------------------------------
+print("B. the rule")
+T = {"AAA 100": {"d": "Official A.", "s": od.CID}, "BBB 200 S": {"d": "Official B.", "s": od.CID}, "CCC C1000": {"d": "Official C.", "s": od.CCN}}
+college = {"d": "One college's words.", "s": "local catalog (most common, COCI)"}
+check("the official text wins over what the course had", od.choose("AAA 100", "C-ID", T, college), {"d": "Official A.", "s": od.CID})
+check("a CCN's does too, saying it is the CCN template's", od.choose("CCC C1000", "CCN-ID", T, college), {"d": "Official C.", "s": od.CCN})
+check("a course with two numbers shows both texts, each led by its number", od.choose("AAA 100, BBB 200 S", "C-ID", T, college),
+      {"d": "AAA 100: Official A.\n\nBBB 200 S: Official B.", "s": od.EACH})
+check("two numbers with one official text missing claim nothing", od.official("AAA 100, ZZZ 900", T), None)
+check("a number with no official text keeps the text it had, labeled as a college's", od.choose("ZZZ 900", "C-ID", T, college),
+      {"d": "One college's words.", "s": od.NO_OFFICIAL})
+check("that label never calls the text official", "no official text is on file" in od.NO_OFFICIAL)
+check("a number with no text of any kind shows none", od.choose("ZZZ 900", "CCN-ID", T, None), None)
+check("an M-ID's text and label are never touched", od.choose("AAA M1000", "M-ID", T, college) is college)
+check("the caller's table is not handed out to be changed", od.official("AAA 100", T) is T["AAA 100"], False)
+with tempfile.TemporaryDirectory() as td:
+    check("a folder without the files holds nothing", od.load(td), {})
+    with open(os.path.join(td, "cid_descriptors.json"), "w", encoding="utf-8") as fh:
+        fh.write("{ not json")
+    check("a broken file stops the build, never read as no official text", bool(raises(ValueError, od.load, td)))
+
+# ---------------------------------------------------------------------------------------------------------------
+print("C. the template reader")
+PDF = """Phase IIA CCN Template | 1
+Date: 6-16-2025
+Subject Code: AAA
+Proposed Course Number (Identical): C1000
+
+Catalog/Course Description:
+
+  Part 1: (Identical and Required)
+  This course covers the first idea, and carries it
+CCN Phase 1 Template
+Developed by CCN Workgroup,
+Based on CCN Task Force
+Recommendations
+Updated: 11-20-2205
+\f                    2
+  over to the next page.
+
+  Part 2: (Optional) The college adds its own words here.
+  One college's words.
+"""
+check("a description that crosses a page reads as one, without the page's header and footer", templates.part_one(PDF),
+      "This course covers the first idea, and carries it over to the next page.")
+check("furniture the reader does not know is refused, never kept",
+      "furniture" in str(raises(ValueError, templates.part_one, PDF.replace("CCN Phase 1 Template", "CCN Phase 1 Template, draft"))))
+check("a text cut short is refused", "full stop" in str(raises(ValueError, templates.part_one, PDF.replace("next page.", "next page"))))
+check("a template with no Part 1 is refused, never read from Part 2",
+      "Part 1" in str(raises(ValueError, templates.part_one, PDF.replace("Part 1: (Identical and Required)", "Description"))))
+check("the page's links give each number its PDF, honors and support letters kept",
+      templates.templates('<a href="/a.pdf?la=en&amp;hash=1">Phase I CCN Template <b>Intro to A</b> AAA C1000H (PDF)</a>'
+                          '<a href="/b.pdf">Phase IIB CCN Template Lab B BBB C1001LH (PDF)</a><a href="/c.pdf">AAA C1000 guidance</a>'),
+      {"AAA C1000H": "/a.pdf?la=en&hash=1", "BBB C1001LH": "/b.pdf"})
+
+# ---------------------------------------------------------------------------------------------------------------
+print("D. the builder")
+spec = importlib.util.spec_from_file_location("gen", os.path.join(ROOT, "excel_to_dashboard.py"))
+gen = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gen)
+
+
+def course(cid, system, **more):
+    return dict({"common_title": "Course " + cid, "id_system": system, "subject": cid.split()[0], "typical_units": 3}, **more)
+
+
+FILES = {
+    "common_courses.json": {
+        "AAA 100": course("AAA 100", "C-ID", description="A stale copy of the descriptor.", description_source="C-ID"),
+        "AAA 110": course("AAA 110", "C-ID"),
+        "AAA 100, BBB 200 S": course("AAA 100, BBB 200 S", "C-ID"),
+        "ZZZ 900": course("ZZZ 900", "C-ID"),
+        "ZZZ 910": course("ZZZ 910", "C-ID")},
+    "coci_minted_courses.json": {"courses": {"AAA M1000": {
+        "common_title": "A common course", "subject": "AAA", "description": "An M-ID's drafted words.", "description_source": "synthesized"}}},
+    "coci_minted_singletons.json": {"courses": {"AAA M2000": {"common_title": "A stand-alone course", "subject": "AAA"}}},
+    # A saved description stands on a stand-alone course. On a C-ID it gives way too, and the build says so.
+    "coci_curation.json": {"curations": {"AAA 110": {"description": "A saved description."}, "AAA M2000": {"description": "A person's words."}}},
+    os.path.join("reference", "cid_descriptors.json"): {"descriptors": [
+        {"descriptor": n, "title": "Course " + n, "description": "The official words of %s." % n} for n in ("AAA 100", "AAA 110", "BBB 200 S")]},
+    os.path.join("reference", "ccn_courses.json"): {"courses": [
+        {"ccn": "CCC C1000", "subject": "CCC", "title": "Course C", "description": "The official words of CCC C1000."}], "templates_only": []},
+    # The most common college text under each number: what these courses showed, labeled "C-ID", before the rule.
+    os.path.join("reference", "coci_courses.json"): {"courses": {n: {"description": "One college's words for %s." % n, "description_source": "C-ID"}
+                                                                 for n in ("AAA 100", "AAA 110", "ZZZ 900", "CCC C1000")}}}
+with tempfile.TemporaryDirectory() as td:
+    kdir, odir = os.path.join(td, "kb"), os.path.join(td, "out")
+    os.makedirs(os.path.join(kdir, "reference"))
+    os.makedirs(odir)
+    for name, body in FILES.items():
+        with open(os.path.join(kdir, name), "w", encoding="utf-8") as fh:
+            json.dump(body, fh)
+    was = {k: os.environ.get(k) for k in ("UC_KB_DIR", "UC_OUT_DIR")}
+    os.environ.update(UC_KB_DIR=kdir, UC_OUT_DIR=odir)
+    said = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(said):
+            gen.export_unified_courses()
+    finally:
+        for k, v in was.items():
+            os.environ.pop(k) if v is None else os.environ.update({k: v})
+    with open(os.path.join(odir, "unified_courses_details.js"), encoding="utf-8") as fh:
+        text = fh.read()
+shown = json.loads(text[text.index("window.CPL_UC_DETAILS = ") + len("window.CPL_UC_DETAILS = "):].rstrip().rstrip(";"))
+check("a C-ID course shows the descriptor's words, not its stale copy or a college's", shown.get("AAA 100"),
+      {"d": "The official words of AAA 100.", "s": od.CID})
+check("a saved description gives way to the official text", shown.get("AAA 110"), {"d": "The official words of AAA 110.", "s": od.CID})
+check("a course with two C-IDs shows both", shown.get("AAA 100, BBB 200 S"),
+      {"d": "AAA 100: The official words of AAA 100.\n\nBBB 200 S: The official words of BBB 200 S.", "s": od.EACH})
+check("a CCN course shows its template's words", shown.get("CCC C1000"), {"d": "The official words of CCC C1000.", "s": od.CCN})
+check("a C-ID with no official text on file keeps today's text and says whose it is", shown.get("ZZZ 900"),
+      {"d": "One college's words for ZZZ 900.", "s": od.NO_OFFICIAL})
+check("a C-ID with no text at all shows none", "ZZZ 910" in shown, False)
+check("an M-ID keeps its drafted description", shown.get("AAA M1000"), {"d": "An M-ID's drafted words.", "s": "synthesized"})
+check("a stand-alone course keeps its saved description", shown.get("AAA M2000"), {"d": "A person's words.", "s": "curated"})
+log = said.getvalue()
+check("the build counts them and names each with no official text",
+      "the official description shows on 4 of 6 C-ID and CCN courses; no official text on file for ZZZ 900, ZZZ 910" in log)
+check("the build names each saved description set aside", "a saved description gives way to the official text on AAA 110" in log)
+
+print("\n%s" % ("FAILED: " + "; ".join(fails) if fails else "all checks passed"))
+sys.exit(1 if fails else 0)
