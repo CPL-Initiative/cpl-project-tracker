@@ -5605,13 +5605,15 @@
       if (!F) return;
       var L = listMem.L, q = L.found ? L.q : "", it = shownIdent !== "none" ? shownItem : null, trail = [["CPL Pathways", function () { goTo({ view: "front" }); }]];
       function add(words, to) { trail.push([words, function () { to.keep = true; goTo(to); }]); }
-      if (listMem.college === "") add(q ? sentence(q) : "Every program", { words: q, f: q ? "" : L.f, lens: L.lens });
+      if (listMem.college === "") add(q ? sentence(q) : everyOne(), { words: q, f: q ? "" : L.f, lens: L.lens });
       if (pickedCollege) add(pickedCollege, { college: pickedCollege });
       if (q && listMem.college && !it) add(sentence(q), {});
       if (it && it.prog) add(it.prog.title || it.prog.program || "This pathway", {});
       F.set({ shape: title ? "flat" : "slim", trail: trail, title: title || "", lead: lead || "", views: false, ask: true });
       sierraBeside();
     }
+    // The whole list on screen, by the name the trail gives it.
+    function everyOne() { return { creds: "Every credential", colleges: "Every college" }[listMem.L.lens] || "Every program"; }
     function idxsFor(college) {
       var k = choiceKey(college), out = [];
       items.forEach(function (it, j) { if (it.prog && it.prog.college && choiceKey(it.prog.college) === k) out.push(j); });
@@ -5744,7 +5746,6 @@
           "credit for prior learning here or at another college, and every credential it awards credit for or could add. " +
           "Each figure opens what it counts; a program opens its pathway."));
       if (!found) {
-        header();
         if (state) heroInto(head);
         host.appendChild(head);
       }
@@ -5854,7 +5855,7 @@
         var rs = searched(), here = rs.filter(function (r) { return r.h > 0; }).length, seen = {}, at = college ? " at " + college : "";
         rs.forEach(function (r) { seen[r.col] = true; });
         var n = Object.keys(seen).length, cs = L.lens === "creds" ? matching(credRows()).length : 0, none = !rs.length && !!typed();
-        header(typed() ? sentence(typed()) : "Every program", reading ? readingLine
+        header(typed() ? sentence(typed()) : everyOne(), reading ? readingLine
           : L.lens === "creds" ? (none ? "No program" + at + " is named \u201c" + typed() + "\u201d. " : "") + statNum(cs) + (cs === 1 ? " credential" : " credentials") + (none ? (cs === 1 ? " is" : " are") + ", " : college ? at + ", " : ". ") +
             (college ? "earning credit now or ready to add." : (none ? "and colleges" : "Colleges") + " award credit for " + (cs === 1 ? "it." : "each."))
           : !rs.length ? "" : statNum(rs.length) + (rs.length === 1 ? " program" : " programs") + (college ? at : " at " + statNum(n) + (n === 1 ? " college" : " colleges")) + "." +
@@ -5952,7 +5953,7 @@
       }
       function paintList() {
         clearNode(listHost);
-        if (found) { settle(); paintFound(); }
+        if (found) { settle(); paintFound(); } else header();
         paintLens();
         paintRecs(recsHost, college, credSet(college));
         if (L.lens === "creds") { if (!state) getBar.host = listBarHost; paintCreds(); paintCards(); return; }

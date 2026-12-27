@@ -51,6 +51,12 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("(a) a figure with nothing behind it is no button", [COUNTS, ALL, "colleges"].every((l) => p.figure(l).tagName !== "BUTTON"));
   check("(a) no pathway is named without the programs behind it, except the one a person drew", [...p.root.querySelectorAll(".cplpf-three")][0].querySelectorAll("li").length <= 1);
   p.w.close();
+  p = await V.open({ hold: true, down: true });
+  const looks = () => [COUNTS, ALL, "colleges"].map((l) => txt(p.figure(l)) + " " + p.figure(l).className).join();
+  check("(a) a read that fails later still says Reading first", looks() === "Reading cplpf-wait,Reading cplpf-wait,Reading cplpf-wait", looks());
+  await p.land();
+  check("⭐ (a) and then TBA stands in the figure's own size, not the waiting word's", looks() === "TBA cplpf-fig,TBA cplpf-fig,TBA cplpf-fig", looks());
+  p.w.close();
   p = await V.open({ table: true });
   check("⭐ (a) with no published list the programs stand at once, and a counted figure says Reading until its counts land", txt(p.figure(ALL)) === "12" && txt(p.figure(COUNTS)) === "Reading", [txt(p.figure(ALL)), txt(p.figure(COUNTS))]);
   await p.land();
@@ -62,11 +68,17 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   // ── (b) a figure opens what it counts ──
   p = await V.open();
+  const trail = () => [...p.root.querySelectorAll(".cplpf-trail li")].map(txt).join(", ");
   for (const [label, at, n] of [[COUNTS, "#cpl-pathways/programs/here", above0(5)], [ALL, "#cpl-pathways/programs", V.ROWS.length], ["colleges", "#cpl-pathways/colleges", V.COLLEGES.length]]) {
     p.figure(label).click(); await p.settle();
     check("⭐ (b) " + label + ": its own address, and as many rows as the figure says", p.at() === at && p.rows().length === n, [p.at(), p.rows().length, n]);
+    check("(b) and the trail names that list", trail() === (label === "colleges" ? "CPL Pathways, Every college" : "CPL Pathways, Every program"), trail());
     await p.back();
   }
+  p.figure(ALL).click(); await p.settle();
+  await p.press(/^Credentials \(/);
+  check("⭐ (b) and still names it when another list is opened from there", trail() === "CPL Pathways, Every credential" && p.at() === "#cpl-pathways/credentials", [trail(), p.at()]);
+  await p.press("CPL Pathways");
   await p.press("College");
   check("(b) as a college, the programs it could add to come first", txt(p.figure(ADOPT)) === String(above0(6)) && [...p.root.querySelectorAll(".cplpf-three")][1].firstChild.contains(p.figure(ADOPT)));
   p.figure(ADOPT).click(); await p.settle();

@@ -56,7 +56,7 @@ const STORIES = read("library/my-cpl-story/index.html");
 const tick = (ms) => new Promise((r) => setTimeout(r, ms || 0));
 const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
 
-/* opts: hash; hold, the list of programs waits for land(); down, no read of it comes; table, no published list, so the
+/* opts: hash; hold, the list of programs waits for land(); down, no read of it comes (with hold, not until land()); table, no published list, so the
    table is read and its counts wait for land() ("uncounted": they never come); stories false, the story file does not
    come; still, a reader who asks for less motion; reviewer, a signed-in one; loader, the files the dashboard loads arrive
    through its loader, and "none" when the two views' files never do. */
@@ -78,7 +78,7 @@ async function open(opts) {
   const say = (body, ok) => Promise.resolve({ ok: ok !== false, status: ok === false ? 500 : 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))), text: () => Promise.resolve(String(body)) });
   w.fetch = (url, o) => {
     url = String(url); asked.push({ url, body: o && o.body || "", method: o && o.method || "GET" });
-    if (/pathways_index\.json/.test(url)) return opts.down || opts.table ? say(null, false) : opts.hold ? held.then(() => say(LIST)) : say(LIST);
+    if (/pathways_index\.json/.test(url)) return opts.down && opts.hold ? held.then(() => say(null, false)) : opts.down || opts.table ? say(null, false) : opts.hold ? held.then(() => say(LIST)) : say(LIST);
     if (/program_requirement_records\?select=college,control_number,program_title/.test(url) && opts.table) return say(TABLE.map((r) => Object.assign({}, r, { counts: undefined })));
     if (/program_requirement_records\?select=college,control_number,counts/.test(url) && opts.table) return opts.table === "uncounted" ? say(null, false) : held.then(() => say(TABLE));
     if (/program_requirement_records\?/.test(url)) return opts.down ? say(null, false) : say([]);

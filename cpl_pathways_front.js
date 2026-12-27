@@ -33,6 +33,7 @@
     IN + " .cplpf-by .cplpf-peak { font-size:1.35em; color:var(--seal-blue-text); }",
     IN + " .cplpf-doors .cplpf-big { margin:12px 0; }",
     IN + " .cplpf-doors .cplpf-quiet { margin-bottom:14px; }",
+    IN + " .cplpf-three + .cplpf-quiet { margin-top:14px; }",
     IN + " .cplpf-try { display:flex; flex-wrap:wrap; gap:4px 16px; margin:14px 0 0; }",
     "@container cplpf (max-width:760px) { " + IN + " .cplpf-doors { grid-template-columns:minmax(0, 1fr); } }",
     "@media (max-width:900px) { " + IN + " .cplpf-doors .cplpf-go { align-self:stretch; } }"
@@ -304,15 +305,14 @@
       V.figList.appendChild(g.li);
     }
     g.open = open; g.p.textContent = label;
-    var known = typeof value === "number", text = known ? num(value) : value;
-    if (!g.n || g.known !== known) {
+    var known = typeof value === "number", cls = known ? "cplpf-word cplpf-fig" : value === "TBA" ? "cplpf-fig" : "cplpf-wait";
+    if (!g.n || g.n.className !== cls) {
       if (g.n) g.li.removeChild(g.n);
       g.n = known ? F.word("", function () { g.open(); }) : F.el("span");
-      g.n.className = known ? "cplpf-word cplpf-fig" : value === "TBA" ? "cplpf-fig" : "cplpf-wait";
+      g.n.className = cls;
       g.li.insertBefore(g.n, g.p);
-      g.known = known;
     }
-    g.n.textContent = text;
+    g.n.textContent = known ? num(value) : value;
   }
   function paintFigures(ctx, f, view) {
     var read = ctx.reading ? "Reading" : ctx.failed ? "TBA" : null;
