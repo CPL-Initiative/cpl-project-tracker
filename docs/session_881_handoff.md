@@ -29,6 +29,8 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+- **CPL Pathways front page: PR 5628 c79cb2c74 files=16 opened as a draft, 22:27Z.** Mark it ready when its fast tests are green; the picture went to Sam at 22:25Z.
+
 ## NEWEST STATE, 115 (Dec 27, 22:25Z by the clock)
 
 - **Round 1 is live and read back at 22:24Z:** 688 records, 2,129 outcomes, as declared. **Round 2:** PR 5627 ee323707a295dd0df879b85d461f148969e528f8 (100 records, marker only, worktree `plo`). COBIx reviews it by path; post the Ready line when `test` is green. After it: read back, fill `LIVE_RESULT` for both rounds.
