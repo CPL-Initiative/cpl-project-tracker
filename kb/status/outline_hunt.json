@@ -8,53 +8,21 @@
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
-  "listed": 39,
-  "mids": 35,
-  "candidate_mids": 35,
+  "listed": 37,
+  "mids": 33,
+  "candidate_mids": 33,
   "skipped": {
    "not an M-ID": 562,
    "not CTE": 40419,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5972,
-   "already comparable": 1120
+   "already comparable": 1122
   }
  },
  "courses": [
   {
    "rank": 1,
-   "college": "Napa Valley College",
-   "college_read": true,
-   "code": "CFS 292",
-   "course_title": "CA Preschool Foundations & Frameworks: Health",
-   "units": 1,
-   "mid": "CDEV M1076",
-   "mid_title": "CA Preschool Foundations & Frameworks: Health",
-   "discipline": "Child Development/Early Childhood Education",
-   "districts": 6,
-   "members": 19,
-   "districts_with_text": 1,
-   "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 2,
-   "college": "Napa Valley College",
-   "college_read": true,
-   "code": "CFS 296",
-   "course_title": "CA Preschool Foundations & Frameworks: Science",
-   "units": 1,
-   "mid": "CDEV M1080",
-   "mid_title": "CA Preschool Foundations & Frameworks: Science",
-   "discipline": "Child Development/Early Childhood Education",
-   "districts": 6,
-   "members": 13,
-   "districts_with_text": 1,
-   "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 3,
    "college": "Grossmont College",
    "college_read": true,
    "code": "AOJ 249A",
@@ -70,7 +38,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 4,
+   "rank": 2,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 357",
@@ -86,7 +54,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 5,
+   "rank": 3,
    "college": "Santa Rosa Junior College",
    "college_read": true,
    "code": "AJ 363",
@@ -102,7 +70,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 6,
+   "rank": 4,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "EMT 5005",
@@ -118,7 +86,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 7,
+   "rank": 5,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1562",
@@ -134,7 +102,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 8,
+   "rank": 6,
    "college": "Cerro Coso Community College",
    "college_read": true,
    "code": "FFT C054",
@@ -150,7 +118,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 9,
+   "rank": 7,
    "college": "Foothill College",
    "college_read": true,
    "code": "C S 030A",
@@ -166,7 +134,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 10,
+   "rank": 8,
    "college": "Cerritos College",
    "college_read": true,
    "code": "PTA 245",
@@ -182,7 +150,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 11,
+   "rank": 9,
    "college": "Rio Hondo College",
    "college_read": true,
    "code": "RDIO 104",
@@ -198,7 +166,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 12,
+   "rank": 10,
    "college": "College of Marin",
    "college_read": true,
    "code": "BOS 114",
@@ -214,9 +182,9 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 13,
+   "rank": 11,
    "college": "Moorpark College",
-   "college_read": false,
+   "college_read": true,
    "code": "CD M25",
    "course_title": "Administration in ECE II: Personnel and Leadership",
    "units": 3,
@@ -230,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 12,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "CNST 130B",
@@ -246,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 13,
    "college": "Lassen College",
    "college_read": true,
    "code": "AJ 65",
@@ -262,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
+   "rank": 14,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 159",
@@ -278,7 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 17,
+   "rank": 15,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 155S",
@@ -294,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 18,
+   "rank": 16,
    "college": "Cerritos College",
    "college_read": true,
    "code": "DA 86",
@@ -310,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 19,
+   "rank": 17,
    "college": "Chabot College",
    "college_read": true,
    "code": "DHYG 40",
@@ -326,7 +294,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
+   "rank": 18,
    "college": "El Camino College",
    "college_read": true,
    "code": "ETEC 18",
@@ -342,7 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 19,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 160",
@@ -358,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 22,
+   "rank": 20,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 31",
@@ -374,7 +342,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 23,
+   "rank": 21,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 332",
@@ -390,7 +358,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 24,
+   "rank": 22,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1510",
@@ -406,7 +374,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 25,
+   "rank": 23,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 205",
@@ -422,7 +390,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 26,
+   "rank": 24,
    "college": "El Camino College",
    "college_read": true,
    "code": "CIS 136",
@@ -438,7 +406,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 27,
+   "rank": 25,
    "college": "Las Positas College",
    "college_read": true,
    "code": "CIS 82B",
@@ -454,7 +422,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 28,
+   "rank": 26,
    "college": "San Joaquin Delta College",
    "college_read": true,
    "code": "BUS 83J",
@@ -470,7 +438,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 29,
+   "rank": 27,
    "college": "Clovis Community College",
    "college_read": true,
    "code": "ART 42B",
@@ -486,7 +454,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 30,
+   "rank": 28,
    "college": "Lake Tahoe Community College",
    "college_read": true,
    "code": "ART 135B",
@@ -502,7 +470,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 31,
+   "rank": 29,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -518,7 +486,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 32,
+   "rank": 30,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 205",
@@ -534,7 +502,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 33,
+   "rank": 31,
    "college": "Hartnell College",
    "college_read": true,
    "code": "JFS 700",
@@ -550,7 +518,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 34,
+   "rank": 32,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -566,7 +534,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 35,
+   "rank": 33,
    "college": "Riverside City College",
    "college_read": true,
    "code": "AUT 53A",
@@ -582,7 +550,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 36,
+   "rank": 34,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 9954",
@@ -598,7 +566,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 37,
+   "rank": 35,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 135",
@@ -614,7 +582,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 38,
+   "rank": 36,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1102",
@@ -630,7 +598,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 39,
+   "rank": 37,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "FIRE 9007",
