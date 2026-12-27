@@ -127,7 +127,12 @@ block("(2c)", function () {
     /class="skip-link"/.test(PAGE) && /<label for="lib-q">/.test(PAGE) && /prefers-reduced-motion/.test(PAGE) && /:root\[data-theme="dark"\]/.test(PAGE));
   check("(2c) a single column below 560px and no fixed widths", /max-width: 560px\) \{ \.grid \{ grid-template-columns: 1fr/.test(PAGE));
   // 25px, one past the floor (S641): a control at exactly 24px reads 23.9 at a 90% or 133% browser zoom.
-  check("(2c) controls are underlined words, at least 25px", /\.word \{[^}]*min-height: 25px; min-width: 25px;[^}]*text-decoration: underline/.test(PAGE));
+  // Blue says clickable (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable").
+  check("(2c) controls are blue words, at least 25px, with no line at rest", /\.word \{[^}]*min-height: 25px; min-width: 25px;[^}]*color: var\(--link\); text-decoration: none/.test(PAGE));
+  check("(2c) a link rests with no line too, and the line returns under the pointer and at keyboard focus", /\na \{ color: var\(--link\); text-decoration: none;/.test(PAGE) &&
+    /a:hover, a:focus-visible, \.word:hover, \.word:focus-visible \{ text-decoration: underline; \}/.test(PAGE) && /\.piece:hover :is\(h2 a, \.go\)[^{]*\{ text-decoration: underline;/.test(PAGE));
+  check("(2c) the chosen theme and an open Links menu keep their line, as the mark of a state", /\.cplh-theme button\[aria-pressed="true"\] \{[^}]*text-decoration: underline;/.test(PAGE) &&
+    /\.cplh-links \.word\[aria-expanded="true"\] \{[^}]*text-decoration: underline;/.test(PAGE));
   check("(2c) the page is in the a11y sweep, light and dark", /"public-library":\s*\{\s*file: "library\/index\.html"/.test(A11Y) && /"public-library-dark"/.test(A11Y));
 });
 
