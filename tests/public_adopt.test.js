@@ -107,7 +107,7 @@ function load(query, opts) {
     if (/credential_priority_counts/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve(opts.asks === undefined ? [] : opts.asks) });
     if (/credential_priority_request/.test(url)) {
       posts.push({ headers: init.headers, body: JSON.parse(init.body) });
-      if (opts.askFail) return Promise.resolve({ ok: false, status: 500, json: () => Promise.reject(new Error("500")) });
+      if (opts.askFail) return Promise.resolve({ ok: false, status: opts.askFail === true ? 500 : opts.askFail, json: () => Promise.reject(new Error("no")) });
       return Promise.resolve({ ok: true, json: () => Promise.resolve(opts.askReply === undefined ? 3 : opts.askReply) });
     }
     if (/adopt_ai/.test(url)) {
@@ -316,7 +316,7 @@ function pick(d, id, key, on) {
   check("the page remembers no filter", one.writes.every((k) => k === "cpl_theme" || k === "cpl_catalog_panel_w"));
 
   // A failed post says so and leaves the form; the counts read paints beside the credential.
-  const nay = await load("", { askFail: true, asks: [{ credential: "certified welder (cw)", n: 4 }, { credential: "comptia security+", n: 3 }, { credential: "AWS Certified Cloud Practitioner", n: 2 }] });
+  const opts4 = { askFail: true, asks: [{ credential: "certified welder (cw)", n: 4 }, { credential: "comptia security+", n: 3 }, { credential: "AWS Certified Cloud Practitioner", n: 2 }] }, nay = await load("", opts4);
   d = nay.d;
   await tick(40);
   d.querySelector("#ad-review [data-review]").click();
@@ -326,7 +326,15 @@ function pick(d, id, key, on) {
     && /4 people have asked/.test(d.getElementById("pn-req").textContent) && nay.w.CPL_ADOPT.asked({ t: "AWS Certified Cloud Practitioner" }) === 2);
   bf.dispatchEvent(new d.defaultView.Event("submit", { bubbles: true, cancelable: true }));
   await tick(40);
-  check("a failed post says so and keeps the form", /could not be sent/.test(d.getElementById("pn-ask-msg").textContent) && !bf.hidden && !bf.querySelector("button[type=submit]").disabled);
+  const said500 = d.getElementById("pn-ask-msg").textContent;
+  opts4.askFail = 429;
+  bf.dispatchEvent(new d.defaultView.Event("submit", { bubbles: true, cancelable: true }));
+  await tick(40);
+  check("a full day says to send it tomorrow, and the form stays", /full\. Send it again tomorrow, or ask through your college above\.$/.test(d.getElementById("pn-ask-msg").textContent) && !bf.hidden, d.getElementById("pn-ask-msg").textContent);
+  opts4.askFail = true;
+  bf.dispatchEvent(new d.defaultView.Event("submit", { bubbles: true, cancelable: true }));
+  await tick(40);
+  check("a failed post says so and keeps the form", /could not be sent/.test(said500) && /could not be sent/.test(d.getElementById("pn-ask-msg").textContent) && !bf.hidden && !bf.querySelector("button[type=submit]").disabled);
   d.querySelector('[data-view="table"]').click();
   check("the List says how many asked, beside the credential", Array.from(d.querySelectorAll("#ad-tbl td .askn")).some((x) => x.textContent === "3 asked"));
 

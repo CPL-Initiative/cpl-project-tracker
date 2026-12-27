@@ -39,6 +39,8 @@
   // shows until a reviewer verifies it, and the one read returns verified rows only
   // (kb/migrations/2026-11-06_credential_submissions.sql).
   var ADD_URL = SUPABASE_URL + "/rest/v1/rpc/credential_submission_add";
+  // A form that has taken its limit for the day answers 429 (rows_in_a_day in the database).
+  function dayFull(e) { return !!e && e.message === "429"; }
   var VERIFIED_URL = SUPABASE_URL + "/rest/v1/rpc/credential_submissions_verified";
   var KINDS = [["license", "A license"], ["certification", "A certification"], ["badge", "A badge"]];
   var ASK = "Ask us to prioritize this credential";
@@ -851,9 +853,9 @@
         var h = $("pn-req"); if (h) h.innerHTML = ASK + ' <span class="askn">' + plural(n, "person has", "people have") + " asked</span>";
         if (state.view === "table") drawTable();
       })
-      .catch(function () {
+      .catch(function (e) {
         if (btn) btn.disabled = false;
-        if (msg) msg.textContent = "The request could not be sent. Try again in a moment, or ask through your college above.";
+        if (msg) msg.textContent = dayFull(e) ? "Today's requests are full. Send it again tomorrow, or ask through your college above." : "The request could not be sent. Try again in a moment, or ask through your college above.";
       });
   }
   function loadAsks() {
@@ -1496,9 +1498,9 @@
         }
         if (msg) msg.textContent = "Received. The team checks it against its link; once checked it shows here as Not yet evaluated.";
       })
-      .catch(function () {
+      .catch(function (e) {
         if (btn) btn.disabled = false;
-        if (msg) msg.textContent = "It could not be sent. Try again in a moment.";
+        if (msg) msg.textContent = dayFull(e) ? "Today's additions are full. Send it again tomorrow." : "It could not be sent. Try again in a moment.";
       });
   }
   // Verified submissions join the Catalog as Not yet evaluated, with their asks counted. One already held is skipped.
