@@ -8,7 +8,7 @@
 //
 // ctx: rows [{ college, control, title, award, group, here, adopt, checked }], one a program, a count null until it is
 // known; maps, the hand-built pathways (cpl_pathways_data.js); bachelors, the state's list of bachelor's degrees
-// (cpl_baccalaureates_data.js), null until it lands; ladder(college), a promise of that college's ladder file;
+// (cpl_baccalaureates_data.js), null until it lands; ladder(college), a promise of that college's programs and pathways;
 // colleges, the College select's names; listed(name), a name as that list spells it; reading, counting, failed, note,
 // the read's state; reviewer, a signed-in reviewer; go(to), every way off this page; checks(), the reviewers' list.
 //
@@ -56,12 +56,13 @@
 
   /* ── From high school to a career ──
      THE RULE: pathways that reach a bachelor's degree, the most credit first, one for each college, three in all. No
-     title and no college is typed here. A pathway is an associate degree and a bachelor's degree at one college where
-     the first word of one title that names a field is in the other's (Technology, Technician and Management name none),
-     and either
-       1. the college's ladder file joins the two (kb/status/program_ladders/, leads_to: the state files both under one
-          field), or
-       2. a person drew the whole pathway by hand (cpl_pathways_data.js, kind "ladder", with a bachelor step).
+     title and no college is typed here. A pathway is
+       1. the college's own, from its file (kb/status/program_ladders/, pathways: the stops of each, by the rule in
+          kb/_build_program_ladders.py), where the associate degree's page, which the card opens, shows the bachelor's
+          too (leads_to in the same file), so what the card says is there to read; or
+       2. one a person drew whole (cpl_pathways_data.js, kind "ladder", with a bachelor step).
+     The titles only choose which few files to read: an associate degree and a bachelor's degree at one college where the
+     first word of one title that names a field is in the other's (Technology, Technician and Management name none).
      Credit is the most courses that already earn it at either of the two, then the most that could. */
   var NO_FIELD = /^(advanced|administration|and|applied|apprenticeship|arts|assistant|associate|bachelors?|basic|certificate|degree|for|from|general|introduction|management|of|professional|programs?|science|services?|specialist|studies|systems?|technical|technicians?|technolog(y|ies|ists?)|the|to|transfer|with)$/;
   function fieldOf(title) {
@@ -70,10 +71,10 @@
   }
   function sharesField(a, b) {
     var F = window.CPL_PATHWAYS_FRAME;
-    function has(field, title) { return !!field && F.wordsOf(title).some(function (w) { return F.sameWork(field, w); }); }
+    function has(field, title) { return !!field && F.wordsOf(title).some(function (w) { return F.sameWork(field, w) || field.slice(0, 5) === w.slice(0, 5); }); }
     return has(fieldOf(a), b) || has(fieldOf(b), a);
   }
-  // Every pathway the titles allow, most credit first; proved below by its college's ladder file.
+  // Every pathway the titles allow, most credit first; its college's file decides, below.
   function waysUp(ctx) {
     var tops = {}, listed = {}, rowOf = {}, out = [];
     ctx.rows.forEach(function (r) {
@@ -99,12 +100,14 @@
       return y.here - x.here || y.adopt - x.adopt || (y.byHand ? 1 : 0) - (x.byHand ? 1 : 0) || x.college.localeCompare(y.college) || x.title.localeCompare(y.title);
     });
   }
-  // The first three that hold, one a college: each round reads the ladder files of as many colleges as are still wanted.
+  // The first three that hold, one a college: each round reads the files of as many colleges as are still wanted.
   function firstThree(ways, ladder) {
     var files = {};
     function holds(w) {
-      var p = (files[w.college] || {})[w.from];
-      return !!w.byHand || !!p && (p.leads_to || []).some(function (t) { return String(t.control_number) === w.to; });
+      if (w.byHand) return true;
+      var f = files[w.college] || {}, p = (f.programs || {})[w.from] || {};
+      function names(list, n) { return (list || []).some(function (x) { return String(x.control_number) === n; }); }
+      return (f.pathways || []).some(function (x) { return names(x.stops, w.from) && names(x.stops, w.to); }) && names(p.leads_to, w.to);
     }
     function round() {
       var got = [], used = {}, ask = [];

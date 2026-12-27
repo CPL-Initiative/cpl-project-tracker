@@ -97,9 +97,16 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const has = (t) => ways.some((w) => w.title === t);
   check("(c) a shared word such as Management joins nothing", !has("Management for Welding Shops"));
   check("(c) a bachelor's that is no longer active is no way up", !has("Dental Hygiene"));
-  const files = {}; Object.keys(V.LADDERS["index.json"].colleges).forEach((c) => { files[c] = V.LADDERS[V.LADDERS["index.json"].colleges[c] + ".json"].programs; });
+  const files = {}; Object.keys(V.LADDERS["index.json"].colleges).forEach((c) => { files[c] = V.LADDERS[V.LADDERS["index.json"].colleges[c] + ".json"]; });
   const three = await F.firstThree(ways, (c) => Promise.resolve(files[c]));
   check("⭐ (c) a pathway its college's ladder file does not join stays out", has("Respiratory Therapist") && !three.some((w) => w.title === "Respiratory Therapist"), three.map((w) => w.title));
+  // The college's file decides: the pathway is on its own list, and the degree's page, which the card opens, shows the bachelor's.
+  const shown = { "43001": { leads_to: [{ control_number: "43210" }] } }, own = [{ id: "43001", stops: [{ level: "associate", control_number: "43001" }, { level: "bachelor", control_number: "43210" }] }];
+  const joins = async (file) => (await F.firstThree(ways, (c) => Promise.resolve(c === "El Camino College" ? file : files[c]))).some((w) => w.title === "Respiratory Therapist");
+  const judged = [await joins({ programs: shown, pathways: own }), await joins({ programs: shown, pathways: [] }), await joins({ programs: { "43001": {} }, pathways: own }), await joins({ programs: shown }), await joins(null)];
+  check("⭐ (c) a pathway is on its college's own list, and the page the card opens shows the bachelor's", judged.join() === "true,false,false,false,false", judged);
+  const histo = F.waysUp({ rows: [{ college: "Norco College", control: "1", title: "Histotechnician Training", group: "degree", here: 1, adopt: 0 }], bachelors: [{ college: "Norco College", program: "Histotechnology", control: "2", status: "Active" }], listed: (c) => c, maps: [] });
+  check("(c) the titles only choose which files to read, so a word cut two ways is still asked about", histo.length === 1, histo.length);
   check("(c) one a college, whatever the credit", three.filter((w) => w.college === "Santa Ana College").length === 1);
   await p.press("Field Ironworkers");
   check("⭐ (c) the pathway a person drew opens whole", p.at() === "#cpl-pathways/college/Cerritos%20College/pathway/cerritos-ironworker-ladder" && !!p.root.querySelector(".cplpw-path"), p.at());

@@ -33,13 +33,15 @@ const BACHELORS = { programs: [
 const TABLE = ROWS.map((r) => ({ college: COLLEGES[r[0]], control_number: r[1], program_title: r[2], award: AWARDS[r[3]], checked: !!r[4],
   counts: r.length > 5 ? { here: r[5], adopt: r[6], consider: r[7], courses: r[8] } : null })).sort((a, b) => (a.college + a.control_number < b.college + b.control_number ? -1 : 1));
 const to = (n) => ({ leads_to: [{ control_number: n }] });
+// A pathway as kb/_build_program_ladders.py files it: its stops, from the associate degree to the bachelor's.
+const way = (from, up) => ({ id: from, title: "", stops: [{ level: "associate", control_number: from }, { level: "bachelor", control_number: up }] });
 const LADDERS = {
   "index.json": { colleges: { "Cerritos College": "cerritos", "Santa Ana College": "santa_ana", "Norco College": "norco", "El Camino College": "el_camino", "Foothill College": "foothill" } },
   "cerritos.json": { programs: { "42158": { leads_to: [{ control_number: "41001", record: true, title: "Welding", award: "Certificate of Achievement", kind: "same_field", cip: "48.0508" }] } } },
-  "santa_ana.json": { programs: { "04207": to("46284"), "04208": to("46284") } },
-  "norco.json": { programs: { "50001": to("50009"), "50002": to("50009") } },
-  "el_camino.json": { programs: { "43001": {} } },
-  "foothill.json": { programs: { "34001": to("34003") } }
+  "santa_ana.json": { programs: { "04207": to("46284"), "04208": to("46284") }, pathways: [way("04207", "46284"), way("04208", "46284")] },
+  "norco.json": { programs: { "50001": to("50009"), "50002": to("50009") }, pathways: [way("50001", "50009"), way("50002", "50009")] },
+  "el_camino.json": { programs: { "43001": {} }, pathways: [] },
+  "foothill.json": { programs: { "34001": to("34003") }, pathways: [way("34001", "34003")] }
 };
 const CREDENTIALS = {
   colleges: [["Cerritos College", "Cerritos"], ["Norco College", "Norco"], ["Santa Ana College", "Santa Ana"], ["El Camino College", "El Camino"]],

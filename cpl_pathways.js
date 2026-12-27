@@ -1908,7 +1908,7 @@
     s.textContent = STACK_CSS;
     document.head.appendChild(s);
   }
-  var stackCache = { index: undefined, colleges: {}, reads: {} };
+  var stackCache = { index: undefined, colleges: {}, ways: {}, reads: {} };
   function stackJson(path) {
     if (typeof window.fetch !== "function") return Promise.resolve(null);
     try {
@@ -1930,8 +1930,13 @@
     }).then(function (d) {
       var v = d && d.programs && typeof d.programs === "object" ? d.programs : null;
       stackCache.colleges[college] = v;
+      stackCache.ways[college] = v && Array.isArray(d.pathways) ? d.pathways : [];
       return v;
     }));
+  }
+  // The same file as the front page asks for it: its programs, and the college's own pathways, each with its stops.
+  function waysAt(college) {
+    return stackFor(college).then(function (programs) { return { programs: programs || {}, pathways: stackCache.ways[college] || [] }; });
   }
   // The award in a word or two: Certificate, A.S., A.A., A.S.-T, A.A.-T, B.S., B.A., Noncredit.
   function stackAward(award) {
@@ -5183,7 +5188,7 @@
         return { college: p.college, control: String(p.control_number), title: p.title || "", award: p.award || "",
           group: /^baccalaureate/i.test(p.award || "") ? "bachelor" : awardGroup(p.award), here: c ? c.here : null, adopt: c ? c.adopt : null, checked: roepChecked(p) };
       }),
-      maps: maps, bachelors: B ? B.programs || [] : ready ? [] : null, ladder: stackFor, colleges: colleges, listed: listed,
+      maps: maps, bachelors: B ? B.programs || [] : ready ? [] : null, ladder: waysAt, colleges: colleges, listed: listed,
       reading: roepReading(), counting: counting, failed: !!roepTable.error,
       note: roepTable.error ? "The list of programs could not be read just now, so these figures are missing. Reload the page to try again." : "",
       reviewer: !!roepSession(), go: goTo, checks: function () { openCollegeRecords("", "fail"); },
