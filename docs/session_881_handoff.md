@@ -24,6 +24,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 63 (19:33Z)
+- **COBIx cleared #5606 and #5607 at 19:30Z** (his live join on the 499: 0 already saved; the 40 match the tracked list exactly). The workflow merges both; #5606's merge writes the 499. `scratchpad/mv/wait_5606.sh` waits for the run.
+- **Then, in this order:** (1) live count: 51,150 rows, 499 under `cc-subjects-s880@bot`; (2) #5607 on `main`; (3) the 40 moves' own pull request: `kb/migrations/.apply` with `file=kb/migrations/2026-12-27_s880_courses_moves.sql` and `name=s880_courses_moves`, and group 2's applied block on its receipt, as #5606 did for group 1; a fresh read first (0 saves by anyone since 19:19Z, BUSI M1434 still Business at 13:37:57.179+00); (4) after it: 51,189 rows, close the tracked row, the lane line, `python3 kb/fold_rulings.py`.
+
 ## NEWEST STATE, 62 (19:29Z)
 - **#5610 (find and replace) is with COBIx:** `test` green on `3707ead27`, Ready line posted, behind the five. Push nothing to it. Six wait on COBIx now: #5606, #5607, #5603, #5608, #5605, #5610.
 
