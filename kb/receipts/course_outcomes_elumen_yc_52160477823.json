@@ -1,0 +1,9654 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_yc",
+ "load_run": "52160477823",
+ "reads": [
+  "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 2,
+ "older_read_held_rows": [
+  {
+   "college": "Yuba College",
+   "course_code": "ECOL 10",
+   "kind": "objective",
+   "read_run": "52124287558",
+   "fingerprint": "c1aa9a15007890fadb773441078f357e",
+   "items": 12,
+   "live_ids": [
+    178635
+   ],
+   "live_read_runs": [
+    "52113989532"
+   ],
+   "why": "a newer read's block is live for the course; an older read's block is not posted on top of it"
+  },
+  {
+   "college": "Yuba College",
+   "course_code": "ECOL 10",
+   "kind": "slo",
+   "read_run": "52124287558",
+   "fingerprint": "8437ae718b436b2e68b955205a1d4b57",
+   "items": 4,
+   "live_ids": [
+    178636
+   ],
+   "live_read_runs": [
+    "52113989532"
+   ],
+   "why": "a newer read's block is live for the course; an older read's block is not posted on top of it"
+  }
+ ],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1598,
+ "inserted": 1598,
+ "kept": 0,
+ "skipped": 1,
+ "skipped_rows": [
+  {
+   "course_code": "HUMAN 5",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1f879b4e-2bce-11eb-b293-ff668fe2de8b",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 181842,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ACCT 10"
+  },
+  {
+   "id": 181843,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ACCT 10"
+  },
+  {
+   "id": 181844,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ACCT 11"
+  },
+  {
+   "id": 181845,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ACCT 11"
+  },
+  {
+   "id": 181846,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ACCT 12"
+  },
+  {
+   "id": 181847,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ACCT 12"
+  },
+  {
+   "id": 181848,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ACCT 1A"
+  },
+  {
+   "id": 181849,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ACCT 1A"
+  },
+  {
+   "id": 181850,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ACCT 3"
+  },
+  {
+   "id": 181851,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ACCT 3"
+  },
+  {
+   "id": 181852,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ACCT 9"
+  },
+  {
+   "id": 181853,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ACCT 9"
+  },
+  {
+   "id": 181854,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ACCT6"
+  },
+  {
+   "id": 181855,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ACCT6"
+  },
+  {
+   "id": 181856,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AG 4"
+  },
+  {
+   "id": 181857,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AG 4"
+  },
+  {
+   "id": 181858,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AG 45"
+  },
+  {
+   "id": 181859,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AG 45"
+  },
+  {
+   "id": 181860,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AG 45A"
+  },
+  {
+   "id": 181861,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AG 45A"
+  },
+  {
+   "id": 181862,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AG 60"
+  },
+  {
+   "id": 181863,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AG 60"
+  },
+  {
+   "id": 181864,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AG 65"
+  },
+  {
+   "id": 181865,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AG 65"
+  },
+  {
+   "id": 181866,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AG 7"
+  },
+  {
+   "id": 181867,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AG 7"
+  },
+  {
+   "id": 181868,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AG 70"
+  },
+  {
+   "id": 181869,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AG 70"
+  },
+  {
+   "id": 181870,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 10"
+  },
+  {
+   "id": 181871,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 10"
+  },
+  {
+   "id": 181872,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 11"
+  },
+  {
+   "id": 181873,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 11"
+  },
+  {
+   "id": 181874,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 13"
+  },
+  {
+   "id": 181875,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 13"
+  },
+  {
+   "id": 181876,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 14"
+  },
+  {
+   "id": 181877,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 14"
+  },
+  {
+   "id": 181878,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 15"
+  },
+  {
+   "id": 181879,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 15"
+  },
+  {
+   "id": 181880,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 16"
+  },
+  {
+   "id": 181881,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 16"
+  },
+  {
+   "id": 181882,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 18"
+  },
+  {
+   "id": 181883,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 18"
+  },
+  {
+   "id": 181884,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 19"
+  },
+  {
+   "id": 181885,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 19"
+  },
+  {
+   "id": 181886,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 20"
+  },
+  {
+   "id": 181887,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 20"
+  },
+  {
+   "id": 181888,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 200"
+  },
+  {
+   "id": 181889,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 200"
+  },
+  {
+   "id": 181890,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 202"
+  },
+  {
+   "id": 181891,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 202"
+  },
+  {
+   "id": 181892,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 30"
+  },
+  {
+   "id": 181893,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 30"
+  },
+  {
+   "id": 181894,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 31"
+  },
+  {
+   "id": 181895,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 31"
+  },
+  {
+   "id": 181896,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 50"
+  },
+  {
+   "id": 181897,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 50"
+  },
+  {
+   "id": 181898,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 51"
+  },
+  {
+   "id": 181899,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 51"
+  },
+  {
+   "id": 181900,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 52"
+  },
+  {
+   "id": 181901,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 52"
+  },
+  {
+   "id": 181902,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 53"
+  },
+  {
+   "id": 181903,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 53"
+  },
+  {
+   "id": 181904,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 54A"
+  },
+  {
+   "id": 181905,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 54A"
+  },
+  {
+   "id": 181906,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 54B"
+  },
+  {
+   "id": 181907,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 54B"
+  },
+  {
+   "id": 181908,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 55"
+  },
+  {
+   "id": 181909,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 55"
+  },
+  {
+   "id": 181910,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 60"
+  },
+  {
+   "id": 181911,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 60"
+  },
+  {
+   "id": 181912,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 62"
+  },
+  {
+   "id": 181913,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 62"
+  },
+  {
+   "id": 181914,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 65"
+  },
+  {
+   "id": 181915,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 65"
+  },
+  {
+   "id": 181916,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 70"
+  },
+  {
+   "id": 181917,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 70"
+  },
+  {
+   "id": 181918,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 78"
+  },
+  {
+   "id": 181919,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 78"
+  },
+  {
+   "id": 181920,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ 85"
+  },
+  {
+   "id": 181921,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ 85"
+  },
+  {
+   "id": 181922,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ21"
+  },
+  {
+   "id": 181923,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ21"
+  },
+  {
+   "id": 181924,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ33"
+  },
+  {
+   "id": 181925,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ33"
+  },
+  {
+   "id": 181926,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ34"
+  },
+  {
+   "id": 181927,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ34"
+  },
+  {
+   "id": 181928,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AJ61"
+  },
+  {
+   "id": 181929,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AJ61"
+  },
+  {
+   "id": 181930,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 181931,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 181932,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ANTHR 2"
+  },
+  {
+   "id": 181933,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ANTHR 2"
+  },
+  {
+   "id": 181934,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ANTHR3"
+  },
+  {
+   "id": 181935,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ANTHR3"
+  },
+  {
+   "id": 181936,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 12A"
+  },
+  {
+   "id": 181937,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 12A"
+  },
+  {
+   "id": 181938,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 12B"
+  },
+  {
+   "id": 181939,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 12B"
+  },
+  {
+   "id": 181940,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 14A"
+  },
+  {
+   "id": 181941,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 14A"
+  },
+  {
+   "id": 181942,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 14B"
+  },
+  {
+   "id": 181943,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 14B"
+  },
+  {
+   "id": 181944,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 18"
+  },
+  {
+   "id": 181945,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 18"
+  },
+  {
+   "id": 181946,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 19A"
+  },
+  {
+   "id": 181947,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 19A"
+  },
+  {
+   "id": 181948,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 19B"
+  },
+  {
+   "id": 181949,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 19B"
+  },
+  {
+   "id": 181950,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 2"
+  },
+  {
+   "id": 181951,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 2"
+  },
+  {
+   "id": 181952,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 20"
+  },
+  {
+   "id": 181953,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 20"
+  },
+  {
+   "id": 181954,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 21"
+  },
+  {
+   "id": 181955,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 21"
+  },
+  {
+   "id": 181956,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 3A"
+  },
+  {
+   "id": 181957,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 3A"
+  },
+  {
+   "id": 181958,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 3B"
+  },
+  {
+   "id": 181959,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 3B"
+  },
+  {
+   "id": 181960,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 41A"
+  },
+  {
+   "id": 181961,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 41A"
+  },
+  {
+   "id": 181962,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 41B"
+  },
+  {
+   "id": 181963,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 41B"
+  },
+  {
+   "id": 181964,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 42A"
+  },
+  {
+   "id": 181965,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 42A"
+  },
+  {
+   "id": 181966,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 42B"
+  },
+  {
+   "id": 181967,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 42B"
+  },
+  {
+   "id": 181968,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 44"
+  },
+  {
+   "id": 181969,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 44"
+  },
+  {
+   "id": 181970,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 46A"
+  },
+  {
+   "id": 181971,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 46A"
+  },
+  {
+   "id": 181972,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 46B"
+  },
+  {
+   "id": 181973,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 46B"
+  },
+  {
+   "id": 181974,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 4A"
+  },
+  {
+   "id": 181975,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 4A"
+  },
+  {
+   "id": 181976,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 4B"
+  },
+  {
+   "id": 181977,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 4B"
+  },
+  {
+   "id": 181978,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 5"
+  },
+  {
+   "id": 181979,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 5"
+  },
+  {
+   "id": 181980,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 542B"
+  },
+  {
+   "id": 181981,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 542B"
+  },
+  {
+   "id": 181982,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 6A"
+  },
+  {
+   "id": 181983,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 6A"
+  },
+  {
+   "id": 181984,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 6B"
+  },
+  {
+   "id": 181985,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 6B"
+  },
+  {
+   "id": 181986,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 8A"
+  },
+  {
+   "id": 181987,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 8A"
+  },
+  {
+   "id": 181988,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 8B"
+  },
+  {
+   "id": 181989,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 8B"
+  },
+  {
+   "id": 181990,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 9A"
+  },
+  {
+   "id": 181991,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 9A"
+  },
+  {
+   "id": 181992,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART 9B"
+  },
+  {
+   "id": 181993,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART 9B"
+  },
+  {
+   "id": 181994,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART11"
+  },
+  {
+   "id": 181995,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART11"
+  },
+  {
+   "id": 181996,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART15A"
+  },
+  {
+   "id": 181997,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART15A"
+  },
+  {
+   "id": 181998,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART15B"
+  },
+  {
+   "id": 181999,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART15B"
+  },
+  {
+   "id": 182000,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART29"
+  },
+  {
+   "id": 182001,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART29"
+  },
+  {
+   "id": 182002,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART32C"
+  },
+  {
+   "id": 182003,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART32C"
+  },
+  {
+   "id": 182004,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART43A"
+  },
+  {
+   "id": 182005,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART43A"
+  },
+  {
+   "id": 182006,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART43B"
+  },
+  {
+   "id": 182007,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART43B"
+  },
+  {
+   "id": 182008,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART48A"
+  },
+  {
+   "id": 182009,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART48A"
+  },
+  {
+   "id": 182010,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ART48B"
+  },
+  {
+   "id": 182011,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ART48B"
+  },
+  {
+   "id": 182012,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 182013,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 182014,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 182015,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 182016,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ASIAN 31"
+  },
+  {
+   "id": 182017,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ASIAN 31"
+  },
+  {
+   "id": 182018,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ASTR C1000L"
+  },
+  {
+   "id": 182019,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ASTR C1000L"
+  },
+  {
+   "id": 182020,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 182021,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 182022,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 1.55R"
+  },
+  {
+   "id": 182023,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 1.55R"
+  },
+  {
+   "id": 182024,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 11R"
+  },
+  {
+   "id": 182025,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 11R"
+  },
+  {
+   "id": 182026,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 12R"
+  },
+  {
+   "id": 182027,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 12R"
+  },
+  {
+   "id": 182028,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 15R"
+  },
+  {
+   "id": 182029,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 15R"
+  },
+  {
+   "id": 182030,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 16R"
+  },
+  {
+   "id": 182031,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 16R"
+  },
+  {
+   "id": 182032,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 17R"
+  },
+  {
+   "id": 182033,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 17R"
+  },
+  {
+   "id": 182034,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.01R"
+  },
+  {
+   "id": 182035,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.01R"
+  },
+  {
+   "id": 182036,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.03R"
+  },
+  {
+   "id": 182037,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.03R"
+  },
+  {
+   "id": 182038,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.04R"
+  },
+  {
+   "id": 182039,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.04R"
+  },
+  {
+   "id": 182040,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.07R"
+  },
+  {
+   "id": 182041,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.07R"
+  },
+  {
+   "id": 182042,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.09R"
+  },
+  {
+   "id": 182043,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.09R"
+  },
+  {
+   "id": 182044,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.10R"
+  },
+  {
+   "id": 182045,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.10R"
+  },
+  {
+   "id": 182046,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.11R"
+  },
+  {
+   "id": 182047,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.11R"
+  },
+  {
+   "id": 182048,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.12R"
+  },
+  {
+   "id": 182049,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.12R"
+  },
+  {
+   "id": 182050,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.13R"
+  },
+  {
+   "id": 182051,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 2.13R"
+  },
+  {
+   "id": 182052,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 31R"
+  },
+  {
+   "id": 182053,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 31R"
+  },
+  {
+   "id": 182054,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 32R"
+  },
+  {
+   "id": 182055,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 32R"
+  },
+  {
+   "id": 182056,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 33R"
+  },
+  {
+   "id": 182057,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 33R"
+  },
+  {
+   "id": 182058,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 36R"
+  },
+  {
+   "id": 182059,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 36R"
+  },
+  {
+   "id": 182060,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ATHL 37R"
+  },
+  {
+   "id": 182061,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ATHL 37R"
+  },
+  {
+   "id": 182062,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 21"
+  },
+  {
+   "id": 182063,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 21"
+  },
+  {
+   "id": 182064,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 22"
+  },
+  {
+   "id": 182065,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 22"
+  },
+  {
+   "id": 182066,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 50B"
+  },
+  {
+   "id": 182067,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 50B"
+  },
+  {
+   "id": 182068,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 51.20"
+  },
+  {
+   "id": 182069,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 51.20"
+  },
+  {
+   "id": 182070,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.30"
+  },
+  {
+   "id": 182071,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.30"
+  },
+  {
+   "id": 182072,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.36"
+  },
+  {
+   "id": 182073,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.36"
+  },
+  {
+   "id": 182074,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.40"
+  },
+  {
+   "id": 182075,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.40"
+  },
+  {
+   "id": 182076,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.41"
+  },
+  {
+   "id": 182077,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.41"
+  },
+  {
+   "id": 182078,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.44"
+  },
+  {
+   "id": 182079,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.44"
+  },
+  {
+   "id": 182080,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.45"
+  },
+  {
+   "id": 182081,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.45"
+  },
+  {
+   "id": 182082,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.46"
+  },
+  {
+   "id": 182083,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.46"
+  },
+  {
+   "id": 182084,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.61A"
+  },
+  {
+   "id": 182085,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.61A"
+  },
+  {
+   "id": 182086,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.61B"
+  },
+  {
+   "id": 182087,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.61B"
+  },
+  {
+   "id": 182088,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.61C"
+  },
+  {
+   "id": 182089,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.61C"
+  },
+  {
+   "id": 182090,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.61D"
+  },
+  {
+   "id": 182091,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.61D"
+  },
+  {
+   "id": 182092,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62A"
+  },
+  {
+   "id": 182093,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62A"
+  },
+  {
+   "id": 182094,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62B"
+  },
+  {
+   "id": 182095,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62B"
+  },
+  {
+   "id": 182096,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62C"
+  },
+  {
+   "id": 182097,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62C"
+  },
+  {
+   "id": 182098,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62D"
+  },
+  {
+   "id": 182099,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62D"
+  },
+  {
+   "id": 182100,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62E"
+  },
+  {
+   "id": 182101,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.62E"
+  },
+  {
+   "id": 182102,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.81"
+  },
+  {
+   "id": 182103,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 52.81"
+  },
+  {
+   "id": 182104,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 53.31"
+  },
+  {
+   "id": 182105,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 53.31"
+  },
+  {
+   "id": 182106,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 53.33"
+  },
+  {
+   "id": 182107,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 53.33"
+  },
+  {
+   "id": 182108,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 53.55"
+  },
+  {
+   "id": 182109,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 53.55"
+  },
+  {
+   "id": 182110,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "AUTO 95"
+  },
+  {
+   "id": 182111,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "AUTO 95"
+  },
+  {
+   "id": 182112,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 1"
+  },
+  {
+   "id": 182113,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 1"
+  },
+  {
+   "id": 182114,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 10"
+  },
+  {
+   "id": 182115,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 10"
+  },
+  {
+   "id": 182116,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 10L"
+  },
+  {
+   "id": 182117,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 10L"
+  },
+  {
+   "id": 182118,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 11"
+  },
+  {
+   "id": 182119,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 11"
+  },
+  {
+   "id": 182120,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 15"
+  },
+  {
+   "id": 182121,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 15"
+  },
+  {
+   "id": 182122,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 182123,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 182124,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 24"
+  },
+  {
+   "id": 182125,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 24"
+  },
+  {
+   "id": 182126,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 24L"
+  },
+  {
+   "id": 182127,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 24L"
+  },
+  {
+   "id": 182128,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 25"
+  },
+  {
+   "id": 182129,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 25"
+  },
+  {
+   "id": 182130,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 3"
+  },
+  {
+   "id": 182131,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 3"
+  },
+  {
+   "id": 182132,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 34"
+  },
+  {
+   "id": 182133,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 34"
+  },
+  {
+   "id": 182134,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 35"
+  },
+  {
+   "id": 182135,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 35"
+  },
+  {
+   "id": 182136,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 4"
+  },
+  {
+   "id": 182137,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 4"
+  },
+  {
+   "id": 182138,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 182139,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 182140,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL 6"
+  },
+  {
+   "id": 182141,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL 6"
+  },
+  {
+   "id": 182142,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "BIOL30"
+  },
+  {
+   "id": 182143,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "BIOL30"
+  },
+  {
+   "id": 182144,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 182145,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 182146,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CHEM 18A"
+  },
+  {
+   "id": 182147,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CHEM 18A"
+  },
+  {
+   "id": 182148,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CHEM 18B"
+  },
+  {
+   "id": 182149,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CHEM 18B"
+  },
+  {
+   "id": 182150,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 182151,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 182152,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 182153,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 182154,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CHEM 2A"
+  },
+  {
+   "id": 182155,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CHEM 2A"
+  },
+  {
+   "id": 182156,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CHEM2B"
+  },
+  {
+   "id": 182157,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CHEM2B"
+  },
+  {
+   "id": 182158,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 182159,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 182160,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 11"
+  },
+  {
+   "id": 182161,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 11"
+  },
+  {
+   "id": 182162,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 12"
+  },
+  {
+   "id": 182163,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 12"
+  },
+  {
+   "id": 182164,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 15"
+  },
+  {
+   "id": 182165,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 15"
+  },
+  {
+   "id": 182166,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 2"
+  },
+  {
+   "id": 182167,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 2"
+  },
+  {
+   "id": 182168,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 3"
+  },
+  {
+   "id": 182169,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 3"
+  },
+  {
+   "id": 182170,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 4"
+  },
+  {
+   "id": 182171,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 4"
+  },
+  {
+   "id": 182172,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 6"
+  },
+  {
+   "id": 182173,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 6"
+  },
+  {
+   "id": 182174,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 7"
+  },
+  {
+   "id": 182175,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 7"
+  },
+  {
+   "id": 182176,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 8"
+  },
+  {
+   "id": 182177,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 8"
+  },
+  {
+   "id": 182178,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 9A"
+  },
+  {
+   "id": 182179,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 9A"
+  },
+  {
+   "id": 182180,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC 9B"
+  },
+  {
+   "id": 182181,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC 9B"
+  },
+  {
+   "id": 182182,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC10L"
+  },
+  {
+   "id": 182183,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC10L"
+  },
+  {
+   "id": 182184,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC20"
+  },
+  {
+   "id": 182185,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC20"
+  },
+  {
+   "id": 182186,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COMSC5"
+  },
+  {
+   "id": 182187,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COMSC5"
+  },
+  {
+   "id": 182188,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COUNS 10"
+  },
+  {
+   "id": 182189,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COUNS 10"
+  },
+  {
+   "id": 182190,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COUNS 22"
+  },
+  {
+   "id": 182191,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COUNS 22"
+  },
+  {
+   "id": 182192,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COUNS 25"
+  },
+  {
+   "id": 182193,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COUNS 25"
+  },
+  {
+   "id": 182194,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COUNS 30"
+  },
+  {
+   "id": 182195,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COUNS 30"
+  },
+  {
+   "id": 182196,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COUNS 35"
+  },
+  {
+   "id": 182197,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COUNS 35"
+  },
+  {
+   "id": 182198,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COUNS 40"
+  },
+  {
+   "id": 182199,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COUNS 40"
+  },
+  {
+   "id": 182200,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COUNS 52"
+  },
+  {
+   "id": 182201,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COUNS 52"
+  },
+  {
+   "id": 182202,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COUNS33"
+  },
+  {
+   "id": 182203,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COUNS33"
+  },
+  {
+   "id": 182204,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "COUNS45"
+  },
+  {
+   "id": 182205,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "COUNS45"
+  },
+  {
+   "id": 182206,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 51A"
+  },
+  {
+   "id": 182207,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 51A"
+  },
+  {
+   "id": 182208,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 51B"
+  },
+  {
+   "id": 182209,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 51B"
+  },
+  {
+   "id": 182210,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 52A"
+  },
+  {
+   "id": 182211,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 52A"
+  },
+  {
+   "id": 182212,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 52B"
+  },
+  {
+   "id": 182213,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 52B"
+  },
+  {
+   "id": 182214,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 54"
+  },
+  {
+   "id": 182215,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 54"
+  },
+  {
+   "id": 182216,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 59A"
+  },
+  {
+   "id": 182217,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 59A"
+  },
+  {
+   "id": 182218,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 59B"
+  },
+  {
+   "id": 182219,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 59B"
+  },
+  {
+   "id": 182220,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 60"
+  },
+  {
+   "id": 182221,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 60"
+  },
+  {
+   "id": 182222,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 61"
+  },
+  {
+   "id": 182223,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 61"
+  },
+  {
+   "id": 182224,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 64"
+  },
+  {
+   "id": 182225,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 64"
+  },
+  {
+   "id": 182226,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CUL 65"
+  },
+  {
+   "id": 182227,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CUL 65"
+  },
+  {
+   "id": 182228,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CWEE44B"
+  },
+  {
+   "id": 182229,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CWEE44B"
+  },
+  {
+   "id": 182230,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CWEE44C"
+  },
+  {
+   "id": 182231,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CWEE44C"
+  },
+  {
+   "id": 182232,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "CWEE44D"
+  },
+  {
+   "id": 182233,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "CWEE44D"
+  },
+  {
+   "id": 182234,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "DRAFT 20"
+  },
+  {
+   "id": 182235,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "DRAFT 20"
+  },
+  {
+   "id": 182236,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "DRAFT 30"
+  },
+  {
+   "id": 182237,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "DRAFT 30"
+  },
+  {
+   "id": 182238,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 10"
+  },
+  {
+   "id": 182239,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 10"
+  },
+  {
+   "id": 182240,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 11"
+  },
+  {
+   "id": 182241,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 11"
+  },
+  {
+   "id": 182242,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 14"
+  },
+  {
+   "id": 182243,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 14"
+  },
+  {
+   "id": 182244,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 16"
+  },
+  {
+   "id": 182245,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 16"
+  },
+  {
+   "id": 182246,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 17"
+  },
+  {
+   "id": 182247,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 17"
+  },
+  {
+   "id": 182248,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 18"
+  },
+  {
+   "id": 182249,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 18"
+  },
+  {
+   "id": 182250,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 1A"
+  },
+  {
+   "id": 182251,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 1A"
+  },
+  {
+   "id": 182252,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 1B"
+  },
+  {
+   "id": 182253,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 1B"
+  },
+  {
+   "id": 182254,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 1C"
+  },
+  {
+   "id": 182255,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 1C"
+  },
+  {
+   "id": 182256,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 25"
+  },
+  {
+   "id": 182257,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 25"
+  },
+  {
+   "id": 182258,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 27"
+  },
+  {
+   "id": 182259,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 27"
+  },
+  {
+   "id": 182260,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 2A"
+  },
+  {
+   "id": 182261,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 2A"
+  },
+  {
+   "id": 182262,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 2B"
+  },
+  {
+   "id": 182263,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 2B"
+  },
+  {
+   "id": 182264,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 3"
+  },
+  {
+   "id": 182265,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 3"
+  },
+  {
+   "id": 182266,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 31"
+  },
+  {
+   "id": 182267,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 31"
+  },
+  {
+   "id": 182268,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 32"
+  },
+  {
+   "id": 182269,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 32"
+  },
+  {
+   "id": 182270,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 35"
+  },
+  {
+   "id": 182271,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 35"
+  },
+  {
+   "id": 182272,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 37"
+  },
+  {
+   "id": 182273,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 37"
+  },
+  {
+   "id": 182274,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 39"
+  },
+  {
+   "id": 182275,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 39"
+  },
+  {
+   "id": 182276,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 42"
+  },
+  {
+   "id": 182277,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 42"
+  },
+  {
+   "id": 182278,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 43"
+  },
+  {
+   "id": 182279,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 43"
+  },
+  {
+   "id": 182280,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 46"
+  },
+  {
+   "id": 182281,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 46"
+  },
+  {
+   "id": 182282,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 46A"
+  },
+  {
+   "id": 182283,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 46A"
+  },
+  {
+   "id": 182284,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 46B"
+  },
+  {
+   "id": 182285,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 46B"
+  },
+  {
+   "id": 182286,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 46C"
+  },
+  {
+   "id": 182287,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 46C"
+  },
+  {
+   "id": 182288,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 6"
+  },
+  {
+   "id": 182289,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 6"
+  },
+  {
+   "id": 182290,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE 7A"
+  },
+  {
+   "id": 182291,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE 7A"
+  },
+  {
+   "id": 182292,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE12"
+  },
+  {
+   "id": 182293,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE12"
+  },
+  {
+   "id": 182294,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE13"
+  },
+  {
+   "id": 182295,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE13"
+  },
+  {
+   "id": 182296,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECE210"
+  },
+  {
+   "id": 182297,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECE210"
+  },
+  {
+   "id": 182298,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECOL 11"
+  },
+  {
+   "id": 182299,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECOL 11"
+  },
+  {
+   "id": 182300,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECOL 12"
+  },
+  {
+   "id": 182301,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECOL 12"
+  },
+  {
+   "id": 182302,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 182303,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 182304,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 182305,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 182306,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECON8"
+  },
+  {
+   "id": 182307,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECON8"
+  },
+  {
+   "id": 182308,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "EDUC 1"
+  },
+  {
+   "id": 182309,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "EDUC 1"
+  },
+  {
+   "id": 182310,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "EDUC 20"
+  },
+  {
+   "id": 182311,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "EDUC 20"
+  },
+  {
+   "id": 182312,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "EMT 510"
+  },
+  {
+   "id": 182313,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "EMT 510"
+  },
+  {
+   "id": 182314,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "EMT 552"
+  },
+  {
+   "id": 182315,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "EMT 552"
+  },
+  {
+   "id": 182316,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "EMT 61"
+  },
+  {
+   "id": 182317,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "EMT 61"
+  },
+  {
+   "id": 182318,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 30A"
+  },
+  {
+   "id": 182319,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 30A"
+  },
+  {
+   "id": 182320,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 30B"
+  },
+  {
+   "id": 182321,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 30B"
+  },
+  {
+   "id": 182322,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 31A"
+  },
+  {
+   "id": 182323,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 31A"
+  },
+  {
+   "id": 182324,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 31B"
+  },
+  {
+   "id": 182325,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 31B"
+  },
+  {
+   "id": 182326,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 34"
+  },
+  {
+   "id": 182327,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 34"
+  },
+  {
+   "id": 182328,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 36"
+  },
+  {
+   "id": 182329,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 36"
+  },
+  {
+   "id": 182330,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 37"
+  },
+  {
+   "id": 182331,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 37"
+  },
+  {
+   "id": 182332,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 38"
+  },
+  {
+   "id": 182333,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 38"
+  },
+  {
+   "id": 182334,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 39"
+  },
+  {
+   "id": 182335,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 39"
+  },
+  {
+   "id": 182336,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 40A"
+  },
+  {
+   "id": 182337,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 40A"
+  },
+  {
+   "id": 182338,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 40B"
+  },
+  {
+   "id": 182339,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 40B"
+  },
+  {
+   "id": 182340,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 40C"
+  },
+  {
+   "id": 182341,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 40C"
+  },
+  {
+   "id": 182342,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 42"
+  },
+  {
+   "id": 182343,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 42"
+  },
+  {
+   "id": 182344,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 46A"
+  },
+  {
+   "id": 182345,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 46A"
+  },
+  {
+   "id": 182346,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL 46B"
+  },
+  {
+   "id": 182347,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL 46B"
+  },
+  {
+   "id": 182348,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 182349,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 182350,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 182351,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 182352,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 182353,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 182354,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 182355,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 182356,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL10"
+  },
+  {
+   "id": 182357,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL10"
+  },
+  {
+   "id": 182358,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL105"
+  },
+  {
+   "id": 182359,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL105"
+  },
+  {
+   "id": 182360,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGL56"
+  },
+  {
+   "id": 182361,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGL56"
+  },
+  {
+   "id": 182362,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGR10"
+  },
+  {
+   "id": 182363,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGR10"
+  },
+  {
+   "id": 182364,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGR17"
+  },
+  {
+   "id": 182365,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGR17"
+  },
+  {
+   "id": 182366,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGR17L"
+  },
+  {
+   "id": 182367,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGR17L"
+  },
+  {
+   "id": 182368,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENGR45"
+  },
+  {
+   "id": 182369,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENGR45"
+  },
+  {
+   "id": 182370,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ENVHR 11"
+  },
+  {
+   "id": 182371,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ENVHR 11"
+  },
+  {
+   "id": 182372,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 116A"
+  },
+  {
+   "id": 182373,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 116A"
+  },
+  {
+   "id": 182374,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 1A"
+  },
+  {
+   "id": 182375,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 1A"
+  },
+  {
+   "id": 182376,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 253"
+  },
+  {
+   "id": 182377,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 253"
+  },
+  {
+   "id": 182378,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 255"
+  },
+  {
+   "id": 182379,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 255"
+  },
+  {
+   "id": 182380,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 258"
+  },
+  {
+   "id": 182381,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 258"
+  },
+  {
+   "id": 182382,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 259EMP"
+  },
+  {
+   "id": 182383,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 259EMP"
+  },
+  {
+   "id": 182384,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 259MAT"
+  },
+  {
+   "id": 182385,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 259MAT"
+  },
+  {
+   "id": 182386,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 263"
+  },
+  {
+   "id": 182387,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 263"
+  },
+  {
+   "id": 182388,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 265"
+  },
+  {
+   "id": 182389,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 265"
+  },
+  {
+   "id": 182390,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 268"
+  },
+  {
+   "id": 182391,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 268"
+  },
+  {
+   "id": 182392,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 40A"
+  },
+  {
+   "id": 182393,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 40A"
+  },
+  {
+   "id": 182394,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 515"
+  },
+  {
+   "id": 182395,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 515"
+  },
+  {
+   "id": 182396,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 516A"
+  },
+  {
+   "id": 182397,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 516A"
+  },
+  {
+   "id": 182398,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 516B"
+  },
+  {
+   "id": 182399,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 516B"
+  },
+  {
+   "id": 182400,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 522"
+  },
+  {
+   "id": 182401,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 522"
+  },
+  {
+   "id": 182402,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 525"
+  },
+  {
+   "id": 182403,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 525"
+  },
+  {
+   "id": 182404,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 533"
+  },
+  {
+   "id": 182405,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 533"
+  },
+  {
+   "id": 182406,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 535"
+  },
+  {
+   "id": 182407,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 535"
+  },
+  {
+   "id": 182408,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 540A"
+  },
+  {
+   "id": 182409,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 540A"
+  },
+  {
+   "id": 182410,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 543"
+  },
+  {
+   "id": 182411,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 543"
+  },
+  {
+   "id": 182412,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 545"
+  },
+  {
+   "id": 182413,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 545"
+  },
+  {
+   "id": 182414,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 549COM"
+  },
+  {
+   "id": 182415,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 549COM"
+  },
+  {
+   "id": 182416,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 553"
+  },
+  {
+   "id": 182417,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 553"
+  },
+  {
+   "id": 182418,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 555"
+  },
+  {
+   "id": 182419,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 555"
+  },
+  {
+   "id": 182420,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 558"
+  },
+  {
+   "id": 182421,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 558"
+  },
+  {
+   "id": 182422,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 559EMP"
+  },
+  {
+   "id": 182423,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 559EMP"
+  },
+  {
+   "id": 182424,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 559MAT"
+  },
+  {
+   "id": 182425,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 559MAT"
+  },
+  {
+   "id": 182426,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 563"
+  },
+  {
+   "id": 182427,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 563"
+  },
+  {
+   "id": 182428,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 565"
+  },
+  {
+   "id": 182429,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 565"
+  },
+  {
+   "id": 182430,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL 568"
+  },
+  {
+   "id": 182431,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL 568"
+  },
+  {
+   "id": 182432,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL116B"
+  },
+  {
+   "id": 182433,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL116B"
+  },
+  {
+   "id": 182434,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL512"
+  },
+  {
+   "id": 182435,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL512"
+  },
+  {
+   "id": 182436,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL514"
+  },
+  {
+   "id": 182437,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL514"
+  },
+  {
+   "id": 182438,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL524"
+  },
+  {
+   "id": 182439,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL524"
+  },
+  {
+   "id": 182440,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL526L"
+  },
+  {
+   "id": 182441,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL526L"
+  },
+  {
+   "id": 182442,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL539ECE"
+  },
+  {
+   "id": 182443,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL539ECE"
+  },
+  {
+   "id": 182444,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL539MAT"
+  },
+  {
+   "id": 182445,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL539MAT"
+  },
+  {
+   "id": 182446,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ESL546LR"
+  },
+  {
+   "id": 182447,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ESL546LR"
+  },
+  {
+   "id": 182448,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ETHN 1"
+  },
+  {
+   "id": 182449,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ETHN 1"
+  },
+  {
+   "id": 182450,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ETHN 11"
+  },
+  {
+   "id": 182451,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ETHN 11"
+  },
+  {
+   "id": 182452,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ETHN 4"
+  },
+  {
+   "id": 182453,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ETHN 4"
+  },
+  {
+   "id": 182454,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ETHN14"
+  },
+  {
+   "id": 182455,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ETHN14"
+  },
+  {
+   "id": 182456,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ETHN15"
+  },
+  {
+   "id": 182457,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ETHN15"
+  },
+  {
+   "id": 182458,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ETHN3"
+  },
+  {
+   "id": 182459,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ETHN3"
+  },
+  {
+   "id": 182460,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ETHN31"
+  },
+  {
+   "id": 182461,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ETHN31"
+  },
+  {
+   "id": 182462,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 1"
+  },
+  {
+   "id": 182463,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 1"
+  },
+  {
+   "id": 182464,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 2"
+  },
+  {
+   "id": 182465,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 2"
+  },
+  {
+   "id": 182466,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 3"
+  },
+  {
+   "id": 182467,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 3"
+  },
+  {
+   "id": 182468,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 4"
+  },
+  {
+   "id": 182469,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 4"
+  },
+  {
+   "id": 182470,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 5"
+  },
+  {
+   "id": 182471,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 5"
+  },
+  {
+   "id": 182472,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 6"
+  },
+  {
+   "id": 182473,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 6"
+  },
+  {
+   "id": 182474,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 60"
+  },
+  {
+   "id": 182475,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 60"
+  },
+  {
+   "id": 182476,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 61"
+  },
+  {
+   "id": 182477,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 61"
+  },
+  {
+   "id": 182478,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 62"
+  },
+  {
+   "id": 182479,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 62"
+  },
+  {
+   "id": 182480,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 63"
+  },
+  {
+   "id": 182481,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 63"
+  },
+  {
+   "id": 182482,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 64"
+  },
+  {
+   "id": 182483,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 64"
+  },
+  {
+   "id": 182484,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 65A"
+  },
+  {
+   "id": 182485,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 65A"
+  },
+  {
+   "id": 182486,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 65B"
+  },
+  {
+   "id": 182487,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 67"
+  },
+  {
+   "id": 182488,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 67"
+  },
+  {
+   "id": 182489,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 69"
+  },
+  {
+   "id": 182490,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 69"
+  },
+  {
+   "id": 182491,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70A"
+  },
+  {
+   "id": 182492,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70A"
+  },
+  {
+   "id": 182493,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70B"
+  },
+  {
+   "id": 182494,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70B"
+  },
+  {
+   "id": 182495,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70C"
+  },
+  {
+   "id": 182496,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70C"
+  },
+  {
+   "id": 182497,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70D"
+  },
+  {
+   "id": 182498,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70D"
+  },
+  {
+   "id": 182499,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70E"
+  },
+  {
+   "id": 182500,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70E"
+  },
+  {
+   "id": 182501,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70F"
+  },
+  {
+   "id": 182502,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70F"
+  },
+  {
+   "id": 182503,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70G"
+  },
+  {
+   "id": 182504,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70G"
+  },
+  {
+   "id": 182505,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70H"
+  },
+  {
+   "id": 182506,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70H"
+  },
+  {
+   "id": 182507,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70I"
+  },
+  {
+   "id": 182508,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70I"
+  },
+  {
+   "id": 182509,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70J"
+  },
+  {
+   "id": 182510,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 70J"
+  },
+  {
+   "id": 182511,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 74"
+  },
+  {
+   "id": 182512,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 74"
+  },
+  {
+   "id": 182513,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 75"
+  },
+  {
+   "id": 182514,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 75"
+  },
+  {
+   "id": 182515,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 76A"
+  },
+  {
+   "id": 182516,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 76A"
+  },
+  {
+   "id": 182517,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 76B"
+  },
+  {
+   "id": 182518,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 76B"
+  },
+  {
+   "id": 182519,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 77"
+  },
+  {
+   "id": 182520,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 77"
+  },
+  {
+   "id": 182521,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC 85"
+  },
+  {
+   "id": 182522,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC 85"
+  },
+  {
+   "id": 182523,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FIRTC84"
+  },
+  {
+   "id": 182524,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FIRTC84"
+  },
+  {
+   "id": 182525,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FRNCH 1"
+  },
+  {
+   "id": 182526,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FRNCH 1"
+  },
+  {
+   "id": 182527,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FRNCH 2"
+  },
+  {
+   "id": 182528,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FRNCH 2"
+  },
+  {
+   "id": 182529,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 10"
+  },
+  {
+   "id": 182530,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 10"
+  },
+  {
+   "id": 182531,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 14"
+  },
+  {
+   "id": 182532,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 14"
+  },
+  {
+   "id": 182533,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 15"
+  },
+  {
+   "id": 182534,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 15"
+  },
+  {
+   "id": 182535,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 17"
+  },
+  {
+   "id": 182536,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 17"
+  },
+  {
+   "id": 182537,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 19"
+  },
+  {
+   "id": 182538,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 19"
+  },
+  {
+   "id": 182539,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 2"
+  },
+  {
+   "id": 182540,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 2"
+  },
+  {
+   "id": 182541,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 4"
+  },
+  {
+   "id": 182542,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 4"
+  },
+  {
+   "id": 182543,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 40"
+  },
+  {
+   "id": 182544,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 40"
+  },
+  {
+   "id": 182545,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 5"
+  },
+  {
+   "id": 182546,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 5"
+  },
+  {
+   "id": 182547,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 6"
+  },
+  {
+   "id": 182548,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 6"
+  },
+  {
+   "id": 182549,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "FTVE 8"
+  },
+  {
+   "id": 182550,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "FTVE 8"
+  },
+  {
+   "id": 182551,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 1"
+  },
+  {
+   "id": 182552,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 1"
+  },
+  {
+   "id": 182553,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 10"
+  },
+  {
+   "id": 182554,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 10"
+  },
+  {
+   "id": 182555,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 11"
+  },
+  {
+   "id": 182556,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 11"
+  },
+  {
+   "id": 182557,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 12"
+  },
+  {
+   "id": 182558,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 12"
+  },
+  {
+   "id": 182559,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 13"
+  },
+  {
+   "id": 182560,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 13"
+  },
+  {
+   "id": 182561,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 1L"
+  },
+  {
+   "id": 182562,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 1L"
+  },
+  {
+   "id": 182563,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 40"
+  },
+  {
+   "id": 182564,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 40"
+  },
+  {
+   "id": 182565,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 41"
+  },
+  {
+   "id": 182566,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 41"
+  },
+  {
+   "id": 182567,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 42"
+  },
+  {
+   "id": 182568,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 42"
+  },
+  {
+   "id": 182569,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 43"
+  },
+  {
+   "id": 182570,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 43"
+  },
+  {
+   "id": 182571,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 5"
+  },
+  {
+   "id": 182572,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 5"
+  },
+  {
+   "id": 182573,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOG 6"
+  },
+  {
+   "id": 182574,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOG 6"
+  },
+  {
+   "id": 182575,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL 10L"
+  },
+  {
+   "id": 182576,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL 10L"
+  },
+  {
+   "id": 182577,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL 11L"
+  },
+  {
+   "id": 182578,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL 11L"
+  },
+  {
+   "id": 182579,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL 12"
+  },
+  {
+   "id": 182580,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL 12"
+  },
+  {
+   "id": 182581,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL 20"
+  },
+  {
+   "id": 182582,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL 20"
+  },
+  {
+   "id": 182583,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL 8"
+  },
+  {
+   "id": 182584,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL 8"
+  },
+  {
+   "id": 182585,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL 8L"
+  },
+  {
+   "id": 182586,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL 8L"
+  },
+  {
+   "id": 182587,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL40"
+  },
+  {
+   "id": 182588,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL40"
+  },
+  {
+   "id": 182589,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL42"
+  },
+  {
+   "id": 182590,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL42"
+  },
+  {
+   "id": 182591,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL43"
+  },
+  {
+   "id": 182592,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL43"
+  },
+  {
+   "id": 182593,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL44"
+  },
+  {
+   "id": 182594,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL44"
+  },
+  {
+   "id": 182595,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GEOL45"
+  },
+  {
+   "id": 182596,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GEOL45"
+  },
+  {
+   "id": 182597,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 10"
+  },
+  {
+   "id": 182598,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 10"
+  },
+  {
+   "id": 182599,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 18"
+  },
+  {
+   "id": 182600,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 18"
+  },
+  {
+   "id": 182601,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 2"
+  },
+  {
+   "id": 182602,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 2"
+  },
+  {
+   "id": 182603,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 21"
+  },
+  {
+   "id": 182604,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 21"
+  },
+  {
+   "id": 182605,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 30"
+  },
+  {
+   "id": 182606,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 30"
+  },
+  {
+   "id": 182607,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 32"
+  },
+  {
+   "id": 182608,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 32"
+  },
+  {
+   "id": 182609,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 33"
+  },
+  {
+   "id": 182610,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 33"
+  },
+  {
+   "id": 182611,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 34"
+  },
+  {
+   "id": 182612,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 34"
+  },
+  {
+   "id": 182613,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 37"
+  },
+  {
+   "id": 182614,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 37"
+  },
+  {
+   "id": 182615,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 41"
+  },
+  {
+   "id": 182616,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 41"
+  },
+  {
+   "id": 182617,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 42"
+  },
+  {
+   "id": 182618,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 42"
+  },
+  {
+   "id": 182619,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 48"
+  },
+  {
+   "id": 182620,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 48"
+  },
+  {
+   "id": 182621,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 5"
+  },
+  {
+   "id": 182622,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 5"
+  },
+  {
+   "id": 182623,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 51"
+  },
+  {
+   "id": 182624,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 51"
+  },
+  {
+   "id": 182625,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 52"
+  },
+  {
+   "id": 182626,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 52"
+  },
+  {
+   "id": 182627,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 53"
+  },
+  {
+   "id": 182628,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 53"
+  },
+  {
+   "id": 182629,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 55A"
+  },
+  {
+   "id": 182630,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 55A"
+  },
+  {
+   "id": 182631,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 55B"
+  },
+  {
+   "id": 182632,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 55B"
+  },
+  {
+   "id": 182633,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 56"
+  },
+  {
+   "id": 182634,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 56"
+  },
+  {
+   "id": 182635,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 6"
+  },
+  {
+   "id": 182636,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 6"
+  },
+  {
+   "id": 182637,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 60"
+  },
+  {
+   "id": 182638,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 60"
+  },
+  {
+   "id": 182639,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 61"
+  },
+  {
+   "id": 182640,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 61"
+  },
+  {
+   "id": 182641,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 62"
+  },
+  {
+   "id": 182642,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 62"
+  },
+  {
+   "id": 182643,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 63"
+  },
+  {
+   "id": 182644,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 63"
+  },
+  {
+   "id": 182645,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 64"
+  },
+  {
+   "id": 182646,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 64"
+  },
+  {
+   "id": 182647,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 65"
+  },
+  {
+   "id": 182648,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 65"
+  },
+  {
+   "id": 182649,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 68"
+  },
+  {
+   "id": 182650,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 68"
+  },
+  {
+   "id": 182651,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 7"
+  },
+  {
+   "id": 182652,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 7"
+  },
+  {
+   "id": 182653,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 8"
+  },
+  {
+   "id": 182654,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 8"
+  },
+  {
+   "id": 182655,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS 9"
+  },
+  {
+   "id": 182656,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS 9"
+  },
+  {
+   "id": 182657,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "GNBUS49"
+  },
+  {
+   "id": 182658,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "GNBUS49"
+  },
+  {
+   "id": 182659,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 14"
+  },
+  {
+   "id": 182660,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 14"
+  },
+  {
+   "id": 182661,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 15"
+  },
+  {
+   "id": 182662,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 15"
+  },
+  {
+   "id": 182663,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 16A"
+  },
+  {
+   "id": 182664,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 16A"
+  },
+  {
+   "id": 182665,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 16B"
+  },
+  {
+   "id": 182666,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 16B"
+  },
+  {
+   "id": 182667,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 29"
+  },
+  {
+   "id": 182668,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 29"
+  },
+  {
+   "id": 182669,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 4A"
+  },
+  {
+   "id": 182670,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 4A"
+  },
+  {
+   "id": 182671,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 4B"
+  },
+  {
+   "id": 182672,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 4B"
+  },
+  {
+   "id": 182673,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 5A"
+  },
+  {
+   "id": 182674,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 5A"
+  },
+  {
+   "id": 182675,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 5B"
+  },
+  {
+   "id": 182676,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 5B"
+  },
+  {
+   "id": 182677,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST 7"
+  },
+  {
+   "id": 182678,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST 7"
+  },
+  {
+   "id": 182679,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 182680,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 182681,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 182682,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 182683,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 182684,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 182685,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HLTH 10"
+  },
+  {
+   "id": 182686,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HLTH 10"
+  },
+  {
+   "id": 182687,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HLTH 13"
+  },
+  {
+   "id": 182688,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HLTH 13"
+  },
+  {
+   "id": 182689,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HLTH 3"
+  },
+  {
+   "id": 182690,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HLTH 3"
+  },
+  {
+   "id": 182691,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HLTH 4"
+  },
+  {
+   "id": 182692,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HLTH 4"
+  },
+  {
+   "id": 182693,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HLTH 5"
+  },
+  {
+   "id": 182694,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HLTH 5"
+  },
+  {
+   "id": 182695,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HLTH 6"
+  },
+  {
+   "id": 182696,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HLTH 6"
+  },
+  {
+   "id": 182697,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HLTH2"
+  },
+  {
+   "id": 182698,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HLTH2"
+  },
+  {
+   "id": 182699,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUMAN 10"
+  },
+  {
+   "id": 182700,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUMAN 10"
+  },
+  {
+   "id": 182701,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUMAN 11"
+  },
+  {
+   "id": 182702,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUMAN 11"
+  },
+  {
+   "id": 182703,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUMAN 20"
+  },
+  {
+   "id": 182704,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUMAN 20"
+  },
+  {
+   "id": 182705,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUMAN 31"
+  },
+  {
+   "id": 182706,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUMAN 31"
+  },
+  {
+   "id": 182707,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUMAN 34"
+  },
+  {
+   "id": 182708,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUMAN 34"
+  },
+  {
+   "id": 182709,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUMAN 5"
+  },
+  {
+   "id": 182710,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUMAN26A"
+  },
+  {
+   "id": 182711,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUMAN26A"
+  },
+  {
+   "id": 182712,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUMAN26B"
+  },
+  {
+   "id": 182713,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUMAN26B"
+  },
+  {
+   "id": 182714,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 10"
+  },
+  {
+   "id": 182715,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 10"
+  },
+  {
+   "id": 182716,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 11"
+  },
+  {
+   "id": 182717,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 11"
+  },
+  {
+   "id": 182718,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 20"
+  },
+  {
+   "id": 182719,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 20"
+  },
+  {
+   "id": 182720,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 21"
+  },
+  {
+   "id": 182721,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 21"
+  },
+  {
+   "id": 182722,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 22"
+  },
+  {
+   "id": 182723,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 22"
+  },
+  {
+   "id": 182724,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 23"
+  },
+  {
+   "id": 182725,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 23"
+  },
+  {
+   "id": 182726,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 24"
+  },
+  {
+   "id": 182727,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 24"
+  },
+  {
+   "id": 182728,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 25"
+  },
+  {
+   "id": 182729,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 25"
+  },
+  {
+   "id": 182730,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 28"
+  },
+  {
+   "id": 182731,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 28"
+  },
+  {
+   "id": 182732,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 40"
+  },
+  {
+   "id": 182733,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 40"
+  },
+  {
+   "id": 182734,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 41"
+  },
+  {
+   "id": 182735,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 41"
+  },
+  {
+   "id": 182736,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV 44R"
+  },
+  {
+   "id": 182737,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV 44R"
+  },
+  {
+   "id": 182738,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV33"
+  },
+  {
+   "id": 182739,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV33"
+  },
+  {
+   "id": 182740,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "HUSEV45"
+  },
+  {
+   "id": 182741,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "HUSEV45"
+  },
+  {
+   "id": 182742,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "INTRN45A"
+  },
+  {
+   "id": 182743,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "INTRN45A"
+  },
+  {
+   "id": 182744,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "INTRN45B"
+  },
+  {
+   "id": 182745,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "INTRN45B"
+  },
+  {
+   "id": 182746,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "INTRN45C"
+  },
+  {
+   "id": 182747,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "INTRN45C"
+  },
+  {
+   "id": 182748,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "INTRN45D"
+  },
+  {
+   "id": 182749,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "INTRN45D"
+  },
+  {
+   "id": 182750,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.22"
+  },
+  {
+   "id": 182751,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.22"
+  },
+  {
+   "id": 182752,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.22"
+  },
+  {
+   "id": 182753,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.22"
+  },
+  {
+   "id": 182754,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.25"
+  },
+  {
+   "id": 182755,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.25"
+  },
+  {
+   "id": 182756,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.26"
+  },
+  {
+   "id": 182757,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.26"
+  },
+  {
+   "id": 182758,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.26"
+  },
+  {
+   "id": 182759,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.26"
+  },
+  {
+   "id": 182760,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.27"
+  },
+  {
+   "id": 182761,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.27"
+  },
+  {
+   "id": 182762,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.31"
+  },
+  {
+   "id": 182763,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.31"
+  },
+  {
+   "id": 182764,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.33"
+  },
+  {
+   "id": 182765,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.33"
+  },
+  {
+   "id": 182766,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.34"
+  },
+  {
+   "id": 182767,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.34"
+  },
+  {
+   "id": 182768,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.36"
+  },
+  {
+   "id": 182769,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.36"
+  },
+  {
+   "id": 182770,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.36B"
+  },
+  {
+   "id": 182771,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.36B"
+  },
+  {
+   "id": 182772,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.37"
+  },
+  {
+   "id": 182773,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.37"
+  },
+  {
+   "id": 182774,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.42"
+  },
+  {
+   "id": 182775,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.42"
+  },
+  {
+   "id": 182776,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.57"
+  },
+  {
+   "id": 182777,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.57"
+  },
+  {
+   "id": 182778,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.57B"
+  },
+  {
+   "id": 182779,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.57B"
+  },
+  {
+   "id": 182780,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.58"
+  },
+  {
+   "id": 182781,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.58"
+  },
+  {
+   "id": 182782,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.71"
+  },
+  {
+   "id": 182783,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.71"
+  },
+  {
+   "id": 182784,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.75"
+  },
+  {
+   "id": 182785,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.75"
+  },
+  {
+   "id": 182786,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.76"
+  },
+  {
+   "id": 182787,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.76"
+  },
+  {
+   "id": 182788,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.77"
+  },
+  {
+   "id": 182789,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.77"
+  },
+  {
+   "id": 182790,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 1.79"
+  },
+  {
+   "id": 182791,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 1.79"
+  },
+  {
+   "id": 182792,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 20"
+  },
+  {
+   "id": 182793,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 20"
+  },
+  {
+   "id": 182794,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 21A"
+  },
+  {
+   "id": 182795,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 21A"
+  },
+  {
+   "id": 182796,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 21B"
+  },
+  {
+   "id": 182797,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 21B"
+  },
+  {
+   "id": 182798,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 28"
+  },
+  {
+   "id": 182799,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 28"
+  },
+  {
+   "id": 182800,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 29A"
+  },
+  {
+   "id": 182801,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 29A"
+  },
+  {
+   "id": 182802,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 29B"
+  },
+  {
+   "id": 182803,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 29B"
+  },
+  {
+   "id": 182804,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 3"
+  },
+  {
+   "id": 182805,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 3"
+  },
+  {
+   "id": 182806,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 30A"
+  },
+  {
+   "id": 182807,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 30A"
+  },
+  {
+   "id": 182808,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 30B"
+  },
+  {
+   "id": 182809,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 30B"
+  },
+  {
+   "id": 182810,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 4"
+  },
+  {
+   "id": 182811,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 4"
+  },
+  {
+   "id": 182812,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 6"
+  },
+  {
+   "id": 182813,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 6"
+  },
+  {
+   "id": 182814,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 7"
+  },
+  {
+   "id": 182815,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 7"
+  },
+  {
+   "id": 182816,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES 9"
+  },
+  {
+   "id": 182817,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES 9"
+  },
+  {
+   "id": 182818,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES1.21"
+  },
+  {
+   "id": 182819,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES1.21"
+  },
+  {
+   "id": 182820,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES1.24"
+  },
+  {
+   "id": 182821,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES1.24"
+  },
+  {
+   "id": 182822,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES1.43"
+  },
+  {
+   "id": 182823,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES1.43"
+  },
+  {
+   "id": 182824,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES1.59"
+  },
+  {
+   "id": 182825,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES1.59"
+  },
+  {
+   "id": 182826,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES1.78"
+  },
+  {
+   "id": 182827,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES1.78"
+  },
+  {
+   "id": 182828,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES10"
+  },
+  {
+   "id": 182829,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES10"
+  },
+  {
+   "id": 182830,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "KINES24"
+  },
+  {
+   "id": 182831,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "KINES24"
+  },
+  {
+   "id": 182832,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN 590A"
+  },
+  {
+   "id": 182833,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN 590A"
+  },
+  {
+   "id": 182834,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN 590B"
+  },
+  {
+   "id": 182835,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN 590B"
+  },
+  {
+   "id": 182836,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN155"
+  },
+  {
+   "id": 182837,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN155"
+  },
+  {
+   "id": 182838,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN156"
+  },
+  {
+   "id": 182839,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN156"
+  },
+  {
+   "id": 182840,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN174"
+  },
+  {
+   "id": 182841,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN174"
+  },
+  {
+   "id": 182842,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN180"
+  },
+  {
+   "id": 182843,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN180"
+  },
+  {
+   "id": 182844,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN251"
+  },
+  {
+   "id": 182845,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN251"
+  },
+  {
+   "id": 182846,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN515"
+  },
+  {
+   "id": 182847,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN515"
+  },
+  {
+   "id": 182848,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN518"
+  },
+  {
+   "id": 182849,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN518"
+  },
+  {
+   "id": 182850,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN551"
+  },
+  {
+   "id": 182851,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN551"
+  },
+  {
+   "id": 182852,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN555"
+  },
+  {
+   "id": 182853,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN555"
+  },
+  {
+   "id": 182854,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN556"
+  },
+  {
+   "id": 182855,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN556"
+  },
+  {
+   "id": 182856,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LEARN575"
+  },
+  {
+   "id": 182857,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LEARN575"
+  },
+  {
+   "id": 182858,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "LIBSC 1"
+  },
+  {
+   "id": 182859,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "LIBSC 1"
+  },
+  {
+   "id": 182860,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 10"
+  },
+  {
+   "id": 182861,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 10"
+  },
+  {
+   "id": 182862,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 15"
+  },
+  {
+   "id": 182863,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 15"
+  },
+  {
+   "id": 182864,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 16"
+  },
+  {
+   "id": 182865,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 16"
+  },
+  {
+   "id": 182866,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 1A"
+  },
+  {
+   "id": 182867,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 1A"
+  },
+  {
+   "id": 182868,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 1B"
+  },
+  {
+   "id": 182869,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 1B"
+  },
+  {
+   "id": 182870,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 1C"
+  },
+  {
+   "id": 182871,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 1C"
+  },
+  {
+   "id": 182872,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 2"
+  },
+  {
+   "id": 182873,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 2"
+  },
+  {
+   "id": 182874,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 20"
+  },
+  {
+   "id": 182875,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 20"
+  },
+  {
+   "id": 182876,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 21"
+  },
+  {
+   "id": 182877,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 21"
+  },
+  {
+   "id": 182878,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 25"
+  },
+  {
+   "id": 182879,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 25"
+  },
+  {
+   "id": 182880,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 3"
+  },
+  {
+   "id": 182881,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 3"
+  },
+  {
+   "id": 182882,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 501A"
+  },
+  {
+   "id": 182883,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 501A"
+  },
+  {
+   "id": 182884,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 51"
+  },
+  {
+   "id": 182885,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 51"
+  },
+  {
+   "id": 182886,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 55"
+  },
+  {
+   "id": 182887,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 55"
+  },
+  {
+   "id": 182888,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 570"
+  },
+  {
+   "id": 182889,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 570"
+  },
+  {
+   "id": 182890,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 571"
+  },
+  {
+   "id": 182891,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 571"
+  },
+  {
+   "id": 182892,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 579"
+  },
+  {
+   "id": 182893,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 579"
+  },
+  {
+   "id": 182894,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 7"
+  },
+  {
+   "id": 182895,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 7"
+  },
+  {
+   "id": 182896,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 7S"
+  },
+  {
+   "id": 182897,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 7S"
+  },
+  {
+   "id": 182898,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH 9"
+  },
+  {
+   "id": 182899,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH 9"
+  },
+  {
+   "id": 182900,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH101"
+  },
+  {
+   "id": 182901,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH101"
+  },
+  {
+   "id": 182902,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH52"
+  },
+  {
+   "id": 182903,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH52"
+  },
+  {
+   "id": 182904,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH58"
+  },
+  {
+   "id": 182905,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH58"
+  },
+  {
+   "id": 182906,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MATH59"
+  },
+  {
+   "id": 182907,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MATH59"
+  },
+  {
+   "id": 182908,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MCOMM 14"
+  },
+  {
+   "id": 182909,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MCOMM 14"
+  },
+  {
+   "id": 182910,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MCOMM 15"
+  },
+  {
+   "id": 182911,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MCOMM 15"
+  },
+  {
+   "id": 182912,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MCOMM 19"
+  },
+  {
+   "id": 182913,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MCOMM 19"
+  },
+  {
+   "id": 182914,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MCOMM 2"
+  },
+  {
+   "id": 182915,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MCOMM 2"
+  },
+  {
+   "id": 182916,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MCOMM 4"
+  },
+  {
+   "id": 182917,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MCOMM 4"
+  },
+  {
+   "id": 182918,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MCOMM 40"
+  },
+  {
+   "id": 182919,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MCOMM 40"
+  },
+  {
+   "id": 182920,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MCOMM 8"
+  },
+  {
+   "id": 182921,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MCOMM 8"
+  },
+  {
+   "id": 182922,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MCOMM3"
+  },
+  {
+   "id": 182923,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MCOMM3"
+  },
+  {
+   "id": 182924,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MFGT 20"
+  },
+  {
+   "id": 182925,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MFGT 20"
+  },
+  {
+   "id": 182926,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MFGT 21"
+  },
+  {
+   "id": 182927,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MFGT 21"
+  },
+  {
+   "id": 182928,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MFGT 34"
+  },
+  {
+   "id": 182929,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MFGT 34"
+  },
+  {
+   "id": 182930,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MFGT 35"
+  },
+  {
+   "id": 182931,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MFGT 35"
+  },
+  {
+   "id": 182932,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MFGT 60"
+  },
+  {
+   "id": 182933,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MFGT 60"
+  },
+  {
+   "id": 182934,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MFGT 62"
+  },
+  {
+   "id": 182935,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MFGT 62"
+  },
+  {
+   "id": 182936,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MFGT50"
+  },
+  {
+   "id": 182937,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MFGT50"
+  },
+  {
+   "id": 182938,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MFGT51"
+  },
+  {
+   "id": 182939,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MFGT51"
+  },
+  {
+   "id": 182940,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MFGT55"
+  },
+  {
+   "id": 182941,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MFGT55"
+  },
+  {
+   "id": 182942,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1"
+  },
+  {
+   "id": 182943,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1"
+  },
+  {
+   "id": 182944,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 12"
+  },
+  {
+   "id": 182945,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 12"
+  },
+  {
+   "id": 182946,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 15"
+  },
+  {
+   "id": 182947,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 15"
+  },
+  {
+   "id": 182948,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 16"
+  },
+  {
+   "id": 182949,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 16"
+  },
+  {
+   "id": 182950,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 17"
+  },
+  {
+   "id": 182951,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 17"
+  },
+  {
+   "id": 182952,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 18"
+  },
+  {
+   "id": 182953,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 18"
+  },
+  {
+   "id": 182954,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1A"
+  },
+  {
+   "id": 182955,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1A"
+  },
+  {
+   "id": 182956,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1B"
+  },
+  {
+   "id": 182957,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1B"
+  },
+  {
+   "id": 182958,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1C"
+  },
+  {
+   "id": 182959,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1C"
+  },
+  {
+   "id": 182960,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1D"
+  },
+  {
+   "id": 182961,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1D"
+  },
+  {
+   "id": 182962,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1E"
+  },
+  {
+   "id": 182963,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 1E"
+  },
+  {
+   "id": 182964,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 26R"
+  },
+  {
+   "id": 182965,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 26R"
+  },
+  {
+   "id": 182966,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 28R"
+  },
+  {
+   "id": 182967,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 28R"
+  },
+  {
+   "id": 182968,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2A"
+  },
+  {
+   "id": 182969,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2A"
+  },
+  {
+   "id": 182970,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2B"
+  },
+  {
+   "id": 182971,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2B"
+  },
+  {
+   "id": 182972,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2C"
+  },
+  {
+   "id": 182973,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2C"
+  },
+  {
+   "id": 182974,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2D"
+  },
+  {
+   "id": 182975,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2D"
+  },
+  {
+   "id": 182976,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2E"
+  },
+  {
+   "id": 182977,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 2E"
+  },
+  {
+   "id": 182978,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 3"
+  },
+  {
+   "id": 182979,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 3"
+  },
+  {
+   "id": 182980,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30AR"
+  },
+  {
+   "id": 182981,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30AR"
+  },
+  {
+   "id": 182982,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30BR"
+  },
+  {
+   "id": 182983,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30BR"
+  },
+  {
+   "id": 182984,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30CR"
+  },
+  {
+   "id": 182985,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30CR"
+  },
+  {
+   "id": 182986,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30DR"
+  },
+  {
+   "id": 182987,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30DR"
+  },
+  {
+   "id": 182988,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30ER"
+  },
+  {
+   "id": 182989,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30ER"
+  },
+  {
+   "id": 182990,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30GR"
+  },
+  {
+   "id": 182991,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 30GR"
+  },
+  {
+   "id": 182992,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 31R"
+  },
+  {
+   "id": 182993,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 31R"
+  },
+  {
+   "id": 182994,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 32R"
+  },
+  {
+   "id": 182995,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 32R"
+  },
+  {
+   "id": 182996,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 34R"
+  },
+  {
+   "id": 182997,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 34R"
+  },
+  {
+   "id": 182998,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 35"
+  },
+  {
+   "id": 182999,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 35"
+  },
+  {
+   "id": 183000,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 36A"
+  },
+  {
+   "id": 183001,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 36A"
+  },
+  {
+   "id": 183002,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 36B"
+  },
+  {
+   "id": 183003,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 36B"
+  },
+  {
+   "id": 183004,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 40A"
+  },
+  {
+   "id": 183005,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 40A"
+  },
+  {
+   "id": 183006,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 41A"
+  },
+  {
+   "id": 183007,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 41A"
+  },
+  {
+   "id": 183008,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 42A"
+  },
+  {
+   "id": 183009,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 42A"
+  },
+  {
+   "id": 183010,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 43R"
+  },
+  {
+   "id": 183011,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 43R"
+  },
+  {
+   "id": 183012,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 47R"
+  },
+  {
+   "id": 183013,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 47R"
+  },
+  {
+   "id": 183014,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 535"
+  },
+  {
+   "id": 183015,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 535"
+  },
+  {
+   "id": 183016,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 540"
+  },
+  {
+   "id": 183017,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 540"
+  },
+  {
+   "id": 183018,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 541"
+  },
+  {
+   "id": 183019,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 541"
+  },
+  {
+   "id": 183020,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 543"
+  },
+  {
+   "id": 183021,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 543"
+  },
+  {
+   "id": 183022,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 547"
+  },
+  {
+   "id": 183023,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 547"
+  },
+  {
+   "id": 183024,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 554"
+  },
+  {
+   "id": 183025,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 554"
+  },
+  {
+   "id": 183026,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 558"
+  },
+  {
+   "id": 183027,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 558"
+  },
+  {
+   "id": 183028,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 8A"
+  },
+  {
+   "id": 183029,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 8A"
+  },
+  {
+   "id": 183030,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC 8B"
+  },
+  {
+   "id": 183031,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC 8B"
+  },
+  {
+   "id": 183032,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC33R"
+  },
+  {
+   "id": 183033,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC33R"
+  },
+  {
+   "id": 183034,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC37A"
+  },
+  {
+   "id": 183035,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC37A"
+  },
+  {
+   "id": 183036,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC37B"
+  },
+  {
+   "id": 183037,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC37B"
+  },
+  {
+   "id": 183038,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC37C"
+  },
+  {
+   "id": 183039,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC37C"
+  },
+  {
+   "id": 183040,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC40B"
+  },
+  {
+   "id": 183041,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC40B"
+  },
+  {
+   "id": 183042,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC40C"
+  },
+  {
+   "id": 183043,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC40C"
+  },
+  {
+   "id": 183044,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC40D"
+  },
+  {
+   "id": 183045,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC40D"
+  },
+  {
+   "id": 183046,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC41B"
+  },
+  {
+   "id": 183047,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC41B"
+  },
+  {
+   "id": 183048,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC42B"
+  },
+  {
+   "id": 183049,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC42B"
+  },
+  {
+   "id": 183050,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC44R"
+  },
+  {
+   "id": 183051,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC44R"
+  },
+  {
+   "id": 183052,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC533"
+  },
+  {
+   "id": 183053,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC533"
+  },
+  {
+   "id": 183054,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "MUSIC537"
+  },
+  {
+   "id": 183055,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "MUSIC537"
+  },
+  {
+   "id": 183056,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NTRSC 12"
+  },
+  {
+   "id": 183057,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NTRSC 12"
+  },
+  {
+   "id": 183058,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NTRSC 15"
+  },
+  {
+   "id": 183059,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NTRSC 15"
+  },
+  {
+   "id": 183060,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NTRSC 24"
+  },
+  {
+   "id": 183061,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NTRSC 24"
+  },
+  {
+   "id": 183062,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NTRSC 5"
+  },
+  {
+   "id": 183063,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NTRSC 5"
+  },
+  {
+   "id": 183064,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 1"
+  },
+  {
+   "id": 183065,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 1"
+  },
+  {
+   "id": 183066,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 11A"
+  },
+  {
+   "id": 183067,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 11A"
+  },
+  {
+   "id": 183068,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 11B"
+  },
+  {
+   "id": 183069,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 11B"
+  },
+  {
+   "id": 183070,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 12A"
+  },
+  {
+   "id": 183071,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 12A"
+  },
+  {
+   "id": 183072,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 12B"
+  },
+  {
+   "id": 183073,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 12B"
+  },
+  {
+   "id": 183074,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 12C"
+  },
+  {
+   "id": 183075,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 12C"
+  },
+  {
+   "id": 183076,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 13A"
+  },
+  {
+   "id": 183077,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 13A"
+  },
+  {
+   "id": 183078,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 13B"
+  },
+  {
+   "id": 183079,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 13B"
+  },
+  {
+   "id": 183080,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 13C"
+  },
+  {
+   "id": 183081,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 13C"
+  },
+  {
+   "id": 183082,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 14A"
+  },
+  {
+   "id": 183083,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 14A"
+  },
+  {
+   "id": 183084,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 14B"
+  },
+  {
+   "id": 183085,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 14B"
+  },
+  {
+   "id": 183086,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 14C"
+  },
+  {
+   "id": 183087,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 14C"
+  },
+  {
+   "id": 183088,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 18"
+  },
+  {
+   "id": 183089,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 18"
+  },
+  {
+   "id": 183090,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 2"
+  },
+  {
+   "id": 183091,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 2"
+  },
+  {
+   "id": 183092,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 21"
+  },
+  {
+   "id": 183093,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 21"
+  },
+  {
+   "id": 183094,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 22"
+  },
+  {
+   "id": 183095,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 22"
+  },
+  {
+   "id": 183096,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 26"
+  },
+  {
+   "id": 183097,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 26"
+  },
+  {
+   "id": 183098,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 3"
+  },
+  {
+   "id": 183099,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 3"
+  },
+  {
+   "id": 183100,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 33"
+  },
+  {
+   "id": 183101,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 33"
+  },
+  {
+   "id": 183102,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 36"
+  },
+  {
+   "id": 183103,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 36"
+  },
+  {
+   "id": 183104,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 37"
+  },
+  {
+   "id": 183105,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 37"
+  },
+  {
+   "id": 183106,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 4"
+  },
+  {
+   "id": 183107,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 4"
+  },
+  {
+   "id": 183108,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 51"
+  },
+  {
+   "id": 183109,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 51"
+  },
+  {
+   "id": 183110,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 55"
+  },
+  {
+   "id": 183111,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 55"
+  },
+  {
+   "id": 183112,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 56"
+  },
+  {
+   "id": 183113,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 56"
+  },
+  {
+   "id": 183114,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "NURS 57"
+  },
+  {
+   "id": 183115,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "NURS 57"
+  },
+  {
+   "id": 183116,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 183117,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 183118,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHIL 12"
+  },
+  {
+   "id": 183119,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHIL 12"
+  },
+  {
+   "id": 183120,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 183121,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 183122,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHIL 20"
+  },
+  {
+   "id": 183123,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHIL 20"
+  },
+  {
+   "id": 183124,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHIL 3"
+  },
+  {
+   "id": 183125,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHIL 3"
+  },
+  {
+   "id": 183126,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 183127,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 183128,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO 13"
+  },
+  {
+   "id": 183129,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO 13"
+  },
+  {
+   "id": 183130,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO 22"
+  },
+  {
+   "id": 183131,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO 22"
+  },
+  {
+   "id": 183132,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO 33"
+  },
+  {
+   "id": 183133,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO 33"
+  },
+  {
+   "id": 183134,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO 35"
+  },
+  {
+   "id": 183135,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO 35"
+  },
+  {
+   "id": 183136,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO 36A"
+  },
+  {
+   "id": 183137,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO 36A"
+  },
+  {
+   "id": 183138,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO 36B"
+  },
+  {
+   "id": 183139,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO 36B"
+  },
+  {
+   "id": 183140,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO 36C"
+  },
+  {
+   "id": 183141,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO 36C"
+  },
+  {
+   "id": 183142,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO27"
+  },
+  {
+   "id": 183143,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO27"
+  },
+  {
+   "id": 183144,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO38"
+  },
+  {
+   "id": 183145,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO38"
+  },
+  {
+   "id": 183146,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHOTO39"
+  },
+  {
+   "id": 183147,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHOTO39"
+  },
+  {
+   "id": 183148,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 183149,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 183150,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 183151,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 183152,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYS 3A"
+  },
+  {
+   "id": 183153,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYS 3A"
+  },
+  {
+   "id": 183154,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYS 3B"
+  },
+  {
+   "id": 183155,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYS 3B"
+  },
+  {
+   "id": 183156,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 183157,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 183158,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 183159,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 183160,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 183161,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 183162,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYSC 10A"
+  },
+  {
+   "id": 183163,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYSC 10A"
+  },
+  {
+   "id": 183164,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYSC 10AL"
+  },
+  {
+   "id": 183165,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYSC 10AL"
+  },
+  {
+   "id": 183166,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYSC 10B"
+  },
+  {
+   "id": 183167,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYSC 10B"
+  },
+  {
+   "id": 183168,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PHYSC 10C"
+  },
+  {
+   "id": 183169,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PHYSC 10C"
+  },
+  {
+   "id": 183170,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PLSCI 20"
+  },
+  {
+   "id": 183171,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PLSCI 20"
+  },
+  {
+   "id": 183172,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PLSCI 20A"
+  },
+  {
+   "id": 183173,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PLSCI 20A"
+  },
+  {
+   "id": 183174,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PLSCI 22"
+  },
+  {
+   "id": 183175,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PLSCI 22"
+  },
+  {
+   "id": 183176,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PLSCI 22A"
+  },
+  {
+   "id": 183177,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PLSCI 22A"
+  },
+  {
+   "id": 183178,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 183179,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 183180,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "POLSC 2"
+  },
+  {
+   "id": 183181,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "POLSC 2"
+  },
+  {
+   "id": 183182,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "POLSC 3"
+  },
+  {
+   "id": 183183,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "POLSC 3"
+  },
+  {
+   "id": 183184,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "POLSC 6"
+  },
+  {
+   "id": 183185,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "POLSC 6"
+  },
+  {
+   "id": 183186,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "POLSC 7"
+  },
+  {
+   "id": 183187,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "POLSC 7"
+  },
+  {
+   "id": 183188,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "POLSC8"
+  },
+  {
+   "id": 183189,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "POLSC8"
+  },
+  {
+   "id": 183190,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 183191,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 183192,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCH 12"
+  },
+  {
+   "id": 183193,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCH 12"
+  },
+  {
+   "id": 183194,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCH 22"
+  },
+  {
+   "id": 183195,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCH 22"
+  },
+  {
+   "id": 183196,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCH 33"
+  },
+  {
+   "id": 183197,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCH 33"
+  },
+  {
+   "id": 183198,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCH 41"
+  },
+  {
+   "id": 183199,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCH 41"
+  },
+  {
+   "id": 183200,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCH 46"
+  },
+  {
+   "id": 183201,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCH 46"
+  },
+  {
+   "id": 183202,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCH 6"
+  },
+  {
+   "id": 183203,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCH 6"
+  },
+  {
+   "id": 183204,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCH 7"
+  },
+  {
+   "id": 183205,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCH 7"
+  },
+  {
+   "id": 183206,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 50"
+  },
+  {
+   "id": 183207,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 50"
+  },
+  {
+   "id": 183208,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 51"
+  },
+  {
+   "id": 183209,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 51"
+  },
+  {
+   "id": 183210,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 52"
+  },
+  {
+   "id": 183211,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 52"
+  },
+  {
+   "id": 183212,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 53"
+  },
+  {
+   "id": 183213,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 53"
+  },
+  {
+   "id": 183214,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 54"
+  },
+  {
+   "id": 183215,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 54"
+  },
+  {
+   "id": 183216,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 55"
+  },
+  {
+   "id": 183217,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 55"
+  },
+  {
+   "id": 183218,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 56"
+  },
+  {
+   "id": 183219,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 56"
+  },
+  {
+   "id": 183220,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 57"
+  },
+  {
+   "id": 183221,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 57"
+  },
+  {
+   "id": 183222,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 58"
+  },
+  {
+   "id": 183223,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 58"
+  },
+  {
+   "id": 183224,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 59"
+  },
+  {
+   "id": 183225,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 59"
+  },
+  {
+   "id": 183226,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 60"
+  },
+  {
+   "id": 183227,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 60"
+  },
+  {
+   "id": 183228,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 61"
+  },
+  {
+   "id": 183229,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 61"
+  },
+  {
+   "id": 183230,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 62"
+  },
+  {
+   "id": 183231,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 62"
+  },
+  {
+   "id": 183232,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "PSYCT 63"
+  },
+  {
+   "id": 183233,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "PSYCT 63"
+  },
+  {
+   "id": 183234,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 1"
+  },
+  {
+   "id": 183235,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 1"
+  },
+  {
+   "id": 183236,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 12"
+  },
+  {
+   "id": 183237,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 12"
+  },
+  {
+   "id": 183238,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 2"
+  },
+  {
+   "id": 183239,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 2"
+  },
+  {
+   "id": 183240,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 3A"
+  },
+  {
+   "id": 183241,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 3A"
+  },
+  {
+   "id": 183242,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 3B"
+  },
+  {
+   "id": 183243,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 3B"
+  },
+  {
+   "id": 183244,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 3C"
+  },
+  {
+   "id": 183245,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 3C"
+  },
+  {
+   "id": 183246,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 3D"
+  },
+  {
+   "id": 183247,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 3D"
+  },
+  {
+   "id": 183248,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 5"
+  },
+  {
+   "id": 183249,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 5"
+  },
+  {
+   "id": 183250,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 55"
+  },
+  {
+   "id": 183251,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 55"
+  },
+  {
+   "id": 183252,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 6B"
+  },
+  {
+   "id": 183253,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 6B"
+  },
+  {
+   "id": 183254,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 6C"
+  },
+  {
+   "id": 183255,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 6C"
+  },
+  {
+   "id": 183256,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 6D"
+  },
+  {
+   "id": 183257,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 6D"
+  },
+  {
+   "id": 183258,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 6E"
+  },
+  {
+   "id": 183259,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 6E"
+  },
+  {
+   "id": 183260,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 7"
+  },
+  {
+   "id": 183261,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 7"
+  },
+  {
+   "id": 183262,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 8"
+  },
+  {
+   "id": 183263,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 8"
+  },
+  {
+   "id": 183264,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT 9"
+  },
+  {
+   "id": 183265,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT 9"
+  },
+  {
+   "id": 183266,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT4"
+  },
+  {
+   "id": 183267,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT4"
+  },
+  {
+   "id": 183268,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "RADT6A"
+  },
+  {
+   "id": 183269,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "RADT6A"
+  },
+  {
+   "id": 183270,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SIGN 1"
+  },
+  {
+   "id": 183271,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SIGN 1"
+  },
+  {
+   "id": 183272,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SIGN 2"
+  },
+  {
+   "id": 183273,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SIGN 2"
+  },
+  {
+   "id": 183274,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SIGN3"
+  },
+  {
+   "id": 183275,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SIGN3"
+  },
+  {
+   "id": 183276,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SIGN61"
+  },
+  {
+   "id": 183277,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SIGN61"
+  },
+  {
+   "id": 183278,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SOCIL 1"
+  },
+  {
+   "id": 183279,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SOCIL 1"
+  },
+  {
+   "id": 183280,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SOCIL 10"
+  },
+  {
+   "id": 183281,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SOCIL 10"
+  },
+  {
+   "id": 183282,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SOCIL 2"
+  },
+  {
+   "id": 183283,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SOCIL 2"
+  },
+  {
+   "id": 183284,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SOCIL 5"
+  },
+  {
+   "id": 183285,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SOCIL 5"
+  },
+  {
+   "id": 183286,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SOCIL 6"
+  },
+  {
+   "id": 183287,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SOCIL 6"
+  },
+  {
+   "id": 183288,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SOCIL30"
+  },
+  {
+   "id": 183289,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SOCIL30"
+  },
+  {
+   "id": 183290,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SOCIL8"
+  },
+  {
+   "id": 183291,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SOCIL8"
+  },
+  {
+   "id": 183292,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 183293,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 183294,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 183295,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 183296,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPAN 20A"
+  },
+  {
+   "id": 183297,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPAN 20A"
+  },
+  {
+   "id": 183298,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPAN 20B"
+  },
+  {
+   "id": 183299,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPAN 20B"
+  },
+  {
+   "id": 183300,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPAN10"
+  },
+  {
+   "id": 183301,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPAN10"
+  },
+  {
+   "id": 183302,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPAN3"
+  },
+  {
+   "id": 183303,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPAN3"
+  },
+  {
+   "id": 183304,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPAN36"
+  },
+  {
+   "id": 183305,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPAN36"
+  },
+  {
+   "id": 183306,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPAN4"
+  },
+  {
+   "id": 183307,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPAN4"
+  },
+  {
+   "id": 183308,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPECH 2"
+  },
+  {
+   "id": 183309,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPECH 2"
+  },
+  {
+   "id": 183310,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPECH 3"
+  },
+  {
+   "id": 183311,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPECH 3"
+  },
+  {
+   "id": 183312,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPECH 4R"
+  },
+  {
+   "id": 183313,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPECH 4R"
+  },
+  {
+   "id": 183314,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPECH 6"
+  },
+  {
+   "id": 183315,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPECH 6"
+  },
+  {
+   "id": 183316,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPECH 7"
+  },
+  {
+   "id": 183317,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPECH 7"
+  },
+  {
+   "id": 183318,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "SPECH 8"
+  },
+  {
+   "id": 183319,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "SPECH 8"
+  },
+  {
+   "id": 183320,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "STAT 100"
+  },
+  {
+   "id": 183321,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "STAT 100"
+  },
+  {
+   "id": 183322,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 183323,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 183324,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "STAT500"
+  },
+  {
+   "id": 183325,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "STAT500"
+  },
+  {
+   "id": 183326,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 10"
+  },
+  {
+   "id": 183327,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 10"
+  },
+  {
+   "id": 183328,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 11A"
+  },
+  {
+   "id": 183329,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 11A"
+  },
+  {
+   "id": 183330,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 11B"
+  },
+  {
+   "id": 183331,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 11B"
+  },
+  {
+   "id": 183332,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 12A"
+  },
+  {
+   "id": 183333,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 12A"
+  },
+  {
+   "id": 183334,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 12B"
+  },
+  {
+   "id": 183335,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 12B"
+  },
+  {
+   "id": 183336,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 26R"
+  },
+  {
+   "id": 183337,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 26R"
+  },
+  {
+   "id": 183338,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 29R"
+  },
+  {
+   "id": 183339,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 29R"
+  },
+  {
+   "id": 183340,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 30"
+  },
+  {
+   "id": 183341,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 30"
+  },
+  {
+   "id": 183342,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 32"
+  },
+  {
+   "id": 183343,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 32"
+  },
+  {
+   "id": 183344,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 33"
+  },
+  {
+   "id": 183345,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 33"
+  },
+  {
+   "id": 183346,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 34"
+  },
+  {
+   "id": 183347,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 34"
+  },
+  {
+   "id": 183348,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 45A"
+  },
+  {
+   "id": 183349,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 45A"
+  },
+  {
+   "id": 183350,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 45B"
+  },
+  {
+   "id": 183351,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 45B"
+  },
+  {
+   "id": 183352,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 45C"
+  },
+  {
+   "id": 183353,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 45C"
+  },
+  {
+   "id": 183354,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 526"
+  },
+  {
+   "id": 183355,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 526"
+  },
+  {
+   "id": 183356,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "THART 529"
+  },
+  {
+   "id": 183357,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "THART 529"
+  },
+  {
+   "id": 183358,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 1"
+  },
+  {
+   "id": 183359,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 1"
+  },
+  {
+   "id": 183360,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 10"
+  },
+  {
+   "id": 183361,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 10"
+  },
+  {
+   "id": 183362,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 12"
+  },
+  {
+   "id": 183363,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 12"
+  },
+  {
+   "id": 183364,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 13"
+  },
+  {
+   "id": 183365,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 13"
+  },
+  {
+   "id": 183366,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 2"
+  },
+  {
+   "id": 183367,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 2"
+  },
+  {
+   "id": 183368,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 2A"
+  },
+  {
+   "id": 183369,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 2A"
+  },
+  {
+   "id": 183370,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 3"
+  },
+  {
+   "id": 183371,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 3"
+  },
+  {
+   "id": 183372,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 4"
+  },
+  {
+   "id": 183373,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 4"
+  },
+  {
+   "id": 183374,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 52"
+  },
+  {
+   "id": 183375,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 52"
+  },
+  {
+   "id": 183376,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 53A"
+  },
+  {
+   "id": 183377,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 53A"
+  },
+  {
+   "id": 183378,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 53B"
+  },
+  {
+   "id": 183379,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 53B"
+  },
+  {
+   "id": 183380,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 53C"
+  },
+  {
+   "id": 183381,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 53C"
+  },
+  {
+   "id": 183382,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 53D"
+  },
+  {
+   "id": 183383,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 53D"
+  },
+  {
+   "id": 183384,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 54"
+  },
+  {
+   "id": 183385,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 54"
+  },
+  {
+   "id": 183386,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 55"
+  },
+  {
+   "id": 183387,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 55"
+  },
+  {
+   "id": 183388,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 56"
+  },
+  {
+   "id": 183389,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 56"
+  },
+  {
+   "id": 183390,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 59"
+  },
+  {
+   "id": 183391,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 59"
+  },
+  {
+   "id": 183392,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 5A"
+  },
+  {
+   "id": 183393,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 5A"
+  },
+  {
+   "id": 183394,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 5B"
+  },
+  {
+   "id": 183395,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 5B"
+  },
+  {
+   "id": 183396,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 5C"
+  },
+  {
+   "id": 183397,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 5C"
+  },
+  {
+   "id": 183398,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 5D"
+  },
+  {
+   "id": 183399,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 5D"
+  },
+  {
+   "id": 183400,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 7"
+  },
+  {
+   "id": 183401,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 7"
+  },
+  {
+   "id": 183402,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 8"
+  },
+  {
+   "id": 183403,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 8"
+  },
+  {
+   "id": 183404,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 9"
+  },
+  {
+   "id": 183405,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 9"
+  },
+  {
+   "id": 183406,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "VETT 91"
+  },
+  {
+   "id": 183407,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "VETT 91"
+  },
+  {
+   "id": 183408,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 10"
+  },
+  {
+   "id": 183409,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 10"
+  },
+  {
+   "id": 183410,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 12"
+  },
+  {
+   "id": 183411,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 12"
+  },
+  {
+   "id": 183412,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 20"
+  },
+  {
+   "id": 183413,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 20"
+  },
+  {
+   "id": 183414,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 22"
+  },
+  {
+   "id": 183415,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 22"
+  },
+  {
+   "id": 183416,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 40"
+  },
+  {
+   "id": 183417,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 40"
+  },
+  {
+   "id": 183418,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 42"
+  },
+  {
+   "id": 183419,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 42"
+  },
+  {
+   "id": 183420,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 50"
+  },
+  {
+   "id": 183421,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 50"
+  },
+  {
+   "id": 183422,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 52"
+  },
+  {
+   "id": 183423,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 52"
+  },
+  {
+   "id": 183424,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 62"
+  },
+  {
+   "id": 183425,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 62"
+  },
+  {
+   "id": 183426,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 64"
+  },
+  {
+   "id": 183427,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 64"
+  },
+  {
+   "id": 183428,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 83"
+  },
+  {
+   "id": 183429,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 83"
+  },
+  {
+   "id": 183430,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 84"
+  },
+  {
+   "id": 183431,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 84"
+  },
+  {
+   "id": 183432,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 85"
+  },
+  {
+   "id": 183433,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 85"
+  },
+  {
+   "id": 183434,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 88"
+  },
+  {
+   "id": 183435,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 88"
+  },
+  {
+   "id": 183436,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WELD 89"
+  },
+  {
+   "id": 183437,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WELD 89"
+  },
+  {
+   "id": 183438,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "WORK 44"
+  },
+  {
+   "id": 183439,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "WORK 44"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (181842, 181843, 181844, 181845, 181846, 181847, 181848, 181849, 181850, 181851, 181852, 181853, 181854, 181855, 181856, 181857, 181858, 181859, 181860, 181861, 181862, 181863, 181864, 181865, 181866, 181867, 181868, 181869, 181870, 181871, 181872, 181873, 181874, 181875, 181876, 181877, 181878, 181879, 181880, 181881, 181882, 181883, 181884, 181885, 181886, 181887, 181888, 181889, 181890, 181891, 181892, 181893, 181894, 181895, 181896, 181897, 181898, 181899, 181900, 181901, 181902, 181903, 181904, 181905, 181906, 181907, 181908, 181909, 181910, 181911, 181912, 181913, 181914, 181915, 181916, 181917, 181918, 181919, 181920, 181921, 181922, 181923, 181924, 181925, 181926, 181927, 181928, 181929, 181930, 181931, 181932, 181933, 181934, 181935, 181936, 181937, 181938, 181939, 181940, 181941, 181942, 181943, 181944, 181945, 181946, 181947, 181948, 181949, 181950, 181951, 181952, 181953, 181954, 181955, 181956, 181957, 181958, 181959, 181960, 181961, 181962, 181963, 181964, 181965, 181966, 181967, 181968, 181969, 181970, 181971, 181972, 181973, 181974, 181975, 181976, 181977, 181978, 181979, 181980, 181981, 181982, 181983, 181984, 181985, 181986, 181987, 181988, 181989, 181990, 181991, 181992, 181993, 181994, 181995, 181996, 181997, 181998, 181999, 182000, 182001, 182002, 182003, 182004, 182005, 182006, 182007, 182008, 182009, 182010, 182011, 182012, 182013, 182014, 182015, 182016, 182017, 182018, 182019, 182020, 182021, 182022, 182023, 182024, 182025, 182026, 182027, 182028, 182029, 182030, 182031, 182032, 182033, 182034, 182035, 182036, 182037, 182038, 182039, 182040, 182041, 182042, 182043, 182044, 182045, 182046, 182047, 182048, 182049, 182050, 182051, 182052, 182053, 182054, 182055, 182056, 182057, 182058, 182059, 182060, 182061, 182062, 182063, 182064, 182065, 182066, 182067, 182068, 182069, 182070, 182071, 182072, 182073, 182074, 182075, 182076, 182077, 182078, 182079, 182080, 182081, 182082, 182083, 182084, 182085, 182086, 182087, 182088, 182089, 182090, 182091, 182092, 182093, 182094, 182095, 182096, 182097, 182098, 182099, 182100, 182101, 182102, 182103, 182104, 182105, 182106, 182107, 182108, 182109, 182110, 182111, 182112, 182113, 182114, 182115, 182116, 182117, 182118, 182119, 182120, 182121, 182122, 182123, 182124, 182125, 182126, 182127, 182128, 182129, 182130, 182131, 182132, 182133, 182134, 182135, 182136, 182137, 182138, 182139, 182140, 182141, 182142, 182143, 182144, 182145, 182146, 182147, 182148, 182149, 182150, 182151, 182152, 182153, 182154, 182155, 182156, 182157, 182158, 182159, 182160, 182161, 182162, 182163, 182164, 182165, 182166, 182167, 182168, 182169, 182170, 182171, 182172, 182173, 182174, 182175, 182176, 182177, 182178, 182179, 182180, 182181, 182182, 182183, 182184, 182185, 182186, 182187, 182188, 182189, 182190, 182191, 182192, 182193, 182194, 182195, 182196, 182197, 182198, 182199, 182200, 182201, 182202, 182203, 182204, 182205, 182206, 182207, 182208, 182209, 182210, 182211, 182212, 182213, 182214, 182215, 182216, 182217, 182218, 182219, 182220, 182221, 182222, 182223, 182224, 182225, 182226, 182227, 182228, 182229, 182230, 182231, 182232, 182233, 182234, 182235, 182236, 182237, 182238, 182239, 182240, 182241, 182242, 182243, 182244, 182245, 182246, 182247, 182248, 182249, 182250, 182251, 182252, 182253, 182254, 182255, 182256, 182257, 182258, 182259, 182260, 182261, 182262, 182263, 182264, 182265, 182266, 182267, 182268, 182269, 182270, 182271, 182272, 182273, 182274, 182275, 182276, 182277, 182278, 182279, 182280, 182281, 182282, 182283, 182284, 182285, 182286, 182287, 182288, 182289, 182290, 182291, 182292, 182293, 182294, 182295, 182296, 182297, 182298, 182299, 182300, 182301, 182302, 182303, 182304, 182305, 182306, 182307, 182308, 182309, 182310, 182311, 182312, 182313, 182314, 182315, 182316, 182317, 182318, 182319, 182320, 182321, 182322, 182323, 182324, 182325, 182326, 182327, 182328, 182329, 182330, 182331, 182332, 182333, 182334, 182335, 182336, 182337, 182338, 182339, 182340, 182341, 182342, 182343, 182344, 182345, 182346, 182347, 182348, 182349, 182350, 182351, 182352, 182353, 182354, 182355, 182356, 182357, 182358, 182359, 182360, 182361, 182362, 182363, 182364, 182365, 182366, 182367, 182368, 182369, 182370, 182371, 182372, 182373, 182374, 182375, 182376, 182377, 182378, 182379, 182380, 182381, 182382, 182383, 182384, 182385, 182386, 182387, 182388, 182389, 182390, 182391, 182392, 182393, 182394, 182395, 182396, 182397, 182398, 182399, 182400, 182401, 182402, 182403, 182404, 182405, 182406, 182407, 182408, 182409, 182410, 182411, 182412, 182413, 182414, 182415, 182416, 182417, 182418, 182419, 182420, 182421, 182422, 182423, 182424, 182425, 182426, 182427, 182428, 182429, 182430, 182431, 182432, 182433, 182434, 182435, 182436, 182437, 182438, 182439, 182440, 182441, 182442, 182443, 182444, 182445, 182446, 182447, 182448, 182449, 182450, 182451, 182452, 182453, 182454, 182455, 182456, 182457, 182458, 182459, 182460, 182461, 182462, 182463, 182464, 182465, 182466, 182467, 182468, 182469, 182470, 182471, 182472, 182473, 182474, 182475, 182476, 182477, 182478, 182479, 182480, 182481, 182482, 182483, 182484, 182485, 182486, 182487, 182488, 182489, 182490, 182491, 182492, 182493, 182494, 182495, 182496, 182497, 182498, 182499, 182500, 182501, 182502, 182503, 182504, 182505, 182506, 182507, 182508, 182509, 182510, 182511, 182512, 182513, 182514, 182515, 182516, 182517, 182518, 182519, 182520, 182521, 182522, 182523, 182524, 182525, 182526, 182527, 182528, 182529, 182530, 182531, 182532, 182533, 182534, 182535, 182536, 182537, 182538, 182539, 182540, 182541, 182542, 182543, 182544, 182545, 182546, 182547, 182548, 182549, 182550, 182551, 182552, 182553, 182554, 182555, 182556, 182557, 182558, 182559, 182560, 182561, 182562, 182563, 182564, 182565, 182566, 182567, 182568, 182569, 182570, 182571, 182572, 182573, 182574, 182575, 182576, 182577, 182578, 182579, 182580, 182581, 182582, 182583, 182584, 182585, 182586, 182587, 182588, 182589, 182590, 182591, 182592, 182593, 182594, 182595, 182596, 182597, 182598, 182599, 182600, 182601, 182602, 182603, 182604, 182605, 182606, 182607, 182608, 182609, 182610, 182611, 182612, 182613, 182614, 182615, 182616, 182617, 182618, 182619, 182620, 182621, 182622, 182623, 182624, 182625, 182626, 182627, 182628, 182629, 182630, 182631, 182632, 182633, 182634, 182635, 182636, 182637, 182638, 182639, 182640, 182641, 182642, 182643, 182644, 182645, 182646, 182647, 182648, 182649, 182650, 182651, 182652, 182653, 182654, 182655, 182656, 182657, 182658, 182659, 182660, 182661, 182662, 182663, 182664, 182665, 182666, 182667, 182668, 182669, 182670, 182671, 182672, 182673, 182674, 182675, 182676, 182677, 182678, 182679, 182680, 182681, 182682, 182683, 182684, 182685, 182686, 182687, 182688, 182689, 182690, 182691, 182692, 182693, 182694, 182695, 182696, 182697, 182698, 182699, 182700, 182701, 182702, 182703, 182704, 182705, 182706, 182707, 182708, 182709, 182710, 182711, 182712, 182713, 182714, 182715, 182716, 182717, 182718, 182719, 182720, 182721, 182722, 182723, 182724, 182725, 182726, 182727, 182728, 182729, 182730, 182731, 182732, 182733, 182734, 182735, 182736, 182737, 182738, 182739, 182740, 182741, 182742, 182743, 182744, 182745, 182746, 182747, 182748, 182749, 182750, 182751, 182752, 182753, 182754, 182755, 182756, 182757, 182758, 182759, 182760, 182761, 182762, 182763, 182764, 182765, 182766, 182767, 182768, 182769, 182770, 182771, 182772, 182773, 182774, 182775, 182776, 182777, 182778, 182779, 182780, 182781, 182782, 182783, 182784, 182785, 182786, 182787, 182788, 182789, 182790, 182791, 182792, 182793, 182794, 182795, 182796, 182797, 182798, 182799, 182800, 182801, 182802, 182803, 182804, 182805, 182806, 182807, 182808, 182809, 182810, 182811, 182812, 182813, 182814, 182815, 182816, 182817, 182818, 182819, 182820, 182821, 182822, 182823, 182824, 182825, 182826, 182827, 182828, 182829, 182830, 182831, 182832, 182833, 182834, 182835, 182836, 182837, 182838, 182839, 182840, 182841, 182842, 182843, 182844, 182845, 182846, 182847, 182848, 182849, 182850, 182851, 182852, 182853, 182854, 182855, 182856, 182857, 182858, 182859, 182860, 182861, 182862, 182863, 182864, 182865, 182866, 182867, 182868, 182869, 182870, 182871, 182872, 182873, 182874, 182875, 182876, 182877, 182878, 182879, 182880, 182881, 182882, 182883, 182884, 182885, 182886, 182887, 182888, 182889, 182890, 182891, 182892, 182893, 182894, 182895, 182896, 182897, 182898, 182899, 182900, 182901, 182902, 182903, 182904, 182905, 182906, 182907, 182908, 182909, 182910, 182911, 182912, 182913, 182914, 182915, 182916, 182917, 182918, 182919, 182920, 182921, 182922, 182923, 182924, 182925, 182926, 182927, 182928, 182929, 182930, 182931, 182932, 182933, 182934, 182935, 182936, 182937, 182938, 182939, 182940, 182941, 182942, 182943, 182944, 182945, 182946, 182947, 182948, 182949, 182950, 182951, 182952, 182953, 182954, 182955, 182956, 182957, 182958, 182959, 182960, 182961, 182962, 182963, 182964, 182965, 182966, 182967, 182968, 182969, 182970, 182971, 182972, 182973, 182974, 182975, 182976, 182977, 182978, 182979, 182980, 182981, 182982, 182983, 182984, 182985, 182986, 182987, 182988, 182989, 182990, 182991, 182992, 182993, 182994, 182995, 182996, 182997, 182998, 182999, 183000, 183001, 183002, 183003, 183004, 183005, 183006, 183007, 183008, 183009, 183010, 183011, 183012, 183013, 183014, 183015, 183016, 183017, 183018, 183019, 183020, 183021, 183022, 183023, 183024, 183025, 183026, 183027, 183028, 183029, 183030, 183031, 183032, 183033, 183034, 183035, 183036, 183037, 183038, 183039, 183040, 183041, 183042, 183043, 183044, 183045, 183046, 183047, 183048, 183049, 183050, 183051, 183052, 183053, 183054, 183055, 183056, 183057, 183058, 183059, 183060, 183061, 183062, 183063, 183064, 183065, 183066, 183067, 183068, 183069, 183070, 183071, 183072, 183073, 183074, 183075, 183076, 183077, 183078, 183079, 183080, 183081, 183082, 183083, 183084, 183085, 183086, 183087, 183088, 183089, 183090, 183091, 183092, 183093, 183094, 183095, 183096, 183097, 183098, 183099, 183100, 183101, 183102, 183103, 183104, 183105, 183106, 183107, 183108, 183109, 183110, 183111, 183112, 183113, 183114, 183115, 183116, 183117, 183118, 183119, 183120, 183121, 183122, 183123, 183124, 183125, 183126, 183127, 183128, 183129, 183130, 183131, 183132, 183133, 183134, 183135, 183136, 183137, 183138, 183139, 183140, 183141, 183142, 183143, 183144, 183145, 183146, 183147, 183148, 183149, 183150, 183151, 183152, 183153, 183154, 183155, 183156, 183157, 183158, 183159, 183160, 183161, 183162, 183163, 183164, 183165, 183166, 183167, 183168, 183169, 183170, 183171, 183172, 183173, 183174, 183175, 183176, 183177, 183178, 183179, 183180, 183181, 183182, 183183, 183184, 183185, 183186, 183187, 183188, 183189, 183190, 183191, 183192, 183193, 183194, 183195, 183196, 183197, 183198, 183199, 183200, 183201, 183202, 183203, 183204, 183205, 183206, 183207, 183208, 183209, 183210, 183211, 183212, 183213, 183214, 183215, 183216, 183217, 183218, 183219, 183220, 183221, 183222, 183223, 183224, 183225, 183226, 183227, 183228, 183229, 183230, 183231, 183232, 183233, 183234, 183235, 183236, 183237, 183238, 183239, 183240, 183241, 183242, 183243, 183244, 183245, 183246, 183247, 183248, 183249, 183250, 183251, 183252, 183253, 183254, 183255, 183256, 183257, 183258, 183259, 183260, 183261, 183262, 183263, 183264, 183265, 183266, 183267, 183268, 183269, 183270, 183271, 183272, 183273, 183274, 183275, 183276, 183277, 183278, 183279, 183280, 183281, 183282, 183283, 183284, 183285, 183286, 183287, 183288, 183289, 183290, 183291, 183292, 183293, 183294, 183295, 183296, 183297, 183298, 183299, 183300, 183301, 183302, 183303, 183304, 183305, 183306, 183307, 183308, 183309, 183310, 183311, 183312, 183313, 183314, 183315, 183316, 183317, 183318, 183319, 183320, 183321, 183322, 183323, 183324, 183325, 183326, 183327, 183328, 183329, 183330, 183331, 183332, 183333, 183334, 183335, 183336, 183337, 183338, 183339, 183340, 183341, 183342, 183343, 183344, 183345, 183346, 183347, 183348, 183349, 183350, 183351, 183352, 183353, 183354, 183355, 183356, 183357, 183358, 183359, 183360, 183361, 183362, 183363, 183364, 183365, 183366, 183367, 183368, 183369, 183370, 183371, 183372, 183373, 183374, 183375, 183376, 183377, 183378, 183379, 183380, 183381, 183382, 183383, 183384, 183385, 183386, 183387, 183388, 183389, 183390, 183391, 183392, 183393, 183394, 183395, 183396, 183397, 183398, 183399, 183400, 183401, 183402, 183403, 183404, 183405, 183406, 183407, 183408, 183409, 183410, 183411, 183412, 183413, 183414, 183415, 183416, 183417, 183418, 183419, 183420, 183421, 183422, 183423, 183424, 183425, 183426, 183427, 183428, 183429, 183430, 183431, 183432, 183433, 183434, 183435, 183436, 183437, 183438, 183439);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
