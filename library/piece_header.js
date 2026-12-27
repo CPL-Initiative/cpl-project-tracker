@@ -53,14 +53,19 @@
     // Where a piece's small first line stands in the light's brightest corner, a 38 percent shade of the band behind it.
     '@media screen and (min-width:1181px){.hero[data-piece-band] .top > .eyebrow,header.hero[data-piece-band] > .eyebrow{--shade:color-mix(in srgb,var(--band) 38%,transparent);' +
     'justify-self:start;background:var(--shade);box-shadow:0 0 6px 5px var(--shade)}}' +
-    // The clickable words of a piece. A figure or a column's name that was dark over a line turns the page's link blue, except in the
-    // column the table is sorted by; a link inside a sentence is a little bolder, drawn a hair closer so it takes the room it took (closer still in the
-    // program map's panel, set in Source Sans, which widens more). On the blue header a link is bold already. Paper keeps its lines.
+    // The clickable words of a piece. A figure that was dark over a line turns the page's link blue. The name of a column stays plain dark blue
+    // (Sam, 2026-12-16: "I don't want the link look on the headers, just plain dark blue text"), and the one the table is sorted by keeps its line.
+    // A link inside a sentence is a little bolder, drawn a hair closer so it takes the room it took (closer still in the program map's panel, set in
+    // Source Sans, which widens more). On the blue header a link is bold already. Paper keeps its lines.
     '@media screen{' + PLAIN + ',' + PLAIN + ' *{text-decoration-line:none}' +
-    ':root[data-piece-links] :is(.fact a,.fig b a,.sortbtn){color:var(--link,var(--cobalt));text-decoration-color:currentcolor}' +
-    ':root[data-piece-links] ' + SORTED + ' .sortbtn{color:var(--heading)}' +
+    ':root[data-piece-links] :is(.fact a,.fig b a){color:var(--link,var(--cobalt))}' +
+    ':root[data-piece-links] :is(.fact a,.fig b a,.sortbtn){text-decoration-color:currentcolor}' +
     ':where(:root[data-piece-links]) :is(p,li,dd,figcaption,footer,li > span) > a:not(.where a,nav a,[data-piece-band] a){font-weight:600;letter-spacing:-.01em}' +
-    ':root[data-piece-links] .bar-body a{letter-spacing:-.0125em}}';
+    ':root[data-piece-links] .bar-body a{letter-spacing:-.0125em}' +
+    // The program map page draws the line under a word as its bottom border. At rest that border is clear, so nothing moves; it returns under the
+    // pointer and at keyboard focus, and the word whose panel is open keeps it, bold.
+    ':root[data-piece-links] :is(.chips > .chip:not(.cplchip,.dim,[aria-expanded="true"]),#barClose){color:var(--link,var(--cobalt));border-bottom-color:transparent}' +
+    ':root[data-piece-links] :is(.chips > .chip:not(.cplchip,.dim),#barClose):is(:hover,:focus-visible){border-bottom-color:currentcolor}}';
 
   function isTeam() {
     try { return !!window.localStorage.getItem(TEAM_KEY); } catch (e) { return false; }

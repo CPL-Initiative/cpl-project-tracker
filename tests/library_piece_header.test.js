@@ -86,8 +86,11 @@ async function open(html, team) {
   check("⭐ a clickable word on a piece carries no line at rest", d.documentElement.hasAttribute("data-piece-links") && !!rest, screen.slice(0, 300));
   check("the line returns under the pointer and at keyboard focus, and stays where it marks a state",
     [":hover", ":focus-visible", '[aria-pressed="true"]', '[aria-selected="true"]', "[aria-current]", '.cplh-word[aria-expanded="true"]', '[aria-sort="ascending"]', '[aria-sort="descending"]'].every((k) => rest.includes(k)), rest);
-  check("a figure or a column's name that was dark over a line is the page's link blue", /:is\(\.fact a,\.fig b a,\.sortbtn\)\{color:var\(--link,var\(--cobalt\)\)/.test(screen));
+  check("a figure that was dark over a line is the page's link blue", /:is\(\.fact a,\.fig b a\)\{color:var\(--link,var\(--cobalt\)\)/.test(screen));
+  check("the name of a column stays plain dark blue, with no link look (Sam, 2026-12-16)", !/\.sortbtn[^{}]*\{(?:[^{}]*;)?color:/.test(screen), screen.match(/[^{}]*sortbtn[^{}]*\{[^}]*\}/g));
   check("⭐ a link inside a sentence is a little bolder, in the room it took", /:is\(p,li,dd,figcaption,footer,li > span\) > a:not\(\.where a,nav a,\[data-piece-band\] a\)\{font-weight:600;letter-spacing:-\.01em\}/.test(screen));
+  check("a line drawn as a word's bottom border is clear at rest and back under the pointer and at keyboard focus (the program map page)",
+    /#barClose\)\{color:var\(--link,var\(--cobalt\)\);border-bottom-color:transparent\}/.test(screen) && /#barClose\):is\(:hover,:focus-visible\)\{border-bottom-color:currentcolor\}/.test(screen));
   check("paper keeps its lines", !/data-piece-links/.test(css.slice(0, css.indexOf("@media screen"))));
   // The Credential Catalog and My CPL Story carry the class in their own markup and color their own words: "Counted for the filters below." sits on a white
   // chip there, and read white on white while these rules reached every band.
