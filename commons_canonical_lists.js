@@ -119,6 +119,28 @@
     var f = QUEUES[tab] && QUEUES[tab].list.filter(function (x) { return x.id === id; })[0];
     return f && f.is ? f.is(r) : !!(r.queues && r.queues[id]);
   }
+  /* A row of the table as a row of a spreadsheet: its title, the small words under it, then each column's words. */
+  function sheetWords(n) {
+    var kids = [].filter.call(n.childNodes, function (k) { return String(k.textContent || "").trim(); });
+    return kids.length > 1 ? kids.map(sheetWords).join("; ") : kids.length && kids[0].nodeType === 1 ? sheetWords(kids[0]) : String(n.textContent || "").trim();
+  }
+  function sheetCells(tr) {
+    var title = tr.querySelector(".ccol-item-btn"), first = tr.children[0], under = first.cloneNode(true), own = under.querySelector(".ccol-item-btn");
+    own.parentNode.removeChild(own);
+    return [title.textContent, sheetWords(under)].concat([].slice.call(tr.children, 1).map(function (td) { return sheetWords(td).replace(/^—$/, ""); }));
+  }
+  function sheetHeads(hr) { return ["Item", "Under it"].concat([].slice.call(hr.children, 1).map(function (th) { return sheetWords(th); })); }
+  /* Text a spreadsheet would read as a formula is marked as text; the mark at the front of the file keeps é and – as they are. */
+  function saveSheet(name, heads, rows) {
+    function q(v) { v = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    var text = "\ufeff" + [heads].concat(rows).map(function (r) { return r.map(q).join(","); }).join("\r\n") + "\r\n";
+    try {
+      var url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })), a = el("a", { href: url, download: name + "-" + new Date().toISOString().slice(0, 10) + ".csv" });
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      return "Downloaded " + fmt(rows.length) + (rows.length === 1 ? " row." : " rows.");
+    } catch (e) { return "This browser could not make the file."; }
+  }
   /* The jobs' own table (commons_jobs.js): each job's home list, its items and its prompt. */
   function jobTable() { return window.CPL_COMMONS_JOBS || null; }
   function jobIs(tab, id) { var e = jobTable() && jobTable().entry(id); return !!e && e.list === tab; }
@@ -4274,6 +4296,14 @@
     var wrap = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.wrap ? "true" : "false", text: "Wrap text" });
     wrap.addEventListener("click", function () { state.wrap = !state.wrap; paint(); });
     note.appendChild(wrap);
+    /* The rows as they are filtered and sorted, in the columns on show (Sam, 2026-12-26, kept from the old Exhibits list). */
+    if (rowsAll.length) {
+      var sheet = el("button", { type: "button", class: "ccol-word", id: "ccol-download", text: "Download " + (rowsAll.length === 1 ? "this row" : "these " + fmt(rowsAll.length)) + " as a spreadsheet" }), got = el("span", { role: "status" });
+      sheet.addEventListener("click", function () {
+        got.textContent = saveSheet("college-collections-" + tab.replace(/_/g, "-"), sheetHeads(hr), rowsAll.map(function (r) { return sheetCells(rowTr(r)); }));
+      });
+      note.appendChild(sheet); note.appendChild(got);
+    }
     var cols = el("span", { class: "ccol-cols", role: "group", "aria-label": "Columns" });
     if (hideableCols(tab).length) cols.appendChild(el("span", { text: "Columns:" }));
     hideableCols(tab).forEach(function (col) {
@@ -4356,7 +4386,7 @@
     thead.appendChild(hr);
     table.appendChild(thead);
     var tb = el("tbody");
-    shown.forEach(function (r) {
+    function rowTr(r) {
       var k = rowKey(tab, r);
       var active = state.picked[tab] === k;
       var tr = el("tr", { "aria-current": active ? "true" : false });
@@ -4402,8 +4432,9 @@
       }
       if (showProposed) tr.appendChild(el("td", { class: "ccol-left", text: rowProposed(tab, r) || "—" }));
       if (showStatus) tr.appendChild(el("td", { class: "ccol-center", text: rowStatus(tab, r) }));
-      tb.appendChild(tr);
-    });
+      return tr;
+    }
+    shown.forEach(function (r) { tb.appendChild(rowTr(r)); });
     table.appendChild(tb);
     scroller.appendChild(table);
     var remaining = rowsAll.length - shown.length;
