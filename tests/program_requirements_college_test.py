@@ -2025,6 +2025,132 @@ check(EPG["url"] == EL_BASE + "program/ag-ed-as-fall-2026"
       "a content call reads as its program's page: its heading, its requirements without styles or scripts, "
       "and the spaceless codes Bakersfield prints (AGRIB5) count as the state's AGRI B5")
 
+# ── eLumen: the outcomes a program page prints, wherever it prints them (S880) ─────────────────────────────────
+# 347 records at De Anza, Antelope Valley and Contra Costa held no outcomes (live, 2026-12-27) though each page prints
+# them: the text the model reads keeps 2,500 characters before the first listed course and 1,500 after the last, and
+# De Anza prints the list above its requirements, the other two below. The markup is each college's own, as the
+# catalog's content call answered on 2026-12-27 (De Anza 12821, Antelope Valley 30661, Contra Costa 36157), cut to
+# the block and a requirement on each side.
+EL_REQ = ('<div class="new-rule"><span class="rule-name"><a href="x">AGRIB5 - Leadership in Agriculture</a></span>'
+          '<span class="rule-credits"> 3</span></div>')
+EL_FILL = "<p>" + "The department advises each student to plan the program with a counselor. " * 60 + "</p>"
+EL_DEANZA = ('<h2>Facility Management</h2><!-- Program Outcomes -->\n<div class="row"><h3 class="mt-0">Program Learning '
+             'Outcomes</h3>\n<p>Upon completion, students will be able to</p>\n<ul>\n<!-- Program PSLO Class -->\n'
+             '<li>Assess the roles and responsibilities of Facility Managers</li>\n<li>Analyze and understand the basics of '
+             'building management</li>\n</ul></div>\n<!-- End Program Outcomes -->\n<!-- Program Requirements -->\n'
+             '<ul><li>No outcome: a line of the requirements</li></ul>' + EL_FILL + EL_REQ +
+             '<div class="d-none">||PSLO: <!-- Program PSLO Class --> Assess the roles**Analyze**</div>')
+EL_AVC = ('<h2>Mathematics 2.0 AS-T</h2>' + EL_REQ + EL_FILL + '<h4 class="accordionheader-x-text" id="t">Program Outcomes'
+          '</h4>\n<div>\n<!-- Program PSLO Class -->\n<h3 class="u-text-bold PSLO-font-size">Mathematics 2.0 AS-T</h3>\n<table>'
+          '<tbody>\n<tr>\n<th scope="row">\n<h3 class="PSLOtable-font-size">1. Solve mathematical problems, including '
+          'computational, real world, and proof, independently.</h3>\n</th>\n</tr>\n<tr>\n<th scope="row">\n<h3 '
+          'class="PSLOtable-font-size">2. Effectively communicate solutions to mathematical problems.</h3>\n</th>\n</tr>'
+          '\n</tbody></table>\n<!-- additional PSLO Classes-->\n<!-- Third Party Standards -->\n</div>'
+          '<div class="l-buttons u-margin-top8x"><ul><li>Program Mapper</li></ul></div>')
+EL_CCC = ('<h2>EMED: Paramedic Studies</h2>' + EL_REQ + EL_FILL + '<h4 class="accordionheader-x-text">Program Outcomes</h4>'
+          '<div>\n<!-- Program PSLO Class -->\n<h5 class="u-text-bold">EMED: Paramedic Studies - Certificate</h5>\n<ul>\n<li>\n'
+          'Demonstrate competency in the paramedic medical cognitive domain sufficient to successfully\ncomplete the '
+          'National Registry written exam.\n</li>\n<li>\nDemonstrate professional behavior.\n</li>\n</ul>\n'
+          '<!-- additional PSLO Classes-->\n<!-- Third Party Standards --></div>')
+EL_OUTS = {"De Anza": (EL_DEANZA, "Program Learning Outcomes",
+                       ["Assess the roles and responsibilities of Facility Managers",
+                        "Analyze and understand the basics of building management"]),
+           "Antelope Valley": (EL_AVC, "Program Outcomes",
+                               ["Solve mathematical problems, including computational, real world, and proof, "
+                                "independently.", "Effectively communicate solutions to mathematical problems."]),
+           "Contra Costa": (EL_CCC, "Program Outcomes",
+                            ["Demonstrate competency in the paramedic medical cognitive domain sufficient to "
+                             "successfully complete the National Registry written exam.",
+                             "Demonstrate professional behavior."])}
+
+
+def text_with_and_without_the_block(pg, listed):
+    """The text the model would read from a page, with the outcomes block the reader hands over and without it."""
+    prog = {"control_number": "1", "shape": "degree", "title": "T", "award": "A.S.", "status": "Active",
+            "closed_list": [{"code": c} for c in listed], "load_id": 1}
+    best = {"url": pg["url"], "got": pg["got"], "field": "innerText", "text": pg["body"],
+            "found": P.find_codes(pg["body"], prog["closed_list"]), "coverage": 1.0}
+    bare = {k: v for k, v in pg["got"].items() if k != "outcomeTabs"}
+    return [" ".join(C.source_record("A College", prog, {"catalog_platform": "x"}, dict(best, got=got), "test")[
+        "text"].split()) for got in (pg["got"], bare)]
+
+
+def el_outcomes_checks():
+    for who, (markup, heading, want) in EL_OUTS.items():
+        printed = C.el_outcomes(markup) or {}
+        check(printed.get("heading") == heading and printed.get("outcomes") == want
+              and printed["lines"][0] == heading and not any("No outcome" in t or "Mapper" in t for t in printed["lines"]),
+              "%s: the page's own outcomes block reads as its heading and one line an item, and nothing beside it" % who)
+        kept, bare = text_with_and_without_the_block(C.el_page(EL_START, "x-fall-2026", markup), ["AGRI B5"])
+        check(all(t in kept for t in want) and not any(t in bare for t in want),
+              "%s: the text the model reads holds every outcome; without the block handed over it holds none" % who)
+
+
+el_outcomes_checks()
+check(C.el_outcomes(CONTENT) is None and "outcomeTabs" not in EPG["got"] and C.el_outcomes(None) is None
+      and C.el_outcomes(EL_AVC.replace("<!-- Program PSLO Class -->", "")) is None,
+      "a page without the template's outcomes comment hands over no outcomes block")
+check(C.el_page(EL_START, "x", EL_AVC)["codes"] == C.el_page(EL_START, "x", EL_AVC.replace(
+    "<!-- Program PSLO Class -->", ""))["codes"],
+      "the block moves no course code, so a filed record's page stays unchanged and nothing is read again for it")
+
+# ── curriQunet: the outcomes an entry prints at the end of its summary (S880) ─────────────────────────────────
+# 478 records at six colleges held none (live, 2026-12-27) though each entry prints them. The markup is the catalogs'
+# own (page read 52158277791): Reedley's one page, a style sheet printed as text between the outcomes and the course
+# list; Merritt's Summary tab, its list the last thing before the end; Irvine Valley's heading at the end of a line.
+CQ_STYLE = "<style>\r\n\t\t/* --- Header --- */ .summary-header { margin-left: 0px !important; }\r\n" * 60 + "</style>"
+CQ_COURSES = ('<div class="row block-entry course-entry" data-row-id="1"><span class="course-entry-subject">ENGL</span> '
+              '<span class="course-entry-course-number">C1002</span></div>')
+CQ_LIST = ('<div class="program-outcomes-summary-wrapper1"><div class="program-outcomes-summary-header1"><b '
+           'class="program-outcomes-summary-header-wrapper1">%s</b><span class="program-outcomes-summary-header-'
+           'placeholder1"></span></div><div class="program-outcomes-list-wrapper1"><ol class="program-outcomes-list1">'
+           '%s</ol></div></div>')
+CQ_REEDLEY = {"page": {"id": 3293, "text": "Literature, Certificate of Achievement"}, "body": [
+    {"text": '<div class="program-summary-wrapper1"><p>Students complete twelve units of literature courses.</p>\n<ol>'
+             '<li>No outcome: a step to the certificate</li></ol>' +
+             CQ_LIST % ("Program Learning Outcome(s):", '<li class="program-outcomes-list-item1">Demonstrate an '
+                        'understanding of a broad range of literary works\nby analyzing major themes.</li><li>Write:<ul>'
+                        '<li>an essay</li><li>a review</li></ul></li>') + "</div>"},
+    {"text": CQ_STYLE + CQ_COURSES}]}
+CQ_MERRITT_TAB = {"page": {"id": 48949, "text": "Summary"}, "body": [
+    {"text": '<div class = "program-desc-wrapper"><h5>Program Description</h5><p>This degree requires:</p><ol><li>No '
+             'outcome: 60 units</li></ol></div>' + EL_FILL + '<div class = "program-plo-wrapper">\r\n\t<div class = '
+             '"program-outcome-header"><h5>Learning Outcome(s)</h5></div>\t<div class = "program-outcome"><ol><li>Recall, '
+             'list, and define common terms</li><li>Compare and contrast the various historical efforts</li></ol></div>'
+             '</div>'}]}
+CQ_MERRITT = {"page": {"id": 48775, "text": "Corrections - A.A. Degree - ADJUS"}, "body": [{"presentationtype": "tablist"}]}
+CQ_MERRITT_REQ = {"page": {"id": 49036, "text": "Requirements"}, "body": [{"text": CQ_COURSES}]}
+CQ_IRVINE = {"page": {"id": 51496, "text": "Administrative Assistant"}, "body": [
+    {"text": CQ_COURSES + EL_FILL + "Potential careers include Secretary." + CQ_LIST % (
+        "Learning Outcome(s):", "<li>Students will apply computing techniques&nbsp;to solve problems.\n</li>")}]}
+CQ_OUTS = {
+    "Reedley": ([CQ_REEDLEY], "Program Learning Outcome(s)",
+                ["Demonstrate an understanding of a broad range of literary works by analyzing major themes.",
+                 "Write: an essay a review"]),
+    "Merritt": ([CQ_MERRITT, CQ_MERRITT_REQ, CQ_MERRITT_TAB], "Learning Outcome(s)",
+                ["Recall, list, and define common terms", "Compare and contrast the various historical efforts"]),
+    "Irvine Valley": ([CQ_IRVINE], "Learning Outcome(s)", ["Students will apply computing techniques to solve problems."])}
+
+
+def cq_outcomes_checks():
+    for who, (nodes, heading, want) in CQ_OUTS.items():
+        printed = [o for o in map(C.cq_outcomes, nodes) if o]
+        check(len(printed) == 1 and printed[0]["heading"] == heading and printed[0]["outcomes"] == want
+              and printed[0]["lines"] == [heading] + want,
+              "%s: the entry's outcomes read as their heading and one line an item, and no other list of the page" % who)
+        pg = C.cq_page({"id": 1, "text": "X", "aliaspath": "1/2/3"}, nodes[0], "https://x/iq/", nodes[1:])
+        kept, bare = text_with_and_without_the_block(pg, ["ENGL C1002"])
+        check(all(t in kept for t in want) and not any(t in bare for t in want),
+              "%s: the text the model reads holds every outcome; without the block handed over it holds none" % who)
+
+
+cq_outcomes_checks()
+check(C.cq_outcomes({"body": [{"text": "<h5>Learning Outcome(s)</h5><p>Outcomes are on the department page.</p><h5>Costs"
+                                       "</h5><ol><li>No outcome: books</li></ol>"}]}) is None
+      and C.cq_outcomes({"body": [{"text": None}, {"navlist": []}]}) is None and C.cq_outcomes(None) is None
+      and "outcomeTabs" not in PGQ["got"],
+      "a heading with no list right after it, and a page with no heading, hand over no outcomes block")
+
 # ── eLumen: a menu of departments, each listing its programs (Cabrillo, S381) ──
 # Capture 38432112848 read no program: Cabrillo's menu links departments
 # (href="2026-2027/department/accounting", read 38433649784), and each department's

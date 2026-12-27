@@ -325,6 +325,12 @@ check(ct.startswith("Horticulture\n\nOverview text\n\n[Tab: Degrees and Certific
       "the capture view is the visible text with the course-bearing tab panels appended, as best_text reads it")
 check(cpr.unfolded("A\n\n\n  \nB\nC") == "A\n(blank)\nB\nC",
       "a run of blank lines prints once as (blank), short lines stay one a line")
+_long = "".join("%d," % i for i in range(30000))
+_parts = cpr.unfolded("A\n%s\nB" % _long).split("\n")
+check(_parts[0] == "A" and _parts[-1] == "B" and _parts[1].startswith("(part 1 of 5) 0,1,2,")
+      and max(len(x) for x in _parts) < cpr.LINE_CHARS + 30
+      and "".join(x.split(") ", 1)[1] for x in _parts[1:-1]) == _long,
+      "a line past the log's own limit prints in numbered parts that join back into it (Rio Hondo's 365,304 characters)")
 check(cpr.unfolded("\n".join("x%d" % i for i in range(5)), cap=3).endswith("x2\n(2 more lines)"),
       "a long page prints its first CAPTURE_LINES lines and says how many it left")
 # A filing read (S690, NOCE's Kids College page past 1,400 lines) raises the caps from its plan, within ceilings.
