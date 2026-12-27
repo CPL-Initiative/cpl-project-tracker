@@ -89,11 +89,12 @@ with tempfile.TemporaryDirectory() as t:
 
 # the review of credit from another college: one shared ID, and the evidence on file beside each of its courses
 r, ask = d['review'], pick['review']
-its = mem['members'][ask['id']]
+members = mem['members'][ask['id']]
+its = [x for x in members if x['u']]   # a course with no units is noncredit, and the slide is about credit
 homes = [mem['colleges'][x['c']].strip() for x in its]
 own = {x['descriptor']: x['title'] for x in B.read(ROOT, 'kb/reference/cid_descriptors.json')['descriptors']}
-check('(11) the courses are the members of the shared ID, and the example is named as C-ID names it',
-      r['courses'] == len(its) > 100 and 0 < r['colleges'] <= len(set(homes)) and ask['id_kind'] == 'C-ID' and r['course'] == ask['course'] == own[ask['id']], [r['courses'], r['colleges'], own.get(ask['id'])])
+check('(11) the courses are the credit courses of the shared ID, never its noncredit ones, and the example is named as C-ID names it',
+      r['courses'] == len(its) > 100 and len(its) < len(members) and 0 < r['colleges'] <= len(set(homes)) and ask['id_kind'] == 'C-ID' and r['course'] == ask['course'] == own[ask['id']], [r['courses'], r['colleges'], own.get(ask['id'])])
 every = len(its) * (len(its) - 1) // 2
 twice = sum(v * (v - 1) // 2 for v in (homes.count(h) for h in set(homes)))
 check('(11) a pair is two courses at two different colleges', 0 < r['pairs'] <= every - twice and (r['pairs'] == every - twice or r['colleges'] < len(set(homes))), [r['pairs'], every, twice])
@@ -103,10 +104,14 @@ whole = {(a['college'], a['subject'], a['number']) for a in art['articulations']
 check('(11) the approvals are C-ID\'s own, with the day the list was taken, and a course approved only as half of a sequence is left out',
       0 < r['approved'] <= min(len(its), len(whole)) and r['approved_as_of'] == art['_ingested_at'] and re.match(r'20\d\d-\d\d-\d\d', r['approved_as_of']) and half - whole, [r['approved'], len(whole), len(half)])
 check('(11) the join is the college and the course number, and never the title', B.approved(ROOT, ask['id'], [(homes[0], 'ZZZ 999')])[0] is None)
+sure = next(a for a in art['articulations'] if a['cid'] == ask['id'] and not a.get('sequence') and a['subject'].isalpha())
+as_said, another = (sure['college'], B.code(sure['subject'] + ' ' + sure['number'])), (sure['college'], B.code('QQQ ' + sure['number']))
+check('(11) a subject written another way still joins on its number, and a second course with that number never counts beside the exact one',
+      [B.approved(ROOT, ask['id'], x)[0] for x in ([as_said], [another], [as_said, another])] == [1, 1, 1], [as_said, another])
 desc = B.js(ROOT, 'unified_courses_member_desc.js')['desc'][ask['id']]
-check('(11) the descriptions and the outcomes on file are counted for its own courses', r['descriptions'] == sum(1 for x in desc if (x or '').strip()) <= r['courses'] and 0 < r['outcomes'] <= r['courses'], [r['descriptions'], r['outcomes']])
+check('(11) the descriptions and the outcomes on file are counted for its own courses', r['descriptions'] == sum(1 for x, m in zip(desc, members) if m['u'] and (x or '').strip()) <= r['courses'] and 0 < r['outcomes'] <= r['courses'], [r['descriptions'], r['outcomes']])
 try:
-    B.described(ROOT, ask['id'], len(its) + 1)
+    B.described(ROOT, ask['id'], len(members) + 1, range(len(its)))
     check('(11) descriptions out of step with the courses count for nothing', False)
 except ValueError:
     check('(11) descriptions out of step with the courses count for nothing', True)
