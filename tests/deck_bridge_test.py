@@ -1,7 +1,9 @@
 """The slide deck's bridge from courses to credentials is counted from the record, never typed (Sam, 2026-12-27: "in the end, all colleges with
 intro to networking adopt the exhibit and now students get equal access throughout the system"). Fails when a figure stops being its source's
 own, when one college is counted twice, when a college is lit that does not award the credit on this course, when a dot covers another or leaves
-the state, or when a source that cannot be read shows as zero in place of being left out."""
+the state, or when a source that cannot be read shows as zero in place of being left out. The review of credit from another college (the slide
+after it) fails here when a pair of courses at one college is counted, when a course C-ID approved only as half of a sequence is counted as
+approved, when a description is counted for the wrong course, or when the example's name leaves C-ID's own."""
 import gzip
 import json
 import math
@@ -59,7 +61,7 @@ net = B.build(pick=dict(pick, id='ITIS 150', id_kind='C-ID', credential='CompTIA
 check('(7) a C-ID example says its own: the statewide description names the credential, and two names of one college count once',
       net['names_credential'] is True and net['no_cid'] is False and net['colleges'] < len({mem['colleges'][x['c']].strip() for x in mem['members']['ITIS 150']}), [net['names_credential'], net['colleges']])
 check('(7) the title is the live list\'s own, and the first scores are marked illustrative as their file says', bool(d['title']) and d['illustrative'] is True, [d['title'], d['illustrative']])
-check('(8) the picks hold no count', not re.search(r'"(courses|colleges|today|programs|outcomes)"\s*:', open(os.path.join(ROOT, 'kb/reference/deck_bridge_example.json'), encoding='utf-8').read()))
+check('(8) the picks hold no count', not re.search(r'"(courses|colleges|today|programs|outcomes|pairs|approved|descriptions)"\s*:', open(os.path.join(ROOT, 'kb/reference/deck_bridge_example.json'), encoding='utf-8').read()))
 
 # a source that cannot be read leaves its figure out; the slide still stands
 real = B.read
@@ -84,6 +86,48 @@ with tempfile.TemporaryDirectory() as t:
         f.write(('ProgramProposalId,CourseProposalId,CollegeCode,ProgramControlNumber,ProgramStatus,CourseControlNumber,CourseStatus\n'
                  '1,1,001,P1,Active,C1,Active\n1,2,001,P1,Active,C2,Active\n2,1,002,P2,Inactive,C1,Active\n3,1,003,P3,Approved,C1,Deleted\n4,9,004,P4,Active,C9,Active\n').encode())
     check('(10) a program counts once, and only while it and its course are active or approved', B.programs(t, {'C1', 'C2'}) == (1, 1, '2026-07-16T17:39:43Z'), B.programs(t, {'C1', 'C2'}))
+
+# the review of credit from another college: one shared ID, and the evidence on file beside each of its courses
+r, ask = d['review'], pick['review']
+its = mem['members'][ask['id']]
+homes = [mem['colleges'][x['c']].strip() for x in its]
+own = {x['descriptor']: x['title'] for x in B.read(ROOT, 'kb/reference/cid_descriptors.json')['descriptors']}
+check('(11) the courses are the members of the shared ID, and the example is named as C-ID names it',
+      r['courses'] == len(its) > 100 and 0 < r['colleges'] <= len(set(homes)) and ask['id_kind'] == 'C-ID' and r['course'] == ask['course'] == own[ask['id']], [r['courses'], r['colleges'], own.get(ask['id'])])
+every = len(its) * (len(its) - 1) // 2
+twice = sum(v * (v - 1) // 2 for v in (homes.count(h) for h in set(homes)))
+check('(11) a pair is two courses at two different colleges', 0 < r['pairs'] <= every - twice and (r['pairs'] == every - twice or r['colleges'] < len(set(homes))), [r['pairs'], every, twice])
+art = B.read(ROOT, 'kb/reference/cid_articulations.json')
+half = {(a['college'], a['subject'], a['number']) for a in art['articulations'] if a['cid'] == ask['id'] and a.get('sequence')}
+whole = {(a['college'], a['subject'], a['number']) for a in art['articulations'] if a['cid'] == ask['id'] and not a.get('sequence')}
+check('(11) the approvals are C-ID\'s own, with the day the list was taken, and a course approved only as half of a sequence is left out',
+      0 < r['approved'] <= min(len(its), len(whole)) and r['approved_as_of'] == art['_ingested_at'] and re.match(r'20\d\d-\d\d-\d\d', r['approved_as_of']) and half - whole, [r['approved'], len(whole), len(half)])
+check('(11) the join is the college and the course number, and never the title', B.approved(ROOT, ask['id'], [(homes[0], 'ZZZ 999')])[0] is None)
+desc = B.js(ROOT, 'unified_courses_member_desc.js')['desc'][ask['id']]
+check('(11) the descriptions and the outcomes on file are counted for its own courses', r['descriptions'] == sum(1 for x in desc if (x or '').strip()) <= r['courses'] and 0 < r['outcomes'] <= r['courses'], [r['descriptions'], r['outcomes']])
+try:
+    B.described(ROOT, ask['id'], len(its) + 1)
+    check('(11) descriptions out of step with the courses count for nothing', False)
+except ValueError:
+    check('(11) descriptions out of step with the courses count for nothing', True)
+check('(11) one college\'s broken letter is read as it writes its name', B.named('Ca\u00c3\u00b1ada College') == B.named('Ca\u00f1ada College') == 'Ca\u00f1ada College', B.named('Ca\u00c3\u00b1ada College'))
+
+
+def away(root, rel):
+    if rel == 'kb/reference/cid_articulations.json':
+        raise OSError('not here')
+    return real(root, rel)
+
+
+B.read = away
+sys.stderr = open(os.devnull, 'w')
+poor = B.build(pick=dict(pick))['review']
+bare = B.build(pick={k: v for k, v in pick.items() if k != 'review'})['review']
+lost = B.build(pick=dict(pick, review=dict(ask, id='NO SUCH ID')))
+sys.stderr = sys.__stderr__
+B.read = real
+check('(12) with C-ID\'s list missing the approvals are None, never zero, and every other figure stands', poor['approved'] is None and poor['approved_as_of'] is None and all(poor[k] == r[k] for k in ('courses', 'colleges', 'pairs', 'descriptions', 'outcomes')), poor)
+check('(12) with no example picked, or one whose ID is gone, there is no review and the bridge still stands', bare is None and lost['review'] is None and lost['courses'] == d['courses'], [bare, lost['review']])
 
 print(f'{n - bad}/{n} checks passed')
 sys.exit(1 if bad else 0)
