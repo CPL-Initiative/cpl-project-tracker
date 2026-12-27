@@ -24,6 +24,18 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 66 (Dec 27, 19:41Z)
+
+**SAM, typed about 11:36 AM PT, verbatim:** *"all the mocks with new headers looks wonderful! I like the changes you made to the college collections description and procedures integrating the digital center work. just one thing has me a bit confused--your slide on 131 or 132 CIDs with descriptions and the whole description of how faculty approve and comparisons are made. I don't understand what you are referring to with the faculty approvals of CID since they have already been through an approval process and don't need another one. i'm probs just unclear what you are referring to so clarify."*
+
+- **What this rules:** a course with a C-ID is already approved and needs no second approval. The slide (`commons_deck.js`, `review()`, `STORY.review`) reads as if it did: *Faculty and evaluators make every decision*, *Evaluator decides*, *Each course is reviewed once for that ID*. Mend its words on its own branch with `tests/cc_slide_deck.test.js`, then the private page. The 132 are LOCAL COURSES at 110 colleges sharing ONE C-ID, not 132 C-IDs.
+- **My reading of "all the mocks with new headers looks wonderful!":** yes to Sierra's blue header and to building the live CPL Pathways pages from the updated mock. Said to Sam in the reply so it can be corrected before anything goes live.
+- **Courses group 2 is LIVE:** 499 rows, #5606 merged 19:32Z, run 52160237932, table at 51,150, ledger `20261227193357`, backup `public.kb_curation_backup_m20261227193357`. Nobody saved anything after 13:38:15Z.
+- **Group 3 (the 40 moves):** branch `claude/apply-courses-moves-s880` in `$S/moves40`, nothing written on it yet: `.apply`, the s880 rulings receipt's `applied` block, line 111 of the common-subjects lane.
+- **#5605:** main merged in once (`sam_rulings.md` conflict, both rows kept), head `72c24ab81`; push nothing more. **#5610:** COBIx's blocker on Undo, mend decided (group by title in `undo()`), not written.
+- **Loads:** Yuba in progress (run 52160477823), then Canyons, Ventura, Moorpark, Oxnard, one at a time on `claude/outline-loads-2-s880`.
+- **Program outcomes, Part 1 done** (branch `claude/program-outcomes-s880`, `fee148586`): 22 of 25 colleges print them, 2,606 of 2,826 empty records; 15 colleges on the record's own page (1,446), 7 on another page (1,160); none found at Mt. San Antonio (125); held, Southwestern 51 and Clovis 44. Department sets (685) carry `outcomes_set_by_the_department` at 50.
+
 ## NEWEST STATE, 65 (19:42Z)
 - **Merged: #5606, #5607, #5608, #5603.** #5606's write of the 499 is run 52160237932 (queued at 19:33Z; `scratchpad/mv/wait_5606.sh` waits). #5605 is cleared and merging.
 - **Loads:** branch `claude/outline-loads-2-s880`, sparse worktree `loads2`, restarted from `main` after #5602. **Yuba is loading** (`622556b6f`). Next, one at a time, each after a fast-forward from origin: Canyons (`elumen_canyons`/`college_of_the_canyons`, 3,914 rows, 4 skipped), Ventura (`vcccd_ventura`/`ventura`, 1,734), Moorpark (1,697), Oxnard (1,263). Then live counts on the receipts, a receipts pull request, and close `hunt-courses-canyons-outlines-emailed`.
