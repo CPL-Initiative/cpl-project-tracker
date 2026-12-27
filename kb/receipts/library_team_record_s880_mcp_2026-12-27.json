@@ -1,0 +1,12 @@
+{
+ "_what": "One record added to the team's Library by a direct insert, on Sam's typed ask of December 27, 2026: \"put it in the team library\". Team only, never on the public Library page.",
+ "table": "public.cpl_library",
+ "id": "46c1f3a7-8fcf-4fb2-8f26-c7b292187f4b",
+ "added_by": "library-s880@bot",
+ "at": "2026-12-27T20:24:54Z",
+ "rows": 1,
+ "public_allowed": false,
+ "seen_by": "team",
+ "left_out_of_this_receipt": "The record's title, link and audience. It is a team record and this repository is public; the locked table holds them.",
+ "rollback": "delete from public.cpl_library where id = '46c1f3a7-8fcf-4fb2-8f26-c7b292187f4b' and added_by = 'library-s880@bot';"
+}
