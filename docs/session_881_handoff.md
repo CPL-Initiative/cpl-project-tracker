@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 73 (written Dec 27, about 20:33Z)
+
+**SAM, typed about 12:30 PM PT, verbatim:** *"the private page looks great. put it in the team library and I'll get a link to [the partner]:)"* (the name is left out here; this repository is public).
+
+- **To do, first:** a record in the team's Library (`cpl_library`) for the private page *Shared course data for credit from another college* (claude.ai artifact, slug in the vault's README beside its source). **Team only, never on the public library page. Its link must not enter this public repository** (no receipt, commit, pull request or note carries it): once Sam shares the page by link, a link here would open it to anyone. Read `docs/reference/lanes/library.md` for how a record lands, and check who can read a team-only row (row level security) before the link goes in. Then tell Sam how to share the page itself (the Share button on it; only Sam can).
+- **#5610:** answer to COBIx written (`$S/posts/swap_answer.md`), the pull request's text half updated (`$S/posts/pr_swap.md`: its *Checked* part still says 22 of 22; make it 29 of 29). Waiting on the three reruns (`$S/mv/swap_rel.log`).
+
 ## NEWEST STATE, 72 (written Dec 27, about 20:27Z)
 
 - **#5610's mend is committed, not pushed:** `$S/swap`, `07393c059` on `claude/find-and-replace-s880`. Undo goes one title at a time, a title someone saved since stays, two training sites are never joined. `tests/cc_find_and_replace.test.js` 29/29 (floor raised to 29); `scripts/a11y.js commons-lists-replace` passes; `commons_save` 50 passed. **Three related tests had been cut off by a time limit when run together** (`canonical_lists_exhibits`, `cc_combinations_waiting`, `cc_link_map`): rerun one at a time, results in `$S/mv/swap_rel.log` (want exit=0 for each). Then push, update the pull request's text (`$S/posts/pr_swap.md`), answer COBIx (options 1, 2 and 3 done; `commons_save.take` left as it is, because its own check (4b) needs it; note 5 on the undoer's name predates this pull request), and post *Ready for COBIx review on <head>* once `test` is green.
