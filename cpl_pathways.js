@@ -5411,6 +5411,9 @@
   var ADOPT_URL = "library/adopt/adopt_data.json";
   // The Catalog's photos and pace (library/adopt/index.html, adopt.js HERO_MS), in its order.
   var HERO_DIR = "library/photos/", HERO_MS = 7000;
+  // Lets the last head go: its photos listen on the document, which would keep it, and the List beside it, in memory each
+  // time a reader came back to every college.
+  var heroFree = null;
   var HERO_PHOTOS = [["hero-student-1.jpg", 598, 448], ["hero-architecture.jpg", 1001, 750], ["hero-welding-2.jpg", 1001, 750],
     ["hero-biotech.jpg", 1200, 900], ["hero-construction.jpg", 1001, 750], ["hero-health.jpg", 922, 692],
     ["hero-fashion.jpg", 1001, 750], ["hero-transportation.jpg", 1001, 750], ["hero-manufacturing.jpg", 1200, 900],
@@ -5722,7 +5725,6 @@
       function prime(img) { if (img && !img.getAttribute("src")) img.src = img.getAttribute("data-src"); }
       function stop() { if (timer) window.clearInterval(timer); timer = null; }
       function step() {
-        if (!head.isConnected) { stop(); io.disconnect(); document.removeEventListener("visibilitychange", vis); return; }
         var next = (i + 1) % imgs.length;
         prime(imgs[next]); prime(imgs[(next + 1) % imgs.length]);
         imgs[i].className = ""; imgs[next].className = "is-on"; i = next;
@@ -5732,12 +5734,14 @@
       var io = new window.IntersectionObserver(function (es) { seen = es.some(function (e) { return e.isIntersecting; }); run(); });
       b.addEventListener("click", function () { paused = !paused; b.textContent = paused ? "Play photos" : "Pause photos"; run(); });
       document.addEventListener("visibilitychange", vis);
+      heroFree = function () { stop(); io.disconnect(); document.removeEventListener("visibilitychange", vis); };
       prime(imgs[1]);
       io.observe(v);
     }
     /* The college's head, its five figure cards, its program data in one line, the List and My College. A search keeps
        the List alone, under the words typed. */
     function paintCollege(host, college, idxs) {
+      if (heroFree) { heroFree(); heroFree = null; }
       var state = !college;   // every college, until one is picked
       var L = listStateFor(college), found = !!(F && L.found);
       var head = el("div", "cplpw-head");
