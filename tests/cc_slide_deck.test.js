@@ -83,7 +83,7 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   await M.go(P, "#commons/lists/slides/999"); await wait(60); check("(9) an address past the end stops at the last slide", at() === "Slide " + N + " of " + N, at());
   const L = WAY.columns.reduce((a, c) => a.concat(c.courses || []), []), side = () => deck().querySelector(".way-side"), tiles = () => [...deck().querySelectorAll("button.way-card")];
   const bridgeText = (S) => { const s = S.filter((x) => x.key === "bridge")[0]; return s ? (typeof s.kids === "function" ? s.kids() : s.kids).filter(Boolean).map((k) => k.textContent).join(" ") : ""; };
-  const STORY = ["cover", "vision", "reach", "people", "programs", "bridge", "review", "doors", "credentials", "systems", "partners", "pathway", "steps", "figures", "close"], TECH = ["appendix", "collection", "curation", "security", "privacy", "accessibility", "governance", "change", "checks", "schema", "services", "gaps", "process"];
+  const STORY = ["cover", "vision", "reach", "people", "programs", "bridge", "lifecycle", "review", "doors", "credentials", "systems", "partners", "pathway", "steps", "figures", "close"], TECH = ["appendix", "collection", "curation", "security", "privacy", "accessibility", "governance", "change", "checks", "schema", "services", "gaps", "process"];
   check("(15) ⭐ a main story first, then its appendix, each slide in its place", words.join(" ") === STORY.concat(TECH).join(" "), words);
   const told = STORY.map((k) => texts[words.indexOf(k)] || "").join(" "), team = /.{0,30}(chatbox_|\breceipts?\b|Claude|Grok|\bCOBI\b|\bAPIs?\b).{0,12}/i.exec(told);
   check("(15) ⭐ no working name of the team's tools reaches the story", !team, team && team[0]);
@@ -105,6 +105,19 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
     const bare = Object.assign({}, SPAN, { outcomes: null, skills: null, programs: null, today: null, names_credential: false }), V = { people: ["", ""], work: [] };
     const less = bridgeText(w.CPL_COMMONS_DECK.slides({ how: H, vision: V, cards: () => [], bridge: bare }));
     check("(22) ⭐ a figure with no count takes its sentence with it, never a zero", !!less && !/null|undefined|NaN|\b0\b|skill areas|programs|collected|Today/.test(less) && less.indexOf("One shared ID") > 0, less); }
+  /* the life of an M-ID (Sam, 2026-12-27): it takes shape and is used today, and is envisioned as the model curriculum behind a new C-IDx */
+  await M.go(P, "#commons/lists/slides/lifecycle"); await until(() => deck() && deck().querySelector(".life"), 5000);
+  { const X = deck().querySelector(".deck-slide"), N = SPAN.review.no_c_id, say = txt(X), part = [...X.querySelectorAll(".life > li")], art = [...X.querySelectorAll(".life-art")], num = (v) => v.toLocaleString("en-US");
+    check("(24) ⭐ three parts stand in order, the first two true today and the last envisioned, never planned", part.map((x) => txt(x.querySelector("h4"))).join("|") === "Takes shapeToday|In useToday|Model curriculumEnvisioned" && part[2].querySelector(".deck-plan") && !part[0].querySelector(".deck-plan") && !/Planned/.test(say), part.map((x) => txt(x.querySelector("h4"))));
+    check("(24) ⭐ one dot for each course and one for each college, filled where it has approved CPL", art[0].querySelectorAll(".life-dot").length === SPAN.courses && art[1].querySelectorAll(".life-dot, .life-open").length === SPAN.colleges && art[1].querySelectorAll(".life-dot").length === N.cpl && N.id === SPAN.id, art.map((x) => x.querySelectorAll("circle").length));
+    check("(24) ⭐ each figure is the file's own, in words and in the drawing's name", say.indexOf(num(SPAN.courses) + " courses at " + num(SPAN.colleges) + " colleges, under " + num(SPAN.titles) + " titles") > 0 && say.indexOf("Approved CPL at " + num(N.cpl) + " of " + num(SPAN.colleges) + " colleges") > 0 && art[0].getAttribute("aria-label").indexOf(num(SPAN.courses) + " local courses") === 0 && art[1].getAttribute("aria-label").indexOf(num(N.cpl) + " with approved credit") > 0, say.slice(0, 700));
+    check("(24) ⭐ the C-IDx waits on the Academic Senate, and an M-ID promises no transfer", /With the Academic Senate\u2019s approval, the C-IDx takes the M-ID\u2019s place/.test(txt(part[2])) && /promises no transfer/.test(say) && !/equivalent|guarantee|will become/i.test(say), txt(part[2]));
+    check("(24) the M-ID opens its course in the live list", [...X.querySelectorAll("a")].map((a) => a.getAttribute("href")).join(" ") === "#commons/lists/courses/" + encodeURIComponent(SPAN.id));
+    const made = (r, paper) => { const all = w.CPL_COMMONS_DECK.slides({ how: H, vision: { people: ["", ""], work: [] }, cards: () => [], paper: paper, bridge: Object.assign({}, SPAN, r) }), i = all.findIndex((x) => x.key === "lifecycle"), k = i < 0 ? [] : all[i].kids().filter(Boolean); return { at: i < 0 ? "" : all[i - 1].key + " " + all[i + 1].key, say: k.map((x) => x.textContent).join(" "), links: [].concat(...k.map((x) => [...x.querySelectorAll("a")])).length }; };
+    check("(24) ⭐ it stands between the bridge and the review, and paper carries no link", made({}).at === "bridge review" && made({}, true).links === 0 && made({}).links === 1, made({}).at);
+    const none = made({ review: Object.assign({}, SPAN.review, { no_c_id: Object.assign({}, N, { cpl: null }) }) });
+    check("(24) ⭐ with no approved CPL counted its words go, never a zero", !/Approved CPL|null|undefined|NaN|\b0\b/.test(none.say) && /In use/.test(none.say), none.say.slice(0, 500));
+    check("(24) an example that has a C-ID has no such life to tell", made({ id_kind: "C-ID" }).at === ""); }
   /* credit from another college: a student's six moments, and what College Collections already holds beneath each */
   await M.go(P, "#commons/lists/slides/review"); await until(() => deck() && deck().querySelector(".rev"), 5000);
   { const X = deck().querySelector(".deck-slide"), E = SPAN.review, say = txt(X), li = [...X.querySelectorAll(".rev > li")], num = (v) => v.toLocaleString("en-US"), why = [...X.querySelectorAll(".rev-why > li")];
@@ -188,7 +201,7 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   check("(12) ⭐ another tab puts the slides away, and its own address stands", !deck() && w.location.hash.indexOf("#activities") === 0, w.location.hash);
   answer({ ok: false, status: 404 }, false);   /* the file is built at publish: a page served without it leaves the slide out */
   await M.go(P, "#commons/lists/slides"); await until(deck, 8000);
-  check("(6) ⭐ with none of the files their six slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 6), at());
+  check("(6) ⭐ with none of the files their seven slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 7), at());
   await M.go(P, "#commons/lists/subjects"); await wait(60); check("(12) Back, or another address, puts it away", !deck());
   /* a reader leaves while the counts are still out: the answer that comes then opens nothing. One who comes back finds the deck, and the older
      answer, landing last, neither closes nor moves it. */

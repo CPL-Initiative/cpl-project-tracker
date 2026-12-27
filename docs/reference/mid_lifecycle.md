@@ -41,6 +41,13 @@ flag); the CID-vs-CIDx lane is decided at submission time. The COCI extract
 carries a CTE field that will be wired in when the CIDx workflow lands —
 deferred for now.
 
+**From the Academic Senate's handbook (Fall 2022, `cid_tmc_adt_handbook_f2022.pdf`, read 2026-12-27).** For career
+education fields that do not transfer, *"only community college faculty are involved in the development and review
+processes."* The approval covers the descriptor; each college then submits its own course for peer review. So the re-key
+above moves our shared ID, and it does not by itself approve any college's course. The handbook calls the paper for one
+course a *course descriptor* and keeps *model curriculum* for a whole certificate or degree
+([strategy](../kb-notes/mid-strategy-cpl-equivalency.md#the-life-of-an-m-id-today-and-envisioned)).
+
 ### MC, NOT TMC — the terminology landmine
 
 For M-IDs we say **MC** (Model Curriculum). NOT **TMC** (Transfer Model
