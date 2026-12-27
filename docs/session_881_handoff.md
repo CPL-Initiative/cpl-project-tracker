@@ -24,6 +24,9 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 49 (18:04Z)
+- **#5604 (slides) is cleared by COBIx** on `8a0ae70d7`; the workflow merges it. Its student portal link opens in a real browser (answered on the pull request). Once merged and published: look at slides 7, 8, 10, 15, 22 and 25 live, then tell Sam. For the deck's next change: name the shared example once in `a11y.config.js`; *Planned* as the only status word on the doors, partners and schema slides.
+
 ## NEWEST STATE, 48 (18:01Z)
 - **With COBIx, Ready lines posted 17:59Z:** #5604 (slides, `8a0ae70d7`), #5605 (official course text, `071f6ab7e`), #5606 (Courses group 2, `36896c916`); and #5603 (Ventura, since 17:39Z). Push nothing to any of them.
 - **Still in tests, drafts:** #5607 (the 40 moves, `3b76035c6`) and **[#5608](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5608)** (Yuba 801 outlines, 1,600 rows; College of the Canyons 1,960, 3,914 rows; `7a4729fb8`, label `cobix-review`, worktree `verify`, tests and both rehearsals pass; `scripts/check_generated.sh` runs in the background, log `scratchpad/mv/gen_yc.log`, last line *exit 0* wanted; then tick its box). Ready line for each once `test` is green.
