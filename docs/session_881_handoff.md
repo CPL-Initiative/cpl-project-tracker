@@ -24,6 +24,17 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 69 (written Dec 27, 20:12Z by the clock)
+
+**SAM, typed about 12:10 PM PT, verbatim:** *"can you add a slide to illustrate the lifecycle of a MID, bot how it takes shape currently and is used and how in the future it is envisioned as  the model curricula reference to submit a new CIDx application."*
+
+- **What it asks:** a new College Collections slide, the M-ID's life: how it takes shape today, how it is used today, and the envisioned future, a model curriculum reference for a new C-IDx application (marked *Planned*). Sources: `docs/kb-notes/mid-strategy-cpl-equivalency.md`, `docs/reference/mid_lifecycle.md`, Sam Dec 26 *"to ask asccc to consider approving MIDs as CIDx."* Figures counted at each publish.
+- **#5611 MERGED** (the review slide). **#5613** (`claude/review-slide-cpl-s880`, `$S/rev`): approved CPL first in the evidence beside an M-ID, 4 of 20 colleges, plus the strategy note; draft in tests, low risk: mark ready.
+- **#5612** ready, Ready line posted (comment 8129267547), waits on COBIx.
+- **Canyons LIVE** (3,914 rows; table 157,446 at 20:03:06Z). **Ventura loading** (run 52163877306).
+- **Private page:** reworded in the vault (`04-projects/cpl-initiative/20261227_course_credit_together/`), edits in `$S/mv/dc_edits.json`, base version `1798393558-d6d3`; then a vault pull request.
+- **#5610's mend:** the join case failed only because the test's two titles are of two kinds (graded and cert-based), which a ruling keeps apart; use two titles of one kind.
+
 ## NEWEST STATE, 68 (Dec 27, 20:08Z)
 
 **SAM, typed about 12:05 PM PT, on the rewritten review slide, verbatim:** *"mock looks better. for the MID usage, add in if there is approved CPL at one or more colleges, which strengthens the case for it's use as a common course reference..."*
