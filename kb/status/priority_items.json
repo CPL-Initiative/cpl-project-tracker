@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-27T01:45:08Z",
- "head": "25ec242058d6835982ac57613c79172e84baff89",
+ "generated_at": "2026-12-27T06:45:12Z",
+ "head": "f076ce1004c78495bcc6f4df279085799c055392",
  "items": [
   {
    "id": "confirm",
@@ -4137,9 +4137,9 @@
     {
      "label": "Local titles reviewed and filed",
      "metric": "titles_filed",
-     "n": 5677,
+     "n": 5935,
      "of": 6292,
-     "value": "5677 of 6292 local titles",
+     "value": "5935 of 6292 local titles",
      "met": false
     },
     {
@@ -4475,18 +4475,18 @@
     "key": "curate",
     "words": "Items to curate, four lists",
     "unit": "items",
-    "n": 17997,
+    "n": 18191,
     "of": 24992,
-    "left": 6995,
+    "left": 6801,
     "done14": 8844,
     "p7": 12,
-    "need": 583,
-    "eta": "2027-01-07"
+    "need": 618,
+    "eta": "2027-01-06"
    }
   ],
   "notes": {
    "collect": "Set by program records: about 1,110 offered programs left at about 47 a day, the last 14 days' rate (664 collected, 5 added).",
-   "curate": "Date from the last 14 days: 8,844 curated, 265 added, 6,995 left at 632 items a day."
+   "curate": "Date from the last 14 days: 8,844 curated, 265 added, 6,801 left at 632 items a day."
   },
   "daily": {
    "collect": [
@@ -4731,8 +4731,8 @@
     },
     {
      "day": "2026-12-26",
-     "n": 1200,
-     "change": "a save on a credential began to count as curating each exhibit title under it; the day’s exhibit titles are left out of the pace with it (1,200 exhibit titles)"
+     "n": 1394,
+     "change": "a save on a credential began to count as curating each exhibit title under it; the day’s exhibit titles are left out of the pace with it (1,394 exhibit titles)"
     }
    ]
   }
