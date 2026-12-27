@@ -222,7 +222,8 @@ block("new-tab cue", function () {
 block("pill typography", function () {
   const rule = (PAGE_CSS.match(/\.s-fb-btn\s*\{[^}]*\}/) || [""])[0];
   check("sierra.css: rating pill inherits the page font", /font-family:\s*inherit/.test(rule));
-  check("sierra.css: rating pill inherits the text colour", /color:\s*inherit/.test(rule));
+  // On her page the word names the link blue (Sam, 2026-12-27: blue says clickable), never the browser's own button color.
+  check("sierra.css: a rating word spells out its color, the link blue", /[;\s]color:\s*var\(--sierra-cobalt\)/.test(rule));
   check("sierra.css: 'Not helpful' will not wrap inside its pill", /white-space:\s*nowrap/.test(rule));
   const chatRule = (CHAT.match(/\.cplchat-fb-btn \{[^}]*\}/) || [""])[0];
   check("cpl_chat.js: rating pill inherits the page font", /font-family:inherit/.test(chatRule));

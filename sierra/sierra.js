@@ -255,7 +255,7 @@
     bar.className = 's-fb';
 
     // Copy sits FIRST in the bar — it is what people reach for on a GOOD answer,
-    // and it should not sit behind the rating flow. An underlined word like the
+    // and it should not sit behind the rating flow. A blue word like the
     // ratings, on its own class (.s-fb-copy) so the theme tokens carry it.
     var copyBtn = document.createElement('button');
     copyBtn.type = 'button';

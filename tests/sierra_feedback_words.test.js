@@ -1,9 +1,11 @@
-// Sierra's public page — Copy, Helpful and Not helpful are underlined words (S434).
+// Sierra's public page — Copy, Helpful and Not helpful are blue words (S434).
 //
-// First Light's Controls rule (Sam, 2026-10-09): a control that acts is an
-// underlined cobalt-or-ink word with no border and no fill. My College's Sierra
-// took it in S405 (cpl_chat.js); the public page kept its three pills and the
-// note composer's filled Send until this pass (lane sierra-page-redesign, NEXT).
+// First Light's Controls rule (Sam, 2026-10-09): a control that acts is a word
+// with no border and no fill. My College's Sierra took it in S405 (cpl_chat.js);
+// the public page kept its three pills and the note composer's filled Send until
+// S434. Since 2026-12-27 blue says clickable and the word rests with no line
+// (Sam: "take off the underlines on the links and just rely on the blue to
+// indicate clickable"); the line returns under the pointer and at keyboard focus.
 //
 // The failure is silent: a pill still works and still passes AA, so nothing
 // errors when a border or fill comes back. jsdom has no layout, so this reads
@@ -26,12 +28,17 @@ function rule(sel) {
   return body;
 }
 
+// The one rule that gives the line back, and the words it names.
+const back = /:is\(([^{}]*)\):is\(:hover, :focus-visible\) \{ text-decoration-line: underline; \}/.exec(css);
+const returns = back ? back[1].split(", ") : [];
+
 for (const sel of [".s-fb-btn", ".s-fb-copy", ".s-fb-note button"]) {
   const b = rule(sel);
   check(sel + " has a base rule", b.length > 0, "no rule found");
   check(sel + " draws no border", /border:\s*(0|none)\s*;/.test(b) && !/border:\s*1px/.test(b), b.trim());
   check(sel + " paints no fill", /background:\s*(none|transparent)\s*;/.test(b), b.trim());
-  check(sel + " is underlined at rest", /text-decoration:\s*underline/.test(b), b.trim());
+  check(sel + " is link blue, with no line at rest", /[;\s]color:\s*var\(--sierra-cobalt\)/.test(b) && /text-decoration:\s*none/.test(b), b.trim());
+  check(sel + " takes its line back under the pointer and at keyboard focus", returns.includes(sel), returns.join(" · "));
   const mh = /min-height:\s*(\d+)px/.exec(b);
   check(sel + " keeps the 24px target", mh && +mh[1] >= 24, mh ? mh[0] : "no min-height");
 }

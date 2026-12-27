@@ -90,6 +90,10 @@ body {
 }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--sierra-cobalt); outline-offset: 2px; }
+/* A link or a control is a blue word with no line at rest; the line returns under the pointer and at keyboard focus (Sam, 2026-12-27: "take off
+   the underlines on the links and just rely on the blue to indicate clickable"). A word that says what is chosen or open keeps its line. */
+a { text-decoration: none; text-underline-offset: 3px; }
+:is(a, .s-fb-btn, .s-fb-copy, .s-fb-note button, .s-about, .s-theme-btn):is(:hover, :focus-visible) { text-decoration-line: underline; }
 
 /* Visually hidden, still announced. Carries the "(opens in a new tab)" cue —
    clipped rather than display:none, because display:none and visibility:hidden
@@ -170,9 +174,10 @@ button { font: inherit; color: inherit; }
 .s-status.s-error { color: var(--sierra-crimson); font-weight: 600; }
 
 /* Arriving: starter questions where the paintings were, as words. The links and
-   starters read in regular weight (Sam, 2026-10-25). Blue says clickable (Sam,
-   2026-12-27): a starter and New question carry no underline at rest; it returns
-   under the pointer and at keyboard focus. */
+   starters read in regular weight (Sam, 2026-10-25), except on the footer's navy
+   band, where no color sets a link apart. Blue says clickable (Sam, 2026-12-27): a
+   starter and New question carry no underline at rest; it returns under the
+   pointer and at keyboard focus. */
 .s-try { display: grid; gap: 4px; }
 .s-try-label { margin: 0; font: 700 .875rem var(--sierra-font); color: var(--sierra-heading); }
 .s-try-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
@@ -219,7 +224,8 @@ body[data-view="arriving"] .s-log, body[data-view="arriving"] .s-dock { display:
 }
 .s-bubble p { margin: 0 0 12px; } .s-bubble p:last-child { margin-bottom: 0; }
 .s-bubble ul, .s-bubble ol { margin: 4px 0 12px; padding-left: 22px; } .s-bubble li { margin: 3px 0; }
-.s-bubble a { color: var(--sierra-cobalt); }
+/* A link in an answer sits inside its sentence, so it is a little bolder than the words around it, drawn a hair closer to take the room it took. */
+.s-bubble a { color: var(--sierra-cobalt); font-weight: 600; letter-spacing: -.01em; }
 .s-bubble code { background: var(--sierra-tint); padding: 1px 5px; border-radius: 5px; font-size: .9em; }
 .s-bubble h3, .s-bubble h4, .s-bubble h5 { margin: 16px 0 6px; line-height: 1.3; color: var(--sierra-heading); font-family: var(--sierra-display); }
 .s-bubble h3 { font-size: 1.12rem; } .s-bubble h4 { font-size: 1.02rem; } .s-bubble h5 { font-size: .95rem; }
@@ -252,22 +258,20 @@ body[data-view="arriving"] .s-log, body[data-view="arriving"] .s-dock { display:
    pick reads by weight beside aria-pressed, never color alone. */
 .s-fb-btn {
   border: 0; background: none; border-radius: 0; padding: 2px 0; min-height: 24px; cursor: pointer;
-  font-size: .8125rem; line-height: 1.4; color: inherit;
+  font-size: .8125rem; line-height: 1.4; color: var(--sierra-cobalt);
   font-family: inherit; white-space: nowrap;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration: none; text-underline-offset: 3px;
 }
-.s-fb-btn:hover { color: var(--sierra-ink); text-decoration-thickness: 2px; }
 .s-fb-btn.on { color: var(--sierra-ink); font-weight: 700; }
 /* Copy shares the word form but NOT the .s-fb-btn class: that class means "a
    rating button" to the code (btns.up/btns.down) and to the tests, which assert
    exactly two of them. */
 .s-fb-copy {
   border: 0; background: none; border-radius: 0; padding: 2px 0; min-height: 24px; cursor: pointer;
-  font-size: .8125rem; line-height: 1.4; color: inherit;
+  font-size: .8125rem; line-height: 1.4; color: var(--sierra-cobalt);
   font-family: inherit; white-space: nowrap;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration: none; text-underline-offset: 3px;
 }
-.s-fb-copy:hover { color: var(--sierra-ink); text-decoration-thickness: 2px; }
 .s-fb-copy.on { color: var(--sierra-ink); font-weight: 700; }
 /* An author `display` rule beats the UA stylesheet's [hidden], so the note
    composer needs this companion (the 2026-08-14 root defect). */
@@ -282,9 +286,8 @@ body[data-view="arriving"] .s-log, body[data-view="arriving"] .s-dock { display:
 .s-fb-note button {
   border: 0; background: none; border-radius: 0; padding: 2px 4px; min-height: 36px; cursor: pointer;
   color: var(--sierra-cobalt); font: 600 .875rem var(--sierra-font);
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration: none; text-underline-offset: 3px;
 }
-.s-fb-note button:hover { text-decoration-thickness: 2px; }
 .s-fb-note button:disabled { opacity: .6; cursor: default; text-decoration: none; }
 .s-fb-done { color: var(--sierra-muted); font-weight: 600; }
 .s-fb-sending { color: var(--sierra-faint); font-weight: 600; }
@@ -308,30 +311,32 @@ body[data-view="arriving"] .s-log, body[data-view="arriving"] .s-dock { display:
 .s-foot { margin-top: 18px; font-size: .875rem; color: var(--sierra-faint); }
 .s-foot-in { max-width: 1180px; margin: 0 auto; padding: 18px 16px 22px; display: grid; gap: 10px; }
 .s-foot p { margin: 0; }
-.s-foot a { color: var(--sierra-cobalt); }
+.s-foot a { color: var(--sierra-cobalt); font-weight: 600; letter-spacing: -.01em; }
 .s-home { justify-self: start; display: inline-flex; align-items: center; min-height: 24px; border-radius: 4px; }
 .s-home:hover { opacity: .85; }
 .s-foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .s-links ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.s-links a { display: inline-flex; align-items: center; min-height: 24px; font-weight: 400; text-underline-offset: 3px; }
+/* On the navy band a word to press and a plain word share one light blue-white, so weight 600 tells them apart. */
+.s-links a { display: inline-flex; align-items: center; min-height: 24px; }
 /* About Sierra, Light and Dark: words like every control on the page, at the
    links' size and on their row, set to its right where the row has room. A
    <button> inherits neither font nor color, so both are spelled out. */
 .s-foot-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-left: auto; }
 .s-about {
   background: none; border: 0; padding: 0; min-height: 24px; cursor: pointer; white-space: nowrap;
-  font: 400 .875rem var(--sierra-font); color: var(--sierra-foot-fg);
-  text-decoration: underline; text-underline-offset: 3px;
+  font: 600 .875rem var(--sierra-font); letter-spacing: -.01em; color: var(--sierra-foot-fg);
+  text-decoration: none; text-underline-offset: 3px;
 }
-.s-about:hover, .s-about[aria-expanded="true"] { text-decoration-thickness: 2px; }
+/* Open, her introduction below: the line stays, as the mark of a state. */
+.s-about[aria-expanded="true"] { text-decoration: underline 2px; }
 .s-theme { display: flex; gap: 12px; }
 .s-theme-btn {
   background: none; border: 0; padding: 0 2px; min-height: 24px; min-width: 24px; cursor: pointer; white-space: nowrap;
-  font: 400 .875rem var(--sierra-font); color: var(--sierra-foot-fg);
-  text-decoration: underline; text-underline-offset: 3px;
+  font: 600 .875rem var(--sierra-font); letter-spacing: -.01em; color: var(--sierra-foot-fg);
+  text-decoration: none; text-underline-offset: 3px;
 }
-/* The pick is bold with a heavier rule, so color is never the only signal. */
-.s-theme-btn[aria-pressed="true"] { font-weight: 700; text-decoration-thickness: 2px; }
+/* The pick keeps a line under it, bold, so color is never the only signal. */
+.s-theme-btn[aria-pressed="true"] { font-weight: 700; text-decoration: underline 2px; }
 /* Her introduction opens under the row as footer text. The [hidden] companion is
    deliberate: an author `display` would otherwise beat the UA's [hidden] (the
    2026-08-14 lesson on .s-fb-note). */
