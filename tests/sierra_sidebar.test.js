@@ -129,6 +129,10 @@ async function main() {
     check("(1b) the chip carries Sierra's ridgeline logo, path for path, and still reads Ask Sierra",
       !!ridge && own.length === 2 && JSON.stringify(Array.from(ridge.querySelectorAll("path"), (p) => norm(p.getAttribute("d")))) === JSON.stringify(own) &&
       ridge.getAttribute("aria-hidden") === "true" && c.textContent === "Ask Sierra" && !c.hasAttribute("aria-label"));
+    // Blue says clickable (Sam, 2026-12-27): no line at rest on the chip, Close, Narrower or Wider; it returns under the pointer or the keyboard.
+    const barCss = Array.from(c.ownerDocument.querySelectorAll("style"), (x) => x.textContent).join("\n"), lined = barCss.split("}").filter((r) => /text-decoration:\s*underline/.test(r) && /sbar-/.test(r)).map((r) => r.split("{")[0]);
+    check("(1c) the side bar's words carry no underline at rest, and it returns on hover and keyboard focus",
+      lined.length === 1 && lined[0].split(",").every((x) => /:(hover|focus-visible)/.test(x)) && [".sbar-chip", ".sbar-close", ".sbar-size"].every((k) => lined[0].includes(k + ":hover") && lined[0].includes(k + ":focus-visible")));
     const chipRule = (css.match(/\.sbar-chip \{([\s\S]*?)\}/) || [])[1] || "";
     check("(1b) the chip is fixed in the bottom-right corner, clear of the safe area, at least 48px tall",
       /position:fixed/.test(chipRule) && /right:max\(16px, env\(safe-area-inset-right/.test(chipRule) &&

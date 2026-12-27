@@ -79,11 +79,11 @@
     'html.sbar-chip-on { scroll-padding-bottom: 88px; }',
     '.sbar-chip { position:fixed; z-index:9000; right:max(16px, env(safe-area-inset-right, 0px)); bottom:max(16px, env(safe-area-inset-bottom, 0px));',
     '  min-height:48px; padding:0 22px; border:0; border-radius:999px; background:var(--sierra-bar-chip-bg, ButtonText); color:var(--sierra-bar-chip-ink, ButtonFace);',
-    '  font:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer;',
+    '  font:inherit; font-weight:700; text-decoration:none; text-underline-offset:3px; cursor:pointer;',
     '  box-shadow:0 6px 18px var(--sierra-bar-shadow, color-mix(in srgb, CanvasText 20%, transparent)); }',
     // Her logo on the chip, as her own page sets it: Mount Whitney's ridge above her name (sierra.css .s-peak).
     '.sbar-peak { position:relative; display:inline-block; padding-top:.62em; font-family:Georgia, "Times New Roman", serif; font-size:1.12em; line-height:1; white-space:nowrap;',
-    '  text-decoration:underline; text-underline-offset:3px; }',
+    '  text-underline-offset:3px; }',
     '.sbar-ridge { position:absolute; left:-4%; top:0; width:108%; height:.72em; overflow:visible; pointer-events:none; }',
     '.sbar-chip:focus-visible, .sbar-close:focus-visible, .sbar-size:focus-visible { outline:2px solid var(--sierra-bar-focus, Highlight); outline-offset:3px; }',
     '.sbar { position:fixed; z-index:9001; top:0; right:0; bottom:0; width:100vw; display:flex; flex-direction:column;',
@@ -94,7 +94,10 @@
     '.sbar-title { margin:0; font-family:var(--sierra-bar-head-font, inherit); font-size:1.15rem; line-height:1.3; color:var(--sierra-bar-heading, inherit); }',
     '.sbar-tools { display:flex; align-items:center; gap:14px; }',
     '.sbar-close, .sbar-size { background:none; border:0; padding:0 2px; min-height:24px; min-width:24px; font:inherit; font-weight:400;',
-    '  color:var(--sierra-bar-link, LinkText); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }',
+    '  color:var(--sierra-bar-link, LinkText); text-decoration:none; text-underline-offset:3px; cursor:pointer; }',
+    // Blue says clickable and the line comes back under the pointer or the keyboard (Sam, 2026-12-27: "take off the underlines on
+    // the links and just rely on the blue to indicate clickable"). Her name is its own box, so it takes the line itself.
+    '.sbar-chip:hover, .sbar-chip:focus-visible, .sbar-chip:hover .sbar-peak, .sbar-chip:focus-visible .sbar-peak, .sbar-close:hover, .sbar-close:focus-visible, .sbar-size:hover, .sbar-size:focus-visible { text-decoration:underline; }',
     '.sbar-size[aria-disabled="true"] { color:var(--sierra-bar-ink, CanvasText); text-decoration:none; cursor:default; opacity:.6; }',
     '.sbar-frame { flex:1 1 auto; display:block; width:100%; min-height:0; border:0; }',
     '.sbar-size, .sbar-grip { display:none; }',

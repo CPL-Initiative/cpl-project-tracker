@@ -182,8 +182,10 @@ block("replacement words", function () {
     check(pair[0] + ": the full-sentence aria labels survive",
       /This answer was helpful/.test(s) && /This answer was not helpful/.test(s));
   });
+  // The chip carries her ridgeline logo since 2026-12-27, so its words are read with the markup taken off.
+  const chipWords = ((BAR.match(/chip\.innerHTML = (.+);/) || [])[1] || "").replace(/\s*\+\s*RIDGE\s*\+\s*/, "").replace(/'/g, "").replace(/<[^>]+>/g, "");
   check("the side bar: its chip and its title say Ask Sierra, and its controls are words",
-    /chip\.textContent = 'Ask Sierra';/.test(BAR) && /title\.textContent = 'Ask Sierra';/.test(BAR) &&
+    chipWords === "Ask Sierra" && /title\.textContent = 'Ask Sierra';/.test(BAR) &&
     /closeBtn\.textContent = 'Close';/.test(BAR) && /sizeButton\('Narrower'/.test(BAR) && /sizeButton\('Wider'/.test(BAR));
   // Sam, 2026-10-30 (the Summit header): "move Sierra link to a chip in lower corner like other public
   // views". The Fact Sheet now leaves her to the side bar's chip, as the funding page did since 10-26.
