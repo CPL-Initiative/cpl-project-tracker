@@ -18,8 +18,8 @@ pieces of our college collections next. Maybe there are untried options to get t
 data needed as well as new procedures to write all the synthetic disrupters still needed."* (By voice: *synthetic
 disrupters* are the synthesized descriptions.)
 
-**State (S880, December 27, 11:45 AM PT): seven colleges are loaded, 3,982 courses.** Four more are read and load one at
-a time: College of the Canyons (out of Step 2) and the Ventura district's three. San Diego Continuing Education's
+**State (S880, December 27, 11:59 AM PT): eight colleges are loaded, 5,942 outlines,** College of the Canyons among them
+(out of Step 2). The Ventura district's three are read and load one at a time. San Diego Continuing Education's
 outlines print no course outcomes. Step 3 has found where 22 colleges print their program outcomes. Step 4's test of 20
 courses is run, and Sam ruled on it. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
 outlines and [`commons`](../reference/lanes/commons.md) for the descriptions.
@@ -59,7 +59,7 @@ data type, with what blocked it). Start there, never from the hunt list alone. R
 | Fullerton, Cypress, North Orange Continuing Education | 1,409, 1,070, 309 | Sam is working on this district himself. Ask him where it stands |
 | Santa Monica | 1,343 | No automated reads (Sam); its robots.txt closes the host |
 | Pasadena, MiraCosta | 1,318, 528 | Behind a sign-in; Pasadena's access is asked for. Their older public searches did not answer on Dec 27 (30-second timeouts) |
-| Canyons, Taft | 1,188, 356 | Sam emailed both about December 11; recheck December 29. **Canyons has a public eLumen page** (tenant `canyons`, found Dec 27 on CSU San Bernardino's [list of outline sites](https://www.csusb.edu/ciac/external-resources/course-outlines)); 1,960 outlines read, 1,956 with outcomes (#5608); its load is next |
+| Canyons, Taft | 1,188, 356 | Sam emailed both about December 11; recheck December 29. **Canyons has a public eLumen page** (tenant `canyons`, found Dec 27 on CSU San Bernardino's [list of outline sites](https://www.csusb.edu/ciac/external-resources/course-outlines)); 1,960 outlines, 1,956 with outcomes, live at 19:56Z (#5608) |
 | Citrus | 1,007 | Waits for a CourseLeaf API (Sam, 2026-12-08) |
 | Ohlone, Copper Mountain | 739, 192 | The outline host refuses |
 | Cañada, Skyline | 425, 266 | The district's outline host is closed by robots.txt; Skyline shows three outlines |
@@ -133,12 +133,12 @@ where no description is reliable (`sam-cor-description-from-slos-2026-11-13`).
 ## The order, and what is next
 
 **Done on December 27 (S880):** the Ventura district read whole; Mendocino, Barstow, Woodland, Palo Verde, Imperial
-Valley, Madera and Yuba live; College of the Canyons read; San Diego Continuing Education answered; program outcomes
+Valley, Madera, Yuba and College of the Canyons live; San Diego Continuing Education answered; program outcomes
 found at 22 colleges; the test of 20 descriptions, with Sam's ruling on it.
 
 **Next, in order:**
 
-1. The four loads left, one college at a time, each with its receipt: College of the Canyons, Ventura, Moorpark, Oxnard.
+1. The three loads left, one college at a time, each with its receipt: Ventura, Moorpark, Oxnard.
 2. Program outcomes (Step 3, item 3): the first three colleges up to the load, a second reader, then the load; San Diego
    Continuing Education's by department.
 3. Count again.

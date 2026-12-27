@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-27T19:50:05Z",
+  "written_at": "2026-12-27T19:58:37Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Four more colleges' outlines, then program outcomes",
-    "text": "The course outlines of College of the Canyons, Ventura, Moorpark and Oxnard load next, one college at a time. Then come the outcomes that 22 colleges print for 2,606 program records that hold none."
+    "title": "Three more colleges' outlines, then program outcomes",
+    "text": "The course outlines of Ventura, Moorpark and Oxnard load next, one college at a time. Then come the outcomes that 22 colleges print for 2,606 program records that hold none."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -349,8 +349,8 @@
   },
   "changes": [
     {
-      "at": "2026-12-27T19:41:00Z",
-      "text": "No program record moved in this stretch. Course outlines are live at seven more colleges, 3,982 courses: Mendocino, Barstow, Woodland, Palo Verde, Imperial Valley, Madera and Yuba (PRs 5601, 5602 and 5608). 22 colleges print the outcomes that 2,606 program records lack; none is loaded yet."
+      "at": "2026-12-27T19:56:00Z",
+      "text": "No program record moved in this stretch. Course outlines are live at eight more colleges, 5,942 outlines: Mendocino, Barstow, Woodland, Palo Verde, Imperial Valley, Madera, Yuba and College of the Canyons (PRs 5601, 5602 and 5608). 22 colleges print the outcomes that 2,606 program records lack; none is loaded yet."
     },
     {
       "at": "2026-12-27T15:48:00Z",

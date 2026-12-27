@@ -103,7 +103,7 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T19:50:04Z",
+  "written_at": "2026-12-27T19:58:36Z",
   "project": "course",
   "next_step": {
     "title": "The ruled course moves, then the renumbering",
@@ -120,7 +120,7 @@
     },
     {
       "at": "2026-12-27T19:31:00Z",
-      "text": "40 courses are filed to move to the subject first ruled for them (PR 5607). They go into the live list next."
+      "text": "40 courses are filed to move to the subject first ruled for them (PR 5607). They go into the live list next (PR 5612)."
     },
     {
       "at": "2026-12-27T16:21:00Z",

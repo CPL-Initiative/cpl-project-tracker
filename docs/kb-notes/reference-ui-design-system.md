@@ -140,7 +140,7 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
   so a new piece carries the header without a line of its own.
 - **On paper the header keeps its light ground,** where white words would vanish.
 - **Live since December 27** on the funding page (#5595) and 25 more public pages
-  (#5609). Sierra's page waits on Sam, and CPL Pathways takes it with its live pages.
+  (#5609). Sierra's page and the live CPL Pathways pages take it next.
   A page that comes next goes with a picture to Sam first. The list and what is left:
   [`my-college-action-page`](../reference/lanes/my-college-action-page.md).
 
