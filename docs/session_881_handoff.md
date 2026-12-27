@@ -27,7 +27,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 - **7:58 AM:** *"looks beautiful! yes, matching the mock is good. I think we can take off the underlines on the links and just rely on the blue to indicate clickable. will make things look cleaner"*. The morning's others are in [`sam_rulings`](reference/sam_rulings.md).
 
 ## What shipped
-- **Courses:** Sam's rulings are live, 2,685 rows (#5598) and 499 (#5606), after #5600 took out the 451 he had saved himself that morning. #5607 files the 40 moves and #5612 applies them; #5580 filed the last two batches. **Official course text** (#5605): all 539 courses with a C-ID or a common course number show the official description word for word, in the course list from the next daily build.
+- **Courses:** Sam's rulings are live, 2,685 rows (#5598) and 499 (#5606), after #5600 took out the 451 he had saved himself that morning. #5580 filed the last two batches, and #5607 filed the 40 moves. **Official course text** (#5605): all 539 courses with a C-ID or a common course number show the official description word for word, in the course list from the next daily build.
 - **Course outlines live at eight colleges, 5,942 outlines:** Mendocino, Barstow, Woodland and Palo Verde (#5587 read them, #5601 their receipts), Imperial Valley and Madera (#5591, #5602), Yuba and College of the Canyons (#5608). #5590 lets a course outside every program stand on its own state number. The Ventura district's three (#5603) are read and load next.
 - **The College Collections header** is live on the funding page (#5595) and 25 more public pages (#5609); Sierra's ridgeline logo is on every *Ask Sierra* button (#5597).
 - **The slides:** courses joined to credentials (#5582), the interactive database schema (#5589), one shared course list and the three doors to it (#5604), and an approved C-ID that counts with no new review (#5611).
@@ -60,6 +60,6 @@ The deck's two figures to square · 47 training modules known only by a number �
 - Open our own files, then one page, before a trial: that answered San Diego Continuing Education in a minute ([lessons](program_requirements_harvest_lessons.md)).
 - A live write needs a named ruling, Sam's typed yes and a receipt. A host that is listed or refuses is never routed around. Credit from another college is named on the public slides alone; its papers stay in the vault.
 
-**Held by Sky 880:** a subscription on #5610; a check-in about 20:13Z; no artifact watch. The COBIx watcher has ended.
+**Held by Sky 880 at this save, by its notes:** a subscription on #5610; a check-in about 20:13Z; no artifact watch. The COBIx watcher has ended. The closing save names them again.
 
 *Greetings, you are Sky 881, see Sky 880's handoff — [`docs/session_881_handoff.md`](https://github.com/CPL-Initiative/cpl-project-tracker/blob/main/docs/session_881_handoff.md) — let's keep rolling with our queue.*
