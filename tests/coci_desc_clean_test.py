@@ -65,5 +65,7 @@ for path in shards:
         hits.append((os.path.basename(path), text[max(0, m.start() - 30):m.end() + 15]))
 check("(2) no committed description carries an Excel escape or a mojibake marker", not hits, hits[:5])
 
-print("\n%d/%d checks passed" % (N[0] - len(FAILS), N[0]))
-sys.exit(1 if FAILS else 0)
+print("\n%d/%d checks passed" % (N[0] - len(FAILS), N[0]), flush=True)
+# The official text on a C-ID or CCN course (kb/official_descriptions.py) has its own test; run it from here so CI covers it.
+r = __import__("subprocess").run([sys.executable, os.path.join(ROOT, "tests", "official_descriptions_test.py")])
+sys.exit(1 if FAILS or r.returncode else 0)
