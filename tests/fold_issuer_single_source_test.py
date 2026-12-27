@@ -70,7 +70,7 @@ for rel, p in files(".js"):
 check("2. the JavaScript resolver is defined only in issuer_resolution.js", not js_copies, str(js_copies))
 check("3. every browser reader of issuer_resolution rows resolves through CPL_ISSUER_RESOLUTION",
       not readers_bad, str(readers_bad))
-for rel in ("exhibits.js", "map_export.js"):
+for rel in ("commons_jobs.js", "map_export.js"):
     src = open(os.path.join(ROOT, rel), encoding="utf-8").read()
     check("3. %s reads the resolution field and resolves through the port" % rel,
           "issuer_resolution" in src and "CPL_ISSUER_RESOLUTION" in src)

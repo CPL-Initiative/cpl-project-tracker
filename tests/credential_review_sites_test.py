@@ -1,10 +1,11 @@
-"""The credential panel's training sites (the Exhibits tab, Sheet 147's order, step 2).
+"""An exhibit title's training sites (Sheet 147's order, step 2).
 
 Sam, 2026-10-30: "could be multiple training sites"; "would want to be able to set and change both
-issuer and training site from here". The panel saves training_sites_override (a JSON list of
+issuer and training site from here". The title editor saves training_sites_override (a JSON list of
 {site, college}) and training_agency_override (the sites joined) under _CREDENTIAL_REVIEW::<title>.
-kb/_apply_credential_review.py decides which of the two stands and exhibits.js decides the same way,
-so this test runs one table of cases through both.
+kb/_apply_credential_review.py decides which of the two stands and commons_jobs.js (the title editor, which took
+the question over from the Exhibits tab's side panel) decides the same way, so this test runs one table of cases
+through both.
 
   - parse_sites drops blanks and repeats, folds spaces, and reads anything but a list as None;
   - resolve_sites keeps the list unless a later one-trainer edit says something else;
@@ -42,10 +43,10 @@ check("parse_sites reads a value that is not a list as None", A.parse_sites("{}"
 check("parse_sites reads an empty list as no sites", A.parse_sites("[]") == [])
 check("join_sites names each site once", A.join_sites([{"site": "A"}, {"site": "A", "college": "X"}, {"site": "B"}]) == "A; B")
 
-# One table of cases, run through Python here and through exhibits.js below.
+# One table of cases, run through Python here and through the title editor below.
 CASES = [
     ("no list", {"training_agency_override": "A"}, {}, None),
-    ("the panel's save: the list and its joined text, the trainer a moment later",
+    ("one save's two rows: the list and its joined text, the trainer a moment later",
      {"training_sites_override": L([{"site": "A", "college": "Norco College"}, {"site": "B"}]), "training_agency_override": "A; B"},
      {"training_sites_override": "2026-10-31T01:00:00.100+00:00", "training_agency_override": "2026-10-31T01:00:00.300+00:00"},
      [{"site": "A", "college": "Norco College"}, {"site": "B"}]),
@@ -63,28 +64,25 @@ for name, entry, stamps, want in CASES:
     got = A.resolve_sites(entry, stamps)
     check("resolve_sites: " + name, got == want, repr(got))
 
-# exhibits.js answers the same table.
+# The title editor answers the same table. It carries a site's college as "" where none is saved.
 node = r"""
-const fs = require("fs");
-global.window = {}; global.document = {};
-new Function(fs.readFileSync(process.argv[1], "utf8"))();
-const M = window.CPL_EXHIBITS;
-const cases = JSON.parse(process.argv[2]);
-console.log(JSON.stringify(cases.map(function (c) {
-  const e = c[0], st = c[1];
-  return M._resolveSites({ sites: e.training_sites_override, sitesAt: st.training_sites_override,
-    trainer: e.training_agency_override, trainerAt: st.training_agency_override });
+const J = require(process.argv[1]);
+console.log(JSON.stringify(JSON.parse(process.argv[2]).map(function (c) {
+  const e = c[0], st = c[1], rows = {};
+  Object.keys(e).forEach(function (f) { rows[f] = { value: e[f], reviewed_at: st[f] }; });
+  const got = J.titles.sites(rows);
+  return got && got.map(function (x) { return x.college ? x : { site: x.site }; });
 })));
 """
-r = subprocess.run(["node", "-e", node, os.path.join(ROOT, "exhibits.js"),
+r = subprocess.run(["node", "-e", node, os.path.join(ROOT, "commons_jobs.js"),
                     json.dumps([[e, s] for _, e, s, _ in CASES])], capture_output=True, text=True, timeout=60)
 try:
     js = json.loads(r.stdout)
 except ValueError:
     js = None
-check("exhibits.js runs the same cases", js is not None, r.stderr[-300:])
+check("commons_jobs.js runs the same cases", js is not None, r.stderr[-300:])
 for (name, _, _, want), got in zip(CASES, js or []):
-    check("exhibits.js agrees: " + name, got == want, repr(got))
+    check("commons_jobs.js agrees: " + name, got == want, repr(got))
 
 # Mode A3: the first site fills an empty trainer; the joined text never lands; a trainer on file stays.
 with tempfile.TemporaryDirectory() as tmp:

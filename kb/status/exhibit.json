@@ -71,8 +71,8 @@
       "text": "Your rule of Nov 18 writes a slash between words as and. These eight put a slash between two whole names, so the rename left them as printed for you to name. Seven are credential titles: DSST A History of the Vietnam War / Civil War and Reconstruction; Wall and Column Forms / Cutting and Burning (Carpentry); Video Gaming 1 / Computer Programming and Game Design; Standards and Training for Corrections (STC) / Board of Parole Hearings; Metal Building Erection 1 / Foreman Training; Nursing Skills / Clinical Simulation Laboratory Advanced; Water Treatment Operator Grade T3 / Distribution Grade D3. The eighth is a course on the re-point list that needs a new title: Emergency Medical Responder (EMR) / Healthcare Provider CPR.",
       "if_no_reply": "They stay as printed.",
       "view": {
-        "href": "#exhibits",
-        "text": "Open the Exhibits List"
+        "href": "#commons/lists/exhibits",
+        "text": "Open the exhibit titles, in College Collections"
       },
       "todo_id": "slash-whole-name-titles-s679",
       "answer": {
@@ -86,8 +86,8 @@
       "text": "The Dec 5 title apply moved this exhibit's saved issuer onto a title that already had a saved issuer. The saved issuer said Santiago High School (map@rccd.edu, 2026-07-08 21:43:03Z); the new key's row says Summit High School (map@rccd.edu, 21:43:15Z, the later save), and the page now shows Summit.",
       "if_no_reply": "It shows Summit High School.",
       "view": {
-        "href": "#exhibits",
-        "text": "Open the Exhibits List"
+        "href": "#commons/lists/exhibits",
+        "text": "Open the exhibit titles, in College Collections"
       },
       "todo_id": "automotive-issuer-santiago-summit-s776",
       "answer": {

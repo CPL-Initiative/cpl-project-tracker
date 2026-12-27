@@ -4,11 +4,11 @@
  * A link on College Collections (the one Commons view), its Collect bar or College Data Collection marks the tab it opens;
  * that tab then carries one link at its top until the person leaves it or returns to the Commons: "Back to Priority List"
  * when AI Assist's job list opened it, else "Back to CPL Commons". College Data Collection (#collect), every Commons view under
- * #commons/ and Exhibits (#exhibits) carry "Back to CPL Commons" however they were reached, and the Priority List jobs
- * that are also card pages (ALSO_JOBS) carry "Back to Priority List" beside it.
+ * #commons/ and Exhibits (#exhibits) carry "Back to CPL Commons" however they were reached, and Exhibits (ALSO_JOBS)
+ * carries "Back to Priority List" beside it.
  *
  * Loaded on every page, not with the Commons tab: an address opened cold (a bookmark, a shared link, a reload of
- * #exhibits/held) never boots the Commons tab, and the links must not depend on a visit to it first. Every link on a
+ * #exhibits/rules) never boots the Commons tab, and the links must not depend on a visit to it first. Every link on a
  * cold load follows from the address alone, and a click's mark lives in this page's memory only: nothing is stored
  * (tabs never remember, the ruling of 2026-10-21). The link sits in the tab's pane, before its main container, so a view that
  * redraws its own root keeps it, and it comes first in the pane's tab order. */
@@ -35,11 +35,11 @@
   /* College Collections is the Commons (Sam, 2026-12-25): its lists, and the bar or a course's panel over them, are the page a link
      goes back to, never a view to come back from. */
   function atFront(h) { return /^#?((?:commons\/)?collect(\/.*)?|commons\/?|commons\/(?:lists|bar|course|jobs|needs-you|card)(\/.*)?)?$/.test(String(h || "")); }
-  /* Exhibits is a Priority List job as well as a card's page, so it carries both ways back, the Commons first (the Commons
-     review of 2026-12-02: "Add a link back to the Priority List on both"). */
+  /* Exhibits (its rules, the public's requests and the CPL-AI recommendations) carries both ways back, the Commons first
+     (the Commons review of 2026-12-02: "Add a link back to the Priority List on both"). */
   var ALSO_JOBS = /^exhibits(\/|$)/;
-  /* College Data Collection, a Commons view other than College Collections, or Exhibits, the Exhibit titles list's own page
-     (the Commons Clarity list, S746 to S747: "the Exhibits pages lack back links"). */
+  /* College Data Collection, a Commons view other than College Collections, or Exhibits (the Commons Clarity list, S746 to
+     S747: "the Exhibits pages lack back links"). */
   function commonsView(h) {
     var s = String(h || "").replace(/^#/, "");
     return (/^commons\/./.test(s) && !atFront(s)) || /^exhibits(\/|$)/.test(s) || ALSO_JOBS.test(s);

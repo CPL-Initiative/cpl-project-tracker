@@ -2,10 +2,10 @@
    Any title in the reference can be looked up by its words, or by a MAP title under it. Its name, its issuing agencies and where it is
    taught save the rows the old reference tab saved. A name that is already a title joins the two, inside one CPL type group only.
    (A) finding a title  (B) the answers and their words  (C) what each answer saves  (D) the join and its guard  (E) a save that landed
-   meanwhile  (F) the page. */
+   meanwhile  (F) the page  (G) what stands beside a person's rows: a combination's own decision, and the newer training-site save. */
 const fs = require("fs"), path = require("path"), { JSDOM } = require("jsdom");
 process.chdir(path.join(__dirname, ".."));
-const SRC = ["team_phrase.js", "commons_jobs.js", "commons_save.js", "commons_canonical_lists.js"].map((f) => fs.readFileSync(f, "utf8"));
+const SRC = ["team_phrase.js", "issuer_resolution.js", "commons_jobs.js", "commons_save.js", "commons_canonical_lists.js"].map((f) => fs.readFileSync(f, "utf8"));
 let ok = 0, n = 0;
 function check(name, pass, more) { n++; if (pass) ok++; console.log((pass ? "ok   " : "FAIL ") + name + (pass || !more ? "" : "\n     " + more)); }
 const row = (ut, issuer, types, more) => Object.assign({ ut, issuer, trainer: null, cpl_types: types || [], raw_variants: [{ r: ut, c: 1 }] }, more || {});
@@ -95,6 +95,39 @@ const plain = (rows) => rows.map((r) => [r.course_id.replace(/::.*/, "::"), r.fi
   check("(E) a replaced value rides along for Undo", pairs(await save(again, { ruling: "agency", lines: ["ANAB"] })).join() === "Food Handler | issuing_agency_override | ANAB | was ServSafe", again.now);
   const blind = mount({ noTypes: true }), e2 = (await blind.J.JOBS.title.pick().find("Engine Repair (ASE A1)")).items[0];
   check("(D) ⭐ with the types unread a join does not save", await blind.J.rounds.title.check(e2, { ruling: "name", name: "Old Engine Title" }).then((g) => !!g.stop, () => true));
+
+  a.live.push({ course_id: ID("Engine Repair Specialist (ASE A1)"), field: "unified_title_override", value: "Engine Repair Pro", reviewed_at: "2026-12-26T00:00:00Z" });
+  a.live.forEach((r) => { if (r.course_id === ID("Old Engine Title")) r.value = "Engine Repair Specialist (ASE A1)"; });
+  check("(D) ⭐ two saved names in a row lead to the last, which takes the type of the last title on the way that has one", pairs(await save(eng, chained)).every((p) => / \| Engine Repair Pro$/.test(p)), pairs(await save(eng, chained)).join(" ; "));
+  check("(D) ⭐ …so a graded title still does not join it", /Welding 1 is graded .*, and Engine Repair Pro is cert-based/.test((await save(await item("Welding 1"), chained)).stop || ""), (await save(await item("Welding 1"), chained)).stop);
+
+  /* (G) what stands beside a person's rows. Combining titles writes its own decision, which kb/fold_issuer.py reads each night and
+     issuer_resolution.js reads here; of the two training-site rows the newer stands, as resolve_sites in kb/_apply_credential_review.py
+     reads them. The Exhibits tab's side panel kept both rules until it left. */
+  const FOOD = ID("Food Handler"), put = (field, value, at, id) => ({ course_id: id || FOOD, field, value, reviewed_at: at });
+  const made = (over) => JSON.stringify(Object.assign({ rule: "reviewer", winner: "ServSafe", dropped: ["National Restaurant Association"], kept_additional: ["ANAB"], decided_at: "2026-11-11T16:00:00Z", fold_id: "f1" }, over || {}));
+  const opened = async (rows, title) => { const p = mount({ live: rows }), R = p.J.rounds.title, x = (await p.J.JOBS.title.pick().find(title || "Food Handler")).items[0]; return { p, x, said: R.facts(x)[1].lines.join(" "), line: R.line(x), save: async (ans) => pairs(await R.check(x, ans)).join(" ; ") }; };
+  const older = put("issuing_agency_override", "National Restaurant Association", "2026-07-09T00:07:08Z"), decided = put("issuer_resolution", made(), "2026-11-11T16:06:00Z");
+  const c1 = await opened([older, decided]);
+  check("(G) ⭐ the agency a combination set stands over an older save, with the other agency it kept", c1.x.now === "ServSafe" && c1.x.lines.agency.join() === "ServSafe,ANAB", JSON.stringify([c1.x.now, c1.x.lines.agency]));
+  check("(G) ⭐ it says what set the agency and what it set aside, with both days", c1.said.includes("Combining titles set this issuing agency on November 11, 2026. It set aside National Restaurant Association, saved on July 9, 2026. A save here is newer and stands."), c1.said);
+  check("(G) ⭐ Undo gives back the agency that stood, never the one set aside", await c1.save({ ruling: "agency", lines: ["NRFSP"] }) === "Food Handler | issuing_agency_override | NRFSP | was ServSafe ; Food Handler | issuing_agency_additional_override | ", await c1.save({ ruling: "agency", lines: ["NRFSP"] }));
+  check("(G) ⭐ no formal agency clears the agency it kept as well", await c1.save({ ruling: "none" }) === "Food Handler | issuing_agency_override |  | was ServSafe ; Food Handler | issuing_agency_additional_override | ", await c1.save({ ruling: "none" }));
+  check("(G) the same agencies saved again are no change", !!c1.p.J.rounds.title.lacks(c1.x, { ruling: "agency", lines: ["ServSafe", "ANAB"] }));
+  const c2 = await opened([put("issuing_agency_override", "NRFSP", "2026-11-11T16:00:01Z"), decided]);
+  check("(G) ⭐ a save made one second after the combination stands, and nothing is said of it", c2.x.now === "NRFSP" && !/Combining titles/.test(c2.said), c2.x.now + " " + c2.said);
+  const c3 = await opened([put("issuing_agency_override", "", "2026-11-12T00:00:00Z"), put("issuer_resolution", made({ kept_additional: [] }), "2026-11-11T16:06:00Z")]);
+  check("(G) ⭐ a person who saved no formal agency after it is not overruled", c3.x.now === "" && !c3.x.lines.agency.length && !c3.x.answers.some((r) => r[0] === "none") && /no formal agency issues it/.test(c3.line), c3.line);
+  const c4 = await opened([decided]);
+  check("(G) ⭐ with no save of a person's, the combination's agency shows, and Undo takes the new rows away", c4.x.now === "ServSafe" && await c4.save({ ruling: "agency", lines: ["NRFSP", "ANAB"] }) === "Food Handler | issuing_agency_override | NRFSP ; Food Handler | issuing_agency_additional_override | ANAB", await c4.save({ ruling: "agency", lines: ["NRFSP", "ANAB"] }));
+  const OLD = ID("Old Engine Title"), c5 = await opened([put("issuing_agency_override", "NATEF", "2026-07-09T00:07:08Z", OLD), put("issuer_resolution", made({ winner: null, dropped: ["NATEF"], kept_additional: [] }), "2026-11-11T16:06:00Z", OLD)], "Old Engine Title");
+  check("(G) ⭐ a combination that struck the agency and named none leaves the reference's own, and says so", c5.x.now === "ASE" && c5.said.includes("Combining titles left it without its saved issuing agency on November 11, 2026. It set aside NATEF, saved on July 9, 2026."), c5.x.now + " " + c5.said);
+  const list = put("training_sites_override", '[{"site":"Local 20","college":"Cerritos College"}]', "2026-10-01T00:00:00Z"), late = await opened([list, put("training_agency_override", "Local 44", "2026-10-20T00:00:00Z")]);
+  check("(G) ⭐ one training site saved after the list, and different from it, stands", late.x.lines.school.join() === "Local 44", late.x.lines.school.join());
+  check("(G) ⭐ …and Undo gives that one back, never the list it replaced", await late.save({ ruling: "school", lines: ["Local 60"] }) === 'Food Handler | training_sites_override | [{"site":"Local 60","college":""}] | was [{"site":"Local 44","college":""}] ; Food Handler | training_agency_override | Local 60 | was Local 44', await late.save({ ruling: "school", lines: ["Local 60"] }));
+  const early = await opened([list, put("training_agency_override", "Local 44", "2026-09-20T00:00:00Z")]);
+  check("(G) ⭐ an older one leaves the list standing, and Undo gives the list back as saved", early.x.lines.school.join() === "Local 20" && (await early.save({ ruling: "school", lines: ["Local 60"] })).includes('| was [{"site":"Local 20","college":"Cerritos College"}] ;'), await early.save({ ruling: "school", lines: ["Local 60"] }));
+  check("(G) ⭐ find and replace reads the same agency and the same sites", (await c1.p.J.titles.swap.items(["Food Handler"]))[0].now === "ServSafe" && (await late.p.J.titles.swap.items(["Food Handler"]))[0].lines.school.join() === "Local 44");
 
   /* (F) the page */
   const g = mount(); await g.go("exhibits/job/title");
