@@ -48,6 +48,7 @@ const PAGES = [
   { page: "fact-sheet/index.html", link: "../library/public_band.css", tag: /<div class="masthead[^>]*>/g },
   { page: "kb-portal/index.html", link: "../library/public_band.css", tag: /<header class="brand[^>]*>/g },
   { page: "veteran-sprint-map/ca_cpl_map_selfcontained.html", has: INSIDE, tag: /<header(?! class="cplh")[^>]*>/g },
+  { page: "prototype/skyview.html", link: "../library/public_band.css", tag: /<header class="mast[^>]*>|<div class="u-top[^>]*>/g },
 ];
 PAGES.forEach((p) => {
   check("(4) " + p.page + (p.link ? " links the shared band" : " brings the shared band in"), read(p.page).includes(p.has || '<link rel="stylesheet" href="' + p.link + '">'));
@@ -64,4 +65,9 @@ const PORTAL = read("kb-portal/styles.css"), WORD = (PORTAL.match(/\n\.btn \{([^
 check("(3) the KB portal's words carry no underline at rest; it returns under the pointer and at keyboard focus", /text-decoration: none/.test(WORD) && /font-weight: 600/.test(WORD) && /text-decoration: underline/.test(BACK), [WORD, BACK]);
 check("(4) framed in COBI, the portal's header drops it", /if \(window\.self !== window\.top\) document\.querySelector\("header\.brand"\)\.classList\.remove\("cpl-band"\)/.test(read("kb-portal/index.html")));
 check("(4) framed in COBI, the veteran map's header drops it", read("veteran-sprint-map/ca_cpl_map_selfcontained.html").includes('if(document.documentElement.classList.contains("embed"))document.querySelector("main>header").className="";'));
+// SkyView's chips and menus keep their own ground, so the row hands them the ink the band would have turned white.
+const SKY = read("prototype/ccr_atlas_v1.html");
+check("(4) on SkyView only the title, the menu's dots and the window's icons turn white", /:root \.cpl-band\.cpl-band:is\(\.u-top,\.mast\)\{color:var\(--text-body\)\}/.test(SKY) &&
+  /\.cpl-band:is\(\.u-top,\.mast\) :is\(\.u-title,\.brand,\.tag\),\.u-top\.cpl-band :is\(\.u-more,\.u-wins\)>\.u-ico:not\(:hover\)\{color:var\(--on-band\)\}/.test(SKY));
+check("(4) and a menu that drops from its row keeps the page's own keyboard ring", /:is\(\.u-more-panel,\.u-show-menu,\.u-views-menu,\.sug,\.askbox\) :is\(a,button,summary,input,select\):focus-visible\{outline-color:var\(--focus-ring\)\}/.test(SKY));
 console.log(n - bad + "/" + n + " checks passed"); process.exit(bad ? 1 : 0);
