@@ -74,6 +74,19 @@ def fixture(root):
         "ANSC 230\tPoultry Science - Industry Certification": may("Poultry Science (Industry Certification)"),
         "ANSC 231\tSwine Science - Industry Certification": may("Swine Production (Industry Certification)"),
         "WELD 210": may("WELD 210"),
+        "Cal Fire Trench Rescue": may("Trench Rescue"),
+        "Center for Financial Training CFTA-0015 Supervision": may("Center for Financial Training (CFT): Supervision"),
+        "Revit": may("Autodesk Revit"),
+        "IW- Post Tensioning II": may("Ironworker Apprenticeship: Post Tensioning 2"),
+        "Automotive Services Excellence 5 (A5) Certificate + Practical Assessment": may("ASE A5: Brakes"),
+        "Automotive Services Excellence 7 (A7) Certificate + Practical Assessment": may("ASE A7: Climate Control"),
+        "Automotive Services Excellence 4 (A4) or 8 (A8) Certificate": may("ASE A4: Suspension and Steering"),
+        "RedHat Linux Certification": may("Red Hat Certified System Administrator (RHCSA)"),
+        "PHT 074 - Pharmacy Seminar (students who are Certified Pharmacy Technician)": may("Certified Pharmacy Technician (CPhT)"),
+        "Cisco Networking Academy Gold": may("Cisco Networking Academy: Gold"),
+        "AP Calculus BC/AB Subscore": may("AP Calculus BC"),
+        "Learn High School - Emergency Medical Responder": may("Emergency Medical Responder (EMR)"),
+        "EMR 001 Emergency Medical Responder": may("Emergency Medical Responder"),
         "Spanish": may("Spanish"),
         "Work Experience": may("Work Experience"),
         "Safe Boating Certification": may("Safe Boating Certification"),
@@ -107,6 +120,19 @@ def fixture(root):
     put(root, "kb/cred_rename_out/2026-12-15-pairs/pair_undo.json", {"unified_titles": {
         "ANSC 230\tPoultry Science - Industry Certification": {"before": may("Poultry Science"), "after": may("Poultry Science (Industry Certification)")},
         "ANSC 231\tSwine Science - Industry Certification": {"before": may("Swine Science"), "after": may("Swine Science (Industry Certification)")}}})
+    put(root, "kb/credentials.json", {
+        "Trench Rescue": [{"issuing_agency": "California State Fire Training (SFT)", "training_agency": "California Department of Forestry and Fire Protection (CAL FIRE)"}],
+        "Center for Financial Training (CFT): Supervision": [{"issuing_agency": "Center for Financial Training (CFT)", "training_agency": None}],
+        "Autodesk Revit": [{"issuing_agency": "Autodesk", "training_agency": None}]})
+    ase = "National Institute for Automotive Service Excellence (ASE)"
+    put(root, "kb/it_ai_credential_catalog.json", {"credentials": [
+        {"issuer": ase, "name": "Automobile & Light Truck Certification - A5 Brakes", "sources": ["CareerOneStop"]},
+        {"issuer": ase, "name": "Automobile & Light Truck Certification - A7 Heating and Air Conditioning", "sources": ["CareerOneStop"]},
+        {"issuer": ase, "name": "Automobile & Light Truck Certification - A4 Suspension and Steering", "sources": ["CareerOneStop"]},
+        {"issuer": "Red Hat", "name": "Red Hat Certified System Administrator", "sources": ["CareerOneStop", "MAP"]},
+        {"issuer": "Pharmacy Technician Certification Board", "name": "Certified Pharmacy Technician", "sources": ["CareerOneStop"]},
+        {"issuer": "College Board", "name": "AP Calculus BC", "sources": ["issuer site"]},
+        {"issuer": "Cisco", "name": "Cisco Certified Gold Partner", "sources": ["MAP"]}]})
     put(root, "kb/exhibit_left_map.json", {"titles": {CTCNC + "706": {"canonical": "Access Floor Systems"}}})
     put(root, "kb/unclassified_assignments.json", {"assignments": {
         "Knife Skills": {"unified_title": "Culinary Knife Skills", "reviewed_by": "reviewer@example.org", "reviewed_at": "2026-12-01T00:00:00Z"}}})
@@ -120,7 +146,9 @@ with tempfile.TemporaryDirectory() as tmp:
     ev = lambda n: sorted({k for v in got[n][1].values() for k in v})   # noqa: E731
 
     for n, kind in (("Real Estate Finance", "words"), ("Automotive Fuel Systems", "course"), ("Access Floor Systems", "module"), ("Introduction to Apprenticeship 1", "module"),
-                    ("ASE Certificate Bundles: T2 + T8", "same-tests"), ("Music Theory 1", "words"), ("Poultry Science (Industry Certification)", "batch")):
+                    ("ASE Certificate Bundles: T2 + T8", "same-tests"), ("Music Theory 1", "words"), ("Poultry Science (Industry Certification)", "batch"),
+                    ("Trench Rescue", "agency"), ("Center for Financial Training (CFT): Supervision", "agency"),
+                    ("Ironworker Apprenticeship: Post Tensioning 2", "spelled-out"), ("ASE A5: Brakes", "official"), ("Certified Pharmacy Technician (CPhT)", "official")):
         check("passes on exact evidence (%s): %s" % (kind, n), got[n][0] == N.PASS and kind in ev(n), got[n])
     for n, rule in (("Floral Design (Industry Certification)", "cpl-type"), ("C++ Programming II", "numerals"),
                     ("Advanced AutoCAD", "level-word"), ("AP Physics 2", "exam-name"),
@@ -132,6 +160,12 @@ with tempfile.TemporaryDirectory() as tmp:
         check("⭐ held by the naming rule (%s), though the words agree: %s" % (rule, n), got[n][0] is None and rule in got[n][2], got[n])
     check("⭐ a batch vouches only for the name it gave: one changed since is judged like any other", got["Swine Production (Industry Certification)"][0] is None
           and "batch" not in ev("Swine Production (Industry Certification)"), got["Swine Production (Industry Certification)"])
+    for n, why in (("Autodesk Revit", "an agency only the name carries is a guess, not evidence"), ("ASE A7: Climate Control", "a test's code with another test's words"),
+                   ("ASE A4: Suspension and Steering", "a MAP title that names two tests"), ("Red Hat Certified System Administrator (RHCSA)", "a MAP title that does not say which certification"),
+                   ("AP Calculus BC", "an exam's subscore is another score")):
+        check("⭐ no evidence: " + why + ": " + n, got[n][0] is None and not ev(n), got[n])
+    for n in ("Emergency Medical Responder", "Emergency Medical Responder (EMR)"):
+        check("⭐ one credential written twice, once with its letters, waits for a person: " + n, got[n][0] is None and "twin" in got[n][2], got[n])
     check("Rule 5c: the held name says the official title it should take", c.common_course("ADJU 201 Introduction to Administration of Justice")
           == "Introduction to Criminal Justice", c.common_course("ADJU 201 Introduction to Administration of Justice"))
     check("a combined ASE title outside the family's own form is left for a reading", not ev("ASE Bundle: A6 or T6 + L3"), got["ASE Bundle: A6 or T6 + L3"])
@@ -150,8 +184,10 @@ with tempfile.TemporaryDirectory() as tmp:
     stamped = {r for r, e in ut.items() if A.is_ai_checked(e)}
     want = {"RLES 384\tReal Estate Finance - Industry Certification", "Auto 618 Completion", CTCNC + "706", CTCNC + "101",
             "ASE T2, T8, + Residency Units", "AP: Biology", "MUST 121 Music Theory 1",
-            "ANSC 230\tPoultry Science - Industry Certification"}
-    check("⭐ the nightly stamps exactly the names that pass, a title MAP stopped listing among them", stamped == want and s["on_evidence"] == 8, sorted(stamped ^ want))
+            "ANSC 230\tPoultry Science - Industry Certification", "Cal Fire Trench Rescue", "Center for Financial Training CFTA-0015 Supervision",
+            "IW- Post Tensioning II", "Automotive Services Excellence 5 (A5) Certificate + Practical Assessment",
+            "PHT 074 - Pharmacy Seminar (students who are Certified Pharmacy Technician)", "Cisco Networking Academy Gold"}
+    check("⭐ the nightly stamps exactly the names that pass, a title MAP stopped listing among them", stamped == want and s["on_evidence"] == 14, sorted(stamped ^ want))
     check("a MAP title a person saved under another name is left to that save", not ut["Knife Skills"].get("reviewed_at"), ut["Knife Skills"])
     where = os.path.join(tmp, "kb", "receipts", "exhibit_ai_checked")
     rec = json.load(open(os.path.join(where, os.listdir(where)[0]), encoding="utf-8"))
@@ -165,9 +201,12 @@ with tempfile.TemporaryDirectory() as tmp:
 
 tree = N.Check(ROOT)
 changed = json.load(open(os.path.join(ROOT, "tests", "fixtures", "exhibit_names_changed_since_may.json"), encoding="utf-8"))["rows"]
-slipped = [(raw, was) for raw, was in changed if tree.judge(was, [raw])[0] is not None]
-check("⭐ self-recall: of %d May names people changed, the check stops all but a few that drift with the data" % len(changed),
-      len(changed) > 150 and len(slipped) <= len(changed) * 0.03, slipped)
+slipped = [(raw, was, by) for raw, was, by in changed if tree.judge(was, [raw])[0] is not None]
+guarded = [x for x in changed if x[2] == "guard"]
+check("⭐ self-recall: of the %d May names people changed that a naming rule stopped, none passes now" % len(guarded),
+      len(guarded) > 150 and not [x for x in slipped if x[2] == "guard"], [x for x in slipped if x[2] == "guard"])
+check("self-recall: the %d that only missing evidence stopped may drift as colleges add courses, by 3%% of the list at most" % (len(changed) - len(guarded)),
+      len(slipped) <= len(changed) * 0.03, slipped)
 good = [n for n, raws in tree.open_names().items() if tree.judge(n, raws)[0]]
 loose = [n for n in good if (N.TYPE_PAREN.search(n) or " — " in n) and any(tree.batch.get(r) != n for r in tree.names[n] if not tree.ut[r].get("reviewed_at"))]
 check("on the tree, a name that passes carries a CPL type or a dash only where an accepted batch gave it", not loose, loose[:3])
