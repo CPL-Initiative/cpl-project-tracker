@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 46 (18:00Z)
+- **COURSES, GROUP 1 IS LIVE:** 2,685 rows (316 folds + 2,369 subjects), run 52147479041, read back 17:49:49Z: 50,651 rows, 47,966 before, nobody else has saved since. **TELL SAM** (promised: *"I'll tell you when each group is live"*).
+- **Group 2: draft [#5606](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5606)**, head `36896c916` (`.apply` names the December 27 file, 499 rows; group 1's receipt and the lane line are in it). Ready line once `test` is green; on the merge it applies: read live (50,651 + 499 = 51,150; cohort `cc-subjects-s880@bot` 499), then its receipt.
+- **Group 3: draft [#5607](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5607)**, head `3b76035c6` (the 40 moves, filed, not applied; the tracked row carries the step still owed; the `frees` shape check). Ready line once green. After the merge and after group 2 is live: its own `.apply` pull request (`file=kb/migrations/2026-12-27_s880_courses_moves.sql`, `name=s880_courses_moves`, 40; expect 51,189 rows, 39 added and 1 changed), then close the tracked row, the lane line, `kb/fold_rulings.py`, `kb/_build_cid_pattern_folds.py --refresh`.
+- **Next data work:** Yuba and College of the Canyons (worktree `elumen2`): rebase, `--settle`, pull request, two loads.
+
 ## NEWEST STATE, 45 (17:52Z, after the nineteenth compact)
 - **Re-read:** the ten memories, the shared page, Dec 25 to 27 rulings, and for the first time in many compacts the three lanes (commons, common-subjects-reference, my-college-action-page).
 - **The first write is running:** `supabase-migrate.yml` run 52147479041 (started 17:47:42Z). **Accessibility on #5604: all eight slide checks pass.** #5604 and #5605: `test` still running on their heads (the *cancelled* one is the run the label replaced).
