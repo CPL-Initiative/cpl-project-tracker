@@ -3278,10 +3278,11 @@
 
   /* A chip is a link that looks like a tag: a press opens the list at that filter and never chooses the row under it. A path the table has no
      filter for still shows, by the file's own word, as plain text. */
+  var pathN = {};   /* each filter's count is taken once a drawing: 3,000 rows would ask for it 5,000 times */
   function pathChips(r, counts) {
     return el("span", { class: "ccol-chips" }, pathsOf(r).map(function (p) {
       if (!PATHS[p[0]]) return el("span", { class: "ccol-chip", text: pathWord(p[0]) + (counts ? " " + fmt(p[1]) : "") });
-      var id = "path/" + p[0], q = counted("exhibits", id), n = q && q.n;
+      var id = "path/" + p[0], q = pathN[id] || (pathN[id] = counted("exhibits", id)), n = q && q.n;
       var a = el("a", { class: "ccol-chip", href: "#commons/lists/exhibits/" + id, "aria-label": "Filter: " + PATHS[p[0]] + (n == null ? "" : ", " + fmt(n) + (n === 1 ? " title" : " titles")) + (counts ? "; " + fmt(p[1]) + " here" : ""),
         text: PATHS[p[0]] + (counts ? " " + fmt(p[1]) : "") });
       a.addEventListener("click", function (e) { e.stopPropagation(); });
@@ -4112,6 +4113,7 @@
   /* A read that lands later draws the page again: what had the focus keeps it, its caret too, and a job or a list opened from the page lands on its
      heading, on the first screen: with the cards' numbers showing, the list stands far below them (the click-through, 2026-12-25). */
   function paint() {
+    pathN = {};
     var on = document.activeElement, id = on && on.id && state.host && state.host.contains(on) ? on.id : "", caret = null;
     if (id) try { caret = on.selectionStart; } catch (e) { /* not a text box */ }
     draw(); settleRows(); watchRows();
