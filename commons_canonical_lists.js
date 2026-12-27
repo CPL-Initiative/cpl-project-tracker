@@ -5336,7 +5336,7 @@
     if (state.host) bootAgain();
   });
 
-  window.CPL_CANONICAL_LISTS = {
+  window.CPL_CANONICAL_LISTS = { sheet: saveSheet,
     boot: boot,
     _spacing: spacingOf,
     address: address,
