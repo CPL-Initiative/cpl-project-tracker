@@ -166,6 +166,10 @@ jobs:
       - name: Fill in the slide deck's example pathway
         run: python3 kb/_build_deck_example.py --out _site/kb/status/deck_example.json || echo "::warning title=Example slide not filled in::kb/_build_deck_example.py failed; the slide deck leaves the slide out."
 
+      # The slide that joins courses to credentials (Sam, 2026-12-27). Its figures and its map are counted here into _site and never committed.
+      - name: Count the slide deck's bridge from courses to credentials
+        run: python3 kb/_build_deck_bridge.py --out _site/kb/status/deck_bridge.json || echo "::warning title=Bridge slide not counted::kb/_build_deck_bridge.py failed; the slide deck leaves the slide out."
+
       # Cache-bust the published assets. Sam, 2026-08-22: "I fear users may be
       # looking at stale screens." index.html shipped 38 <script> tags with no
       # version query, and COBI lazy-loads 34 more tab modules by name — so a

@@ -3619,6 +3619,10 @@ jobs:
       - name: Figures of the slide deck (kb/_build_deck_numbers.py)
         if: matrix.shard == 4
         run: python3 tests/deck_numbers_test.py
+      # The slide deck's bridge from courses to credentials: every figure and dot counted from its source at each publish (Sam, 2026-12-27).
+      - name: Bridge slide of the slide deck (kb/_build_deck_bridge.py)
+        if: matrix.shard == 4
+        run: python3 tests/deck_bridge_test.py
       # The blocked-catalog hunt: one to-do on the College Data Collection page and the Commons (S678, #3464 item 8).
       - name: Blocked-catalog to-do (kb/_blocked_catalogs.py)
         if: matrix.shard == 5

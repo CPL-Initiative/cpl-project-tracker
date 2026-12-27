@@ -22,9 +22,13 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   const tmp = path.join(require("os").tmpdir(), "deck_example_" + process.pid + ".json");
   require("child_process").execFileSync("python3", [path.join(ROOT, "kb", "_build_deck_example.py"), "--out", tmp], { cwd: ROOT });
   const WAY = JSON.parse(fs.readFileSync(tmp, "utf8")), asked = []; fs.unlinkSync(tmp);
+  /* the bridge from courses to credentials, counted as the publish step counts it (Sam, 2026-12-27) */
+  require("child_process").execFileSync("python3", [path.join(ROOT, "kb", "_build_deck_bridge.py"), "--out", tmp], { cwd: ROOT });
+  const SPAN = JSON.parse(fs.readFileSync(tmp, "utf8")); fs.unlinkSync(tmp);
   const SAID = [{ course_code: WAY.open, kind: "slo", outcomes: ["Explain safety on the job.", "Measure materials.", "Name hand tools.", "Rig a load.", "Read a plan."], source_url: "https://cerritos.example.org/syllabus" }, { course_code: WAY.columns[0].courses[0].code, kind: "objective", outcomes: ["Wear the right gear."], source_url: "" }];
   const answer = (r, way) => { w.fetch = (u, x) => { const s = String(u); if (/course_outcomes/.test(s) && /course_code=in/.test(s)) { asked.push(s); return Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, json: () => Promise.resolve(SAID), text: () => Promise.resolve(JSON.stringify(SAID)) }); }
     if (s.indexOf("deck_numbers") >= 0) return Promise.resolve(way === false ? { ok: false, status: 404 } : { ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(DECK))) });
+    if (s.indexOf("deck_bridge") >= 0) return Promise.resolve(way === false ? { ok: false, status: 404 } : { ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(SPAN))) });
     return s.indexOf("deck_example") >= 0 ? Promise.resolve(way === false ? { ok: false, status: 404 } : { ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(WAY))) }) : s.indexOf("how_numbers") < 0 ? was(u, x) : Promise.resolve(r); }; };
   answer({ ok: true, json: () => Promise.resolve(FIGS) });
   await M.go(P, "#commons"); await until(() => d.querySelector("#ccol-deck-open"), 20000);
@@ -76,12 +80,26 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   await M.go(P, "#commons/lists/slides/no-such-slide"); await wait(60); check("(9) a word no slide has opens the first one", at() === "Slide 1 of " + N && w.location.hash === "#commons/lists/slides", [at(), w.location.hash]);
   await M.go(P, "#commons/lists/slides/999"); await wait(60); check("(9) an address past the end stops at the last slide", at() === "Slide " + N + " of " + N, at());
   const L = WAY.columns.reduce((a, c) => a.concat(c.courses || []), []), side = () => deck().querySelector(".way-side"), tiles = () => [...deck().querySelectorAll("button.way-card")];
-  const STORY = ["cover", "vision", "reach", "people", "programs", "credentials", "systems", "partners", "pathway", "steps", "figures", "close"], TECH = ["appendix", "collection", "curation", "security", "privacy", "accessibility", "governance", "change", "checks", "schema", "services", "gaps", "process"];
+  const bridgeText = (S) => { const s = S.filter((x) => x.key === "bridge")[0]; return s ? (typeof s.kids === "function" ? s.kids() : s.kids).filter(Boolean).map((k) => k.textContent).join(" ") : ""; };
+  const STORY = ["cover", "vision", "reach", "people", "programs", "bridge", "credentials", "systems", "partners", "pathway", "steps", "figures", "close"], TECH = ["appendix", "collection", "curation", "security", "privacy", "accessibility", "governance", "change", "checks", "schema", "services", "gaps", "process"];
   check("(15) ⭐ a main story first, then its appendix, each slide in its place", words.join(" ") === STORY.concat(TECH).join(" "), words);
   const told = STORY.map((k) => texts[words.indexOf(k)] || "").join(" "), team = /.{0,30}(chatbox_|\breceipts?\b|Claude|Grok|\bCOBI\b|\bAPIs?\b).{0,12}/i.exec(told);
   check("(15) ⭐ no working name of the team's tools reaches the story", !team, team && team[0]);
   check("(14) ⭐ the example pathway stands between the partners and the steps", words.indexOf("pathway") === words.indexOf("partners") + 1 && words.indexOf("pathway") < words.indexOf("steps"), words);
   const asks = asked.length;
+  /* the bridge: what colleges teach joined to what people bring, on one example */
+  await M.go(P, "#commons/lists/slides/bridge"); await until(() => deck() && deck().querySelector(".bridge"), 5000);
+  { const B = deck().querySelector(".deck-slide"), say = txt(B), maps = [...B.querySelectorAll("svg")], lit = (m) => m.querySelectorAll(".bridge-lit").length, has = (v) => say.indexOf(v.toLocaleString("en-US")) >= 0;
+    check("(22) ⭐ four steps lead from one shared ID to credit ready to adopt, each figure the file's own", B.querySelectorAll(".bridge-steps li").length === 4 && ["courses", "colleges", "titles", "outcomes", "programs", "program_colleges", "today"].every((k) => has(SPAN[k])), say.slice(0, 500));
+    check("(22) ⭐ it closes on every college that teaches the course and on equal access for students", new RegExp("All " + SPAN.colleges + " colleges ?that teach the course award it").test(say) && /Students get equal access throughout the system\.$/.test(say), say.slice(-200));
+    check("(22) ⭐ today's map lights the colleges that award the credit, and the goal lights every one", maps.length === 2 && lit(maps[0]) === SPAN.today && lit(maps[1]) === SPAN.colleges && maps.every((m) => m.querySelectorAll(".bridge-ready").length === SPAN.colleges), maps.map(lit));
+    check("(22) ⭐ each map says in words what it shows", maps.every((m) => m.getAttribute("role") === "img") && maps[0].getAttribute("aria-label").indexOf("Today: " + SPAN.today + " colleges") > 0 && maps[1].getAttribute("aria-label").indexOf("All " + SPAN.colleges) > 0, maps.map((m) => m.getAttribute("aria-label")));
+    check("(22) ⭐ it says that it is one example, that faculty verify a match, that the first scores are illustrative, and that the shared outcomes come next", ["One example of many", "faculty verify every match", "scores are illustrative", "one shared set comes next"].every((t) => say.indexOf(t) >= 0), say.slice(0, 900));
+    const L = [...B.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    check("(22) ⭐ its links open the live course and the live credential", L.join(" ") === "#commons/lists/credentials/" + encodeURIComponent(SPAN.credential) + " #commons/lists/courses/" + encodeURIComponent(SPAN.title), L);
+    const bare = Object.assign({}, SPAN, { outcomes: null, skills: null, programs: null, today: null, names_credential: false }), V = { people: ["", ""], work: [] };
+    const less = bridgeText(w.CPL_COMMONS_DECK.slides({ how: H, vision: V, cards: () => [], bridge: bare }));
+    check("(22) ⭐ a figure with no count takes its sentence with it, never a zero", !!less && !/null|undefined|NaN|\b0\b|skill areas|programs|collected|Today/.test(less) && less.indexOf("One shared ID") > 0, less); }
   await M.go(P, "#commons/lists/slides/pathway"); await until(() => title() === WAY.title && /syllabus/i.test(txt(side())), 5000);
   check("(14) ⭐ every course of the file is a button, by its code, and one is chosen at first", tiles().length === L.length && L.every((c, i) => txt(tiles()[i]).indexOf(c.code) === 0) && tiles().filter((b) => b.getAttribute("aria-pressed") === "true").length === 1 && txt(side()).indexOf(WAY.open) === 0, [tiles().length, txt(side()).slice(0, 60)]);
   check("(14) ⭐ the panel holds the college's own outcomes with their source, asked for once", /Student learning outcomes/.test(txt(side())) && txt(side()).indexOf(SAID[0].outcomes[0]) > 0 && /1 more/.test(txt(side())) && !!side().querySelector("a[href='" + SAID[0].source_url + "']") && asks > 0 && asked.length === asks, [asks, asked.length, txt(side()).slice(0, 200)]);
@@ -117,16 +135,17 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   check("(10) ⭐ the schema slide leads to the drawing itself, and the slides are put away", !deck() && !!d.getElementById("commons-how") && !d.getElementById("how-v-database").hidden && w.location.hash === "#commons/lists/procedures/database", w.location.hash);
   const back = d.getElementById("how-deck"); if (back) back.click(); await until(deck, 5000);
   check("(10) ⭐ and the drawing leads to the slides", !!back && txt(back) === "Slide deck" && !!deck() && !d.getElementById("commons-how") && w.location.hash === "#commons/lists/slides", w.location.hash);
-  let printed = null; w.print = () => { const p = d.getElementById("commons-deck-print"); printed = p && { pages: [...p.querySelectorAll(".deck-page h3")].map(txt), buttons: p.querySelectorAll("button").length, named: d.title, way: txt(p.querySelector(".way-side")), hidden: p.getAttribute("aria-hidden"), on: d.documentElement.classList.contains("deck-prints"), style: [...p.style].join(" ") }; };
+  let printed = null; w.print = () => { const p = d.getElementById("commons-deck-print"); printed = p && { pages: [...p.querySelectorAll(".deck-page h3")].map(txt), buttons: p.querySelectorAll("button").length, named: d.title, way: txt(p.querySelector(".way-side")), span: [p.querySelectorAll(".bridge svg").length, p.querySelectorAll(".bridge a, .deck-more a[href*=commons]").length], hidden: p.getAttribute("aria-hidden"), on: d.documentElement.classList.contains("deck-prints"), style: [...p.style].join(" ") }; };
   d.getElementById("commons-deck-print-go").click();
   check("(11) ⭐ paper carries every slide, one to a page, with no button on it", !!printed && printed.pages.join("|") === titles.join("|") && printed.buttons === 0 && printed.way.indexOf(SAID[0].outcomes[0]) > 0 && printed.hidden === "true" && printed.on, printed);
+  check("(22) ⭐ paper carries both maps of the bridge, and no link it could not follow", printed.span[0] === 2 && printed.span[1] === 0, printed.span);
   check("(11) ⭐ the pages carry the yellow and the light's own colors, and paper never takes the phone's layout", /--cmn-sun-beam/.test(printed && printed.style || "") && !/@media \(max-width/.test(d.getElementById("commons-deck-css").textContent), printed && printed.style);
   w.dispatchEvent(new w.Event("afterprint")); check("(11) a saved PDF is named for the deck, and the page is as it was once the print window closes", printed.named === "College Collections slide deck" && d.title !== printed.named && !d.getElementById("commons-deck-print") && !d.documentElement.classList.contains("deck-prints"));
   await M.go(P, "#activities"); await until(() => !deck(), 3000);
   check("(12) ⭐ another tab puts the slides away, and its own address stands", !deck() && w.location.hash.indexOf("#activities") === 0, w.location.hash);
   answer({ ok: false, status: 404 }, false);   /* the file is built at publish: a page served without it leaves the slide out */
   await M.go(P, "#commons/lists/slides"); await until(deck, 8000);
-  check("(6) ⭐ with none of the files their four slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 4), at());
+  check("(6) ⭐ with none of the files their five slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 5), at());
   await M.go(P, "#commons/lists/subjects"); await wait(60); check("(12) Back, or another address, puts it away", !deck());
   /* a reader leaves while the counts are still out: the answer that comes then opens nothing. One who comes back finds the deck, and the older
      answer, landing last, neither closes nor moves it. */
