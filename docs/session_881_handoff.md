@@ -24,6 +24,9 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 56 (18:46Z)
+- **#5609 (header, 25 pages) is cleared by COBIx** on `bbfa7c30c` (18:44Z); the workflow merges it. Push nothing to it. Then: look at five of the pages live, tell Sam, and rebase the links branch (block 54). COBIx's three optional improvements to `scripts/a11y.js` went to the links helper as one commit of its own.
+
 ## NEWEST STATE, 55 (18:29Z)
 - **San Diego College of Continuing Education, FOUND:** `https://slo.sdcce.edu/` (public, 200, one page of about 12,400 characters) prints *Program Student Learning Outcomes* by department, each under *<Department> Department SLOs*, four or so apiece (Automotive, Skilled & Technical Trades; Business, Computers and Information Technology; Child Development; and on). Read by run 52151792359; its log is in `scratchpad/mv/sdcce_logs/`. These are the outcomes for the 97 program records that hold none. **Next:** map each department to its programs, file them as department-level outcomes with a plain flag and a confidence under a course's own, source and date on each. Its course outcomes sit in Anthology (`sdccd.campuslabs.com`), which looks like a sign-in: not tried.
 - Its outlines need no more reading (block 54).
