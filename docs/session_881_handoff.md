@@ -45,6 +45,8 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 - **The pathway page is under way (23:17Z):** helper `a9c67c18017ff2929`, branch `claude/pathways-live-pathway-s880` from main, worktree `front`, picture and report to me, no pull request. Its brief also carries five mends (192 missed pairs, hidden cards, 17 bachelor's links, the walk's address, phone column headings).
 
+- **#5624 merged 23:22Z** (funding page links); watching for it live. **The third saving checkpoint is being written (23:23Z)** by a general helper: worktree `links`, branch `claude/s880-checkpoint-3`, no pull request; it hands me memory rows to save. I open its pull request.
+
 ## NEWEST STATE, 116 (Dec 27, 22:39Z by the clock)
 
 - **#5627 merged 22:37Z and round 2 is live, read back at 22:40Z:** 100 records, 322 outcomes. Both rounds: 788 records, 2,451 outcomes. **Left:** fill `LIVE_RESULT` in `kb/_program_outcomes_add.py` for rounds 1 and 2 (rides on the next round's branch).
