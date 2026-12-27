@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1804,
-    "bytes": 22042793,
+    "bytes": 22043121,
     "over_budget": 9,
     "handoff_max": 881,
     "always_loaded_files": 1,
@@ -26,32 +26,32 @@
       },
       "other": {
         "files": 200,
-        "bytes": 8179485,
+        "bytes": 8179425,
         "over": 4
       },
       "index": {
         "files": 1,
-        "bytes": 10814,
+        "bytes": 10817,
         "over": 0
       },
       "lessons": {
         "files": 91,
-        "bytes": 3032028,
+        "bytes": 3032026,
         "over": 1
       },
       "kb_note": {
         "files": 636,
-        "bytes": 3078843,
+        "bytes": 3079335,
         "over": 0
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 538403,
+        "bytes": 538293,
         "over": 3
       },
       "handoff": {
         "files": 830,
-        "bytes": 7151994,
+        "bytes": 7151999,
         "over": 1
       }
     },
@@ -63,8 +63,8 @@
     },
     "vault": {
       "files": 35832,
-      "bytes": 1816282835,
-      "heavy_bytes": 1212592635,
+      "bytes": 1816309347,
+      "heavy_bytes": 1212621162,
       "heavy_share": 0.668,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -146,9 +146,9 @@
         "cpl-project-tracker/regional_cpl_opportunity_la.js",
         "cpl-project-tracker/kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json",
         "cpl-project-tracker/coci_lookup_desc_B.js",
+        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-27.json.gz",
         "cpl-project-tracker/kb/noncredit_mirror_pairs.json",
         "cpl-project-tracker/coci_lookup_desc_H.js",
-        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-27.json.gz",
         "cpl-project-tracker/kb/exhibit_audit/latest.json",
         "cpl-project-tracker/kb/reference/cip_searchable_260715.xlsx",
         "cpl-project-tracker/kb/reference/cip_searchable_260708.xlsx",
@@ -1130,6 +1130,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/status/mid_outcomes_compare_2026-12-27.json.gz",
+      "detail": {
+        "bytes": 2786474,
+        "kind": "file"
+      },
+      "message": "2,786,474 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/noncredit_mirror_pairs.json",
       "detail": {
         "bytes": 2784153,
@@ -1146,16 +1156,6 @@
         "kind": "file"
       },
       "message": "2,777,436 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/status/mid_outcomes_compare_2026-12-27.json.gz",
-      "detail": {
-        "bytes": 2757947,
-        "kind": "file"
-      },
-      "message": "2,757,947 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
