@@ -20,7 +20,9 @@
 //   (6) ⭐ Take it back deletes exactly those rows (field, value and the keys saved);
 //   (7) signed out, there is no Gather control, only the sign-in fold;
 //   (8) the summary names the units range the gathered courses join, and the saved decisions on merged courses;
-//   (9) the view is wired into the Collect bar's More tab: #commons/bar/more/gather opens it.
+//   (9) the view is wired into the Collect bar's More tab: #commons/bar/more/gather opens it;
+//   (11) ⭐ Show the descriptions prints the official text of a C-ID or CCN course whole, never cut (Sam, 2026-12-27:
+//       "any time there is a CID or CCN, we just go with the official text"); an M-ID's long one is still cut.
 // Run from repo root: `node tests/commons_gather.test.js`.
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -51,7 +53,7 @@ const LOCALS = [
   { ctrl: "CCC5", college: "Butte College", subj: "KIN", num: "1", title: "Readaptation Theory", units: 3, top: "", mid: "", mids: [] }
 ];
 
-function boot(sess, hash) {
+function boot(sess, hash, more, ccDesc) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="m"></div></body></html>', { url: "https://example.org/" + (hash || ""), runScripts: "outside-only" });
   const w = dom.window, calls = [];
   w.fetch = function (url, opt) {
@@ -67,7 +69,7 @@ function boot(sess, hash) {
   w.eval(SRC);
   const addrs = [];
   const api = w.CPL_COMMONS_GATHER.create({ tab: "commons/bar/more", rest: "https://db/rest/v1", anon: "anon", hash: () => w.location.hash,
-    commons: () => COMMONS.map((c) => Object.assign({}, c)).filter(Boolean), locals: () => LOCALS,
+    commons: () => COMMONS.concat(more || []).map((c) => Object.assign({}, c)).filter(Boolean), locals: () => LOCALS, ccDesc: ccDesc,
     session: () => sess, fresh: () => Promise.resolve(sess), signIn: (m) => { m.textContent = "SIGN-IN BOX"; },
     onAddress: (a) => addrs.push(a) });
   // commons() hands back fresh objects each call; Gather keys everything by id, so its ticks hold across draws.
@@ -187,6 +189,19 @@ function setInput(doc, id, v) { const n = doc.getElementById(id); n.value = v; n
     const css = doc.getElementById("cg-css") ? doc.getElementById("cg-css").textContent : Array.from(doc.querySelectorAll("style")).map((x) => x.textContent).join("\n");
     check("(10) the header: centered, the light blue band, dark blue words at normal weight, gray lines",
       /\.cg-table thead th \{ text-align:center; background: var\(--lib-head-bg\); color: var\(--seal-blue-text\); font-weight:400; border-left:1px solid var\(--border\)/.test(css));
+  }
+  // (11) the official text of a C-ID or CCN course is shown whole
+  {
+    const long = (id) => "Words about " + id + ". " + "A sentence of the description. ".repeat(20) + "Its last words.";
+    const more = [{ id: "ADPT 100", title: "Adapted Movement", disc: "", units: 3 }, { id: "ADPT C1000", title: "Adapted Movement", disc: "", units: 3 }];
+    const { doc } = boot(null, "#commons/bar/more/gather?w=adapt&to=PEDS%20M1029", more, (id, cb) => cb(long(id)));
+    await sleep(5);
+    doc.getElementById("cg-desc").click();
+    await sleep(5);
+    const shown = (id) => { const r = find(rowsOf(doc, "Common courses"), "Words about " + id + "."); return r ? r.tr.querySelector(".cg-d").textContent : ""; };
+    check("(11) a C-ID course's description is shown whole", shown("ADPT 100") === long("ADPT 100"), shown("ADPT 100").slice(-60));
+    check("(11) a CCN course's too", shown("ADPT C1000") === long("ADPT C1000"), shown("ADPT C1000").slice(-60));
+    check("(11) an M-ID's long description is cut to keep the rows short", shown("PEDS M1026") === long("PEDS M1026").slice(0, 420) + "…", shown("PEDS M1026").slice(-60));
   }
   // (9) wired into the Collect bar's More tab (tests/collect_gather.test.js opens it through the real page)
   {

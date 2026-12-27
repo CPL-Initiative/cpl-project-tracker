@@ -1,355 +1,854 @@
 {
   "_source": "COCI_Summary.xlsx col 'COMMON COURSE NUMBER' (orig col AH), CCCCO, retrieved 2026-05-20",
-  "_note": "Approved AB1111 Common Course Numbered courses. ccn = full descriptor e.g. 'ANTH C1000'.",
+  "_note": "Approved AB1111 Common Course Numbered courses. ccn = full descriptor e.g. 'ANTH C1000'. description = the official CCN template's Catalog/Course Description, Part 1 (Identical and Required), word for word; template = the PDF it was read from; templates_only = numbers with a template and no course in COCI's list yet (kb/_read_ccn_templates.py). A refresh from COCI keeps these fields.",
   "count": 58,
+  "_description_source": "https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Educational-Services-and-Support/course-outline-of-records-submission/, read 2026-12-27",
   "courses": [
     {
       "ccn": "ANTH C1000",
       "subject": "ANTH",
       "number": "C1000",
-      "title": "Introduction to Biological Anthropology with Lab"
+      "title": "Introduction to Biological Anthropology with Lab",
+      "description": "In this course students examine human origins, evolution, and variation with a focus on the adaptations of humans and other primates. Biological evolution and scientific methods are foundations for the course. The laboratory component uses interactive exercises to investigate the anatomy, genetics, behavior, variation, and evolution of humans and other primates.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1000-introduction-to-biological-anthropology-with-lab-a11y.pdf?la=en&hash=3564B6C06E77A235BBF2CB3DB9AF8FA58BCCED1D",
+        "sha256": "2cdfe3fb84fda7494be83403d9f1f531f023be8abf8ea5410c9e83b64b037365"
+      }
     },
     {
       "ccn": "ANTH C1001",
       "subject": "ANTH",
       "number": "C1001",
-      "title": "Introduction to Biological Anthropology"
+      "title": "Introduction to Biological Anthropology",
+      "description": "In this course, students examine human origins, evolution, and variation with a focus on the adaptations of humans and other primates. Biological evolution and scientific methods are foundations for the course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001-introduction-to-biological-anthropology-a11y.pdf?la=en&hash=96286B9DA22E5D2BC2BB4D75DAC4B9A3DF89ACC5",
+        "sha256": "24dab3094dc6a71bc3c51bf0418be76aae17d9d4159c995376a7198efa5dfa89"
+      }
     },
     {
       "ccn": "ANTH C1001H",
       "subject": "ANTH",
       "number": "C1001H",
-      "title": "Introduction to Biological Anthropology - Honors"
+      "title": "Introduction to Biological Anthropology - Honors",
+      "description": "In this course, students examine human origins, evolution, and variation with a focus on the adaptations of humans and other primates. Biological evolution and scientific methods are foundations for the course. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001h-introduction-to-biological-anthropology-honors-a11y.pdf?la=en&hash=D1838AD0EDFC273D98BCE5D1F545119722843D07",
+        "sha256": "be0e5bb887fbc4221ecc98e8a933795357c04cf1aa85427890555dfc4f5612cd"
+      }
     },
     {
       "ccn": "ANTH C1001L",
       "subject": "ANTH",
       "number": "C1001L",
-      "title": "Biological Anthropology Lab"
+      "title": "Biological Anthropology Lab",
+      "description": "In this laboratory course, students investigate the anatomy, genetics, behavior, variation, and evolution of humans and other primates. Students apply the scientific method and use interactive exercises in this course supplement to the Introduction to Biological Anthropology lecture course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001l-biological-anthropology-lab-a11y.pdf?la=en&hash=EA74453D6C49CCE335173A442F719244F7E3E35D",
+        "sha256": "287a5d04c0a7d8b010a6b4c29ab92ca7c7936d519742fdf7f1e71f1689ce078d"
+      }
     },
     {
       "ccn": "ANTH C1001LH",
       "subject": "ANTH",
       "number": "C1001LH",
-      "title": "Biological Anthropology Lab - Honors"
+      "title": "Biological Anthropology Lab - Honors",
+      "description": "In this laboratory course, students investigate the anatomy, genetics, behavior, variation, and evolution of humans and other primates. Students apply the scientific method and use interactive exercises in this course supplement to the Introduction to Biological Anthropology lecture course. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001lh-biological-anthropology-lab-honors-a11y.pdf?la=en&hash=DC490686CEF18F7CBC18A2755D3278B8C637D67F",
+        "sha256": "ca4ce3d4eb419e56eef65d491e568410f2719240ca31dd3e8fa201dad7dab8b3"
+      }
     },
     {
       "ccn": "ARTH C1100",
       "subject": "ARTH",
       "number": "C1100",
-      "title": "Survey of Art from Prehistory to the Medieval Era"
+      "title": "Survey of Art from Prehistory to the Medieval Era",
+      "description": "This course introduces students to visual art and architecture from prehistory to the medieval era with a focus on art from Europe, North Africa, and the near East. The course will further consider global interactions involving these regions.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-arth-c1100-survey-of-art-from-prehistory-to-the-medieval-era-jan2025-v2-a11y.pdf?la=en&hash=4A5CDC6E82EF8AC8A2C47F378B741F00A17AEE1F",
+        "sha256": "4842161c28a16d4549f8c314da10d83099c6b38dacdcab75996d89a561b01ca0"
+      }
     },
     {
       "ccn": "ARTH C1100H",
       "subject": "ARTH",
       "number": "C1100H",
-      "title": "Survey of Art from Prehistory to the Medieval Era - Honors"
+      "title": "Survey of Art from Prehistory to the Medieval Era - Honors",
+      "description": "This course introduces students to visual art and architecture from prehistory to the medieval era with a focus on art from Europe, North Africa, and the near East. The course will further consider global interactions involving these regions. This is an honors course.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplatearthc1100hsurveyofartfromprehistorytothemedievalerahonorsjan2025v2a11y.pdf?la=en&hash=344CCBBBC57C37EEFDC0B39B4FB0A36534BEA7CD",
+        "sha256": "6c0e415d72623bfbad885943c2e1bca1d6645039e0d686636a4a0e98e6fa23fd"
+      }
     },
     {
       "ccn": "ARTH C1200",
       "subject": "ARTH",
       "number": "C1200",
-      "title": "Survey of Art from the Renaissance to Contemporary"
+      "title": "Survey of Art from the Renaissance to Contemporary",
+      "description": "This course provides an overview of art and architecture from the Renaissance to the contemporary period with a focus on art from Europe. The course will further consider global interactions involving this region.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-arth-c1200-survey-of-art-from-the-renaissance-to-contemporary-jan2025-v2-a11y.pdf?la=en&hash=814A7BC9F5BD6278F55C31D5826622BFDF28D150",
+        "sha256": "b80f41fe479cc42bd28b04e000ec8a53875050c1278725ef547668bfdb958297"
+      }
     },
     {
       "ccn": "ARTH C1200H",
       "subject": "ARTH",
       "number": "C1200H",
-      "title": "Survey of Art from the Renaissance to Contemporary - Honors"
+      "title": "Survey of Art from the Renaissance to Contemporary - Honors",
+      "description": "This course provides an overview of art and architecture from the Renaissance to the contemporary period with a focus on art from Europe. The course will further consider global interactions involving this region. This is an honors course.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplatearthc1200hsurveyofartfromtherenaissancetocontemporaryhonorsjan2025v2a11y.pdf?la=en&hash=8849A2E5006AFD332DB8AC62858B87B9F4C04A3A",
+        "sha256": "30055b92da50cf81b09499ca8e1fe60a32ae25c3295e6bef9f509314931c042a"
+      }
     },
     {
       "ccn": "ASTR C1000",
       "subject": "ASTR",
       "number": "C1000",
-      "title": "Introduction to Astronomy with Lab"
+      "title": "Introduction to Astronomy with Lab",
+      "description": "This course introduces fundamental concepts of astronomy, including the Solar System, stars, supernovae, galaxies, black holes, and the expanding universe. Students learn how to study the cosmos through experiments, observations, and/or simulations and discover what the latest science reveals about the origins and fate of the universe.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1000-introduction-to-astronomy-with-lab-a11y.pdf?la=en&hash=6C8B47B48E65E577DDFF255CE3301AAFBBD11BFA",
+        "sha256": "1bd1aece42f07cb319ae58d964b17098b5f2efea6d7c3dbcb9b543eebbfbea51"
+      }
     },
     {
       "ccn": "ASTR C1001",
       "subject": "ASTR",
       "number": "C1001",
-      "title": "Introduction to Astronomy"
+      "title": "Introduction to Astronomy",
+      "description": "This course introduces fundamental concepts of astronomy, including the Solar System, stars, supernovae, galaxies, black holes, and the expanding universe. Students learn how to study the cosmos and what the latest discoveries reveal about the origins and fate of the universe.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1001-introduction-to-astronomy-a11y.pdf?la=en&hash=25FF84AE0D86BE4E22271187FEBDD741E35C37F8",
+        "sha256": "63fdc097813ad126996101bf13bf29e8aab9362f7ef225d3a1ac3753444e81e9"
+      }
     },
     {
       "ccn": "ASTR C1001H",
       "subject": "ASTR",
       "number": "C1001H",
-      "title": "Introduction to Astronomy - Honors"
+      "title": "Introduction to Astronomy - Honors",
+      "description": "This course introduces fundamental concepts of astronomy, including the Solar System, stars, supernovae, galaxies, black holes, and the expanding universe. Students learn how to study the cosmos and what the latest discoveries reveal about the origins and fate of the universe. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-aster-c1001h-introduction-to-astronomy-honors-a11y.pdf?la=en&hash=3A1E882ED53F37D24B87A0C650C8B07D80E09740",
+        "sha256": "9cd684b3d239081909d09427b31856faa579da2e2c034a2d2087469965261726"
+      }
     },
     {
       "ccn": "ASTR C1001L",
       "subject": "ASTR",
       "number": "C1001L",
-      "title": "Introduction to Astronomy Lab"
+      "title": "Introduction to Astronomy Lab",
+      "description": "This laboratory course reinforces fundamental principles and concepts of astronomy by applying the scientific method through experiments, observations, and/or simulations.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1001l-introduction-to-astronomy-lab-a11y.pdf?la=en&hash=29CDD9568B843584B19C918BBA6747E63B1C9D31",
+        "sha256": "d9930026f90acaaa0c824cd3b6f7cb32b9c52dd4a3dc88a8ed0beff2e83d1e42"
+      }
     },
     {
       "ccn": "BIOL C1000",
       "subject": "BIOL",
       "number": "C1000",
-      "title": "Introduction to Biology with Lab"
+      "title": "Introduction to Biology with Lab",
+      "description": "This combined lecture and laboratory course provides the non-biology major with an introduction to living things and their environment. Students use experimentation and investigation to develop important critical thinking skills. Students learn about the process of science, the building blocks of life, the role and regulation of DNA, how populations change over time, the movement of energy within and between life forms, and how species interact with each other and their surroundings. By the end of the course, students will be able to apply an understanding of biological concepts to current issues and their impacts on society.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1000-introduction-to-biology-with-lab-ca-a11y.pdf?la=en&hash=2FC5355FBCB34D63CF969926132E2E44EDB9BA6D",
+        "sha256": "f44f92042ae598a8dd026d6c3849cff02a895ffb78a1105526b2aeca09ad2772"
+      }
     },
     {
       "ccn": "BIOL C1000H",
       "subject": "BIOL",
       "number": "C1000H",
-      "title": "Introduction to Biology with Lab â€“ Honors"
+      "title": "Introduction to Biology with Lab â€“ Honors",
+      "description": "This combined lecture and laboratory course provides the non-biology major with an introduction to living things and their environment. Students use experimentation and investigation to develop important critical thinking skills. Students learn about the process of science, the building blocks of life, the role and regulation of DNA, how populations change over time, the movement of energy within and between life forms, and how species interact with each other and their surroundings. By the end of the course, students will be able to apply an understanding of biological concepts to current issues and their impacts on society. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1000h-introduction-to-biology-with-lab-honors-ca-a11y.pdf?la=en&hash=A30ACEE817F7C09C8AD036C00B9A2FF738822B6C",
+        "sha256": "8c85ed22a9d338975df945895a8df4e28ed9b02cbeaf476fce840660d544be39"
+      }
     },
     {
       "ccn": "BIOL C1001",
       "subject": "BIOL",
       "number": "C1001",
-      "title": "Introduction to Biology"
+      "title": "Introduction to Biology",
+      "description": "This lecture course provides the non-biology major with an introduction to living things and their environment. Students develop important critical thinking skills as they learn about the process of science, the building blocks of life, the role and regulation of DNA, how populations change over time, the movement of energy within and between life forms, and how species interact with each other and their surroundings. By the end of the course, students will be able to apply an understanding of biological concepts to current issues and their impacts on society.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1001-introduction-to-biology-ca-a11y.pdf?la=en&hash=41E3F165F4595EE969EE9BE654927F93923C478D",
+        "sha256": "c7dcd448e8c6862d2f04c6412468c7bad280ae93f067a7843e24c0443c52fa22"
+      }
     },
     {
       "ccn": "BIOL C1001H",
       "subject": "BIOL",
       "number": "C1001H",
-      "title": "Introduction to Biology - Honors"
+      "title": "Introduction to Biology - Honors",
+      "description": "This lecture course provides the non-biology major with an introduction to living things and their environment. Students develop important critical thinking skills as they learn about the process of science, the building blocks of life, the role and regulation of DNA, how populations change over time, the movement of energy within and between life forms, and how species interact with each other and their surroundings. By the end of the course, students will be able to apply an understanding of biological concepts to current issues and their impacts on society. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1001h-introduction-to-biology-honors-ca-a11y.pdf?la=en&hash=21DC39BEBD3A429FE9AEDDA757EAB52362482F4F",
+        "sha256": "2f98d5a1943247268cacf5d20eb9f5c08a133900f6ca1f41d8bef3bfd2beebca"
+      }
     },
     {
       "ccn": "BIOL C1001L",
       "subject": "BIOL",
       "number": "C1001L",
-      "title": "Introduction to Biology Lab"
+      "title": "Introduction to Biology Lab",
+      "description": "This laboratory course provides the hands-on application of concepts learned in the Introduction to Biology lecture (BIOL C1001) for the non-biology major. Students use experimentation and investigation to develop important critical thinking skills. Students engage in the process of science to explore the building blocks of life, the role and regulation of DNA, how populations change over time, the movement of energy within and between life forms, and how species interact with each other and their surroundings. By the end of the course, students will be familiar with some of the equipment and techniques used by biologists.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1001l-introduction-to-biology-lab-ca-a11y.pdf?la=en&hash=D9EE188705AC2FA4D9B51811C18D825ADE4A9C72",
+        "sha256": "07f56628a9f818e63021c0646422896bbf4b43d2662c954366040a098f90003e"
+      }
     },
     {
       "ccn": "CDEV C1000",
       "subject": "CDEV",
       "number": "C1000",
-      "title": "Child Growth and Development"
+      "title": "Child Growth and Development",
+      "description": "Students examine the progression of development in the physical, cognitive, social, and emotional domains and identify developmental milestones for children from conception through adolescence. Emphasis is on interactions between biological processes, environmental, and cultural factors. Students may engage in various methods of observing children's development to evaluate individual differences and analyze development characteristics at various stages according to developmental theories.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-cdev-c1000-child-growth-and-development-a11y.pdf?la=en&hash=6300C784D377C808D3F8CE264E3170A97FD79DC6",
+        "sha256": "b7966d7b69aab189221af00824d43aeb8fa18e09231b6ff0314d1cfd860ea76b"
+      }
     },
     {
       "ccn": "CDEV C1000H",
       "subject": "CDEV",
       "number": "C1000H",
-      "title": "Child Growth and Development - Honors"
+      "title": "Child Growth and Development - Honors",
+      "description": "Students examine the progression of development in the physical, cognitive, social, and emotional domains and identify developmental milestones for children from conception through adolescence. Emphasis is on interactions between biological processes, environmental, and cultural factors. Students may engage in various methods of observing children's development to evaluate individual differences and analyze development characteristics at various stages according to developmental theories. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-cdev-c1000h-child-growth-and-development-honors-a11y.pdf?la=en&hash=E9E165A801ADD5E9E0E4C7432AFEF59CAE4D8325",
+        "sha256": "e62046dcc4f3f8446a5697ad3a5e8c32194c2d4d44b28abc6432c2bd42001bd6"
+      }
     },
     {
       "ccn": "COMM C1000",
       "subject": "COMM",
       "number": "C1000",
-      "title": "Introduction to Public Speaking"
+      "title": "Introduction to Public Speaking",
+      "description": "In this course, students learn and apply foundational rhetorical theories and techniques of public speaking in a multicultural democratic society. Students discover, develop, and critically analyze ideas in public discourse through research, reasoning, organization, composition, delivery to a live audience and evaluation of various types of speeches, including informative and persuasive speeches.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-public-speaking-august2024-c1000-a11y.pdf?la=en&hash=3E4E5D10D974799B3962D057AFCCB1D80E0B8D36",
+        "sha256": "4baf8ff521328ae7fe979621d6b2e853d4735718b9d358cbc79b8991ce0d580b"
+      }
     },
     {
       "ccn": "COMM C1000H",
       "subject": "COMM",
       "number": "C1000H",
-      "title": "Introduction to Public Speaking - Honors"
+      "title": "Introduction to Public Speaking - Honors",
+      "description": "In this course, students learn and apply foundational rhetorical theories and techniques of public speaking in a multicultural democratic society. Students discover, develop, and critically analyze ideas in public discourse through research, reasoning, organization, composition, delivery to a live audience, and evaluation of various types of speeches, including informative and persuasive speeches. This is an honors course.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-public-speaking-honors-aug2024c1000h-a11y.pdf?la=en&hash=8C762635E23D3BCC5930C31DDA5077A1806E9D58",
+        "sha256": "041e598378d785c6f5647a83f50e48338f7511a02c4d0f8c244cd4db5028057c"
+      }
     },
     {
       "ccn": "COMM C1004",
       "subject": "COMM",
       "number": "C1004",
-      "title": "Interpersonal Communication"
+      "title": "Interpersonal Communication",
+      "description": "This course covers theory, research, and application of ethical one-to-one communication practices in various and diverse interpersonal relationships including in personal, professional, and social situations.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-comm-c1004-interpersonal-communication-a11y.pdf?la=en&hash=CB6ECCD2C4E58841859B640E2FFD24E1873ED147",
+        "sha256": "a101f5586d33893bd4444b0db2cd78263f1734d438e5a6bfc9634b925e3abc00"
+      }
     },
     {
       "ccn": "COMM C1004H",
       "subject": "COMM",
       "number": "C1004H",
-      "title": "Interpersonal Communication - Honors"
+      "title": "Interpersonal Communication - Honors",
+      "description": "This course covers theory, research, and application of ethical one-to-one communication practices in various and diverse interpersonal relationships including in personal, professional, and social situations. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-comm-c1004h-interpersonal-communication-honors-a11y.pdf?la=en&hash=5B4DD8626F7B42FE5D578C1EE938FCEE002AA597",
+        "sha256": "a9000299217a07921231868657cda2a90c1166380d397ce7cef0dd6b19e264d4"
+      }
     },
     {
       "ccn": "ECON C2001",
       "subject": "ECON",
       "number": "C2001",
-      "title": "Principles of Microeconomics"
+      "title": "Principles of Microeconomics",
+      "description": "An introductory course using microeconomic models to understand individual decisions by consumers and firms, market outcomes including market failure, elasticity, market structures, labor markets, inequality, and the impact of government policies.",
+      "template": {
+        "phase": "II",
+        "date": "2025-03-18",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplateeconc2001principlesofmicroeconomicsjan2025v21a11y.pdf?la=en&hash=C63FA6DAE9337EF3B970F2BD5EA102E11EBE9978",
+        "sha256": "67fa81987e4acc2d08bf66e44063f296e73f8087b391729b60a9b1b2067ac005"
+      }
     },
     {
       "ccn": "ECON C2001H",
       "subject": "ECON",
       "number": "C2001H",
-      "title": "Principles of Microeconomics - Honors"
+      "title": "Principles of Microeconomics - Honors",
+      "description": "An introductory course using microeconomic models to understand individual decisions by consumers and firms, market outcomes including market failure, elasticity, market structures, labor markets, inequality, and the impact of government policies. This is an honors course.",
+      "template": {
+        "phase": "II",
+        "date": "2025-03-18",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-econ-c2001h-principles-of-microeconomics-honors-jan2025-v2-a11y.pdf?la=en&hash=4E7D070D05DD294709070EE651302BE03784AFB3",
+        "sha256": "8db743172046cc7dda65e19e288d0071557aacc7a7c315c8f6188d6b8f875560"
+      }
     },
     {
       "ccn": "ECON C2002",
       "subject": "ECON",
       "number": "C2002",
-      "title": "Principles of Macroeconomics"
+      "title": "Principles of Macroeconomics",
+      "description": "An introductory course using models of the domestic and international economy to understand national income, unemployment, inflation, economic growth, inequality, the financial system, and monetary, fiscal, and other economic policies.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "updated": "2025-11-20",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-econ-c2002-principles-of-mamcroeconomics-jan2025-v2-a11y.pdf?la=en&hash=88616BC287210F9E8690DD3EFC85F2C6935C1EF1",
+        "sha256": "f3746209820b9e85f0dd43d3cd127b3a5f96ebe4e6215ac19c885406339c1d64"
+      }
     },
     {
       "ccn": "ECON C2002H",
       "subject": "ECON",
       "number": "C2002H",
-      "title": "Principles of Macroeconomics - Honors"
+      "title": "Principles of Macroeconomics - Honors",
+      "description": "An introductory course using models of the domestic and international economy to understand national income, unemployment, inflation, economic growth, inequality, the financial system, and monetary, fiscal, and other economic policies. This is an honors course.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "updated": "2025-11-20",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-econ-c2002h-principles-of-macroeconomics-honors-jan2025-v2-a11y.pdf?la=en&hash=1F0A7B5A4AF57D5B233135446D32F546D6E7C75A",
+        "sha256": "217847403d73098bb5a6f52576b78f6afb16743bcc11383e7c44e0b92b67c3e3"
+      }
     },
     {
       "ccn": "ENGL C1000",
       "subject": "ENGL",
       "number": "C1000",
-      "title": "Academic Reading and Writing"
+      "title": "Academic Reading and Writing",
+      "description": "In this course, students receive instruction in academic reading and writing, including writing processes, effective use of language, analytical thinking, and the foundations of academic research.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-academic-reading-and-writing-aug2024c1000-a11y.pdf?la=en&hash=BA0658FCC4395754046989A1054424AD17F91F37",
+        "sha256": "b81ceab47dd4cbe491f9c3f66ad1f7348b7ff76a64f135dfcb3c2ef2323bcf07"
+      }
     },
     {
       "ccn": "ENGL C1000E",
       "subject": "ENGL",
       "number": "C1000E",
-      "title": "Academic Reading and Writing"
+      "title": "Academic Reading and Writing",
+      "description": "In this course, students receive instruction in academic reading and writing, including writing processes, effective use of language, analytical thinking, and the foundations of academic research. This course includes embedded support.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-academic-reading-and-writing-embeddedsupport-aug2024c1000e-a11y.pdf?la=en&hash=454F7EC0757942A673888F637FCDA0228094433A",
+        "sha256": "2382ceceb8b84bd55ceacb5bb5f8671da61dd775b00c96e1a115cca6f1399b67"
+      }
     },
     {
       "ccn": "ENGL C1000H",
       "subject": "ENGL",
       "number": "C1000H",
-      "title": "Academic Reading and Writing - Honors"
+      "title": "Academic Reading and Writing - Honors",
+      "description": "In this course, students receive instruction in academic reading and writing, including writing processes, effective use of language, analytical thinking, and the foundations of academic research. This is an honors course.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-academic-reading-and-writing-honors-aug2024c1000h-a11y.pdf?la=en&hash=5D7E972FDA1459477EB2069D534B72030FCA3298",
+        "sha256": "37dec5576d18e2af73552c79fdea230dc9d115631f21e6e8b4a1b2bd804d593e"
+      }
     },
     {
       "ccn": "ENGL C1001",
       "subject": "ENGL",
       "number": "C1001",
-      "title": "Critical Thinking and Writing"
+      "title": "Critical Thinking and Writing",
+      "description": "In this course, students receive instruction in critical thinking for purposes of constructing, evaluating, and composing arguments in a variety of rhetorical forms, using primarily non-fiction texts, refining writing skills and research strategies developed in ENGL C1000 Academic Reading and Writing (or C-ID ENGL 100) or similar first-year college writing course.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-critical-thinking-and-writing-aug2024-v2c1001-a11y.pdf?la=en&hash=B5BDC332D0D52C911453213508FB955DE6E471DC",
+        "sha256": "641982b0a1689fb5cd76d05140f5469287c531e9a95577d3f63ae6833a205ff7"
+      }
     },
     {
       "ccn": "ENGL C1001H",
       "subject": "ENGL",
       "number": "C1001H",
-      "title": "Critical Thinking and Writing - Honors"
+      "title": "Critical Thinking and Writing - Honors",
+      "description": "In this course, students receive instruction in critical thinking for purposes of constructing, evaluating, and composing arguments in a variety of rhetorical forms, using primarily non-fiction texts, refining writing skills and research strategies developed in ENGL C1000 Academic Reading and Writing (or C-ID ENGL 100) or similar first-year college writing course. This is an honors course.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-critical-thinking-and-writing-honors-aug2024-v2c1001h-a11y.pdf?la=en&hash=3B32F5A84E2BF23FE77015545354B5760DC968C4",
+        "sha256": "e6cfa498153018334b279cf48cb57521b81fff1cde06d2d4ab5f54a554b2afbe"
+      }
     },
     {
       "ccn": "ENGL C1002",
       "subject": "ENGL",
       "number": "C1002",
-      "title": "Introduction to Literature"
+      "title": "Introduction to Literature",
+      "description": "In this course, students are introduced to works by diverse authors and major literary genres, developing close reading and analytical writing skills. Students also develop appreciation for and critical understanding of the cultural, historical, and aesthetic qualities of literature.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-engl-c1002-introduction-to-literature-jan2025-v2-a11y.pdf?la=en&hash=3F6BC598908749AC1C0C99E068477C6C1440B5F9",
+        "sha256": "439e276fbb54929525bd64e3cd5e996870b3ac79b5f8d3d43ba96604887356a6"
+      }
     },
     {
       "ccn": "ENGL C1002H",
       "subject": "ENGL",
       "number": "C1002H",
-      "title": "Introduction to Literature - Honors"
+      "title": "Introduction to Literature - Honors",
+      "description": "In this course, students are introduced to works by diverse authors and major literary genres, developing close reading and analytical writing skills. Students also develop appreciation for and critical understanding of the cultural, historical, and aesthetic qualities of literature. This is an honors course.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-engl-c1002h-introduction-to-literature-honors-jan2025-v2-a11y.pdf?la=en&hash=DC01778F4AFD7F911F4A52118AB1622892A27155",
+        "sha256": "5610e0c5c59f57ea3c2592e016580c54f1a3b2a30e01269c892521132b074a0a"
+      }
     },
     {
       "ccn": "ENGL C1003",
       "subject": "ENGL",
       "number": "C1003",
-      "title": "Critical Thinking and Writing through Literature"
+      "title": "Critical Thinking and Writing through Literature",
+      "description": "In this course, students receive instruction in analytical, critical, and argumentative writing. Students develop critical thinking, close reading and literary analysis skills, research strategies, information literacy, and knowledge of accurate documentation through the study of diverse literary works from a variety of literary genres, developing an appreciation for literature.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-engl-c1003-critical-thinking-and-writing-through-literature-jan2025-v2-a11y.pdf?la=en&hash=AF5EFEF0719AA42759D85598EC98F2067C5D9C5B",
+        "sha256": "6353c58b5da13cc1d865f59f452383ffa5952eda7c5a3a0698ed8679af72a8da"
+      }
     },
     {
       "ccn": "ENGL C1003H",
       "subject": "ENGL",
       "number": "C1003H",
-      "title": "Critical Thinking and Writing through Literature - Honors"
+      "title": "Critical Thinking and Writing through Literature - Honors",
+      "description": "In this course, students receive instruction in analytical, critical, and argumentative writing. Students develop critical thinking, close reading and literary analysis skills, research strategies, information literacy, and knowledge of accurate documentation through the study of diverse literary works from a variety of literary genres, developing an appreciation for literature. This is an honors course.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplateenglc1003hcriticalthinkingandwritingthroughliteraturehonorsjan2025v2a11y.pdf?la=en&hash=01DD73E84F9F35353D887DBAD4214EA9F694FE20",
+        "sha256": "72c9226a9f296d47a705fe65551c2fa8667d883afc85b8d7874a92399915e924"
+      }
     },
     {
       "ccn": "HIST C1001",
       "subject": "HIST",
       "number": "C1001",
-      "title": "United States History to 1877"
+      "title": "United States History to 1877",
+      "description": "This course is a historical survey of the United States, from Indigenous North America to the end of Reconstruction. The course also introduces students to historical reasoning skills.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1001-united-states-history-to-1877-jan2025-v2-a11y.pdf?la=en&hash=26FD49DA7B1630CCC3394391ACF68740F2AFEE00",
+        "sha256": "19f13cb9b7a7d791caa2109a52d0655c8595c4ec9f7a641d708b770c178d853c"
+      }
     },
     {
       "ccn": "HIST C1001H",
       "subject": "HIST",
       "number": "C1001H",
-      "title": "United States History to 1877 - Honors"
+      "title": "United States History to 1877 - Honors",
+      "description": "This course is a historical survey of the United States, from Indigenous North America to the end of Reconstruction. The course also introduces students to historical reasoning skills. This is an honors course.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1001h-united-states-history-to-1877-honors-jan2025-v2-a11y.pdf?la=en&hash=353F8D6B39AD8C44D99BCC9DE23F5394B326B620",
+        "sha256": "aaec90e66b02edc6a966d22fb71cf9a8292baf04f7d9317193f5d535b39a5d6d"
+      }
     },
     {
       "ccn": "HIST C1002",
       "subject": "HIST",
       "number": "C1002",
-      "title": "United States History since 1865"
+      "title": "United States History since 1865",
+      "description": "This course is a historical survey of the United States from the end of the Civil War to the present. The course also introduces students to historical reasoning skills.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1002-united-states-since-1865-jan2025-v2-a11y.pdf?la=en&hash=9EF81DC7A972606224CBCCFA27A8713E25E7ADCE",
+        "sha256": "a8ef5d4c57772b880d07dfeff95f9234f5dcb322e6b517765cdd1c007c3a9ced"
+      }
     },
     {
       "ccn": "HIST C1002H",
       "subject": "HIST",
       "number": "C1002H",
-      "title": "United States History since 1865 - Honors"
+      "title": "United States History since 1865 - Honors",
+      "description": "This course is a historical survey of the United States from the end of the Civil War to the present. The course also introduces students to historical reasoning skills. This is an honors course.",
+      "template": {
+        "phase": "II",
+        "date": "2025-01-08",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1002h-united-states-since-1865-honors-jan2025-v2-a11y.pdf?la=en&hash=5E623D803C7EA48F528AF9523F5E0184B122B215",
+        "sha256": "1bbf248e882be22cf39be39a64473f6b928abbce7536fd8d0a517979ec3d2af7"
+      }
     },
     {
       "ccn": "MATH C2210",
       "subject": "MATH",
       "number": "C2210",
-      "title": "Calculus I: Early Transcendentals"
+      "title": "Calculus I: Early Transcendentals",
+      "description": "A first course in differential and integral calculus of a single variable. Topics include limits and continuity of functions, techniques and applications of differentiation, an introduction to integration, and the Fundamental Theorem of Calculus. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2210-calculus-i-early-transcendentals-a11y.pdf?la=en&hash=341BF921BF7CAF04DB5F469B1DE6A08D6A6BE93A",
+        "sha256": "870d331b3087775f4a2ae1f90b5591025409ab0d6b33bf19e19f659a952b21a7"
+      }
     },
     {
       "ccn": "MATH C2210E",
       "subject": "MATH",
       "number": "C2210E",
-      "title": "Calculus I: Early Transcendentals â€“ Embedded Support"
+      "title": "Calculus I: Early Transcendentals â€“ Embedded Support",
+      "description": "A first course in differential and integral calculus of a single variable. Topics include limits and continuity of functions, techniques and applications of differentiation, an introduction to integration, and the Fundamental Theorem of Calculus. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors. This course includes embedded support.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2210e-calculus-i-early-transcendentals-with-embedded-support-a11y.pdf?la=en&hash=3D53D1C9508B0A551714BEF6F8BC0A8A649A7F29",
+        "sha256": "1cb252f2ca52deb9fab19662df1331d5495faa187b673826cf339a8ed82206e7"
+      }
     },
     {
       "ccn": "MATH C2210H",
       "subject": "MATH",
       "number": "C2210H",
-      "title": "Calculus I: Early Transcendentals - Honors"
+      "title": "Calculus I: Early Transcendentals - Honors",
+      "description": "A first course in differential and integral calculus of a single variable. Topics include limits and continuity of functions, techniques and applications of differentiation, an introduction to integration, and the Fundamental Theorem of Calculus. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2210h-calculus-i-early-transcendentals-honors-a11y.pdf?la=en&hash=2FC78C6CC4B688C5E0162B1CF97093FDB98BFDCE",
+        "sha256": "683c05af66c47757364b5cfe5728fa1ba978a56c9453a6ce3834b7dc858c77ef"
+      }
     },
     {
       "ccn": "MATH C2211",
       "subject": "MATH",
       "number": "C2211",
-      "title": "Calculus I: Late Transcendentals"
+      "title": "Calculus I: Late Transcendentals",
+      "description": "A first course in differential and integral calculus of a single variable. Topics include limits and continuity of functions, techniques and applications of differentiation, an introduction to integration, and the Fundamental Theorem of Calculus. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2211-calculus-i-late-transcendentals-a11y.pdf?la=en&hash=06923D4C782CC9D04736FDA27090DCD9FA6CF38F",
+        "sha256": "76b98fa23a811fb18819c791d3c74e7c5d81557bd1b0f9a8b006bdc31c2284ce"
+      }
     },
     {
       "ccn": "MATH C2211E",
       "subject": "MATH",
       "number": "C2211E",
-      "title": "Calculus I: Late Transcendentals â€“ Embedded Support"
+      "title": "Calculus I: Late Transcendentals â€“ Embedded Support",
+      "description": "A first course in differential and integral calculus of a single variable. Topics include limits and continuity of functions, techniques and applications of differentiation, an introduction to integration, and the Fundamental Theorem of Calculus. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors. This course includes embedded support.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2211e-calculus-i-late-transcendentals-with-embedded-support-a11y.pdf?la=en&hash=3A3D60F5C4A071EB8AC50332BEFB8300A9B50A66",
+        "sha256": "bfc4149224d01aeefbb202e95ae3b0548c9a56032eb1adff3c84a25d142b0c56"
+      }
     },
     {
       "ccn": "MATH C2220",
       "subject": "MATH",
       "number": "C2220",
-      "title": "Calculus II: Early Transcendentals"
+      "title": "Calculus II: Early Transcendentals",
+      "description": "A second course in differential and integral calculus of a single variable. Topics include applications of integration, techniques of integration, infinite sequences and series, and the calculus of parametric and polar equations. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2220-calculus-ii-early-transcendentals-a11y.pdf?la=en&hash=8249E60A2FE7845CDDF712B2B752E08949417BCF",
+        "sha256": "4905667f344fe0b2abad8cc47724035977551a235308cef3738017577a7f6d27"
+      }
     },
     {
       "ccn": "MATH C2220H",
       "subject": "MATH",
       "number": "C2220H",
-      "title": "Calculus II: Early Transcendentals - Honors"
+      "title": "Calculus II: Early Transcendentals - Honors",
+      "description": "A second course in differential and integral calculus of a single variable. Topics include applications of integration, techniques of integration, infinite sequences and series, and the calculus of parametric and polar equations. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2220h-calculus-ii-early-transcendentals-honors-a11y.pdf?la=en&hash=6B10900A7838922431AEC201234CEE5363B61D00",
+        "sha256": "0bada42e0b01a16c8226bcb3b921d9968c838d8c4d14db3bd1ab9e1bc9221efe"
+      }
     },
     {
       "ccn": "MATH C2221",
       "subject": "MATH",
       "number": "C2221",
-      "title": "Calculus II: Late Transcendentals"
+      "title": "Calculus II: Late Transcendentals",
+      "description": "A second course in differential and integral calculus of a single variable. Topics include applications of integration, techniques of integration, infinite sequences and series, and the calculus of parametric and polar equations. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2221-calculus-ii-late-transcendentals-a11y.pdf?la=en&hash=7ACF86F9E739B0A08FA7D8BDECE326AC281F7BCA",
+        "sha256": "bffabfa03b542bc97537cb6f67fdd99d328b173d65fdf5b578a0d2b755c0ac2e"
+      }
     },
     {
       "ccn": "POLS C1000",
       "subject": "POLS",
       "number": "C1000",
-      "title": "American Government and Politics"
+      "title": "American Government and Politics",
+      "description": "This course is an introduction to government and politics in the United States and California. Students examine the constitutions, structure, and operation of governing institutions, civil liberties and civil rights, political behaviors, political issues, and public policy using political science theory and methodology.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-american-government-and-politics-july2024c1000-a11y.pdf?la=en&hash=36CC76CCBBCE1A45179BB616CF31887121FA5735",
+        "sha256": "68affbaf058e1b4755d88ce5e9f6c1a4f16e6d654a37881419646799a1642dc7"
+      }
     },
     {
       "ccn": "POLS C1000H",
       "subject": "POLS",
       "number": "C1000H",
-      "title": "American Government and Politics - Honors"
+      "title": "American Government and Politics - Honors",
+      "description": "This course is an introduction to government and politics in the United States and California. Students examine the constitutions, structure, and operation of governing institutions, civil liberties and civil rights, political behaviors, political issues, and public policy using political science theory and methodology. This is an honors course.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-american-government-and-politics-honors-july2024c1000h-a11y.pdf?la=en&hash=6DB7744EE573FBCFE1BE3F6B5082DE75785C6244",
+        "sha256": "e0101366d7eb89e4a6ba5a8d5dbc2fc80952de3a2effd9bcf479653e9c0d2547"
+      }
     },
     {
       "ccn": "PSYC C1000",
       "subject": "PSYC",
       "number": "C1000",
-      "title": "Introduction to Psychology"
+      "title": "Introduction to Psychology",
+      "description": "This course is an introduction to psychology, which is the study of the mind and behavior. Students focus on theories and concepts of biological, cognitive, developmental, environmental, social, and cultural influences; their applications; and their research foundations.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-psychology-aug2024c1000-a11y.pdf?la=en&hash=FFC14366EAD2DCF64574CB3A25CBE7767F198F0B",
+        "sha256": "9599540330d626e620dfd62dbd4054aecab16e1dac14f3559f96c3c4e2d14c6a"
+      }
     },
     {
       "ccn": "PSYC C1000H",
       "subject": "PSYC",
       "number": "C1000H",
-      "title": "Introduction to Psychology - Honors"
+      "title": "Introduction to Psychology - Honors",
+      "description": "This course is an introduction to psychology, which is the study of the mind and behavior. Students focus on theories and concepts of biological, cognitive, developmental, environmental, social, and cultural influences; their applications; and their research foundations. This is an honors course.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-psychology-honors-aug2024c1000h-a11y.pdf?la=en&hash=B3E36EA3E6E8C495DDAF8239F8264E6E1E20CAE1",
+        "sha256": "4c4460546478568d776aadd3248cc3e49767b5608563441c43543d388c4ed74b"
+      }
     },
     {
       "ccn": "SOCI C1000",
       "subject": "SOCI",
       "number": "C1000",
-      "title": "Introduction to Sociology"
+      "title": "Introduction to Sociology",
+      "description": "This course introduces students to Sociology: the study of people, groups, and institutions that shape people’s lives. Through a mix of theory, research, and real-world examples, students explore key sociological concepts like culture, inequality, power, collective action, and social change. With content reflecting diverse histories and lived experiences, students make connections between their lives and the social forces that influence individual opportunities and choices. Students in this course will develop a critical lens that allows them to better understand and transform themselves and society.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-soci-c1000-introduction-to-sociology-ca-nc-a11y.pdf?la=en&hash=2651CD6437EEBD6E7AC944B8659DBE2B530A395B",
+        "sha256": "85312120751de39585bba1336545a8b70f073340a5b1dc9911c501bc1027ca8a"
+      }
     },
     {
       "ccn": "SOCI C1000H",
       "subject": "SOCI",
       "number": "C1000H",
-      "title": "Introduction to Sociology - Honors"
+      "title": "Introduction to Sociology - Honors",
+      "description": "This course introduces students to Sociology: the study of people, groups, and institutions that shape people’s lives. Through a mix of theory, research, and real-world examples, students explore key sociological concepts like culture, inequality, power, collective action, and social change. With content reflecting diverse histories and lived experiences, students make connections between their lives and the social forces that influence individual opportunities and choices. Students in this course will develop a critical lens that allows them to better understand and transform themselves and society. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-soci-c1000h-introduction-to-sociology-honors-ca-nc-a11y.pdf?la=en&hash=109C3AA48D7F62E19F70F3E7C1D85FF7E9E92744",
+        "sha256": "d999a4d98c705efcae90ef1fbd469ad8afcead6e444f25d0108afd2f9899d792"
+      }
     },
     {
       "ccn": "STAT C1000",
       "subject": "STAT",
       "number": "C1000",
-      "title": "Introduction to Statistics"
+      "title": "Introduction to Statistics",
+      "description": "This course is an introduction to statistical thinking and processes, including methods and concepts for discovery and decision-making using data. Topics include descriptive statistics; probability and sampling distributions; statistical inference; correlation and linear regression; analysis of variance, chi-squared, and t-tests; and application of technology for statistical analysis including the interpretation of the relevance of the statistical findings. Students apply methods and processes to applications using data from a broad range of disciplines.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-statistics-aug2024c1000-a11y.pdf?la=en&hash=62144BADEAF2F069CC639B58D2A1B8DD824AF0AD",
+        "sha256": "fca604cb6a557ba925d4d00ba939599cc8d3125a6e53e8369aa63f5d7e922a23"
+      }
     },
     {
       "ccn": "STAT C1000E",
       "subject": "STAT",
       "number": "C1000E",
-      "title": "Introduction to Statistics"
+      "title": "Introduction to Statistics",
+      "description": "This course is an introduction to statistical thinking and processes, including methods and concepts for discovery and decision-making using data. Topics include descriptive statistics; probability and sampling distributions; statistical inference; correlation and linear regression; analysis of variance, chi-squared, and t-tests; and application of technology for statistical analysis including the interpretation of the relevance of the statistical findings. Students apply methods and processes to applications using data from a broad range of disciplines. This course has embedded support.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-statistics-support-aug2024c1000e-a11y.pdf?la=en&hash=80B5309C57C1E742C07A2A99A45BF5191DCFB037",
+        "sha256": "70d51e1a29171c59b153bc0655ba465ee6069011c902d2db4d9d898f19ed87f4"
+      }
     },
     {
       "ccn": "STAT C1000H",
       "subject": "STAT",
       "number": "C1000H",
-      "title": "Introduction to Statistics - Honors"
+      "title": "Introduction to Statistics - Honors",
+      "description": "This course is an introduction to statistical thinking and processes, including methods and concepts for discovery and decision-making using data. Topics include descriptive statistics; probability and sampling distributions; statistical inference; correlation and linear regression; analysis of variance, chi-squared, and t-tests; and application of technology for statistical analysis including the interpretation of the relevance of the statistical findings. Students apply methods and processes to applications using data from a broad range of disciplines. This is an honors course.",
+      "template": {
+        "phase": "I",
+        "date": "2024-09-27",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-statistics-honors-aug2024c1000h-a11y.pdf?la=en&hash=581CB43B9378F3DABACC8E5A1E718C295F5CE63D",
+        "sha256": "e740036037e2ef047b65c289688fc9188c38bc3683a3e3155feb9febefb7c251"
+      }
+    }
+  ],
+  "templates_only": [
+    {
+      "ccn": "ANTH C1000H",
+      "title": "Introduction to Biological Anthropology with Lab - Honors",
+      "description": "In this course students examine human origins, evolution, and variation with a focus on the adaptations of humans and other primates. Biological evolution and scientific methods are foundations for the course. The laboratory component uses interactive exercises to investigate the anatomy, genetics, behavior, variation, and evolution of humans and other primates. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1000h-introduction-to-biological-anthropology-with-lab-honors-1-a11y.pdf?la=en&hash=60E39D1EC08C0C07A818896838D62F25D828C569",
+        "sha256": "4f28139dd35455fdd56983805b1a1e9166ad28d689233f34dcfb1fecea9ecf45"
+      }
+    },
+    {
+      "ccn": "ASTR C1000H",
+      "title": "Introduction to Astronomy with Lab - Honors",
+      "description": "This course introduces fundamental concepts of astronomy, including the Solar System, stars, supernovae, galaxies, black holes, and the expanding universe. Students learn how to study the cosmos through experiments, observations, and/or simulations and discover what the latest science reveals about the origins and fate of the universe. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1000h-introduction-to-astronomy-with-lab-honors-a11y.pdf?la=en&hash=CBA18A7551B9FD6A5FE65DE022F030F70A85AEB7",
+        "sha256": "dcc74a3d3373311d3470a2fa101b68c30c7061877ab0c404cd57e9e5b8b949b7"
+      }
+    },
+    {
+      "ccn": "ASTR C1001LH",
+      "title": "Introduction to Astronomy Lab - Honors",
+      "description": "This laboratory course reinforces fundamental principles and concepts of astronomy by applying the scientific method through experiments, observations, and/or simulations. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1001lh-introduction-to-astronomy-lab-honors-a11y.pdf?la=en&hash=32C30A39098109E7E6DD276683D1AE5B7619EA09",
+        "sha256": "e29482e72de51d7ec0ce52002baca61c4679951d709e8170305c9bd517d08b8e"
+      }
+    },
+    {
+      "ccn": "BIOL C1001LH",
+      "title": "Introduction to Biology Lab - Honors",
+      "description": "This laboratory course provides the hands-on application of concepts learned in the Introduction to Biology lecture (BIOL C1001) for the non-biology major. Students use experimentation and investigation to develop important critical thinking skills. Students engage in the process of science to explore the building blocks of life, the role and regulation of DNA, how populations change over time, the movement of energy within and between life forms, and how species interact with each other and their surroundings. By the end of the course, students will be familiar with some of the equipment and techniques used by biologists. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1001lh-introduction-to-biology-lab-honors-ca-a11y.pdf?la=en&hash=2EED02861733775DA46DBA79B2CA3C80C02CCB32",
+        "sha256": "33437b60efd6d800146d1a17b9d57af61c6739e2c2f9ad145d9f1cfcb92667ab"
+      }
+    },
+    {
+      "ccn": "MATH C2211H",
+      "title": "Calculus I: Late Transcendentals - Honors",
+      "description": "A first course in differential and integral calculus of a single variable. Topics include limits and continuity of functions, techniques and applications of differentiation, an introduction to integration, and the Fundamental Theorem of Calculus. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2211h-calculus-i-late-transcendentals-honors-a11y.pdf?la=en&hash=BC2E4B37C466B9E6F483332FCC1C149B284785D4",
+        "sha256": "098ad24e3e0996fd3ecc98499ff04f71e5b004d4d0112c36af4735da0dbfb146"
+      }
+    },
+    {
+      "ccn": "MATH C2220E",
+      "title": "Calculus II: Early Transcendentals – Embedded Support",
+      "description": "A second course in differential and integral calculus of a single variable. Topics include applications of integration, techniques of integration, infinite sequences and series, and the calculus of parametric and polar equations. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors. This course includes embedded support.",
+      "template": {
+        "phase": "IIB",
+        "date": "2026-04-15",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2220e-calculus-II-early-transcendentals-with-embedded-support.pdf?la=en&hash=57514DB77F101144623EC6893B0A36FF85AC53C4",
+        "sha256": "d3a4ba3af425b9027813c07552cac831318f73f68ee6d60ef1bbcaebcc0e82bb"
+      }
+    },
+    {
+      "ccn": "MATH C2221E",
+      "title": "Calculus II: Late Transcendentals – Embedded Support",
+      "description": "A second course in differential and integral calculus of a single variable. Topics include applications of integration, techniques of integration, infinite sequences and series, and the calculus of parametric and polar equations. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors. This course includes embedded support.",
+      "template": {
+        "phase": "IIB",
+        "date": "2026-04-15",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2221e-calculus-II-late-transcendentals-with-embedded-support.pdf?la=en&hash=4DDB35C2F3D53F11956E639157601E5B6D6469EE",
+        "sha256": "898a35eae7790c495e36e82ca6c44959e0f6ae66bafe47b54d5d506c4dce8b16"
+      }
+    },
+    {
+      "ccn": "MATH C2221H",
+      "title": "Calculus II: Late Transcendentals - Honors",
+      "description": "A second course in differential and integral calculus of a single variable. Topics include applications of integration, techniques of integration, infinite sequences and series, and the calculus of parametric and polar equations. This course is primarily intended for Science, Technology, Engineering, and Mathematics (STEM) majors. This is an honors course.",
+      "template": {
+        "phase": "IIB",
+        "date": "2025-06-16",
+        "url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2221h-calculus-ii-late-transcendentals-honors-a11y.pdf?la=en&hash=AF8492EA7D05B17B0E4B76989950563F6AE16120",
+        "sha256": "f0df94a84f3c20eb6d70e7d0d221d3e3b6c6a56b1d503cb0cb3244aa08828a42"
+      }
     }
   ]
 }

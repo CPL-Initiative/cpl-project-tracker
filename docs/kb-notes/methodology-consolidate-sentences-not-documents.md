@@ -136,17 +136,16 @@ description. The character has to exist before it can be a bracket.
 Three different silences, three different pieces of work for a curator. A card
 that renders them identically hides two of them.
 
-## Not done
+## Where the consolidation does not apply
 
-C-ID and CCN identities should take the statewide descriptor. MAP holds the
-**designation**, not the descriptor text — 541 of 49,896 identities (484 C-ID,
-57 CCN). Those cards name the descriptor as the authority and say MAP does not
-hold it, rather than presenting a consolidation as if it were the statewide
-text. Loading the descriptors is the fix, and it is a data feed, not a rendering
-change.
+A C-ID or CCN course shows the official text, word for word (Sam, 2026-12-27).
+This note first said that text was not on file. The C-ID half was, all along, in
+`kb/reference/cid_descriptors.json`: the session looked in the map's data and not
+among the references. The CCN half is read from the Chancellor's Office templates
+(`kb/_read_ccn_templates.py`). The rule: `kb/official_descriptions.py`.
 
 ## See also
 
 - `prototype/ccr_universe.js` — `olSentences`, `olDescPart`, `olConsensus`
-- `tests/ccr_skyview_outline.test.js` §12–13
+- `tests/ccr_skyview_outline.test.js` §12–13; §16 for the official text
 - [`methodology-the-obvious-detector-measures-the-wrong-thing`](methodology-the-obvious-detector-measures-the-wrong-thing.md)
