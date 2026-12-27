@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 55 (18:29Z)
+- **San Diego College of Continuing Education, FOUND:** `https://slo.sdcce.edu/` (public, 200, one page of about 12,400 characters) prints *Program Student Learning Outcomes* by department, each under *<Department> Department SLOs*, four or so apiece (Automotive, Skilled & Technical Trades; Business, Computers and Information Technology; Child Development; and on). Read by run 52151792359; its log is in `scratchpad/mv/sdcce_logs/`. These are the outcomes for the 97 program records that hold none. **Next:** map each department to its programs, file them as department-level outcomes with a plain flag and a confidence under a course's own, source and date on each. Its course outcomes sit in Anthology (`sdccd.campuslabs.com`), which looks like a sign-in: not tried.
+- Its outlines need no more reading (block 54).
+- Check-in armed for 19:19Z (`trig_015ReHs7xPPta6N6T6XCxG7b`).
+
 ## NEWEST STATE, 54 (18:23Z)
 - **#5609** (header, 25 pages): its live `test` run is still going (the first one reads *cancelled* because the label restarted it). When green: tick *CI* in `scratchpad/posts/pr_band.md`, patch the text, mark ready, Ready line on `bbfa7c30c`. #5603, #5605, #5606, #5607, #5608 still wait on COBIx.
 - **Helper `a74865bd88e02bcd2` resumed** on the links without underlines: brief `scratchpad/brief_links.md`, branch `claude/public-links-s880`, worktree `links`, picture `walk_mock/20261227_Public_pages_links.png`. The funding page, CPL Pathways and COBI are left out. After #5609 merges: `git rebase --onto origin/main bbfa7c30c claude/public-links-s880`, then its draft pull request.
