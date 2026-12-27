@@ -3202,12 +3202,16 @@
       ["State and local agencies in labor, workforce, finance and government operations", "opening the way to work"]],
     after: "Bringing their work together here, for everyone to see and use"
   };
-  function visionNow() {
-    var n = ["programs", "courses", "course_slos"].map(tabCount);
-    return session() && n.every(function (x) { return /^[1-9]/.test(x || ""); }) ? ": " + n[0] + " programs, " + n[1] + " common courses and what students learn in " + n[2] + " courses, with more checked every day." : ".";
+  /* A figures file the last publish built. Where it is not there, null: the page then leaves its figures out. */
+  function published(file) { return Promise.resolve().then(function () { return fetch("kb/status/" + file + ".json"); }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  /* The statement's last line carries the counts of the last publish, the same for everyone (Sam, 2026-12-26). No file, no counts. */
+  function visionNow(got) {
+    function n(id, key) { var p = ((got || {}).pairs || []).filter(function (x) { return x.id === id; })[0]; return p && typeof p[key] === "number" ? fmt(p[key]) : ""; }
+    var L = [n("programs", "n"), n("courses", "n"), n("slos", "raw")];
+    return L.every(Boolean) ? ": " + L[0] + " programs, " + L[1] + " common courses and " + L[2] + " learning outcomes written by local faculty, with more checked every day." : ".";
   }
   function openVision() {
-    var old = document.getElementById("ccol-vision"), now = visionNow();
+    var old = document.getElementById("ccol-vision"), last;
     if (old) old.parentNode.removeChild(old);
     var d = el("dialog", { class: "ccol-vision", id: "ccol-vision", "aria-labelledby": "ccol-vision-h" });
     function done() { if (d.parentNode) d.parentNode.removeChild(d); var b = document.getElementById("ccol-vision-open"); if (b) b.focus(); }
@@ -3221,7 +3225,8 @@
           p(VISION.employers)]),
         part("ccol-vision-now", VISION.nowTitle, [p(VISION.aim), p(VISION.before),
           el("ul", {}, VISION.work.map(function (w) { return el("li", {}, [el("strong", { text: w[0] }), document.createTextNode(" " + w[1])]); })),
-          p(VISION.after + now)])])]));
+          last = p(VISION.after + visionNow())])])]));
+    published("deck_numbers").then(function (got) { last.textContent = VISION.after + visionNow(got); });
     d.addEventListener("close", done);
     d.addEventListener("click", function (e) { if (e.target === d) shut(); });
     (state.host.closest("#tab-commons") || document.body).appendChild(d);
@@ -3250,8 +3255,9 @@
   /* The same story as slides (Sam, 2026-12-26: "add a slide deck button to a deck based on all this. start with vision and basics and move progressively to
      technical"). commons_deck.js draws them from the words above, from the drawings' own and from the figures counted at publish; each slide has its address,
      #commons/lists/slides/<word>. */
+  var deckTurn = 0;   /* the newest opening of the deck: an older one whose files come late is never shown over it */
   function openDeck(slide) {
-    function read(file) { return Promise.resolve().then(function () { return fetch(file); }).then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; }); }
+    var turn = ++deckTurn;
     /* The learning outcomes of the example slide's courses, from the college's own syllabi. */
     function outcomes(college, codes) {
       return restGet("course_outcomes?select=course_code,kind,outcomes,source_url&college=eq." + encodeURIComponent(college) + "&course_code=in.(" + encodeURIComponent(codes.map(function (c) { return '"' + c + '"'; }).join(",")) + ")")
@@ -3260,9 +3266,9 @@
     }
     function show(got) {
       var numbers = got[0];
-      if (!state.deck) return;
+      if (turn !== deckTurn || !state.deck) return;
       if (!window.CPL_COMMONS_DECK || !window.CPL_COMMONS_HOW) { state.deck = ""; noteAddress(); return; }
-      CPL_COMMONS_DECK.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), at: state.deck, how: CPL_COMMONS_HOW, vision: VISION, numbers: numbers, example: got[1], outcomes: outcomes, subtitle: SUBTITLE,
+      CPL_COMMONS_DECK.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), at: state.deck, how: CPL_COMMONS_HOW, vision: VISION, numbers: numbers, example: got[1], deck: got[2], outcomes: outcomes, subtitle: SUBTITLE,
         cards: function () { return shownLists().filter(function (k) { return META[k].mission; }).map(function (k) { var n = session() ? tabCount(k) : ""; return { key: k, name: META[k].label, line: META[k].mission + ".", count: /^[1-9]/.test(n) ? n : "" }; }); },
         draw: function (view) { openHow(view); }, moved: function (key) { state.deck = key; noteAddress(); }, closed: function (left) {
           state.deck = ""; if (left) return;
@@ -3272,7 +3278,7 @@
     }
     state.deck = slide || "cover"; noteAddress();
     onPress("commons_how.js", "CPL_COMMONS_HOW", function () { onPress("commons_deck.js", "CPL_COMMONS_DECK", function () {
-      Promise.all([read("kb/status/how_numbers.json"), read("kb/status/deck_example.json")]).then(show);   /* no file, no slide */
+      Promise.all(["how_numbers", "deck_example", "deck_numbers"].map(published)).then(show);   /* no file, no slide */
     }); });
   }
 
@@ -4496,7 +4502,7 @@
     LISTS.forEach(function (key) {
       var b = bagFor(key);
       var m = META[key];
-      var count = b.inList != null ? fmt(b.inList) : b.total != null ? (m.read ? readFrom(key, b.total) : fmt(b.total)) : onFile(key) != null ? fmt(onFile(key)) : (b.ready ? fmt(b.rows.length) : (m.asOf || "Not loaded yet"));
+      var count = b.inList != null ? fmt(b.inList) : b.total != null ? (m.read ? readFrom(key, b.total) : fmt(b.total)) : onFile(key) != null ? fmt(onFile(key)) : (b.ready ? fmt(b.rows.length) : "Not loaded yet");
       var tr = el("tr");
       tr.appendChild(el("th", { scope: "row", text: m.label }));
       tr.appendChild(el("td", { text: count }));
@@ -5286,6 +5292,7 @@
     var p = String(tab || "").split("/"), at = location.hash, how = document.getElementById("commons-how"), deck = document.getElementById("commons-deck");
     if (p[0] === "slides" && deck) { CPL_COMMONS_DECK.go(p[1]); return null; }
     if (deck) CPL_COMMONS_DECK.away();
+    else if (p[0] !== "slides" && state.deck) { state.deck = ""; deckTurn += 1; }   /* gone elsewhere while the deck was still loading: it stays shut */
     if (p[0] === "slides") { if (how) CPL_COMMONS_HOW.away(); return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openDeck(p[1]); return v; }); }
     if (p[0] === "procedures" && how) { CPL_COMMONS_HOW.turn(p[1]); return null; }   /* one drawing is open: its address turns to the other */
     if (p[0] === "procedures") return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openHow(p[1]); return v; });

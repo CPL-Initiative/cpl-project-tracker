@@ -52,6 +52,9 @@ def build(root=ROOT, pick=None):
     mem = js(root, "unified_courses_members.js")
     uni = js(root, "unified_courses_data.js")
     named = {r.get("id"): r.get("title") or r.get("name") for r in (uni.get("courses") or uni.get("rows") or [])}
+    # a common course number carries the state's own title, whatever wording the list picked up from a college
+    with open(os.path.join(root, "kb", "reference", "ccn_courses.json"), encoding="utf-8") as f:
+        named.update({x["ccn"]: x["title"] for x in json.load(f)["courses"]})
     here, colleges = str(ad["colleges"].index(pick["college"])), mem["colleges"]
     at = colleges.index(pick["college"])
     local = {}
