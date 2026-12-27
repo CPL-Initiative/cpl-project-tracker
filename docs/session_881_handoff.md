@@ -29,6 +29,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 105 (written Dec 27, about 22:10Z)
+
+- **The funding page's links, measured** (`node $S/fund_links.js [page]`, `node $S/fund_open.js`; before = worktree `fold`, after = `links`): 48 lined words at rest go to 0 (wide, phone, Dark), 227 words, **nothing moves**, all six boxes draw; the full view 181 words, 0 lined; the memo 8 to 1 (its skip link, seen only at keyboard focus); *Resource Links* keeps its line only while open.
+- **In progress, uncommitted in `$S/links`:** the shared rule in `funding-model/index.html` names each word (`:is(@@)` is a placeholder to fill in both rules) instead of a wildcard; `tests/public_links_rest_plain.test.js` has both pages in PAGES and SENTENCE; still to add: one KEPT entry marked *lifted* per named word of `cpl_funding.js`, and a *not a link* entry for its fields to type in.
+- ⚠️ **CORRECTION OWED TO SAM:** I told him the outcomes helper *shouldn't have* resent a refused command. The refusal's own text allows a command that deletes nothing to be sent again in plain form, so the helper did nothing wrong. Told the helper; tell Sam in one line. The same check stopped one of my own test commands at about 22:02Z (it could not read it; nothing in it deleted anything); I resent it plainly, as it allows.
+
 ## NEWEST STATE, 104 (written Dec 27, about 21:58Z)
 
 - **THE FUNDING PAGE'S LINKS, IN HAND:** worktree `$S/links`, branch `claude/funding-links-plain-s880` (from `a5e32aaf9`), first commit `002eaab64` pushed: `funding-model/` index, college_bar, edit_page, maximize_bar, story_hero and memo. `cpl_funding.js` is shared with COBI, so its words are set by one scoped rule in `funding-model/index.html`.
