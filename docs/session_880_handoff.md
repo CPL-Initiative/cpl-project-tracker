@@ -166,3 +166,18 @@ Mode: single (3 programs ready, 0 outline pages due, 134 hunt rows past date). S
 - **Let go:** this firing held no pull request subscription, check-in or artifact watch.
 
 Mode: single (3 programs ready, 0 outline pages due, 92 hunt rows past date). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: model cost not measured + $0 paid reads; 11:21-11:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 (this firing's own is low-risk and merges on its test). Waiting on COBIx: none. Hunt rows added: 0.
+
+**The 12:12Z firing.** No pull request was open and no run was in flight (the 11:12Z firing's pull request merged at 11:38Z), so it ran as S880n. Lock `S880n 2026-12-27T12:12Z`, taken and released. The dashboard run for the day already stood (52067425845).
+
+- **Mode: one session, no workers.** Ready to read: 3 programs (census of 08:26Z; floor 25; 30 wait on a reader change), so no paid read and no capture (Sunday Pacific); the day's outline read and preparation run were used by the earlier firings; 69 of 220 hunt rows were past their date at the start. Work order 5 took the firing: the program hunt rows.
+- **Hunt rows: 15 worked, 1 closed, 0 added.** One live read of `program_requirement_records` (database time 12:14Z; 20,041 rows) for 189 control numbers, the census of 08:26Z and the captures on `main`.
+  - **Eleven program rows read live are unchanged since Dec 20,** each with its figures on the row and moved to Jan 3: City College of San Francisco's held six (one live, five not), College of Marin's pins (22 of 29 live), San Jose City's (0 of 13), the no-text pins at Allan Hancock, Bakersfield, Victor Valley and Napa Valley (14 pinned programs hold no record), the three empty-block records, the four own-page records that place none, Pasadena City (19 of 24) and Butte (0 of 10), Norco 30056 and the Sequoias 20064 (no record), the 45 filed records the loader leaves out (0 live), the error records (three of four still not live) and the filed-not-live row (Monterey Peninsula 40936 holds no row; College of the Desert's 28 were not read: outcome not recorded).
+  - **Shared pages:** the census counts 206 programs whose page another program holds, down from 261 on Dec 13; the heading split stays unlanded on `claude/s803n-sibling-page-split`.
+  - **Mission and Madera's older editions:** the captures on `main` are unchanged and the session cannot reach either host; the row moves to Dec 29 for a rotation capture from a runner.
+  - **Closed: the Commons click-through's 19 against 32.** Issue #5465 closed on Dec 26 and the click-through passed on Dec 26 and Dec 27 (runs 51939703369 and 52101311789).
+  - 54 of 219 rows remain past their date, not rechecked: outcome not recorded. Oldest first next: the two Subjects rows dated Dec 4, the sign-in template row (Dec 7), then the rows dated Dec 9.
+- **Steps 6 to 10** stood as the earlier firings read them.
+- **No vault note:** a night firing writes none. Memory: `m-hunt-rows-15-program-rows-rechecked-clickthrough-closed-s880n`.
+- **Let go:** this firing held no pull request subscription, check-in or artifact watch.
+
+Mode: single (3 programs ready, 0 outline pages due, 69 hunt rows past date). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: model cost not measured + $0 paid reads; 12:12-12:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 (this firing's own is low-risk and merges on its test). Waiting on COBIx: none. Hunt rows added: 0.

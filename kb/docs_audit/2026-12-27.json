@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1802,
-    "bytes": 21953046,
+    "bytes": 21956024,
     "over_budget": 10,
     "handoff_max": 880,
     "always_loaded_files": 1,
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 829,
-        "bytes": 7138482,
+        "bytes": 7141460,
         "over": 1
       }
     },
@@ -64,8 +64,8 @@
     },
     "vault": {
       "files": 35747,
-      "bytes": 1791146076,
-      "heavy_bytes": 1197285657,
+      "bytes": 1791150166,
+      "heavy_bytes": 1197285311,
       "heavy_share": 0.668,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -1220,10 +1220,10 @@
       "fixable": false,
       "path": "kb/status/mid_outcomes_compare_2026-12-27.json.gz",
       "detail": {
-        "bytes": 2595341,
+        "bytes": 2594995,
         "kind": "file"
       },
-      "message": "2,595,341 B single file inside the vault"
+      "message": "2,594,995 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",

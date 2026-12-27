@@ -2,9 +2,9 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 220,
+  "rows": 219,
   "by_area": {
-   "exhibits": 27,
+   "exhibits": 26,
    "subjects": 7,
    "common_crs": 2,
    "courses": 64,
@@ -985,7 +985,7 @@
    "source": "kb/program_requirements_college/{mission,madera}/capture.json",
    "reason": "Captured editions are older (Mission catalog/24-25, read Oct 17; Madera 2025-2026, read Nov 20) while catalog_year says 2026-2027; find the 2026-27 link for both",
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2026-12-29",
    "owner": "Sky (Programs)",
    "examples": [
     "Mission (catalog/24-25/cataloghome)",
@@ -1010,7 +1010,7 @@
    "overlap": [
     "outline_source|Madera College (478, course outlines, a different hunt)"
    ],
-   "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), the captures on main are unchanged (Mission run 47296654382 at catalog/24-25; Madera run 44692816081 at 2025-2026-MCC-Catalog-Cover). This session's network settings refuse mission.elumenapp.com and madera.curriqunet.com, so the 2026-27 link was not looked for; an Actions runner reads both."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing): the captures on main are unchanged (Mission run 47296654382 at catalog/24-25; Madera run 44692816081 at 2025-2026-MCC-Catalog-Cover). The session's network settings refuse both hosts and no rotation capture runs on a Sunday (Pacific), so the 2026-27 link was not looked for. A Monday or Thursday rotation capture that reaches either college reads it from a runner; whether Monday's five include them was not checked."
   },
   {
    "area": "programs",
@@ -1084,7 +1084,7 @@
    "source": "kb/program_requirements_college/city_of_san_francisco/held_s713.json (written 2026-11-23T09:02Z)",
    "reason": "6 CCSF programs held since Nov 23 (5 under the old 0.5 share, 17954 failed units); nobody re-ran them under S752's MIN_COVERAGE",
    "found_on": "2026-11-23",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "owner": "Sky (Programs)",
    "examples": [
     "09178 Data Journalism (0.333)",
@@ -1107,7 +1107,7 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)",
-   "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: 17954 holds a record (loaded Dec 6); 09178, 17952, 31602, 36964 and 42318 hold none. The row stands for five. No rerun under MIN_COVERAGE was sent."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 20. 17954 holds its record (loaded Dec 6); 09178, 17952, 31602, 36964 and 42318 hold none. No rerun was sent (tail mode: 3 programs ready, floor 25)."
   },
   {
    "area": "programs",
@@ -1680,7 +1680,7 @@
     "21959"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 29,
@@ -1694,7 +1694,7 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: 22 of College of Marin's 29 pinned programs hold a live record with course blocks (newest load Dec 16), so the pins were tried. Seven hold none: 03367, 03399, 03404, 03415, 03416, 07633, 07660. The row now stands for those seven; no capture was sent tonight (tail mode: 3 programs ready, floor 25)."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 20. 22 of College of Marin's 29 pinned programs hold a live record (newest load Dec 16); 03367, 03399, 03404, 03415, 03416, 07633 and 07660 hold none. No capture was sent (tail mode; Sunday Pacific, no rotation capture)."
   },
   {
    "area": "programs",
@@ -1710,7 +1710,7 @@
     "18738"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 13,
@@ -1724,7 +1724,7 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: 0 of San Jose City's 13 pinned programs hold a live record (06200, 08863, 10595, 10837, 10838, 11849, 14894, 15113, 18738, 18920, 22235, 22236, 22238). Unchanged since Dec 3. 18738 waits on the matcher change for a title that opens with its department (hunt-programs-sjcc-18738-only-refused-s796n); the other 12 pins were not read again tonight."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 3. 0 of San Jose City's 13 pinned programs hold a live record. 18738 still waits on the matcher change for a title that opens with its department; the other 12 pins were not read again."
   },
   {
    "area": "programs",
@@ -1740,7 +1740,7 @@
     "Victor Valley 04942"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 0,
@@ -1754,7 +1754,7 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: Allan Hancock 14 of 20 live (05844 loaded Dec 15; none for 07181, 09515, 10151, 15599, 15600, 45033); Bakersfield 9 of 9 live, 8 with course blocks; Victor Valley 14 of 17 live (none for 04942, 07532, 10798); Napa Valley 2 of 7 live (none for 03686, 03698, 19943, 19947, 35806; 19942 is not among the pins). 14 pinned programs at the four colleges hold no record."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 20. Allan Hancock 14 of 20 live (none for 07181, 09515, 10151, 15599, 15600, 45033); Bakersfield 9 of 9; Victor Valley 14 of 17 (none for 04942, 07532, 10798); Napa Valley 2 of 7 (none for 03686, 03698, 19943, 19947, 35806). 14 pinned programs at the four colleges hold no record."
   },
   {
    "area": "programs",
@@ -1799,7 +1799,7 @@
     "Victor Valley 07595"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 4,
@@ -1813,7 +1813,7 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: unchanged. Bakersfield 02090, Napa Valley 03685 and Victor Valley 07595 each still hold a record with no course block, loaded Dec 3, flagged places_none_of_list."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged. Bakersfield 02090, Napa Valley 03685 and Victor Valley 07595 each still hold the Dec 3 record with no course block, flagged places_none_of_list."
   },
   {
    "area": "programs",
@@ -1829,7 +1829,7 @@
     "Victor Valley 33025 Geography A.A.-T"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 4,
@@ -1843,7 +1843,7 @@
    ],
    "pillar": "Build",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: unchanged. Allan Hancock 43479, Fresno City 30874, Victor Valley 33025 and Mt. San Antonio 22161 each still hold the Dec 3 record flagged places_none_of_list (33025 and 22161 with no course block). Victor Valley carries five such records among its 17 pins."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged. Allan Hancock 43479, Fresno City 30874, Victor Valley 33025 and Mt. San Antonio 22161 each still hold the Dec 3 record flagged places_none_of_list (33025 and 22161 with no course block); none is checked by a person."
   },
   {
    "area": "programs",
@@ -1858,7 +1858,7 @@
     "Butte (1 pin)"
    ],
    "found_on": "2026-12-03",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 4,
@@ -1872,7 +1872,7 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-   "recheck_note": "S847n, 2026-12-20 (the 08:12Z firing), live read of program_requirement_records at 08:15Z against the pins kb/_item1_round.py a_pins lists on main: Pasadena City 19 of 24 pinned programs hold a live record with course blocks (newest load Dec 16; none for 10335, 32764, 33408, 33409, 33414); Butte 0 of 10 (01320, 01321, 01339, 01343, 01357, 01363, 07259, 11137, 17935, 18988). Pasadena's part is mostly done; Butte's is unchanged."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 20. Pasadena City 19 of 24 pinned programs live (none for 10335, 32764, 33408, 33409, 33414); Butte 0 of 10."
   },
   {
    "area": "programs",
@@ -2453,7 +2453,7 @@
     "College of the Sequoias 20064 Graphic Design (preview coverage 0.0)"
    ],
    "found_on": "2026-12-04",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 2,
@@ -2467,7 +2467,7 @@
    ],
    "pillar": "Build",
    "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
-   "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:28Z: Norco 30056 and College of the Sequoias 20064 hold no record. No capture and no paid read was sent (tail mode; 3 programs ready, floor 25)."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged. Norco 30056 and College of the Sequoias 20064 hold no record. No capture and no paid read was sent (tail mode)."
   },
   {
    "area": "courses",
@@ -3124,7 +3124,7 @@
    ],
    "found_on": "2026-12-06",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "frees": {
     "n": 28,
     "what": "Programs still offered, filed and not live, that a load would post: College of the Desert 28 (robots hold); Monterey Peninsula 40936 stays held by COBIx's note 4 on #4252"
@@ -3135,7 +3135,7 @@
    "leaves_when": "each still-offered record (Active, Active - Teachout Only, Approved) is live with its receipt, or carries a recorded reason",
    "pillar": "Build",
    "from": "S776n night run, the 08:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 2; f-committed-records-exceed-live-by-189-s776n)",
-   "recheck_note": "S847n, 2026-12-20: read, not worked. College of the Desert's 28 sit behind its robots hold and Monterey Peninsula 40936 stays held by COBIx's note 4 on #4252; nothing changed that a load could post."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): Monterey Peninsula 40936 holds no row and stays held by COBIx's note 4 on #4252. College of the Desert's 28 were not read live tonight: outcome not recorded. Nothing changed that a load could post."
   },
   {
    "area": "programs",
@@ -3181,7 +3181,7 @@
    ],
    "found_on": "2026-12-06",
    "owner": "Sky (Programs)",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "frees": {
     "n": 45,
     "what": "programs"
@@ -3192,7 +3192,7 @@
    "leaves_when": "each of the 45 has a record read from its own page and loaded, or a recorded reason",
    "pillar": "Build",
    "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)",
-   "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: 0 of the 45 hold a record. The loader's rule is unchanged, and the three pages to read by hand were not read."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged. 0 of the 45 hold a record. The loader's rule is unchanged, and the three pages to read by hand were not read (the session's network settings refuse the catalog hosts)."
   },
   {
    "area": "programs",
@@ -3208,7 +3208,7 @@
    ],
    "found_on": "2026-12-06",
    "owner": "Sky (Programs)",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "frees": {
     "n": 4,
     "what": "programs"
@@ -3219,7 +3219,7 @@
    "leaves_when": "each of the 4 has a record read and loaded, or a recorded reason",
    "pillar": "Build",
    "from": "S776n night run, the 10:12Z firing of 2026-12-06 (handoff 764, item 3d)",
-   "recheck_note": "S847n, 2026-12-20 (the 09:12Z firing), one live read of program_requirement_records at 09:44Z: West Valley 35588 now holds a record (loaded Dec 16), so three of the four are left: Los Angeles Pierce 45035, Santa Rosa Junior 37016 and Merced 40858 hold none. Monterey Peninsula 32361, 39356 and 45482 are live (loaded Dec 6)."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 20. West Valley 35588 holds its Dec 16 record; Los Angeles Pierce 45035, Santa Rosa Junior 37016 and Merced 40858 hold none."
   },
   {
    "area": "programs",
@@ -3503,7 +3503,7 @@
     "Allan Hancock 45971 and 45972, noncredit Early Childhood Studies programs, share page 28545/28876/31056; neither has a record (19898, named in handoff 764, has since found its own page in capture 47078673351 and waits in item 1's would_extract)"
    ],
    "found_on": "2026-12-07",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-03",
    "owner": "Sky (Programs)",
    "frees": {
     "n": 249,
@@ -3518,7 +3518,7 @@
    "pillar": "Collect",
    "from": "S778 (conductor's call on #4313), for Sam's item 4 ruling filed in kb/reference/rulings_waiting.json",
    "leaves_when": "the reader splits shared pages and every Active page_claimed program either has a record or stays page_claimed with a recorded reason, and the unresolved pages have gone to Sam as one pin batch",
-   "recheck_note": "S847n, 2026-12-20: draft #4726 is closed with a pointer to this row; the code stays on claude/s803n-sibling-page-split at 3d3f9d85 with COBIx's No blockers on that head. The shared-list record was not sized tonight."
+   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing): the census of 08:26Z (kb/status/harvest_gap_census.json, basis live) counts 206 page_claimed programs, down from 261 on Dec 13. The heading split stays unlanded on claude/s803n-sibling-page-split at 3d3f9d85; the shared-list record was not sized tonight."
   },
   {
    "area": "exhibits",
@@ -6240,7 +6240,7 @@
     "Fourteen rows dated 2026-12-20, ten of them owned by Sky (Programs)"
    ],
    "found_on": "2026-12-20",
-   "recheck_on": "2026-12-26",
+   "recheck_on": "2026-12-28",
    "owner": "Sky (Programs)",
    "leaves_when": "every row past its date has a recheck note from a firing, or the list is sorted so each firing takes the oldest dates first and the count past date is printed in the night section",
    "frees": {
@@ -6256,7 +6256,7 @@
    "pillar": "Build",
    "from": "S847n (the 06:12Z firing of 2026-12-20)",
    "key": "hunt-hunt-rows-167-past-their-recheck-date-s847n",
-   "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): 142 of 224 rows carried a date of Dec 24 or earlier at the start. The firing worked sixteen on evidence (three closed: Sierra's retention jobs, Sierra's scrub of existing rows, the lock left held on Dec 8; thirteen rechecked with a recorded outcome, eleven outline rows from the live count, G1346's subject and the capture waves). 125 of 221 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-rule-w-wrong-accept (Dec 5), then the programs rows dated Dec 8 and 9. S872n, 2026-12-24 (the 13:12Z firing): 115 of 221 at the start. Thirteen worked on evidence: five closed (the Program Course File sample and four Sierra hardening rows the lane recorded as done on Dec 10), one replaced by a new row with its verdict (Monterey Peninsula's two Chemistry records are read from each other's page), seven rechecked with a recorded outcome. 102 of 217 remain past their date, not rechecked: outcome not recorded. S878n, 2026-12-25 (the 09:12Z firing): 95 of 216 rows carried a date of Dec 25 or earlier at the start. Five worked on evidence, each with a recorded outcome (the renumbered-codes count, San Jose City's 45, Butte's eight, the Sequoias's 19, and Diablo Valley's 39, which was not yet due); none closed. 90 of 216 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-acalog-parser (Dec 9), then the courses rows dated Dec 12."
+   "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing): 133 of 230 rows carried a date of Dec 22 or earlier at the start. The firing worked six on evidence (three closed: College of San Mateo's two and the Library contents id; three rechecked with a recorded outcome: the rotation, the credential links, American River); 127 of 227 remain past their date, not rechecked: outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): 142 of 224 rows carried a date of Dec 24 or earlier at the start. The firing worked sixteen on evidence (three closed: Sierra's retention jobs, Sierra's scrub of existing rows, the lock left held on Dec 8; thirteen rechecked with a recorded outcome, eleven outline rows from the live count, G1346's subject and the capture waves). 125 of 221 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-rule-w-wrong-accept (Dec 5), then the programs rows dated Dec 8 and 9. S872n, 2026-12-24 (the 13:12Z firing): 115 of 221 at the start. Thirteen worked on evidence: five closed (the Program Course File sample and four Sierra hardening rows the lane recorded as done on Dec 10), one replaced by a new row with its verdict (Monterey Peninsula's two Chemistry records are read from each other's page), seven rechecked with a recorded outcome. 102 of 217 remain past their date, not rechecked: outcome not recorded. S878n, 2026-12-25 (the 09:12Z firing): 95 of 216 rows carried a date of Dec 25 or earlier at the start. Five worked on evidence, each with a recorded outcome (the renumbered-codes count, San Jose City's 45, Butte's eight, the Sequoias's 19, and Diablo Valley's 39, which was not yet due); none closed. 90 of 216 remain past their date, not rechecked: outcome not recorded. Oldest first next: hunt-courses-acalog-parser (Dec 9), then the courses rows dated Dec 12. S880n, 2026-12-27 (five firings, 09:12Z to 12:12Z): 152 of 220 rows carried a date of Dec 27 or earlier at the 09:12Z start. The firings worked 18, 42, 23 and 14 rows on live reads and closed four. 54 of 219 remain past their date after the 12:12Z firing, not rechecked: outcome not recorded. Oldest first next: the two Subjects rows dated Dec 4, the sign-in template row (Dec 7), then the rows dated Dec 9."
   },
   {
    "area": "courses",
@@ -6765,36 +6765,6 @@
    ],
    "pillar": "Collect",
    "from": "S878n night run, the 07:12Z firing of 2026-12-25"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-commons-clickthrough-nosubj-19-vs-32-s878n",
-   "key": "hunt-commons-clickthrough-nosubj-19-vs-32-s878n",
-   "kind": "count_fix",
-   "source": "Commons click-through run 51780027555 (11:46Z Dec 25), issue #5465; kb/exhibit_subject_out/worklist.json (written_at 2026-12-24T15:11:49Z); CER procedures runs 51611314955, 51365874462, 51093788856",
-   "reason": "The nightly Commons click-through failed on one link of six: the Commons card says 19 credentials have no Common SUBJ and the Exhibits List's No Common SUBJ filter says 32. The two sides were read a day apart. The Commons figure comes from kb/exhibit_subject_out/worklist.json, which the CER procedures run last wrote at 15:11Z on Dec 24; the List reads the live titles after the nightly fold of about 06:30Z Dec 25. The CER procedures workflow's 07:47Z cron started at 15:07Z, 15:13Z and 15:18Z on Dec 24, 23 and 22, so each night the click-through (11:46Z) compares a live figure with a worklist about 20 hours old. Whether the 13 are credentials the nightly fold of Dec 25 newly left without a subject was not read: outcome not recorded.",
-   "examples": [
-    "FAIL #commons > #exhibits/list/nosubj: the Commons says 19 and the List says 32",
-    "worklist.json: no_subject 19, written_at 2026-12-24T15:11:49Z",
-    "CER procedures 51611314955: schedule, created 2026-12-24T15:07:29Z for a 07:47Z cron"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "found_on": "2026-12-25",
-   "recheck_on": "2026-12-26",
-   "owner": "Sky",
-   "frees": {
-    "n": 13,
-    "what": "credentials (the difference between the two figures)"
-   },
-   "leaves_when": "the click-through after the next CER procedures run reads the same figure on both sides (close issue #5465), or the difference is explained and the workflow's order is changed so the worklist is written before the click-through reads it",
-   "college": null,
-   "from": "S878n night run, the 12:12Z firing of 2026-12-25 (docs/session_878_handoff.md)",
-   "pillar": "Collect"
   },
   {
    "area": "programs",
@@ -8025,6 +7995,22 @@
     "owner": "Sky (Courses)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-commons-clickthrough-nosubj-19-vs-32-s878n",
+   "kind": "close",
+   "reason": "Its leave rule is met. Issue #5465 was closed on 2026-12-26 after the nightly click-through passed on 519f9314 (run 51939703369, 11:14Z Dec 26), its first run over College Collections, and it passed again on Dec 27 (run 52101311789, 11:25Z). The old Commons front page the row names is gone (#5507); the check presses the new view's numbers (#5500). Whether the 13 credentials of Dec 25 were newly left without a subject was never read: outcome not recorded.",
+   "on": "2026-12-27",
+   "by": "S880n, the 12:12Z firing of 2026-12-27",
+   "before": {
+    "leaves_when": "the click-through after the next CER procedures run reads the same figure on both sides (close issue #5465), or the difference is explained and the workflow's order is changed so the worklist is written before the click-through reads it",
+    "frees": {
+     "n": 13,
+     "what": "credentials (the difference between the two figures)"
+    },
+    "owner": "Sky"
+   },
+   "area": "exhibits"
   }
  ]
 }
