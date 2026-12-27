@@ -96,7 +96,7 @@
     training_agencies: { list: [{ id: "nocredit", label: "No credit yet", is: statusIs(/no articulation/) }, { id: "unnamed", label: "Name no agency", is: statusIs(/^Placeholder/) }], name: "Show", all: "All training agencies" },
     connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
-      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" },
+      { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Renamed titles" }, { id: "waiting", label: "Combinations waiting" },
       { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
       { id: "nocredit", label: "No college in MAP gives credit", file: true }, { id: "noagency", label: "No issuing agency", file: true },
       { id: "statewide", label: "Statewide credit recommendation", file: true }, { id: "flagged", label: "Reads like a course title", is: function (r) { return !!r.flagged; } },
@@ -640,7 +640,7 @@
     EXH_SUPERSEDES = "unified_title_supersedes", EXH_KEPT = "title_sweep_kept";
   /* A title already in the reference that waits for a new name (kb/exhibits_related.json, one batch an issuer). Its rows
      are the credential override the daily rename dry run reads, and the keep that takes it out of the next batch. */
-  var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept";
+  var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept", CRED_JOIN = "unified_title_merge_confirm";
   var EXH_CONFLICT = "Conflict with the reference";
   /* An ASE certification's title brings ASE as its issuer. The same two patterns as exhibits.js, which
      tests/canonical_lists_exhibits.test.js holds equal; that copy goes when the Exhibits tab's Review does. */
@@ -833,7 +833,7 @@
   /* The live saves behind the waiting exhibit titles: their own keys only, 40 to a request, and the holds. A read with
      no answer in 20 seconds fails, and a failed read turns saving off (exhStop). */
   function readExhibitSaves(rows) {
-    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"])], timer = null;
+    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"]), readCuration(CRED_PREFIX, [CRED_TITLE, CRED_JOIN])], timer = null;
     rows.forEach(function (r) {
       if (!r.pending) return;
       if (r.pending.kind === "rename") ids.push(CRED_PREFIX + r.pending.current);
@@ -879,6 +879,14 @@
       row.statusRaw = "Reviewed by a person";
       row.queues = {};
       if (title) row.fields = [{ label: "Saved title", value: title }].concat(row.fields || []);
+    });
+    /* A combination a person saved, not yet joined by the build: its title is still listed here. A title that belongs to a family of that
+       name stays its own title (Sam, 2026-11-11: each ASE bundle does), so it never waits. */
+    rows.forEach(function (row) {
+      var join = by[CRED_PREFIX + row.title + "|" + CRED_JOIN], name = by[CRED_PREFIX + row.title + "|" + CRED_TITLE], to = join ? esc(join.value).trim() : "";
+      if (row.pending || !to || !name || esc(name.value).trim() !== to || to === row.title || (state.famOf || {})[row.title] === to) return;
+      row.queues = Object.assign({}, row.queues, { waiting: true });
+      row.fields = [{ label: "Combination waiting", value: "Saved as one title with " + to + ". The nightly build joins them, and this row leaves the list then." }].concat(row.fields || []);
     });
   }
   function holdNote(v) {
@@ -1626,7 +1634,9 @@
           ["Colleges that articulate it", r.adopted ? fmt(r.adopted) : "None in MAP"]]);
       });
     });
+    state.famOf = {};
     Object.keys(rel.families || {}).forEach(function (name) {
+      Object.keys(rel.families[name].members || {}).forEach(function (t) { state.famOf[t] = name; });
       (rel.families[name].exceptions || []).forEach(function (e) {
         add({ current: e.title, proposed: "", issuer: rel.families[name].issuer }, "the parser cannot read its mix" + (e.why ? ", " + e.why : ""), [
           ["Family", name], ["Its mix as written", e.mix], ["ASE tests", (e.tests || []).join(", ")], ["With", (e.with || []).join(", ")]]);
