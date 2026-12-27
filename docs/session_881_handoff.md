@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 68 (Dec 27, 20:08Z)
+
+**SAM, typed about 12:05 PM PT, on the rewritten review slide, verbatim:** *"mock looks better. for the MID usage, add in if there is approved CPL at one or more colleges, which strengthens the case for it's use as a common course reference..."*
+
+- **What it asks:** beside an M-ID, the evidence names approved credit for prior learning at one or more colleges, counted from MAP's nightly record (`kb/exhibits_adoption.json`). On the slide it is a line of its own under *No C-ID*; the same on the private page, in the M-ID strategy note (`docs/kb-notes/mid-strategy-cpl-equivalency.md`) and in `sam_rulings.md` (`r-mid-evidence-approved-cpl-sam-2026-12-27`), with a `cpl_memory` row.
+- **#5610's mend is written, not pushed** (`$S/swap`): `undo()` goes one title at a time through `titleStands` (new, `commons_jobs.js`), a rename that would make one training site of two colleges' sites is left out, and `tests/cc_find_and_replace.test.js` has the in-between, lapsed and join cases. The join case still fails to save in the test (debug run `ba0oo4lr1`). Then the floor, `node scripts/a11y.js commons-lists-replace`, push, answer COBIx, `$S/posts/pr_swap.md`.
+
 ## NEWEST STATE, 67 (Dec 27, 19:58Z)
 
 - **#5611, the review slide** (`claude/review-slide-approved-s880`, `$S/rev`): built, tests 87/87 and 28/28, generated-files check clean, marked ready; low risk, so it merges when `test` is green. Picture sent to Sam: `$S/walk_mock/20261227_Credit_from_another_college_slide.png`. **Still to do:** the same wording on the private page (artifact `739f511f-23b4-488a-9105-00e9ada3bfa0`, version `1798393558-d6d3`; its source is not in the vault under an `.html` name; read from line 25 on, the first 25 lines are fonts and the seal) and in its vault note; then the live slide seen on the site.
