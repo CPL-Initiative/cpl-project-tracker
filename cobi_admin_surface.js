@@ -505,7 +505,6 @@ window.COBI_ADMIN_SURFACE = {
     "exhibits": {
       "modules": [
         "commons_list.js",
-        "commons_page.js",
         "exhibits.js",
         "exhibits_cpl_ai.js"
       ],
