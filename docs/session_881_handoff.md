@@ -24,6 +24,17 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 86 (written Dec 27, about 21:12Z; compacted 26 times, its line is on #3358)
+
+- **#5615 merged 21:06:07Z** (`1ef3c7c66`): `main` is mended. **#5616** pushed (`a1446b735`, neutral Library receipt), text updated, ready; when `test` is green post *Ready for COBIx review on <head>*. **#5617** (checkpoint) pushed with its line corrected, ready. **#5618** opened: the exhibit name check (`40c6bbfd3`, low risk, ready). **#5614** waits for the workflow to freshen it.
+- **THE LINKS HELPER IS DONE** (`a74865bd88e02bcd2`): `claude/public-links-s880`, head `18067a8a4`, **18** commits on `bbfa7c30c` (check the count: `git rev-list --count bbfa7c30c..origin/claude/public-links-s880`; if 9, `git fetch --deepen=30 origin claude/public-links-s880`). **To do:** `git rebase --onto origin/main bbfa7c30c`, the new test 77/77, a draft pull request, then ready.
+  - It left three choices to me: column heads that sort stay plain dark blue (Sam, Dec 16); words on Sierra's navy footer are weight 600; the Fact Sheet's resource titles, its editor's Reset and SkyView's Hide are link blue now.
+  - **The student story popup is shared, so its two words also change on the funding page.** Sam wants nothing but the header changed there: scope the popup's rule so that page keeps its line, or ask.
+  - A command of its was refused by the deletion check (rereading COBI's `exhibits-panel` views and the veteran map's side panels). Not resent, not to be run by me; tell Sam in one line that those panels were checked in the styles only.
+  - The vault's `04-projects/cpl-initiative/public-header/header.html` (lines 24, 25, 35) still draws the lines: copy `.cplh-word` and `.cplh-theme` from `fact-sheet/index.html` (a small vault pull request).
+  - Picture for Sam: `$S/walk_mock/20261227_Public_pages_links.png`.
+- **Vault, with it:** three lines in `wiki/concepts/shared-memory.md` (12.8 KB of 16): a C-ID needs no second approval; approved credit strengthens an M-ID; the M-ID as the reference for a C-IDx.
+
 ## NEWEST STATE, 85 (written Dec 27, about 21:03Z)
 
 - **All 30 tests that read the list or the readiness file pass** with #5615's change, and the generated-files check on the exhibit names branch is clean. `$S/posts/pr_names3.md` is final: **open that pull request the moment #5615 merges** (head `claude/exhibit-names-kinds-s880`, title *Exhibit names: three narrow holds, and a dry run that lists what passes by its evidence*).
