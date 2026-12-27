@@ -80,7 +80,7 @@ const verifyCalls = (w) => w.__calls.filter((c) => /\/auth\/v1\/verify$/.test(c.
 
   // ── (b) + (c) the click makes exactly one verify call and returns the person ──
   {
-    const w = win({ stash: "exhibits/list/left" });
+    const w = win({ stash: "exhibits/cpl-ai/ase4" });
     await ticks(2);
     const go = w.document.querySelector("[data-rsi-confirm-go]");
     go.click();
@@ -93,7 +93,7 @@ const verifyCalls = (w) => w.__calls.filter((c) => /\/auth\/v1\/verify$/.test(c.
     const stored = JSON.parse(w.sessionStorage.getItem("cpl_sb") || "null");
     check("(c) success stores the session through the keeper", !!stored && stored.access_token === TOKEN && stored.email === EMAIL && !!w.localStorage.getItem("cpl_sb"));
     check("(c) the confirm page is gone", !w.document.querySelector("[data-rsi-confirm]"));
-    check("(c) the person returns to the view they asked from", w.location.hash === "#exhibits/list/left", w.location.hash);
+    check("(c) the person returns to the view they asked from", w.location.hash === "#exhibits/cpl-ai/ase4", w.location.hash);
     check("(c) the return stash is spent", !w.localStorage.getItem("cpl_sb_return_tab"));
   }
   {

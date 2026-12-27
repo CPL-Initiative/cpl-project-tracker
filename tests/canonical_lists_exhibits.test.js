@@ -66,7 +66,7 @@ function mount(opts) {
     }
     if (/unified_titles\.json/.test(u)) return Promise.resolve(jsonRes(opts.ut || UT));
     if (/commons_filters\.json/.test(u) && opts.filters) return Promise.resolve(jsonRes(opts.filters));
-    if (/exhibits_review\.json/.test(u)) return Promise.resolve(opts.noReview ? jsonRes({}, 404) : jsonRes(REVIEW));
+    if (/exhibits_review\.json/.test(u)) return Promise.resolve(opts.noReview ? jsonRes({}, 404) : jsonRes(opts.review || REVIEW));
     if (/exhibits_related\.json/.test(u)) return Promise.resolve(jsonRes(opts.related || {}));
     if (/exhibits_sweep\.json/.test(u)) return Promise.resolve(jsonRes(SWEEP));
     if (/title_abbreviations\.json/.test(u)) return Promise.resolve(jsonRes(JSON.parse(fs.readFileSync("kb/title_abbreviations.json", "utf8"))));
@@ -173,6 +173,21 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   m = mount({ live: [] });
   await curate(m);
   check("(5) a conflict whose saved title was cleared is settled", !card(m, "Auto \"Parts\"") && card(m, RAW_EMT));
+  /* The rest of "a decided title stays decided" (#3223; Sam, 2026-11-13: "I changed those las positas exhibits in the exhibit commons and
+     think we have a loop going"), which the Exhibits tab's own test held until its List left. */
+  m = mount({ live: [Object.assign({}, live[0], { value: "" }), PARTS] });
+  await curate(m);
+  check("(5) an emptied save is no decision: the title waits again, with its proposal", card(m, RAW_EMT) && /Emergency Medical Technician/.test(card(m, RAW_EMT).textContent));
+  const ODD = "Industry Training Evidence for KIN 6, \"Personal\" (Trainer) \\ 1";
+  m = mount({ review: Object.assign({}, REVIEW, { held: REVIEW.held.concat([{ raw: ODD, step: "Proposed", why: "", title: "Stale Proposal", issuer: "" }]) }),
+    live: [PARTS, { course_id: "_UNCLASSIFIED::" + ODD, field: "unified_title_assignment", value: "Personal Trainer", reviewed_at: "2026-12-23T20:00:00Z" }] });
+  await curate(m);
+  check("(5) ⭐ a title with a comma, quotes, brackets and a backslash is asked for and settled by its exact words",
+    m.reads.some(function (u) { return (u.match(/"(?:[^"\\]|\\.)*"/g) || []).some(function (q) { return q.slice(1, -1).replace(/\\(.)/g, "$1") === "_UNCLASSIFIED::" + ODD; }); }) && !card(m, "KIN 6"));
+  m = mount({ live: live.slice(0, 2).concat([{ course_id: "_UNCLASSIFIED::" + RAW_LOOK, field: "unified_title_supersedes", value: CUR, reviewed_at: "2026-12-23T19:00:00Z" },
+    { course_id: "_UNCLASSIFIED::" + RAW_LOOK, field: "unified_title_assignment", value: "Building Construction for Fire Protection", reviewed_at: "2026-12-23T19:00:00Z" }]) });
+  await curate(m);
+  check("(5) ⭐ a title changed in Another look since the nightly check is settled", !card(m, "look:32a") && card(m, "Auto \"Parts\""));
   m = mount({ live: [{ course_id: "_UNCLASSIFIED::" + RAW_LOOK, field: "title_sweep_kept", value: "x", reviewed_at: "2026-12-23T19:00:00Z" }] });
   await curate(m, "/look");
   check("(5) a keep made after the nightly check closes its card", !card(m, "look:32a"));

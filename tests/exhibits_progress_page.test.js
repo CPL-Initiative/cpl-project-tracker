@@ -18,7 +18,6 @@ function txt(el) {
 }
 
 const pageSrc = fs.readFileSync("commons_page.js", "utf8");
-const src = fs.readFileSync("exhibits.js", "utf8");
 
 // ───────────────────────────── static ─────────────────────────────
 const cssBlock = pageSrc.slice(pageSrc.indexOf("function css(p)"), pageSrc.indexOf("function ensureCss"));
@@ -27,7 +26,7 @@ check("controls are underlined words, 24px tall", /button\." \+ p \+ "w \{ all:u
 check("the three groups fold to one column on a narrow window", /@media \(max-width: 980px\) \{ " \+ s \+ "groups \{ grid-template-columns:minmax\(0, 1fr\); \} \}/.test(cssBlock));
 check("the Commons card for the reference opens the Exhibits list of College Collections",
   /tab = "#commons\/lists\/exhibits"[^]*"links": \[\{"href": tab, "text": "Open Exhibits"\}\]/.test(fs.readFileSync("kb/_build_commons_status.py", "utf8")));
-check("no figure is copied into the host", !/\b(2,?457|5,?493|2,?644|2,?639|1,?605)\b/.test(src.slice(src.indexOf("function progressSpec"), src.indexOf("function renderProgress"))));
+check("no figure is typed into the renderer: every count comes with its host's spec", !/\b\d{1,3},\d{3}\b/.test(pageSrc));
 
 // ───────────────────────────── the shared renderer alone ─────────────────────────────
 (function () {

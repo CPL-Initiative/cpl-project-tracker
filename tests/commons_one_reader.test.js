@@ -1,9 +1,8 @@
-// One reader for the Commons file (the List norms, "never a second reader"; 2026-11-04). Where the List engine is
-// loaded, Exhibits' tiles and line and the CR Reference's Progress view read kb/status/commons.json through
-// CPL_COMMONS_LIST.readCommons, so one fetch serves every List and page in a visit; before the engine arrives each
-// keeps its own read. Guards:
-//   (1) exhibits.js and cr_progress.js route their Commons read through readCommons when the engine is present, and
-//       fall back to their own read only when it is not;
+// One reader for the Commons file (the List norms, "never a second reader"; 2026-11-04). A List on the shared engine reads
+// kb/status/commons.json through CPL_COMMONS_LIST.readCommons, so one fetch serves every List and page in a visit.
+// Guards:
+//   (1) the Programs List reads it there and nowhere else, and the modules that once kept a read of their own hold none:
+//       exhibits.js (its List left on December 27, 2026) and cr_progress.js, which is gone;
 //   (2) the engine's reader: a fresh read fetches once and later readers share it; a failed read rejects with its words
 //       and is not kept, so the next read tries again.
 // Run from repo root: `npm test` (or `node tests/commons_one_reader.test.js`).
@@ -12,11 +11,11 @@ const { JSDOM } = require("jsdom");
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 
-const EX = fs.readFileSync("exhibits.js", "utf8"), LIST = fs.readFileSync("commons_list.js", "utf8");
-function block(src, from, to) { const i = src.indexOf(from); return i < 0 ? "" : src.slice(i, src.indexOf(to, i)); }
-const exRead = block(EX, "function readCommonsJson()", "function loadCommons()");
-check("(1) Exhibits reads the Commons file through the engine's reader when it is loaded", /CLM\.readCommons\(true\)/.test(exRead)
-  && /readStatusJson\(COMMONS_URL\)/.test(exRead) && /readCommonsJson\(\)/.test(block(EX, "function loadCommons()", "function cmDate")));
+const LIST = fs.readFileSync("commons_list.js", "utf8"), PR = fs.readFileSync("program_requirements.js", "utf8");
+const code = (src) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+check("(1) the Programs List reads the Commons file through the engine's reader, and nowhere else", /CLM\.readCommons\(true\)/.test(PR)
+  && !/status\/commons\.json["'?]/.test(code(PR)));   /* its one other mention is the words of a failed read */
+check("(1) Exhibits holds no read of the Commons file", !/status\/commons\.json/.test(code(fs.readFileSync("exhibits.js", "utf8"))));
 check("(1) the retired Common CR Reference progress module is gone", !fs.existsSync("cr_progress.js"));
 
 (async function () {

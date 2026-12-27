@@ -26,6 +26,8 @@ What has to stay true:
   The save and the undo: the receipt keeps every before-image (a person's address only in the private store), the
   cross-reference of a title whose primary write raced is not written, and the undo puts every row back.
   A stored cross_ref_subjects is never overwritten; a title whose primary is not SMTL gets no cross-reference.
+  Subject counts keep the primary: nothing but the loader reads cross_ref_subjects (the Exhibits tab's old List showed it
+  until December 27, 2026).
   The workflow offers the filing.
 Run from the repo root: python3 tests/exhibit_subject_dec7_load_test.py
 """
@@ -306,6 +308,19 @@ check("after the undo every row is as it was, inserts deleted and before-images 
 wf = open(os.path.join(ROOT, ".github", "workflows", "exhibit-common-subjects-load.yml"), encoding="utf-8").read()
 check("the workflow offers the Dec 7 filing and passes it to the loader",
       "dec7_2026-12-07" in wf and '--filing "$FILING"' in wf and wf.count("dec7_2026-12-07") >= 2)
+
+# ── subject counts keep the primary ─────────────────────────────────────────
+SKIP = {".git", "node_modules", "tests", "docs", "reference", "exhibit_subject_out"}
+readers = []
+for folder, subs, files in os.walk(ROOT):
+    subs[:] = [d for d in subs if d not in SKIP]
+    for f in files:
+        if f.endswith((".js", ".py")):
+            with open(os.path.join(folder, f), encoding="utf-8", errors="replace") as fh:
+                if "cross_ref_subjects" in fh.read():
+                    readers.append(os.path.relpath(os.path.join(folder, f), ROOT).replace(os.sep, "/"))
+check("only the loader names cross_ref_subjects, so no subject count reads it",
+      sorted(readers) == ["kb/_exhibit_common_subjects_load.py"], sorted(readers))
 
 print("\n%d checks, %d failed" % (count[0], len(fails)))
 sys.exit(1 if fails else 0)

@@ -5,6 +5,8 @@
 //   - the view: every procedure with its words, who set it and the last run's tallies; Another look's rules
 //     with their cards; the rules sent to the routine, each in its state; reachable from the views row and at
 //     #exhibits/rules, and the view a bare #exhibits opens on since the old List left (2026-12-27);
+//   - a rule's ruling and its notes, the paths numbered (Sam, 2026-11-11: "put this in the rule's notes, not on the
+//     card"), and the ASE procedure as he amended it;
 //   - a file on its way says so, and says it could not be read only once it failed;
 //   - the writes: Send to the routine writes one request row (cer_procedure_request, JSON); Turn on and Discard
 //     write the request's switch row, merging on its key; signed out, nothing is written;
@@ -204,6 +206,19 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
   check("Open them is a link that opens Another look on the Commons Exhibits list", openThem && openThem.getAttribute("href") === "#commons/lists/exhibits/look");
   openThem.click(); await settle();
   check("pressed, it goes there", t.w.location.hash === "#commons/lists/exhibits/look", t.w.location.hash);
+
+  // ── a rule's ruling and its notes (from the related-titles test, whose List left on 2026-12-27) ──
+  t = load({ hash: "#exhibits/rules", signedIn: true });
+  await t.M.boot(); await settle();
+  t.M._state.sw.data = { rules: [{ id: "ase", label: "ASE", tip: "tip", ruling: { who: "Sam", date: "2026-11-11", words: "official name first" },
+    notes: ["Three paths.", "Credit by exam, mirrored.", "Credit by exam, not mirrored.", "Industry certification.", "All three point to the same title."] }], cards: [] };
+  t.M.render(); await settle();
+  const notes = t.d.querySelector(".exh-rule-notes");
+  check("the Rules view shows the ruling and the rule's notes, the three paths numbered",
+    notes && notes.querySelectorAll("ol li").length === 3 && /Ruling, 2026-11-11: “official name first”/.test(txt(t.d.getElementById("exhibits-root"))));
+  const store = JSON.parse(fs.readFileSync("kb/cer_procedures.json", "utf8")).procedures.find(function (p) { return p.id === "ase-paren"; });
+  check("the classifier's ASE guidance is the ruling, amended by Sam on 2026-11-11, with the notes",
+    /official name, then its code in parentheses/.test(store.rule) && store.amended[0].date === "2026-11-11" && store.notes.length === 5);
 
   // ── the tab opens here, so a file on its way must not read as a failure ──
   t = load({ hash: "#exhibits" });

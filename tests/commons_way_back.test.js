@@ -102,7 +102,7 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
   check("(9) leaving that tab drops it", !!pl && !rec.d.getElementById("cpl-back-needs"));
   // Exhibits carries the way back however it is reached (Sam's Commons Clarity list: "the Exhibits pages lack back
   // links"; S747 found #exhibits and #exhibits/held with none, opened cold; #exhibits/held lands in College Collections now).
-  for (const hash of ["#exhibits", "#exhibits/list"]) {
+  for (const hash of ["#exhibits", "#exhibits/cpl-ai"]) {
     const ex = load(hash);
     await ex.M.boot(); await settle();
     ex.w.dispatchEvent(new ex.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } })); await settle();

@@ -1402,8 +1402,8 @@
 
   /* ── the held titles, read live (#3566, design decision 5): the person saves land at once ──
      The review file (kb/exhibits_review.json, built nightly) lists the held titles; a held title is saved when
-     kb_curation holds a non-empty unified_title_assignment under _UNCLASSIFIED::<raw title>, the save the Exhibits tab
-     writes and reads back (exhibits.js reconcileReview). Read through the anon key the page already holds (CPL_SESSION),
+     kb_curation holds a non-empty unified_title_assignment under _UNCLASSIFIED::<raw title>, the save the Exhibits list
+     writes and reads back (commons_canonical_lists.js). Read through the anon key the page already holds (CPL_SESSION),
      Range-paged (Rule 10 b), in chunks of 40 titles. Read-only. Any page that fails fails the read, and the status
      file's count stands with its time. A conflict card is a saved title by definition and is not counted here. */
   var CURATION_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/kb_curation";
@@ -2400,8 +2400,8 @@
             el("th", { scope: "row", id: here ? "cmf-hunt-at-h" : null, tabindex: here ? "-1" : null, text: r.college || "TBA" }), el("td", { text: r.reason || "" }), el("td", { text: r.owner || "" }), el("td", { text: r.recheck_on || "TBA" })]);
         })) : null];
   }
-  /* One hunt row's address (#commons/bar/sources/<row key>): a page that names a row (the Exhibits re-analysis, for one)
-     opens the Sources tab at it. A key no row holds opens the tab as usual. */
+  /* One hunt row's address (#commons/bar/sources/<row key>): a link that names a row opens the Sources tab at it. A key no
+     row holds opens the tab as usual. */
   function huntAt(H) {
     var k = CBAR.tab === "sources" ? CBAR.sub : "";
     return k && H && H.rows ? H.rows.filter(function (r) { return r.key === k; })[0] || null : null;

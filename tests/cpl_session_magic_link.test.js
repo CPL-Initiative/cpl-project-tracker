@@ -98,16 +98,16 @@ function json(s) { try { return JSON.parse(s); } catch (e) { return null; } }
     return json(local.cpl_sb_return_tab) || {};
   }
   {
-    const st = stashFrom("#exhibits/list/left", "exhibits");
-    check("(F) ⭐ signing in on Exhibits' List, filter left, stashes that view", st.tab === "exhibits/list/left", st.tab);
+    const st = stashFrom("#exhibits/cpl-ai/ase4", "exhibits");
+    check("(F) ⭐ signing in on one of Exhibits' CPL-AI recommendations stashes that view", st.tab === "exhibits/cpl-ai/ase4", st.tab);
     const { w } = land(frag, st.tab);
-    check("(F) ⭐ …and the link lands on it", w.location.hash === "#exhibits/list/left", w.location.hash);
+    check("(F) ⭐ …and the link lands on it", w.location.hash === "#exhibits/cpl-ai/ase4", w.location.hash);
     check("(F) a Progress page returns to itself", stashFrom("#coci-lookup/progress", "coci-lookup").tab === "coci-lookup/progress");
     check("(F) a tab named in the address with no view keeps its name", stashFrom("#dashboard", "dashboard").tab === "dashboard");
     check("(F) a name that is not the tab in the address is kept as given",
       stashFrom("#memory", "dashboard").tab === "dashboard");
     check("(F) a longer tab name sharing the prefix is not taken for the view",
-      stashFrom("#exhibits-old/list", "exhibits").tab === "exhibits");
+      stashFrom("#exhibits-old/rules", "exhibits").tab === "exhibits");
     check("(F) home (no address) keeps the name", stashFrom("", "dashboard").tab === "dashboard");
   }
 
