@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 91 (written Dec 27, 21:21Z)
+
+- **#5614 (head `3b821fb4f`, cleared by COBIx) and #5618 have a green `test` and are clean.** The merge workflow holds every merge until `main`'s own test run on the fix ends green: run `52171481424` on `1ef3c7c66`, started 21:06Z, nothing failed at 21:21Z (runs take about 25 to 35 minutes). The red it reads is the old one, `2b8a0d462`. Nothing to do but look again; no re-run, no push.
+- Answered COBIx's option on #5614: the term is already in `mid_lifecycle.md`.
+
 ## NEWEST STATE, 90 (written Dec 27, about 21:19Z)
 
 - **COBIx cleared #5616 on `a1446b735` and #5619 on `78a83e5f4`** (#5619 counts as high risk because `scripts/library_check.py` runs in a workflow). **Never push to either.** Each merges when its `test` is green; no Ready line is owed. #5614, #5617 and #5618 are low risk and merge the same way.
