@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1802,
-    "bytes": 21944888,
+    "bytes": 21949554,
     "over_budget": 10,
     "handoff_max": 880,
     "always_loaded_files": 1,
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 539202,
+        "bytes": 539678,
         "over": 4
       },
       "handoff": {
         "files": 829,
-        "bytes": 7131109,
+        "bytes": 7135299,
         "over": 1
       }
     },
@@ -60,11 +60,11 @@
       "citation_drift": 1,
       "house_voice": 1,
       "vault_heavy_path": 120,
-      "checkpoint_overdue": 1
+      "handoff_drops_active_lane": 1
     },
     "vault": {
       "files": 35747,
-      "bytes": 1791110999,
+      "bytes": 1791129237,
       "heavy_bytes": 1197285657,
       "heavy_share": 0.668,
       "ignore_filters": [
@@ -259,13 +259,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 21350,
+        "bytes": 21826,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 1350,
-        "ratio": 1.07
+        "over_by": 1826,
+        "ratio": 1.09
       },
-      "message": "21,350 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "21,826 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -1546,15 +1546,16 @@
       "message": "2,010,481 B single file inside the vault"
     },
     {
-      "rule": "checkpoint_overdue",
+      "rule": "handoff_drops_active_lane",
       "fixable": false,
       "path": "docs/session_880_handoff.md",
       "detail": {
-        "commits_since": 11,
-        "budget": 6,
-        "handoff": "session_880_handoff.md"
+        "lanes": [
+          "map-users-student-contact"
+        ],
+        "days": 7
       },
-      "message": "11 commit(s) have landed since `docs/session_880_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
+      "message": "`docs/session_880_handoff.md` never names 1 lane(s) worked in the last 7 days that still carry a NEXT: map-users-student-contact. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
     }
   ]
 }
