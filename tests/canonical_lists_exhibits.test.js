@@ -75,6 +75,7 @@ function mount(opts) {
       reads.push(decodeURIComponent(u));
       if (opts.hang) return new Promise(function () {});
       if (opts.failRead) return Promise.resolve(jsonRes({ message: "no" }, 500));
+      if (opts.wide && /course_id=like\._CREDENTIAL_REVIEW/.test(decodeURIComponent(u))) return opts.wide === "fails" ? Promise.resolve(jsonRes({ message: "no" }, 500)) : new Promise(function () {});
       return Promise.resolve(jsonRes(/course_id=in\./.test(u) ? (opts.live || [PARTS]) : (opts.holds || [])));
     }
     return Promise.resolve(jsonRes([], 404));
@@ -184,6 +185,14 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   await curate(m);
   await press(card(m, RAW_EMT), "Keep the current title");
   check("(5) ⭐ after a failed read saving stays off, in words, and nothing is written", m.writes.length === 0 && /Saving is off/.test(side(m).textContent));
+  /* COBIx, #5563: every saved combination is read for one filter. That wide read must not decide whether a title can be saved. */
+  for (const wide of ["fails", "never answers"]) {
+    m = mount({ wide: wide });
+    const later = m.w.setTimeout;
+    m.w.setTimeout = function (fn, ms) { return later.call(m.w, fn, ms === 10000 ? 1 : ms); };   /* its 10 seconds pass at once */
+    await curate(m);
+    check("(5) ⭐ when the wide read of combinations " + wide + ", saving stays on", btn(card(m, RAW_EMT), "Use the proposed title").disabled === false && !/Saving (is off|waits)/.test(side(m).textContent), side(m).textContent.slice(0, 200));
+  }
   m = mount({ noReview: true });
   await open(m);
   check("(5) a queue file that does not load is named, and the reference still draws",

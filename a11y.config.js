@@ -1312,6 +1312,21 @@ async function seedCommonsListsRound(page, theme, job) {
   await page.waitForTimeout(400);
 }
 
+// Find and replace across the exhibit titles, with its changes on the screen. No saved title is read, so the change is the file's own.
+async function seedCommonsListsReplace(page, theme) {
+  await page.route("**/rest/v1/kb_curation*", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
+  await seedCommonsListsJob(page, theme, "exhibits/job/replace", false);
+  await page.waitForSelector("#commons-root #ccol-swap-show", { state: "attached", timeout: 60000 });
+  await page.evaluate(() => {
+    const S = window.CPL_SESSION, s = { email: "reviewer@example.org", access_token: "check" }, q = (x) => document.querySelector("#commons-root " + x);
+    S.get = () => s; S.isFresh = () => true;
+    const type = (id, v) => { q(id).value = v; q(id).dispatchEvent(new Event("input", { bubbles: true })); };
+    type("#ccol-swap-find", "Intro to "); type("#ccol-swap-rep", "Introduction to "); q("#ccol-swap-show").click();
+  });
+  await page.waitForSelector("#commons-root .ccol-swap-list li", { state: "attached", timeout: 30000 });
+  await page.waitForTimeout(300);
+}
+
 // Credentials that learning partners teach: the filter on, one credential open with its programs listed.
 async function seedCommonsListsTaught(page, theme) {
   await seedCommonsLists(page, theme);
@@ -4260,6 +4275,22 @@ module.exports = {
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // One exhibit title in its editor, by its own address, with a name typed that is a title already: both titles on the screen before the join.
+  "commons-lists-replace": {
+    file: "index.html",
+    title: "CPL Commons: find and replace in exhibit titles, one change shown",
+    routes: [{ hash: "commons/lists/exhibits/job/replace", name: "lists-replace" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsReplace(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-replace-dark": {
+    file: "index.html",
+    title: "CPL Commons: find and replace in exhibit titles, one change shown, dark theme",
+    routes: [{ hash: "commons/lists/exhibits/job/replace", name: "lists-replace-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsListsReplace(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "commons-lists-title-editor": {
     file: "index.html",
     title: "CPL Commons: correct an exhibit title",

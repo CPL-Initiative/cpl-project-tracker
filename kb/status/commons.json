@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-27T18:56:54Z",
+ "written_at": "2026-12-27T20:46:49Z",
  "rows": [
   {
    "key": "requirements",
@@ -2086,7 +2086,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-27T01:24:07Z",
+    "at": "2026-12-27T10:02:04Z",
     "every_hours": null
    },
    "facts": {
@@ -2297,7 +2297,7 @@
     {
      "n": 140041,
      "of": null,
-     "words": "outcomes read from 80,654 courses at 100 colleges",
+     "words": "outcomes read from 85,759 courses at 104 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2306,7 +2306,7 @@
    ],
    "facts": {
     "outcomes": 140041,
-    "courses": 80654,
+    "courses": 85759,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2326,6 +2326,7 @@
      "college_of_alameda",
      "college_of_marin",
      "college_of_san_mateo",
+     "college_of_the_canyons",
      "college_of_the_desert",
      "college_of_the_redwoods",
      "college_of_the_sequoias",
@@ -2373,12 +2374,14 @@
      "mission",
      "modesto_junior",
      "monterey_peninsula",
+     "moorpark",
      "moreno_valley",
      "mt_san_antonio",
      "mt_san_jacinto",
      "napa_valley",
      "norco",
      "orange_coast",
+     "oxnard",
      "palo_verde",
      "palomar",
      "pasadena_city",
@@ -2403,17 +2406,18 @@
      "sierra",
      "solano_community",
      "southwestern",
+     "ventura",
      "victor_valley",
      "west_los_angeles",
      "west_valley",
      "woodland_community",
      "yuba"
     ],
-    "reads": 189
+    "reads": 195
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-27T14:46:52Z",
+    "at": "2026-12-27T17:08:11Z",
     "every_hours": null
    },
    "sources": [

@@ -931,6 +931,11 @@
     });
   }
   /* `stay`: another name gets past this stop, so the title stays in hand. `to`: the title a join lands on, for the receipt. */
+  /* Whether each row a save wrote for a title still holds what it wrote: rows are { field, now }. */
+  function titleStands(item, rows) {
+    var id = CRED + item.key;
+    return standing([id], EX_ALL).then(function (got) { var live = got[id] || {}; return rows.every(function (r) { return live[r.field] === r.now; }); });
+  }
   function titleCheck(item, ans) {
     var id = CRED + item.key, into = ans.ruling === "name" && titleInto(item, ans.name);
     var mine = ans.ruling === "name" ? [EX.name, EX.join] : ans.ruling === "school" ? [EX.sites, EX.school] : [EX.agency, EX.more];
@@ -940,7 +945,7 @@
       if (stop) return { stop: stop, stay: true };
       var first = got[3].filter(function (x) { return x !== id && x.indexOf(CRED) === 0; })[0];
       if (first) return { stop: "Not saved: " + first.slice(CRED.length) + " is already saved to take that name. To join the two, type " + first.slice(CRED.length) + ".", stay: true };
-      var kept = L.map(function (n) { return { site: n, college: (item.sites.filter(function (x) { return x.site === n; })[0] || {}).college || "" }; });
+      var kept = ans.sites || L.map(function (n) { return { site: n, college: (item.sites.filter(function (x) { return x.site === n; })[0] || {}).college || "" }; });
       /* The first agency and the others are two rows of one answer, so a title with no formal agency clears both. */
       var rows = ans.ruling === "name" ? [[EX.name, end]].concat(into ? [[EX.join, end]] : []) : ans.ruling === "school" ? [[EX.sites, JSON.stringify(kept)], [EX.school, L.join("; ")]]
         : [[EX.agency, L[0] || ""]].concat(rest !== (now[EX.more] || "") ? [[EX.more, rest]] : []);
@@ -956,6 +961,32 @@
     lines: { agency: { label: "Its issuing agency", more: "Another issuing agency (optional)", known: "agency" }, school: { label: "Taught at", more: "Another training site (optional)", known: "school" } },
     note: "A save files this title’s name, its issuing agency or where it is taught.", find: "Find an exhibit title", nameIs: "Its name", reads: "the exhibit titles",
     ask: "Type words from an exhibit title, or from a MAP title under it.", none: function () { return "No exhibit title, and no MAP title under one, holds all of those words."; } };
+
+  /* Find and replace across many exhibit titles (Sam, 2026-11-01: "use find and replace to fix things on the fly"; kept on 2026-12-26). The words
+     change wherever they stand in a value, or only where they are the whole value. Each change is an answer to the title editor's own question,
+     so it passes the same checks and files the same rows. A training site keeps its college when its name changes. */
+  function swapped(v, F) {
+    if (F.whole) return (F.mcase ? v === F.find : v.toLowerCase() === F.find.toLowerCase()) ? F.rep : v;
+    return v.replace(new RegExp(F.find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), F.mcase ? "g" : "gi"), function () { return F.rep; });
+  }
+  function swapItems(titles) {
+    return Promise.all([refFile(), curationRows("select=course_id,field,value&field=in.(" + EX_ALL.join(",") + ")&course_id=like." + encodeURIComponent(CRED + "*") + "&order=course_id.asc,field.asc")]).then(function (got) {
+      var live = {};
+      got[1].forEach(function (x) { (live[x.course_id] = live[x.course_id] || {})[x.field] = x.value; });
+      return titles.filter(function (t) { return got[0].by[t]; }).map(function (t) { return titleItem(got[0].by[t], live[CRED + t], got[0]); });
+    });
+  }
+  function swapRows(items, F) {
+    return !F.find ? [] : items.map(function (x) {
+      var was = (F.col === "name" ? [x.name] : x.lines[F.col]).map(tidy), now = was.map(function (v) { return tidy(swapped(v, F)); });
+      if (now.join("|") === was.join("|")) return null;
+      var ans = F.col === "name" ? { ruling: "name", name: now[0] } : { ruling: F.col, lines: each(now) };
+      if (F.col === "school") ans.sites = x.sites.map(function (s, i) { return { site: now[i], college: s.college }; }).filter(function (s, i, all) { return s.site && all.map(function (o) { return o.site; }).indexOf(s.site) === i; });
+      /* one new name for two sites at two colleges would drop a college, so a person sets that one */
+      var clash = F.col === "school" && x.sites.some(function (s, i) { return x.sites.some(function (o, k) { return k < i && now[k] === now[i] && tidy(o.college) !== tidy(s.college); }); });
+      return { item: x, was: was.join("; "), now: now.filter(Boolean).join("; "), ans: ans, lack: now.some(function (v) { return !v; }) ? "Left out: nothing would stand in its place." : clash ? "Left out: two training sites at two colleges would become one. Set it in the title editor." : titleLacks(x, ans) };
+    }).filter(Boolean);
+  }
 
   var NOSUBJ_LIST = "kb/exhibit_subject_out/worklist.json", SUBJECT_NAMES = "kb/discipline_canonical_subj4.json";
   var JOBS = {
@@ -973,6 +1004,8 @@
     /* Off the Priority List on purpose: it is reached from a course's own row, and it finds any course. */
     course: { list: "courses", name: "Correct a common course", files: [], pick: function () { return { words: "one common course", round: [], items: [], find: courseFound }; } },
     title: { list: "exhibits", name: "Correct an exhibit title", files: [], pick: function () { return { words: "one exhibit title", round: [], items: [], find: titleFound }; } },
+    /* Off the Priority List too: a word beside the Exhibits list opens it. Its box is in commons_canonical_lists.js (swapNode). */
+    replace: { list: "exhibits", name: "Find and replace in exhibit titles", files: [], box: true },
     misfile: { list: "courses", files: [HELD, RULINGS.misfile.file], pick: function (F, D) {
       var open = misfileItems(F[HELD], D);
       return { keys: open.map(function (x) { return x.key; }), words: "the courses with no ruling yet", round: open };
@@ -1086,7 +1119,7 @@
 
   var api = { JOBS: JOBS, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
-    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, titles: { match: titleMatch, item: titleItem }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
+    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, titles: { match: titleMatch, item: titleItem, swap: { items: swapItems, rows: swapRows, stands: titleStands, check: titleCheck, said: titleSaid } }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_JOBS = api;
 })(typeof window !== "undefined" ? window : null);
