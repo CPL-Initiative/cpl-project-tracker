@@ -20,6 +20,14 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 30 (about 17:08Z)
+- **Shown to Sam at 17:01Z, and one question is open: shall the live CPL Pathways pages follow the updated mock?** The mock artifact is updated (version `1798390753-599d`; Credit for Being You and credit from another college added). The private page for the Digital Center is a private artifact, https://claude.ai/artifact/FH6e5VbWMSV8ubbbpFWgkX (version `1798390767-939a`), source in the vault. **The 40 Courses rulings also still wait for his typed answer.**
+- **Cerritos's general education list is checked against the college's own 2026-27 catalog** (runner read 52141797449, branch `claude/cerritos-cgec-read-s880`, small worktree `cgec`; log in `scratchpad/cgec_log.txt`): ENGL C1000 is in area 1A; areas 1A, 1B and 2 to 7 are as the mock has them; areas 8 and 9 do not apply to a major of 32 units or more (Field Ironworkers is 34 to 38). Music in area 3: see the next line.
+- **Merged:** #5601 (record of four loads). **Open:** #5600 (ready, waiting on COBIx), #5602 (record of Imperial Valley 1,074 rows and Madera 889 rows, both live and counted; draft until `test` is green), #5598 (draft, waits on #5600).
+- **Sam's description ruling:** `cpl_memory` row written and logged; Claude memory saved. Its rows in `sam_rulings.md` and the Courses lane go in with the official-text pull request (helper `aea2a614544460e9a`).
+- **#3358:** the line for compacts 13 to 16 is posted. **Left of the checkpoint:** three lines in the vault's shared memory page (links, header standard, descriptions).
+- The header helper was asked to take the resting underline out of the three stylesheets COBIx named.
+
 ## NEWEST STATE, 29 (about 17:04Z, compacted 16 times)
 - **Two things are ready for Sam, both looked at and good:** (1) the CPL Pathways mock with Credit for Being You (picture `scratchpad/walk_mock/20261227_CPL_Pathways_with_Credit_for_Being_You.png`, page `walk_mock/publish/`, only `index.html` changed): update the artifact, send the picture; (2) the private page (`scratchpad/dc_page/`): make a private artifact, send it, file its source in the vault.
 - **On the mock, before the live build:** Cerritos's general education areas 1A and 3 came from web-search summaries; open the college's own list (its site is blocked here; try the web-fetch helper once). Rebuilding needs `build.py`, `have.js`, `norco.json`.
