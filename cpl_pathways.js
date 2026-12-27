@@ -1941,11 +1941,11 @@
   function stackUnits(u, unit) {
     return Array.isArray(u) && u.length ? roepAmt(u[0], u[1], unit) : "";
   }
-  // counts of asks: where the words below would claim too much (N OF M in kb/_build_program_ladders.py).
+  // counts of asks, and listed: where "carries in" would claim too much (N OF M in kb/_build_program_ladders.py).
   function stackChip(e) {
     if (e.asks) return e.counts + " of " + e.asks + " courses count";
-    if (e.kind === "contains") return "Every course carries in";
-    if (e.kind === "mostly") return "Most courses carry in · " + e.shared + " of " + e.of;
+    if (e.kind === "contains") return e.listed ? "Every course is listed" : "Every course carries in";
+    if (e.kind === "mostly") return "Most courses " + (e.listed ? "are listed" : "carry in") + " · " + e.shared + " of " + e.of;
     if (e.kind === "same_field") return "In the same field";
     if (e.kind === "curated") return "Planned";
     return "";
@@ -1956,7 +1956,8 @@
       return "The degree’s course lists have room for " + (e.counts || "none") + " of the " + e.asks + " courses " + cert + " asks for. "
         + (e.asks - e.counts === 1 ? "The other may still count as an elective." : (e.counts ? "The others" : "They") + " may still count as electives.");
     if (e.kind === "contains" || e.kind === "mostly")
-      return e.shared + " of " + cert + "’s " + e.of + " courses are among the degree’s courses at this college.";
+      return e.shared + " of " + cert + "’s " + e.of + " courses are among the degree’s courses at this college."
+        + (e.listed ? " The records on file do not show how many of them count." : "");
     if (e.kind === "same_field")
       return "Both programs carry the program CIP code " + e.cip + " in the state’s program file.";
     if (e.kind === "curated")

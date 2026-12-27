@@ -309,7 +309,7 @@
     "cpl_pathways_ladder.test.js": 32,
     "cpl_pathways_membership_render.test.js": 19,
     "cpl_pathways_program_certs.test.js": 24,
-    "cpl_pathways_program_ladders.test.js": 27,
+    "cpl_pathways_program_ladders.test.js": 30,
     "cpl_pathways_statewide_credentials.test.js": 29,
     "cpl_pathways_together_alternatives.test.js": 7,
     "cpl_pathways_trained_by.test.js": 11,

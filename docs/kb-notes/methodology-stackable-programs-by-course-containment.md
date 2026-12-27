@@ -35,7 +35,8 @@ and elective courses at each college, which makes the question answerable from t
   Corrections A.S. (03239) lists the four courses of its Administration of Justice certificate (38641) and asks for
   6 units from that list, so two of the four count. `kb/_program_course_count.py` reads both records' lists and gives
   *N of M courses count*: M is what the certificate asks a student to take, and N is the most of those courses that
-  fill what the degree's lists ask for.
+  fill what the degree's lists ask for. Where the records do not show how many count, because a page says more than its
+  lists do ("or any HSERV course") or prints more units than they hold, the page says that the courses are listed.
 - **CIP misses stacks across fields.** Colleges file related programs under different program codes: Cerritos files its
   ironworker certificates under Welding (CIP 48.0508) and the Field Ironworkers A.S. under Manufacturing (15.0613). A
   CIP match would never pair them; containment does.
@@ -54,8 +55,9 @@ and elective courses at each college, which makes the question answerable from t
 degree (4,427 pairs) and 4,664 at 80% or more; 27 of 35 active bachelor's link to a harvested associate; 8,295 programs
 carry at least one link.
 
-The page printed *Every course carries in* for every pair wholly inside. The count (2026-12-27) found 460 of 4,854 such
-pairs where the degree has no place for them all, and the title rule took away 22 of 45 same-field links.
+The page printed *Every course carries in* for every pair wholly inside. The count (2026-12-27) found 430 of 4,854 such
+pairs where the degree has no place for them all and 78 where the records do not show how many count, and the title rule
+took away 22 of 45 same-field links.
 
 ## When this applies (and when it doesn't)
 

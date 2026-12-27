@@ -130,11 +130,15 @@ def lst(name, rule, codes, least=None, stated=None, group=None, units=3):
             "stated": {"min": lo, "max": hi}}
 
 
-def count(cert, degree, total=None, notes=()):
-    c = N.plan({"blocks": cert}, B.code_key)
-    d = N.plan({"blocks": degree, "notes": list(notes),
-                "program": {"total_units": {"min": total, "max": total} if total else {}}}, B.code_key)
-    return N.count(c, d)
+def plan(blocks, total=None, notes=(), versions=None, **program):
+    """A record's lists as the count reads them. `total`: the printed units, a number or (least, most)."""
+    lo, hi = total if isinstance(total, tuple) else (total, total)
+    return N.plan({"blocks": blocks, "notes": list(notes), "program": {"total_units": {"min": lo, "max": hi}, **program}},
+                  B.loose, versions=versions)
+
+
+def count(cert, degree, total=None, notes=(), **program):
+    return N.count(plan(cert), plan(degree, total, notes, **program))
 
 
 FOUR = ["AJ 101", "AJ 102", "AJ 104", "AJ 105"]
@@ -206,15 +210,65 @@ mixed["courses"][0]["units"] = 5
 five = lst("6 to 8 units from", "choose_units", ["AJ 101", "AJ 102", "AJ 104"], 6, (6, 8))
 five["courses"][0]["units"] = 5
 check("courses of several sizes fill a range as far as they fit it", count([mixed], [five]) == (2, 3))
-cert = N.plan({"blocks": CERT}, B.code_key)
-check("a count is short of room only where a listed course has no place", N.short_of_room(cert, set(FOUR), 2, 4)
-      and not N.short_of_room(cert, set(FOUR[:2]), 2, 4) and not N.short_of_room(cert, set(FOUR), 4, 4))
-whole, torn = [N.plan({"blocks": CERT, "program": {"total_units": {"min": t, "max": t}}}, B.code_key) for t in (12, 18)]
+check("a course is its letters and digits: AJ 101, AJ-101 and AJ0101 are one",
+      count(CERT, [lst("Core", "all", ["AJ-101", "AJ0102", "AJ104", "AJ 105"])]) == (4, 4))
+
+# A choice that prints no number, beside a core of two courses the certificate does not ask for.
+CORE = lst("Core", "all", OTHERS[:2])
+FREE = lst("Electives", "choose_units", FOUR)
+check("a choice that prints no number takes the units the printed total leaves", count(CERT, [CORE, FREE], 12) == (2, 4)
+      and count(CERT, [CORE, FREE], 15) == (3, 4))
+check("the high end of a printed range leaves units too (Gavilan 33046)", count(CERT, [CORE, FREE], (6, 12)) == (2, 4))
+check("two such choices share what the total leaves",
+      count(CERT, [CORE, lst("Law", "choose_units", FOUR[:2]), lst("History", "choose_units", FOUR[2:])], 12) == (2, 4))
+check("where the total is reached without it, it takes the most it prints, or nothing", count(CERT, [CORE, FREE], 6) == (0, 4)
+      and count(CERT, [CORE, dict(FREE, stated={"min": None, "max": 6})], 6) == (2, 4))
+check("and its courses may then stand in for a choice beside it",
+      count(CERT, [CORE, lst("Choose one", "choose_courses", OTHERS[2:], 1), FREE], 9) == (1, 4))
+check("it takes its own courses, or every list's where a note says so", [
+    count(CERT, [lst("3 units of law", "choose_units", FOUR[:3], 3), lst("History", "choose_units", FOUR[3:] + OTHERS)], 9, notes)
+    for notes in ((), ["The remaining units may come from any of the lists."])] == [(2, 4), (3, 4)])
+check("a least of none asks for no number", N.count(plan([lst("Core", "all", FOUR[:2]), lst("Extras", "choose_courses", FOUR[2:], 0)], 6),
+                                                    plan([lst("Core", "all", FOUR)])) == (2, 2))
+check("a degree that prints no total for its major has what its 60 units leave after general education and electives", [
+    count(CERT, [lst("Law", "choose_units", FOUR, 3), lst("History", "choose_units", OTHERS, 3)],
+          degree_total={"min": 60, "max": 60}, ge_units={"min": 24, "max": 24}, open_elective_units=free) for free in (30, 24)]
+      == [(1, 4), (3, 4)])
+
+cert = plan(CERT)
+listed = {B.loose(k) for k in FOUR}
+
+
+def short(degree, notes=(), codes=listed, of=cert, n=2, total=None):
+    return N.short_of_room(of, plan(degree, total, notes), codes, n, 4)
+
+
+SIX = [lst("6 units from", "choose_units", FOUR, 6)]
+check("a count is short of room only where a listed course has no place", short(SIX)
+      and not short(SIX, codes=set(sorted(listed)[:2])) and not short(SIX, n=4))
+check("no shortfall is stated where a list takes courses it does not name", not any(short(*x) for x in (
+    (SIX, ["The list ends with 'or any AJ course'."]), (SIX, ["Students may substitute two of the courses."]),
+    (SIX, ["The list ends with 'any 200 series law course'."]),
+    (SIX + [lst("3 more units from any section above", "choose_units", [], 3)],),
+    ([SIX[0], dict(FREE, name="Courses (heading cut off at the page break)", courses=[])],)))
+      and short([dict(SIX[0], name="6 units (heading cut off at the page break)")])
+      and short(SIX, ["Any AJ courses taken elsewhere may be substituted with the approval of the chair."]) is False
+      and short(SIX, ["Courses may be substituted with the approval of the chair."])
+      and short(SIX, ["Any of the courses may be taken first; any two courses fill it."]))
+check("nor where the page says that two of the certificate's courses count as one", not short(SIX, ["AJ 101 and AJ 102 together are one choice."])
+      and not short([lst("6 units from", "choose_units", ["AJ 101/AJ 101L"] + FOUR[2:], 6)], of=plan([lst("Required", "all", ["AJ 101", "AJ 101L"] + FOUR[2:])]))
+      and short(SIX, ["AJ 110 and AJ 111 together are one choice."]))
+check("nor where the page is cut and prints no total", not short(SIX, ["The text begins mid-section on page 141."])
+      and short(SIX, ["The text begins mid-section on page 141."], total=6))
+over = plan([lst("Core", "all", FOUR), lst("Electives", "choose_units", OTHERS, 3)], 12)
+check("nor where the certificate's own lists ask for a course more than its total, or may ask for none", not short(SIX, of=over)
+      and not short(SIX, of=plan([lst("Core", "all", FOUR[:3]), lst("Mathematics", "all", FOUR[3:], stated=(0, 3))])))
+whole, torn = [plan(CERT, t) for t in (12, 18)]
 check("a certificate that prints 18 units and lists 12 proves no count",
       N.proven(whole, whole, 2, 4) and not N.proven(torn, whole, 2, 4) and not N.proven(torn, whole, 4, 4))
 check("a degree that prints 18 units and lists 12 proves no course left out, and still proves that every course counts",
       not N.proven(whole, torn, 2, 4) and N.proven(whole, torn, 4, 4))
-lost_row = N.plan({"blocks": [lst("Required", "all", FOUR, stated=(15, 15))], "program": {"total_units": {"min": 15, "max": 15}}}, B.code_key)
+lost_row = plan([lst("Required", "all", FOUR, stated=(15, 15))], 15)
 check("nor does a record whose own list is cut short, on either side",
       not N.proven(lost_row, whole, 4, 4) and not N.proven(whole, lost_row, 3, 4) and N.proven(whole, lost_row, 4, 4))
 # Option 1 prints 9 units and names one course of 3; Option 2 names all three.
@@ -222,15 +276,19 @@ OPTIONS = [lst("Core", "all", FOUR[:1]), lst("Option 1", "all", FOUR[1:2], state
            lst("Option 2", "all", FOUR[1:], stated=(9, 9), group="Options")]
 check("a certificate's option that is cut short is not read while another is whole, and the count is proven",
       count(OPTIONS, [lst("Choose two", "choose_courses", FOUR, 2)]) == (2, 4)
-      and N.proven(N.plan({"blocks": OPTIONS}, B.code_key), whole, 2, 4))
+      and N.proven(plan(OPTIONS), whole, 2, 4))
 check("where every option is cut short, the count reads them and proves nothing",
       count(OPTIONS[:2], [lst("Choose two", "choose_courses", FOUR, 2)]) == (2, 2)
-      and not N.proven(N.plan({"blocks": OPTIONS[:2]}, B.code_key), whole, 2, 2))
+      and not N.proven(plan(OPTIONS[:2]), whole, 2, 2))
 check("a degree with one option cut short proves no course left out",
-      not N.proven(whole, N.plan({"blocks": OPTIONS}, B.code_key), 3, 4))
-hours = N.plan({"blocks": [lst("Core", "all", ["AJN 1", "AJN 2", "AJN 3"])]}, B.code_key,
-               versions={"AJN 1": {"AJ 101"}, "AJN 2": {"AJ 102"}})
-check("a noncredit course counts as its credit version", N.count(hours, N.plan({"blocks": CERT}, B.code_key)) == (2, 3))
+      not N.proven(whole, plan(OPTIONS), 3, 4))
+law = lambda level, blocks, *notes: dict(prog("Law", "", level, FOUR), record={"blocks": blocks, "notes": list(notes)})
+LINKS = B.Counts({"1": law("certificate", CERT), "2": law("associate", SIX), "3": law("associate", CERT),
+                  "4": law("associate", SIX, "The list ends with 'or any AJ course'.")})
+check("a link prints N of M, or says nothing where every course counts, or says listed where the records do not show how many do",
+      [LINKS.short("1", d) for d in "234"] == [{"counts": 2, "asks": 4}, {}, {"listed": True}])
+hours = plan([lst("Core", "all", ["AJN 1", "AJN 2", "AJN 3"])], versions={"AJN1": {"AJ101"}, "AJN2": {"AJ102"}})
+check("a noncredit course counts as its credit version", N.count(hours, cert) == (2, 3))
 
 # ---- the leading word ----
 check("the leading word agrees past an ending, and in either title",
@@ -307,7 +365,8 @@ check("search.json lists each program once, in its pathway or alone",
 
 # ---- the live build ----
 records = B.read_records(ROOT)
-real, real_index, _ = B.build(ROOT, records=records)
+STATE = B.read_state_units(ROOT, records)
+real, real_index, _ = B.build(ROOT, records=records, state=STATE)
 cer = real["cerritos"]["programs"]
 check("live: Cerritos 42158 comes from 36002 and 36003, every course",
       sorted((e["control_number"], e["kind"], e["shared"], e["of"], e.get("asks")) for e in cer["42158"]["comes_from"])
@@ -319,14 +378,23 @@ def pair(slug, a, b, side="leads_to"):
     return next((e for e in real[slug]["programs"].get(a, {}).get(side, []) if e["control_number"] == b), None)
 
 
-COUNTS = {s: B.Counts(c["programs"]) for s, c in records.items()}
+def pathways(slug, control):
+    """The pathways a program stands in: each as {control number: stop}."""
+    ways = ({e["control_number"]: e for e in w["stops"]} for w in real[slug]["pathways"])
+    return [w for w in ways if control in w]
 
 
-def halved(slug, a, b):
-    """Whether the two records prove that no more than half of the certificate's courses count in the degree."""
-    c = COUNTS[slug]
-    n, m = c.of(a, b)
-    return 2 * n <= m and N.proven(c.plan(a), c.plan(b), n, m)
+COUNTS = {s: B.Counts(c["programs"], None, STATE.get(s)) for s, c in records.items()}
+
+
+def carries_in(kind):
+    """The certificate's links that say its courses carry in: (N, M, whether the two records prove them)."""
+    for s, d in real.items():
+        for a, v in d["programs"].items():
+            for e in v["leads_to"]:
+                if e["kind"] == kind and "asks" not in e and "listed" not in e:
+                    b, c = e["control_number"], COUNTS[s]
+                    yield c.of(a, b) + (N.proven(c.plan(a), c.plan(b), *c.of(a, b)),)
 
 
 # Rio Hondo's certificate asks for AJ 101, 102, 104 and 105. Corrections takes "6 units selected from" its list;
@@ -354,15 +422,28 @@ check("live: a list that is whole gives no room: Monterey 2 of 3, Foothill 4 of 
 # Ohlone's certificate has three specializations. Its film option prints 15 units and names two of its five courses.
 check("live: Ohlone 44383 counts 6 of its 9 courses in Virtual Production, by an option whose courses are all on file",
       [(pair("ohlone", "44383", "44254") or {}).get(k) for k in ("counts", "asks")] == [6, 9])
-check("live: no card says most where half or fewer count and the records prove it", not [
-    (s, a, e["control_number"]) for s, d in real.items() for a, v in d["programs"].items() for e in v["leads_to"]
-    if e["kind"] == "mostly" and "asks" not in e and halved(s, a, e["control_number"])])
-
-
-def pathways(slug, control):
-    """The pathways a program stands in: each as {control number: stop}."""
-    ways = ({e["control_number"]: e for e in w["stops"]} for w in real[slug]["pathways"])
-    return [w for w in ways if control in w]
+# Cabrillo 10017 prints no total for its major: 60 units less 24 of general education and 18 of electives leave 18, over
+# three lists of 3. Grossmont 19820 asks for 18 units, a course of them in business and one in economics. Orange Coast
+# 08628 has 6 units required and 12 elective, and prints no units beside a course; the state's table does. Merced 41427
+# takes up to 3 units from a list of electives. Antelope Valley files ELTE 105 on the certificate and ELTE105 on the
+# degree, and today's links compare the codes as filed.
+SAYS = {k: [(e or {}).get(x) for x in ("counts", "asks")] for k, e in (
+    ("Cabrillo 46388", next((w["46388"] for w in pathways("cabrillo", "46388") if w["46388"]["into"] == "10017"), None)),
+    ("Grossmont 21359", pair("grossmont", "21359", "19820")), ("Orange Coast 19473", pair("orange_coast", "19473", "08628")),
+    ("Merced 41427", pair("merced", "41427", "41472")),
+    ("Antelope Valley 19460", next((w["19460"] for w in pathways("antelope_valley", "19460") if w["19460"]["into"] == "02149"), None)))}
+check("live: units no list prints a number for are room, and only as many as the page leaves",
+      SAYS == {"Cabrillo 46388": [6, 6], "Grossmont 21359": [6, 9], "Orange Coast 19473": [6, 9], "Merced 41427": [3, 4],
+               "Antelope Valley 19460": [7, 7]})
+# Cerritos's English degree also takes "any language course other than English"; Cuyamaca's counts BOT-123, 124 and 125 as
+# one selection; San Francisco's takes SPAN 2 "or both" SPAN 2A and 2B; Santiago Canyon's record "begins mid-section".
+QUIET = [pair(*x) or {} for x in (("cerritos", "43127", "31114"), ("cuyamaca", "07748", "05051"),
+                                  ("city_of_san_francisco", "38907", "16993"), ("santiago_canyon", "19625", "11908"))]
+check("live: where a page says more than its lists do, the link says listed and gives no number",
+      [(e.get("listed"), "asks" in e) for e in QUIET] == [(True, False)] * 4)
+every, most = list(carries_in("contains")), list(carries_in("mostly"))
+check("live: a card says every course carries in only where the records show that every one counts", every and all(p and n == m for n, m, p in every))
+check("live: and most courses only where they show that more than half do", most and all(p and 2 * n > m for n, m, p in most))
 
 
 FALSE = [("foothill", "09287", "44221", "Foothill Sports Medicine to Respiratory Care"),
@@ -397,7 +478,7 @@ certs = [(w, e) for _, w, e in stops if e["level"] == "certificate"]
 check("live: every certificate stop says which degree it leads into, and all but a few their N of M",
       all(e.get("into") in {x["control_number"] for x in w["stops"]} and ("counts" in e) == ("asks" in e)
           and 0 <= e.get("counts", 0) <= e.get("asks", 0) for w, e in certs)
-      and sum(1 for _, e in certs if "asks" not in e) * 50 < len(certs))
+      and sum(1 for _, e in certs if "asks" not in e) * 30 < len(certs))
 # Pierce's 20-unit certificate is the tail of a list whose first page is not in the record; the degree Sacramento City's
 # certificate leads into opens "partial; table begins before page 275"; the degree Imperial Valley's electricians lead
 # into prints 32 units over the 28 its courses carry, and the lost row is likely ELTT 104.

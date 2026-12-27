@@ -32,14 +32,19 @@ THE LINKS a record's page draws, each within one college.
               (docs/kb-notes/methodology-top-is-a-last-in-line-signal.md).
   curated     A hand-built ladder that no file holds yet (CURATED below, each with its source).
 A link is written both ways: a certificate's leads_to names the degree, the degree's comes_from names the certificate.
+The links compare codes as the records file them. The counts and the pathways compare letters and digits (loose), since
+a college prints one course as AG 259A and as AG259A.
 
 N OF M COURSES COUNT (2026-12-27). A degree can list every course of a certificate and take only some of them: Rio
 Hondo's Corrections A.S. (03239) lists the four courses of certificate 38641 and asks for 6 units of them, two
-courses. kb/_program_course_count.py reads both records' lists and counts. Where the degree's lists have no place for
+courses. kb/_program_course_count.py reads both records' lists and counts, with the state's Fall 2025 course table
+(STATE_COURSES) for the units of a course no record of the college prints. Where the degree's lists have no place for
 a course they name, or no more than half the courses count, the link carries counts and asks (counts of the asks
 courses the certificate asks for count), and the page prints them in place of "Every course carries in" and "Most
 courses carry in". A certificate can name 16 courses, 13 of them in the degree, and ask for four of which one counts
-(De Anza's Hindi certificate 45187 in the Mandarin degree 45128).
+(De Anza's Hindi certificate 45187 in the Mandarin degree 45128). Where the records do not show how many count, the
+link carries listed, and the page says that the courses are listed (Cerritos 43127 in the English degree 31114, which
+also takes "any language course other than English").
 
 THE LEADING WORD. Two titles agree when the first telling word of one is a word of the other. COMMON_WORDS
 (technology, technician, management and the like) tell nothing. Without it the page led Foothill's Sports Medicine to
@@ -67,11 +72,12 @@ normalize(); an export college that maps to no record college takes no link, and
 
 Each file: {"college", "slug", "programs": {control_number: {"leads_to": [...], "comes_from": [...]}}, "pathways":
 [{"id", "title", "stops": [...]}]}: only programs with a link, only pathways something joins. A link: control_number
-(null for a curated target with none), title, award, kind, and where they apply shared, of, counts, asks, cip, units
-([min, max] from the record), pathway (a CPL Pathways pathway id: the curated ladder's, or the baccalaureate
-directory's card), record (true when a catalog record for it is listed), note. A stop: level, control_number, title,
-award, units (with measure "hours" where the record counts hours), and where they apply into, counts, asks, also,
-kind, cip, status (a bachelor's the export does not call Active), carries, pathway, record, note.
+(null for a curated target with none), title, award, kind, and where they apply shared, of, counts, asks, listed (true
+where the records show no count), cip, units ([min, max] from the record), pathway (a CPL Pathways pathway id: the
+curated ladder's, or the baccalaureate directory's card), record (true when a catalog record for it is on file), note.
+A stop: level, control_number, title, award, units (with measure "hours" where the record counts hours), and where they
+apply into, counts, asks, also, kind, cip, status (a bachelor's the export does not call Active), carries, pathway,
+record, note.
 index.json maps each college's name to its slug. search.json lists every program once, in its pathway or alone, with the
 careers its record names (search_doc() gives the rows). No clock is read, so the same inputs write the same bytes.
 
@@ -91,6 +97,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import _program_course_count as C  # noqa: E402  (N of M: the courses of a certificate that count in a degree)
+from assist._build_cb05_transfer_status import CB_COLLEGE_ALIASES, norm_college  # noqa: E402  (the state's names)
 from _program_requirements_score import places_none  # noqa: E402  (the skip rule _build_roep_display.py applies)
 from _program_requirements_college import file_code  # noqa: E402  (the one rewrite of a stored code)
 from _seed_college_short_names import normalize  # noqa: E402  (the one college-name fold)
@@ -102,6 +109,7 @@ SHORT_NAMES = os.path.join("kb", "college_short_names.json")
 BACC = "cpl_baccalaureates_data.js"
 PILOT_DISPLAY = "cpl_pathways_roep_data.js"
 MIRROR_PAIRS = os.path.join("kb", "noncredit_mirror_pairs.json")
+STATE_COURSES = os.path.join("kb", "reference", "cb_course_basic_fall2025.csv")
 OUT_DIR = os.path.join("kb", "status", "program_ladders")
 MIN_CODES = 3
 MOSTLY = 0.8
@@ -121,7 +129,8 @@ CURATED = [
 # The export's spellings the short-name file and normalize() do not fold (measured 2026-11-27: "L.A." is spelled
 # out below, and these two read in another order or form).
 EXPORT_SPELLING = {"L.A. TRADE-TECH": "Los Angeles Trade Technical", "SAN FRANCISCO CITY": "City of San Francisco",
-                   "EAST L.A.": "East Los Angeles", "WEST L.A.": "West Los Angeles"}
+                   "EAST L.A.": "East Los Angeles", "WEST L.A.": "West Los Angeles",
+                   "MIRA COSTA COLLEGE": "MiraCosta College"}                              # the state's course table
 
 KIND_ORDER = {"curated": 0, "contains": 1, "mostly": 2, "same_field": 3}
 
@@ -163,6 +172,13 @@ def same_title(title):
 @functools.lru_cache(maxsize=None)
 def code_key(code):
     return re.sub(r"\s+", " ", str(file_code(code) or "").strip().upper())
+
+
+@functools.lru_cache(maxsize=None)
+def loose(code):
+    """A code as letters and digits with no leading zeros. One course is filed as ELTE 105 and ELTE105, BUS-101 and
+    BUS 101, HORT 54C and HORT054C, within a college and in the state's table."""
+    return re.sub(r"(?<!\d)0+(?=\d)", "", re.sub(r"[^A-Z0-9]", "", code_key(code)))
 
 
 def course_set(record):
@@ -317,18 +333,40 @@ def read_versions(root, slug_of):
     return out
 
 
-class Counts:
-    """N of M between the programs of one college, each record's lists read once."""
+def read_state_units(root, records):
+    """{slug: {course as letters and digits: (least, most units)}} from the state's Fall 2025 course table."""
+    path = os.path.join(root, STATE_COURSES)
+    if not os.path.exists(path):
+        return {}
+    table = {}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            units = [float(r[k]) for k in ("CB_UNITS_MINIMUM", "CB_UNITS_MAXIMUM") if re.fullmatch(r"[\d.]+", r[k].strip())]
+            if units and max(units) > 0:
+                name = norm_college(r["College_name_long"])
+                mine, key = table.setdefault(CB_COLLEGE_ALIASES.get(name, name), {}), loose(r["CB_COURSE_ID"])
+                units += mine.get(key, ())
+                mine[key] = (min(u for u in units if u > 0), max(units))
+    slug_of = {c["college"]: s for s, c in records.items()}
+    named = export_college_map(root, sorted(table), list(slug_of))
+    return {slug_of[college]: table[name] for name, college in named.items() if college}
 
-    def __init__(self, progs, versions=None):
-        self.progs, self.versions, self.plans, self.done = progs, versions or {}, {}, {}
-        self.units = C.college_units([p["record"] for p in progs.values() if p.get("record")], code_key)
+
+class Counts:
+    """N of M between the programs of one college, each record's lists read once. `keys`: each program's courses as
+    letters and digits, the way the counts and the pathways compare them."""
+
+    def __init__(self, progs, versions=None, state=None):
+        self.progs, self.state, self.plans, self.done = progs, state, {}, {}
+        self.keys = {ctl: {loose(k) for k in p["codes"]} for ctl, p in progs.items()}
+        self.versions = {loose(k): {loose(v) for v in vs} for k, vs in (versions or {}).items()}
+        self.units = C.college_units([p["record"] for p in progs.values() if p.get("record")], loose)
 
     def plan(self, ctl, versions=None):
         if ctl not in self.plans:
             p = self.progs[ctl]
-            self.plans[ctl] = (C.plan(p["record"], code_key, self.units, versions) if p.get("record")
-                               else C.as_listed(p["codes"]))
+            self.plans[ctl] = (C.plan(p["record"], loose, self.units, versions, self.state) if p.get("record")
+                               else C.as_listed(self.keys[ctl]))
         return self.plans[ctl]
 
     def of(self, ctl, degree):
@@ -339,13 +377,14 @@ class Counts:
         return self.done[(ctl, degree)]
 
     def short(self, ctl, degree):
-        """{"counts": N, "asks": M} where the page's words would claim too much: the degree's lists have no place for
-        a course they name, or no more than half the courses count; else {}."""
+        """What a link adds where "carries in" would claim too much. counts and asks: the degree's lists have no place
+        for a course they name, or no more than half the courses count. listed: the records do not show how many do."""
         n, m = self.of(ctl, degree)
-        if n < m and (C.short_of_room(self.plan(ctl), self.progs[degree]["codes"], n, m)
-                      or (2 * n <= m and C.proven(self.plan(ctl), self.plan(degree), n, m))):
+        proven = C.proven(self.plan(ctl), self.plan(degree), n, m)
+        if n < m and (C.short_of_room(self.plan(ctl), self.plan(degree), self.keys[degree], n, m)
+                      or (2 * n <= m and proven)):
             return {"counts": n, "asks": m}
-        return {}
+        return {} if proven else {"listed": True}
 
     def said(self, ctl, degree):
         """N of M as a pathway's stop carries it; {} where the records do not prove one."""
@@ -353,29 +392,25 @@ class Counts:
         return {"counts": n, "asks": m} if m and C.proven(self.plan(ctl), self.plan(degree), n, m) else {}
 
 
-def closest(ctl, progs, degrees, field, counts, versions):
+def closest(ctl, progs, degrees, field, counts):
     """The degrees a certificate or a noncredit program fits by the pathway rule, the closest first."""
     p = progs[ctl]
-    codes = p["codes"]
-    if p["level"] == "noncredit":
-        codes = [versions.get(k, set()) for k in codes]
-    else:
-        codes = [{k} for k in codes]
+    codes = [counts.versions.get(k, set()) if p["level"] == "noncredit" else {k} for k in counts.keys[ctl]]
     if len(codes) < (2 if p["level"] == "noncredit" else MIN_CODES):
         return []
     fits = []
     for d in degrees:
-        q = progs[d]
-        inside = sum(1 for k in codes if k & q["codes"])
+        q, theirs = progs[d], counts.keys[d]
+        inside = sum(1 for k in codes if k & theirs)
         if inside < MOSTLY * len(codes):
             continue
         same = same_title(p["title"]) == same_title(q["title"])
         word = same or bool(set(title_words(p["title"])) & set(title_words(q["title"])))
         cip = bool(field.get(ctl)) and field.get(ctl) == field.get(d)
-        share = len(codes) / len(q["codes"])
+        share = len(codes) / len(theirs)
         if word or cip or (inside == len(codes) and share >= THIRD):
             n, m = counts.of(ctl, d)
-            fits.append(((same, n / m if m else 0, word and cip, word, min(share, 1), -len(q["codes"])), d))
+            fits.append(((same, n / m if m else 0, word and cip, word, min(share, 1), -len(theirs)), d))
     fits.sort(key=lambda f: f[0], reverse=True)              # a tie keeps the lower control number first
     return [d for _, d in fits]
 
@@ -390,7 +425,7 @@ def stop(ctl, p, **extra):
     return e
 
 
-def pathways(progs, field, counts, versions, bachelors, by_hand):
+def pathways(progs, field, counts, bachelors, by_hand):
     """One college's pathways. `bachelors`: {control: (program, extra keys)}; `by_hand`: {associate: [bachelor stop]}."""
     degrees = sorted(k for k, p in progs.items() if p["level"] == "associate")
     group, of = {}, {}
@@ -404,7 +439,7 @@ def pathways(progs, field, counts, versions, bachelors, by_hand):
         p = progs[ctl]
         if p["level"] not in ("certificate", "noncredit"):
             continue
-        fits = closest(ctl, progs, degrees, field, counts, versions)
+        fits = closest(ctl, progs, degrees, field, counts)
         if fits:
             also = [dict({"control_number": d, "title": progs[d]["title"]}, **counts.said(ctl, d)) for d in fits[1:]]
             joined[of[fits[0]]][p["level"]].append(stop(ctl, p, into=fits[0], **counts.said(ctl, fits[0]), also=also))
@@ -455,18 +490,19 @@ def order(items):
                                         -(e.get("shared") or 0), e["title"].lower(), str(e.get("control_number") or "")))
 
 
-def build(root=ROOT, records=None, export=None, bacc_ids=None, versions=None):
+def build(root=ROOT, records=None, export=None, bacc_ids=None, versions=None, state=None):
     records = read_records(root) if records is None else records
     export = read_export(root) if export is None else export
     bacc_ids = read_bacc_ids(root) if bacc_ids is None else bacc_ids
     if versions is None:
         versions = read_versions(root, {normalize(c["college"]): s for s, c in records.items()})
+    state = read_state_units(root, records) if state is None else state
     stats = {"certificates": 0, "contained": 0, "contains_pairs": 0, "mostly_pairs": 0, "mostly_certs": 0,
-             "contains_short": 0, "mostly_short": 0, "bachelors_active": 0, "bachelors_mapped": 0,
+             "contains_short": 0, "mostly_short": 0, "listed_pairs": 0, "bachelors_active": 0, "bachelors_mapped": 0,
              "bachelors_linked": 0, "same_field_pairs": 0, "same_cip_only": 0, "curated": 0, "export_colleges": 0,
              "export_colleges_mapped": 0}
     ladders = {slug: {} for slug in records}
-    counts = {slug: Counts(c["programs"], versions.get(slug)) for slug, c in records.items()}
+    counts = {slug: Counts(c["programs"], versions.get(slug), state.get(slug)) for slug, c in records.items()}
 
     for slug, c in records.items():
         progs = c["programs"]
@@ -487,6 +523,7 @@ def build(root=ROOT, records=None, export=None, bacc_ids=None, versions=None):
                 pair = dict(counts[slug].short(ck, dk), shared=shared, of=of, record=True)
                 stats[kind + "_pairs"] += 1
                 stats[kind + "_short"] += "counts" in pair
+                stats["listed_pairs"] += "listed" in pair
                 link(ladders[slug], ck, dict(entry(ck, cp, kind, **pair), _level="certificate"),
                      dk, dict(entry(dk, dp, kind, **pair), _level=dp["level"]))
             stats["contained"] += inside
@@ -564,8 +601,8 @@ def build(root=ROOT, records=None, export=None, bacc_ids=None, versions=None):
         for ctl in sorted(ladders[slug]):
             v = ladders[slug][ctl]
             progs[ctl] = {"leads_to": order(v["leads_to"]), "comes_from": order(v["comes_from"])}
-        ways = pathways(records[slug]["programs"], field.get(slug, {}), counts[slug], versions.get(slug, {}),
-                        bachelors[slug], by_hand.get(slug, {}))
+        ways = pathways(records[slug]["programs"], field.get(slug, {}), counts[slug], bachelors[slug],
+                        by_hand.get(slug, {}))
         if progs or ways:
             docs[slug] = {"college": records[slug]["college"], "slug": slug, "programs": progs, "pathways": ways}
     ways = [w for d in docs.values() for w in d["pathways"]]
@@ -665,7 +702,7 @@ def main(argv):
     print("  certificates %(certificates)d; wholly inside a degree %(contained)d (%(contains_pairs)d pairs); "
           "inside at 80%% or more %(mostly_certs)d (%(mostly_pairs)d pairs short of all)" % stats)
     print("  pairs whose degree has no place for a course it lists: %(contains_short)d of the pairs wholly inside, "
-          "%(mostly_short)d of the others" % stats)
+          "%(mostly_short)d of the others; %(listed_pairs)d where the records do not show how many count" % stats)
     print("  export colleges %(export_colleges_mapped)d of %(export_colleges)d mapped; active bachelor's "
           "%(bachelors_active)d, %(bachelors_mapped)d at a mapped college, %(bachelors_linked)d linked "
           "(%(same_field_pairs)d associate pairs; %(same_cip_only)d left out, a CIP and no title word); "

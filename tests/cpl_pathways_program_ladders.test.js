@@ -19,7 +19,9 @@
 //       "Every course carries in", from both sides, and Why says what becomes of the others (2026-12-27: Rio Hondo
 //       38641 in Corrections 03239, "Plus 6 units selected from the following courses");
 //   (h) a bachelor's reads "In the same field", and a shared CIP alone draws none (Foothill's Sports Medicine never
-//       leads to Respiratory Care).
+//       leads to Respiratory Care);
+//   (i) where the records do not show how many courses count, the card says the courses are listed, never that they
+//       carry in (Cerritos's English degree also takes "any language course other than English").
 //
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_program_ladders.test.js`).
 const fs = require("fs");
@@ -153,6 +155,17 @@ function cards(root) {
   const breath = await show("Foothill College", "44221", "Respiratory Care", "Baccalaureate of Science (B.S.) Degree.");
   check("(h) Foothill's Sports Medicine and Respiratory Care never name each other",
     !sport.some((x) => /Respiratory/.test(x.title)) && !breath.some((x) => /Sports/.test(x.title)), [sport.map((x) => x.title), breath.map((x) => x.title)]);
+
+  // (i) the records name every course, and do not show how many count
+  const span = await show("Cerritos College", "43127", "Spanish for Non-Heritage Students", CERT);
+  const engl = span.find((x) => x.href && x.href.endsWith("/record/31114"));
+  check("(i) Cerritos 43127 reads Every course is listed in the English degree", !!engl && engl.kind === "Every course is listed", engl && engl.kind);
+  check("(i) and Why says the records do not show how many count", !!engl && /4 of this certificate’s 4 courses are among the degree’s courses at this college\. The records on file do not show how many of them count\.$/.test(press(engl)),
+    engl && engl.li.querySelector(".sw").textContent);
+  const sf = await show("City College of San Francisco", "38907", "Spanish", CERT);
+  const sfaa = sf.find((x) => x.href && x.href.endsWith("/record/16993"));
+  check("(i) and a certificate with most of its courses in the degree reads Most courses are listed, with the count", !!sfaa
+    && sfaa.kind === "Most courses are listed · 20 of 21", sfaa && sfaa.kind);
 
   // (e) a missing file, and no fetch
   for (const [label, opts] of [["a missing file", { missing: true }], ["no fetch", { noFetch: true }]]) {
