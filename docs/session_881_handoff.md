@@ -24,6 +24,14 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 97 (written Dec 27, 21:35Z, after the twenty-seventh compact)
+
+- **Merged at 21:31Z:** #5619 (links), #5618 (exhibit names), #5617 (second checkpoint), #5616 (receipts), #5614 (the M-ID life slide). COBIx left no blocker on any. Sam has been told they merged and that the two Rio Hondo facts were wrong.
+- **Site rebuild for `a5e32aaf9` pending at 21:32Z.** A background check compares the live `commons_deck.js` (words *the paper behind a C-IDx*) and #5619's files with `main`. **Then look at the slide in a browser and tell Sam it is live (promised).**
+- **Open:** #5622 (two untrue lines, in tests) · #5621 (program outcomes, draft; `$S/plo` holds one commit not pushed, waiting for its first run to end).
+- **Helpers running:** Sierra's header (`a74865bd88e02bcd2`), CPL Pathways front page (`a9c67c18017ff2929`).
+- **Next in the queue once those are moving:** the old Exhibits list and its side panel leave the tab (ruling 16; `docs/reference/commons_views_retirement_plan.md`, item 12, part 4); the Courses rulings' fold and refresh (own small pull request); the next program outcome colleges.
+
 ## NEWEST STATE, 96 (written Dec 27, 21:33Z)
 
 - **[#5622](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5622) is open:** the two untrue lines on CPL Pathways (head `c7ef5889b`, ready). Picture sent to Sam. **The correction of the Rio Hondo example and of the count (979 of 7,209, not 345 of 4,194) goes in this turn's reply.**
