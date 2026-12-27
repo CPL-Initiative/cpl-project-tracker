@@ -29,6 +29,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## SAM, typed Dec 27 at 22:12Z (2:12 PM PT), whole message: *"Yes, Sierra's page too"*
+
+Answers: *Did your yes also cover the blue header on Sierra's page?* (asked with the picture of the built page). So #5623 goes live: Sierra's own page opens on the public blue header, her greeting and question box on the blue, the ridgeline in white, a gold *Ask*. This replaces Sam's October 24 and 27 rulings that kept her page white. To record: a row in `sam_rulings.md` and a line in `lanes/sierra-page-redesign.md` (after #5624 merges, since it adds a row at the same place), a `cpl_memory` row, and the vault's shared-memory page if a line there says otherwise.
+
 ## NEWEST STATE, 110 (Dec 27, 22:05Z by the clock)
 
 - **#5621 merged 22:00Z. #5626 applies round 1** (688 records at De Anza, Rio Hondo and Santiago Canyon; marker only; head `e4b4a7d7b0a67d4e225593ef91d6ff64d5198f45`; worktree `plo`, branch `claude/apply-plo-round-1-s880`). When its `test` is green post *Ready for COBIx review on* that sha. Live before it (22:05Z): records with no outcome are De Anza 225, Rio Hondo 295, Santiago Canyon 253, San Diego College of Continuing Education 100; none carries `plo_handover`. After the merge: read back (De Anza 0, Rio Hondo 83, Santiago Canyon 2; 688 handed), then round 2 (100 rows) in its own pull request, then `LIVE_RESULT` in `kb/_program_outcomes_add.py`.
