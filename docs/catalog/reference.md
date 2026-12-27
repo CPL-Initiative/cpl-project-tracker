@@ -79,7 +79,7 @@ Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build
 | [Data sources: the register of datasets that could fill a Commons gap](../reference/data_sources.md) | — | `data_sources.md` | 2026-11-04 | 2026-12-27 |
 | [Data-write rollback — undoing a bulk write to a shared Supabase table](../reference/data_write_rollback.md) | — | `data_write_rollback.md` | 2026-08-30 |  |
 | [Dependency map — dataset to consuming tabs, scripts, workflows and surfaces](../reference/dependency_map.md) | — | `dependency_map.md` | 2026-08-30 |  |
-| [Design principles — every COBI screen (v3)](../reference/design-principles.md) | — | `design-principles.md` | 2026-11-11 | 2026-11-14 |
+| [Design principles — every COBI screen (v3)](../reference/design-principles.md) | — | `design-principles.md` | 2026-11-11 | 2026-12-27 |
 | [Doctrine provenance — the incidents behind CLAUDE.md's rules](../reference/doctrine_provenance.md) | — | `doctrine_provenance.md` | 2026-09-27 | 2026-11-14 |
 | [Engineering & UI practices (CLAUDE.md offload)](../reference/engineering_ui_practices.md) | — | `engineering_ui_practices.md` | 2026-08-28 | 2026-09-10 |
 | [Finished workstreams — archived §11 rows](../reference/finished_workstreams.md) | — | `finished_workstreams.md` | 2026-08-15 | 2026-08-15 |
@@ -104,4 +104,4 @@ Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build
 | [The Roadmap: one pointer row per lane](../reference/roadmap.md) | — | `roadmap.md` |  |  |
 | [Troubleshooting — dashboard, Pages, scrape, and the stop-hook false positives](../reference/troubleshooting.md) | — | `troubleshooting.md` | 2026-08-19 | 2026-08-19 |
 | [UI spec: public views (outline)](../reference/ui_spec_public_views.md) | — | `ui_spec_public_views.md` | 2026-12-19 | 2026-12-19 |
-| [UI spec: team views (outline)](../reference/ui_spec_team_views.md) | — | `ui_spec_team_views.md` | 2026-12-19 | 2026-12-19 |
+| [UI spec: team views (outline)](../reference/ui_spec_team_views.md) | — | `ui_spec_team_views.md` | 2026-12-19 | 2026-12-27 |

@@ -12097,7 +12097,7 @@
      ],
      "title": "Reference \u2014 Dashboard UI design system (tokens + canonical components)",
      "type": "reference",
-     "updated": "2026-10-09"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-07-03",
@@ -12282,7 +12282,7 @@
      ],
      "title": "The Catalog Commons List norms, what every common reference's List shares and what stays different",
      "type": "reference",
-     "updated": "2026-11-03"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-09-01",
@@ -18208,7 +18208,7 @@
      ],
      "title": "Design principles \u2014 every COBI screen (v3)",
      "type": null,
-     "updated": "2026-11-14"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-09-27",
@@ -18577,7 +18577,7 @@
      ],
      "title": "UI spec: team views (outline)",
      "type": null,
-     "updated": "2026-12-19"
+     "updated": "2026-12-27"
     }
    ],
    "name": "Reference (pull-side)",
