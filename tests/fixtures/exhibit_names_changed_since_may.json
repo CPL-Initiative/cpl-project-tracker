@@ -1,0 +1,749 @@
+{
+"_about": "MAP exhibit titles whose May 2026 name (kb/unified_titles.json at commit 437ab88eba) a person or an approved batch has since changed: [MAP title, May name]. Read by tests/exhibit_name_check_test.py.",
+"rows": [
+[
+"AGM 214\tEquipment Service and Safety - Industry Certification",
+"Agricultural Equipment Service and Safety"
+],
+[
+"AP - Calculus BC/AB subscore",
+"AP Calculus BC (AB Subscore)"
+],
+[
+"AP : Calculus BC/AB Subscore",
+"AP Calculus BC (AB Subscore)"
+],
+[
+"AP : U.S. Government and Politics",
+"AP U.S. Government and Politics"
+],
+[
+"AP : U.S. History Area 3B",
+"AP U.S. History"
+],
+[
+"AP : U.S. History Area 4",
+"AP U.S. History"
+],
+[
+"AP Calculus BC/ AB Subscore",
+"AP Calculus BC"
+],
+[
+"AP Calculus BC/AB Subscore",
+"AP Calculus BC"
+],
+[
+"AP Calculus BC/AB Subscore (Score 3-5)",
+"AP Calculus BC"
+],
+[
+"AP Calculus BC/AB Subscore (Score of 3-5)",
+"AP Calculus BC"
+],
+[
+"AP Chinese Language & Culture (score 3-5): Cal-GETC Area 3B",
+"AP Chinese Language & Culture"
+],
+[
+"AP Comparative Government & Politics (score 3-5): Cal-GETC Area 4",
+"AP Comparative Government & Politics"
+],
+[
+"AP English Language/Composition (score 3-5): Cal-GETC Area 1A",
+"AP English Language & Composition"
+],
+[
+"AP English Literature/Composition (score 3-5): Cal-GETC Area 1A or 3B",
+"AP English Literature & Composition"
+],
+[
+"AP Exam: Calculus BC/AB Subscore",
+"AP Calculus BC"
+],
+[
+"AP Exam: Physics 1",
+"AP Physics 1"
+],
+[
+"AP Exam: Physics 2",
+"AP Physics 2"
+],
+[
+"AP Exam: Studio Art - 2D",
+"AP Art and Design: 2-D"
+],
+[
+"AP Exam: Studio Art - 3D",
+"AP Art and Design: 3-D"
+],
+[
+"AP Exam: Studio Art - Drawing",
+"AP Art and Design: Drawing"
+],
+[
+"AP Exam: Studio Art: 2-D Art and Design",
+"AP Art and Design: 2-D"
+],
+[
+"AP Exam: Studio Art: 3-D Art and Design",
+"AP Art and Design: 3-D"
+],
+[
+"AP Exam: Studio Art: Drawing",
+"AP Art and Design: Drawing"
+],
+[
+"AP French Language & Culture (score 3-5): Cal-GETC Area 3B",
+"AP French Language & Culture"
+],
+[
+"AP German Language & Culture (score 3-5): Cal-GETC Area 3B",
+"AP German Language & Culture"
+],
+[
+"AP Italian Language & Culture (score 3-5): Cal-GETC Area 3B",
+"AP Italian Language & Culture"
+],
+[
+"AP Japanese Language & Culture (score 3-5): Cal-GETC Area 3B",
+"AP Japanese Language & Culture"
+],
+[
+"AP Mathematics - Calculus BC/AB Subscore",
+"AP Calculus BC"
+],
+[
+"AP Physics 1 (Score of 3-5)",
+"AP Physics 1"
+],
+[
+"AP Physics 1/ Physics 1 Algebra- Based",
+"AP Physics 1"
+],
+[
+"AP Physics 1: Algebra-Based",
+"AP Physics 1"
+],
+[
+"AP Physics 1: Algebra-Based (score 3-5): Cal-GETC Area 5A and 5C",
+"AP Physics 1"
+],
+[
+"AP Physics 2",
+"AP Physics 2"
+],
+[
+"AP Physics 2 (Score of 3-5)",
+"AP Physics 2"
+],
+[
+"AP Physics 2- Mechanics",
+"AP Physics 2"
+],
+[
+"AP Physics 2/ Physics 2 Algebra- Based",
+"AP Physics 2"
+],
+[
+"AP Physics 2: Algebra-Based",
+"AP Physics 2"
+],
+[
+"AP Physics 2: Algebra-Based (score 3-5): Cal-GETC Area 5A and 5C",
+"AP Physics 2"
+],
+[
+"AP Spanish Language & Culture (score 3-5): Cal-GETC Area 3B",
+"AP Spanish Language & Culture"
+],
+[
+"AP Spanish Literature & Culture (score 3-5): Cal-GETC Area 3B",
+"AP Spanish Literature & Culture"
+],
+[
+"AP Studio Art - 2-D Design / 2-D Art and Design",
+"AP Art and Design: 2-D Design"
+],
+[
+"AP Studio Art - 2D",
+"AP Art and Design: 2-D Design"
+],
+[
+"AP Studio Art - 3-D Design / 3-D Art and Design",
+"AP Art and Design: 3-D Design"
+],
+[
+"AP Studio Art - 3D",
+"AP Art and Design: 3-D Design"
+],
+[
+"AP Studio Art - Drawing",
+"AP Art and Design: Drawing"
+],
+[
+"AP Studio Art - Drawing / Drawing",
+"AP Art and Design: Drawing"
+],
+[
+"AP Studio Art- 2D Design",
+"AP Art and Design: 2-D Design"
+],
+[
+"AP Studio Art- 3D Design",
+"AP Art and Design: 3-D Design"
+],
+[
+"AP Studio Art- Drawing",
+"AP Art and Design: Drawing"
+],
+[
+"AP U.S. Government & Politics (score 3-5): Cal-GETC Area 4",
+"AP U.S. Government & Politics"
+],
+[
+"AP U.S. History (score 3-5): Cal-GETC Area 3B or 4",
+"AP U.S. History"
+],
+[
+"AP: Calculus BC/AB Subscore",
+"AP Calculus BC: AB Subscore"
+],
+[
+"AP: Physics 1",
+"AP Physics 1"
+],
+[
+"AP: Physics 2",
+"AP Physics 2"
+],
+[
+"ASE A7 Certificate",
+"ASE A7 — Heating & Air Conditioning"
+],
+[
+"ASE CERTIFICATION (A3) A3 – MANUAL DRIVE TRAIN & AXLES",
+"ASE A3 — Manual Drive Train & Axles"
+],
+[
+"ASE CERTIFICATION (A4) A4 – SUSPENSION & STEERING",
+"ASE A4 — Suspension & Steering"
+],
+[
+"ASE CERTIFICATION (A7) A7 – HEATING & AIR CONDITIONING",
+"ASE A7 — Heating & Air Conditioning"
+],
+[
+"AUTO 052 - Auto Suspension & Steering - ASE Certificate",
+"ASE A4 — Suspension & Steering"
+],
+[
+"AUTO 052L - Auto Suspension & Steering Laboratory - ASE Certification Automobile -Suspension and Steering",
+"ASE A4 — Suspension & Steering"
+],
+[
+"Admin Just 3 CBE",
+"Legal Aspects of Evidence (Administration of Justice 3)"
+],
+[
+"Advanced AutoCAD",
+"Advanced AutoCAD"
+],
+[
+"American Welding Society  D17.1 GTAW Certification",
+"AWS D17.1 GTAW Certification"
+],
+[
+"American Welding Society D1.1 FCAW Certification",
+"AWS D1.1 FCAW Certification"
+],
+[
+"American Welding Society D1.1 SMAW Certification",
+"AWS D1.1 SMAW Certification"
+],
+[
+"American Welding Society D1.3 GMAW Certification",
+"AWS D1.3 GMAW Certification"
+],
+[
+"American Welding Society D1.5 SMAW Certification",
+"AWS D1.5 SMAW Certification"
+],
+[
+"American Welding Society D1.8 FCAW Certification",
+"AWS D1.8 FCAW Certification"
+],
+[
+"American Welding Society D9.1 GMAW Certification",
+"AWS D9.1 GMAW Certification"
+],
+[
+"Art Studio 2-D Design Portfolio AP",
+"AP Art and Design: 2-D Design"
+],
+[
+"Art Studio 3-D Design Portfolio AP",
+"AP Art and Design: 3-D Design"
+],
+[
+"Art Studio Drawing Portfolio AP",
+"AP Art and Design: Drawing"
+],
+[
+"Auto 603 Completion",
+"Long Beach City College Auto 603"
+],
+[
+"Auto 617 Completion",
+"Long Beach City College Auto 617"
+],
+[
+"Automotive Brake Systems",
+"Automotive Brake Systems"
+],
+[
+"Automotive Brake Systems AUTO 036 Cx",
+"Automotive Brake Systems"
+],
+[
+"Automotive Service and Introduction Industry Certification",
+"Automotive Service and Introduction Industry Certification"
+],
+[
+"BIM and Sustainable Design Strategies I",
+"BIM and Sustainable Design Strategies I"
+],
+[
+"BIT 375\t10-KEY on the Computer - Industry Certificate",
+"10-Key Numeric Data Entry"
+],
+[
+"Baldy View ROP - Introduction to Engineering Design",
+"PLTW Introduction to Engineering Design — Baldy View ROP"
+],
+[
+"Basic Automotive Air Conditioning Systems",
+"Basic Automotive Air Conditioning Systems"
+],
+[
+"Boatworks 101 Yacht Electrical Systems",
+"Boatworks 101 — Yacht Electrical Systems"
+],
+[
+"Brakes",
+"Automotive Brakes"
+],
+[
+"Business Communications",
+"Business Communications"
+],
+[
+"C++ Programming II CS 089A Cx",
+"C++ Programming II"
+],
+[
+"CDCR Corrections Academy",
+"CDCR Corrections Officer Academy"
+],
+[
+"CDCR/CPOST - Apprenticeship program certificate of completion",
+"CDCR Corrections Officer Academy"
+],
+[
+"CLEP  French Level I (SAC Associate Degree Units)",
+"CLEP French Language Level I"
+],
+[
+"CLEP  German Level I (SAC Associate Degree Units)",
+"CLEP German Language Level I"
+],
+[
+"CLEP : College Algebra – Trigonometry",
+"CLEP College Algebra — Trigonometry"
+],
+[
+"CLEP : German Level II",
+"CLEP German Language Level II"
+],
+[
+"CLEP : Pre-Calculus",
+"CLEP Pre-Calculus"
+],
+[
+"CLEP : Spanish Level II",
+"CLEP Spanish Language Level II"
+],
+[
+"CLEP : Spanish with Writing Level II",
+"CLEP Spanish with Writing Level II"
+],
+[
+"CLEP Exam Information Systems and Computer Apps (Score of 50 or higher)",
+"CLEP Information Systems and Computer Applications"
+],
+[
+"CLEP Exam: Information Systems and Computer Applications",
+"CLEP Information Systems and Computer Applications"
+],
+[
+"CLEP Exam: Spanish Language Level II",
+"CLEP Spanish Language Level II"
+],
+[
+"CLEP French Level I",
+"CLEP French Language Level I"
+],
+[
+"CLEP French Level I (CSU Semester Units Earned Toward CSU Admission)",
+"CLEP French Language Level I"
+],
+[
+"CLEP French Level II",
+"CLEP French Language Level II"
+],
+[
+"CLEP French Level II (Required Score of 59)",
+"CLEP French Language Level II"
+],
+[
+"CLEP German Level I",
+"CLEP German Language Level I"
+],
+[
+"CLEP German Level I (CSU Semester Units Earned Toward CSU Admission)",
+"CLEP German Language Level I"
+],
+[
+"CLEP German Level II",
+"CLEP German Language Level II"
+],
+[
+"CLEP Information Systems",
+"CLEP Information Systems and Computer Applications"
+],
+[
+"CLEP Information Systems and Computer Applications",
+"CLEP Information Systems and Computer Applications"
+],
+[
+"CLEP Information Systems and Computer Applications (CSU Semester Units Earned Toward CSU Admission)",
+"CLEP Information Systems and Computer Applications"
+],
+[
+"CLEP Information Systems and Computer Applications (SAC Associate Degree Units)",
+"CLEP Information Systems and Computer Applications"
+],
+[
+"CLEP Spanish Level I",
+"CLEP Spanish Language Level I"
+],
+[
+"CLEP Spanish Level I (CSU Semester Units Earned Toward CSU Admission)",
+"CLEP Spanish Language Level I"
+],
+[
+"CLEP Spanish Level I (SAC Associate Degree Units)",
+"CLEP Spanish Language Level I"
+],
+[
+"CLEP Spanish Level II",
+"CLEP Spanish Language Level II"
+],
+[
+"CLEP Spanish Level II (required Score of 63)",
+"CLEP Spanish Language Level II"
+],
+[
+"CLEP Spanish With Writing I (CSU Semester Units Earned Toward CSU Admission)",
+"CLEP Spanish with Writing I"
+],
+[
+"CLEP Spanish With Writing I (SAC Associate Degree Units)",
+"CLEP Spanish with Writing I"
+],
+[
+"CLEP Spanish With Writing II (required Score of 63)",
+"CLEP Spanish with Writing II"
+],
+[
+"CLEP Spanish with Writing II",
+"CLEP Spanish with Writing II"
+],
+[
+"CSCI 295\tInternship in Computer Science Discussion",
+"Computer Science Internship"
+],
+[
+"CSCI 296C\tInternship in Computer Science - Portfolio Review",
+"Computer Science Internship"
+],
+[
+"CULART 044 CBE",
+"Generic Credit by Exam — San Bernardino Valley College Culinary"
+],
+[
+"CULART 240 CBE",
+"Generic Credit by Exam — San Bernardino Valley College Culinary"
+],
+[
+"Cal Fire Fire and Emergency Services Instructor 1",
+"Fire and Emergency Services Instructor 1"
+],
+[
+"Calculus BC/AB Subscore AP",
+"AP Calculus BC — AB Subscore"
+],
+[
+"Calif State Fire Marshal Fire Inspector 1C: Field Inspection Course",
+"Fire Inspector 1C — Field Inspection"
+],
+[
+"Calif State Fire Marshal: Fire Inspector 1A: Duties & Administration Course",
+"Fire Inspector 1A — Duties and Administration"
+],
+[
+"Calif State Fire Marshal: Fire Inspector 1B: Fire & Life Safety Course",
+"Fire Inspector 1B — Fire and Life Safety"
+],
+[
+"California Department of Corrections and Rehabilitation Correctional Officer",
+"CDCR Correctional Officer Academy"
+],
+[
+"Carpenter’s Training Center CTCNC CARP 109",
+"Carpenters Apprenticeship — CARP 109"
+],
+[
+"Carpenter’s Training Center CTCNC CARP 284",
+"Carpenters Training Committee for Northern California Apprenticeship — CARP 284"
+],
+[
+"Construction Fundamentals Lab: Principles and Practices",
+"Construction Fundamentals Lab"
+],
+[
+"Construction Fundamentals: Principles and Practice",
+"Construction Fundamentals"
+],
+[
+"Credit By Exam San Diego City College",
+"Generic Credit by Exam â€” San Diego City College"
+],
+[
+"Credit By Exam at Mesa",
+"Generic Credit by Exam â€” San Diego Mesa College"
+],
+[
+"Credit By Exam at Saddleback College",
+"Generic Credit by Exam â€” Saddleback College"
+],
+[
+"Credit by Exam AUTO A3 Manual Drivetrains",
+"ASE A3 — Manual Drivetrain and Axles"
+],
+[
+"Credit by Exam ESL 120B High-Intermediate Grammar for Reading and Writing",
+"ESL — High-Intermediate Grammar for Reading and Writing"
+],
+[
+"Credit by Exam ESL 121B High-Intermediate Reading and Writing",
+"ESL — High-Intermediate Reading and Writing"
+],
+[
+"Credit by Exam ESL 130B High-Beginning Grammar for Reading and Writing",
+"ESL — High-Beginning Grammar for Reading and Writing"
+],
+[
+"Credit by Exam ESL 131B High-Beginning Reading and Writing",
+"ESL — High-Beginning Reading and Writing"
+],
+[
+"Credit by Exam SPAN 1B Elementary Spanish",
+"Elementary Spanish"
+],
+[
+"Credit by Exam- Patient-Centered Care II and Maternal Newborn and Mental Health Nursing: 30-UO",
+"Patient-Centered Care II and Maternal Newborn and Mental Health Nursing"
+],
+[
+"Credit by Exam- Patient-Centered Care III and Transition to Professional Practice: 30-UO",
+"Patient-Centered Care III and Transition to Professional Practice"
+],
+[
+"Credit by Exam: Elementary American Sign Language II",
+"Elementary American Sign Language II"
+],
+[
+"Credit by Exam: Spanish 3 (SPA-3)",
+"Intermediate Spanish I"
+],
+[
+"Criminal Justice Written Communication",
+"Criminal Justice Written Communication"
+],
+[
+"Critical Thinking and the Nursing Process II",
+"Critical Thinking and the Nursing Process II"
+],
+[
+"DANCEST 302 - Choreography II",
+"Choreography II"
+],
+[
+"Elementary American Sign Language I ASL 001 Cx",
+"Elementary American Sign Language I"
+],
+[
+"Elementary American Sign Language II ASL 002 Cx",
+"Elementary American Sign Language II"
+],
+[
+"Elementary Hmong I",
+"Elementary Hmong I"
+],
+[
+"Elementary Hmong II",
+"Elementary Hmong II"
+],
+[
+"Elementary Japanese",
+"Elementary Japanese"
+],
+[
+"Elementary Japanese 01A",
+"Elementary Japanese"
+],
+[
+"Engine Performance",
+"Engine Performance"
+],
+[
+"Engine Performance I AUTO 018 Cx",
+"Engine Performance I"
+],
+[
+"Engine Performance II AUTO 029 Cx",
+"Engine Performance II"
+],
+[
+"FONTANA HIGH SCHOOL- Advanced Law Enforcement",
+"Fontana High School Advanced Law Enforcement (Articulated CTE)"
+],
+[
+"FREN 101\tFrench 1 - Portfolio Review",
+"French 1"
+],
+[
+"Federal Aviation Administration Airframe",
+"FAA Airframe Mechanic Certification"
+],
+[
+"Federal Aviation Administration Powerplant",
+"FAA Powerplant Mechanic Certification"
+],
+[
+"Fire Science Tactics & Strategy Credit by Exam",
+"Fire Tactics and Strategy"
+],
+[
+"Firefighting Strategies and Tactics FIRE 008 Cx",
+"Fire Tactics and Strategy"
+],
+[
+"First Semester Vietnamese- Credit by Exam",
+"Vietnamese — First Semester"
+],
+[
+"French Level II",
+"French — Level II"
+],
+[
+"HUMSR-147\tField Studies & Seminar I - Industry Certificate",
+"Human Services Field Studies and Seminar I"
+],
+[
+"IB Exam Language A1 (English) HL",
+"IB Language A1: English HL"
+],
+[
+"IB Exam Language A2 (English) HL",
+"IB Language A2: English HL"
+],
+[
+"IB Language A: Language and Literature (any language) HL (score 5-7): Cal-GETC Area 3B",
+"IB Language A: Language and Literature"
+],
+[
+"IB Language A: Language and Literature (any language, except English) HL (score 5-7): Cal-GETC Area 3B",
+"IB Language A: Language and Literature (non-English)"
+],
+[
+"IB Language A: Literature (any language) HL (score 5-7): Cal-GETC Area 3B",
+"IB Language A: Literature"
+],
+[
+"IB Language A: Literature (any language, except English) HL (score 5-7): Cal-GETC Area 3B",
+"IB Language A: Literature (non-English)"
+],
+[
+"Intermediate American Sign Language I ASL 003 Cx",
+"Intermediate American Sign Language I"
+],
+[
+"Intermediate American Sign Language II ASL 004 Cx",
+"Intermediate American Sign Language II"
+],
+[
+"Intermediate Spanish",
+"Intermediate Spanish"
+],
+[
+"Intermediate Spanish I SPAN 003 Cx",
+"Intermediate Spanish I"
+],
+[
+"Introduction to Computer Networks",
+"Introduction to Computer Networks"
+],
+[
+"Math 103 - CBE",
+"College Algebra"
+],
+[
+"Physics 1 AP",
+"AP Physics 1"
+],
+[
+"Physics 2 AP",
+"AP Physics 2"
+],
+[
+"Portfolio",
+"Generic Portfolio Review — Madera College"
+],
+[
+"SFT Fire Inspector 1A Certificate",
+"SFT Fire Inspector 1A"
+],
+[
+"SPAN 103\tSpanish 3 - Industry  Certification",
+"Spanish 3"
+],
+[
+"SUMMIT HIGH SCHOOL- Automotive Maintenance Light Repair 3",
+"Automotive Maintenance and Light Repair 3"
+],
+[
+"Self-Defense (KIN 121 C)",
+"Self-Defense"
+],
+[
+"Suspension and Steering",
+"Suspension and Steering"
+],
+[
+"Suspension and Steering Systems",
+"Suspension and Steering"
+]
+]
+}

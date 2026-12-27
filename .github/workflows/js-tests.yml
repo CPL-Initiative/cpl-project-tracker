@@ -2293,6 +2293,11 @@ jobs:
       - name: Exhibit AI-checked stamp (D13)
         if: matrix.shard == 4
         run: python3 tests/exhibit_ai_checked_test.py
+      # The names nobody had looked at since May, checked again on evidence (Sam, 2026-12-26: "keep looking ... shrink,
+      # shrink, shrink down to very small"): one case per naming guard, the stamp, its undo, and the self-recall test.
+      - name: Exhibit names checked again on evidence
+        if: matrix.shard == 4
+        run: python3 tests/exhibit_name_check_test.py
       # The Commons tab's figures (Sam, 2026-10-18): the builder reads every row from the
       # committed files, a figure it cannot read is null with its error, never a zero.
       - name: Commons status builder reads every row
