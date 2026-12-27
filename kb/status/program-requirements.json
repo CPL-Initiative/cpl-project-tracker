@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-26T21:31:15Z",
+  "written_at": "2026-12-27T01:09:46Z",
   "session": 879,
   "moniker": "Sky 879",
   "run": "a session",
@@ -1299,6 +1299,14 @@
     {
       "at": "2026-12-26T21:29:00Z",
       "text": "No program record moved in this stretch. College Collections gained a slide deck with the Cerritos ironworker pathway as its example."
+    },
+    {
+      "at": "2026-12-26T22:42:00Z",
+      "text": "No program record moved in this stretch. The learning outcomes of courses and of programs each have one card with two tabs, every statement and the unique ones (PR 5554)."
+    },
+    {
+      "at": "2026-12-27T01:04:00Z",
+      "text": "Every change waited an hour on one wrong test count, which is mended (PR 5564)."
     }
   ],
   "headline": [
@@ -1847,6 +1855,16 @@
       "set_aside": 479,
       "duplicate_in_coci": 18,
       "tail": 1110
+    },
+    {
+      "day": "2026-12-27",
+      "active": 20282,
+      "complete": 15841,
+      "colleges": 118,
+      "gaps_noted": 2852,
+      "set_aside": 479,
+      "duplicate_in_coci": 18,
+      "tail": 1110
     }
   ],
   "next_run": {
@@ -1855,7 +1873,7 @@
     "at": "2026-12-27T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-26",
+    "day": "2026-12-27",
     "gaps": 2876,
     "parts": {
       "links": {
