@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 51 (the public header helper finished)
+- **Branch `claude/public-band-pages-s880`, head `bbfa7c30c`, on current `main`, pushed, NO pull request yet.** The College Collections header is on: CPL Library, Credential Catalog, CPL Opportunity Analysis, My CPL Story, Innovation Showcase, Fact Sheet, Knowledge Base portal, veteran map, SkyView and the sixteen Library pieces. Not on: the funding memo and `privacy.html` (no header today), two redirect pages, CPL Pathways (its own branch), COBI, Sierra.
+- Its report: 173 JS and 40 Python test files and 50 accessibility views pass; heights unchanged; it also mended `scripts/a11y.js` (it misread words on drawn grounds). Lowest contrast 4.67 small type, 3.12 large; one earlier miss left: a photo caption on My CPL Story's phone closing slide, 2.4. Five underline rules removed; word buttons in the Catalog's and CPL Opportunity's headers still carry theirs. I have not rerun any of it.
+- **For Sam:** does Sierra take the header (an October ruling keeps it white; the Dec 27 ruling says every public view)? SkyView's part is one commit, `981e26444`, that drops out alone.
+- Picture: `walk_mock/20261227_Public_pages_new_header.png`. **Next:** look at it, send it, open the draft pull request (`cobix-review`: `scripts/a11y.js` and many public pages), name what it leaves.
+
 ## NEWEST STATE, 50 (18:07Z)
 - **THE SLIDES ARE LIVE** (#5604 merged 18:03Z, seen on the site 18:05Z, six slides wide and two on a phone, no page error, no sideways scroll): https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/slides/review . Told Sam. Outcomes for MUS 100 now read 106 of 132 there (the private page says 104, counted earlier: say *as of December 27* at its next edit). Lane line *UNDER WAY: the slides* becomes LIVE at the next lane change; worktree `deck2` can go.
 
