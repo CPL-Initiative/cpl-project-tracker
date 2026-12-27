@@ -12,12 +12,30 @@
    "slugs": "barstow_community"
   },
   {
+   "path": "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json",
+   "at": "2026-12-27T13:58:27Z",
+   "wanted": 468,
+   "slice": 462,
+   "trial": false,
+   "branch": "claude/slo-elumen-yuba-s880",
+   "slugs": "barstow_community"
+  },
+  {
    "path": "kb/course_outcomes/elumen_trial_barstow_s880-barstow/read.json",
    "at": "2026-12-27T13:11:06Z",
    "wanted": 4,
    "slice": null,
    "trial": false,
    "branch": "claude/slo-elumen-guest-s880",
+   "slugs": "barstow_community"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_barstow_s880-barstow/read.json",
+   "at": "2026-12-27T13:11:06Z",
+   "wanted": 4,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/slo-elumen-yuba-s880",
    "slugs": "barstow_community"
   },
   {
@@ -75,12 +93,30 @@
    "slugs": "mendocino"
   },
   {
+   "path": "kb/course_outcomes/elumen_mendocino/read_52113989532_p1of1.json",
+   "at": "2026-12-27T13:45:41Z",
+   "wanted": 1021,
+   "slice": 992,
+   "trial": false,
+   "branch": "claude/slo-elumen-yuba-s880",
+   "slugs": "mendocino"
+  },
+  {
    "path": "kb/course_outcomes/elumen_trial_mendocino_s880-mendocino/read.json",
    "at": "2026-12-27T13:10:41Z",
    "wanted": 4,
    "slice": null,
    "trial": false,
    "branch": "claude/slo-elumen-guest-s880",
+   "slugs": "mendocino"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_mendocino_s880-mendocino/read.json",
+   "at": "2026-12-27T13:10:41Z",
+   "wanted": 4,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/slo-elumen-yuba-s880",
    "slugs": "mendocino"
   },
   {
@@ -93,12 +129,30 @@
    "slugs": "palo_verde"
   },
   {
+   "path": "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json",
+   "at": "2026-12-27T14:22:23Z",
+   "wanted": 415,
+   "slice": 414,
+   "trial": false,
+   "branch": "claude/slo-elumen-yuba-s880",
+   "slugs": "palo_verde"
+  },
+  {
    "path": "kb/course_outcomes/elumen_trial_pvc_s880-pvc/read.json",
    "at": "2026-12-27T13:11:53Z",
    "wanted": 3,
    "slice": null,
    "trial": false,
    "branch": "claude/slo-elumen-guest-s880",
+   "slugs": "palo_verde"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_pvc_s880-pvc/read.json",
+   "at": "2026-12-27T13:11:53Z",
+   "wanted": 3,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/slo-elumen-yuba-s880",
    "slugs": "palo_verde"
   },
   {
@@ -120,12 +174,30 @@
    "slugs": "woodland_community"
   },
   {
+   "path": "kb/course_outcomes/elumen_trial_wcc_s880-wcc/read.json",
+   "at": "2026-12-27T13:11:30Z",
+   "wanted": 4,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/slo-elumen-yuba-s880",
+   "slugs": "woodland_community"
+  },
+  {
    "path": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json",
    "at": "2026-12-27T14:09:03Z",
    "wanted": 323,
    "slice": 321,
    "trial": false,
    "branch": "claude/slo-elumen-guest-s880",
+   "slugs": "woodland_community"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json",
+   "at": "2026-12-27T14:09:03Z",
+   "wanted": 323,
+   "slice": 321,
+   "trial": false,
+   "branch": "claude/slo-elumen-yuba-s880",
    "slugs": "woodland_community"
   }
  ],
