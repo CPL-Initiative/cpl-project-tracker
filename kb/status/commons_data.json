@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-27T13:46:23Z",
+  "written_at": "2026-12-27T14:00:20Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -27367,6 +27367,7 @@
           "why": "read_on_branch",
           "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
           "reads": [
+            "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json",
             "kb/course_outcomes/elumen_trial_barstow_s880-barstow/read.json"
           ],
           "branch": "claude/slo-elumen-guest-s880",
@@ -27454,6 +27455,7 @@
           "why": "read_on_branch",
           "words": "read on a branch, not merged (claude/slo-elumen-guest-s880, December 27, 2026)",
           "reads": [
+            "kb/course_outcomes/elumen_mendocino/read_52113989532_p1of1.json",
             "kb/course_outcomes/elumen_trial_mendocino_s880-mendocino/read.json"
           ],
           "branch": "claude/slo-elumen-guest-s880",
