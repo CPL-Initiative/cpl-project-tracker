@@ -18,34 +18,66 @@ code in its blocks, alternatives included, through file_code (the one rewrite of
 collapsed.
 
 WHICH RECORD IS WHICH. The record's shape decides: "certificate" is a certificate; "degree" and "adt" are associate
-degrees, except a degree whose award reads Baccalaureate, which is a bachelor's; "noncredit" and "other" take no link.
+degrees, except a degree whose award reads Baccalaureate, which is a bachelor's; "noncredit" takes no link and may
+join a pathway; "other" takes neither.
 
-THE THREE LINKS.
-  contains    Same college. Every course code of a certificate with at least 3 codes appears in a degree's set.
-  mostly      Same college. At least 80% of such a certificate's codes appear in a degree's set, short of all;
-              shared and of give the counts.
-  same_field  Same college. An associate degree and an active bachelor's in the COCI program export
-              (tmc/source_data/coci_program_export_2026-06-17.csv) whose program CIP codes agree on the first 4 digits.
-              Sam ruled a PROGRAM's CIP reliable (2026-09-25). TOP codes are never read: repo doctrine makes TOP a
-              last-in-line signal (docs/kb-notes/methodology-top-is-a-last-in-line-signal.md).
+THE LINKS a record's page draws, each within one college.
+  contains    Every course code of a certificate with at least 3 codes appears in a degree's set.
+  mostly      At least 80% of such a certificate's codes appear in a degree's set, short of all; shared and of give
+              the counts.
+  same_field  An associate degree and an active bachelor's in the COCI program export
+              (tmc/source_data/coci_program_export_2026-06-17.csv) whose program CIP codes agree on the first 4 digits
+              and whose titles agree on a leading word (below). Sam ruled a PROGRAM's CIP reliable (2026-09-25). TOP
+              codes are never read: repo doctrine makes TOP a last-in-line signal
+              (docs/kb-notes/methodology-top-is-a-last-in-line-signal.md).
   curated     A hand-built ladder that no file holds yet (CURATED below, each with its source).
 A link is written both ways: a certificate's leads_to names the degree, the degree's comes_from names the certificate.
+
+N OF M COURSES COUNT (2026-12-27). A degree can list every course of a certificate and take only some of them: Rio
+Hondo's Corrections A.S. (03239) lists the four courses of certificate 38641 and asks for 6 units of them, two
+courses. kb/_program_course_count.py reads both records' lists and counts. Where the degree's lists have no place for
+a course they name, the link carries counts and asks (counts of the asks courses the certificate asks for count), and
+the page prints them in place of "Every course carries in" and "Most courses carry in".
+
+THE LEADING WORD. Two titles agree when the first telling word of one is a word of the other. COMMON_WORDS
+(technology, technician, management and the like) tell nothing. Without it the page led Foothill's Sports Medicine to
+Respiratory Care, which share a CIP and no word.
+
+THE PATHWAYS (the plan in docs/plans/cpl_pathways_live_build.md; the new CPL Pathways views read them). A pathway is
+the associate degrees one college gives one title, with what joins them:
+  certificate  80% or more of its courses are in the degree, and a title word or the 4-digit CIP agrees; or all of
+               them are in it and make up a third of its list. The closest degree takes it: the same title first, then
+               the most courses that count. `also` names the other degrees it fits.
+  noncredit    The same test, each course read as its credit version (kb/noncredit_mirror_pairs.json, the rows marked
+               public), or the same title.
+  bachelor     The leading word agrees, and the CIP agrees or one side states none. It stands in the same field; a
+               hand entry alone says that credit carries in (`carries`).
+  by hand      CURATED.
+A pathway's id is its lowest associate control number, so it holds when a degree joins or a title is reworded. Each
+certificate and noncredit stop says which degree it leads `into` and its N of M (counts, asks); a noncredit stop
+joined by its title alone, with no credit version on file, has none. CIP 99.9999 is the export's "Unknown": it states
+no field, so it reads as blank and agrees with nothing.
 
 THE EXPORT'S COLLEGES. The export names a college in upper-case short form (CERRITOS, MIRA COSTA). It maps to a
 record college through kb/college_short_names.json (short_caps, then its canonical name), then through that file's
 normalize(); an export college that maps to no record college takes no link, and main() prints the count.
 
-Each file: {"college", "slug", "programs": {control_number: {"leads_to": [...], "comes_from": [...]}}}, only programs
-with a link. An entry: control_number (null for a curated target with none), title, award, kind, and where they
-apply shared, of, cip, units ([min, max] from the record), pathway (a CPL Pathways pathway id: the curated ladder's,
-or the baccalaureate directory's card), record (true when a catalog record for it is listed), note.
-kb/status/program_ladders/index.json maps each college's name to its slug. No clock is read, so the same inputs
-write the same bytes.
+Each file: {"college", "slug", "programs": {control_number: {"leads_to": [...], "comes_from": [...]}}, "pathways":
+[{"id", "title", "stops": [...]}]}: only programs with a link, only pathways something joins. A link: control_number
+(null for a curated target with none), title, award, kind, and where they apply shared, of, counts, asks, cip, units
+([min, max] from the record), pathway (a CPL Pathways pathway id: the curated ladder's, or the baccalaureate
+directory's card), record (true when a catalog record for it is listed), note. A stop: level, control_number, title,
+award, units (with measure "hours" where the record counts hours), and where they apply into, counts, asks, also,
+kind, cip, status (a bachelor's the export does not call Active), carries, pathway, record, note.
+kb/status/program_ladders/index.json maps each college's name to its slug. search.json lists every program once, in
+its pathway or alone, with the careers its record names (search_doc() gives the rows). No clock is read, so the same
+inputs write the same bytes.
 
 Usage: python3 kb/_build_program_ladders.py            (write every file)
        python3 kb/_build_program_ladders.py --check    (fail if a committed file is stale or missing)
 """
 import csv
+import functools
 import glob
 import json
 import os
@@ -56,6 +88,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
+import _program_course_count as C  # noqa: E402  (N of M: the courses of a certificate that count in a degree)
 from _program_requirements_score import places_none  # noqa: E402  (the skip rule _build_roep_display.py applies)
 from _program_requirements_college import file_code  # noqa: E402  (the one rewrite of a stored code)
 from _seed_college_short_names import normalize  # noqa: E402  (the one college-name fold)
@@ -66,17 +99,21 @@ EXPORT = os.path.join("tmc", "source_data", "coci_program_export_2026-06-17.csv"
 SHORT_NAMES = os.path.join("kb", "college_short_names.json")
 BACC = "cpl_baccalaureates_data.js"
 PILOT_DISPLAY = "cpl_pathways_roep_data.js"
+MIRROR_PAIRS = os.path.join("kb", "noncredit_mirror_pairs.json")
 OUT_DIR = os.path.join("kb", "status", "program_ladders")
 MIN_CODES = 3
 MOSTLY = 0.8
+THIRD = 1 / 3
+LEVELS = ("noncredit", "certificate", "associate", "bachelor")
 
 # Hand-built ladders no file holds yet. Source: cpl_pathways_data.js, the Cerritos ironworker ladder
-# (id "cerritos-ironworker-ladder"), whose "bachelor" step opens the pathway "cerritos-field-ironworker-bs";
-# Sam, 2026-11-27, asked for the B.S. the A.S. (42158) feeds into.
+# (id "cerritos-ironworker-ladder"), whose "bachelor" step opens the pathway "cerritos-field-ironworker-bs" and says
+# "The A.S. credit carries into the lower division" (`carries`); Sam, 2026-11-27, asked for the B.S. the A.S. (42158)
+# feeds into.
 CURATED = [
     {"college": "Cerritos College", "from": "42158",
      "to": {"control_number": None, "title": "B.S., Field Ironworker Supervisor", "award": "Baccalaureate of Science",
-            "pathway": "cerritos-field-ironworker-bs", "note": "First cohort Spring 2027"}},
+            "pathway": "cerritos-field-ironworker-bs", "note": "First cohort Spring 2027", "carries": True}},
 ]
 
 # The export's spellings the short-name file and normalize() do not fold (measured 2026-11-27: "L.A." is spelled
@@ -84,9 +121,44 @@ CURATED = [
 EXPORT_SPELLING = {"L.A. TRADE-TECH": "Los Angeles Trade Technical", "SAN FRANCISCO CITY": "City of San Francisco",
                    "EAST L.A.": "East Los Angeles", "WEST L.A.": "West Los Angeles"}
 
-KIND_ORDER ={"curated": 0, "contains": 1, "mostly": 2, "same_field": 3}
+KIND_ORDER = {"curated": 0, "contains": 1, "mostly": 2, "same_field": 3}
+
+# The words of a program title that say nothing of what it teaches: no link by title rests on one.
+COMMON_WORDS = frozenset("""
+a an and or of the for to in on with at by from general transfer degree certificate certification achievement associate
+science arts art aa as aat ast bs ba program programs level levels i ii iii iv v 1 2 3 4 5 basic beginning beginner
+intermediate advanced introduction introductory intro fundamentals foundations foundation option options emphasis
+concentration track pathway plan technology technologies technician technicians technical tech studies study applied
+career entry professional specialist assistant assisting skills training core noncredit credit non cte competency
+completion proficiency preparation prep comprehensive administration management services service systems system
+""".split())
+DEGREE_WORDS = re.compile(
+    r"\b(a\.?\s?[as]\.?(-|\s)?t?\.?|associate (in|of) (arts|science)s?|for transfer|transfer|degree"
+    r"|certificate( of (achievement|completion|competency))?|program)\b")
 
 
+def title_words(title):
+    """The telling words of a title in order, each cut to its stem: "Automotive Technician Training" reads automot."""
+    out = []
+    for w in re.findall(r"[a-z0-9]+", str(title or "").lower()):
+        if w not in COMMON_WORDS and len(w) > 1:
+            w = re.sub(r"ies$", "y", w)
+            out.append((re.sub(r"(ing|ers|er|ors|or|es|s)$", "", w) if len(w) > 5 else re.sub(r"s$", "", w))[:7])
+    return out
+
+
+def leads_agree(a, b):
+    """Whether the first telling word of one title is a word of the other."""
+    x, y = title_words(a), title_words(b)
+    return bool(x and y and (x[0] in y or y[0] in x))
+
+
+def same_title(title):
+    """The title with its award words and punctuation folded: a local degree and its transfer degree read the same."""
+    return " ".join(re.findall(r"[a-z0-9]+", DEGREE_WORDS.sub(" ", str(title or "").lower())))
+
+
+@functools.lru_cache(maxsize=None)
 def code_key(code):
     return re.sub(r"\s+", " ", str(file_code(code) or "").strip().upper())
 
@@ -103,8 +175,8 @@ def course_set(record):
 
 
 def level(shape, award):
-    if shape == "certificate":
-        return "certificate"
+    if shape in ("certificate", "noncredit"):
+        return shape
     if shape in ("degree", "adt"):
         return "bachelor" if re.match(r"\s*baccalaureate", str(award or ""), re.I) else "associate"
     return None
@@ -145,7 +217,7 @@ def units_of(record):
 
 
 def read_records(root):
-    """{slug: {"college": name, "programs": {control: program}}}; a program: title, award, level, codes, units."""
+    """{slug: {"college": name, "programs": {control: program}}}; a program: title, award, level, codes, units, record."""
     colleges, slug_of = {}, {}
     for cap in sorted(glob.glob(os.path.join(root, COLLEGE_RECORDS, "*", "capture.json"))):
         folder = os.path.dirname(cap)
@@ -180,7 +252,7 @@ def read_records(root):
         for ctl, f in c["filed"].items():
             progs[ctl] = {"title": str(f.get("title") or "").strip(), "award": str(f.get("award") or "").strip(),
                           "level": level(f.get("shape"), f.get("award")), "codes": course_set(f["record"]),
-                          "units": units_of(f["record"])}
+                          "units": units_of(f["record"]), "record": f["record"]}
         out[slug] = {"college": c["college"], "programs": progs}
     return out
 
@@ -192,8 +264,9 @@ def read_export(root):
 
 
 def cip4(cip):
-    m = re.match(r"\s*(\d{2})\.(\d{2})", str(cip or ""))
-    return m.group(1) + "." + m.group(2) if m else None
+    """The first four digits of a program CIP; None where the export states none or says 99.9999, Unknown."""
+    m = re.match(r"\s*(\d{2}\.\d{2})", str(cip or ""))
+    return m.group(1) if m and m.group(1) != "99.99" else None
 
 
 def export_college_map(root, export_names, record_names):
@@ -231,6 +304,132 @@ def read_bacc_ids(root):
             for p in d.get("programs") or [] if p.get("id")}
 
 
+def read_versions(root, slug_of):
+    """{slug: {noncredit code: its credit versions' codes}} from the mirror pairs marked public."""
+    out, path = {}, os.path.join(root, MIRROR_PAIRS)
+    if os.path.exists(path):
+        for r in json.load(open(path, encoding="utf-8")).get("rows") or []:
+            slug = slug_of.get(normalize(r.get("college")))
+            if r.get("public") and slug:
+                out.setdefault(slug, {}).setdefault(code_key(r.get("nc_code")), set()).add(code_key(r.get("credit_code")))
+    return out
+
+
+class Counts:
+    """N of M between the programs of one college, each record's lists read once."""
+
+    def __init__(self, progs, versions=None):
+        self.progs, self.versions, self.plans, self.done = progs, versions or {}, {}, {}
+        self.units = C.college_units([p["record"] for p in progs.values() if p.get("record")], code_key)
+
+    def plan(self, ctl, versions=None):
+        if ctl not in self.plans:
+            p = self.progs[ctl]
+            self.plans[ctl] = (C.plan(p["record"], code_key, self.units, versions) if p.get("record")
+                               else C.as_listed(p["codes"]))
+        return self.plans[ctl]
+
+    def of(self, ctl, degree):
+        """(N, M) for a certificate, or for a noncredit program by its courses' credit versions."""
+        if (ctl, degree) not in self.done:
+            mirrored = self.versions if self.progs[ctl]["level"] == "noncredit" else None
+            self.done[(ctl, degree)] = C.count(self.plan(ctl, mirrored), self.plan(degree))
+        return self.done[(ctl, degree)]
+
+    def short(self, ctl, degree):
+        """{"counts": N, "asks": M} where the degree's lists have no place for a course they name; else {}."""
+        n, m = self.of(ctl, degree)
+        return {"counts": n, "asks": m} if C.short_of_room(self.plan(ctl), self.progs[degree]["codes"], n, m) else {}
+
+
+def closest(ctl, progs, degrees, field, counts, versions):
+    """[(degree, N, M)] a certificate or a noncredit program fits by the pathway rule, the closest first."""
+    p = progs[ctl]
+    codes = p["codes"]
+    if p["level"] == "noncredit":
+        codes = [versions.get(k, set()) for k in codes]
+    else:
+        codes = [{k} for k in codes]
+    if len(codes) < (2 if p["level"] == "noncredit" else MIN_CODES):
+        return []
+    fits = []
+    for d in degrees:
+        q = progs[d]
+        inside = sum(1 for k in codes if k & q["codes"])
+        if inside < MOSTLY * len(codes):
+            continue
+        same = same_title(p["title"]) == same_title(q["title"])
+        word = same or bool(set(title_words(p["title"])) & set(title_words(q["title"])))
+        cip = bool(field.get(ctl)) and field.get(ctl) == field.get(d)
+        share = len(codes) / len(q["codes"])
+        if word or cip or (inside == len(codes) and share >= THIRD):
+            n, m = counts.of(ctl, d)
+            fits.append(((same, n / m if m else 0, word and cip, word, min(share, 1), -len(q["codes"])), d, n, m))
+    fits.sort(key=lambda f: f[0], reverse=True)              # a tie keeps the lower control number first
+    return [f[1:] for f in fits]
+
+
+def said(n, m):
+    """N of M as a stop carries it; nothing where the program's lists ask for no course."""
+    return {"counts": n, "asks": m} if m else {}
+
+
+def stop(ctl, p, **extra):
+    e = {"level": p["level"], "control_number": ctl, "title": p["title"], "award": p["award"]}
+    if p.get("units"):
+        e["units"] = p["units"]
+        if C.in_hours(p.get("record")):
+            e["measure"] = "hours"
+    e.update({k: v for k, v in extra.items() if v not in (None, [])})
+    return e
+
+
+def pathways(progs, field, counts, versions, bachelors, by_hand):
+    """One college's pathways. `bachelors`: {control: (program, extra keys)}; `by_hand`: {associate: [bachelor stop]}."""
+    degrees = sorted(k for k, p in progs.items() if p["level"] == "associate")
+    group, of = {}, {}
+    for d in degrees:
+        group.setdefault(same_title(progs[d]["title"]), []).append(d)
+    for ds in group.values():
+        of.update({d: ds[0] for d in ds})
+    joined = {ds[0]: {"noncredit": [], "certificate": [], "bachelor": []} for ds in group.values()}
+
+    for ctl in sorted(progs):
+        p = progs[ctl]
+        if p["level"] not in ("certificate", "noncredit"):
+            continue
+        fits = closest(ctl, progs, degrees, field, counts, versions)
+        if fits:
+            d, n, m = fits[0]
+            also = [dict({"control_number": x, "title": progs[x]["title"]}, **said(a, b)) for x, a, b in fits[1:]]
+            joined[of[d]][p["level"]].append(stop(ctl, p, into=d, **said(n, m), also=also))
+        elif p["level"] == "noncredit" and same_title(p["title"]) in group:
+            d = group[same_title(p["title"])][0]
+            n, m = counts.of(ctl, d)
+            joined[d]["noncredit"].append(stop(ctl, p, into=d, **(said(n, m) if n else {})))
+    for ctl, (b, extra) in sorted(bachelors.items()):
+        for ds in group.values():
+            on = [d for d in ds if leads_agree(b["title"], progs[d]["title"])
+                  and (not field.get(ctl) or not field.get(d) or field[ctl] == field[d])]
+            if on:
+                cip = field.get(ctl) if any(field.get(d) == field.get(ctl) for d in on) else None
+                joined[ds[0]]["bachelor"].append(stop(ctl, b, kind="same_field", cip=cip, **extra))
+    for d, stops in by_hand.items():
+        if d in of:
+            joined[of[d]]["bachelor"] += stops
+
+    out = []
+    for ds in group.values():
+        on = joined[ds[0]]
+        if any(on.values()):
+            for lv in ("noncredit", "certificate"):
+                on[lv].sort(key=lambda e: (e.get("asks") or 0, e["title"].lower(), e["control_number"]))
+            title = min((progs[d]["title"] for d in ds), key=len)
+            out.append({"id": ds[0], "title": title,
+                        "stops": on["noncredit"] + on["certificate"] + [stop(d, progs[d]) for d in ds] + on["bachelor"]})
+    return sorted(out, key=lambda w: (w["title"].lower(), w["id"]))
+
+
 def entry(ctl, p, kind, **extra):
     e = {"control_number": ctl, "title": p["title"], "award": p["award"], "kind": kind}
     e.update({k: v for k, v in extra.items() if v is not None})
@@ -251,14 +450,18 @@ def order(items):
                                         -(e.get("shared") or 0), e["title"].lower(), str(e.get("control_number") or "")))
 
 
-def build(root=ROOT, records=None, export=None, bacc_ids=None):
+def build(root=ROOT, records=None, export=None, bacc_ids=None, versions=None):
     records = read_records(root) if records is None else records
     export = read_export(root) if export is None else export
     bacc_ids = read_bacc_ids(root) if bacc_ids is None else bacc_ids
+    if versions is None:
+        versions = read_versions(root, {normalize(c["college"]): s for s, c in records.items()})
     stats = {"certificates": 0, "contained": 0, "contains_pairs": 0, "mostly_pairs": 0, "mostly_certs": 0,
-             "bachelors_active": 0, "bachelors_mapped": 0, "bachelors_linked": 0, "same_field_pairs": 0,
-             "curated": 0, "export_colleges": 0, "export_colleges_mapped": 0}
+             "contains_short": 0, "mostly_short": 0, "bachelors_active": 0, "bachelors_mapped": 0,
+             "bachelors_linked": 0, "same_field_pairs": 0, "same_cip_only": 0, "curated": 0, "export_colleges": 0,
+             "export_colleges_mapped": 0}
     ladders = {slug: {} for slug in records}
+    counts = {slug: Counts(c["programs"], versions.get(slug)) for slug, c in records.items()}
 
     for slug, c in records.items():
         progs = c["programs"]
@@ -272,54 +475,70 @@ def build(root=ROOT, records=None, export=None, bacc_ids=None):
                 of = len(cp["codes"])
                 if shared == of:
                     kind, inside = "contains", True
-                    stats["contains_pairs"] += 1
                 elif shared >= MOSTLY * of:
                     kind, mostly = "mostly", True
-                    stats["mostly_pairs"] += 1
                 else:
                     continue
-                link(ladders[slug], ck, dict(entry(ck, cp, kind, shared=shared, of=of, record=True), _level="certificate"),
-                     dk, dict(entry(dk, dp, kind, shared=shared, of=of, record=True), _level=dp["level"]))
+                pair = dict(counts[slug].short(ck, dk), shared=shared, of=of, record=True)
+                stats[kind + "_pairs"] += 1
+                stats[kind + "_short"] += "counts" in pair
+                link(ladders[slug], ck, dict(entry(ck, cp, kind, **pair), _level="certificate"),
+                     dk, dict(entry(dk, dp, kind, **pair), _level=dp["level"]))
             stats["contained"] += inside
             stats["mostly_certs"] += mostly or inside
 
-    # Associate -> bachelor's by program CIP, same college. TOP CODE is never read.
+    # Every program's field and status at its record college. TOP CODE is never read.
     active = [r for r in export if str(r.get("STATUS") or "").strip().lower() == "active"]
     names = sorted({str(r.get("COLLEGE") or "").strip() for r in active if r.get("COLLEGE")})
-    cmap = export_college_map(root, names, [c["college"] for c in records.values()])
+    slug_by_name = {c["college"]: s for s, c in records.items()}
+    cmap = export_college_map(root, sorted({str(r.get("COLLEGE") or "").strip() for r in export}), slug_by_name)
     stats["export_colleges"] = len(names)
     stats["export_colleges_mapped"] = sum(1 for n in names if cmap.get(n))
-    slug_by_name = {c["college"]: s for s, c in records.items()}
+    field, status, bachelors = {}, {}, {slug: {} for slug in records}
+    for r in export:
+        slug, ctl = slug_by_name.get(cmap.get(str(r.get("COLLEGE") or "").strip())), str(r.get("CONTROL NUMBER") or "").strip()
+        if slug:
+            field.setdefault(slug, {})[ctl] = cip4(r.get("CIP CODE"))
+            status[(slug, ctl)] = str(r.get("STATUS") or "").strip()
+
+    # An associate degree and an active bachelor's in the same field, for the record's page.
     by_college = {}
     for r in active:
         by_college.setdefault(str(r.get("COLLEGE") or "").strip(), []).append(r)
     for ename in names:
         rows = by_college[ename]
-        bachelors = [r for r in rows if re.match(r"\s*baccalaureate", r.get("AWARD") or "", re.I)]
-        stats["bachelors_active"] += len(bachelors)
+        found = [r for r in rows if re.match(r"\s*baccalaureate", r.get("AWARD") or "", re.I)]
+        stats["bachelors_active"] += len(found)
         slug = slug_by_name.get(cmap.get(ename))
         if not slug:
             continue
-        stats["bachelors_mapped"] += len(bachelors)
+        stats["bachelors_mapped"] += len(found)
         progs = records[slug]["programs"]
         cip_of = {str(r.get("CONTROL NUMBER") or "").strip(): cip4(r.get("CIP CODE")) for r in rows}
-        for b in bachelors:
+        for b in found:
             bctl, bcip = str(b.get("CONTROL NUMBER") or "").strip(), cip4(b.get("CIP CODE"))
-            if not bcip:
-                continue
-            bp = progs.get(bctl) or {"title": str(b.get("TITLE") or "").strip(),
+            bp = progs.get(bctl) or {"title": str(b.get("TITLE") or "").strip(), "level": "bachelor",
                                      "award": str(b.get("AWARD") or "").strip(), "units": None}
+            card = {"pathway": bacc_ids.get((ename, bctl)), "record": bctl in progs}
+            bachelors[slug][bctl] = (bp, card)
             hit = False
-            for ak, ap in sorted(progs.items()):
+            for ak, ap in sorted(progs.items()) if bcip else ():
                 if ap["level"] != "associate" or cip_of.get(ak) != bcip:
+                    continue
+                if not leads_agree(ap["title"], bp["title"]):
+                    stats["same_cip_only"] += 1
                     continue
                 hit = True
                 stats["same_field_pairs"] += 1
                 link(ladders[slug], ak, dict(entry(ak, ap, "same_field", cip=bcip, record=True), _level="associate"),
-                     bctl, dict(entry(bctl, bp, "same_field", cip=bcip, pathway=bacc_ids.get((ename, bctl)),
-                                      record=bctl in progs), _level="bachelor"))
+                     bctl, dict(entry(bctl, bp, "same_field", cip=bcip, **card), _level="bachelor"))
             stats["bachelors_linked"] += hit
+    for slug, c in records.items():
+        for ctl, p in c["programs"].items():
+            if p["level"] == "bachelor" and ctl not in bachelors[slug]:
+                bachelors[slug][ctl] = (p, {"record": True, "status": status.get((slug, ctl)) or None})
 
+    by_hand = {}
     for cur in CURATED:
         slug = slug_by_name.get(cur["college"])
         src = slug and records[slug]["programs"].get(cur["from"])
@@ -330,6 +549,8 @@ def build(root=ROOT, records=None, export=None, bacc_ids=None):
              "kind": "curated", "_level": "bachelor"}
         e.update(t)
         ladders[slug].setdefault(cur["from"], {"leads_to": [], "comes_from": []})["leads_to"].append(e)
+        by_hand.setdefault(slug, {}).setdefault(cur["from"], []).append(
+            dict({"level": "bachelor"}, **{k: v for k, v in e.items() if k != "_level"}))
         stats["curated"] += 1
 
     docs = {}
@@ -338,10 +559,66 @@ def build(root=ROOT, records=None, export=None, bacc_ids=None):
         for ctl in sorted(ladders[slug]):
             v = ladders[slug][ctl]
             progs[ctl] = {"leads_to": order(v["leads_to"]), "comes_from": order(v["comes_from"])}
-        if progs:
-            docs[slug] = {"college": records[slug]["college"], "slug": slug, "programs": progs}
+        ways = pathways(records[slug]["programs"], field.get(slug, {}), counts[slug], versions.get(slug, {}),
+                        bachelors[slug], by_hand.get(slug, {}))
+        if progs or ways:
+            docs[slug] = {"college": records[slug]["college"], "slug": slug, "programs": progs, "pathways": ways}
+    ways = [w for d in docs.values() for w in d["pathways"]]
+    kinds = [{e["level"] for e in w["stops"]} for w in ways]
+    stats.update(pathways=len(ways), pathway_colleges=sum(1 for d in docs.values() if d["pathways"]),
+                 gathered=len({(s, e["control_number"]) for s, d in docs.items() for w in d["pathways"]
+                               for e in w["stops"] if e["control_number"]}),
+                 reach_bachelor=sum(1 for k in kinds if "bachelor" in k),
+                 from_noncredit=sum(1 for k in kinds if "noncredit" in k))
     index = {"colleges": {d["college"]: s for s, d in sorted(docs.items())}}
     return docs, index, stats
+
+
+def nearest(title, ways):
+    """The pathway a bachelor's belongs to when several reach it: the same title, then the most words they share, then
+    the fewest others, then the same field."""
+    mine = set(title_words(title))
+
+    def far(w):
+        theirs = set(title_words(w["title"]))
+        cip = any(e["title"] == title and e.get("cip") for e in w["stops"])
+        return same_title(w["title"]) != same_title(title), -len(mine & theirs), len(theirs - mine), not cip, w["id"]
+    return min(ways, key=far)
+
+
+def search_doc(records, docs):
+    """search.json: every program with a record once, and each bachelor's a pathway reaches.
+
+    A row is [college, id, title, stops], or [college, id, title, stops, reaches], the college as a place in
+    `colleges`: a pathway, or one program no pathway gathers, whose id is its control number. A stop is [level, control
+    number, title], or [level, control number, title, careers]: the level as a place in `levels` (null where the record
+    names no award), the careers as the record prints them. A bachelor's that several pathways reach is a stop of the
+    nearest; the others name its control number in `reaches`.
+    """
+    def row_stop(e, progs):
+        careers = (((progs.get(e["control_number"]) or {}).get("record") or {}).get("program") or {}).get("careers")
+        lv = LEVELS.index(e["level"]) if e["level"] in LEVELS else None
+        return [lv, e["control_number"], e["title"]] + ([careers] if careers else [])
+
+    slugs, rows = sorted(records), []
+    for at, slug in enumerate(slugs):
+        progs, ways, reach = records[slug]["programs"], (docs.get(slug) or {}).get("pathways") or [], {}
+        for w in ways:
+            for e in w["stops"]:
+                if e["level"] == "bachelor" and e["control_number"]:
+                    reach.setdefault(e["control_number"], (e["title"], []))[1].append(w)
+        home = {ctl: nearest(title, ws)["id"] for ctl, (title, ws) in reach.items()}
+        mine, seen = [], set()
+        for w in ways:
+            here = [e for e in w["stops"] if home.get(e["control_number"], w["id"]) == w["id"]]
+            others = [e["control_number"] for e in w["stops"] if home.get(e["control_number"], w["id"]) != w["id"]]
+            seen.update(e["control_number"] for e in here)
+            mine.append([at, w["id"], w["title"], [row_stop(e, progs) for e in here]] + ([others] if others else []))
+        for ctl, p in progs.items():
+            if ctl not in seen:
+                mine.append([at, ctl, p["title"], [row_stop(dict(p, control_number=ctl), progs)]])
+        rows += sorted(mine, key=lambda r: (r[2].lower(), r[1]))
+    return {"colleges": [records[s]["college"] for s in slugs], "levels": list(LEVELS), "rows": rows}
 
 
 def dump(doc):
@@ -349,9 +626,12 @@ def dump(doc):
 
 
 def main(argv):
-    docs, index, stats = build()
+    records = read_records(ROOT)
+    docs, index, stats = build(records=records)
+    search = search_doc(records, docs)
     files = {os.path.join(OUT_DIR, s + ".json"): dump(d) for s, d in docs.items()}
     files[os.path.join(OUT_DIR, "index.json")] = dump(index)
+    files[os.path.join(OUT_DIR, "search.json")] = dump(search)
     out = os.path.join(ROOT, OUT_DIR)
     os.makedirs(out, exist_ok=True)
     stray = sorted(p for p in glob.glob(os.path.join(out, "*.json")) if os.path.relpath(p, ROOT) not in files)
@@ -373,9 +653,15 @@ def main(argv):
     print("wrote %d files under %s" % (len(files), OUT_DIR))
     print("  certificates %(certificates)d; wholly inside a degree %(contained)d (%(contains_pairs)d pairs); "
           "inside at 80%% or more %(mostly_certs)d (%(mostly_pairs)d pairs short of all)" % stats)
+    print("  pairs whose degree has no place for a course it lists: %(contains_short)d of the pairs wholly inside, "
+          "%(mostly_short)d of the others" % stats)
     print("  export colleges %(export_colleges_mapped)d of %(export_colleges)d mapped; active bachelor's "
           "%(bachelors_active)d, %(bachelors_mapped)d at a mapped college, %(bachelors_linked)d linked "
-          "(%(same_field_pairs)d associate pairs); curated %(curated)d" % stats)
+          "(%(same_field_pairs)d associate pairs; %(same_cip_only)d left out, a CIP and no title word); "
+          "curated %(curated)d" % stats)
+    print("  pathways %(pathways)d at %(pathway_colleges)d colleges, gathering %(gathered)d programs; "
+          "%(reach_bachelor)d reach a bachelor's, %(from_noncredit)d start before college" % stats)
+    print("  search.json: %d rows, %d programs" % (len(search["rows"]), sum(len(r[3]) for r in search["rows"])))
     return 0
 
 
