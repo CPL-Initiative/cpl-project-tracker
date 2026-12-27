@@ -1,0 +1,17 @@
+{
+ "_about": "The example on the slide 'bridge' of the College Collections deck: one credential and one course, from the local courses to equal access at every college that teaches it. Sam, December 27, 2026, by voice through COBIx and then typed in session: \"i want the slide to show how in the end, all colleges with intro to networking adopt the exhibit and now students get equal access throughout the system.\" This file holds the picks and two map points only. kb/_build_deck_bridge.py counts every figure at each publish.",
+ "id": "ITIS 150",
+ "id_kind": "C-ID",
+ "course": "Introduction to Networking",
+ "credential": "CompTIA Network+",
+ "issuer": "CompTIA",
+ "one_college": {
+  "San Diego College of Continuing Education Credit": "San Diego College of Continuing Education"
+ },
+ "map_names": {
+  "Los Angeles Trade Technical College": "Los Angeles Trade-Tech College"
+ },
+ "map_points": {
+  "San Diego College of Continuing Education": [32.7005, -117.106]
+ }
+}
