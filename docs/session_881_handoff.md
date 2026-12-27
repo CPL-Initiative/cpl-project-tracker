@@ -24,6 +24,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 84 (written Dec 27, about 20:58Z)
+
+- **#5616 is a draft again, on purpose,** so the merge workflow cannot take it before its Library receipt is neutral. The change is **committed in `$S/verify`, not pushed** (it waits for #5615, so its tests run once on a mended `main`). After #5615 merges: `git push`, PATCH the text from `$S/posts/pr_rcpt.md`, mark it ready, and when `test` is green post *Ready for COBIx review on <head>*.
+
 ## NEWEST STATE, 83 (written Dec 27, about 20:58Z)
 
 - **[#5617](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5617), the second saving checkpoint** (draft, documents only, low risk, head `44f4df698`, worktree `.claude/worktrees/agent-ab2628573c86e6a22` of the tracker's checkout): its handoff read and one line brought up to date. Mark it ready once #5615 is in and its `test` is green.
