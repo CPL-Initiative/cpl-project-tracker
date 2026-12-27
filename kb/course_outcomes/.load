@@ -1,3 +1,3 @@
-host=ccsf
-slugs=city_of_san_francisco
-run=2026-12-25T06:40Z S878n City College of San Francisco new-only reread 51737937354 (insert-only; the live table at about 06:35Z holds 1,428 SLO rows, one a course, and none under O H, PE A, R E, R F or TH A in any spelling, so the load expects 90 first SLO rows; ENGL 1B is skipped, no SLO parsed)
+host=craftonhills
+slugs=crafton_hills
+run=2026-12-27T08:25Z S880n Crafton Hills College new-only reread 52067593461 (insert-only; the read filed 76 pages, all HTTP 200: 66 with an SLO list, 326 outcomes, and 10 with none printed; the standing test passes 30 of 30)

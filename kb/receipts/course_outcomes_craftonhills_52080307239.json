@@ -1,0 +1,961 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "craftonhills",
+ "load_run": "52080307239",
+ "reads": [
+  "kb/course_outcomes/craftonhills/read_44509906805_p1of2.json",
+  "kb/course_outcomes/craftonhills/read_44509906805_p2of2.json",
+  "kb/course_outcomes/craftonhills/read_52067593461_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1256,
+ "inserted": 133,
+ "kept": 1123,
+ "skipped": 19,
+ "skipped_rows": [
+  {
+   "course_code": "BIOL 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7138,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 25 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CDEV 185",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6899,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIRET 049",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6174,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 46 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MICRO 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6801,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BIOL 130H",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7139,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 62 objective(s) load as their own row"
+  },
+  {
+   "course_code": "GEOL 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7667,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 15 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MICRO 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6811,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSIC 141X4",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7657,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "OCEAN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6036,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 17 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BIOL 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7138,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 25 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BIOL 130H",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7139,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 62 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CDEV 185",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6899,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGR 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6987,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIRET 049",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6174,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 46 objective(s) load as their own row"
+  },
+  {
+   "course_code": "GEOL 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7667,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 15 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MICRO 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6801,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MICRO 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6811,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSIC 141X4",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7657,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "OCEAN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6036,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 17 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 175382,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ART 247A"
+  },
+  {
+   "id": 175383,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ART 247A"
+  },
+  {
+   "id": 175384,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ART 247B"
+  },
+  {
+   "id": 175385,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ART 247B"
+  },
+  {
+   "id": 175386,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ART 247C"
+  },
+  {
+   "id": 175387,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ART 247C"
+  },
+  {
+   "id": 175388,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ART 247D"
+  },
+  {
+   "id": 175389,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ART 247D"
+  },
+  {
+   "id": 175390,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ART 275"
+  },
+  {
+   "id": 175391,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ART 275"
+  },
+  {
+   "id": 175392,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 150"
+  },
+  {
+   "id": 175393,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 150"
+  },
+  {
+   "id": 175394,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 151"
+  },
+  {
+   "id": 175395,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 151"
+  },
+  {
+   "id": 175396,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 152"
+  },
+  {
+   "id": 175397,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 152"
+  },
+  {
+   "id": 175398,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 153"
+  },
+  {
+   "id": 175399,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 153"
+  },
+  {
+   "id": 175400,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 154"
+  },
+  {
+   "id": 175401,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 154"
+  },
+  {
+   "id": 175402,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 155"
+  },
+  {
+   "id": 175403,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 155"
+  },
+  {
+   "id": 175404,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 156"
+  },
+  {
+   "id": 175405,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 156"
+  },
+  {
+   "id": 175406,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 157"
+  },
+  {
+   "id": 175407,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "EMS 157"
+  },
+  {
+   "id": 175408,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGR 101"
+  },
+  {
+   "id": 175409,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 040A"
+  },
+  {
+   "id": 175410,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 040A"
+  },
+  {
+   "id": 175411,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 040B"
+  },
+  {
+   "id": 175412,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 040B"
+  },
+  {
+   "id": 175413,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 040C"
+  },
+  {
+   "id": 175414,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 040C"
+  },
+  {
+   "id": 175415,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 040D"
+  },
+  {
+   "id": 175416,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 040D"
+  },
+  {
+   "id": 175417,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 041A"
+  },
+  {
+   "id": 175418,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 041A"
+  },
+  {
+   "id": 175419,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 041B"
+  },
+  {
+   "id": 175420,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 041B"
+  },
+  {
+   "id": 175421,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 041C"
+  },
+  {
+   "id": 175422,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 041C"
+  },
+  {
+   "id": 175423,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 041D"
+  },
+  {
+   "id": 175424,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 041D"
+  },
+  {
+   "id": 175425,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 100"
+  },
+  {
+   "id": 175426,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 100"
+  },
+  {
+   "id": 175427,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 101"
+  },
+  {
+   "id": 175428,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 101"
+  },
+  {
+   "id": 175429,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 102"
+  },
+  {
+   "id": 175430,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 102"
+  },
+  {
+   "id": 175431,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 103"
+  },
+  {
+   "id": 175432,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 103"
+  },
+  {
+   "id": 175433,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 104"
+  },
+  {
+   "id": 175434,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 104"
+  },
+  {
+   "id": 175435,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 106"
+  },
+  {
+   "id": 175436,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 106"
+  },
+  {
+   "id": 175437,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 113"
+  },
+  {
+   "id": 175438,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 113"
+  },
+  {
+   "id": 175439,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 114"
+  },
+  {
+   "id": 175440,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 114"
+  },
+  {
+   "id": 175441,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 116"
+  },
+  {
+   "id": 175442,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 116"
+  },
+  {
+   "id": 175443,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 118"
+  },
+  {
+   "id": 175444,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "FIRET 118"
+  },
+  {
+   "id": 175445,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 251"
+  },
+  {
+   "id": 175446,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 251"
+  },
+  {
+   "id": 175447,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 095"
+  },
+  {
+   "id": 175448,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 095"
+  },
+  {
+   "id": 175449,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 103"
+  },
+  {
+   "id": 175450,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 103"
+  },
+  {
+   "id": 175451,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 090"
+  },
+  {
+   "id": 175452,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 090"
+  },
+  {
+   "id": 175453,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 100"
+  },
+  {
+   "id": 175454,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 100"
+  },
+  {
+   "id": 175455,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 103"
+  },
+  {
+   "id": 175456,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 103"
+  },
+  {
+   "id": 175457,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 104"
+  },
+  {
+   "id": 175458,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 104"
+  },
+  {
+   "id": 175459,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 105"
+  },
+  {
+   "id": 175460,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 105"
+  },
+  {
+   "id": 175461,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 106"
+  },
+  {
+   "id": 175462,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 106"
+  },
+  {
+   "id": 175463,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 107"
+  },
+  {
+   "id": 175464,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 107"
+  },
+  {
+   "id": 175465,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 108"
+  },
+  {
+   "id": 175466,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 108"
+  },
+  {
+   "id": 175467,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 109"
+  },
+  {
+   "id": 175468,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 109"
+  },
+  {
+   "id": 175469,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 110"
+  },
+  {
+   "id": 175470,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 110"
+  },
+  {
+   "id": 175471,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 111"
+  },
+  {
+   "id": 175472,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 111"
+  },
+  {
+   "id": 175473,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 112"
+  },
+  {
+   "id": 175474,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 112"
+  },
+  {
+   "id": 175475,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 113"
+  },
+  {
+   "id": 175476,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 113"
+  },
+  {
+   "id": 175477,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 114"
+  },
+  {
+   "id": 175478,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 114"
+  },
+  {
+   "id": 175479,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 115"
+  },
+  {
+   "id": 175480,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 115"
+  },
+  {
+   "id": 175481,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 116"
+  },
+  {
+   "id": 175482,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 116"
+  },
+  {
+   "id": 175483,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 117"
+  },
+  {
+   "id": 175484,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 117"
+  },
+  {
+   "id": 175485,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 200"
+  },
+  {
+   "id": 175486,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 200"
+  },
+  {
+   "id": 175487,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 202"
+  },
+  {
+   "id": 175488,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 202"
+  },
+  {
+   "id": 175489,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 203"
+  },
+  {
+   "id": 175490,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 203"
+  },
+  {
+   "id": 175491,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 204"
+  },
+  {
+   "id": 175492,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 204"
+  },
+  {
+   "id": 175493,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 205"
+  },
+  {
+   "id": 175494,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 205"
+  },
+  {
+   "id": 175495,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 207"
+  },
+  {
+   "id": 175496,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 207"
+  },
+  {
+   "id": 175497,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 208"
+  },
+  {
+   "id": 175498,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 208"
+  },
+  {
+   "id": 175499,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 209"
+  },
+  {
+   "id": 175500,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 209"
+  },
+  {
+   "id": 175501,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 210"
+  },
+  {
+   "id": 175502,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 210"
+  },
+  {
+   "id": 175503,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 211"
+  },
+  {
+   "id": 175504,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 211"
+  },
+  {
+   "id": 175505,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 212"
+  },
+  {
+   "id": 175506,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 212"
+  },
+  {
+   "id": 175507,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 213"
+  },
+  {
+   "id": 175508,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 213"
+  },
+  {
+   "id": 175509,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 214"
+  },
+  {
+   "id": 175510,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 214"
+  },
+  {
+   "id": 175511,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 215"
+  },
+  {
+   "id": 175512,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RADIOL 215"
+  },
+  {
+   "id": 175513,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "WFP/N 608"
+  },
+  {
+   "id": 175514,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "WFP/N 608"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (175382, 175383, 175384, 175385, 175386, 175387, 175388, 175389, 175390, 175391, 175392, 175393, 175394, 175395, 175396, 175397, 175398, 175399, 175400, 175401, 175402, 175403, 175404, 175405, 175406, 175407, 175408, 175409, 175410, 175411, 175412, 175413, 175414, 175415, 175416, 175417, 175418, 175419, 175420, 175421, 175422, 175423, 175424, 175425, 175426, 175427, 175428, 175429, 175430, 175431, 175432, 175433, 175434, 175435, 175436, 175437, 175438, 175439, 175440, 175441, 175442, 175443, 175444, 175445, 175446, 175447, 175448, 175449, 175450, 175451, 175452, 175453, 175454, 175455, 175456, 175457, 175458, 175459, 175460, 175461, 175462, 175463, 175464, 175465, 175466, 175467, 175468, 175469, 175470, 175471, 175472, 175473, 175474, 175475, 175476, 175477, 175478, 175479, 175480, 175481, 175482, 175483, 175484, 175485, 175486, 175487, 175488, 175489, 175490, 175491, 175492, 175493, 175494, 175495, 175496, 175497, 175498, 175499, 175500, 175501, 175502, 175503, 175504, 175505, 175506, 175507, 175508, 175509, 175510, 175511, 175512, 175513, 175514);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
