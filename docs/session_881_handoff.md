@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 94 (written Dec 27, 21:27Z)
+
+- **#5621: `lints (6)` failed for a real reason:** `tests/pages_allowlist.test.js`, two new paths had no line in `.github/pages_allowlist.txt`. Mended and **committed in `$S/plo`, NOT pushed yet** (40/40 there; no page reads the two paths, so both are withheld). I let the first run finish to see whether anything else fails, then **push once** with every fix.
+- **All of #5614, #5616, #5617 and #5618 are green and clean,** waiting for `main`'s own run `52171481424`. #5619 cleared, still in tests.
+- Check-in armed for 22:15Z (`trig_01TDGCZjstSfpPgB6ndr7LtG`).
+
 ## NEWEST STATE, 93 (written Dec 27, about 21:28Z)
 
 - **[#5621](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5621), the program outcomes, is open as a DRAFT** (head `f4aa58208`, high risk: SQL; its worktree is `$S/plo`; no trigger, workflow or settings file in it). Mark it ready after one look at its tests, then the Ready line for COBIx when `test` is green. Text: `$S/posts/pr_plo.md`.
