@@ -11,6 +11,11 @@ own rounds save (commons_jobs.js), so everything that reads a round's answer rea
       full: a first-batch course's common subject confirmed (field discipline). bulk: confirmed with all of its subject's
       (field discipline_bulk_confirm, part credit). single: one course ruled into another common subject (field discipline).
 
+What a person saves in the Commons stands, so these files leave out every course a person has saved since the rulings:
+  kb/reference/courses_rulings_saved_live_2026-12-27.csv   course_id, field, value, read live before the files were built
+      The same key: already in the table. A ruling that would move a course the person has since confirmed where it is: held for a
+      person, and listed on the receipt with both subjects.
+
   python3 kb/_file_courses_dec26.py           write the three files
   python3 kb/_file_courses_dec26.py --check   fail when a committed file differs from what the CSVs say
 
@@ -28,6 +33,7 @@ CSV = "kb/reference/courses_rulings_2026-12-26_folds.csv"
 FOLDS = "kb/reference/cid_pattern_folds.json"
 SUBJECTS = "kb/reference/courses_rulings_2026-12-26_subjects.csv"
 CODES = "kb/discipline_canonical_subj4.json"   # each common subject's own code
+SAVED = "kb/reference/courses_rulings_saved_live_2026-12-27.csv"
 OUT = "kb/migrations/2026-12-26_s879_courses_rulings"
 COHORT = "cc-folds-s879@bot"
 SUBJECT_COHORT = "cc-subjects-s879@bot"
@@ -80,16 +86,48 @@ def subject_rows(path=SUBJECTS):
     return out
 
 
+def saved_live(path=SAVED):
+    """What a person had saved on the page when the files were built, as {(course_id, field): subject}. The table keeps one row a key."""
+    out = {}
+    for r in csv.DictReader(read(path).splitlines()):
+        key = (r["course_id"], r["field"])
+        if key in out or r["field"] not in KINDS.values() or not r["value"]:
+            raise SystemExit("not a saved row this file can read: %s" % r)
+        out[key] = r["value"]
+    return out
+
+
+def leave_out(rows, saved):
+    """Splits rows in three: to write; already saved by a person under the same key, with the subject saved; and held for a person, a
+    course ruled into one subject and since saved by the person under another."""
+    write, done, held = [], [], []
+    for r in rows:
+        cid, field, value = r[0], r[1], r[2]
+        other = next((saved[(cid, f)] for f in sorted(set(KINDS.values())) if f != field and (cid, f) in saved), None)
+        if (cid, field) in saved:
+            done.append((cid, field, value, saved[(cid, field)]))
+        elif field in KINDS.values() and other not in (None, value):
+            held.append((cid, field, value, other))
+        else:
+            write.append(r)
+    return write, done, held
+
+
 def lit(s):
     return "'" + s.replace("'", "''") + "'"
 
 
 def remint_inputs(rows):
     """The single rulings whose new common subject carries another code than the course number does: those numbers change at
-    the next re-mint. One line each, so the re-mint reads them here (COBIx, #5555)."""
+    the next re-mint. One line each, so the re-mint reads them here (COBIx, #5555). A course the person has since saved under
+    another subject waits for a person and is not listed."""
     codes = json.loads(read(CODES))["disciplines"]
+    _, done, held = leave_out(rows, saved_live())
+    wait = {d[0] for d in done if d[2] != d[3]} | {h[0] for h in held}
     out = []
     for cid, _, name, kind in rows:
+        if cid in wait:
+            continue
         code = (codes.get(name) or {}).get("canonical_subj4")
         if kind == "single" and code != cid.split(" ")[0]:
             out.append({"mid": cid, "to_subject": name, "to_code": code})
@@ -98,6 +136,11 @@ def remint_inputs(rows):
 
 def build(out, date, what, rows, sources, filer, note, extra=None):
     """The three files of one batch of rulings. rows: (course_id, field, value, cohort, word); word is what the ruling said."""
+    ruled = len(rows)
+    rows, done, held = leave_out(rows, saved_live())
+    other = [d for d in done if d[2] != d[3]]
+    print("%s: %d rulings, %d to write; left out: %d a person has already saved (%d of them under another subject), %d held for a person"
+          % (os.path.basename(out), ruled, len(rows), len(done), len(other), len(held)))
     body = ",\n".join("  (%s, %s, %s, %s)" % (lit(c), lit(f), lit(v), lit(who)) for c, f, v, who, _ in rows)
     md5 = hashlib.md5(body.encode("utf-8")).hexdigest()
     count, cohorts = {}, []
@@ -112,6 +155,8 @@ def build(out, date, what, rows, sources, filer, note, extra=None):
 -- Written by %s from %s; rows md5 %s.
 -- INSERT only, ON CONFLICT DO NOTHING, cohort %s. A row a person saved first stands, and the exact count then
 -- rolls the whole file back with nothing written; refile from a fresh read.
+-- Left out of its %d rulings, from the read in %s:
+-- %d courses a person has already saved in the Commons, and %d held for a person (the receipt lists them).
 -- %s
 -- Merging this file applies nothing: a later one-line pull request names it in kb/migrations/.apply (supabase-migrate.yml).
 -- Privacy (Rule 10 a3): a college, a course code, a title and a course number per row; no student or staff detail.
@@ -121,7 +166,7 @@ def build(out, date, what, rows, sources, filer, note, extra=None):
 insert into public.kb_curation (course_id, field, value, reviewer_email) values
 %s
 on conflict do nothing;
-""" % (len(rows), date, what, words, filer, " and ".join(sources), md5, ", ".join(cohorts), note, out, out, body)
+""" % (len(rows), date, what, words, filer, " and ".join(sources), md5, ", ".join(cohorts), ruled, SAVED, len(done), len(held), note, out, out, body)
     back = """-- declared-rows: public.kb_curation %d
 -- Rollback of %s.sql. Read live first (docs/reference/data_write_rollback.md) and set the count to the rows this will
 -- touch. It takes out this file's cohort only (%s); a row a person saved since under the same key carries that
@@ -132,7 +177,10 @@ delete from public.kb_curation
 """ % (len(rows), out, ", ".join(cohorts), ", ".join(lit(c) for c in cohorts), ", ".join(lit(f) for f in sorted(count)))
     receipt = {"_what": "Receipt for %s.sql: the rulings of %s on %s." % (out, date, what), "migration": out + ".sql", "rollback": out + "_rollback.sql",
                "filer": filer, "source_csv": sources, "table": "public.kb_curation", "cohort_reviewer_email": cohorts, "decided_at": date,
-               "rows": len(rows), "by_field": count, "rows_md5": md5, "before_values": "none: INSERT only", "status": "built, not applied"}
+               "rows": len(rows), "by_field": count, "rows_md5": md5, "before_values": "none: INSERT only", "status": "built, not applied",
+               "rulings": ruled, "left_out": {"read": SAVED, "already_saved_by_a_person": len(done),
+               "saved_under_another_subject": [{"course": c, "ruled": v, "saved": w} for c, _, v, w in other],
+               "held_for_a_person": [{"course": c, "ruled": v, "since_confirmed_as": w} for c, _, v, w in held]}}
     receipt.update(extra or {})
     return {out + ".sql": sql, out + "_rollback.sql": back, out + "_receipt.json": json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"}
 

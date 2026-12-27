@@ -12,22 +12,211 @@
     "cc-subjects-s880@bot"
   ],
   "decided_at": "2026-12-27",
-  "rows": 754,
+  "rows": 499,
   "by_field": {
     "discipline_bulk_confirm": {
-      "bulk": 657
+      "bulk": 445
     },
     "discipline": {
-      "single": 88,
-      "full": 8
+      "single": 52,
+      "full": 1
     },
     "cross_listed_disciplines": {
       "also listed": 1
     }
   },
-  "rows_md5": "e2b3f2cc586b4c1686c8e8f20d3372aa",
+  "rows_md5": "d56a118e97894122bcbf04fad149a07d",
   "before_values": "none: INSERT only",
   "status": "built, not applied",
+  "rulings": 754,
+  "left_out": {
+    "read": "kb/reference/courses_rulings_saved_live_2026-12-27.csv",
+    "already_saved_by_a_person": 221,
+    "saved_under_another_subject": [
+      {
+        "course": "BUSI M1434",
+        "ruled": "Accounting",
+        "saved": "Business"
+      },
+      {
+        "course": "BUSI M1365",
+        "ruled": "Counseling",
+        "saved": "Interdisciplinary Studies"
+      }
+    ],
+    "held_for_a_person": [
+      {
+        "course": "HTEC M9003",
+        "ruled": "Older Adults: Noncredit",
+        "since_confirmed_as": "Health Care Ancillaries"
+      },
+      {
+        "course": "ENGL M1292",
+        "ruled": "Film and Media Studies",
+        "since_confirmed_as": "English"
+      },
+      {
+        "course": "ENGL M1414",
+        "ruled": "Communication Studies",
+        "since_confirmed_as": "English"
+      },
+      {
+        "course": "ENGL M1325",
+        "ruled": "Film and Media Studies",
+        "since_confirmed_as": "English"
+      },
+      {
+        "course": "ENGL M9031",
+        "ruled": "Library Science",
+        "since_confirmed_as": "English"
+      },
+      {
+        "course": "ENGL M1105",
+        "ruled": "Film and Media Studies",
+        "since_confirmed_as": "English"
+      },
+      {
+        "course": "ENGL M1381",
+        "ruled": "Film and Media Studies",
+        "since_confirmed_as": "English"
+      },
+      {
+        "course": "BUSI M1390",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M9138",
+        "ruled": "Furniture Making",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1423",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1295",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1269",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1424",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1093",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1335",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1341",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1009",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1439",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1076",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1453",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1455",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1012",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1224",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1097",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1336",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M9165",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M9176",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M9011",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M9017",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1090",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1035",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1054",
+        "ruled": "Accounting",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1092",
+        "ruled": "Political Science",
+        "since_confirmed_as": "Business"
+      },
+      {
+        "course": "BUSI M1137",
+        "ruled": "Office Technologies",
+        "since_confirmed_as": "Business"
+      }
+    ]
+  },
   "remint_inputs": {
     "singles_under_another_code": [
       {
@@ -36,44 +225,9 @@
         "to_code": "TRVL"
       },
       {
-        "mid": "HTEC M9003",
-        "to_subject": "Older Adults: Noncredit",
-        "to_code": "OLAD"
-      },
-      {
         "mid": "POLS M1076",
         "to_subject": "Chicano Studies",
         "to_code": "ETHN"
-      },
-      {
-        "mid": "ENGL M1292",
-        "to_subject": "Film and Media Studies",
-        "to_code": "FTVE"
-      },
-      {
-        "mid": "ENGL M1414",
-        "to_subject": "Communication Studies",
-        "to_code": "COMM"
-      },
-      {
-        "mid": "ENGL M1325",
-        "to_subject": "Film and Media Studies",
-        "to_code": "FTVE"
-      },
-      {
-        "mid": "ENGL M9031",
-        "to_subject": "Library Science",
-        "to_code": "LIBR"
-      },
-      {
-        "mid": "ENGL M1105",
-        "to_subject": "Film and Media Studies",
-        "to_code": "FTVE"
-      },
-      {
-        "mid": "ENGL M1381",
-        "to_subject": "Film and Media Studies",
-        "to_code": "FTVE"
       },
       {
         "mid": "COMP M9003",
@@ -209,151 +363,6 @@
         "mid": "NRSR M9001",
         "to_subject": "Licensed Vocational Nursing",
         "to_code": "VNRS"
-      },
-      {
-        "mid": "BUSI M1434",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1390",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1365",
-        "to_subject": "Counseling",
-        "to_code": "COUN"
-      },
-      {
-        "mid": "BUSI M9138",
-        "to_subject": "Furniture Making",
-        "to_code": "WWKF"
-      },
-      {
-        "mid": "BUSI M1423",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1295",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1269",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1424",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1093",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1335",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1341",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1009",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1439",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1076",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1453",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1455",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1012",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1224",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1097",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1336",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M9165",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M9176",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M9011",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M9017",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1090",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
-      },
-      {
-        "mid": "BUSI M1035",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1054",
-        "to_subject": "Accounting",
-        "to_code": "ACCT"
-      },
-      {
-        "mid": "BUSI M1092",
-        "to_subject": "Political Science",
-        "to_code": "POLS"
-      },
-      {
-        "mid": "BUSI M1137",
-        "to_subject": "Office Technologies",
-        "to_code": "BSOT"
       },
       {
         "mid": "DENT M1110",
