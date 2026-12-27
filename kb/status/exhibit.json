@@ -99,16 +99,16 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T20:35:56Z",
+  "written_at": "2026-12-27T20:42:05Z",
   "project": "exhibit",
   "next_step": {
-    "title": "The count after the nightly, then find and replace",
-    "text": "The list of exhibit names not curated should fall from 235 to about 207 after the next nightly. Find and replace across exhibit titles is in review."
+    "title": "The count after the nightly, then the old list leaves",
+    "text": "The list of exhibit names not curated should fall from 235 to about 207 after the next nightly. Then the old Exhibits list and its side panel leave the tab."
   },
   "changes": [
     {
-      "at": "2026-12-27T19:26:00Z",
-      "text": "Find and replace across exhibit titles is built and in review: it shows each change before it is saved, 200 at a time, with an Undo (PR 5610)."
+      "at": "2026-12-27T20:38:00Z",
+      "text": "Find and replace across exhibit titles is live: it shows each change before it is saved, 200 at a time, with an Undo that goes title by title (PR 5610)."
     },
     {
       "at": "2026-12-27T14:27:00Z",
