@@ -7,7 +7,8 @@
 //   (2) the element's own words are read, never a chip inside the sentence, nor the space beside it;
 //   (3) a word an opaque panel covers is not on screen, and the next word of its kind is still measured;
 //   (4) a word the panel covers in part is read up to the panel's edge;
-//   (5) a word under a clear layer, or one that takes no pointer, is still measured.
+//   (5) a word under a clear layer, or one that takes no pointer, is still measured;
+//   (6) a label kept for screen readers alone puts no ink on screen (SkyView's search label read 2.91:1 on the header it is clipped from).
 const fs = require("fs"), path = require("path"), { JSDOM } = require("jsdom");
 const src = fs.readFileSync(path.join(__dirname, "..", "scripts", "a11y.js"), "utf8");
 const from = src.indexOf("function CONTRAST() {"), to = src.indexOf("function EXEMPT_CHECK(");
@@ -20,17 +21,19 @@ const dom = new JSDOM(`<!doctype html><style>*{opacity:1;color:rgb(255,255,255);
 <h2 id="name">Valencia</h2>
 <p id="ask">Ask <a id="chip" style="background-color:rgb(255,255,255);color:rgb(0,47,109)">Sierra</a> about your credit</p>
 <span class="lab" id="a1"><b class="lab-w">Credit status</b></span><span class="lab" id="a2"><b class="lab-w">Region</b></span>
-<i id="half">How credit is given</i><i id="clear">Under a clear layer</i><i id="quiet" style="pointer-events:none">No pointer</i>
+<i id="half">How credit is given</i><i id="clear">Under a clear layer</i><i id="quiet" style="pointer-events:none">No pointer</i><label id="spoken" style="overflow:hidden">Search courses</label>
 </div><aside id="panel" style="background-color:rgb(255,255,255)"></aside><div id="glass"></div>`, { runScripts: "outside-only", pretendToBeVisual: true });
 const w = dom.window, d = w.document;
 const box = (left, top, width, height) => ({ left, top, width, height });
 // Every word's line box; the band is 1000 wide, the panel stands over everything from x = 700, the glass over y 300 to 330.
 const LINES = { name: [box(40, 10, 400, 232)], ask: { "Ask ": [box(40, 260, 30, 20)], " about your credit": [box(130, 260, 160, 20)] }, "Credit status": [box(760, 100, 90, 20)], Region: [box(500, 100, 60, 20)],
-  half: [box(640, 140, 120, 20)], clear: [box(40, 300, 120, 20)], quiet: [box(720, 200, 80, 20)] };
-w.Element.prototype.getBoundingClientRect = () => box(0, 0, 100, 20);
+  half: [box(640, 140, 120, 20)], clear: [box(40, 300, 120, 20)], quiet: [box(720, 200, 80, 20)], spoken: [box(40, 340, 90, 20)] };
+w.Element.prototype.getBoundingClientRect = function () { return this.id === "spoken" ? box(40, 340, 1, 1) : box(0, 0, 100, 20); };
 const cut = [];
-w.Range.prototype.getClientRects = function () { const t = this.startContainer, p = t.parentElement; cut.push([t.data.slice(this.startOffset, this.endOffset), t.data]);
-  return p.id === "ask" ? LINES.ask[t.data] : LINES[p.id] || LINES[t.data.trim()] || []; };
+w.Range.prototype.getClientRects = function () { const t = this.startContainer, p = t.nodeType === 3 ? t.parentElement : t;
+  if (p !== t) cut.push([t.data.slice(this.startOffset, this.endOffset), t.data]);
+  if (p.id === "ask") return p !== t ? LINES.ask[t.data] : [LINES.ask["Ask "][0], box(72, 260, 50, 20), LINES.ask[" about your credit"][0]];
+  return LINES[p.id] || LINES[p.textContent.trim()] || []; };
 d.elementFromPoint = (x, y) => (x >= 700 ? d.getElementById("panel") : y >= 300 && y <= 330 ? d.getElementById("glass") : d.getElementById("band"));
 w.HTMLCanvasElement.prototype.getContext = () => ({ measureText: (t) => (t === "Valencia" ? { fontBoundingBoxAscent: 190, actualBoundingBoxAscent: 141, fontBoundingBoxDescent: 42, actualBoundingBoxDescent: 3 }
   : { fontBoundingBoxAscent: 15, actualBoundingBoxAscent: 15, fontBoundingBoxDescent: 5, actualBoundingBoxDescent: 5 }) });
@@ -46,5 +49,6 @@ const half = boxes("i#half") || [[0, 0, 0, 0]];
 check("(4) ⭐ a word half covered is read up to the panel's edge, never across it", half.length === 1 && half[0][0] === 640 && half[0][0] + half[0][2] <= 700 && half[0][2] >= 48, half);
 check("(5) a word under a clear layer is still measured", JSON.stringify(boxes("i#clear")) === "[[40,300,120,20]]", boxes("i#clear"));
 check("(5) a word that takes no pointer is still measured", JSON.stringify(boxes("i#quiet")) === "[[720,200,80,20]]", boxes("i#quiet"));
+check("(6) ⭐ a label kept for screen readers alone is not on screen", out.notPainted.includes("label#spoken") && !read("label#spoken").length, read("label#spoken"));
 console.log(`${n - bad}/${n} checks passed`);
 process.exit(bad ? 1 : 0);

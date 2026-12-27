@@ -416,7 +416,8 @@ function CONTRAST() {
      the words' own. Until 2026-12-27 it was every line box under the element, which cried wolf once the public headers turned white on blue:
        · a chip inside a sentence has its own ground and is measured on its own, yet its white counted against the sentence around it;
        · a 210px name's line box starts above its letters, in the white row over the header;
-       · behind an open panel, or the slide in front, the photograph shows what lies over the word.
+       · behind an open panel, or the slide in front, the photograph shows what lies over the word;
+       · a label kept for screen readers alone, a 1px box that clips its words, puts none on screen.
      So: the element's own text, from its tallest letter to its lowest, where nothing opaque lies over it. */
   const pen = document.createElement("canvas").getContext("2d");
   const coveredAt = (el, x, y) => {
@@ -430,6 +431,10 @@ function CONTRAST() {
   };
   const inkBoxes = (el, cs) => {
     const lines = [], open = [];
+    for (let q = el; q && q !== document.body; q = q.parentElement) {
+      const b = q.getBoundingClientRect();
+      if (b.width <= 1 && b.height <= 1 && getComputedStyle(q).overflow !== "visible") return { boxes: [], covered: true };
+    }
     pen.font = cs.font;
     el.childNodes.forEach((n) => {
       if (n.nodeType !== 3 || !n.textContent.trim()) return;
@@ -826,7 +831,7 @@ function MOTION(known) {
           fails.forEach((f) => note(route.name, `contrast  ${f.ratio}:1 (needs ${f.need}) ${f.fg || "?"} on ${f.bg || "?"} ${f.el} ${f.size}px [${f.over}] "${f.text}"`));
           c.unmeasurable.forEach((u) => note(route.name, `contrast  unmeasurable: ${u.el} ${u.color} — ${u.why}`));
           if (verbose) console.log(`   ${route.name || "(page)"}: ${c.results.length - fails.length}/${c.results.length} painted pairs meet AA` +
-            (c.notPainted.length ? `; ${c.notPainted.length} not on screen (opacity 0, a scroll reveal; or under an open panel)` : ""));
+            (c.notPainted.length ? `; ${c.notPainted.length} not on screen (opacity 0, a scroll reveal; under an open panel; or for screen readers alone)` : ""));
 
           const h = await page.evaluate(HEADINGS);
           if (h.first !== 1) note(route.name, `headings  starts at h${h.first === null ? "—(none)" : h.first}, not h1`);
