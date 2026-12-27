@@ -76,3 +76,18 @@ You are Sky 880. Sky 879 closed here, at Sam's word. College Collections is the 
 - **A share read from a built file needs two steps:** first the line, then, once `main` has built it, the card that shows it.
 
 Friction issues: [#5484](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5484), filed earlier in this session; none new.
+
+## Night run (S880n), 2026-12-27
+
+**The 06:12Z firing.** Sky 879 closed at 01:45Z and no session was live (the newest open pull request, COBIx's [#5570](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5570), last moved at 02:35Z), so this firing ran as S880n and leaves the number 880 for the session Sam opens. Lock `S880n 2026-12-27T06:12Z`, taken and released.
+
+- **Mode: one session, no workers.** Ready to read: 3 programs (floor 25; 30 more wait on a reader change), so no paid read; Saturday Pacific, so no rotation capture; the outline queue's largest new-only reread asks for 76 courses, far under 400 pages on one host. The missing pieces run stays Sky 880's first work; this firing kept to the outline queue and the daily steps.
+- **The dashboard run** for December 27 UTC is dispatched: 52067425845.
+- **`main` read red to the merge workflow from 02:18Z to about 06:17Z, and no code was wrong.** In run 52040584451 on head `48792218`, `pages_size` hung in its checkout and its 15-minute limit canceled it, so `test` failed while every suite and lint passed. The merge workflow held #5570 with *main's JS tests are red*. One rerun of the failed jobs passed (attempt 2). Memory: `f-hung-checkout-cancels-pages-size-main-reads-red-s880n`.
+- **Course outlines (step 11), both runs started, neither waited on.** The full read: Crafton Hills College, a new-only reread of 76 courses from index 44477383894, draft [#5571](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5571) (`claude/slo-crafton_hills-s880n`, read run 52067593461). The preparation run: Clovis Community College, a fresh index of `clovis.curriqunet.com`, draft [#5572](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5572) (`claude/slo-clovis_community-s880n`, index run 52067596634). **Next firing:** pull each branch, run `python3 scripts/next_slo_colleges.py --all`, then the standing test and the `.load` for Crafton Hills. No other outline run today (UTC).
+- **Credential watch (step 10), December 27:** no change at seven issuers (Cisco, NVIDIA, Meta, Databricks, CompTIA, ISC2, ISACA), 0 added and 0 changed; the read dates moved, in [#5573](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5573), which carries this section. Steps 3 and 4 (unverified rows, skills) were not run. December 26 has no report.
+- **Steps 6, 7 and 9, read live at 06:18Z:** six Library briefs are requested and wait for each person's *Make the draft*; no rule sent from the Exhibits tab is open; no re-analysis request is open. Step 8 was not run.
+- **Open pull requests:** #5570 (COBIx's 13 rulings rows, docs only, green) is the merge workflow's to merge now that `main` reads green; this firing merged nothing by hand.
+- **Let go:** this firing held no pull request subscription, check-in or artifact watch.
+
+Mode: single (3 programs ready, 76 outline pages due, 0 open requests). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: model cost not measured + $0 paid reads; 06:12-06:19 UTC. Collected: 0/0 rows; outline rows 0 (the read is in flight). Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
