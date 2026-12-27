@@ -1,0 +1,20 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fourth read of El Camino. The college's outcomes office lists its program outcome statements by department, one PDF each (read 52159988192). This asks for one of them, Accounting, whose programs hold no outcomes, to see how a statement names its program. One document, once; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "El Camino College",
+ "questions": {
+  "outcomes": "Whether this document prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.elcamino.edu/academics/slo/PLO_Statements_Alignment_Timelines/ACCTG%20Program%20PLO%20Statements.pdf"
+  }
+ ]
+}
