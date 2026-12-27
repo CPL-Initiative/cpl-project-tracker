@@ -101,9 +101,9 @@ tmp = tempfile.mkdtemp()
 try:
     # ── 1 and 2: eligibility, the stamp, the receipt, a quiet second night ──
     fixture(tmp)
-    dry = quiet(A.apply, tmp, NOW, write=False)
+    dry = quiet(A.apply, tmp, NOW, names=False, write=False)
     check("a dry run writes nothing", receipts(tmp) == [] and not A.is_ai_checked(ut_of(tmp)["CompTIA A+ cert"]), dry)
-    s = quiet(A.apply, tmp, NOW)
+    s = quiet(A.apply, tmp, NOW, names=False)
     ut = ut_of(tmp)
     stamped = sorted(k for k, e in ut.items() if A.is_ai_checked(e))
     check("only the unstamped May titles at 0.9+ still in MAP with no person's save are stamped",
@@ -124,7 +124,7 @@ try:
           len(rs) == 1 and rec.get("count") == 3 and sorted(r["raw"] for r in rec["rows"]) == stamped
           and all(r["before"] == {"reviewed_at": None, "reviewed_by": None} for r in rec["rows"])
           and "D13" in rec.get("ruling", ""), rec)
-    s2 = quiet(A.apply, tmp, NOW)
+    s2 = quiet(A.apply, tmp, NOW, names=False)
     check("a second night stamps nothing and writes no receipt", s2["stamped"] == 0 and s2["handed"] == 0
           and len(receipts(tmp)) == 1, s2)
 
@@ -136,7 +136,7 @@ try:
                                 "reviewed_at": "2026-12-18T16:00:00+00:00"},
             "AWS CCP": {"unified_title": "AWS Certified Cloud Practitioner", "reviewed_by": "cer-procedure-x@bot",
                         "reviewed_at": "2026-12-18T16:00:00+00:00"}}}, f)
-    h = quiet(A.apply, tmp, NOW)
+    h = quiet(A.apply, tmp, NOW, names=False)
     ut = ut_of(tmp)
     check("a person's same-title save takes the stamp over: their name and time, no AI-checked kind",
           h["handed"] == 1 and ut["CompTIA A+ cert"]["reviewed_by"] == "jessica@example.edu"
@@ -177,7 +177,7 @@ try:
           and ut["Cohort stamped"]["reviewed_by"].startswith("cer-clep"), ut)
     check("undo writes its receipt and the hold", any(r.startswith("undo_") for r in receipts(tmp))
           and os.path.exists(os.path.join(tmp, A.HOLD_REL)))
-    held = quiet(A.apply, tmp, NOW)
+    held = quiet(A.apply, tmp, NOW, names=False)
     check("the nightly stamps nothing while the hold stands", held["held"] and not any(A.is_ai_checked(e) for e in ut_of(tmp).values()),
           held)
 finally:
