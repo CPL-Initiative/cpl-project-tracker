@@ -777,7 +777,8 @@ GUEST_TENANTS = {"bakersfield": "bakersfield", "westvalley": "west_valley", "dea
                  "sccollege": "santiago_canyon",
                  # Palo Verde (S880, 2026-12-27): Sam found its public page, pvc.elumenapp.com/public/?orgEntityId=13, on
                  # 2026-12-08; its accreditation page lists outcomes under older codes only.
-                 "pvc": "palo_verde"}
+                 "pvc": "palo_verde",
+                 "yc": "yuba", "canyons": "college_of_the_canyons"}
 GUEST_KEPT = ("course_id", "control_number", "tenant", "code_printed", "title", "units", "units_max",
               "credit_status", "start_term", "end_term", "description")
 
