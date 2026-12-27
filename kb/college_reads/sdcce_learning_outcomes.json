@@ -1,0 +1,34 @@
+{
+ "_readme": "S880, 2026-12-27. San Diego College of Continuing Education's 199 outlines were read whole on 2026-11-22 (run 45018663453) and print objectives and no course learning outcome, while the same report at City, Mesa and Miramar prints them. The college's 2017 course outline guide says an outline lists institutional outcomes, not course ones. This read asks whether the college publishes its course or program outcome statements on its own outcomes pages, and where. One load of each page; a refusal stands.",
+ "college": "San Diego College of Continuing Education",
+ "questions": {
+  "outcomes_text": "Whether the page prints or links the outcome statements themselves, by course or by program, rather than reports of participation.",
+  "where": "The system or file the page says holds them (for example an outcomes repository, the catalog or a PDF per program)."
+ },
+ "keywords": [
+  "[Oo]utcome[^<\"]{0,160}",
+  "SLOs?[^<\"]{0,160}",
+  "[Rr]epository[^<\"]{0,120}",
+  "[Aa]nthology[^<\"]{0,120}",
+  "[Cc]atalog[^<\"]{0,120}",
+  "[Bb]y (?:[Cc]ourse|[Pp]rogram)[^<\"]{0,120}"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes_text",
+    "where"
+   ],
+   "url": "https://slo.sdcce.edu/",
+   "links": "slo|outcome|program|course|rubric|resources"
+  },
+  {
+   "answers": [
+    "outcomes_text",
+    "where"
+   ],
+   "url": "https://sdcce.edu/about-us/offices/institutional-effectiveness/sdcce-outcomes-and-assessment.html",
+   "links": "slo|outcome|program|course|repository|anthology"
+  }
+ ]
+}
