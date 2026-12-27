@@ -31,6 +31,8 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 - **CPL Pathways front page: PR 5628 c79cb2c74 files=16 opened as a draft, 22:27Z.** Mark it ready when its fast tests are green; the picture went to Sam at 22:25Z.
 
+- **#5625 merged 22:38Z** (Courses filing). **#5624:** `fast` timed out because the runner's checkout took 35 minutes; its one re-run was asked at 22:40Z and a comment says so. No second re-run.
+
 ## NEWEST STATE, 116 (Dec 27, 22:39Z by the clock)
 
 - **#5627 merged 22:37Z and round 2 is live, read back at 22:40Z:** 100 records, 322 outcomes. Both rounds: 788 records, 2,451 outcomes. **Left:** fill `LIVE_RESULT` in `kb/_program_outcomes_add.py` for rounds 1 and 2 (rides on the next round's branch).
