@@ -412,6 +412,14 @@ function CONTRAST() {
     return stops.length ? stops : null;
   };
 
+  /* An element's opacity at the end of its fade, never halfway: the photograph of a drawn ground is taken with transitions off, so a slide still coming in
+     stands there at full strength (My CPL Story's closing slide is read 600ms into an 800ms fade). */
+  const ends = new Map();
+  (document.getAnimations ? document.getAnimations() : []).forEach((a) => {
+    if (a.transitionProperty === "opacity" && !a.effect.pseudoElement) ends.set(a.effect.target, a.effect.getKeyframes().pop().opacity);
+  });
+  const opacityOf = (e) => parseFloat(ends.has(e) ? ends.get(e) : getComputedStyle(e).opacity);
+
   /* WHERE AN ELEMENT'S OWN WORDS PUT INK ON SCREEN. A ground no style can name is read off a photograph, pixel by pixel, so the area read has to be
      the words' own. Until 2026-12-27 it was every line box under the element, which cried wolf once the public headers turned white on blue:
        · a chip inside a sentence has its own ground and is measured on its own, yet its white counted against the sentence around it;
@@ -420,26 +428,35 @@ function CONTRAST() {
        · a label kept for screen readers alone, a 1px box that clips its words, puts none on screen.
      So: the element's own text, from its tallest letter to its lowest, where nothing opaque lies over it. */
   const pen = document.createElement("canvas").getContext("2d");
+  /* The letters as they are drawn, not as they are written: "aeon" under text-transform:capitalize stands a capital tall, and its top would be cut off. */
+  const drawn = { uppercase: (t) => t.toUpperCase(), lowercase: (t) => t.toLowerCase(),
+    capitalize: (t) => t.replace(/(^|[^\p{L}\p{M}\p{N}'\u2019])(\p{L})/gu, (m, gap, first) => gap + first.toUpperCase()) };
+  /* WHAT LIES OVER A POINT OF A WORD, in the browser's own paint order: a solid box listed before the word and not inside it. Until the review of #5609 this
+     walked up from the topmost box, and called a word covered when only a panel's clear child lay over it while the panel's own fill painted below the word.
+     A word that takes no hit itself (scrolled out of its box, or inert behind an open panel) stands where its nearest listed parent stands. */
+  const solidOver = (t, el) => {
+    const c = parse(getComputedStyle(t).backgroundColor);
+    if (!c || c.a !== 1) return false;
+    for (; t && !t.contains(el); t = t.parentElement) if (opacityOf(t) < 1) return false;   // a veil: the word shows through
+    return true;
+  };
   const coveredAt = (el, x, y) => {
-    let t = document.elementFromPoint(x, y);
-    if (!t || t.contains(el) || el.contains(t)) return false;
-    for (; t && !t.contains(el); t = t.parentElement) {
-      const c = parse(getComputedStyle(t).backgroundColor);
-      if (c && c.a === 1) return true;
-    }
-    return false;
+    const stack = document.elementsFromPoint(x, y), own = stack.indexOf(el), at = own < 0 ? stack.findIndex((t) => t.contains(el)) : own;
+    return stack.slice(0, at < 0 ? stack.length : at).some((t) => !el.contains(t) && solidOver(t, el));
   };
   const inkBoxes = (el, cs) => {
     const lines = [], open = [];
     for (let q = el; q && q !== document.body; q = q.parentElement) {
       const b = q.getBoundingClientRect();
-      if (b.width <= 1 && b.height <= 1 && getComputedStyle(q).overflow !== "visible") return { boxes: [], covered: true };
+      if (b.width <= 1 && b.height <= 1 && getComputedStyle(q).overflow !== "visible") return { boxes: [], share: 0, spoken: true };
     }
-    pen.font = cs.font;
+    // From the longhands: the shorthand reads empty beside tabular numerals or all-small-caps, and the pen would keep the font of the word before.
+    pen.font = `${(cs.fontStyle || "normal").split(" ")[0]} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    pen.fontVariantCaps = cs.fontVariantCaps || "normal";
     el.childNodes.forEach((n) => {
       if (n.nodeType !== 3 || !n.textContent.trim()) return;
       const range = document.createRange(); range.setStart(n, n.data.search(/\S/)); range.setEnd(n, n.data.trimEnd().length);   // a space beside a chip is no ink
-      const m = pen.measureText(cs.textTransform === "uppercase" ? n.textContent.toUpperCase() : n.textContent);
+      const m = pen.measureText((drawn[cs.textTransform] || String)(n.textContent));
       const above = Math.max(0, m.fontBoundingBoxAscent - m.actualBoundingBoxAscent - 1), below = Math.max(0, m.fontBoundingBoxDescent - m.actualBoundingBoxDescent - 1);
       Array.from(range.getClientRects()).filter((r) => r.width > 1 && r.height > 1)
         .forEach((r) => lines.push({ left: r.left, right: r.left + r.width, top: r.top + above, tall: Math.max(1, r.height - above - below) }));
@@ -457,10 +474,11 @@ function CONTRAST() {
       }
       if (from !== null) open.push({ ...l, left: from });
     });
-    return { boxes: open.map((l) => [l.left + scrollX, l.top + scrollY, l.right - l.left, l.tall]), covered: lines.length > 0 && !open.length };
+    const ink = (ls) => ls.reduce((sum, l) => sum + (l.right - l.left) * l.tall, 0);
+    return { boxes: open.map((l) => [l.left + scrollX, l.top + scrollY, l.right - l.left, l.tall]), share: lines.length ? ink(open) / ink(lines) : 1, covered: lines.length > 0 && !open.length };
   };
 
-  const results = [], unmeasurable = [], notPainted = [];
+  const results = [], unmeasurable = [], notPainted = [], covered = [];
   const seen = new Set();
   /* THE PAGE BEHIND A NATIVE MODAL DIALOG IS NOT WHAT IS ON SCREEN. showModal() makes it inert without an [inert] mark and lays the dialog
      and its backdrop over it, so a word there was scored against the dialog's own pixels (College Collections' Vision Statement, 2026-12-26:
@@ -476,7 +494,7 @@ function CONTRAST() {
     if (b.width === 0 || b.height === 0) return;
     const cs = getComputedStyle(el);
     if (cs.visibility === "hidden" || cs.display === "none") return;
-    if (parseFloat(cs.opacity) === 0) return;
+    if (opacityOf(el) === 0) return;
     if (el.closest(".skip-link, .sr-only, .s-sr")) return;
 
     let fg = parse(cs.color);
@@ -484,7 +502,7 @@ function CONTRAST() {
     // element opacity multiplies the text's own alpha — a .75-opacity pill is
     // painting lighter text than its `color` claims
     let opacity = 1, p = el;
-    while (p && p !== document.documentElement) { opacity *= parseFloat(getComputedStyle(p).opacity); p = p.parentElement; }
+    while (p && p !== document.documentElement) { opacity *= opacityOf(p); p = p.parentElement; }
     /* ⚠️ AN ANCESTOR AT opacity:0 PAINTS NOTHING, AND SCORING IT REPORTS 1:1 ON
        EVERY LINE OF A SCROLL-REVEAL SECTION. The first COBI sweep did exactly
        that: `our-process` wraps its sections in `.op-reveal{opacity:0}` and the
@@ -521,7 +539,9 @@ function CONTRAST() {
 
     if (image || (!bg && !stops)) {
       const ink = inkBoxes(el, cs);
-      if (ink.covered) { seen.delete(label + "|" + cs.color); notPainted.push(label); return; }   // the next word of its kind is still measured
+      if (ink.share < 0.5) seen.delete(label + "|" + cs.color);   // little or none of it shows, so the next word of its kind is measured too
+      if (ink.covered) covered.push({ el: label, text });          // named on every run (coveredLine)
+      if (ink.covered || ink.spoken) { notPainted.push(label); return; }
       unmeasurable.push({ el: label, color: cs.color, why: image ? "image background" : "no opaque background found", fg, need, size, text, boxes: ink.boxes });
       return;
     }
@@ -542,7 +562,17 @@ function CONTRAST() {
                    fg: worstFg ? hex(worstFg) : null, bg: worstBg ? hex(worstBg) : null,
                    over: stops ? `gradient (worst of ${candidates.length} stops)` : "solid" });
   });
-  return { results, unmeasurable, notPainted };
+  return { results, unmeasurable, notPainted, covered };
+}
+
+/* THE WORDS A RUN LEFT OUT BECAUSE SOMETHING SOLID LIES OVER THEM, by name and on every run. A view that leaves a panel open over its header takes the
+   header's words out of the contrast check, and until the review of #5609 only --verbose said how many: the run still read as clean. Not a finding, so it
+   never fails a route; it is there to be read. */
+function coveredLine(route, covered) {
+  const kinds = new Map();
+  covered.forEach((c) => kinds.set(c.el, (kinds.get(c.el) || []).concat(c.text)));
+  return `   ${route || "(page)"}: contrast  not on screen (covered), so not measured: ` +
+    [...kinds].map(([el, texts]) => `${el}${texts.length > 1 ? ` x${texts.length}` : ""} "${texts[0]}"`).join(" | ");
 }
 
 /* Every target-size exemption pays for itself: the control it names as the
@@ -830,6 +860,7 @@ function MOTION(known) {
           const fails = c.results.filter((x) => !x.pass);
           fails.forEach((f) => note(route.name, `contrast  ${f.ratio}:1 (needs ${f.need}) ${f.fg || "?"} on ${f.bg || "?"} ${f.el} ${f.size}px [${f.over}] "${f.text}"`));
           c.unmeasurable.forEach((u) => note(route.name, `contrast  unmeasurable: ${u.el} ${u.color} — ${u.why}`));
+          if (c.covered.length) console.log(coveredLine(route.name, c.covered));
           if (verbose) console.log(`   ${route.name || "(page)"}: ${c.results.length - fails.length}/${c.results.length} painted pairs meet AA` +
             (c.notPainted.length ? `; ${c.notPainted.length} not on screen (opacity 0, a scroll reveal; under an open panel; or for screen readers alone)` : ""));
 
