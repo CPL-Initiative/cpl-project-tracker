@@ -1,0 +1,3879 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_wcc",
+ "load_run": "52137687620",
+ "reads": [
+  "kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 642,
+ "inserted": 642,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 178409,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ACCT 3"
+  },
+  {
+   "id": 178410,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ACCT 3"
+  },
+  {
+   "id": 178411,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ACCT 50"
+  },
+  {
+   "id": 178412,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ACCT 50"
+  },
+  {
+   "id": 178413,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ACCT1"
+  },
+  {
+   "id": 178414,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ACCT1"
+  },
+  {
+   "id": 178415,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ACCT2"
+  },
+  {
+   "id": 178416,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ACCT2"
+  },
+  {
+   "id": 178417,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ACCT6"
+  },
+  {
+   "id": 178418,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ACCT6"
+  },
+  {
+   "id": 178419,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ACCT9"
+  },
+  {
+   "id": 178420,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ACCT9"
+  },
+  {
+   "id": 178421,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG 60"
+  },
+  {
+   "id": 178422,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG 60"
+  },
+  {
+   "id": 178423,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG11"
+  },
+  {
+   "id": 178424,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG11"
+  },
+  {
+   "id": 178425,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG12"
+  },
+  {
+   "id": 178426,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG12"
+  },
+  {
+   "id": 178427,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG15"
+  },
+  {
+   "id": 178428,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG15"
+  },
+  {
+   "id": 178429,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG19"
+  },
+  {
+   "id": 178430,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG19"
+  },
+  {
+   "id": 178431,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG20"
+  },
+  {
+   "id": 178432,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG20"
+  },
+  {
+   "id": 178433,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG32"
+  },
+  {
+   "id": 178434,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG32"
+  },
+  {
+   "id": 178435,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG36"
+  },
+  {
+   "id": 178436,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG36"
+  },
+  {
+   "id": 178437,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG37"
+  },
+  {
+   "id": 178438,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG37"
+  },
+  {
+   "id": 178439,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG38"
+  },
+  {
+   "id": 178440,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG38"
+  },
+  {
+   "id": 178441,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG39"
+  },
+  {
+   "id": 178442,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG39"
+  },
+  {
+   "id": 178443,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG4"
+  },
+  {
+   "id": 178444,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG4"
+  },
+  {
+   "id": 178445,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG40"
+  },
+  {
+   "id": 178446,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG40"
+  },
+  {
+   "id": 178447,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG42"
+  },
+  {
+   "id": 178448,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG42"
+  },
+  {
+   "id": 178449,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG45"
+  },
+  {
+   "id": 178450,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG45"
+  },
+  {
+   "id": 178451,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG45L"
+  },
+  {
+   "id": 178452,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG45L"
+  },
+  {
+   "id": 178453,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG46"
+  },
+  {
+   "id": 178454,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG46"
+  },
+  {
+   "id": 178455,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AG5"
+  },
+  {
+   "id": 178456,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AG5"
+  },
+  {
+   "id": 178457,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AJ1"
+  },
+  {
+   "id": 178458,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AJ1"
+  },
+  {
+   "id": 178459,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AJ10"
+  },
+  {
+   "id": 178460,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AJ10"
+  },
+  {
+   "id": 178461,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AJ11"
+  },
+  {
+   "id": 178462,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AJ11"
+  },
+  {
+   "id": 178463,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AJ13"
+  },
+  {
+   "id": 178464,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AJ13"
+  },
+  {
+   "id": 178465,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AJ14"
+  },
+  {
+   "id": 178466,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AJ14"
+  },
+  {
+   "id": 178467,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AJ15"
+  },
+  {
+   "id": 178468,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AJ15"
+  },
+  {
+   "id": 178469,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AJ16"
+  },
+  {
+   "id": 178470,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AJ16"
+  },
+  {
+   "id": 178471,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AJ19"
+  },
+  {
+   "id": 178472,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AJ19"
+  },
+  {
+   "id": 178473,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "AJ40"
+  },
+  {
+   "id": 178474,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "AJ40"
+  },
+  {
+   "id": 178475,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ANTHC1001"
+  },
+  {
+   "id": 178476,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ANTHC1001"
+  },
+  {
+   "id": 178477,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ANTHC1001L"
+  },
+  {
+   "id": 178478,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ANTHC1001L"
+  },
+  {
+   "id": 178479,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ANTHR2"
+  },
+  {
+   "id": 178480,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ANTHR2"
+  },
+  {
+   "id": 178481,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ANTHR3"
+  },
+  {
+   "id": 178482,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ANTHR3"
+  },
+  {
+   "id": 178483,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ART 11"
+  },
+  {
+   "id": 178484,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ART 11"
+  },
+  {
+   "id": 178485,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ART 1A"
+  },
+  {
+   "id": 178486,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ART 1A"
+  },
+  {
+   "id": 178487,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ART 1B"
+  },
+  {
+   "id": 178488,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ART 1B"
+  },
+  {
+   "id": 178489,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ART 1C"
+  },
+  {
+   "id": 178490,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ART 1C"
+  },
+  {
+   "id": 178491,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ART 4A"
+  },
+  {
+   "id": 178492,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ART 4A"
+  },
+  {
+   "id": 178493,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ART 4B"
+  },
+  {
+   "id": 178494,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ART 4B"
+  },
+  {
+   "id": 178495,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ART 5"
+  },
+  {
+   "id": 178496,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ART 5"
+  },
+  {
+   "id": 178497,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ART 9A"
+  },
+  {
+   "id": 178498,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ART 9A"
+  },
+  {
+   "id": 178499,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ART 9B"
+  },
+  {
+   "id": 178500,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ART 9B"
+  },
+  {
+   "id": 178501,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ASTRC1000"
+  },
+  {
+   "id": 178502,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ASTRC1000"
+  },
+  {
+   "id": 178503,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA 15"
+  },
+  {
+   "id": 178504,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA 15"
+  },
+  {
+   "id": 178505,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA 20"
+  },
+  {
+   "id": 178506,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA 20"
+  },
+  {
+   "id": 178507,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA 33"
+  },
+  {
+   "id": 178508,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA 33"
+  },
+  {
+   "id": 178509,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA 37"
+  },
+  {
+   "id": 178510,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA 37"
+  },
+  {
+   "id": 178511,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA 60"
+  },
+  {
+   "id": 178512,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA 60"
+  },
+  {
+   "id": 178513,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA 64"
+  },
+  {
+   "id": 178514,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA 64"
+  },
+  {
+   "id": 178515,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA 67"
+  },
+  {
+   "id": 178516,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA 67"
+  },
+  {
+   "id": 178517,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA 68"
+  },
+  {
+   "id": 178518,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA 68"
+  },
+  {
+   "id": 178519,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA557"
+  },
+  {
+   "id": 178520,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA557"
+  },
+  {
+   "id": 178521,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA558"
+  },
+  {
+   "id": 178522,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA558"
+  },
+  {
+   "id": 178523,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BCA59"
+  },
+  {
+   "id": 178524,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BCA59"
+  },
+  {
+   "id": 178525,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BIOL 1"
+  },
+  {
+   "id": 178526,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BIOL 1"
+  },
+  {
+   "id": 178527,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BIOL 4"
+  },
+  {
+   "id": 178528,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BIOL 4"
+  },
+  {
+   "id": 178529,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 178530,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 178531,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BIOL 6"
+  },
+  {
+   "id": 178532,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BIOL 6"
+  },
+  {
+   "id": 178533,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BIOL15"
+  },
+  {
+   "id": 178534,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BIOL15"
+  },
+  {
+   "id": 178535,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BIOL24"
+  },
+  {
+   "id": 178536,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BIOL24"
+  },
+  {
+   "id": 178537,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BIOL25"
+  },
+  {
+   "id": 178538,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BIOL25"
+  },
+  {
+   "id": 178539,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BIOL7"
+  },
+  {
+   "id": 178540,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BIOL7"
+  },
+  {
+   "id": 178541,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "BIOLC1000"
+  },
+  {
+   "id": 178542,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "BIOLC1000"
+  },
+  {
+   "id": 178543,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CDEVC1000"
+  },
+  {
+   "id": 178544,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CDEVC1000"
+  },
+  {
+   "id": 178545,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CHEM 18A"
+  },
+  {
+   "id": 178546,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CHEM 18A"
+  },
+  {
+   "id": 178547,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 178548,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 178549,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 178550,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 178551,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CHEM10"
+  },
+  {
+   "id": 178552,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CHEM10"
+  },
+  {
+   "id": 178553,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CHEM18B"
+  },
+  {
+   "id": 178554,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CHEM18B"
+  },
+  {
+   "id": 178555,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CHEM2A"
+  },
+  {
+   "id": 178556,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CHEM2A"
+  },
+  {
+   "id": 178557,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CHEM2B"
+  },
+  {
+   "id": 178558,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CHEM2B"
+  },
+  {
+   "id": 178559,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "COMMC1000"
+  },
+  {
+   "id": 178560,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "COMMC1000"
+  },
+  {
+   "id": 178561,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "COMMC1004"
+  },
+  {
+   "id": 178562,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "COMMC1004"
+  },
+  {
+   "id": 178563,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "COUNS 10"
+  },
+  {
+   "id": 178564,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "COUNS 10"
+  },
+  {
+   "id": 178565,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "COUNS 25"
+  },
+  {
+   "id": 178566,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "COUNS 25"
+  },
+  {
+   "id": 178567,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL 550"
+  },
+  {
+   "id": 178568,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL 550"
+  },
+  {
+   "id": 178569,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL 554"
+  },
+  {
+   "id": 178570,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL 554"
+  },
+  {
+   "id": 178571,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL10"
+  },
+  {
+   "id": 178572,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL10"
+  },
+  {
+   "id": 178573,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL11"
+  },
+  {
+   "id": 178574,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL11"
+  },
+  {
+   "id": 178575,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL20"
+  },
+  {
+   "id": 178576,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL20"
+  },
+  {
+   "id": 178577,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL21"
+  },
+  {
+   "id": 178578,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL21"
+  },
+  {
+   "id": 178579,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL32"
+  },
+  {
+   "id": 178580,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL32"
+  },
+  {
+   "id": 178581,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL50"
+  },
+  {
+   "id": 178582,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL50"
+  },
+  {
+   "id": 178583,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL51"
+  },
+  {
+   "id": 178584,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL51"
+  },
+  {
+   "id": 178585,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL52"
+  },
+  {
+   "id": 178586,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL52"
+  },
+  {
+   "id": 178587,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL53"
+  },
+  {
+   "id": 178588,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL53"
+  },
+  {
+   "id": 178589,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL54"
+  },
+  {
+   "id": 178590,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL54"
+  },
+  {
+   "id": 178591,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL55"
+  },
+  {
+   "id": 178592,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL55"
+  },
+  {
+   "id": 178593,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL56"
+  },
+  {
+   "id": 178594,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL56"
+  },
+  {
+   "id": 178595,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "CUL6"
+  },
+  {
+   "id": 178596,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "CUL6"
+  },
+  {
+   "id": 178597,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE10"
+  },
+  {
+   "id": 178598,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE10"
+  },
+  {
+   "id": 178599,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE11"
+  },
+  {
+   "id": 178600,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE11"
+  },
+  {
+   "id": 178601,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE14"
+  },
+  {
+   "id": 178602,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE14"
+  },
+  {
+   "id": 178603,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE17"
+  },
+  {
+   "id": 178604,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE17"
+  },
+  {
+   "id": 178605,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE18"
+  },
+  {
+   "id": 178606,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE18"
+  },
+  {
+   "id": 178607,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE1A"
+  },
+  {
+   "id": 178608,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE1A"
+  },
+  {
+   "id": 178609,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE1B"
+  },
+  {
+   "id": 178610,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE1B"
+  },
+  {
+   "id": 178611,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE27"
+  },
+  {
+   "id": 178612,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE27"
+  },
+  {
+   "id": 178613,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE2A"
+  },
+  {
+   "id": 178614,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE2A"
+  },
+  {
+   "id": 178615,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE2B"
+  },
+  {
+   "id": 178616,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE2B"
+  },
+  {
+   "id": 178617,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE31"
+  },
+  {
+   "id": 178618,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE31"
+  },
+  {
+   "id": 178619,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE37"
+  },
+  {
+   "id": 178620,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE37"
+  },
+  {
+   "id": 178621,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE39"
+  },
+  {
+   "id": 178622,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE39"
+  },
+  {
+   "id": 178623,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE4"
+  },
+  {
+   "id": 178624,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE4"
+  },
+  {
+   "id": 178625,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE42"
+  },
+  {
+   "id": 178626,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE42"
+  },
+  {
+   "id": 178627,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE43"
+  },
+  {
+   "id": 178628,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE43"
+  },
+  {
+   "id": 178629,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE45"
+  },
+  {
+   "id": 178630,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE45"
+  },
+  {
+   "id": 178631,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE7"
+  },
+  {
+   "id": 178632,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE7"
+  },
+  {
+   "id": 178633,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECE8"
+  },
+  {
+   "id": 178634,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECE8"
+  },
+  {
+   "id": 178635,
+   "kind": "objective",
+   "college": "Yuba College",
+   "course_code": "ECOL 10"
+  },
+  {
+   "id": 178636,
+   "kind": "slo",
+   "college": "Yuba College",
+   "course_code": "ECOL 10"
+  },
+  {
+   "id": 178637,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECONC2001"
+  },
+  {
+   "id": 178638,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECONC2001"
+  },
+  {
+   "id": 178639,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ECONC2002"
+  },
+  {
+   "id": 178640,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ECONC2002"
+  },
+  {
+   "id": 178641,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "EMT 252"
+  },
+  {
+   "id": 178642,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "EMT 252"
+  },
+  {
+   "id": 178643,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "EMT 510"
+  },
+  {
+   "id": 178644,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "EMT 510"
+  },
+  {
+   "id": 178645,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "EMT60"
+  },
+  {
+   "id": 178646,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "EMT60"
+  },
+  {
+   "id": 178647,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "EMT61"
+  },
+  {
+   "id": 178648,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "EMT61"
+  },
+  {
+   "id": 178649,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "EMT62"
+  },
+  {
+   "id": 178650,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "EMT62"
+  },
+  {
+   "id": 178651,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGL 1X"
+  },
+  {
+   "id": 178652,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGL 1X"
+  },
+  {
+   "id": 178653,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGL30A"
+  },
+  {
+   "id": 178654,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGL30A"
+  },
+  {
+   "id": 178655,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGL30B"
+  },
+  {
+   "id": 178656,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGL30B"
+  },
+  {
+   "id": 178657,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGL31"
+  },
+  {
+   "id": 178658,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGL31"
+  },
+  {
+   "id": 178659,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGL40"
+  },
+  {
+   "id": 178660,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGL40"
+  },
+  {
+   "id": 178661,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGL41"
+  },
+  {
+   "id": 178662,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGL41"
+  },
+  {
+   "id": 178663,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGL42"
+  },
+  {
+   "id": 178664,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGL42"
+  },
+  {
+   "id": 178665,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGL46A"
+  },
+  {
+   "id": 178666,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGL46A"
+  },
+  {
+   "id": 178667,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGL46B"
+  },
+  {
+   "id": 178668,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGL46B"
+  },
+  {
+   "id": 178669,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGLC1000"
+  },
+  {
+   "id": 178670,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGLC1000"
+  },
+  {
+   "id": 178671,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGLC1001"
+  },
+  {
+   "id": 178672,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGLC1001"
+  },
+  {
+   "id": 178673,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENGLC1003"
+  },
+  {
+   "id": 178674,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENGLC1003"
+  },
+  {
+   "id": 178675,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR10"
+  },
+  {
+   "id": 178676,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR10"
+  },
+  {
+   "id": 178677,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR11"
+  },
+  {
+   "id": 178678,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR11"
+  },
+  {
+   "id": 178679,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR15"
+  },
+  {
+   "id": 178680,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR15"
+  },
+  {
+   "id": 178681,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR20"
+  },
+  {
+   "id": 178682,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR20"
+  },
+  {
+   "id": 178683,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR21"
+  },
+  {
+   "id": 178684,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR21"
+  },
+  {
+   "id": 178685,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR24"
+  },
+  {
+   "id": 178686,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR24"
+  },
+  {
+   "id": 178687,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR50"
+  },
+  {
+   "id": 178688,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR50"
+  },
+  {
+   "id": 178689,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR51"
+  },
+  {
+   "id": 178690,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR51"
+  },
+  {
+   "id": 178691,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR550"
+  },
+  {
+   "id": 178692,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR550"
+  },
+  {
+   "id": 178693,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR551"
+  },
+  {
+   "id": 178694,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVHR551"
+  },
+  {
+   "id": 178695,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC20"
+  },
+  {
+   "id": 178696,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC20"
+  },
+  {
+   "id": 178697,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC21"
+  },
+  {
+   "id": 178698,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC21"
+  },
+  {
+   "id": 178699,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC22"
+  },
+  {
+   "id": 178700,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC22"
+  },
+  {
+   "id": 178701,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC23"
+  },
+  {
+   "id": 178702,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC23"
+  },
+  {
+   "id": 178703,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC24"
+  },
+  {
+   "id": 178704,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC24"
+  },
+  {
+   "id": 178705,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC25"
+  },
+  {
+   "id": 178706,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ENVTC25"
+  },
+  {
+   "id": 178707,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 1A"
+  },
+  {
+   "id": 178708,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 1A"
+  },
+  {
+   "id": 178709,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 250"
+  },
+  {
+   "id": 178710,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 250"
+  },
+  {
+   "id": 178711,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 252"
+  },
+  {
+   "id": 178712,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 252"
+  },
+  {
+   "id": 178713,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 260"
+  },
+  {
+   "id": 178714,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 260"
+  },
+  {
+   "id": 178715,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 265"
+  },
+  {
+   "id": 178716,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 265"
+  },
+  {
+   "id": 178717,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 266"
+  },
+  {
+   "id": 178718,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 266"
+  },
+  {
+   "id": 178719,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 565"
+  },
+  {
+   "id": 178720,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 565"
+  },
+  {
+   "id": 178721,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 566"
+  },
+  {
+   "id": 178722,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 566"
+  },
+  {
+   "id": 178723,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 575"
+  },
+  {
+   "id": 178724,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 575"
+  },
+  {
+   "id": 178725,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 70"
+  },
+  {
+   "id": 178726,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL 70"
+  },
+  {
+   "id": 178727,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL510"
+  },
+  {
+   "id": 178728,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL510"
+  },
+  {
+   "id": 178729,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL512"
+  },
+  {
+   "id": 178730,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL512"
+  },
+  {
+   "id": 178731,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL520"
+  },
+  {
+   "id": 178732,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL520"
+  },
+  {
+   "id": 178733,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL540"
+  },
+  {
+   "id": 178734,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL540"
+  },
+  {
+   "id": 178735,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL550"
+  },
+  {
+   "id": 178736,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL550"
+  },
+  {
+   "id": 178737,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL552"
+  },
+  {
+   "id": 178738,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL552"
+  },
+  {
+   "id": 178739,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL560"
+  },
+  {
+   "id": 178740,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL560"
+  },
+  {
+   "id": 178741,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ESOL570"
+  },
+  {
+   "id": 178742,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ESOL570"
+  },
+  {
+   "id": 178743,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN 21"
+  },
+  {
+   "id": 178744,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN 21"
+  },
+  {
+   "id": 178745,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN1"
+  },
+  {
+   "id": 178746,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN1"
+  },
+  {
+   "id": 178747,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN11"
+  },
+  {
+   "id": 178748,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN11"
+  },
+  {
+   "id": 178749,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN15"
+  },
+  {
+   "id": 178750,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN15"
+  },
+  {
+   "id": 178751,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN17"
+  },
+  {
+   "id": 178752,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN17"
+  },
+  {
+   "id": 178753,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN2"
+  },
+  {
+   "id": 178754,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN2"
+  },
+  {
+   "id": 178755,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN20"
+  },
+  {
+   "id": 178756,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN20"
+  },
+  {
+   "id": 178757,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN30"
+  },
+  {
+   "id": 178758,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN30"
+  },
+  {
+   "id": 178759,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN5"
+  },
+  {
+   "id": 178760,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN5"
+  },
+  {
+   "id": 178761,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "ETHN6"
+  },
+  {
+   "id": 178762,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "ETHN6"
+  },
+  {
+   "id": 178763,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GEOG1"
+  },
+  {
+   "id": 178764,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GEOG1"
+  },
+  {
+   "id": 178765,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GEOL10L"
+  },
+  {
+   "id": 178766,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GEOL10L"
+  },
+  {
+   "id": 178767,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GEOL11L"
+  },
+  {
+   "id": 178768,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GEOL11L"
+  },
+  {
+   "id": 178769,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GEOL12"
+  },
+  {
+   "id": 178770,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GEOL12"
+  },
+  {
+   "id": 178771,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GEOL20"
+  },
+  {
+   "id": 178772,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GEOL20"
+  },
+  {
+   "id": 178773,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GEOL8"
+  },
+  {
+   "id": 178774,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GEOL8"
+  },
+  {
+   "id": 178775,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GEOL8L"
+  },
+  {
+   "id": 178776,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GEOL8L"
+  },
+  {
+   "id": 178777,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS 21"
+  },
+  {
+   "id": 178778,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS 21"
+  },
+  {
+   "id": 178779,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS 56"
+  },
+  {
+   "id": 178780,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS 56"
+  },
+  {
+   "id": 178781,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS 72"
+  },
+  {
+   "id": 178782,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS 72"
+  },
+  {
+   "id": 178783,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS10"
+  },
+  {
+   "id": 178784,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS10"
+  },
+  {
+   "id": 178785,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS11"
+  },
+  {
+   "id": 178786,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS11"
+  },
+  {
+   "id": 178787,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS13"
+  },
+  {
+   "id": 178788,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS13"
+  },
+  {
+   "id": 178789,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS15"
+  },
+  {
+   "id": 178790,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS15"
+  },
+  {
+   "id": 178791,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS18"
+  },
+  {
+   "id": 178792,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS18"
+  },
+  {
+   "id": 178793,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS32"
+  },
+  {
+   "id": 178794,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS32"
+  },
+  {
+   "id": 178795,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS35"
+  },
+  {
+   "id": 178796,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS35"
+  },
+  {
+   "id": 178797,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS57"
+  },
+  {
+   "id": 178798,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS57"
+  },
+  {
+   "id": 178799,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS58"
+  },
+  {
+   "id": 178800,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS58"
+  },
+  {
+   "id": 178801,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS59"
+  },
+  {
+   "id": 178802,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS59"
+  },
+  {
+   "id": 178803,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS64"
+  },
+  {
+   "id": 178804,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS64"
+  },
+  {
+   "id": 178805,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS65"
+  },
+  {
+   "id": 178806,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS65"
+  },
+  {
+   "id": 178807,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS66"
+  },
+  {
+   "id": 178808,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "GNBUS66"
+  },
+  {
+   "id": 178809,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HIST4A"
+  },
+  {
+   "id": 178810,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HIST4A"
+  },
+  {
+   "id": 178811,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HIST4B"
+  },
+  {
+   "id": 178812,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HIST4B"
+  },
+  {
+   "id": 178813,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HIST5A"
+  },
+  {
+   "id": 178814,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HIST5A"
+  },
+  {
+   "id": 178815,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HIST5B"
+  },
+  {
+   "id": 178816,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HIST5B"
+  },
+  {
+   "id": 178817,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HISTC1001"
+  },
+  {
+   "id": 178818,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HISTC1001"
+  },
+  {
+   "id": 178819,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HISTC1002"
+  },
+  {
+   "id": 178820,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HISTC1002"
+  },
+  {
+   "id": 178821,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 178822,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 178823,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HLTH 13"
+  },
+  {
+   "id": 178824,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HLTH 13"
+  },
+  {
+   "id": 178825,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUMAN 10"
+  },
+  {
+   "id": 178826,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUMAN 10"
+  },
+  {
+   "id": 178827,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUMAN 11"
+  },
+  {
+   "id": 178828,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUMAN 11"
+  },
+  {
+   "id": 178829,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV10"
+  },
+  {
+   "id": 178830,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV10"
+  },
+  {
+   "id": 178831,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV11"
+  },
+  {
+   "id": 178832,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV11"
+  },
+  {
+   "id": 178833,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV20"
+  },
+  {
+   "id": 178834,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV20"
+  },
+  {
+   "id": 178835,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV21"
+  },
+  {
+   "id": 178836,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV21"
+  },
+  {
+   "id": 178837,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV22"
+  },
+  {
+   "id": 178838,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV22"
+  },
+  {
+   "id": 178839,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV23"
+  },
+  {
+   "id": 178840,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV23"
+  },
+  {
+   "id": 178841,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV24"
+  },
+  {
+   "id": 178842,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV24"
+  },
+  {
+   "id": 178843,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV25"
+  },
+  {
+   "id": 178844,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV25"
+  },
+  {
+   "id": 178845,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV28"
+  },
+  {
+   "id": 178846,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV28"
+  },
+  {
+   "id": 178847,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV40"
+  },
+  {
+   "id": 178848,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV40"
+  },
+  {
+   "id": 178849,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV41"
+  },
+  {
+   "id": 178850,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV41"
+  },
+  {
+   "id": 178851,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV43"
+  },
+  {
+   "id": 178852,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV43"
+  },
+  {
+   "id": 178853,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV44R"
+  },
+  {
+   "id": 178854,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "HUSEV44R"
+  },
+  {
+   "id": 178855,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "LEARN 502"
+  },
+  {
+   "id": 178856,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "LEARN 502"
+  },
+  {
+   "id": 178857,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "LEARN 504"
+  },
+  {
+   "id": 178858,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "LEARN 504"
+  },
+  {
+   "id": 178859,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "LEARN 510"
+  },
+  {
+   "id": 178860,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "LEARN 510"
+  },
+  {
+   "id": 178861,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "LEARN 550"
+  },
+  {
+   "id": 178862,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "LEARN 550"
+  },
+  {
+   "id": 178863,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "LIBSC 1"
+  },
+  {
+   "id": 178864,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "LIBSC 1"
+  },
+  {
+   "id": 178865,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH 101"
+  },
+  {
+   "id": 178866,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH 101"
+  },
+  {
+   "id": 178867,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH 11"
+  },
+  {
+   "id": 178868,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH 11"
+  },
+  {
+   "id": 178869,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH 20"
+  },
+  {
+   "id": 178870,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH 20"
+  },
+  {
+   "id": 178871,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH 21"
+  },
+  {
+   "id": 178872,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH 21"
+  },
+  {
+   "id": 178873,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH 501"
+  },
+  {
+   "id": 178874,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH 501"
+  },
+  {
+   "id": 178875,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH 502"
+  },
+  {
+   "id": 178876,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH 502"
+  },
+  {
+   "id": 178877,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH 52"
+  },
+  {
+   "id": 178878,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH 52"
+  },
+  {
+   "id": 178879,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH 58"
+  },
+  {
+   "id": 178880,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH 58"
+  },
+  {
+   "id": 178881,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH 7"
+  },
+  {
+   "id": 178882,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH 7"
+  },
+  {
+   "id": 178883,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH1C"
+  },
+  {
+   "id": 178884,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH1C"
+  },
+  {
+   "id": 178885,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH2"
+  },
+  {
+   "id": 178886,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH2"
+  },
+  {
+   "id": 178887,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH3"
+  },
+  {
+   "id": 178888,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH3"
+  },
+  {
+   "id": 178889,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATH9"
+  },
+  {
+   "id": 178890,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATH9"
+  },
+  {
+   "id": 178891,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATHC2210"
+  },
+  {
+   "id": 178892,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATHC2210"
+  },
+  {
+   "id": 178893,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MATHC2220"
+  },
+  {
+   "id": 178894,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MATHC2220"
+  },
+  {
+   "id": 178895,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 10"
+  },
+  {
+   "id": 178896,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 10"
+  },
+  {
+   "id": 178897,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 12"
+  },
+  {
+   "id": 178898,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 12"
+  },
+  {
+   "id": 178899,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 15"
+  },
+  {
+   "id": 178900,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 15"
+  },
+  {
+   "id": 178901,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 16"
+  },
+  {
+   "id": 178902,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 16"
+  },
+  {
+   "id": 178903,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 3"
+  },
+  {
+   "id": 178904,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 3"
+  },
+  {
+   "id": 178905,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 34"
+  },
+  {
+   "id": 178906,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 34"
+  },
+  {
+   "id": 178907,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 41A"
+  },
+  {
+   "id": 178908,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 41A"
+  },
+  {
+   "id": 178909,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 41B"
+  },
+  {
+   "id": 178910,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 41B"
+  },
+  {
+   "id": 178911,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 41C"
+  },
+  {
+   "id": 178912,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 41C"
+  },
+  {
+   "id": 178913,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 43"
+  },
+  {
+   "id": 178914,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 43"
+  },
+  {
+   "id": 178915,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 534"
+  },
+  {
+   "id": 178916,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 534"
+  },
+  {
+   "id": 178917,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 543"
+  },
+  {
+   "id": 178918,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "MUSIC 543"
+  },
+  {
+   "id": 178919,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "NUTR 10"
+  },
+  {
+   "id": 178920,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "NUTR 10"
+  },
+  {
+   "id": 178921,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PE 1.27"
+  },
+  {
+   "id": 178922,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PE 1.27"
+  },
+  {
+   "id": 178923,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PE 10MR"
+  },
+  {
+   "id": 178924,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PE 10MR"
+  },
+  {
+   "id": 178925,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PE 10WR"
+  },
+  {
+   "id": 178926,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PE 10WR"
+  },
+  {
+   "id": 178927,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PE 11MR"
+  },
+  {
+   "id": 178928,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PE 11MR"
+  },
+  {
+   "id": 178929,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PE 11WR"
+  },
+  {
+   "id": 178930,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PE 11WR"
+  },
+  {
+   "id": 178931,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 178932,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 178933,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PHIL 20"
+  },
+  {
+   "id": 178934,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PHIL 20"
+  },
+  {
+   "id": 178935,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PHIL2"
+  },
+  {
+   "id": 178936,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PHIL2"
+  },
+  {
+   "id": 178937,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 178938,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 178939,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PHYS 500"
+  },
+  {
+   "id": 178940,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PHYS 500"
+  },
+  {
+   "id": 178941,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PHYS1A"
+  },
+  {
+   "id": 178942,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PHYS1A"
+  },
+  {
+   "id": 178943,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PHYS1B"
+  },
+  {
+   "id": 178944,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PHYS1B"
+  },
+  {
+   "id": 178945,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PHYS4A"
+  },
+  {
+   "id": 178946,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PHYS4A"
+  },
+  {
+   "id": 178947,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PHYS4B"
+  },
+  {
+   "id": 178948,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PHYS4B"
+  },
+  {
+   "id": 178949,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI11"
+  },
+  {
+   "id": 178950,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI11"
+  },
+  {
+   "id": 178951,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI12"
+  },
+  {
+   "id": 178952,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI12"
+  },
+  {
+   "id": 178953,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI20L"
+  },
+  {
+   "id": 178954,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI20L"
+  },
+  {
+   "id": 178955,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI21"
+  },
+  {
+   "id": 178956,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI21"
+  },
+  {
+   "id": 178957,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI22L"
+  },
+  {
+   "id": 178958,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI22L"
+  },
+  {
+   "id": 178959,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI25"
+  },
+  {
+   "id": 178960,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI25"
+  },
+  {
+   "id": 178961,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI30"
+  },
+  {
+   "id": 178962,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI30"
+  },
+  {
+   "id": 178963,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI31"
+  },
+  {
+   "id": 178964,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI31"
+  },
+  {
+   "id": 178965,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI32"
+  },
+  {
+   "id": 178966,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI32"
+  },
+  {
+   "id": 178967,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI33"
+  },
+  {
+   "id": 178968,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI33"
+  },
+  {
+   "id": 178969,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI34"
+  },
+  {
+   "id": 178970,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PLSCI34"
+  },
+  {
+   "id": 178971,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "POLS2"
+  },
+  {
+   "id": 178972,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "POLS2"
+  },
+  {
+   "id": 178973,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "POLS4"
+  },
+  {
+   "id": 178974,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "POLS4"
+  },
+  {
+   "id": 178975,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "POLS7"
+  },
+  {
+   "id": 178976,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "POLS7"
+  },
+  {
+   "id": 178977,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "POLSC1000"
+  },
+  {
+   "id": 178978,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "POLSC1000"
+  },
+  {
+   "id": 178979,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 178980,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 178981,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH12"
+  },
+  {
+   "id": 178982,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH12"
+  },
+  {
+   "id": 178983,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH15"
+  },
+  {
+   "id": 178984,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH15"
+  },
+  {
+   "id": 178985,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH22"
+  },
+  {
+   "id": 178986,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH22"
+  },
+  {
+   "id": 178987,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH31"
+  },
+  {
+   "id": 178988,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH31"
+  },
+  {
+   "id": 178989,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH33"
+  },
+  {
+   "id": 178990,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH33"
+  },
+  {
+   "id": 178991,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH41"
+  },
+  {
+   "id": 178992,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH41"
+  },
+  {
+   "id": 178993,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH46"
+  },
+  {
+   "id": 178994,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH46"
+  },
+  {
+   "id": 178995,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH7"
+  },
+  {
+   "id": 178996,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "PSYCH7"
+  },
+  {
+   "id": 178997,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SIGN 1"
+  },
+  {
+   "id": 178998,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SIGN 1"
+  },
+  {
+   "id": 178999,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SIGN 2"
+  },
+  {
+   "id": 179000,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SIGN 2"
+  },
+  {
+   "id": 179001,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SOCIC1000"
+  },
+  {
+   "id": 179002,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SOCIC1000"
+  },
+  {
+   "id": 179003,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL10"
+  },
+  {
+   "id": 179004,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL10"
+  },
+  {
+   "id": 179005,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL2"
+  },
+  {
+   "id": 179006,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL2"
+  },
+  {
+   "id": 179007,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL5"
+  },
+  {
+   "id": 179008,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL5"
+  },
+  {
+   "id": 179009,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL6"
+  },
+  {
+   "id": 179010,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL6"
+  },
+  {
+   "id": 179011,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL8"
+  },
+  {
+   "id": 179012,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SOCIL8"
+  },
+  {
+   "id": 179013,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SPAN1"
+  },
+  {
+   "id": 179014,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SPAN1"
+  },
+  {
+   "id": 179015,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SPAN2"
+  },
+  {
+   "id": 179016,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SPAN2"
+  },
+  {
+   "id": 179017,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SPAN20A"
+  },
+  {
+   "id": 179018,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SPAN20A"
+  },
+  {
+   "id": 179019,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SPAN20B"
+  },
+  {
+   "id": 179020,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SPAN20B"
+  },
+  {
+   "id": 179021,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SPECH3"
+  },
+  {
+   "id": 179022,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SPECH3"
+  },
+  {
+   "id": 179023,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SPECH6"
+  },
+  {
+   "id": 179024,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SPECH6"
+  },
+  {
+   "id": 179025,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "SPECH8"
+  },
+  {
+   "id": 179026,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "SPECH8"
+  },
+  {
+   "id": 179027,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "STAT 100"
+  },
+  {
+   "id": 179028,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "STAT 100"
+  },
+  {
+   "id": 179029,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 179030,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 179031,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "THART 11A"
+  },
+  {
+   "id": 179032,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "THART 11A"
+  },
+  {
+   "id": 179033,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "THART 33"
+  },
+  {
+   "id": 179034,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "THART 33"
+  },
+  {
+   "id": 179035,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "THART 34"
+  },
+  {
+   "id": 179036,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "THART 34"
+  },
+  {
+   "id": 179037,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "WELD51"
+  },
+  {
+   "id": 179038,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "WELD51"
+  },
+  {
+   "id": 179039,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "WELD52"
+  },
+  {
+   "id": 179040,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "WELD52"
+  },
+  {
+   "id": 179041,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "WELD53"
+  },
+  {
+   "id": 179042,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "WELD53"
+  },
+  {
+   "id": 179043,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "WELD54"
+  },
+  {
+   "id": 179044,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "WELD54"
+  },
+  {
+   "id": 179045,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "WELD55"
+  },
+  {
+   "id": 179046,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "WELD55"
+  },
+  {
+   "id": 179047,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "WELD56"
+  },
+  {
+   "id": 179048,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "WELD56"
+  },
+  {
+   "id": 179049,
+   "kind": "objective",
+   "college": "Woodland Community College",
+   "course_code": "WORK44"
+  },
+  {
+   "id": 179050,
+   "kind": "slo",
+   "college": "Woodland Community College",
+   "course_code": "WORK44"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (178409, 178410, 178411, 178412, 178413, 178414, 178415, 178416, 178417, 178418, 178419, 178420, 178421, 178422, 178423, 178424, 178425, 178426, 178427, 178428, 178429, 178430, 178431, 178432, 178433, 178434, 178435, 178436, 178437, 178438, 178439, 178440, 178441, 178442, 178443, 178444, 178445, 178446, 178447, 178448, 178449, 178450, 178451, 178452, 178453, 178454, 178455, 178456, 178457, 178458, 178459, 178460, 178461, 178462, 178463, 178464, 178465, 178466, 178467, 178468, 178469, 178470, 178471, 178472, 178473, 178474, 178475, 178476, 178477, 178478, 178479, 178480, 178481, 178482, 178483, 178484, 178485, 178486, 178487, 178488, 178489, 178490, 178491, 178492, 178493, 178494, 178495, 178496, 178497, 178498, 178499, 178500, 178501, 178502, 178503, 178504, 178505, 178506, 178507, 178508, 178509, 178510, 178511, 178512, 178513, 178514, 178515, 178516, 178517, 178518, 178519, 178520, 178521, 178522, 178523, 178524, 178525, 178526, 178527, 178528, 178529, 178530, 178531, 178532, 178533, 178534, 178535, 178536, 178537, 178538, 178539, 178540, 178541, 178542, 178543, 178544, 178545, 178546, 178547, 178548, 178549, 178550, 178551, 178552, 178553, 178554, 178555, 178556, 178557, 178558, 178559, 178560, 178561, 178562, 178563, 178564, 178565, 178566, 178567, 178568, 178569, 178570, 178571, 178572, 178573, 178574, 178575, 178576, 178577, 178578, 178579, 178580, 178581, 178582, 178583, 178584, 178585, 178586, 178587, 178588, 178589, 178590, 178591, 178592, 178593, 178594, 178595, 178596, 178597, 178598, 178599, 178600, 178601, 178602, 178603, 178604, 178605, 178606, 178607, 178608, 178609, 178610, 178611, 178612, 178613, 178614, 178615, 178616, 178617, 178618, 178619, 178620, 178621, 178622, 178623, 178624, 178625, 178626, 178627, 178628, 178629, 178630, 178631, 178632, 178633, 178634, 178635, 178636, 178637, 178638, 178639, 178640, 178641, 178642, 178643, 178644, 178645, 178646, 178647, 178648, 178649, 178650, 178651, 178652, 178653, 178654, 178655, 178656, 178657, 178658, 178659, 178660, 178661, 178662, 178663, 178664, 178665, 178666, 178667, 178668, 178669, 178670, 178671, 178672, 178673, 178674, 178675, 178676, 178677, 178678, 178679, 178680, 178681, 178682, 178683, 178684, 178685, 178686, 178687, 178688, 178689, 178690, 178691, 178692, 178693, 178694, 178695, 178696, 178697, 178698, 178699, 178700, 178701, 178702, 178703, 178704, 178705, 178706, 178707, 178708, 178709, 178710, 178711, 178712, 178713, 178714, 178715, 178716, 178717, 178718, 178719, 178720, 178721, 178722, 178723, 178724, 178725, 178726, 178727, 178728, 178729, 178730, 178731, 178732, 178733, 178734, 178735, 178736, 178737, 178738, 178739, 178740, 178741, 178742, 178743, 178744, 178745, 178746, 178747, 178748, 178749, 178750, 178751, 178752, 178753, 178754, 178755, 178756, 178757, 178758, 178759, 178760, 178761, 178762, 178763, 178764, 178765, 178766, 178767, 178768, 178769, 178770, 178771, 178772, 178773, 178774, 178775, 178776, 178777, 178778, 178779, 178780, 178781, 178782, 178783, 178784, 178785, 178786, 178787, 178788, 178789, 178790, 178791, 178792, 178793, 178794, 178795, 178796, 178797, 178798, 178799, 178800, 178801, 178802, 178803, 178804, 178805, 178806, 178807, 178808, 178809, 178810, 178811, 178812, 178813, 178814, 178815, 178816, 178817, 178818, 178819, 178820, 178821, 178822, 178823, 178824, 178825, 178826, 178827, 178828, 178829, 178830, 178831, 178832, 178833, 178834, 178835, 178836, 178837, 178838, 178839, 178840, 178841, 178842, 178843, 178844, 178845, 178846, 178847, 178848, 178849, 178850, 178851, 178852, 178853, 178854, 178855, 178856, 178857, 178858, 178859, 178860, 178861, 178862, 178863, 178864, 178865, 178866, 178867, 178868, 178869, 178870, 178871, 178872, 178873, 178874, 178875, 178876, 178877, 178878, 178879, 178880, 178881, 178882, 178883, 178884, 178885, 178886, 178887, 178888, 178889, 178890, 178891, 178892, 178893, 178894, 178895, 178896, 178897, 178898, 178899, 178900, 178901, 178902, 178903, 178904, 178905, 178906, 178907, 178908, 178909, 178910, 178911, 178912, 178913, 178914, 178915, 178916, 178917, 178918, 178919, 178920, 178921, 178922, 178923, 178924, 178925, 178926, 178927, 178928, 178929, 178930, 178931, 178932, 178933, 178934, 178935, 178936, 178937, 178938, 178939, 178940, 178941, 178942, 178943, 178944, 178945, 178946, 178947, 178948, 178949, 178950, 178951, 178952, 178953, 178954, 178955, 178956, 178957, 178958, 178959, 178960, 178961, 178962, 178963, 178964, 178965, 178966, 178967, 178968, 178969, 178970, 178971, 178972, 178973, 178974, 178975, 178976, 178977, 178978, 178979, 178980, 178981, 178982, 178983, 178984, 178985, 178986, 178987, 178988, 178989, 178990, 178991, 178992, 178993, 178994, 178995, 178996, 178997, 178998, 178999, 179000, 179001, 179002, 179003, 179004, 179005, 179006, 179007, 179008, 179009, 179010, 179011, 179012, 179013, 179014, 179015, 179016, 179017, 179018, 179019, 179020, 179021, 179022, 179023, 179024, 179025, 179026, 179027, 179028, 179029, 179030, 179031, 179032, 179033, 179034, 179035, 179036, 179037, 179038, 179039, 179040, 179041, 179042, 179043, 179044, 179045, 179046, 179047, 179048, 179049, 179050);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
