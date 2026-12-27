@@ -261,7 +261,8 @@
     ".cplpw-list .cplpwl-open { color: var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-align:left; }",
     /* The Credentials list's titles in the Programs list's blue (Sam, 2026-11-27: "the credential names and links should
        be the same blue as the programs listview"). */
-    ".cplpw-list .cplpwc-open, .cplpw-list .cplpwk-open { color: var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-align:left; }",
+    ".cplpw-list .cplpwc-open { color: var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-align:left; }",
+    ".cplpw-list .cplpwk-open { color: var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-align:left; }",
     ".cplpw-backrow { margin:14px 0 6px; }",
     /* Programs or Credentials, and the recommended credentials a college could adopt (Sam, 2026-11-06, the mock). */
     ".cplpw-lens { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 24px; margin:6px 0 4px; padding-bottom:8px; border-bottom:1px solid var(--border); }",
@@ -5175,7 +5176,7 @@
   function viewOf(name) { return frame() && (name === "front" ? window.CPL_PATHWAYS_FRONT : name === "guide" ? window.CPL_PATHWAYS_GUIDE : null) || null; }
   function viewUp() { return !pickedCollege && !wantPath && (!shownIdent || shownIdent === "none") && viewOf(spot) ? spot : ""; }
   function viewCtx(maps, colleges, listed, programs) {
-    var B = window.CPL_BACCALAUREATES;
+    var B = window.CPL_BACCALAUREATES, counting = !!roepTable.index && !roepTable.counted;
     return {
       rows: roepTable.error ? [] : roepPrograms().map(function (p) {
         var c = p.display && p.display.counts;
@@ -5183,10 +5184,12 @@
           group: /^baccalaureate/i.test(p.award || "") ? "bachelor" : awardGroup(p.award), here: c ? c.here : null, adopt: c ? c.adopt : null, checked: roepChecked(p) };
       }),
       maps: maps, bachelors: B ? B.programs || [] : ready ? [] : null, ladder: stackFor, colleges: colleges, listed: listed,
-      reading: roepReading(), counting: !!roepTable.index && !roepTable.counted, failed: !!roepTable.error,
+      reading: roepReading(), counting: counting, failed: !!roepTable.error,
       note: roepTable.error ? "The list of programs could not be read just now, so these figures are missing. Reload the page to try again." : "",
       reviewer: !!roepSession(), go: goTo, checks: function () { openCollegeRecords("", "fail"); },
-      programs: programs, carries: carries, credentials: credSet, loadCredentials: loadAdopt, creditFailed: function () { return !!adoptState.error; }
+      // null until the programs and the credit they count are both in, so a suggestion never counts what has not landed
+      programs: function (c) { return ready && !counting && !roepReading() ? programs(c) : null; },
+      carries: carries, credentials: credSet, loadCredentials: loadAdopt, creditFailed: function () { return !!adoptState.error; }
     };
   }
   /* A record opens on the side View as names. */
@@ -5567,7 +5570,7 @@
     if (F) F.change = framePressed;
     if (up) {
       root.removeAttribute("style");
-      F.seat(root, viewOf(up).draw(viewCtx(featured, colleges, listedAs, function (c) { return ready ? pathwayRows(items, c ? idxsFor(c) : statewide(), dir, directory, null) : null; })));
+      F.seat(root, viewOf(up).draw(viewCtx(featured, colleges, listedAs, function (c) { return pathwayRows(items, c ? idxsFor(c) : statewide(), dir, directory, null); })));
       return;
     }
     spot = "list";

@@ -1,0 +1,134 @@
+// CPL Pathways as a reader meets it, front page and guide included, answered by small recorded replies: a published list
+// of twelve programs at five colleges, their ladder files, the state's bachelor's degrees and five credentials. Used by
+// tests/cpl_pathways_front.test.js and tests/cpl_pathways_guide.test.js; not a test itself (tests/run.js runs *.test.js).
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
+const read = (f) => fs.readFileSync(f, "utf8");
+
+const COLLEGES = ["Cerritos College", "Norco College", "Santa Ana College", "El Camino College", "Foothill College"];
+const AWARDS = ["", "A.S. Degree", "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units", "Noncredit program"];
+// [college, control number, title, award, confirmed, CPL here, could adopt, for consideration, courses]
+const ROWS = [
+  [0, "42158", "Apprenticeship: Field Ironworkers", 1, 1, 24, 3, 0, 24],   // a person drew this one whole, to a bachelor's
+  [0, "41001", "Welding", 2, 0, 2, 5, 0, 7],
+  [0, "41002", "Ironworker Safety", 3, 0],                                  // read from the catalog, not counted yet
+  [1, "50001", "Management for Welding Shops", 1, 0, 20, 1, 0, 21],         // shares only the word Management with its college's bachelor's
+  [1, "50002", "Construction Technology", 1, 0, 3, 6, 1, 12],
+  [1, "50003", "Ironworking Fundamentals", 2, 0, 0, 2, 0, 5],
+  [2, "04207", "Automotive Technology", 1, 0, 10, 4, 0, 12],
+  [2, "04208", "Automotive Service", 1, 0, 9, 4, 0, 11],                    // a second pathway at the same college
+  [2, "04209", "Environmental Science", 1, 0, 0, 0, 0, 14],
+  [3, "43001", "Respiratory Therapist", 1, 0, 15, 2, 0, 18],                // shares a field with the bachelor's, but its ladder file does not join them
+  [3, "43002", "Medical Assisting", 2, 0, 1, 0, 0, 9],
+  [4, "34001", "Dental Hygiene", 1, 0, 12, 0, 0, 20]                        // its bachelor's is no longer active
+];
+const LIST = { at: "2026-12-27T14:00:00Z", n: ROWS.length, counted: 11, colleges: COLLEGES, awards: AWARDS, platforms: {}, rows: ROWS };
+const BACHELORS = { programs: [
+  { id: "t-auto", college: "Santa Ana College", program: "Automotive Technology", control: "46284", status: "Active" },
+  { id: "t-cons", college: "Norco College", program: "Construction Management", control: "50009", status: "Active" },
+  { id: "t-resp", college: "El Camino", program: "Respiratory Care", control: "43210", status: "Active" },   // the state's own spelling
+  { id: "t-dent", college: "Foothill College", program: "Dental Hygiene", control: "34003", status: "Inactive" }
+] };
+const TABLE = ROWS.map((r) => ({ college: COLLEGES[r[0]], control_number: r[1], program_title: r[2], award: AWARDS[r[3]], checked: !!r[4],
+  counts: r.length > 5 ? { here: r[5], adopt: r[6], consider: r[7], courses: r[8] } : null })).sort((a, b) => (a.college + a.control_number < b.college + b.control_number ? -1 : 1));
+const to = (n) => ({ leads_to: [{ control_number: n }] });
+const LADDERS = {
+  "index.json": { colleges: { "Santa Ana College": "santa_ana", "Norco College": "norco", "El Camino College": "el_camino", "Foothill College": "foothill" } },
+  "santa_ana.json": { programs: { "04207": to("46284"), "04208": to("46284") } },
+  "norco.json": { programs: { "50001": to("50009"), "50002": to("50009") } },
+  "el_camino.json": { programs: { "43001": {} } },
+  "foothill.json": { programs: { "34001": to("34003") } }
+};
+const CREDENTIALS = {
+  colleges: [["Cerritos College", "Cerritos"], ["Norco College", "Norco"], ["Santa Ana College", "Santa Ana"], ["El Camino College", "El Camino"]],
+  sectors: { "46": "Construction Trades", "43": "Protective Services" },
+  credentials: [
+    { t: "OSHA 30", i: "OSHA", s: "46", p: 1, sw: [{ t: "x" }], a: [[0, 1, "WELD 10"], [1, 1, ""]], c: [[2, "CNST 1"]] },
+    { t: "Military Police", i: "U.S. Army", s: "43", p: 6, a: [[0, 6, ""]], c: [] },
+    { t: "Journeyman Ironworker", i: "State Apprenticeship", s: "46", p: 20, a: [[0, 20, ""]], c: [] },
+    { t: "High School Welding", i: "Local High School", s: "46", p: 3, a: [[1, 3, ""]], c: [] },
+    { t: "Awarded Nowhere Yet", i: "Someone", s: "46", p: 3, a: [], c: [[1, "CNST 9"]] }
+  ]
+};
+const STORIES = read("library/my-cpl-story/index.html");
+const tick = (ms) => new Promise((r) => setTimeout(r, ms || 0));
+const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
+
+/* opts: hash; hold, the list of programs waits for land(); down, no read of it comes; table, no published list, so the
+   table is read and its counts wait for land() ("uncounted": they never come); stories false, the story file does not
+   come; still, a reader who asks for less motion; reviewer, a signed-in one; loader, the files the dashboard loads arrive
+   through its loader, and "none" when the two views' files never do. */
+async function open(opts) {
+  opts = opts || {};
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div class="main-container"><div id="tab-cpl-pathways"><div class="main-container"><div id="cpl-pathways-root"></div></div></div></div></body></html>',
+    { url: "https://example.org/index.html" + (opts.hash || "#cpl-pathways"), runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window, local = {}, per = {}, asked = [], timers = [], errors = [];
+  const bag = (o) => ({ getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } });
+  Object.defineProperty(w, "localStorage", { value: bag(local), configurable: true });
+  Object.defineProperty(w, "sessionStorage", { value: bag(per), configurable: true });
+  w.addEventListener("error", (e) => errors.push(e.message));
+  w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
+  w.matchMedia = (q) => ({ matches: !!opts.still && /reduce/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+  w.setInterval = (fn, ms) => { timers.push({ fn, ms, on: true }); return timers.length; };
+  w.clearInterval = (id) => { if (timers[id - 1]) timers[id - 1].on = false; };
+  w.IntersectionObserver = function (fn) { this.observe = () => { w.setTimeout(() => fn([{ isIntersecting: true }]), 0); }; this.disconnect = () => {}; };
+  let land; const held = new Promise((r) => { land = r; });
+  const say = (body, ok) => Promise.resolve({ ok: ok !== false, status: ok === false ? 500 : 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))), text: () => Promise.resolve(String(body)) });
+  w.fetch = (url, o) => {
+    url = String(url); asked.push({ url, body: o && o.body || "", method: o && o.method || "GET" });
+    if (/pathways_index\.json/.test(url)) return opts.down || opts.table ? say(null, false) : opts.hold ? held.then(() => say(LIST)) : say(LIST);
+    if (/program_requirement_records\?select=college,control_number,program_title/.test(url) && opts.table) return say(TABLE.map((r) => Object.assign({}, r, { counts: undefined })));
+    if (/program_requirement_records\?select=college,control_number,counts/.test(url) && opts.table) return opts.table === "uncounted" ? say(null, false) : held.then(() => say(TABLE));
+    if (/program_requirement_records\?/.test(url)) return opts.down ? say(null, false) : say([]);
+    if (/program_ladders\//.test(url)) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return LADDERS[f] ? say(LADDERS[f]) : say(null, false); }
+    if (/adopt_data\.json/.test(url)) return opts.noCredentials ? say(null, false) : say(CREDENTIALS);
+    if (/my-cpl-story\/index\.html/.test(url)) return opts.stories === false ? say("", false) : say(STORIES);
+    return say([]);
+  };
+  w.eval(read("cpl_session.js"));
+  const who = { current: opts.reviewer ? { email: "reviewer@example.org", access_token: "t" } : null };
+  w.CPL_SESSION.get = () => who.current; w.CPL_SESSION.isFresh = (s) => !!s; w.CPL_SESSION.ensureFresh = () => Promise.resolve(who.current);
+  w.CPL_SESSION.authHeaders = (x) => Object.assign({}, x || {});
+  w.eval(read("college_short_names.js"));
+  // tabs.js: a new hash opens its tab, and so does a press on the side menu (navigate: the hash, then the tab).
+  const act = (tab) => w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab } }));
+  w.addEventListener("hashchange", () => act(w.location.hash.replace(/^#/, "").split("/")[0]));
+  const queue = [];
+  if (opts.loader) {
+    w.CPL_TABS = { navigate: (t) => { w.location.hash = "#" + t; act(t); }, assetUrl: (s) => s + "?v=1",
+      loadScript: (src, name, cb) => { queue.push({ src, run: () => { if (!(opts.loader === "none" && DRIVE.VIEWS.includes(src)) && fs.existsSync(src) && !/credential_reference|coci_course_keys/.test(src)) w.eval(read(src)); cb(); } }); } };
+    w.eval(read("cpl_pathways_data.js"));
+  } else {
+    w.CPL_TABS = { navigate: (t) => { w.location.hash = "#" + t; act(t); } };
+    w.eval(read("cpl_pathways_data.js")); w.eval(read("cpl_pathways_roep_data.js")); w.CPL_BACCALAUREATES = JSON.parse(JSON.stringify(BACHELORS));
+    w.eval(read("library/story_hero.js")); DRIVE.withList(w); DRIVE.withViews(w);
+  }
+  w.eval(read("cpl_pathways.js"));
+  w.CPL_PATHWAYS_TAB.activate();
+  const root = w.document.getElementById("cpl-pathways-root");
+  const settle = async () => { for (let i = 0; i < 12; i++) await tick(); };
+  const shown = (n) => { for (let x = n; x && x !== root; x = x.parentNode) if (x.hidden) return false; return true; };
+  const buttons = () => [...root.querySelectorAll("button")].filter(shown);
+  const p = {
+    w, dom, root, asked, local, per, timers, errors, queue, who, settle, shown, buttons, txt,
+    land: async () => { land(); await settle(); },
+    next: async (src) => { const q = queue.splice(src ? queue.findIndex((x) => x.src === src) : 0, 1)[0]; if (q) q.run(); await settle(); },   // one of the loader's files arrives
+    at: () => w.location.hash,
+    title: () => txt(root.querySelector(".cplpf-title")),
+    find: (words) => buttons().find((b) => (typeof words === "string" ? txt(b) === words : words.test(txt(b)))),
+    press: async (words) => { const b = p.find(words); if (!b) throw new Error("no button " + words + " in: " + buttons().map(txt).join(" | ")); b.click(); await settle(); return b; },
+    choose: async (sel, v) => { sel.value = v; sel.dispatchEvent(new w.Event("change", { bubbles: true })); await settle(); },
+    type: async (box, v) => { box.value = v; box.dispatchEvent(new w.Event("input", { bubbles: true })); await tick(300); await settle(); },
+    back: async () => { w.history.back(); await tick(20); await settle(); },
+    forward: async () => { w.history.forward(); await tick(20); await settle(); },
+    menu: async () => { w.CPL_TABS.navigate("cpl-pathways"); await tick(20); await settle(); },   // the side menu's own press
+    leave: async (tab) => { w.CPL_TABS.navigate(tab); await tick(20); await settle(); },
+    rows: () => [...root.querySelectorAll("#cplpw-list tbody button")].filter((b) => /cplpw[lck]-open/.test(b.className)).map(txt),
+    chip: () => txt(root.querySelector('#cplpw-list [aria-current="true"]')),
+    figure: (label) => { const li = [...root.querySelectorAll(".cplpf-three li")].find((x) => txt(x.querySelector("p")) === label); return li && li.firstElementChild; }
+  };
+  await settle();
+  return p;
+}
+module.exports = { open, ROWS, COLLEGES, LIST, BACHELORS, CREDENTIALS, LADDERS, STORIES, txt, tick };

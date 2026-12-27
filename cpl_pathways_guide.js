@@ -60,9 +60,10 @@
 
     // Programs that already count credit, at the college named or across the state.
     function counting() {
-      var rows = programs(at);
+      var rows = programs(at), all = rows && counts(at ? programs("") : rows).length;
       if (!rows) return wait;
-      if (at && !counts(rows).length) return out("No program at " + at + " counts credit for prior learning yet. " + many(counts(programs("")).length, "program", "programs") + " at other colleges already count it.", "See those programs", { f: "here" });
+      if (!all) return out("Every program is listed. The credit each one counts could not be read just now.", "See every program", { college: at });
+      if (!counts(rows).length) return out("No program at " + at + " counts credit for prior learning yet. " + many(all, "program", "programs") + " at other colleges already count it.", "See those programs", { f: "here" });
       return out("Credit for prior learning already counts in " + many(counts(rows).length, "program", "programs") + (at ? " at " + at : "") + ". Compare them first.", "See the programs", { college: at, f: "here" });
     }
     // The credentials that earn credit; across the state, the ones a word names in the title or the issuer.
@@ -115,8 +116,9 @@
         return share(b, "h") - share(a, "h") || share(b, "ad") - share(a, "ad") || (b.h || 0) - (a.h || 0) || (b.ad || 0) - (a.ad || 0) || a.t.localeCompare(b.t);
       })[0];
       if (!one) return page(rows);
-      return out(one.t + " at " + at + ". " + (one.h ? num(one.h) + " of its " + many(one.n, "course", "courses") + " already " + (one.h === 1 ? "earns" : "earn") + " credit" + (one.ad ? ", and " + num(one.ad) + " could take one more credential." : ".")
-        : one.ad ? num(one.ad) + " of its " + many(one.n, "course", "courses") + " could take a credential that another college already credits." : "Every course it asks for is listed."), "Open the program", { college: at, control: one.ctl });
+      function of(k) { return k < one.n ? num(k) + " of its " + many(one.n, "course", "courses") : one.n === 1 ? "Its one course" : "All " + num(k) + " of its courses"; }
+      return out(one.t + " at " + at + ". " + (one.h ? of(one.h) + " already " + (one.h === 1 ? "earns" : "earn") + " credit" + (one.ad ? ", and " + num(one.ad) + " could take one more credential." : ".")
+        : one.ad ? of(one.ad) + " could take a credential that another college already credits." : "Every course it asks for is listed."), "Open the program", { college: at, control: one.ctl });
     }
     function page(rows) {
       return out(rows.length ? "Every program at " + at + " is listed, with the credit each one counts." : "The catalog at " + at + " has not been read yet. Its programs join this list as they are read.", "Open the college\u2019s page", { college: at });

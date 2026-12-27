@@ -28,7 +28,7 @@
   var SANS = "\"Source Sans 3\", system-ui, sans-serif", SERIF = "\"Playfair Display\", Georgia, serif";
   var CSS = [
     /* The header runs edge to edge under the tab's own gutter (cpl_pathways.js), and its words start where the page does. */
-    TAB + " .main-container { --cplpf-side:clamp(16px, 2vw, 32px); min-height:calc(100vh - 6rem); }",
+    TAB + " .main-container { --cplpf-side:clamp(16px, 2vw, 32px); min-height:calc(100vh - 5.5rem); }",
     TAB + " .main-container:has(.cplpw-list) { --cplpf-side:16px; padding-left:16px; padding-right:16px; }",   // the List's own gutter (commons_list.js), from the first paint
     BAND + " { position:relative; margin:-2rem calc(-1 * var(--cplpf-side)) 0; color:var(--on-band, var(--white)); background-color:var(--band, var(--seal-blue)); font:16px/1.5 " + SANS + "; }",
     BAND + " .cplpf-bar { position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:6px 24px; align-items:baseline; justify-content:space-between; padding:14px var(--cplpf-side) 0; }",
