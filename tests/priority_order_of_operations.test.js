@@ -27,7 +27,9 @@ const GOALS = J("kb/reference/commons_card_goals.json");
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
 (async function () {
-  const doc = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40) });
+  /* The Courses gate is given here, unmet: the live file met it on Dec 27, 2026 (526 of 2,650 below the text bar). */
+  const RD = Object.assign({}, J("kb/status/mapped_remint_readiness.json"), { pool: 2650, needs_text: 584 });
+  const doc = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/status/mapped_remint_readiness.json": RD } });
   const page = await B.loadPage({});
   const F = page.F, O = doc.order_of_operations, items = doc.items;
   const sam = items.filter((x) => x.list === "sam"), cobi = items.filter((x) => x.list === "cobi");
@@ -62,7 +64,6 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
     const v = c.measure === "share" ? g.n / g.of : g.n;
     return Math.abs(v - g.value) < 0.0001 && g.met === (c.direction === "at_most" ? v <= c.threshold : v >= c.threshold) && g.threshold === c.threshold;
   }), Object.keys(G).map((k) => k + ":" + G[k].value + ":" + G[k].met));
-  const RD = J("kb/status/mapped_remint_readiness.json");
   check("(O2) the Courses gate reads the remint pool's M-IDs below the text bar from the readiness file", G.courses.n === RD.needs_text && G.courses.of === RD.pool, [G.courses.n, G.courses.of]);
   check("(O2) the Sources gate reads the catalogs collected, the Programs gate the offered programs collected",
     G.colleges.n === page.M.colleges.collected && G.colleges.of === page.M.colleges.total && G.programs.of === page.M.programs.target);
@@ -124,10 +125,14 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   /* ── (O7) the order moves with the data ── */
   const C = J("kb/status/commons.json"), met2 = clone(C);
   (met2.rows || []).concat(met2.building || []).forEach((r) => { if (r && r.facts && r.facts.to_confirm) r.facts.to_confirm.batch1 = 0; });
-  const d2 = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/status/commons.json": met2 } });
+  const d2 = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/status/commons.json": met2, "kb/status/mapped_remint_readiness.json": RD } });
   const s2 = d2.items.filter((x) => x.list === "sam"), c2 = s2.find((x) => x.id === "confirm");
   check("(O7) ⭐ with every batch 1 M-ID confirmed the Disciplines gate is met and the remint leads", d2.order_of_operations.gates.subjects.met === true && s2[0] && s2[0].id === "remint" && (!c2 || c2.order.tier === "mission"),
     [d2.order_of_operations.gates.subjects.n, s2.slice(0, 3).map((x) => x.id + ":" + x.order.tier)]);
+  const dc = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/status/mapped_remint_readiness.json": Object.assign({}, RD, { needs_text: 526 }) } });
+  const sc = dc.items.filter((x) => x.list === "sam"), rc = sc.findIndex((x) => x.id === "remint");
+  check("(O7) ⭐ with the Courses gate met, the remint leaves the gates and stands behind every gate still unmet", G.courses.met === false && dc.order_of_operations.gates.courses.met === true
+    && sc[0].id === "confirm" && (rc < 0 || (sc[rc].order.tier === "mission" && sc.slice(rc).every((x) => x.order.tier !== "gate"))), sc.slice(0, 4).map((x) => x.id + ":" + x.order.tier));
   const easy = clone(GOALS); easy.cards.programs.gate.threshold = 0.5;
   const d3 = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/reference/commons_card_goals.json": easy } });
   const p3 = d3.items.find((x) => x.id === "programs"), l3 = d3.items.filter((x) => p3 && x.list === p3.list);
