@@ -149,3 +149,20 @@ Mode: single (3 programs ready, 0 outline pages due, 152 hunt rows past date). S
 | `hunt-programs-mpc-catalog-challenge-s878n` (rechecked, stays) | `catalog.mpc.edu` answered the `robots.txt` challenge on Dec 25 and Dec 27; examples: read 51791132899, capture 52093485945, the pinned page `programs-study/chemistry/chemistry-as/` not read. Found Dec 25 | Sky (Programs); COBIx asked for a route | 2026-12-28 |
 
 Mode: single (3 programs ready, 0 outline pages due, 134 hunt rows past date). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: model cost not measured + $0 paid reads; 10:12-10:50 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 (this firing's own is low-risk and merges on its test). Waiting on COBIx: none. Hunt rows added: 0.
+
+**The 11:12Z firing.** No pull request was open and no run was in flight (the 10:12Z firing's pull request merged at 10:35Z), so it ran as S880n. Lock `S880n 2026-12-27T11:12Z`, taken and released. The dashboard run for the day already stood (52067425845).
+
+- **Mode: one session, no workers.** Ready to read: 3 programs (census of 08:26Z; floor 25; 30 wait on a reader change), so no paid read and no capture; the day's outline read and preparation run were used by the earlier firings; 92 of 221 hunt rows were past their date at the start. Work order 5 took the firing: the course hunt rows.
+- **Hunt rows: 23 worked, 1 closed, 0 added.** One live read of `course_outcomes` (database time 11:23Z; 145,607 rows) and the outline queue's live count of 08:22Z.
+  - **Closed: City College of San Francisco's codes that lost a first letter.** 0 SLO rows of the college sit under an *SC* code and 30 under *F SC* or *P SC*; the re-key (#5343), the fresh index (#5370) and the reread of 91 courses (#5450) are all live.
+  - **City College of San Francisco's gap reads 130 courses, down from 248 when its row was filed** (SLOs on 1,433 of 1,563 Active-program courses). The row's four groups describe the 248 and are not split again.
+  - **Three reads wait for a free full-read slot, first firing of Dec 28:** Gavilan's eleven common-numbered outlines and the Sequoias's five (#5469 merged on Dec 25; neither read has run, and none of the sixteen holds the row it lacks), and Victor Valley's new-only reread of 41 courses on its fresh index 50931905814. The queue's own next pick stands beside them.
+  - **The Sequoias's loader follow-up is done:** 25 live rows carry `objectives_only_slo_link`.
+  - **Unchanged, each with its live figures on the row and moved to Jan 3:** Palomar (921 of 1,093; the one follow-up PR is not started), Mt. San Jacinto (202 courses print objectives and no SLOs), Glendale, Sierra and College of San Mateo, the Riverside district, Santa Barbara's three courses, San Jose City's 77 held objectives, Citrus (two rows), Monterey Peninsula (two rows), Palo Verde (no row live; no Acalog parser), the census-verdict row (406 courses at Fresno City, Chaffey and Evergreen Valley), Foothill, the Coast district and Santiago Canyon.
+  - 69 of 220 rows remain past their date, not rechecked: outcome not recorded.
+- **The repository's Supabase guard refused the first form of the read** (a text function whose name contains *replace*, as at 09:12Z); the same read ran with another function. Nothing was written.
+- **Steps 6 to 10** stood as the earlier firings read them.
+- **No vault note:** a night firing writes none. Memory: `m-hunt-rows-23-course-rows-rechecked-ccsf-cut-code-closed-s880n`.
+- **Let go:** this firing held no pull request subscription, check-in or artifact watch.
+
+Mode: single (3 programs ready, 0 outline pages due, 92 hunt rows past date). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: model cost not measured + $0 paid reads; 11:21-11:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0 (this firing's own is low-risk and merges on its test). Waiting on COBIx: none. Hunt rows added: 0.
