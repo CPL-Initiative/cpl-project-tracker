@@ -31,7 +31,7 @@
       // changed on the page"): the ground is library/public_band.css, and only the words' colors follow it. On paper the light ground stays.
       "@media screen{:root .masthead.fh-hero.cpl-band{--fh-wash:var(--band);--fh-chip:color-mix(in srgb,var(--band) 90%,transparent);--fh-name:var(--on-band);--fh-cap:var(--on-band);--fh-head:var(--on-band);" +
         "--fh-mark:var(--band-gold);--fh-sigglow:var(--band);--fh-plate:#FFFFFF;--fh-plpad:3px 6px}" +
-        ".cpl-band.fh-hero h1,.cpl-band.fh-hero .ver{color:var(--on-band)}}",
+        ".cpl-band.fh-hero h1,.cpl-band.fh-hero .ver,.masthead.cpl-band.fh-hero .mh-update{color:var(--on-band)}}",
       "@media screen and (max-width:760px){.cpl-band.fh-hero .fh-photo{background:none}.cpl-band.fh-hero .fh-slide::after{content:none}" +
         ".cpl-band.fh-hero .fh-slide{-webkit-mask:linear-gradient(to right,#000 62%,transparent);mask:linear-gradient(to right,#000 62%,transparent)}}",
       ".fh-hero .head{display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
@@ -138,7 +138,7 @@
     var sec = doc.querySelector("section.masthead"), head = sec && sec.querySelector(".head");
     if (!head || head.querySelector(".fh-photo")) return false;
     css();
-    sec.classList.add("fh-hero");
+    sec.classList.add("fh-hero", "cpl-band");
     if ((stories || []).some(function (p) { return p && p.logo; })) sec.classList.add("fh-logos");
     head.insertAdjacentHTML("beforeend",
       '<div class="fh-photo" id="fh-photo"><span class="fh-markwrap" aria-hidden="true"><span class="fh-mark"></span></span>' +
