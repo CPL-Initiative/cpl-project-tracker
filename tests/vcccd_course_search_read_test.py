@@ -147,6 +147,22 @@ with tempfile.TemporaryDirectory() as tmp:
     row = V.row_of({"code": "ACCT R101", "title": "x"}, 200, outline("ACCT_V01A"), "oxnard", "ACCT R101", "k", real("simple_syllabus_read", "_simple_syllabus_read.py"))
     check("(5) an outline that names another college loads nothing", "Ventura College" in (row["why_none"] or ""), row["why_none"])
 
+# (6) One refused line costs one line, never a college's read (run 52112888985 lost 853 Moorpark pages to one sentence).
+SS = V._load("simple_syllabus_read", "_simple_syllabus_read.py")
+good, bad = "Perform a short study", "create studies that meet requirements presented by the instructor:"
+two = [{"code_printed": "DANC M12B", "outcomes": [good, "Move in time"], "objectives": [bad, "Name three steps"], "flags": ["f"],
+        "shape": "list", "fingerprint": "x", "objectives_fingerprint": "y"},
+       {"code_printed": "ART M10", "outcomes": ["Draw"], "objectives": [], "flags": ["f"], "shape": "paragraph", "fingerprint": "z",
+        "objectives_fingerprint": None}]
+held = V.withhold(two, SS)
+check("(6) the refused line is taken out, its row flagged, the rest kept", held == [("DANC M12B", 1)] and two[0]["objectives"] == ["Name three steps"]
+      and two[0]["outcomes"] == [good, "Move in time"] and two[0]["flags"] == ["f", V.WITHHELD] and two[0]["objectives_fingerprint"] != "y", two[0])
+check("(6) a row with nothing refused is unchanged", two[1]["flags"] == ["f"] and two[1]["fingerprint"] == "z", two[1])
+SS.person_free(two)
+leaks = [{"code_printed": "X 1", "outcomes": ["Email jo@college.edu", "Instructor: Jo Doe", "Meets with Dr. Doe weekly", "Weld a joint"], "objectives": [],
+          "flags": [], "shape": "list", "fingerprint": "x", "objectives_fingerprint": None}]
+check("(6) an email, a schedule label and a titled name are still never filed", V.withhold(leaks, SS) == [("X 1", 3)] and leaks[0]["outcomes"] == ["Weld a joint"], leaks)
+
 fails = [x for x in results if not x[1]]
 for name, ok, detail in results:
     print(("PASS " if ok else "FAIL ") + name + ("" if ok else "  -> %s" % (detail,)))

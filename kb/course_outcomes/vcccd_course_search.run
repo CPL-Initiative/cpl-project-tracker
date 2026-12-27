@@ -1,4 +1,4 @@
 # One line per run of kb/_vcccd_course_search_read.py (the workflow adds --run). Change a line to run it.
---full --college ventura
+# Ventura is filed (run 52112888985). Moorpark again: that run stopped at its last page before filing.
 --full --college moorpark
 --full --college oxnard

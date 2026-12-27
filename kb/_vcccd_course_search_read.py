@@ -251,6 +251,35 @@ def row_of(listed: dict, status, d: dict | None, slug: str, code: str, key: str 
             "approved": {"curriculum_committee": date_of(d.get("curriculum_committee2")), "cccco": date_of(d.get("cccco"))}}
 
 
+WITHHELD = "line_withheld_by_privacy_check"
+
+
+def withhold(rows: list[dict], S) -> list[tuple[str, int]]:
+    """Takes out each line the shared privacy check (person_free) refuses, and flags its row, so one line never costs a
+    college's read (S880: run 52112888985 lost 853 Moorpark pages to "... presented by the instructor:", a sentence the
+    check reads as a schedule label). The check itself is unchanged: a line it refuses is never filed, and the log
+    names the course and the count, never the words. Returns [(course, lines withheld)]."""
+    out = []
+    for row in rows:
+        taken = 0
+        for field in ("outcomes", "objectives"):
+            keep = []
+            for x in row.get(field) or []:
+                try:
+                    S.person_free([{"code_printed": row.get("code_printed"), field: [x]}])
+                    keep.append(x)
+                except SystemExit:
+                    taken += 1
+            if len(keep) != len(row.get(field) or []):
+                row[field] = keep
+                row["fingerprint" if field == "outcomes" else "objectives_fingerprint"] = S.fingerprint(keep) if keep else None
+        if taken:
+            row["shape"] = "list" if len(row["outcomes"]) > 1 else ("paragraph" if row["outcomes"] else "none")
+            row["flags"] = row["flags"] + [WITHHELD]
+            out.append((row.get("code_printed"), taken))
+    return out
+
+
 def spread(keys: list[str], n: int) -> list[str]:
     """n courses from different subjects, evenly through the list."""
     first = {}
@@ -301,6 +330,12 @@ def read_college(reader: Reader, slug: str, run: str, sample: int | None, out_ro
         head["trial"] = sample
     if stopped:
         head["stopped"] = stopped
+    held = withhold(rows, S)
+    if held:
+        head["withheld"] = {"why": "the shared privacy check refused the line", "lines": sum(n for _, n in held),
+                            "courses": [c for c, _ in held]}
+        print("%s: %d line(s) withheld by the privacy check, at %s" % (slug, head["withheld"]["lines"], ", ".join(
+            str(c) for c, _ in held)), flush=True)
     if rows:
         folder = os.path.join(out_root, "vcccd_%s%s" % (slug, "_trial" if sample else ""))
         for path in S.file_read(run, rows, head, folder):
