@@ -368,6 +368,10 @@ jobs:
       - name: The Courses rulings of 2026-12-26 reach the table as the page saves them
         if: matrix.shard == 1
         run: python3 tests/courses_dec26_filer_test.py
+
+      - name: The Courses rulings of Dec 27 as one add-only file (753 subjects and one second listing)
+        if: matrix.shard == 1
+        run: python3 tests/courses_dec27_filer_test.py
       # A migration file holds no BEGIN, COMMIT or ROLLBACK of its own: supabase-migrate applies each file in one
       # transaction, and a file that ends it early leaves the rest outside the rollback (#4925).
       - name: Migrations carry no transaction control of their own
