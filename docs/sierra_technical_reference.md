@@ -359,8 +359,10 @@ They share byte-identical core logic (asserted by tests):
 
 **Self-containment status (matters for embedding):**
 
-- `sierra/` (standalone page) is **fully self-contained**: its own HTML, CSS,
-  JS, and image assets; system font stack; zero external dependencies. This
+- `sierra/` (standalone page) is **self-contained**: its own HTML, CSS,
+  JS, and image assets, plus one file from the same site, the public header's
+  `library/public_band.css` (her own page only; a frame never shows the
+  header); system font stack; zero external dependencies. This
   is the artifact to link or iframe. Loading it as `sierra/?ctx=external`
   activates the v27 contacts gate (the page sends `ctx:'external'` on every
   chat request); a normal visit sends no `ctx` field at all.
