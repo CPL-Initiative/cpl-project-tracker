@@ -29,6 +29,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 104 (written Dec 27, about 21:58Z)
+
+- **THE FUNDING PAGE'S LINKS, IN HAND:** worktree `$S/links`, branch `claude/funding-links-plain-s880` (from `a5e32aaf9`), first commit `002eaab64` pushed: `funding-model/` index, college_bar, edit_page, maximize_bar, story_hero and memo. `cpl_funding.js` is shared with COBI, so its words are set by one scoped rule in `funding-model/index.html`.
+- **Left to do:** (1) take the line off `.sh-name` there too, as the other public pages do (the *lifted* entries in the test's KEPT list); (2) measure every clickable word at rest, under the pointer and at keyboard focus, wide and phone, Light and Dark, bars open, with the six boxes' figures drawn; nothing else on the page may move; (3) `tests/public_links_rest_plain.test.js`: add `funding-model/index.html` and `funding-model/memo/index.html` to PAGES and SENTENCE, the shared script's rules as *lifted*, and mend its header comment; (4) every test that names a changed file; `node scripts/a11y.js` on the funding target; (5) pull request, `cobix-review`, Ready line when `test` is green; before and after picture for Sam.
+- Sierra's branch is pushed (`871669bf5`), so `links` was free to use.
+
 ## NEWEST STATE, 103 (written Dec 27, 21:41Z)
 
 - **The fold's own tests fail after the refresh:** `foldlook_rulings`, `foldretire_rulings` (5/16), `cid_pattern_folds` (10/12), `cid_pattern_folds_test.py` (3 failed); `commons_cdc_fold` passes. Likely cause: they read the live worklist, which held 237 open courses and 86 emptied M-IDs and now holds 5 and 2. Read `$S/foldwork/*.log`, then give each test its own state (never weaken one). After the funding links.
