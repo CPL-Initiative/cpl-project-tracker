@@ -1,0 +1,5573 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_barstow",
+ "load_run": "52137165046",
+ "reads": [
+  "kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 920,
+ "inserted": 920,
+ "kept": 0,
+ "skipped": 2,
+ "skipped_rows": [
+  {
+   "course_code": "CHEM1",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9fe1fc6f-69b3-11e8-b491-8fb85db17257",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH194",
+   "status": 200,
+   "shape": "none",
+   "course_id": "df48f9e0-f1bf-11e9-8e6b-95711d1e6955",
+   "why": "the outline prints no SLOs and no objectives"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 177489,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ACCT 1"
+  },
+  {
+   "id": 177490,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ACCT 1"
+  },
+  {
+   "id": 177491,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ACCT 4"
+  },
+  {
+   "id": 177492,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ACCT 4"
+  },
+  {
+   "id": 177493,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ACCT 5"
+  },
+  {
+   "id": 177494,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ACCT 5"
+  },
+  {
+   "id": 177495,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ACCT 68"
+  },
+  {
+   "id": 177496,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ACCT 68"
+  },
+  {
+   "id": 177497,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 1"
+  },
+  {
+   "id": 177498,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 1"
+  },
+  {
+   "id": 177499,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 14"
+  },
+  {
+   "id": 177500,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 14"
+  },
+  {
+   "id": 177501,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 15"
+  },
+  {
+   "id": 177502,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 15"
+  },
+  {
+   "id": 177503,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 16"
+  },
+  {
+   "id": 177504,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 16"
+  },
+  {
+   "id": 177505,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 17"
+  },
+  {
+   "id": 177506,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 17"
+  },
+  {
+   "id": 177507,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 18"
+  },
+  {
+   "id": 177508,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 18"
+  },
+  {
+   "id": 177509,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 2"
+  },
+  {
+   "id": 177510,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 2"
+  },
+  {
+   "id": 177511,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 3"
+  },
+  {
+   "id": 177512,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 3"
+  },
+  {
+   "id": 177513,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 4"
+  },
+  {
+   "id": 177514,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 4"
+  },
+  {
+   "id": 177515,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 5"
+  },
+  {
+   "id": 177516,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 5"
+  },
+  {
+   "id": 177517,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 6"
+  },
+  {
+   "id": 177518,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 6"
+  },
+  {
+   "id": 177519,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 7"
+  },
+  {
+   "id": 177520,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 7"
+  },
+  {
+   "id": 177521,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 8"
+  },
+  {
+   "id": 177522,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADJU 8"
+  },
+  {
+   "id": 177523,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADN 50"
+  },
+  {
+   "id": 177524,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADN 50"
+  },
+  {
+   "id": 177525,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADN 55"
+  },
+  {
+   "id": 177526,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADN 55"
+  },
+  {
+   "id": 177527,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADN 60"
+  },
+  {
+   "id": 177528,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADN 60"
+  },
+  {
+   "id": 177529,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADN 65"
+  },
+  {
+   "id": 177530,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADN 65"
+  },
+  {
+   "id": 177531,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADN 70"
+  },
+  {
+   "id": 177532,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADN 70"
+  },
+  {
+   "id": 177533,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADN 80"
+  },
+  {
+   "id": 177534,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADN 80"
+  },
+  {
+   "id": 177535,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADN 90"
+  },
+  {
+   "id": 177536,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADN 90"
+  },
+  {
+   "id": 177537,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ADN 95"
+  },
+  {
+   "id": 177538,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ADN 95"
+  },
+  {
+   "id": 177539,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 162"
+  },
+  {
+   "id": 177540,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 162"
+  },
+  {
+   "id": 177541,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 51"
+  },
+  {
+   "id": 177542,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 51"
+  },
+  {
+   "id": 177543,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 55A"
+  },
+  {
+   "id": 177544,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 55A"
+  },
+  {
+   "id": 177545,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 62A"
+  },
+  {
+   "id": 177546,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 62A"
+  },
+  {
+   "id": 177547,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 63"
+  },
+  {
+   "id": 177548,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AHLT 63"
+  },
+  {
+   "id": 177549,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ANTH 1"
+  },
+  {
+   "id": 177550,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ANTH 1"
+  },
+  {
+   "id": 177551,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 177552,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 177553,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 177554,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 177555,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 10A"
+  },
+  {
+   "id": 177556,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 10A"
+  },
+  {
+   "id": 177557,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 10B"
+  },
+  {
+   "id": 177558,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 10B"
+  },
+  {
+   "id": 177559,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 13A"
+  },
+  {
+   "id": 177560,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 13A"
+  },
+  {
+   "id": 177561,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 16"
+  },
+  {
+   "id": 177562,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 16"
+  },
+  {
+   "id": 177563,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 17"
+  },
+  {
+   "id": 177564,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 17"
+  },
+  {
+   "id": 177565,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 18A"
+  },
+  {
+   "id": 177566,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 18A"
+  },
+  {
+   "id": 177567,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 18B"
+  },
+  {
+   "id": 177568,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 18B"
+  },
+  {
+   "id": 177569,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 18C"
+  },
+  {
+   "id": 177570,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 18C"
+  },
+  {
+   "id": 177571,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 19"
+  },
+  {
+   "id": 177572,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 19"
+  },
+  {
+   "id": 177573,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 3"
+  },
+  {
+   "id": 177574,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 3"
+  },
+  {
+   "id": 177575,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 5"
+  },
+  {
+   "id": 177576,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 5"
+  },
+  {
+   "id": 177577,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 7"
+  },
+  {
+   "id": 177578,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ARTS 7"
+  },
+  {
+   "id": 177579,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 177580,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 177581,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 1"
+  },
+  {
+   "id": 177582,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 1"
+  },
+  {
+   "id": 177583,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 10"
+  },
+  {
+   "id": 177584,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 10"
+  },
+  {
+   "id": 177585,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 14"
+  },
+  {
+   "id": 177586,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 14"
+  },
+  {
+   "id": 177587,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 17"
+  },
+  {
+   "id": 177588,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 17"
+  },
+  {
+   "id": 177589,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 18"
+  },
+  {
+   "id": 177590,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 18"
+  },
+  {
+   "id": 177591,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 2"
+  },
+  {
+   "id": 177592,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 2"
+  },
+  {
+   "id": 177593,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 20"
+  },
+  {
+   "id": 177594,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 20"
+  },
+  {
+   "id": 177595,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 22"
+  },
+  {
+   "id": 177596,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 22"
+  },
+  {
+   "id": 177597,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 23"
+  },
+  {
+   "id": 177598,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 23"
+  },
+  {
+   "id": 177599,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 25"
+  },
+  {
+   "id": 177600,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 25"
+  },
+  {
+   "id": 177601,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 3"
+  },
+  {
+   "id": 177602,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 3"
+  },
+  {
+   "id": 177603,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 31"
+  },
+  {
+   "id": 177604,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 31"
+  },
+  {
+   "id": 177605,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 4"
+  },
+  {
+   "id": 177606,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 4"
+  },
+  {
+   "id": 177607,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 7"
+  },
+  {
+   "id": 177608,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 7"
+  },
+  {
+   "id": 177609,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 8"
+  },
+  {
+   "id": 177610,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL 8"
+  },
+  {
+   "id": 177611,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL21"
+  },
+  {
+   "id": 177612,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL21"
+  },
+  {
+   "id": 177613,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ATHL9"
+  },
+  {
+   "id": 177614,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ATHL9"
+  },
+  {
+   "id": 177615,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 51A"
+  },
+  {
+   "id": 177616,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 51A"
+  },
+  {
+   "id": 177617,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 52"
+  },
+  {
+   "id": 177618,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 52"
+  },
+  {
+   "id": 177619,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 52A"
+  },
+  {
+   "id": 177620,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 52A"
+  },
+  {
+   "id": 177621,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 53"
+  },
+  {
+   "id": 177622,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 53"
+  },
+  {
+   "id": 177623,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 54"
+  },
+  {
+   "id": 177624,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 54"
+  },
+  {
+   "id": 177625,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 55"
+  },
+  {
+   "id": 177626,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 55"
+  },
+  {
+   "id": 177627,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 56"
+  },
+  {
+   "id": 177628,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 56"
+  },
+  {
+   "id": 177629,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 57"
+  },
+  {
+   "id": 177630,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "AUTO 57"
+  },
+  {
+   "id": 177631,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BADM 1"
+  },
+  {
+   "id": 177632,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BADM 1"
+  },
+  {
+   "id": 177633,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BADM 19"
+  },
+  {
+   "id": 177634,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BADM 19"
+  },
+  {
+   "id": 177635,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BADM 2"
+  },
+  {
+   "id": 177636,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BADM 2"
+  },
+  {
+   "id": 177637,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BADM 5"
+  },
+  {
+   "id": 177638,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BADM 5"
+  },
+  {
+   "id": 177639,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BADM 6"
+  },
+  {
+   "id": 177640,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BADM 6"
+  },
+  {
+   "id": 177641,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BARB 67"
+  },
+  {
+   "id": 177642,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BARB 67"
+  },
+  {
+   "id": 177643,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BCTT 54"
+  },
+  {
+   "id": 177644,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BCTT 54"
+  },
+  {
+   "id": 177645,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 1"
+  },
+  {
+   "id": 177646,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 1"
+  },
+  {
+   "id": 177647,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 20A"
+  },
+  {
+   "id": 177648,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 20A"
+  },
+  {
+   "id": 177649,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 20B"
+  },
+  {
+   "id": 177650,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 20B"
+  },
+  {
+   "id": 177651,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 4"
+  },
+  {
+   "id": 177652,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 4"
+  },
+  {
+   "id": 177653,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 177654,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 177655,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 8"
+  },
+  {
+   "id": 177656,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BIOL 8"
+  },
+  {
+   "id": 177657,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 177658,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 177659,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 1"
+  },
+  {
+   "id": 177660,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 1"
+  },
+  {
+   "id": 177661,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 101"
+  },
+  {
+   "id": 177662,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 101"
+  },
+  {
+   "id": 177663,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 13"
+  },
+  {
+   "id": 177664,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 13"
+  },
+  {
+   "id": 177665,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 14"
+  },
+  {
+   "id": 177666,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 14"
+  },
+  {
+   "id": 177667,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 15"
+  },
+  {
+   "id": 177668,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 15"
+  },
+  {
+   "id": 177669,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 17"
+  },
+  {
+   "id": 177670,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 17"
+  },
+  {
+   "id": 177671,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 19"
+  },
+  {
+   "id": 177672,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS 19"
+  },
+  {
+   "id": 177673,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS2"
+  },
+  {
+   "id": 177674,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS2"
+  },
+  {
+   "id": 177675,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS60"
+  },
+  {
+   "id": 177676,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS60"
+  },
+  {
+   "id": 177677,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CBIS61"
+  },
+  {
+   "id": 177678,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CBIS61"
+  },
+  {
+   "id": 177679,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 11A"
+  },
+  {
+   "id": 177680,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 11A"
+  },
+  {
+   "id": 177681,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 12A"
+  },
+  {
+   "id": 177682,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 12A"
+  },
+  {
+   "id": 177683,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 14"
+  },
+  {
+   "id": 177684,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 14"
+  },
+  {
+   "id": 177685,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 15"
+  },
+  {
+   "id": 177686,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 15"
+  },
+  {
+   "id": 177687,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 15A"
+  },
+  {
+   "id": 177688,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 15A"
+  },
+  {
+   "id": 177689,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 17"
+  },
+  {
+   "id": 177690,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 17"
+  },
+  {
+   "id": 177691,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 17A"
+  },
+  {
+   "id": 177692,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 17A"
+  },
+  {
+   "id": 177693,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 19A"
+  },
+  {
+   "id": 177694,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 19A"
+  },
+  {
+   "id": 177695,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 19B"
+  },
+  {
+   "id": 177696,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 19B"
+  },
+  {
+   "id": 177697,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 19C"
+  },
+  {
+   "id": 177698,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 19C"
+  },
+  {
+   "id": 177699,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 20"
+  },
+  {
+   "id": 177700,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 20"
+  },
+  {
+   "id": 177701,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 25"
+  },
+  {
+   "id": 177702,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 25"
+  },
+  {
+   "id": 177703,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 30"
+  },
+  {
+   "id": 177704,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 30"
+  },
+  {
+   "id": 177705,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 30A"
+  },
+  {
+   "id": 177706,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 30A"
+  },
+  {
+   "id": 177707,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 35"
+  },
+  {
+   "id": 177708,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 35"
+  },
+  {
+   "id": 177709,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 35A"
+  },
+  {
+   "id": 177710,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 35A"
+  },
+  {
+   "id": 177711,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 49"
+  },
+  {
+   "id": 177712,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 49"
+  },
+  {
+   "id": 177713,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 6"
+  },
+  {
+   "id": 177714,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 6"
+  },
+  {
+   "id": 177715,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 61"
+  },
+  {
+   "id": 177716,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 61"
+  },
+  {
+   "id": 177717,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 9"
+  },
+  {
+   "id": 177718,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV 9"
+  },
+  {
+   "id": 177719,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 177720,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 177721,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 177722,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 177723,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 177724,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 177725,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 177726,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 177727,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 2A"
+  },
+  {
+   "id": 177728,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 2A"
+  },
+  {
+   "id": 177729,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 2B"
+  },
+  {
+   "id": 177730,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 2B"
+  },
+  {
+   "id": 177731,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 3A"
+  },
+  {
+   "id": 177732,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 3A"
+  },
+  {
+   "id": 177733,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 3B"
+  },
+  {
+   "id": 177734,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CHEM 3B"
+  },
+  {
+   "id": 177735,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COMM 2"
+  },
+  {
+   "id": 177736,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COMM 2"
+  },
+  {
+   "id": 177737,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COMM 4"
+  },
+  {
+   "id": 177738,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COMM 4"
+  },
+  {
+   "id": 177739,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COMM 5"
+  },
+  {
+   "id": 177740,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COMM 5"
+  },
+  {
+   "id": 177741,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COMM 6"
+  },
+  {
+   "id": 177742,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COMM 6"
+  },
+  {
+   "id": 177743,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 177744,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 177745,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 177746,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 177747,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COSM 50A"
+  },
+  {
+   "id": 177748,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COSM 50A"
+  },
+  {
+   "id": 177749,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COSM 50B"
+  },
+  {
+   "id": 177750,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COSM 50B"
+  },
+  {
+   "id": 177751,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COSM 50C"
+  },
+  {
+   "id": 177752,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COSM 50C"
+  },
+  {
+   "id": 177753,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COSM 51A"
+  },
+  {
+   "id": 177754,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COSM 51A"
+  },
+  {
+   "id": 177755,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COSM 51B"
+  },
+  {
+   "id": 177756,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COSM 51B"
+  },
+  {
+   "id": 177757,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COSM 51C"
+  },
+  {
+   "id": 177758,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COSM 51C"
+  },
+  {
+   "id": 177759,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COSM 52"
+  },
+  {
+   "id": 177760,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COSM 52"
+  },
+  {
+   "id": 177761,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COSM 53"
+  },
+  {
+   "id": 177762,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COSM 53"
+  },
+  {
+   "id": 177763,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COSM 54"
+  },
+  {
+   "id": 177764,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COSM 54"
+  },
+  {
+   "id": 177765,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COUN 5"
+  },
+  {
+   "id": 177766,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COUN 5"
+  },
+  {
+   "id": 177767,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "COUN 6"
+  },
+  {
+   "id": 177768,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "COUN 6"
+  },
+  {
+   "id": 177769,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CSIS 10"
+  },
+  {
+   "id": 177770,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CSIS 10"
+  },
+  {
+   "id": 177771,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CSIS 18"
+  },
+  {
+   "id": 177772,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CSIS 18"
+  },
+  {
+   "id": 177773,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CSIS 33"
+  },
+  {
+   "id": 177774,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CSIS 33"
+  },
+  {
+   "id": 177775,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CSIS 35"
+  },
+  {
+   "id": 177776,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CSIS 35"
+  },
+  {
+   "id": 177777,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CUST 100"
+  },
+  {
+   "id": 177778,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CUST 100"
+  },
+  {
+   "id": 177779,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "CUST 110"
+  },
+  {
+   "id": 177780,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "CUST 110"
+  },
+  {
+   "id": 177781,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "DESL 63"
+  },
+  {
+   "id": 177782,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "DESL 63"
+  },
+  {
+   "id": 177783,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "DESL 64"
+  },
+  {
+   "id": 177784,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "DESL 64"
+  },
+  {
+   "id": 177785,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "DESL 65"
+  },
+  {
+   "id": 177786,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "DESL 65"
+  },
+  {
+   "id": 177787,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "DESL 67"
+  },
+  {
+   "id": 177788,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "DESL 67"
+  },
+  {
+   "id": 177789,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "DESL 70"
+  },
+  {
+   "id": 177790,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "DESL 70"
+  },
+  {
+   "id": 177791,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 177792,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 177793,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 177794,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 177795,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "EDUC 1"
+  },
+  {
+   "id": 177796,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "EDUC 1"
+  },
+  {
+   "id": 177797,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70A"
+  },
+  {
+   "id": 177798,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70A"
+  },
+  {
+   "id": 177799,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70B"
+  },
+  {
+   "id": 177800,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70B"
+  },
+  {
+   "id": 177801,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70C"
+  },
+  {
+   "id": 177802,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70C"
+  },
+  {
+   "id": 177803,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70D"
+  },
+  {
+   "id": 177804,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70D"
+  },
+  {
+   "id": 177805,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70E"
+  },
+  {
+   "id": 177806,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 70E"
+  },
+  {
+   "id": 177807,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 71A"
+  },
+  {
+   "id": 177808,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 71A"
+  },
+  {
+   "id": 177809,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 71B"
+  },
+  {
+   "id": 177810,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ELCT 71B"
+  },
+  {
+   "id": 177811,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 11"
+  },
+  {
+   "id": 177812,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 11"
+  },
+  {
+   "id": 177813,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 12"
+  },
+  {
+   "id": 177814,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 12"
+  },
+  {
+   "id": 177815,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 12B"
+  },
+  {
+   "id": 177816,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 12B"
+  },
+  {
+   "id": 177817,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 13A"
+  },
+  {
+   "id": 177818,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 13A"
+  },
+  {
+   "id": 177819,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 194"
+  },
+  {
+   "id": 177820,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 194"
+  },
+  {
+   "id": 177821,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 2"
+  },
+  {
+   "id": 177822,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 2"
+  },
+  {
+   "id": 177823,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 3"
+  },
+  {
+   "id": 177824,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 3"
+  },
+  {
+   "id": 177825,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 4"
+  },
+  {
+   "id": 177826,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 4"
+  },
+  {
+   "id": 177827,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 5"
+  },
+  {
+   "id": 177828,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 5"
+  },
+  {
+   "id": 177829,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 6"
+  },
+  {
+   "id": 177830,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 6"
+  },
+  {
+   "id": 177831,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 7"
+  },
+  {
+   "id": 177832,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL 7"
+  },
+  {
+   "id": 177833,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 177834,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 177835,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 177836,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 177837,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 177838,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 177839,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENGL50X"
+  },
+  {
+   "id": 177840,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENGL50X"
+  },
+  {
+   "id": 177841,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENTR 1"
+  },
+  {
+   "id": 177842,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENTR 1"
+  },
+  {
+   "id": 177843,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENTR 2"
+  },
+  {
+   "id": 177844,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENTR 2"
+  },
+  {
+   "id": 177845,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENTR 3"
+  },
+  {
+   "id": 177846,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENTR 3"
+  },
+  {
+   "id": 177847,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ENTR 4"
+  },
+  {
+   "id": 177848,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ENTR 4"
+  },
+  {
+   "id": 177849,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 100"
+  },
+  {
+   "id": 177850,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 100"
+  },
+  {
+   "id": 177851,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 105"
+  },
+  {
+   "id": 177852,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 105"
+  },
+  {
+   "id": 177853,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 106"
+  },
+  {
+   "id": 177854,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 106"
+  },
+  {
+   "id": 177855,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 107"
+  },
+  {
+   "id": 177856,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 107"
+  },
+  {
+   "id": 177857,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 108"
+  },
+  {
+   "id": 177858,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 108"
+  },
+  {
+   "id": 177859,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 109"
+  },
+  {
+   "id": 177860,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 109"
+  },
+  {
+   "id": 177861,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 110"
+  },
+  {
+   "id": 177862,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 110"
+  },
+  {
+   "id": 177863,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 116"
+  },
+  {
+   "id": 177864,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 116"
+  },
+  {
+   "id": 177865,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 118"
+  },
+  {
+   "id": 177866,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 118"
+  },
+  {
+   "id": 177867,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 120"
+  },
+  {
+   "id": 177868,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 120"
+  },
+  {
+   "id": 177869,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 126"
+  },
+  {
+   "id": 177870,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 126"
+  },
+  {
+   "id": 177871,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 128"
+  },
+  {
+   "id": 177872,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 128"
+  },
+  {
+   "id": 177873,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 130"
+  },
+  {
+   "id": 177874,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 130"
+  },
+  {
+   "id": 177875,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 136"
+  },
+  {
+   "id": 177876,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 136"
+  },
+  {
+   "id": 177877,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 138"
+  },
+  {
+   "id": 177878,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 138"
+  },
+  {
+   "id": 177879,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 150"
+  },
+  {
+   "id": 177880,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 150"
+  },
+  {
+   "id": 177881,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 151"
+  },
+  {
+   "id": 177882,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 151"
+  },
+  {
+   "id": 177883,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 155"
+  },
+  {
+   "id": 177884,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 155"
+  },
+  {
+   "id": 177885,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 156"
+  },
+  {
+   "id": 177886,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 156"
+  },
+  {
+   "id": 177887,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 157"
+  },
+  {
+   "id": 177888,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 157"
+  },
+  {
+   "id": 177889,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 158"
+  },
+  {
+   "id": 177890,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 158"
+  },
+  {
+   "id": 177891,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 159"
+  },
+  {
+   "id": 177892,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 159"
+  },
+  {
+   "id": 177893,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 160"
+  },
+  {
+   "id": 177894,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 160"
+  },
+  {
+   "id": 177895,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 166"
+  },
+  {
+   "id": 177896,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 166"
+  },
+  {
+   "id": 177897,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 168"
+  },
+  {
+   "id": 177898,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 168"
+  },
+  {
+   "id": 177899,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 170"
+  },
+  {
+   "id": 177900,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 170"
+  },
+  {
+   "id": 177901,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 176"
+  },
+  {
+   "id": 177902,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 176"
+  },
+  {
+   "id": 177903,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 178"
+  },
+  {
+   "id": 177904,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 178"
+  },
+  {
+   "id": 177905,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 180"
+  },
+  {
+   "id": 177906,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 180"
+  },
+  {
+   "id": 177907,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 186"
+  },
+  {
+   "id": 177908,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 186"
+  },
+  {
+   "id": 177909,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 188"
+  },
+  {
+   "id": 177910,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 188"
+  },
+  {
+   "id": 177911,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 190"
+  },
+  {
+   "id": 177912,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 190"
+  },
+  {
+   "id": 177913,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 192"
+  },
+  {
+   "id": 177914,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 192"
+  },
+  {
+   "id": 177915,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ESL 1A"
+  },
+  {
+   "id": 177916,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ESL 1A"
+  },
+  {
+   "id": 177917,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 1"
+  },
+  {
+   "id": 177918,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 1"
+  },
+  {
+   "id": 177919,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 10"
+  },
+  {
+   "id": 177920,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 10"
+  },
+  {
+   "id": 177921,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 5"
+  },
+  {
+   "id": 177922,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 5"
+  },
+  {
+   "id": 177923,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 6"
+  },
+  {
+   "id": 177924,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 6"
+  },
+  {
+   "id": 177925,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 9"
+  },
+  {
+   "id": 177926,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "ETHN 9"
+  },
+  {
+   "id": 177927,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "GEOG 3"
+  },
+  {
+   "id": 177928,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "GEOG 3"
+  },
+  {
+   "id": 177929,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "GEOL 1L"
+  },
+  {
+   "id": 177930,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "GEOL 1L"
+  },
+  {
+   "id": 177931,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "GEOL 4"
+  },
+  {
+   "id": 177932,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "GEOL 4"
+  },
+  {
+   "id": 177933,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HEAL 1"
+  },
+  {
+   "id": 177934,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HEAL 1"
+  },
+  {
+   "id": 177935,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HEAL 2"
+  },
+  {
+   "id": 177936,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HEAL 2"
+  },
+  {
+   "id": 177937,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HIST 1A"
+  },
+  {
+   "id": 177938,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HIST 1A"
+  },
+  {
+   "id": 177939,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HIST 1B"
+  },
+  {
+   "id": 177940,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HIST 1B"
+  },
+  {
+   "id": 177941,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HIST 4"
+  },
+  {
+   "id": 177942,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HIST 4"
+  },
+  {
+   "id": 177943,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 177944,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 177945,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HIST 8A"
+  },
+  {
+   "id": 177946,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HIST 8A"
+  },
+  {
+   "id": 177947,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HIST 8B"
+  },
+  {
+   "id": 177948,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HIST 8B"
+  },
+  {
+   "id": 177949,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 177950,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 177951,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 177952,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 177953,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HOSP 100"
+  },
+  {
+   "id": 177954,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HOSP 100"
+  },
+  {
+   "id": 177955,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 1"
+  },
+  {
+   "id": 177956,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 1"
+  },
+  {
+   "id": 177957,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 2"
+  },
+  {
+   "id": 177958,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 2"
+  },
+  {
+   "id": 177959,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 3"
+  },
+  {
+   "id": 177960,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 3"
+  },
+  {
+   "id": 177961,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 4"
+  },
+  {
+   "id": 177962,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 4"
+  },
+  {
+   "id": 177963,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 5"
+  },
+  {
+   "id": 177964,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "HUMA 5"
+  },
+  {
+   "id": 177965,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80A"
+  },
+  {
+   "id": 177966,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80A"
+  },
+  {
+   "id": 177967,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80B"
+  },
+  {
+   "id": 177968,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80B"
+  },
+  {
+   "id": 177969,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80C"
+  },
+  {
+   "id": 177970,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80C"
+  },
+  {
+   "id": 177971,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80D"
+  },
+  {
+   "id": 177972,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80D"
+  },
+  {
+   "id": 177973,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80E"
+  },
+  {
+   "id": 177974,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80E"
+  },
+  {
+   "id": 177975,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80F"
+  },
+  {
+   "id": 177976,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 80F"
+  },
+  {
+   "id": 177977,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 81A"
+  },
+  {
+   "id": 177978,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 81A"
+  },
+  {
+   "id": 177979,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 81B"
+  },
+  {
+   "id": 177980,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 81B"
+  },
+  {
+   "id": 177981,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90A"
+  },
+  {
+   "id": 177982,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90A"
+  },
+  {
+   "id": 177983,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90B"
+  },
+  {
+   "id": 177984,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90B"
+  },
+  {
+   "id": 177985,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90C"
+  },
+  {
+   "id": 177986,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90C"
+  },
+  {
+   "id": 177987,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90D"
+  },
+  {
+   "id": 177988,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90D"
+  },
+  {
+   "id": 177989,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90E"
+  },
+  {
+   "id": 177990,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90E"
+  },
+  {
+   "id": 177991,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90F"
+  },
+  {
+   "id": 177992,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90F"
+  },
+  {
+   "id": 177993,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90G"
+  },
+  {
+   "id": 177994,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90G"
+  },
+  {
+   "id": 177995,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90H"
+  },
+  {
+   "id": 177996,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90H"
+  },
+  {
+   "id": 177997,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90I"
+  },
+  {
+   "id": 177998,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90I"
+  },
+  {
+   "id": 177999,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90J"
+  },
+  {
+   "id": 178000,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMEI 90J"
+  },
+  {
+   "id": 178001,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 100"
+  },
+  {
+   "id": 178002,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 100"
+  },
+  {
+   "id": 178003,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 60"
+  },
+  {
+   "id": 178004,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 60"
+  },
+  {
+   "id": 178005,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 62"
+  },
+  {
+   "id": 178006,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 62"
+  },
+  {
+   "id": 178007,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 64"
+  },
+  {
+   "id": 178008,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 64"
+  },
+  {
+   "id": 178009,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 66"
+  },
+  {
+   "id": 178010,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 66"
+  },
+  {
+   "id": 178011,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 68"
+  },
+  {
+   "id": 178012,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 68"
+  },
+  {
+   "id": 178013,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 69"
+  },
+  {
+   "id": 178014,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 69"
+  },
+  {
+   "id": 178015,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 70"
+  },
+  {
+   "id": 178016,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 70"
+  },
+  {
+   "id": 178017,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 71"
+  },
+  {
+   "id": 178018,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 71"
+  },
+  {
+   "id": 178019,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 73"
+  },
+  {
+   "id": 178020,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 73"
+  },
+  {
+   "id": 178021,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 74"
+  },
+  {
+   "id": 178022,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 74"
+  },
+  {
+   "id": 178023,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 75"
+  },
+  {
+   "id": 178024,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 75"
+  },
+  {
+   "id": 178025,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 76"
+  },
+  {
+   "id": 178026,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 76"
+  },
+  {
+   "id": 178027,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 77"
+  },
+  {
+   "id": 178028,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "IMMT 77"
+  },
+  {
+   "id": 178029,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 10A"
+  },
+  {
+   "id": 178030,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 10A"
+  },
+  {
+   "id": 178031,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 150"
+  },
+  {
+   "id": 178032,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 150"
+  },
+  {
+   "id": 178033,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 16A"
+  },
+  {
+   "id": 178034,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 16A"
+  },
+  {
+   "id": 178035,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 17A"
+  },
+  {
+   "id": 178036,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 17A"
+  },
+  {
+   "id": 178037,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 18A"
+  },
+  {
+   "id": 178038,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 18A"
+  },
+  {
+   "id": 178039,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 21A"
+  },
+  {
+   "id": 178040,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 21A"
+  },
+  {
+   "id": 178041,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 22A"
+  },
+  {
+   "id": 178042,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 22A"
+  },
+  {
+   "id": 178043,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 23A"
+  },
+  {
+   "id": 178044,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 23A"
+  },
+  {
+   "id": 178045,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 24A"
+  },
+  {
+   "id": 178046,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 24A"
+  },
+  {
+   "id": 178047,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 2A"
+  },
+  {
+   "id": 178048,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 2A"
+  },
+  {
+   "id": 178049,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 30A"
+  },
+  {
+   "id": 178050,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 30A"
+  },
+  {
+   "id": 178051,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 31A"
+  },
+  {
+   "id": 178052,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 31A"
+  },
+  {
+   "id": 178053,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 3A"
+  },
+  {
+   "id": 178054,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 3A"
+  },
+  {
+   "id": 178055,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 4A"
+  },
+  {
+   "id": 178056,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 4A"
+  },
+  {
+   "id": 178057,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 5A"
+  },
+  {
+   "id": 178058,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 5A"
+  },
+  {
+   "id": 178059,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 6A"
+  },
+  {
+   "id": 178060,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 6A"
+  },
+  {
+   "id": 178061,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 7A"
+  },
+  {
+   "id": 178062,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 7A"
+  },
+  {
+   "id": 178063,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 8A"
+  },
+  {
+   "id": 178064,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 8A"
+  },
+  {
+   "id": 178065,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINA 9A"
+  },
+  {
+   "id": 178066,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINA 9A"
+  },
+  {
+   "id": 178067,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINL 1"
+  },
+  {
+   "id": 178068,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINL 1"
+  },
+  {
+   "id": 178069,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINL 2"
+  },
+  {
+   "id": 178070,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINL 2"
+  },
+  {
+   "id": 178071,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINL 23"
+  },
+  {
+   "id": 178072,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINL 23"
+  },
+  {
+   "id": 178073,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINL 3"
+  },
+  {
+   "id": 178074,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINL 3"
+  },
+  {
+   "id": 178075,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINL 4"
+  },
+  {
+   "id": 178076,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINL 4"
+  },
+  {
+   "id": 178077,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINL 5"
+  },
+  {
+   "id": 178078,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINL 5"
+  },
+  {
+   "id": 178079,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "KINL 6"
+  },
+  {
+   "id": 178080,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "KINL 6"
+  },
+  {
+   "id": 178081,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MAIN 100"
+  },
+  {
+   "id": 178082,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MAIN 100"
+  },
+  {
+   "id": 178083,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MAKE 100"
+  },
+  {
+   "id": 178084,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MAKE 100"
+  },
+  {
+   "id": 178085,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MANI 80"
+  },
+  {
+   "id": 178086,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MANI 80"
+  },
+  {
+   "id": 178087,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MANI 81"
+  },
+  {
+   "id": 178088,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MANI 81"
+  },
+  {
+   "id": 178089,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 1"
+  },
+  {
+   "id": 178090,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 1"
+  },
+  {
+   "id": 178091,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 10"
+  },
+  {
+   "id": 178092,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 10"
+  },
+  {
+   "id": 178093,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 1A"
+  },
+  {
+   "id": 178094,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 1A"
+  },
+  {
+   "id": 178095,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 3"
+  },
+  {
+   "id": 178096,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 3"
+  },
+  {
+   "id": 178097,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 4C"
+  },
+  {
+   "id": 178098,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 4C"
+  },
+  {
+   "id": 178099,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 4D"
+  },
+  {
+   "id": 178100,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 4D"
+  },
+  {
+   "id": 178101,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 5"
+  },
+  {
+   "id": 178102,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 5"
+  },
+  {
+   "id": 178103,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 6"
+  },
+  {
+   "id": 178104,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 6"
+  },
+  {
+   "id": 178105,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 7"
+  },
+  {
+   "id": 178106,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 7"
+  },
+  {
+   "id": 178107,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH 9"
+  },
+  {
+   "id": 178108,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH 9"
+  },
+  {
+   "id": 178109,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 178110,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 178111,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 178112,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 178113,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH191"
+  },
+  {
+   "id": 178114,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH191"
+  },
+  {
+   "id": 178115,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH192"
+  },
+  {
+   "id": 178116,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH192"
+  },
+  {
+   "id": 178117,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH193"
+  },
+  {
+   "id": 178118,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH193"
+  },
+  {
+   "id": 178119,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH195"
+  },
+  {
+   "id": 178120,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH195"
+  },
+  {
+   "id": 178121,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH197"
+  },
+  {
+   "id": 178122,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH197"
+  },
+  {
+   "id": 178123,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH55"
+  },
+  {
+   "id": 178124,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH55"
+  },
+  {
+   "id": 178125,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MATH90S"
+  },
+  {
+   "id": 178126,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MATH90S"
+  },
+  {
+   "id": 178127,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MGMT 1"
+  },
+  {
+   "id": 178128,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MGMT 1"
+  },
+  {
+   "id": 178129,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MGMT 3"
+  },
+  {
+   "id": 178130,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MGMT 3"
+  },
+  {
+   "id": 178131,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MGMT 5"
+  },
+  {
+   "id": 178132,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MGMT 5"
+  },
+  {
+   "id": 178133,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MGMT 7"
+  },
+  {
+   "id": 178134,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MGMT 7"
+  },
+  {
+   "id": 178135,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 12A"
+  },
+  {
+   "id": 178136,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 12A"
+  },
+  {
+   "id": 178137,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 12B"
+  },
+  {
+   "id": 178138,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 12B"
+  },
+  {
+   "id": 178139,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 12C"
+  },
+  {
+   "id": 178140,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 12C"
+  },
+  {
+   "id": 178141,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 2"
+  },
+  {
+   "id": 178142,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 2"
+  },
+  {
+   "id": 178143,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 3"
+  },
+  {
+   "id": 178144,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 3"
+  },
+  {
+   "id": 178145,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 4A"
+  },
+  {
+   "id": 178146,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 4A"
+  },
+  {
+   "id": 178147,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 4B"
+  },
+  {
+   "id": 178148,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 4B"
+  },
+  {
+   "id": 178149,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 4C"
+  },
+  {
+   "id": 178150,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 4C"
+  },
+  {
+   "id": 178151,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 4D"
+  },
+  {
+   "id": 178152,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 4D"
+  },
+  {
+   "id": 178153,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 5A"
+  },
+  {
+   "id": 178154,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 5A"
+  },
+  {
+   "id": 178155,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 5B"
+  },
+  {
+   "id": 178156,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 5B"
+  },
+  {
+   "id": 178157,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 5C"
+  },
+  {
+   "id": 178158,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 5C"
+  },
+  {
+   "id": 178159,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 5D"
+  },
+  {
+   "id": 178160,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 5D"
+  },
+  {
+   "id": 178161,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 6A"
+  },
+  {
+   "id": 178162,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 6A"
+  },
+  {
+   "id": 178163,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 6B"
+  },
+  {
+   "id": 178164,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 6B"
+  },
+  {
+   "id": 178165,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 6C"
+  },
+  {
+   "id": 178166,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 6C"
+  },
+  {
+   "id": 178167,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 7A"
+  },
+  {
+   "id": 178168,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 7A"
+  },
+  {
+   "id": 178169,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 7B"
+  },
+  {
+   "id": 178170,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 7B"
+  },
+  {
+   "id": 178171,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 7C"
+  },
+  {
+   "id": 178172,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 7C"
+  },
+  {
+   "id": 178173,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 7D"
+  },
+  {
+   "id": 178174,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 7D"
+  },
+  {
+   "id": 178175,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 8A"
+  },
+  {
+   "id": 178176,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 8A"
+  },
+  {
+   "id": 178177,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 8B"
+  },
+  {
+   "id": 178178,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 8B"
+  },
+  {
+   "id": 178179,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 8C"
+  },
+  {
+   "id": 178180,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 8C"
+  },
+  {
+   "id": 178181,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 8D"
+  },
+  {
+   "id": 178182,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI 8D"
+  },
+  {
+   "id": 178183,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "MUSI14"
+  },
+  {
+   "id": 178184,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "MUSI14"
+  },
+  {
+   "id": 178185,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 10"
+  },
+  {
+   "id": 178186,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 10"
+  },
+  {
+   "id": 178187,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 100"
+  },
+  {
+   "id": 178188,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 100"
+  },
+  {
+   "id": 178189,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 101"
+  },
+  {
+   "id": 178190,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 101"
+  },
+  {
+   "id": 178191,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 102"
+  },
+  {
+   "id": 178192,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 102"
+  },
+  {
+   "id": 178193,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 11"
+  },
+  {
+   "id": 178194,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 11"
+  },
+  {
+   "id": 178195,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 12"
+  },
+  {
+   "id": 178196,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "NUAS 12"
+  },
+  {
+   "id": 178197,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "OCEA 1"
+  },
+  {
+   "id": 178198,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "OCEA 1"
+  },
+  {
+   "id": 178199,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 178200,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 178201,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 10"
+  },
+  {
+   "id": 178202,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 10"
+  },
+  {
+   "id": 178203,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 1C"
+  },
+  {
+   "id": 178204,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 1C"
+  },
+  {
+   "id": 178205,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 3"
+  },
+  {
+   "id": 178206,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 3"
+  },
+  {
+   "id": 178207,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 178208,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 178209,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 5"
+  },
+  {
+   "id": 178210,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 5"
+  },
+  {
+   "id": 178211,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 178212,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 178213,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 7"
+  },
+  {
+   "id": 178214,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 7"
+  },
+  {
+   "id": 178215,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 8"
+  },
+  {
+   "id": 178216,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 8"
+  },
+  {
+   "id": 178217,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 9"
+  },
+  {
+   "id": 178218,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHIL 9"
+  },
+  {
+   "id": 178219,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 1C"
+  },
+  {
+   "id": 178220,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 1C"
+  },
+  {
+   "id": 178221,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 2C"
+  },
+  {
+   "id": 178222,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 2C"
+  },
+  {
+   "id": 178223,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 3C"
+  },
+  {
+   "id": 178224,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 3C"
+  },
+  {
+   "id": 178225,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 4C"
+  },
+  {
+   "id": 178226,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 4C"
+  },
+  {
+   "id": 178227,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 9"
+  },
+  {
+   "id": 178228,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHOT 9"
+  },
+  {
+   "id": 178229,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHSC 2"
+  },
+  {
+   "id": 178230,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHSC 2"
+  },
+  {
+   "id": 178231,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 178232,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 178233,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 178234,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 178235,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PHYS 2C"
+  },
+  {
+   "id": 178236,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PHYS 2C"
+  },
+  {
+   "id": 178237,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "POLI 2"
+  },
+  {
+   "id": 178238,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "POLI 2"
+  },
+  {
+   "id": 178239,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "POLS 3"
+  },
+  {
+   "id": 178240,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "POLS 3"
+  },
+  {
+   "id": 178241,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "POLS 4"
+  },
+  {
+   "id": 178242,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "POLS 4"
+  },
+  {
+   "id": 178243,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 178244,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 178245,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 11"
+  },
+  {
+   "id": 178246,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 11"
+  },
+  {
+   "id": 178247,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 12"
+  },
+  {
+   "id": 178248,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 12"
+  },
+  {
+   "id": 178249,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 14"
+  },
+  {
+   "id": 178250,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 14"
+  },
+  {
+   "id": 178251,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 15"
+  },
+  {
+   "id": 178252,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 15"
+  },
+  {
+   "id": 178253,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 2"
+  },
+  {
+   "id": 178254,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 2"
+  },
+  {
+   "id": 178255,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 6"
+  },
+  {
+   "id": 178256,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PSYC 6"
+  },
+  {
+   "id": 178257,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 178258,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 178259,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 150"
+  },
+  {
+   "id": 178260,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 150"
+  },
+  {
+   "id": 178261,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 151"
+  },
+  {
+   "id": 178262,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 151"
+  },
+  {
+   "id": 178263,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 160"
+  },
+  {
+   "id": 178264,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 160"
+  },
+  {
+   "id": 178265,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 161"
+  },
+  {
+   "id": 178266,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 161"
+  },
+  {
+   "id": 178267,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 162"
+  },
+  {
+   "id": 178268,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SDEV 162"
+  },
+  {
+   "id": 178269,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SDEV1"
+  },
+  {
+   "id": 178270,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SDEV1"
+  },
+  {
+   "id": 178271,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 10"
+  },
+  {
+   "id": 178272,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 10"
+  },
+  {
+   "id": 178273,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 12"
+  },
+  {
+   "id": 178274,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 12"
+  },
+  {
+   "id": 178275,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 2"
+  },
+  {
+   "id": 178276,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 2"
+  },
+  {
+   "id": 178277,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 20"
+  },
+  {
+   "id": 178278,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 20"
+  },
+  {
+   "id": 178279,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 22"
+  },
+  {
+   "id": 178280,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 22"
+  },
+  {
+   "id": 178281,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 25"
+  },
+  {
+   "id": 178282,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 25"
+  },
+  {
+   "id": 178283,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 3"
+  },
+  {
+   "id": 178284,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 3"
+  },
+  {
+   "id": 178285,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 7"
+  },
+  {
+   "id": 178286,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 7"
+  },
+  {
+   "id": 178287,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 9"
+  },
+  {
+   "id": 178288,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI 9"
+  },
+  {
+   "id": 178289,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 178290,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 178291,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SPAN 1A"
+  },
+  {
+   "id": 178292,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SPAN 1A"
+  },
+  {
+   "id": 178293,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "SPAN 1B"
+  },
+  {
+   "id": 178294,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "SPAN 1B"
+  },
+  {
+   "id": 178295,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 178296,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 178297,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 1"
+  },
+  {
+   "id": 178298,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 1"
+  },
+  {
+   "id": 178299,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 10"
+  },
+  {
+   "id": 178300,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 10"
+  },
+  {
+   "id": 178301,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 12A"
+  },
+  {
+   "id": 178302,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 12A"
+  },
+  {
+   "id": 178303,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 12B"
+  },
+  {
+   "id": 178304,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 12B"
+  },
+  {
+   "id": 178305,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 12C"
+  },
+  {
+   "id": 178306,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 12C"
+  },
+  {
+   "id": 178307,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 12D"
+  },
+  {
+   "id": 178308,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 12D"
+  },
+  {
+   "id": 178309,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 13A"
+  },
+  {
+   "id": 178310,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 13A"
+  },
+  {
+   "id": 178311,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 13B"
+  },
+  {
+   "id": 178312,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 13B"
+  },
+  {
+   "id": 178313,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 13C"
+  },
+  {
+   "id": 178314,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 13C"
+  },
+  {
+   "id": 178315,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 13D"
+  },
+  {
+   "id": 178316,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 13D"
+  },
+  {
+   "id": 178317,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 14A"
+  },
+  {
+   "id": 178318,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 14A"
+  },
+  {
+   "id": 178319,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 14B"
+  },
+  {
+   "id": 178320,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 14B"
+  },
+  {
+   "id": 178321,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 14C"
+  },
+  {
+   "id": 178322,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 14C"
+  },
+  {
+   "id": 178323,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 14D"
+  },
+  {
+   "id": 178324,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 14D"
+  },
+  {
+   "id": 178325,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 15"
+  },
+  {
+   "id": 178326,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 15"
+  },
+  {
+   "id": 178327,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 16"
+  },
+  {
+   "id": 178328,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 16"
+  },
+  {
+   "id": 178329,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 17"
+  },
+  {
+   "id": 178330,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 17"
+  },
+  {
+   "id": 178331,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 18"
+  },
+  {
+   "id": 178332,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 18"
+  },
+  {
+   "id": 178333,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 19"
+  },
+  {
+   "id": 178334,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 19"
+  },
+  {
+   "id": 178335,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 23A"
+  },
+  {
+   "id": 178336,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 23A"
+  },
+  {
+   "id": 178337,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 23B"
+  },
+  {
+   "id": 178338,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 23B"
+  },
+  {
+   "id": 178339,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 23C"
+  },
+  {
+   "id": 178340,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 23C"
+  },
+  {
+   "id": 178341,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 23D"
+  },
+  {
+   "id": 178342,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 23D"
+  },
+  {
+   "id": 178343,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 24A"
+  },
+  {
+   "id": 178344,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 24A"
+  },
+  {
+   "id": 178345,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 24B"
+  },
+  {
+   "id": 178346,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 24B"
+  },
+  {
+   "id": 178347,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 24C"
+  },
+  {
+   "id": 178348,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 24C"
+  },
+  {
+   "id": 178349,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 24D"
+  },
+  {
+   "id": 178350,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 24D"
+  },
+  {
+   "id": 178351,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 3"
+  },
+  {
+   "id": 178352,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 3"
+  },
+  {
+   "id": 178353,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 4A"
+  },
+  {
+   "id": 178354,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 4A"
+  },
+  {
+   "id": 178355,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 4B"
+  },
+  {
+   "id": 178356,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 4B"
+  },
+  {
+   "id": 178357,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 4C"
+  },
+  {
+   "id": 178358,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 4C"
+  },
+  {
+   "id": 178359,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 4D"
+  },
+  {
+   "id": 178360,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 4D"
+  },
+  {
+   "id": 178361,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 5A"
+  },
+  {
+   "id": 178362,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 5A"
+  },
+  {
+   "id": 178363,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 5B"
+  },
+  {
+   "id": 178364,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 5B"
+  },
+  {
+   "id": 178365,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 5C"
+  },
+  {
+   "id": 178366,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 5C"
+  },
+  {
+   "id": 178367,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 5D"
+  },
+  {
+   "id": 178368,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 5D"
+  },
+  {
+   "id": 178369,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "TART 6"
+  },
+  {
+   "id": 178370,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "TART 6"
+  },
+  {
+   "id": 178371,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WARE 100"
+  },
+  {
+   "id": 178372,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WARE 100"
+  },
+  {
+   "id": 178373,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WARE 51"
+  },
+  {
+   "id": 178374,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WARE 51"
+  },
+  {
+   "id": 178375,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WARE 52"
+  },
+  {
+   "id": 178376,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WARE 52"
+  },
+  {
+   "id": 178377,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WARE 54"
+  },
+  {
+   "id": 178378,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WARE 54"
+  },
+  {
+   "id": 178379,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WARE 55"
+  },
+  {
+   "id": 178380,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WARE 55"
+  },
+  {
+   "id": 178381,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WARE 59"
+  },
+  {
+   "id": 178382,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WARE 59"
+  },
+  {
+   "id": 178383,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 50A"
+  },
+  {
+   "id": 178384,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 50A"
+  },
+  {
+   "id": 178385,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 51"
+  },
+  {
+   "id": 178386,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 51"
+  },
+  {
+   "id": 178387,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 52"
+  },
+  {
+   "id": 178388,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 52"
+  },
+  {
+   "id": 178389,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 54A"
+  },
+  {
+   "id": 178390,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 54A"
+  },
+  {
+   "id": 178391,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 54B"
+  },
+  {
+   "id": 178392,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 54B"
+  },
+  {
+   "id": 178393,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 55A"
+  },
+  {
+   "id": 178394,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 55A"
+  },
+  {
+   "id": 178395,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 55B"
+  },
+  {
+   "id": 178396,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 55B"
+  },
+  {
+   "id": 178397,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 56"
+  },
+  {
+   "id": 178398,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 56"
+  },
+  {
+   "id": 178399,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 57A"
+  },
+  {
+   "id": 178400,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 57A"
+  },
+  {
+   "id": 178401,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 57B"
+  },
+  {
+   "id": 178402,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 57B"
+  },
+  {
+   "id": 178403,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 58A"
+  },
+  {
+   "id": 178404,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 58A"
+  },
+  {
+   "id": 178405,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 58B"
+  },
+  {
+   "id": 178406,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 58B"
+  },
+  {
+   "id": 178407,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "WELD 58C"
+  },
+  {
+   "id": 178408,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "WELD 58C"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (177489, 177490, 177491, 177492, 177493, 177494, 177495, 177496, 177497, 177498, 177499, 177500, 177501, 177502, 177503, 177504, 177505, 177506, 177507, 177508, 177509, 177510, 177511, 177512, 177513, 177514, 177515, 177516, 177517, 177518, 177519, 177520, 177521, 177522, 177523, 177524, 177525, 177526, 177527, 177528, 177529, 177530, 177531, 177532, 177533, 177534, 177535, 177536, 177537, 177538, 177539, 177540, 177541, 177542, 177543, 177544, 177545, 177546, 177547, 177548, 177549, 177550, 177551, 177552, 177553, 177554, 177555, 177556, 177557, 177558, 177559, 177560, 177561, 177562, 177563, 177564, 177565, 177566, 177567, 177568, 177569, 177570, 177571, 177572, 177573, 177574, 177575, 177576, 177577, 177578, 177579, 177580, 177581, 177582, 177583, 177584, 177585, 177586, 177587, 177588, 177589, 177590, 177591, 177592, 177593, 177594, 177595, 177596, 177597, 177598, 177599, 177600, 177601, 177602, 177603, 177604, 177605, 177606, 177607, 177608, 177609, 177610, 177611, 177612, 177613, 177614, 177615, 177616, 177617, 177618, 177619, 177620, 177621, 177622, 177623, 177624, 177625, 177626, 177627, 177628, 177629, 177630, 177631, 177632, 177633, 177634, 177635, 177636, 177637, 177638, 177639, 177640, 177641, 177642, 177643, 177644, 177645, 177646, 177647, 177648, 177649, 177650, 177651, 177652, 177653, 177654, 177655, 177656, 177657, 177658, 177659, 177660, 177661, 177662, 177663, 177664, 177665, 177666, 177667, 177668, 177669, 177670, 177671, 177672, 177673, 177674, 177675, 177676, 177677, 177678, 177679, 177680, 177681, 177682, 177683, 177684, 177685, 177686, 177687, 177688, 177689, 177690, 177691, 177692, 177693, 177694, 177695, 177696, 177697, 177698, 177699, 177700, 177701, 177702, 177703, 177704, 177705, 177706, 177707, 177708, 177709, 177710, 177711, 177712, 177713, 177714, 177715, 177716, 177717, 177718, 177719, 177720, 177721, 177722, 177723, 177724, 177725, 177726, 177727, 177728, 177729, 177730, 177731, 177732, 177733, 177734, 177735, 177736, 177737, 177738, 177739, 177740, 177741, 177742, 177743, 177744, 177745, 177746, 177747, 177748, 177749, 177750, 177751, 177752, 177753, 177754, 177755, 177756, 177757, 177758, 177759, 177760, 177761, 177762, 177763, 177764, 177765, 177766, 177767, 177768, 177769, 177770, 177771, 177772, 177773, 177774, 177775, 177776, 177777, 177778, 177779, 177780, 177781, 177782, 177783, 177784, 177785, 177786, 177787, 177788, 177789, 177790, 177791, 177792, 177793, 177794, 177795, 177796, 177797, 177798, 177799, 177800, 177801, 177802, 177803, 177804, 177805, 177806, 177807, 177808, 177809, 177810, 177811, 177812, 177813, 177814, 177815, 177816, 177817, 177818, 177819, 177820, 177821, 177822, 177823, 177824, 177825, 177826, 177827, 177828, 177829, 177830, 177831, 177832, 177833, 177834, 177835, 177836, 177837, 177838, 177839, 177840, 177841, 177842, 177843, 177844, 177845, 177846, 177847, 177848, 177849, 177850, 177851, 177852, 177853, 177854, 177855, 177856, 177857, 177858, 177859, 177860, 177861, 177862, 177863, 177864, 177865, 177866, 177867, 177868, 177869, 177870, 177871, 177872, 177873, 177874, 177875, 177876, 177877, 177878, 177879, 177880, 177881, 177882, 177883, 177884, 177885, 177886, 177887, 177888, 177889, 177890, 177891, 177892, 177893, 177894, 177895, 177896, 177897, 177898, 177899, 177900, 177901, 177902, 177903, 177904, 177905, 177906, 177907, 177908, 177909, 177910, 177911, 177912, 177913, 177914, 177915, 177916, 177917, 177918, 177919, 177920, 177921, 177922, 177923, 177924, 177925, 177926, 177927, 177928, 177929, 177930, 177931, 177932, 177933, 177934, 177935, 177936, 177937, 177938, 177939, 177940, 177941, 177942, 177943, 177944, 177945, 177946, 177947, 177948, 177949, 177950, 177951, 177952, 177953, 177954, 177955, 177956, 177957, 177958, 177959, 177960, 177961, 177962, 177963, 177964, 177965, 177966, 177967, 177968, 177969, 177970, 177971, 177972, 177973, 177974, 177975, 177976, 177977, 177978, 177979, 177980, 177981, 177982, 177983, 177984, 177985, 177986, 177987, 177988, 177989, 177990, 177991, 177992, 177993, 177994, 177995, 177996, 177997, 177998, 177999, 178000, 178001, 178002, 178003, 178004, 178005, 178006, 178007, 178008, 178009, 178010, 178011, 178012, 178013, 178014, 178015, 178016, 178017, 178018, 178019, 178020, 178021, 178022, 178023, 178024, 178025, 178026, 178027, 178028, 178029, 178030, 178031, 178032, 178033, 178034, 178035, 178036, 178037, 178038, 178039, 178040, 178041, 178042, 178043, 178044, 178045, 178046, 178047, 178048, 178049, 178050, 178051, 178052, 178053, 178054, 178055, 178056, 178057, 178058, 178059, 178060, 178061, 178062, 178063, 178064, 178065, 178066, 178067, 178068, 178069, 178070, 178071, 178072, 178073, 178074, 178075, 178076, 178077, 178078, 178079, 178080, 178081, 178082, 178083, 178084, 178085, 178086, 178087, 178088, 178089, 178090, 178091, 178092, 178093, 178094, 178095, 178096, 178097, 178098, 178099, 178100, 178101, 178102, 178103, 178104, 178105, 178106, 178107, 178108, 178109, 178110, 178111, 178112, 178113, 178114, 178115, 178116, 178117, 178118, 178119, 178120, 178121, 178122, 178123, 178124, 178125, 178126, 178127, 178128, 178129, 178130, 178131, 178132, 178133, 178134, 178135, 178136, 178137, 178138, 178139, 178140, 178141, 178142, 178143, 178144, 178145, 178146, 178147, 178148, 178149, 178150, 178151, 178152, 178153, 178154, 178155, 178156, 178157, 178158, 178159, 178160, 178161, 178162, 178163, 178164, 178165, 178166, 178167, 178168, 178169, 178170, 178171, 178172, 178173, 178174, 178175, 178176, 178177, 178178, 178179, 178180, 178181, 178182, 178183, 178184, 178185, 178186, 178187, 178188, 178189, 178190, 178191, 178192, 178193, 178194, 178195, 178196, 178197, 178198, 178199, 178200, 178201, 178202, 178203, 178204, 178205, 178206, 178207, 178208, 178209, 178210, 178211, 178212, 178213, 178214, 178215, 178216, 178217, 178218, 178219, 178220, 178221, 178222, 178223, 178224, 178225, 178226, 178227, 178228, 178229, 178230, 178231, 178232, 178233, 178234, 178235, 178236, 178237, 178238, 178239, 178240, 178241, 178242, 178243, 178244, 178245, 178246, 178247, 178248, 178249, 178250, 178251, 178252, 178253, 178254, 178255, 178256, 178257, 178258, 178259, 178260, 178261, 178262, 178263, 178264, 178265, 178266, 178267, 178268, 178269, 178270, 178271, 178272, 178273, 178274, 178275, 178276, 178277, 178278, 178279, 178280, 178281, 178282, 178283, 178284, 178285, 178286, 178287, 178288, 178289, 178290, 178291, 178292, 178293, 178294, 178295, 178296, 178297, 178298, 178299, 178300, 178301, 178302, 178303, 178304, 178305, 178306, 178307, 178308, 178309, 178310, 178311, 178312, 178313, 178314, 178315, 178316, 178317, 178318, 178319, 178320, 178321, 178322, 178323, 178324, 178325, 178326, 178327, 178328, 178329, 178330, 178331, 178332, 178333, 178334, 178335, 178336, 178337, 178338, 178339, 178340, 178341, 178342, 178343, 178344, 178345, 178346, 178347, 178348, 178349, 178350, 178351, 178352, 178353, 178354, 178355, 178356, 178357, 178358, 178359, 178360, 178361, 178362, 178363, 178364, 178365, 178366, 178367, 178368, 178369, 178370, 178371, 178372, 178373, 178374, 178375, 178376, 178377, 178378, 178379, 178380, 178381, 178382, 178383, 178384, 178385, 178386, 178387, 178388, 178389, 178390, 178391, 178392, 178393, 178394, 178395, 178396, 178397, 178398, 178399, 178400, 178401, 178402, 178403, 178404, 178405, 178406, 178407, 178408);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-27T16:40Z",
+  "query": "public.course_outcomes, this college, rows loaded since 16:00Z",
+  "college": "Barstow Community College",
+  "rows": 920,
+  "courses": 460,
+  "outcome_rows": 460,
+  "objective_rows": 460,
+  "rows_at_90_or_more": 814,
+  "rows_with_no_text": 0
+ }
+}

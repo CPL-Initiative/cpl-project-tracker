@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-27T16:23:23Z",
+ "written_at": "2026-12-27T17:00:20Z",
  "rows": [
   {
    "key": "requirements",
@@ -2086,7 +2086,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-26T18:14:58Z",
+    "at": "2026-12-26T20:04:13Z",
     "every_hours": null
    },
    "facts": {
@@ -2295,9 +2295,9 @@
    ],
    "pair": [
     {
-     "n": 134738,
+     "n": 140041,
      "of": null,
-     "words": "outcomes read from 79,658 courses at 98 colleges",
+     "words": "outcomes read from 80,654 courses at 100 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2305,8 +2305,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 134738,
-    "courses": 79658,
+    "outcomes": 140041,
+    "courses": 80654,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2350,6 +2350,7 @@
      "golden_west",
      "grossmont",
      "hartnell",
+     "imperial_valley",
      "irvine_valley",
      "lake_tahoe_community",
      "laney",
@@ -2365,6 +2366,7 @@
      "los_angeles_trade_technical",
      "los_angeles_valley",
      "los_medanos",
+     "madera",
      "mendocino",
      "merced",
      "merritt",
@@ -2407,11 +2409,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 187
+    "reads": 189
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-27T14:22:23Z",
+    "at": "2026-12-27T14:46:52Z",
     "every_hours": null
    },
    "sources": [

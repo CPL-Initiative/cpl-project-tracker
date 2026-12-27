@@ -1,0 +1,5006 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_pvc",
+ "load_run": "52138294729",
+ "reads": [
+  "kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 828,
+ "inserted": 828,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 179051,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 040"
+  },
+  {
+   "id": 179052,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 040"
+  },
+  {
+   "id": 179053,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 051"
+  },
+  {
+   "id": 179054,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 051"
+  },
+  {
+   "id": 179055,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 052"
+  },
+  {
+   "id": 179056,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 052"
+  },
+  {
+   "id": 179057,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 053"
+  },
+  {
+   "id": 179058,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 053"
+  },
+  {
+   "id": 179059,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 054"
+  },
+  {
+   "id": 179060,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 054"
+  },
+  {
+   "id": 179061,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 059"
+  },
+  {
+   "id": 179062,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 059"
+  },
+  {
+   "id": 179063,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 081"
+  },
+  {
+   "id": 179064,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 081"
+  },
+  {
+   "id": 179065,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 090"
+  },
+  {
+   "id": 179066,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 090"
+  },
+  {
+   "id": 179067,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 100"
+  },
+  {
+   "id": 179068,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 100"
+  },
+  {
+   "id": 179069,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ABE 101"
+  },
+  {
+   "id": 179070,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ABE 101"
+  },
+  {
+   "id": 179071,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ACC 100"
+  },
+  {
+   "id": 179072,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ACC 100"
+  },
+  {
+   "id": 179073,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ACC 101"
+  },
+  {
+   "id": 179074,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ACC 101"
+  },
+  {
+   "id": 179075,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ACC 102"
+  },
+  {
+   "id": 179076,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ACC 102"
+  },
+  {
+   "id": 179077,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 101"
+  },
+  {
+   "id": 179078,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 101"
+  },
+  {
+   "id": 179079,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 102"
+  },
+  {
+   "id": 179080,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 102"
+  },
+  {
+   "id": 179081,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 103"
+  },
+  {
+   "id": 179082,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 103"
+  },
+  {
+   "id": 179083,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 104"
+  },
+  {
+   "id": 179084,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 104"
+  },
+  {
+   "id": 179085,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 105"
+  },
+  {
+   "id": 179086,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 105"
+  },
+  {
+   "id": 179087,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 106"
+  },
+  {
+   "id": 179088,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 106"
+  },
+  {
+   "id": 179089,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 107"
+  },
+  {
+   "id": 179090,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 107"
+  },
+  {
+   "id": 179091,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 108"
+  },
+  {
+   "id": 179092,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 108"
+  },
+  {
+   "id": 179093,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 109"
+  },
+  {
+   "id": 179094,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 109"
+  },
+  {
+   "id": 179095,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 110"
+  },
+  {
+   "id": 179096,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 110"
+  },
+  {
+   "id": 179097,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 111"
+  },
+  {
+   "id": 179098,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 111"
+  },
+  {
+   "id": 179099,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 150"
+  },
+  {
+   "id": 179100,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 150"
+  },
+  {
+   "id": 179101,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ADS 151"
+  },
+  {
+   "id": 179102,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ADS 151"
+  },
+  {
+   "id": 179103,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ANT 101"
+  },
+  {
+   "id": 179104,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ANT 101"
+  },
+  {
+   "id": 179105,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ANT 102"
+  },
+  {
+   "id": 179106,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ANT 102"
+  },
+  {
+   "id": 179107,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ANT 107"
+  },
+  {
+   "id": 179108,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ANT 107"
+  },
+  {
+   "id": 179109,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ANT 115"
+  },
+  {
+   "id": 179110,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ANT 115"
+  },
+  {
+   "id": 179111,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ANT 120"
+  },
+  {
+   "id": 179112,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ANT 120"
+  },
+  {
+   "id": 179113,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ANT 201"
+  },
+  {
+   "id": 179114,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ANT 201"
+  },
+  {
+   "id": 179115,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 179116,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 179117,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 179118,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 179119,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ART 101"
+  },
+  {
+   "id": 179120,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ART 101"
+  },
+  {
+   "id": 179121,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ART 105"
+  },
+  {
+   "id": 179122,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ART 105"
+  },
+  {
+   "id": 179123,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ART 106"
+  },
+  {
+   "id": 179124,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ART 106"
+  },
+  {
+   "id": 179125,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ART 107"
+  },
+  {
+   "id": 179126,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ART 107"
+  },
+  {
+   "id": 179127,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 179128,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 179129,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ART 125"
+  },
+  {
+   "id": 179130,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ART 125"
+  },
+  {
+   "id": 179131,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ART 230"
+  },
+  {
+   "id": 179132,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ART 230"
+  },
+  {
+   "id": 179133,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 179134,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 179135,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 179136,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 179137,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ASL 125"
+  },
+  {
+   "id": 179138,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ASL 125"
+  },
+  {
+   "id": 179139,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ASL 131"
+  },
+  {
+   "id": 179140,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ASL 131"
+  },
+  {
+   "id": 179141,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ASL 132"
+  },
+  {
+   "id": 179142,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ASL 132"
+  },
+  {
+   "id": 179143,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ASL 134"
+  },
+  {
+   "id": 179144,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ASL 134"
+  },
+  {
+   "id": 179145,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ASL 135"
+  },
+  {
+   "id": 179146,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ASL 135"
+  },
+  {
+   "id": 179147,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AST 105"
+  },
+  {
+   "id": 179148,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AST 105"
+  },
+  {
+   "id": 179149,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AST 110"
+  },
+  {
+   "id": 179150,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AST 110"
+  },
+  {
+   "id": 179151,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 179152,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 179153,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 100"
+  },
+  {
+   "id": 179154,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 100"
+  },
+  {
+   "id": 179155,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 101"
+  },
+  {
+   "id": 179156,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 101"
+  },
+  {
+   "id": 179157,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 102"
+  },
+  {
+   "id": 179158,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 102"
+  },
+  {
+   "id": 179159,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 103"
+  },
+  {
+   "id": 179160,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 103"
+  },
+  {
+   "id": 179161,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 104"
+  },
+  {
+   "id": 179162,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 104"
+  },
+  {
+   "id": 179163,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 105"
+  },
+  {
+   "id": 179164,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 105"
+  },
+  {
+   "id": 179165,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 106"
+  },
+  {
+   "id": 179166,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 106"
+  },
+  {
+   "id": 179167,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 107"
+  },
+  {
+   "id": 179168,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 107"
+  },
+  {
+   "id": 179169,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 108"
+  },
+  {
+   "id": 179170,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 108"
+  },
+  {
+   "id": 179171,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 109"
+  },
+  {
+   "id": 179172,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 109"
+  },
+  {
+   "id": 179173,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ATH 110"
+  },
+  {
+   "id": 179174,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ATH 110"
+  },
+  {
+   "id": 179175,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 100"
+  },
+  {
+   "id": 179176,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 100"
+  },
+  {
+   "id": 179177,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 101"
+  },
+  {
+   "id": 179178,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 101"
+  },
+  {
+   "id": 179179,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 102"
+  },
+  {
+   "id": 179180,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 102"
+  },
+  {
+   "id": 179181,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 103"
+  },
+  {
+   "id": 179182,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 103"
+  },
+  {
+   "id": 179183,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 107"
+  },
+  {
+   "id": 179184,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 107"
+  },
+  {
+   "id": 179185,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 108"
+  },
+  {
+   "id": 179186,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 108"
+  },
+  {
+   "id": 179187,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 109"
+  },
+  {
+   "id": 179188,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 109"
+  },
+  {
+   "id": 179189,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 110"
+  },
+  {
+   "id": 179190,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 110"
+  },
+  {
+   "id": 179191,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 111"
+  },
+  {
+   "id": 179192,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 111"
+  },
+  {
+   "id": 179193,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 200"
+  },
+  {
+   "id": 179194,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 200"
+  },
+  {
+   "id": 179195,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "AUT 220"
+  },
+  {
+   "id": 179196,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "AUT 220"
+  },
+  {
+   "id": 179197,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 100"
+  },
+  {
+   "id": 179198,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 100"
+  },
+  {
+   "id": 179199,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 101"
+  },
+  {
+   "id": 179200,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 101"
+  },
+  {
+   "id": 179201,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 102"
+  },
+  {
+   "id": 179202,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 102"
+  },
+  {
+   "id": 179203,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 110"
+  },
+  {
+   "id": 179204,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 110"
+  },
+  {
+   "id": 179205,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 112"
+  },
+  {
+   "id": 179206,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 112"
+  },
+  {
+   "id": 179207,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 113"
+  },
+  {
+   "id": 179208,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 113"
+  },
+  {
+   "id": 179209,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 200"
+  },
+  {
+   "id": 179210,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 200"
+  },
+  {
+   "id": 179211,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 201"
+  },
+  {
+   "id": 179212,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 201"
+  },
+  {
+   "id": 179213,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 202"
+  },
+  {
+   "id": 179214,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 202"
+  },
+  {
+   "id": 179215,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 205"
+  },
+  {
+   "id": 179216,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 205"
+  },
+  {
+   "id": 179217,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 210"
+  },
+  {
+   "id": 179218,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 210"
+  },
+  {
+   "id": 179219,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BCT 212"
+  },
+  {
+   "id": 179220,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BCT 212"
+  },
+  {
+   "id": 179221,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BIO 111"
+  },
+  {
+   "id": 179222,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BIO 111"
+  },
+  {
+   "id": 179223,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BIO 190"
+  },
+  {
+   "id": 179224,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BIO 190"
+  },
+  {
+   "id": 179225,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BIO 191"
+  },
+  {
+   "id": 179226,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BIO 191"
+  },
+  {
+   "id": 179227,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BIO 210"
+  },
+  {
+   "id": 179228,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BIO 210"
+  },
+  {
+   "id": 179229,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BIO 211"
+  },
+  {
+   "id": 179230,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BIO 211"
+  },
+  {
+   "id": 179231,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 179232,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 179233,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 179234,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 179235,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 101"
+  },
+  {
+   "id": 179236,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 101"
+  },
+  {
+   "id": 179237,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 103"
+  },
+  {
+   "id": 179238,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 103"
+  },
+  {
+   "id": 179239,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 104"
+  },
+  {
+   "id": 179240,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 104"
+  },
+  {
+   "id": 179241,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 105"
+  },
+  {
+   "id": 179242,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 105"
+  },
+  {
+   "id": 179243,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 115"
+  },
+  {
+   "id": 179244,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 115"
+  },
+  {
+   "id": 179245,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 135"
+  },
+  {
+   "id": 179246,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 135"
+  },
+  {
+   "id": 179247,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 201"
+  },
+  {
+   "id": 179248,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 201"
+  },
+  {
+   "id": 179249,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 202"
+  },
+  {
+   "id": 179250,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 202"
+  },
+  {
+   "id": 179251,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 206"
+  },
+  {
+   "id": 179252,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 206"
+  },
+  {
+   "id": 179253,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 210"
+  },
+  {
+   "id": 179254,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 210"
+  },
+  {
+   "id": 179255,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "BUS 221"
+  },
+  {
+   "id": 179256,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "BUS 221"
+  },
+  {
+   "id": 179257,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 179258,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 179259,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 102"
+  },
+  {
+   "id": 179260,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 102"
+  },
+  {
+   "id": 179261,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 103"
+  },
+  {
+   "id": 179262,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 103"
+  },
+  {
+   "id": 179263,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 104"
+  },
+  {
+   "id": 179264,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 104"
+  },
+  {
+   "id": 179265,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 105"
+  },
+  {
+   "id": 179266,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 105"
+  },
+  {
+   "id": 179267,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 106"
+  },
+  {
+   "id": 179268,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 106"
+  },
+  {
+   "id": 179269,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 107"
+  },
+  {
+   "id": 179270,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 107"
+  },
+  {
+   "id": 179271,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 108"
+  },
+  {
+   "id": 179272,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 108"
+  },
+  {
+   "id": 179273,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 111"
+  },
+  {
+   "id": 179274,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 111"
+  },
+  {
+   "id": 179275,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 120"
+  },
+  {
+   "id": 179276,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 120"
+  },
+  {
+   "id": 179277,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 130"
+  },
+  {
+   "id": 179278,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 130"
+  },
+  {
+   "id": 179279,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 131"
+  },
+  {
+   "id": 179280,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 131"
+  },
+  {
+   "id": 179281,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 135"
+  },
+  {
+   "id": 179282,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 135"
+  },
+  {
+   "id": 179283,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 145"
+  },
+  {
+   "id": 179284,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 145"
+  },
+  {
+   "id": 179285,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 205"
+  },
+  {
+   "id": 179286,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 205"
+  },
+  {
+   "id": 179287,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 215"
+  },
+  {
+   "id": 179288,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 215"
+  },
+  {
+   "id": 179289,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 216"
+  },
+  {
+   "id": 179290,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 216"
+  },
+  {
+   "id": 179291,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 220"
+  },
+  {
+   "id": 179292,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 220"
+  },
+  {
+   "id": 179293,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 221"
+  },
+  {
+   "id": 179294,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 221"
+  },
+  {
+   "id": 179295,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 227"
+  },
+  {
+   "id": 179296,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 227"
+  },
+  {
+   "id": 179297,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 231"
+  },
+  {
+   "id": 179298,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 231"
+  },
+  {
+   "id": 179299,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 232"
+  },
+  {
+   "id": 179300,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 232"
+  },
+  {
+   "id": 179301,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 250"
+  },
+  {
+   "id": 179302,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 250"
+  },
+  {
+   "id": 179303,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 251"
+  },
+  {
+   "id": 179304,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 251"
+  },
+  {
+   "id": 179305,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHD 290"
+  },
+  {
+   "id": 179306,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHD 290"
+  },
+  {
+   "id": 179307,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHE 101"
+  },
+  {
+   "id": 179308,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHE 101"
+  },
+  {
+   "id": 179309,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHE 109"
+  },
+  {
+   "id": 179310,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHE 109"
+  },
+  {
+   "id": 179311,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHE 210"
+  },
+  {
+   "id": 179312,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHE 210"
+  },
+  {
+   "id": 179313,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CHE 211"
+  },
+  {
+   "id": 179314,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CHE 211"
+  },
+  {
+   "id": 179315,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 101"
+  },
+  {
+   "id": 179316,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 101"
+  },
+  {
+   "id": 179317,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 123"
+  },
+  {
+   "id": 179318,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 123"
+  },
+  {
+   "id": 179319,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 124"
+  },
+  {
+   "id": 179320,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 124"
+  },
+  {
+   "id": 179321,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 130"
+  },
+  {
+   "id": 179322,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 130"
+  },
+  {
+   "id": 179323,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 131"
+  },
+  {
+   "id": 179324,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 131"
+  },
+  {
+   "id": 179325,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 132"
+  },
+  {
+   "id": 179326,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 132"
+  },
+  {
+   "id": 179327,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 133"
+  },
+  {
+   "id": 179328,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 133"
+  },
+  {
+   "id": 179329,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 201"
+  },
+  {
+   "id": 179330,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 201"
+  },
+  {
+   "id": 179331,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 202"
+  },
+  {
+   "id": 179332,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 202"
+  },
+  {
+   "id": 179333,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 203"
+  },
+  {
+   "id": 179334,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 203"
+  },
+  {
+   "id": 179335,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 204"
+  },
+  {
+   "id": 179336,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 204"
+  },
+  {
+   "id": 179337,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 260"
+  },
+  {
+   "id": 179338,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 260"
+  },
+  {
+   "id": 179339,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CIS 265"
+  },
+  {
+   "id": 179340,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CIS 265"
+  },
+  {
+   "id": 179341,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 179342,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 179343,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 179344,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 179345,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 081"
+  },
+  {
+   "id": 179346,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 081"
+  },
+  {
+   "id": 179347,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 085"
+  },
+  {
+   "id": 179348,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 085"
+  },
+  {
+   "id": 179349,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 103"
+  },
+  {
+   "id": 179350,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 103"
+  },
+  {
+   "id": 179351,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 104"
+  },
+  {
+   "id": 179352,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 104"
+  },
+  {
+   "id": 179353,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 115"
+  },
+  {
+   "id": 179354,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 115"
+  },
+  {
+   "id": 179355,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 120"
+  },
+  {
+   "id": 179356,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 120"
+  },
+  {
+   "id": 179357,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 125"
+  },
+  {
+   "id": 179358,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 125"
+  },
+  {
+   "id": 179359,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 130"
+  },
+  {
+   "id": 179360,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 130"
+  },
+  {
+   "id": 179361,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 155"
+  },
+  {
+   "id": 179362,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 155"
+  },
+  {
+   "id": 179363,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 161"
+  },
+  {
+   "id": 179364,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 161"
+  },
+  {
+   "id": 179365,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 162"
+  },
+  {
+   "id": 179366,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 162"
+  },
+  {
+   "id": 179367,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 164"
+  },
+  {
+   "id": 179368,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 164"
+  },
+  {
+   "id": 179369,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 165"
+  },
+  {
+   "id": 179370,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 165"
+  },
+  {
+   "id": 179371,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 206"
+  },
+  {
+   "id": 179372,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 206"
+  },
+  {
+   "id": 179373,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 220"
+  },
+  {
+   "id": 179374,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "CRJ 220"
+  },
+  {
+   "id": 179375,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 179376,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 179377,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 179378,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 179379,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "EMS 105"
+  },
+  {
+   "id": 179380,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "EMS 105"
+  },
+  {
+   "id": 179381,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "EMS 160"
+  },
+  {
+   "id": 179382,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "EMS 160"
+  },
+  {
+   "id": 179383,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "EMS 161"
+  },
+  {
+   "id": 179384,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "EMS 161"
+  },
+  {
+   "id": 179385,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ENG 120"
+  },
+  {
+   "id": 179386,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ENG 120"
+  },
+  {
+   "id": 179387,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ENG 122"
+  },
+  {
+   "id": 179388,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ENG 122"
+  },
+  {
+   "id": 179389,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ENG 125"
+  },
+  {
+   "id": 179390,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ENG 125"
+  },
+  {
+   "id": 179391,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ENG 140"
+  },
+  {
+   "id": 179392,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ENG 140"
+  },
+  {
+   "id": 179393,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ENG 222"
+  },
+  {
+   "id": 179394,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ENG 222"
+  },
+  {
+   "id": 179395,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 179396,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 179397,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 179398,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 179399,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 179400,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 179401,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ESL 010"
+  },
+  {
+   "id": 179402,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ESL 010"
+  },
+  {
+   "id": 179403,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ESL 020"
+  },
+  {
+   "id": 179404,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ESL 020"
+  },
+  {
+   "id": 179405,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ESL 030"
+  },
+  {
+   "id": 179406,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ESL 030"
+  },
+  {
+   "id": 179407,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ESL 040"
+  },
+  {
+   "id": 179408,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ESL 040"
+  },
+  {
+   "id": 179409,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ETH 101"
+  },
+  {
+   "id": 179410,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ETH 101"
+  },
+  {
+   "id": 179411,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "ETH 210"
+  },
+  {
+   "id": 179412,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "ETH 210"
+  },
+  {
+   "id": 179413,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 080"
+  },
+  {
+   "id": 179414,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 080"
+  },
+  {
+   "id": 179415,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 081"
+  },
+  {
+   "id": 179416,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 081"
+  },
+  {
+   "id": 179417,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 082"
+  },
+  {
+   "id": 179418,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 082"
+  },
+  {
+   "id": 179419,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 083"
+  },
+  {
+   "id": 179420,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 083"
+  },
+  {
+   "id": 179421,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 084"
+  },
+  {
+   "id": 179422,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 084"
+  },
+  {
+   "id": 179423,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 086"
+  },
+  {
+   "id": 179424,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 086"
+  },
+  {
+   "id": 179425,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 090"
+  },
+  {
+   "id": 179426,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 090"
+  },
+  {
+   "id": 179427,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 095"
+  },
+  {
+   "id": 179428,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 095"
+  },
+  {
+   "id": 179429,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 099"
+  },
+  {
+   "id": 179430,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 099"
+  },
+  {
+   "id": 179431,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 102"
+  },
+  {
+   "id": 179432,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 102"
+  },
+  {
+   "id": 179433,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 106"
+  },
+  {
+   "id": 179434,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 106"
+  },
+  {
+   "id": 179435,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 107"
+  },
+  {
+   "id": 179436,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 107"
+  },
+  {
+   "id": 179437,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 110"
+  },
+  {
+   "id": 179438,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 110"
+  },
+  {
+   "id": 179439,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 111"
+  },
+  {
+   "id": 179440,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 111"
+  },
+  {
+   "id": 179441,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 112"
+  },
+  {
+   "id": 179442,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 112"
+  },
+  {
+   "id": 179443,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 113"
+  },
+  {
+   "id": 179444,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 113"
+  },
+  {
+   "id": 179445,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 115"
+  },
+  {
+   "id": 179446,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 115"
+  },
+  {
+   "id": 179447,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 116"
+  },
+  {
+   "id": 179448,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 116"
+  },
+  {
+   "id": 179449,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 119"
+  },
+  {
+   "id": 179450,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 119"
+  },
+  {
+   "id": 179451,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 120"
+  },
+  {
+   "id": 179452,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 120"
+  },
+  {
+   "id": 179453,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 121"
+  },
+  {
+   "id": 179454,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 121"
+  },
+  {
+   "id": 179455,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 123"
+  },
+  {
+   "id": 179456,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 123"
+  },
+  {
+   "id": 179457,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 124"
+  },
+  {
+   "id": 179458,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 124"
+  },
+  {
+   "id": 179459,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 125"
+  },
+  {
+   "id": 179460,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 125"
+  },
+  {
+   "id": 179461,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 126"
+  },
+  {
+   "id": 179462,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 126"
+  },
+  {
+   "id": 179463,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 141"
+  },
+  {
+   "id": 179464,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 141"
+  },
+  {
+   "id": 179465,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 148"
+  },
+  {
+   "id": 179466,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 148"
+  },
+  {
+   "id": 179467,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 150"
+  },
+  {
+   "id": 179468,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 150"
+  },
+  {
+   "id": 179469,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 151"
+  },
+  {
+   "id": 179470,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 151"
+  },
+  {
+   "id": 179471,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 152"
+  },
+  {
+   "id": 179472,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 152"
+  },
+  {
+   "id": 179473,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 153"
+  },
+  {
+   "id": 179474,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 153"
+  },
+  {
+   "id": 179475,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 154"
+  },
+  {
+   "id": 179476,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 154"
+  },
+  {
+   "id": 179477,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 155"
+  },
+  {
+   "id": 179478,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 155"
+  },
+  {
+   "id": 179479,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 156"
+  },
+  {
+   "id": 179480,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 156"
+  },
+  {
+   "id": 179481,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 157"
+  },
+  {
+   "id": 179482,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 157"
+  },
+  {
+   "id": 179483,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 158"
+  },
+  {
+   "id": 179484,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 158"
+  },
+  {
+   "id": 179485,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 159"
+  },
+  {
+   "id": 179486,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 159"
+  },
+  {
+   "id": 179487,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 161"
+  },
+  {
+   "id": 179488,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 161"
+  },
+  {
+   "id": 179489,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 162"
+  },
+  {
+   "id": 179490,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 162"
+  },
+  {
+   "id": 179491,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 163"
+  },
+  {
+   "id": 179492,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 163"
+  },
+  {
+   "id": 179493,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 165"
+  },
+  {
+   "id": 179494,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 165"
+  },
+  {
+   "id": 179495,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 166"
+  },
+  {
+   "id": 179496,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 166"
+  },
+  {
+   "id": 179497,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 167"
+  },
+  {
+   "id": 179498,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 167"
+  },
+  {
+   "id": 179499,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 173"
+  },
+  {
+   "id": 179500,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 173"
+  },
+  {
+   "id": 179501,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 174"
+  },
+  {
+   "id": 179502,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 174"
+  },
+  {
+   "id": 179503,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 175"
+  },
+  {
+   "id": 179504,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 175"
+  },
+  {
+   "id": 179505,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 183"
+  },
+  {
+   "id": 179506,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 183"
+  },
+  {
+   "id": 179507,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 219"
+  },
+  {
+   "id": 179508,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 219"
+  },
+  {
+   "id": 179509,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 221"
+  },
+  {
+   "id": 179510,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 221"
+  },
+  {
+   "id": 179511,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 222"
+  },
+  {
+   "id": 179512,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 222"
+  },
+  {
+   "id": 179513,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 223"
+  },
+  {
+   "id": 179514,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 223"
+  },
+  {
+   "id": 179515,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 224"
+  },
+  {
+   "id": 179516,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 224"
+  },
+  {
+   "id": 179517,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 226"
+  },
+  {
+   "id": 179518,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 226"
+  },
+  {
+   "id": 179519,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 229"
+  },
+  {
+   "id": 179520,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 229"
+  },
+  {
+   "id": 179521,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 240"
+  },
+  {
+   "id": 179522,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 240"
+  },
+  {
+   "id": 179523,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 241"
+  },
+  {
+   "id": 179524,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 241"
+  },
+  {
+   "id": 179525,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 242"
+  },
+  {
+   "id": 179526,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 242"
+  },
+  {
+   "id": 179527,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 243"
+  },
+  {
+   "id": 179528,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 243"
+  },
+  {
+   "id": 179529,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 245"
+  },
+  {
+   "id": 179530,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 245"
+  },
+  {
+   "id": 179531,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 246"
+  },
+  {
+   "id": 179532,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 246"
+  },
+  {
+   "id": 179533,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 247"
+  },
+  {
+   "id": 179534,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 247"
+  },
+  {
+   "id": 179535,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 248"
+  },
+  {
+   "id": 179536,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 248"
+  },
+  {
+   "id": 179537,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 249"
+  },
+  {
+   "id": 179538,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 249"
+  },
+  {
+   "id": 179539,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 250"
+  },
+  {
+   "id": 179540,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 250"
+  },
+  {
+   "id": 179541,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 251"
+  },
+  {
+   "id": 179542,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 251"
+  },
+  {
+   "id": 179543,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 252"
+  },
+  {
+   "id": 179544,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 252"
+  },
+  {
+   "id": 179545,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 253"
+  },
+  {
+   "id": 179546,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 253"
+  },
+  {
+   "id": 179547,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 254"
+  },
+  {
+   "id": 179548,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 254"
+  },
+  {
+   "id": 179549,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 256"
+  },
+  {
+   "id": 179550,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 256"
+  },
+  {
+   "id": 179551,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 257"
+  },
+  {
+   "id": 179552,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 257"
+  },
+  {
+   "id": 179553,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 258"
+  },
+  {
+   "id": 179554,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 258"
+  },
+  {
+   "id": 179555,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 259"
+  },
+  {
+   "id": 179556,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 259"
+  },
+  {
+   "id": 179557,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 260"
+  },
+  {
+   "id": 179558,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 260"
+  },
+  {
+   "id": 179559,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 261"
+  },
+  {
+   "id": 179560,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 261"
+  },
+  {
+   "id": 179561,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 262"
+  },
+  {
+   "id": 179562,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 262"
+  },
+  {
+   "id": 179563,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 263"
+  },
+  {
+   "id": 179564,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 263"
+  },
+  {
+   "id": 179565,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 264"
+  },
+  {
+   "id": 179566,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 264"
+  },
+  {
+   "id": 179567,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 266"
+  },
+  {
+   "id": 179568,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 266"
+  },
+  {
+   "id": 179569,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 268"
+  },
+  {
+   "id": 179570,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 268"
+  },
+  {
+   "id": 179571,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 269"
+  },
+  {
+   "id": 179572,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 269"
+  },
+  {
+   "id": 179573,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 272"
+  },
+  {
+   "id": 179574,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 272"
+  },
+  {
+   "id": 179575,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 273"
+  },
+  {
+   "id": 179576,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 273"
+  },
+  {
+   "id": 179577,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 274"
+  },
+  {
+   "id": 179578,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 274"
+  },
+  {
+   "id": 179579,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 275"
+  },
+  {
+   "id": 179580,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 275"
+  },
+  {
+   "id": 179581,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 276"
+  },
+  {
+   "id": 179582,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 276"
+  },
+  {
+   "id": 179583,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 277"
+  },
+  {
+   "id": 179584,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 277"
+  },
+  {
+   "id": 179585,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 279"
+  },
+  {
+   "id": 179586,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 279"
+  },
+  {
+   "id": 179587,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "FST 290"
+  },
+  {
+   "id": 179588,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "FST 290"
+  },
+  {
+   "id": 179589,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GED 031"
+  },
+  {
+   "id": 179590,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GED 031"
+  },
+  {
+   "id": 179591,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GED 032"
+  },
+  {
+   "id": 179592,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GED 032"
+  },
+  {
+   "id": 179593,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GED 033"
+  },
+  {
+   "id": 179594,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GED 033"
+  },
+  {
+   "id": 179595,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GED 034"
+  },
+  {
+   "id": 179596,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GED 034"
+  },
+  {
+   "id": 179597,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GEL 101"
+  },
+  {
+   "id": 179598,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GEL 101"
+  },
+  {
+   "id": 179599,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GEL 102"
+  },
+  {
+   "id": 179600,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GEL 102"
+  },
+  {
+   "id": 179601,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GEL 103"
+  },
+  {
+   "id": 179602,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GEL 103"
+  },
+  {
+   "id": 179603,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GEL 104"
+  },
+  {
+   "id": 179604,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GEL 104"
+  },
+  {
+   "id": 179605,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GEL 105"
+  },
+  {
+   "id": 179606,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GEL 105"
+  },
+  {
+   "id": 179607,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GEL 106"
+  },
+  {
+   "id": 179608,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GEL 106"
+  },
+  {
+   "id": 179609,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GES 101"
+  },
+  {
+   "id": 179610,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GES 101"
+  },
+  {
+   "id": 179611,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GES 115"
+  },
+  {
+   "id": 179612,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GES 115"
+  },
+  {
+   "id": 179613,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GGR 101"
+  },
+  {
+   "id": 179614,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GGR 101"
+  },
+  {
+   "id": 179615,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GGR 102"
+  },
+  {
+   "id": 179616,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GGR 102"
+  },
+  {
+   "id": 179617,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GGR 103"
+  },
+  {
+   "id": 179618,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GGR 103"
+  },
+  {
+   "id": 179619,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "GGR 120"
+  },
+  {
+   "id": 179620,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "GGR 120"
+  },
+  {
+   "id": 179621,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "HEA 140"
+  },
+  {
+   "id": 179622,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "HEA 140"
+  },
+  {
+   "id": 179623,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "HIS 110"
+  },
+  {
+   "id": 179624,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "HIS 110"
+  },
+  {
+   "id": 179625,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "HIS 115"
+  },
+  {
+   "id": 179626,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "HIS 115"
+  },
+  {
+   "id": 179627,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "HIS 120"
+  },
+  {
+   "id": 179628,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "HIS 120"
+  },
+  {
+   "id": 179629,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "HIS 125"
+  },
+  {
+   "id": 179630,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "HIS 125"
+  },
+  {
+   "id": 179631,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 179632,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 179633,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 179634,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 179635,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "KIN 100"
+  },
+  {
+   "id": 179636,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "KIN 100"
+  },
+  {
+   "id": 179637,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "KIN 101"
+  },
+  {
+   "id": 179638,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "KIN 101"
+  },
+  {
+   "id": 179639,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "MAN 105"
+  },
+  {
+   "id": 179640,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "MAN 105"
+  },
+  {
+   "id": 179641,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "MAN 106"
+  },
+  {
+   "id": 179642,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "MAN 106"
+  },
+  {
+   "id": 179643,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "MAN 107"
+  },
+  {
+   "id": 179644,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "MAN 107"
+  },
+  {
+   "id": 179645,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "MAN 145"
+  },
+  {
+   "id": 179646,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "MAN 145"
+  },
+  {
+   "id": 179647,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "MAN 205"
+  },
+  {
+   "id": 179648,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "MAN 205"
+  },
+  {
+   "id": 179649,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "MAT 108"
+  },
+  {
+   "id": 179650,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "MAT 108"
+  },
+  {
+   "id": 179651,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "MAT 110"
+  },
+  {
+   "id": 179652,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "MAT 110"
+  },
+  {
+   "id": 179653,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "MAT 130"
+  },
+  {
+   "id": 179654,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "MAT 130"
+  },
+  {
+   "id": 179655,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 016"
+  },
+  {
+   "id": 179656,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 016"
+  },
+  {
+   "id": 179657,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 017"
+  },
+  {
+   "id": 179658,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 017"
+  },
+  {
+   "id": 179659,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 028"
+  },
+  {
+   "id": 179660,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 028"
+  },
+  {
+   "id": 179661,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 039"
+  },
+  {
+   "id": 179662,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 039"
+  },
+  {
+   "id": 179663,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 062"
+  },
+  {
+   "id": 179664,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 062"
+  },
+  {
+   "id": 179665,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 069"
+  },
+  {
+   "id": 179666,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 069"
+  },
+  {
+   "id": 179667,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 070"
+  },
+  {
+   "id": 179668,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 070"
+  },
+  {
+   "id": 179669,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 087"
+  },
+  {
+   "id": 179670,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 087"
+  },
+  {
+   "id": 179671,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 100"
+  },
+  {
+   "id": 179672,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 100"
+  },
+  {
+   "id": 179673,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 101"
+  },
+  {
+   "id": 179674,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 101"
+  },
+  {
+   "id": 179675,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 111"
+  },
+  {
+   "id": 179676,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 111"
+  },
+  {
+   "id": 179677,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 120"
+  },
+  {
+   "id": 179678,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 120"
+  },
+  {
+   "id": 179679,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 130"
+  },
+  {
+   "id": 179680,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 130"
+  },
+  {
+   "id": 179681,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 131"
+  },
+  {
+   "id": 179682,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 131"
+  },
+  {
+   "id": 179683,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 135"
+  },
+  {
+   "id": 179684,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 135"
+  },
+  {
+   "id": 179685,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 145"
+  },
+  {
+   "id": 179686,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 145"
+  },
+  {
+   "id": 179687,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 160"
+  },
+  {
+   "id": 179688,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 160"
+  },
+  {
+   "id": 179689,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 205"
+  },
+  {
+   "id": 179690,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 205"
+  },
+  {
+   "id": 179691,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 227"
+  },
+  {
+   "id": 179692,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 227"
+  },
+  {
+   "id": 179693,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NBE 270"
+  },
+  {
+   "id": 179694,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NBE 270"
+  },
+  {
+   "id": 179695,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NSC 128"
+  },
+  {
+   "id": 179696,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NSC 128"
+  },
+  {
+   "id": 179697,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NSC 130"
+  },
+  {
+   "id": 179698,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NSC 130"
+  },
+  {
+   "id": 179699,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NSC 132"
+  },
+  {
+   "id": 179700,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NSC 132"
+  },
+  {
+   "id": 179701,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 100"
+  },
+  {
+   "id": 179702,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 100"
+  },
+  {
+   "id": 179703,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 101"
+  },
+  {
+   "id": 179704,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 101"
+  },
+  {
+   "id": 179705,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 102"
+  },
+  {
+   "id": 179706,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 102"
+  },
+  {
+   "id": 179707,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 115"
+  },
+  {
+   "id": 179708,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 115"
+  },
+  {
+   "id": 179709,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 116"
+  },
+  {
+   "id": 179710,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 116"
+  },
+  {
+   "id": 179711,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 118"
+  },
+  {
+   "id": 179712,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 118"
+  },
+  {
+   "id": 179713,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 119"
+  },
+  {
+   "id": 179714,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 119"
+  },
+  {
+   "id": 179715,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 141"
+  },
+  {
+   "id": 179716,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 141"
+  },
+  {
+   "id": 179717,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 143"
+  },
+  {
+   "id": 179718,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 143"
+  },
+  {
+   "id": 179719,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 144"
+  },
+  {
+   "id": 179720,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 144"
+  },
+  {
+   "id": 179721,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 145"
+  },
+  {
+   "id": 179722,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 145"
+  },
+  {
+   "id": 179723,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 151"
+  },
+  {
+   "id": 179724,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 151"
+  },
+  {
+   "id": 179725,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 250"
+  },
+  {
+   "id": 179726,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 250"
+  },
+  {
+   "id": 179727,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 251"
+  },
+  {
+   "id": 179728,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 251"
+  },
+  {
+   "id": 179729,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 252"
+  },
+  {
+   "id": 179730,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 252"
+  },
+  {
+   "id": 179731,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 255"
+  },
+  {
+   "id": 179732,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 255"
+  },
+  {
+   "id": 179733,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 256"
+  },
+  {
+   "id": 179734,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 256"
+  },
+  {
+   "id": 179735,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 258"
+  },
+  {
+   "id": 179736,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 258"
+  },
+  {
+   "id": 179737,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 259"
+  },
+  {
+   "id": 179738,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 259"
+  },
+  {
+   "id": 179739,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 260"
+  },
+  {
+   "id": 179740,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 260"
+  },
+  {
+   "id": 179741,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 261"
+  },
+  {
+   "id": 179742,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 261"
+  },
+  {
+   "id": 179743,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 262"
+  },
+  {
+   "id": 179744,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 262"
+  },
+  {
+   "id": 179745,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 263"
+  },
+  {
+   "id": 179746,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 263"
+  },
+  {
+   "id": 179747,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 264"
+  },
+  {
+   "id": 179748,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 264"
+  },
+  {
+   "id": 179749,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 265"
+  },
+  {
+   "id": 179750,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 265"
+  },
+  {
+   "id": 179751,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 266"
+  },
+  {
+   "id": 179752,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 266"
+  },
+  {
+   "id": 179753,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 267"
+  },
+  {
+   "id": 179754,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 267"
+  },
+  {
+   "id": 179755,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 268"
+  },
+  {
+   "id": 179756,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 268"
+  },
+  {
+   "id": 179757,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "NUR 269"
+  },
+  {
+   "id": 179758,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "NUR 269"
+  },
+  {
+   "id": 179759,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 100"
+  },
+  {
+   "id": 179760,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 100"
+  },
+  {
+   "id": 179761,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 135"
+  },
+  {
+   "id": 179762,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 135"
+  },
+  {
+   "id": 179763,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 151"
+  },
+  {
+   "id": 179764,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 151"
+  },
+  {
+   "id": 179765,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 155"
+  },
+  {
+   "id": 179766,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 155"
+  },
+  {
+   "id": 179767,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 156"
+  },
+  {
+   "id": 179768,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 156"
+  },
+  {
+   "id": 179769,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 157"
+  },
+  {
+   "id": 179770,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 157"
+  },
+  {
+   "id": 179771,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 176"
+  },
+  {
+   "id": 179772,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 176"
+  },
+  {
+   "id": 179773,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 177"
+  },
+  {
+   "id": 179774,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 177"
+  },
+  {
+   "id": 179775,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 178"
+  },
+  {
+   "id": 179776,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 178"
+  },
+  {
+   "id": 179777,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 179"
+  },
+  {
+   "id": 179778,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 179"
+  },
+  {
+   "id": 179779,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHE 180"
+  },
+  {
+   "id": 179780,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHE 180"
+  },
+  {
+   "id": 179781,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHI 100"
+  },
+  {
+   "id": 179782,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHI 100"
+  },
+  {
+   "id": 179783,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHI 120"
+  },
+  {
+   "id": 179784,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHI 120"
+  },
+  {
+   "id": 179785,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PHY 100"
+  },
+  {
+   "id": 179786,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PHY 100"
+  },
+  {
+   "id": 179787,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 179788,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 179789,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 110"
+  },
+  {
+   "id": 179790,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 110"
+  },
+  {
+   "id": 179791,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 115"
+  },
+  {
+   "id": 179792,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 115"
+  },
+  {
+   "id": 179793,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 145"
+  },
+  {
+   "id": 179794,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 145"
+  },
+  {
+   "id": 179795,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 150"
+  },
+  {
+   "id": 179796,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 150"
+  },
+  {
+   "id": 179797,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 155"
+  },
+  {
+   "id": 179798,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 155"
+  },
+  {
+   "id": 179799,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 201"
+  },
+  {
+   "id": 179800,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 201"
+  },
+  {
+   "id": 179801,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 202"
+  },
+  {
+   "id": 179802,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 202"
+  },
+  {
+   "id": 179803,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 203"
+  },
+  {
+   "id": 179804,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 203"
+  },
+  {
+   "id": 179805,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 205"
+  },
+  {
+   "id": 179806,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 205"
+  },
+  {
+   "id": 179807,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 210"
+  },
+  {
+   "id": 179808,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 210"
+  },
+  {
+   "id": 179809,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 215"
+  },
+  {
+   "id": 179810,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 215"
+  },
+  {
+   "id": 179811,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 220"
+  },
+  {
+   "id": 179812,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 220"
+  },
+  {
+   "id": 179813,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 280"
+  },
+  {
+   "id": 179814,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 280"
+  },
+  {
+   "id": 179815,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSY 290"
+  },
+  {
+   "id": 179816,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSY 290"
+  },
+  {
+   "id": 179817,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 179818,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 179819,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SOC 111"
+  },
+  {
+   "id": 179820,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SOC 111"
+  },
+  {
+   "id": 179821,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SOC 115"
+  },
+  {
+   "id": 179822,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SOC 115"
+  },
+  {
+   "id": 179823,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SOC 120"
+  },
+  {
+   "id": 179824,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SOC 120"
+  },
+  {
+   "id": 179825,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SOC 121"
+  },
+  {
+   "id": 179826,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SOC 121"
+  },
+  {
+   "id": 179827,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SOC 140"
+  },
+  {
+   "id": 179828,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SOC 140"
+  },
+  {
+   "id": 179829,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SOC 160"
+  },
+  {
+   "id": 179830,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SOC 160"
+  },
+  {
+   "id": 179831,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 179832,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 179833,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SPA 101"
+  },
+  {
+   "id": 179834,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SPA 101"
+  },
+  {
+   "id": 179835,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SPA 102"
+  },
+  {
+   "id": 179836,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SPA 102"
+  },
+  {
+   "id": 179837,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SPA 115"
+  },
+  {
+   "id": 179838,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SPA 115"
+  },
+  {
+   "id": 179839,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SPE 101"
+  },
+  {
+   "id": 179840,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SPE 101"
+  },
+  {
+   "id": 179841,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SPE 103"
+  },
+  {
+   "id": 179842,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SPE 103"
+  },
+  {
+   "id": 179843,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "SPE 105"
+  },
+  {
+   "id": 179844,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "SPE 105"
+  },
+  {
+   "id": 179845,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 179846,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 179847,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "UMJ 200"
+  },
+  {
+   "id": 179848,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "UMJ 200"
+  },
+  {
+   "id": 179849,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 100"
+  },
+  {
+   "id": 179850,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 100"
+  },
+  {
+   "id": 179851,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 101"
+  },
+  {
+   "id": 179852,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 101"
+  },
+  {
+   "id": 179853,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 102"
+  },
+  {
+   "id": 179854,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 102"
+  },
+  {
+   "id": 179855,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 103"
+  },
+  {
+   "id": 179856,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 103"
+  },
+  {
+   "id": 179857,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 120"
+  },
+  {
+   "id": 179858,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 120"
+  },
+  {
+   "id": 179859,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 121"
+  },
+  {
+   "id": 179860,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 121"
+  },
+  {
+   "id": 179861,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 122"
+  },
+  {
+   "id": 179862,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 122"
+  },
+  {
+   "id": 179863,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 200"
+  },
+  {
+   "id": 179864,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 200"
+  },
+  {
+   "id": 179865,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 201"
+  },
+  {
+   "id": 179866,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 201"
+  },
+  {
+   "id": 179867,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 202"
+  },
+  {
+   "id": 179868,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 202"
+  },
+  {
+   "id": 179869,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 203"
+  },
+  {
+   "id": 179870,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 203"
+  },
+  {
+   "id": 179871,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 250"
+  },
+  {
+   "id": 179872,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 250"
+  },
+  {
+   "id": 179873,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 251"
+  },
+  {
+   "id": 179874,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 251"
+  },
+  {
+   "id": 179875,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 252"
+  },
+  {
+   "id": 179876,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 252"
+  },
+  {
+   "id": 179877,
+   "kind": "objective",
+   "college": "Palo Verde College",
+   "course_code": "WEL 253"
+  },
+  {
+   "id": 179878,
+   "kind": "slo",
+   "college": "Palo Verde College",
+   "course_code": "WEL 253"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (179051, 179052, 179053, 179054, 179055, 179056, 179057, 179058, 179059, 179060, 179061, 179062, 179063, 179064, 179065, 179066, 179067, 179068, 179069, 179070, 179071, 179072, 179073, 179074, 179075, 179076, 179077, 179078, 179079, 179080, 179081, 179082, 179083, 179084, 179085, 179086, 179087, 179088, 179089, 179090, 179091, 179092, 179093, 179094, 179095, 179096, 179097, 179098, 179099, 179100, 179101, 179102, 179103, 179104, 179105, 179106, 179107, 179108, 179109, 179110, 179111, 179112, 179113, 179114, 179115, 179116, 179117, 179118, 179119, 179120, 179121, 179122, 179123, 179124, 179125, 179126, 179127, 179128, 179129, 179130, 179131, 179132, 179133, 179134, 179135, 179136, 179137, 179138, 179139, 179140, 179141, 179142, 179143, 179144, 179145, 179146, 179147, 179148, 179149, 179150, 179151, 179152, 179153, 179154, 179155, 179156, 179157, 179158, 179159, 179160, 179161, 179162, 179163, 179164, 179165, 179166, 179167, 179168, 179169, 179170, 179171, 179172, 179173, 179174, 179175, 179176, 179177, 179178, 179179, 179180, 179181, 179182, 179183, 179184, 179185, 179186, 179187, 179188, 179189, 179190, 179191, 179192, 179193, 179194, 179195, 179196, 179197, 179198, 179199, 179200, 179201, 179202, 179203, 179204, 179205, 179206, 179207, 179208, 179209, 179210, 179211, 179212, 179213, 179214, 179215, 179216, 179217, 179218, 179219, 179220, 179221, 179222, 179223, 179224, 179225, 179226, 179227, 179228, 179229, 179230, 179231, 179232, 179233, 179234, 179235, 179236, 179237, 179238, 179239, 179240, 179241, 179242, 179243, 179244, 179245, 179246, 179247, 179248, 179249, 179250, 179251, 179252, 179253, 179254, 179255, 179256, 179257, 179258, 179259, 179260, 179261, 179262, 179263, 179264, 179265, 179266, 179267, 179268, 179269, 179270, 179271, 179272, 179273, 179274, 179275, 179276, 179277, 179278, 179279, 179280, 179281, 179282, 179283, 179284, 179285, 179286, 179287, 179288, 179289, 179290, 179291, 179292, 179293, 179294, 179295, 179296, 179297, 179298, 179299, 179300, 179301, 179302, 179303, 179304, 179305, 179306, 179307, 179308, 179309, 179310, 179311, 179312, 179313, 179314, 179315, 179316, 179317, 179318, 179319, 179320, 179321, 179322, 179323, 179324, 179325, 179326, 179327, 179328, 179329, 179330, 179331, 179332, 179333, 179334, 179335, 179336, 179337, 179338, 179339, 179340, 179341, 179342, 179343, 179344, 179345, 179346, 179347, 179348, 179349, 179350, 179351, 179352, 179353, 179354, 179355, 179356, 179357, 179358, 179359, 179360, 179361, 179362, 179363, 179364, 179365, 179366, 179367, 179368, 179369, 179370, 179371, 179372, 179373, 179374, 179375, 179376, 179377, 179378, 179379, 179380, 179381, 179382, 179383, 179384, 179385, 179386, 179387, 179388, 179389, 179390, 179391, 179392, 179393, 179394, 179395, 179396, 179397, 179398, 179399, 179400, 179401, 179402, 179403, 179404, 179405, 179406, 179407, 179408, 179409, 179410, 179411, 179412, 179413, 179414, 179415, 179416, 179417, 179418, 179419, 179420, 179421, 179422, 179423, 179424, 179425, 179426, 179427, 179428, 179429, 179430, 179431, 179432, 179433, 179434, 179435, 179436, 179437, 179438, 179439, 179440, 179441, 179442, 179443, 179444, 179445, 179446, 179447, 179448, 179449, 179450, 179451, 179452, 179453, 179454, 179455, 179456, 179457, 179458, 179459, 179460, 179461, 179462, 179463, 179464, 179465, 179466, 179467, 179468, 179469, 179470, 179471, 179472, 179473, 179474, 179475, 179476, 179477, 179478, 179479, 179480, 179481, 179482, 179483, 179484, 179485, 179486, 179487, 179488, 179489, 179490, 179491, 179492, 179493, 179494, 179495, 179496, 179497, 179498, 179499, 179500, 179501, 179502, 179503, 179504, 179505, 179506, 179507, 179508, 179509, 179510, 179511, 179512, 179513, 179514, 179515, 179516, 179517, 179518, 179519, 179520, 179521, 179522, 179523, 179524, 179525, 179526, 179527, 179528, 179529, 179530, 179531, 179532, 179533, 179534, 179535, 179536, 179537, 179538, 179539, 179540, 179541, 179542, 179543, 179544, 179545, 179546, 179547, 179548, 179549, 179550, 179551, 179552, 179553, 179554, 179555, 179556, 179557, 179558, 179559, 179560, 179561, 179562, 179563, 179564, 179565, 179566, 179567, 179568, 179569, 179570, 179571, 179572, 179573, 179574, 179575, 179576, 179577, 179578, 179579, 179580, 179581, 179582, 179583, 179584, 179585, 179586, 179587, 179588, 179589, 179590, 179591, 179592, 179593, 179594, 179595, 179596, 179597, 179598, 179599, 179600, 179601, 179602, 179603, 179604, 179605, 179606, 179607, 179608, 179609, 179610, 179611, 179612, 179613, 179614, 179615, 179616, 179617, 179618, 179619, 179620, 179621, 179622, 179623, 179624, 179625, 179626, 179627, 179628, 179629, 179630, 179631, 179632, 179633, 179634, 179635, 179636, 179637, 179638, 179639, 179640, 179641, 179642, 179643, 179644, 179645, 179646, 179647, 179648, 179649, 179650, 179651, 179652, 179653, 179654, 179655, 179656, 179657, 179658, 179659, 179660, 179661, 179662, 179663, 179664, 179665, 179666, 179667, 179668, 179669, 179670, 179671, 179672, 179673, 179674, 179675, 179676, 179677, 179678, 179679, 179680, 179681, 179682, 179683, 179684, 179685, 179686, 179687, 179688, 179689, 179690, 179691, 179692, 179693, 179694, 179695, 179696, 179697, 179698, 179699, 179700, 179701, 179702, 179703, 179704, 179705, 179706, 179707, 179708, 179709, 179710, 179711, 179712, 179713, 179714, 179715, 179716, 179717, 179718, 179719, 179720, 179721, 179722, 179723, 179724, 179725, 179726, 179727, 179728, 179729, 179730, 179731, 179732, 179733, 179734, 179735, 179736, 179737, 179738, 179739, 179740, 179741, 179742, 179743, 179744, 179745, 179746, 179747, 179748, 179749, 179750, 179751, 179752, 179753, 179754, 179755, 179756, 179757, 179758, 179759, 179760, 179761, 179762, 179763, 179764, 179765, 179766, 179767, 179768, 179769, 179770, 179771, 179772, 179773, 179774, 179775, 179776, 179777, 179778, 179779, 179780, 179781, 179782, 179783, 179784, 179785, 179786, 179787, 179788, 179789, 179790, 179791, 179792, 179793, 179794, 179795, 179796, 179797, 179798, 179799, 179800, 179801, 179802, 179803, 179804, 179805, 179806, 179807, 179808, 179809, 179810, 179811, 179812, 179813, 179814, 179815, 179816, 179817, 179818, 179819, 179820, 179821, 179822, 179823, 179824, 179825, 179826, 179827, 179828, 179829, 179830, 179831, 179832, 179833, 179834, 179835, 179836, 179837, 179838, 179839, 179840, 179841, 179842, 179843, 179844, 179845, 179846, 179847, 179848, 179849, 179850, 179851, 179852, 179853, 179854, 179855, 179856, 179857, 179858, 179859, 179860, 179861, 179862, 179863, 179864, 179865, 179866, 179867, 179868, 179869, 179870, 179871, 179872, 179873, 179874, 179875, 179876, 179877, 179878);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "at": "2026-12-27T16:40Z",
+  "query": "public.course_outcomes, this college, rows loaded since 16:00Z",
+  "college": "Palo Verde College",
+  "rows": 828,
+  "courses": 414,
+  "outcome_rows": 414,
+  "objective_rows": 414,
+  "rows_at_90_or_more": 770,
+  "rows_with_no_text": 0
+ }
+}
