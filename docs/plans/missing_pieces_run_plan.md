@@ -137,7 +137,7 @@ found at 22 colleges; the test of 20 descriptions, with Sam's ruling on it.
 
 **Next, in order:**
 
-1. A live count on each of the last five receipts.
+1. The live counts go on the last five receipts, then their one pull request.
 2. Program outcomes (Step 3, item 3): the first three colleges up to the load, a second reader, then the load; San Diego
    Continuing Education's by department.
 3. Count again.
