@@ -1,0 +1,121 @@
+{
+ "lane": "1",
+ "walked": "2026-12-27T14:16Z",
+ "page": "https://cpl-initiative.github.io/cpl-project-tracker/",
+ "parts": 4,
+ "failing": 2,
+ "writesStopped": [],
+ "errors": [],
+ "rows": [
+  {
+   "part": "the page opens for Norco College",
+   "ok": true,
+   "ms": 25100
+  },
+  {
+   "part": "Norco College: its programs",
+   "ok": true,
+   "cards": [
+    "152 Pathways 152 catalog records",
+    "222 Credentials Earn credit at Norco College; 328 more it could add",
+    "127 CPL here Programs where a student can already earn at least one course through credit ",
+    "117 Could adopt Programs with a course another college awards credit for prior learning, a",
+    "29 For consideration Programs with a course a statewide credit recommendation names"
+   ],
+   "list": {
+    "rows": 152,
+    "says": "152 pathways",
+    "first": [
+     "3D GAME Modeling and Animation",
+     "3D GAME Modeling and Animation",
+     "3D MECHANICAL DRAFTING",
+     "3D MECHANICAL DRAFTING"
+    ]
+   },
+   "sees": {
+    "heads": [
+     "Norco College",
+     "Recommended credentials Norco College could adopt (17)",
+     "CompTIA Network+",
+     "CompTIA Tech+",
+     "Cisco Certified Network Associate (CCNA)",
+     "Paramedic License"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "152Pathways152 catalog records",
+     "222CredentialsEarn credit at Norco College",
+     "127CPL herePrograms where a student can al",
+     "117Could adoptPrograms with a course anoth",
+     "29For considerationPrograms with a course ",
+     "Show all 17",
+     "Open Chaffey’s exhibit in MAP (Request Qui",
+     "Open De Anza’s exhibit in MAP (Request Qui",
+     "Open Moreno Valley’s exhibit in MAP (Reque",
+     "Programs (152)",
+     "Credentials (222 earn credit here, 328 cou",
+     "Degrees (78)",
+     "Certificates (52)",
+     "Noncredit (22)",
+     "Course maps (0)",
+     "CPL here (127)",
+     "Could adopt (117)",
+     "For consideration (29)",
+     "Confirmed (0)",
+     "Fails a check (0)",
+     "Clear the selection",
+     "Wrap text",
+     "Download these 152 as a spreadsheet",
+     "Program, A to Z",
+     "Award",
+     "Total",
+     "Courses",
+     "CPL here",
+     "Could adopt",
+     "For consideration",
+     "Record",
+     "3D GAME Modeling and Animation",
+     "3D MECHANICAL DRAFTING",
+     "Accounting Basics for Small Business",
+     "Administration & Information Systems",
+     "Administration of Justice",
+     "Administration of Justice: Corrections",
+     "Advanced American College English",
+     "Agriculture Plant Science",
+     "Anthropology",
+     "Apprenticeship Carpentry, Acoustical Insta",
+     "Apprenticeship Carpentry, Concrete",
+     "Apprenticeship Carpentry, Drywall Finisher"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 16824,
+    "high": 2079,
+    "sideways": 0
+   },
+   "ms": 1817
+  },
+  {
+   "part": "Norco College: the finder, cyber",
+   "ok": false,
+   "list": {
+    "rows": 0,
+    "says": "0 pathways",
+    "first": []
+   },
+   "ms": 1589
+  },
+  {
+   "part": "Norco College: a program opens",
+   "ok": false,
+   "note": "locator.scrollIntoViewIfNeeded: Timeout 4000ms exceeded. Call log: - waiting for locator('#cplpw-list button.cplpwl-open').filter({ visible: true }).first()",
+   "ms": 4001
+  }
+ ]
+}

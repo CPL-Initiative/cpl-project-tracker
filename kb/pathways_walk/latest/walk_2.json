@@ -1,0 +1,161 @@
+{
+ "lane": "2",
+ "walked": "2026-12-27T14:16Z",
+ "page": "https://cpl-initiative.github.io/cpl-project-tracker/",
+ "parts": 4,
+ "failing": 0,
+ "writesStopped": [],
+ "errors": [],
+ "rows": [
+  {
+   "part": "the page opens for Foothill College",
+   "ok": true,
+   "ms": 24584
+  },
+  {
+   "part": "Foothill College: its programs",
+   "ok": true,
+   "cards": [
+    "208 Pathways 204 catalog records and 4 course maps and directory entries",
+    "127 Credentials Earn credit at Foothill College; 304 more it could add",
+    "72 CPL here Programs where a student can already earn at least one course through credit f",
+    "114 Could adopt Programs with a course another college awards credit for prior learning, a",
+    "8 For consideration Programs with a course a statewide credit recommendation names 35 prog"
+   ],
+   "list": {
+    "rows": 208,
+    "says": "208 pathways",
+    "first": [
+     "12-Lead ECG Interpretation",
+     "Accounting",
+     "Accounting",
+     "Accounting Ethics"
+    ]
+   },
+   "sees": {
+    "heads": [
+     "Foothill College",
+     "Recommended credentials Foothill College could adopt (19)",
+     "CompTIA Network+",
+     "CompTIA Security+",
+     "ASE A7: Heating and Air Conditioning",
+     "CompTIA Linux+"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "208Pathways204 catalog records and 4 cours",
+     "127CredentialsEarn credit at Foothill Coll",
+     "72CPL herePrograms where a student can alr",
+     "114Could adoptPrograms with a course anoth",
+     "8For considerationPrograms with a course a",
+     "Show all 19",
+     "Open De Anza’s exhibit in MAP (Request Qui",
+     "Open Evergreen Valley’s exhibit in MAP (Re",
+     "Programs (208)",
+     "Credentials (127 earn credit here, 304 cou",
+     "74% complete",
+     "5,599 SLOs",
+     "29 records",
+     "Degrees (89)",
+     "Certificates (102)",
+     "Noncredit (15)",
+     "Course maps (2)",
+     "CPL here (72)",
+     "Could adopt (114)",
+     "For consideration (8)",
+     "Confirmed (0)",
+     "Fails a check (49)",
+     "Clear the selection",
+     "Wrap text",
+     "Download these 208 as a spreadsheet",
+     "Program, A to Z",
+     "Award",
+     "Total",
+     "Courses",
+     "CPL here",
+     "Could adopt",
+     "For consideration",
+     "Record",
+     "12-Lead ECG Interpretation",
+     "Accounting",
+     "Accounting Ethics",
+     "Acting",
+     "Advanced Software Development",
+     "Advanced Sports Medicine",
+     "Advanced Web Applications Development",
+     "Advanced-Level Pharmacy Technician (ASHP/A",
+     "Air Conditioning and Refrigeration Technol",
+     "Air Conditioning Mechanic"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 23631,
+    "high": 2122,
+    "sideways": 0
+   },
+   "ms": 3431
+  },
+  {
+   "part": "Foothill College: the finder, dental hygiene",
+   "ok": true,
+   "list": {
+    "rows": 2,
+    "says": "2 pathways",
+    "first": [
+     "Dental Hygiene",
+     "Dental Hygiene"
+    ]
+   },
+   "ms": 1534
+  },
+  {
+   "part": "Foothill College: a program opens",
+   "ok": true,
+   "at": "#cpl-pathways",
+   "sees": {
+    "heads": [
+     "Dental Hygiene — Bachelor of Science"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "Back to Foothill College's pathways",
+     "Discussion Draft",
+     "Active",
+     "Tabled",
+     "PDF",
+     "West Los Angeles College gives CPL for thi",
+     "SLOs and objectives",
+     "Glendale Community College and 1 more give",
+     "◆ CLEP × 6",
+     "◆ CLEP × 4",
+     "◆ CLEP × 3",
+     "West Los Angeles College and 1 more give C",
+     "Cabrillo College and 2 more give CPL for t",
+     "BS Dental Hygiene (Foothill catalog)",
+     "2026-27 BS-DH ed plan (PDF)",
+     "AS-to-BS completion track (PDF)",
+     "First BS class (Foothill news, 2018)",
+     "MAP CPL Insights Dashboard"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 8,
+    "text": 9776,
+    "high": 3222,
+    "sideways": 0
+   },
+   "ms": 3103
+  }
+ ]
+}

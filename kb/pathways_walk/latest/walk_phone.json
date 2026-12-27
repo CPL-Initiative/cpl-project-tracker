@@ -1,0 +1,32 @@
+{
+ "lane": "phone",
+ "walked": "2026-12-27T14:17Z",
+ "page": "https://cpl-initiative.github.io/cpl-project-tracker/",
+ "parts": 3,
+ "failing": 0,
+ "writesStopped": [],
+ "errors": [],
+ "rows": [
+  {
+   "part": "on a phone: the front",
+   "ok": true,
+   "high": 2460,
+   "sideways": 0,
+   "ms": 25688
+  },
+  {
+   "part": "on a phone: the college",
+   "ok": true,
+   "high": 3934,
+   "sideways": 0,
+   "ms": 7346
+  },
+  {
+   "part": "on a phone: the degree",
+   "ok": true,
+   "high": 6099,
+   "sideways": 0,
+   "ms": 48948
+  }
+ ]
+}
