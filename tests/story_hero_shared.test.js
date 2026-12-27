@@ -151,8 +151,8 @@ const TWO = [
         /\.sh-logo\s*\{[^}]*height:\s*clamp\(/.test(h) && /object-fit: contain/.test(h) && (h.match(/--logo-plate:/g) || []).length === 2);
     });
     const fj = read("funding-model/story_hero.js");
-    check("(f) the funding hero styles the logo and holds its plate in Light and Dark",
-      /\.fh-sig \.sh-logo\{[^}]*height:clamp\(/.test(fj) && (fj.match(/--fh-plate:/g) || []).length === 2);
+    check("(f) the funding hero styles the logo and holds its plate in Light, in Dark and on the blue header",
+      /\.fh-sig \.sh-logo\{[^}]*height:clamp\(/.test(fj) && (fj.match(/--fh-plate:/g) || []).length === 3 && /cpl-band\{[^}]*--fh-plate:#FFFFFF/.test(fj));
   }
 
   const failed = results.filter((r) => !r[1]);
