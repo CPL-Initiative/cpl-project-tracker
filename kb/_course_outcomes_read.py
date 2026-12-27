@@ -1126,8 +1126,9 @@ TEXT_CAP = 80000
 # curriQunet report can name its originator, and no page from either has been filed to show otherwise.
 # Peralta's lan.curriqunet.com prints an Originator line on every Outcome Outline page (shape trial 45026998155's
 # five pages, S703; d-lan-outcomes-only-host-s703), so it is read the same way.
+# Madera's Course Outline Report names its authors in its first lines (trial 52115204957, S880).
 OUTCOMES_ONLY_HOSTS = {"ccsf.curricunet.com", "saddleback.curriqunet.com", "riohondo.curriqunet.com",
-                       "lan.curriqunet.com"}
+                       "lan.curriqunet.com", "madera.curriqunet.com"}
 # The fields a row filed from such a host keeps. Each is the index's, the load's status, or a parsed field; the
 # page's title and any text the parser did not take as an outcome or objective stay out.
 OUTCOMES_ONLY_KEYS = (
@@ -1276,11 +1277,13 @@ GAVILAN_RECALL = os.path.join(HERE, "course_outcomes", "gavilan_recall.json")
 # Citrus College's CourseLeaf outlines print Course Objectives and no SLOs (S778), and Citrus SLOs are on hold (Sam,
 # 2026-12-07, 8:20 AM PT, relayed by COBIx on #4307): its count opens an objectives load.
 CITRUS_RECALL = os.path.join(HERE, "course_outcomes", "citrus_recall.json")
+# Madera's outline names its author, so its trial files no page and its twelve were counted by eye (S880).
+MADERA_RECALL = os.path.join(HERE, "course_outcomes", "madera_recall.json")
 RECALL_BY_HOST = {"ccsf.curricunet.com": CCSF_RECALL, "riohondo.curriqunet.com": RIO_HONDO_RECALL,
                   "saddleback.curriqunet.com": {"saddleback": SADDLEBACK_RECALL,
                                                 "irvine_valley": IRVINE_VALLEY_RECALL},
                   "lan.curriqunet.com": PERALTA_RECALL, "www.gavilan.edu": GAVILAN_RECALL,
-                  "catalog.citruscollege.edu": CITRUS_RECALL}
+                  "catalog.citruscollege.edu": CITRUS_RECALL, "madera.curriqunet.com": MADERA_RECALL}
 # An objectives-only host: its outline prints objectives and no SLOs, so a trial of it is judged by the pages it parsed
 # objectives on, where every other host's is judged by its pages with outcomes (S782). The counts, the 12-page floor
 # and the 90% share stay as they are.
@@ -1887,6 +1890,91 @@ NUMBERED_OUTLINE_PARTS = ("host_numbered_outline",)
 NUMBERED_OUTLINE_PATTERNS = ("VVC_OBJ_HEAD", "VVC_OBJ_LABEL", "VVC_ILO")
 
 
+# Two curriQunet outlines first read on December 27, 2026 (S880), each printing both lists under headings of its own.
+# Imperial Valley College (trial 52115200890, 12 of 12 pages) numbers its sections: "IV. MEASURABLE COURSE OBJECTIVES:",
+# which OBJ_TITLE does not take, so no page filed an objective, and "X. STUDENT LEARNING OUTCOMES:" with the lead-in
+# "Upon course completion, the successful student will have acquired ... by being able to:", which LEAD does not take, so
+# every page filed it as its first outcome. Madera Community College (report 504, trial 52115204957, 12 of 12 pages)
+# prints its outcomes under "Course Student Learning Outcomes (CSLO)", each closed by "Expected SLO Performance (1-99)
+# 70", so no page filed an outcome, and each objective as "Course Objectives <text>" under Part 1 (the common course's)
+# and Part 2 (its own). One table row a host: slo and objective are the headings, end the next section, lead a lead-in,
+# skip a line that is no item, label what opens an objective, close what ends an outcome (lines before it are one
+# outcome, however they wrap), facts a line kept beside the lists. Like the steps above it runs on the parsed row with
+# the page's text, never inside the base parse, and joins its own host's fingerprint alone.
+TEMPLATE_BY_HOST = {
+    "imperial.curriqunet.com": {
+        "slo": r"^(?:[IVX]{1,5}\.\s*)?STUDENT LEARNING OUTCOMES\s*:?$",
+        "objective": r"^(?:[IVX]{1,5}\.\s*)?MEASURABLE COURSE OBJECTIVES\s*:?$",
+        "end": r"^[IVX]{1,5}\.\s+[A-Z][A-Z /()&,'\-]{4,}:?$",
+        "lead": r"^(?:upon|the student|students?)\b.*\b(?:able to|will)\s*:$"},
+    "madera.curriqunet.com": {
+        "slo": r"^Course Student Learning Outcomes \(CSLO\)$",
+        "objective": r"^Objectives$",
+        "end": r"^(?:Content Outline|Learning Outcomes and Objectives|Methods of \w+.*)$",
+        "skip": r"^Part \d{1,2}$",
+        "label": r"^Course Objectives(?:\s+|$)",
+        "close": r"^Expected SLO Performance \(1-99\)(?:\s+\d{1,3})?$",
+        "facts": {"cpl_addendum": r"^Credit for Prior Learning Addendum\s+(Yes|No)$"}},
+}
+
+
+def host_template_section(lines: list[str], spec: dict, kind: str) -> tuple:
+    """(the heading as printed, its lead-in, its items) for the first section of this kind that holds an item; the
+    heading alone when none does, so an empty section reads as printed and empty."""
+    def hit(name, s):
+        return bool(spec.get(name)) and re.match(spec[name], s, re.I if name == "lead" else 0)
+    printed = None
+    for i, line in enumerate(lines):
+        if not hit(kind, line):
+            continue
+        printed, lead, items, part = printed or line, None, [], []
+        closed = False
+        for s in lines[i + 1:]:
+            if hit("end", s) or hit("slo", s) or hit("objective", s):
+                break
+            if not s or hit("skip", s):
+                continue
+            if not items and not part and hit("lead", s):
+                lead = lead or s
+            elif kind == "slo" and hit("close", s):
+                items, part, closed = items + [" ".join(part)], [], True
+            elif kind == "slo":
+                part.append(MARKER.sub("", s, count=1).strip())
+            elif spec.get("label") and items and not hit("label", s):
+                items[-1] = (items[-1] + " " + s).strip()   # a long objective goes on over the next line
+            else:
+                items.append(MARKER.sub("", re.sub(spec["label"], "", s) if spec.get("label") else s, count=1).strip())
+        items += ([" ".join(part)] if closed else part)
+        items = [x for x in items if x]
+        if items:
+            return HEAD_NUMBER.sub("", line, count=1).rstrip(": "), lead, items
+    return (HEAD_NUMBER.sub("", printed, count=1).rstrip(": ") if printed else None), None, []
+
+
+def host_template_outline(row: dict, text: str) -> dict:
+    """The row with the outcomes and objectives its host's own template prints (TEMPLATE_BY_HOST), read from the page's
+    text, and the lines kept beside them. A row from any other host, or a page that did not answer 200, comes back as
+    it was; a list the page does not print comes back empty, never as the base parse guessed it."""
+    spec = TEMPLATE_BY_HOST.get(urllib.parse.urlparse(row.get("report") or "").netloc.lower())
+    if not spec or row.get("status") != 200 or not (text or "").strip():
+        return row
+    lines = [x.strip() for x in text.split("\n")]
+    head, lead, items = host_template_section(lines, spec, "slo")
+    obj_head, obj_lead, objectives = host_template_section(lines, spec, "objective")
+    out = {k: v for k, v in row.items() if k != "why_none" or not items}
+    out.update(shape="list" if len(items) > 1 else ("paragraph" if items else "none"), heading=head, lead=lead,
+               outcomes=items, maps_to=None, parsed_from="text", fingerprint=fingerprint(items) if items else None,
+               objectives=objectives, objectives_heading=obj_head if objectives else None, objectives_lead=obj_lead,
+               objectives_fingerprint=fingerprint(objectives) if objectives else None)
+    for name, pattern in (spec.get("facts") or {}).items():
+        m = next((m for m in (re.match(pattern, x) for x in lines) if m), None)
+        out[name] = m.group(1) if m else None
+    return out
+
+
+TEMPLATE_PARTS = ("host_template_section", "host_template_outline")
+
+
 def needs_page_text(report: str | None) -> bool:
     """True when a full read must hand the page's whole text to settle_row: an HTML outline reader host (S791), or a
     host whose objectives heading carries its lead-in (OBJ_INLINE_HEAD_BY_HOST). Without it, settle_row runs
@@ -1895,7 +1983,8 @@ def needs_page_text(report: str | None) -> bool:
     if not report or pdf_host(report):
         return False
     netloc = urllib.parse.urlparse(report).netloc.lower()
-    return bool(outline_reader(report)) or netloc in OBJ_INLINE_HEAD_BY_HOST or netloc in NUMBERED_OUTLINE_HOSTS
+    return (bool(outline_reader(report)) or netloc in OBJ_INLINE_HEAD_BY_HOST or netloc in NUMBERED_OUTLINE_HOSTS
+            or netloc in TEMPLATE_BY_HOST)
 
 
 # College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
@@ -3193,6 +3282,9 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in NUMBERED_OUTLINE_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in NUMBERED_OUTLINE_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in NUMBERED_OUTLINE_PATTERNS]
+    if netloc in TEMPLATE_BY_HOST:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in TEMPLATE_PARTS]
+        parts.append("TEMPLATE=%s" % json.dumps(TEMPLATE_BY_HOST[netloc], sort_keys=True))
     if netloc == CHAFFEY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in CHAFFEY_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in CHAFFEY_PATTERNS]
@@ -3336,8 +3428,8 @@ def settle_row(rows: list[dict], row: dict) -> str:
     from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
     because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
-    rows[-1] = outline_reader_parse(host_pdf_parse(host_numbered_outline(host_wrapped_lines(
-        host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text)
+    rows[-1] = outline_reader_parse(host_pdf_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
+        host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text), text)
     return text
 
 
@@ -3380,9 +3472,9 @@ def reparse(folder: str) -> int:
         row.pop("groups", None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
-        d["rows"][i] = outline_reader_parse(host_numbered_outline(host_wrapped_lines(
+        d["rows"][i] = outline_reader_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
             host_outcomes_end(host_objectives_end(host_objectives_inline_head(apply_sections(row, page_html), text)))),
-            text), text)
+            text), text), text)
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "

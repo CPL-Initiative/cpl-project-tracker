@@ -367,7 +367,8 @@ check("6 after a lead-in, a line that opens 'Students will be able to' and state
 for name, host, slug, path in (("Rio Hondo", rio, "rio_hondo", read.RIO_HONDO_RECALL),
                                ("Saddleback", "saddleback.curriqunet.com", "saddleback", read.SADDLEBACK_RECALL),
                                ("Irvine Valley", "saddleback.curriqunet.com", "irvine_valley",
-                                read.IRVINE_VALLEY_RECALL)):
+                                read.IRVINE_VALLEY_RECALL),
+                               ("Madera", "madera.curriqunet.com", "madera", read.MADERA_RECALL)):
     rc = read.recall_for(host, slug)
     why = gate_stale(path)
     if why:
