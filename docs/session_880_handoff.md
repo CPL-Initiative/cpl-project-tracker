@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (01:05Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (01:06Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **01:06Z: #5566 IS PUSHED WITH THE HOUSE-STYLE ADD** (226 of the 461 pass, 461 falls to **235**; 806 MAP titles; 36 of 36; no new card; text and title updated). Ready it once its `test` is green.
 - **01:05Z: #5564 MERGED 01:04Z (main is mended; its own run 52035571039 is queued). #5557, #5562, #5563 merge once that run is green.** Then in this order: mark #5558 ready; check `collection_totals()` exists and `database_check()` still gives eight zeros; dispatch `harvest-gap-census.yml` and READ ITS live-counts LOG for a time-out (COBIx's note); follow to the live site; tell Sam with link, PDF, PowerPoint.
 - **#5565 rebased onto the mended main and pushed** (head `c1de1c8b`): ready it when its test is green. **#5566: rebased in `wt_p4m` (local head `b5f55591`, NOT pushed yet):** a small add is going in first: `college_courses()` keys a college's title in house style too (digits, level word last) so *Introduction to Apprenticeship 1* passes; then test, amend, push, ready.
 - **Find and replace (`wt_ans`):** COBIx's A and C are in (the combinations read never turns saving off, 75 of 75 and 6 of 6; planted mistakes in `cc1/brk88.txt`). B left out on purpose: the file is made from the page's own cells, so the two cannot differ.
