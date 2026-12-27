@@ -29,6 +29,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 113 (Dec 27, 22:20Z by the clock)
+
+- **#5623 merged 22:17Z and is live;** looked at on the site wide and on a phone (white ridgeline, gold *Ask*, the seal, nothing failed to load). Told Sam. **Left:** the ruling's row and the lane line, in a docs pull request after #5624 merges.
+- **#5624:** COBIx cleared `82bbcb15e` twice at 22:18Z, so no Ready line is owed. It waits on `test`.
+
 ## NEWEST STATE, 112 (Dec 27, 22:17Z by the clock)
 
 - **#5625 (Courses fold):** `suite (2)` failed on `1c4ce84ce` (one test, `priority_row_acts`: a ruling on Copper Mountain's CS 86 matched its broad pattern). Fixed and pushed as `b93af9590`; the other five suites had passed. The priority list now says *ruled ADDS M1012 to retire*, not *retired*. That failure's notice needs nothing more.
