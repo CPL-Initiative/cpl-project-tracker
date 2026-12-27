@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 76 (written Dec 27, about 20:33Z by the clock; 72 to 75 below carry times up to ten minutes ahead of it)
+
+- **#5610 pushed with its mend** (`07393c059`), text updated, COBIx answered. Its `test` will fail until #5615 lands, because `main` is red. **Left:** post *Ready for COBIx review on 07393c059b514cd0ec8567a88534b39ec64bcafd* once `test` is green on its head (or on the head the workflow freshens).
+- **Next work, in order:** (1) the receipts pull request: the Library record without its link, the live reads of the 40 moves and of the Canyons, Ventura, Moorpark and Oxnard loads, two hunt rows closed, the two `--full` lines cleared; (2) the exhibit names follow-up to #5583; (3) helpers' reports as they come; (4) the one line on #3358 for the twenty-second to twenty-fourth compacts.
+
 ## NEWEST STATE, 75 (written Dec 27, about 20:42Z)
 
 - **`main` is red since `2af62f67c` (20:16Z); the fix is [#5615](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5615)** (`claude/priority-test-own-state-s880`, worktree `$S/bandpages`, label `fixes-main`, 63 of 63, ready). #5614 waits on it and carries one comment saying so. After #5615 merges, #5614 needs `main` freshened (the merge workflow does it when `test` failed behind main; else merge `main` in once).
