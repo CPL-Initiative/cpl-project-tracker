@@ -1698,6 +1698,41 @@
       return { pages: pages.length, failed: failed };
     });
   }
+  /* The published list (2026-12-27): kb/_build_pathways_index.py reads every program with its counts once an hour, with
+     this page's own public key, so the front page opens on one file in place of 82 reads of the database, about 25
+     seconds. What changed since the file was written is asked of the table right after (readRoepChanges), so the list
+     stays live. With no file the table is read as before. */
+  var ROEP_FILE = "kb/status/pathways_index.json";
+  function readRoepFile() {
+    return Promise.resolve().then(function () { return window.fetch(ROEP_FILE + "?h=" + Math.floor(Date.now() / 3600000)); })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (f) {
+        if (!f || !f.at || !Array.isArray(f.rows) || !f.rows.length) return null;
+        return { at: f.at, platforms: f.platforms || {}, index: f.rows.map(function (r) {
+          var row = { college: f.colleges[r[0]], control_number: r[1], program_title: r[2], award: f.awards[r[3]] || null, checked: !!r[4] };
+          if (r.length > 5) row.counts = { here: r[5], adopt: r[6], consider: r[7], courses: r[8] };
+          return row;
+        }) };
+      }).catch(function () { return null; });
+  }
+  // The rows loaded or confirmed since the file was written, put in their places. Says whether anything changed.
+  function readRoepChanges(index, at) {
+    var since = encodeURIComponent('"' + at + '"');
+    return roepGet("/program_requirement_records?select=" + ROEP_INDEX_SELECT + ",counts:display->counts&or=(loaded_at.gte." + since +
+      ",and(checked.is.true,checked_at.gte." + since + "))&order=college,control_number").then(function (rows) {
+      var place = {}, changed = 0, added = 0;
+      function says(r) { var c = r.counts || {}; return JSON.stringify([r.program_title, r.award || null, !!r.checked, !!r.counts, c.here || 0, c.adopt || 0, c.consider || 0, c.courses || 0]); }
+      index.forEach(function (r, i) { place[roepId(r.college, r.control_number)] = i; });
+      (rows || []).forEach(function (r) {
+        if (!r || !r.college || !r.control_number) return;
+        var i = place[roepId(r.college, r.control_number)];
+        if (i === undefined) { index.push(r); added++; }
+        else if (says(index[i]) !== says(r)) { index[i] = r; changed++; }
+      });
+      if (added) index.sort(function (a, b) { return a.college < b.college ? -1 : a.college > b.college ? 1 : a.control_number < b.control_number ? -1 : 1; });
+      return changed + added > 0;
+    }).catch(function () { return false; });
+  }
   // The list of programs, and each college's catalog platform for the record's
   // provenance line. Resolves when the list is in, or failed; a failure leaves the index null.
   // The list shows as soon as its pages are in: the counts (CPL here, Could adopt, For consideration) are read after
@@ -1710,8 +1745,21 @@
     var S = window.CPL_SESSION;
     var ready = roepSession() && S && typeof S.ensureFresh === "function"
       ? Promise.resolve(S.ensureFresh()).catch(function () { return null; }) : Promise.resolve(null);
-    return ready.then(function () {
+    return ready.then(readRoepFile).then(function (file) {
+      if (token !== roepReads) return;
       var reviewer = !!roepSession();
+      if (file) {
+        roepTable.index = file.index;
+        roepTable.platforms = file.platforms;
+        roepTable.reviewer = reviewer;
+        roepTable.error = null;
+        roepTable.reading = false;
+        roepTable.counted = true;
+        roepTable.counting = readRoepChanges(file.index, file.at).then(function (changed) {
+          if (changed && token === roepReads && roepTable.index === file.index) roepIndexLanded();
+        });
+        return;
+      }
       return Promise.all([
         roepGetAll("/program_requirement_records?select=" + ROEP_INDEX_SELECT + "&order=college,control_number"),
         roepGet("/program_source_registry?select=college,catalog_platform").catch(function () { return []; })
