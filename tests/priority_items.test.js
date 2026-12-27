@@ -167,13 +167,17 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
 
   /* ── (I10) the Next big move ── */
   const MAPF = J("kb/status/mapped_remint_readiness.json");
-  const withPin = Object.assign({}, MAPF, { ready: 636, trigger: 300, trigger_met: true,
+  /* The Courses gate is given here too, unmet: the live file met it on Dec 27, 2026 (526 of 2,650 below the text bar), and a met gate no longer lifts its job. */
+  const withPin = Object.assign({}, MAPF, { ready: 636, trigger: 300, trigger_met: true, pool: 2650, needs_text: 584,
     pinned: { on: "2026-12-09", count: 564, ready_not_pinned: 213, pinned_not_ready: 141, ready_not_pinned_ids: ["AAAA M1001", "BBBB M1002", "CCCC M1003"] } });
   const pdoc = await B.build({ now: "2026-12-15T00:00:00Z", head: "e".repeat(40), files: { "kb/status/mapped_remint_readiness.json": withPin } });
   /* Since Dec 16 the remint follows Disciplines to confirm, whose gate sits upstream of it (Sam's order of operations). */
   const rm = pdoc.items.find((x) => x.id === "remint"), cf = pdoc.items.find((x) => x.id === "confirm");
   check("(I10) ⭐ the mapped remint is pinned as the Next big move, behind only the disciplines its stage waits on",
     rm && rm.id === "remint" && rm.list === "sam" && rm.list_n === (cf && cf.list === "sam" ? 2 : 1) && (!cf || cf.list_n === 1) && rm.rank.pin === true && /^Next big move/.test(rm.name), pdoc.items.slice(0, 3).map((x) => x.id));
+  const met = await B.build({ now: "2026-12-15T00:00:00Z", head: "e".repeat(40), files: { "kb/status/mapped_remint_readiness.json": Object.assign({}, withPin, { needs_text: 526 }) } });
+  const mm = met.items.find((x) => x.id === "remint"), open = met.items.filter((x) => x.list === "sam" && x.order && x.order.tier === "gate");
+  check("(I10) ⭐ with the Courses gate met, the remint keeps its pin and stands behind every gate still open", rm.order.gate_met === false && mm && mm.order.gate_met === true && mm.rank.pin === true && open.length > 0 && open.every((x) => x.list_n < mm.list_n), mm && [mm.list_n, open.map((x) => x.id)]);
   check("(I10) ⭐ its metric names 636 ready against the 300 trigger, 213 off the pinned list and 141 pinned no longer passing",
     rm && /^636 M-IDs ready against the trigger of 300; 213 ready M-IDs are not on the list pinned Dec 9, 2026, and 141 of the 564 pinned no longer pass$/.test(rm.metric), rm && rm.metric);
   check("(I10) it counts the 213, on the Courses card, with the Courses bot", rm && rm.n === 213 && rm.card === "courses" && rm.owner_bot && rm.owner_bot.area === "Courses");
