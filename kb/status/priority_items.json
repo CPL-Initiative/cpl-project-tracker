@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-27T00:06:53Z",
- "head": "f3785e5f5b0e03846f6a14dd94ec81f345560c3e",
+ "generated_at": "2026-12-27T01:45:08Z",
+ "head": "25ec242058d6835982ac57613c79172e84baff89",
  "items": [
   {
    "id": "confirm",
@@ -803,7 +803,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 9 of 12 (foldretire) on CPL Commons (Curate).\nJob: M-IDs the C-ID pattern folds emptied.\nMetric: 85 M-IDs with no member left, to retire.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of 2026-12-25 06:22): 767 courses folded from 300 M-IDs; less each M-ID ruled in kb/reference/foldretire_rulings.json; a ruling saved since is not in this count.\nStart with: ADDS M1012 Family Dynamics of Addiction; ADDS M1014 Introduction to Addiction Studies; AGAS M1090 Feeds and Feeding.\nI can rule on: Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved.\nHolds: Nothing is deleted. A retirement goes through the re-mint playbook.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 9 of 12 (foldretire) on CPL Commons (Curate).\nJob: M-IDs the C-ID pattern folds emptied.\nMetric: 85 M-IDs with no member left, to retire.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of 2026-12-26 19:52): 767 courses folded from 300 M-IDs; less each M-ID ruled in kb/reference/foldretire_rulings.json; a ruling saved since is not in this count.\nStart with: ADDS M1012 Family Dynamics of Addiction; ADDS M1014 Introduction to Addiction Studies; AGAS M1090 Feeds and Feeding.\nI can rule on: Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved.\nHolds: Nothing is deleted. A retirement goes through the re-mint playbook.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -4431,8 +4431,8 @@
   }
  ],
  "phase1": {
-  "census_at": "2026-12-26T21:09:00.000Z",
-  "collect_day": "2026-12-26",
+  "census_at": "2026-12-27T01:33:00.000Z",
+  "collect_day": "2026-12-27",
   "curate_day": "2026-12-26",
   "lines": [
    {
@@ -4442,10 +4442,10 @@
     "n": 18693,
     "of": 19803,
     "left": 1110,
-    "done14": 671,
+    "done14": 664,
     "p7": 2,
     "need": 46,
-    "eta": "2027-01-19"
+    "eta": "2027-01-20"
    },
    {
     "key": "slos",
@@ -4454,10 +4454,10 @@
     "n": 64007,
     "of": 88735,
     "left": 24728,
-    "done14": 6231,
-    "p7": 328,
+    "done14": 4587,
+    "p7": 192,
     "need": 1030,
-    "eta": "2027-02-20"
+    "eta": "2027-03-13"
    },
    {
     "key": "objectives",
@@ -4466,10 +4466,10 @@
     "n": 50617,
     "of": 88735,
     "left": 38118,
-    "done14": 5255,
-    "p7": 199,
+    "done14": 3669,
+    "p7": 63,
     "need": 1588,
-    "eta": "2027-04-07"
+    "eta": "2027-05-22"
    },
    {
     "key": "curate",
@@ -4485,15 +4485,11 @@
    }
   ],
   "notes": {
-   "collect": "Set by program records: about 1,110 offered programs left at about 48 a day, the last 14 days' rate (671 collected, 5 added).",
+   "collect": "Set by program records: about 1,110 offered programs left at about 47 a day, the last 14 days' rate (664 collected, 5 added).",
    "curate": "Date from the last 14 days: 8,844 curated, 265 added, 6,995 left at 632 items a day."
   },
   "daily": {
    "collect": [
-    {
-     "day": "2026-11-27",
-     "n": 68
-    },
     {
      "day": "2026-11-28",
      "n": 56
@@ -4609,6 +4605,10 @@
     },
     {
      "day": "2026-12-26",
+     "n": 0
+    },
+    {
+     "day": "2026-12-27",
      "n": 0
     }
    ],
