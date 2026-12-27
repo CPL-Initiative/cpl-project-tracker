@@ -20,6 +20,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 29 (about 17:04Z, compacted 16 times)
+- **Two things are ready for Sam, both looked at and good:** (1) the CPL Pathways mock with Credit for Being You (picture `scratchpad/walk_mock/20261227_CPL_Pathways_with_Credit_for_Being_You.png`, page `walk_mock/publish/`, only `index.html` changed): update the artifact, send the picture; (2) the private page (`scratchpad/dc_page/`): make a private artifact, send it, file its source in the vault.
+- **On the mock, before the live build:** Cerritos's general education areas 1A and 3 came from web-search summaries; open the college's own list (its site is blocked here; try the web-fetch helper once). Rebuilding needs `build.py`, `have.js`, `norco.json`.
+- **Imperial Valley is loaded** (receipt on `claude/outline-loads-2-s880`); **Madera is loading** (889 rows expected). Then one live read per college on the receipts, and one draft pull request.
+- **#5601** (record of four loads) marked ready; low risk, merges on green. **#5600** still in tests; then the Ready line.
+- Sam's ruling on descriptions is saved as a Claude memory (read back 16:57Z). The ruling's row in `sam_rulings.md`, the `cpl_memory` row and the lane line go in with the official-text pull request.
+
 ## NEWEST STATE, 28 (about 16:56Z)
 - **The private page Sam asked for is built** (`scratchpad/dc_page/`; details, corrected figures and the points for Sam are in the vault note of Dec 27). I look at it, check it says nothing of student rows, then a private artifact.
 - **Helper on Sam's description ruling:** `aea2a614544460e9a`, branch `claude/official-course-text-s880`, small worktree `official`: the official text for every C-ID and common course number. No pull request from it; I open one after its report. The Claude memory for the ruling was sent (*Not yet saved* at 16:51Z; look with memory_list).
