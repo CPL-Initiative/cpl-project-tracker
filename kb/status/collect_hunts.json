@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 326,
-    "frees": 24175,
+    "rows": 327,
+    "frees": 24215,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 24175,
+      "courses": 24215,
       "credentials": 847,
       "other": 4649,
       "programs": 2530
@@ -149,6 +149,10 @@
       "failed_read": {
         "rows": 1,
         "frees": 42
+      },
+      "ruling_confirmed_since": {
+        "rows": 1,
+        "frees": 40
       },
       "programs_item1_page_not_found": {
         "rows": 18,
@@ -3354,6 +3358,236 @@
       "pillar": "Collect",
       "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)",
       "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line. S878n, 2026-12-25 (the 12:12Z firing): the count fix for a pair the college's own page prints is built and waits on COBIx (#5467). kb/course_key.py credits an Active-program course listed under an old code when kb/reference/elumen_renamed_course_pages.json pairs it with a new code that holds a row of that kind; the live counts and the harvest row's SQL both read it, and no key moves. A read-only live read at 12:18Z with the new SQL: 20 credited, all at Diablo Valley (885 of 987 Active-program courses with SLOs, 905 with the credit; statewide 63,987, 64,007 with it, of 88,735); none of the 20 new codes is on an Active program's list. Still open: the title rule for colleges whose pages print no Formerly line (the Dec 7 read's 40 courses at 15 colleges), not compared with these 20."
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-rulings-confirmed-since-s880",
+      "kind": "ruling_confirmed_since",
+      "reason": "A person ruled each of these courses into another subject (December 26, or 4:58 AM PT on December 27), then confirmed it in its present subject with its whole group at about 5:34 AM PT. The later save stands and nothing is written over it until the person says which of the two is meant. Asked in session on December 27: move them as first ruled, or leave them as saved.",
+      "found_on": "2026-12-27",
+      "recheck_on": "2026-12-28",
+      "recheck_note": "Answered December 27, 9:11 AM PT: \"Move the 40 courses\". The moves are filed in a pull request of their own after the two files of rulings are applied, and this row closes when they are live.",
+      "leaves_when": "The person says whether these courses move as first ruled. Then each move is filed and applied, or the row closes with the courses as saved.",
+      "frees": {
+        "n": 40,
+        "what": "Courses rulings: 39 held for a person, and BUSI M1434, saved on its own as Business after being ruled Accounting"
+      },
+      "owner": "CPL curator",
+      "rulings": [
+        {
+          "course": "HIST M1195",
+          "ruled": "Counseling",
+          "since_confirmed_as": "History"
+        },
+        {
+          "course": "FTVE M1096",
+          "ruled": "Commercial Music",
+          "since_confirmed_as": "Film and Media Studies"
+        },
+        {
+          "course": "FTVE M1103",
+          "ruled": "Commercial Music",
+          "since_confirmed_as": "Film and Media Studies"
+        },
+        {
+          "course": "CRIM M1063",
+          "ruled": "Health",
+          "since_confirmed_as": "Administration of Justice"
+        },
+        {
+          "course": "CRIM M1330",
+          "ruled": "Work Experience Instructors",
+          "since_confirmed_as": "Administration of Justice"
+        },
+        {
+          "course": "HTEC M9003",
+          "ruled": "Older Adults: Noncredit",
+          "since_confirmed_as": "Health Care Ancillaries"
+        },
+        {
+          "course": "ENGL M1292",
+          "ruled": "Film and Media Studies",
+          "since_confirmed_as": "English"
+        },
+        {
+          "course": "ENGL M1414",
+          "ruled": "Communication Studies",
+          "since_confirmed_as": "English"
+        },
+        {
+          "course": "ENGL M1325",
+          "ruled": "Film and Media Studies",
+          "since_confirmed_as": "English"
+        },
+        {
+          "course": "ENGL M9031",
+          "ruled": "Library Science",
+          "since_confirmed_as": "English"
+        },
+        {
+          "course": "ENGL M1105",
+          "ruled": "Film and Media Studies",
+          "since_confirmed_as": "English"
+        },
+        {
+          "course": "ENGL M1381",
+          "ruled": "Film and Media Studies",
+          "since_confirmed_as": "English"
+        },
+        {
+          "course": "BUSI M1390",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M9138",
+          "ruled": "Furniture Making",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1423",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1295",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1269",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1424",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1093",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1335",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1341",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1009",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1439",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1076",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1453",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1455",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1012",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1224",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1097",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1336",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M9165",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M9176",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M9011",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M9017",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1090",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1035",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1054",
+          "ruled": "Accounting",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1092",
+          "ruled": "Political Science",
+          "since_confirmed_as": "Business"
+        },
+        {
+          "course": "BUSI M1137",
+          "ruled": "Office Technologies",
+          "since_confirmed_as": "Business"
+        }
+      ],
+      "receipts": [
+        "kb/migrations/2026-12-26_s879_courses_rulings_receipt.json",
+        "kb/migrations/2026-12-27_s880_courses_rulings_receipt.json"
+      ],
+      "key": "hunt-courses-rulings-confirmed-since-s880",
+      "source": "Courses rulings of December 26 and 27, 2026",
+      "actions": [
+        "Move them as first ruled",
+        "Leave them as saved"
+      ],
+      "examples": [
+        "BUSI M1076: ruled Accounting, confirmed as Business",
+        "CRIM M1063: ruled Health, confirmed as Administration of Justice",
+        "ENGL M1292: ruled Film and Media Studies, confirmed as English"
+      ],
+      "from": "kb/migrations/2026-12-27_s880_courses_rulings_receipt.json",
+      "pillar": "Curate",
+      "college": "Statewide"
     },
     {
       "area": "courses",
