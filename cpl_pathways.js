@@ -5710,16 +5710,29 @@
         // The List keeps its Confirmed filter as provenance.
       }
       paintList();
-      if (!adoptState.data && !adoptState.error) loadAdopt().then(function () { if (host.isConnected) paintList(); });
+      // A press is never pulled out from under a finger (S880: at Cerritos the records arrived between the press and its
+      // release, the row was drawn again, and the first press did nothing): a redraw waits for the release.
+      var held = false, waitingDraw = null;
+      host.addEventListener("pointerdown", function () {
+        held = true;
+        function free() {
+          window.removeEventListener("pointerup", free, true); window.removeEventListener("pointercancel", free, true);
+          setTimeout(function () { held = false; var d = waitingDraw; waitingDraw = null; if (d && host.isConnected && pickedCollege === college) d(); }, 0);
+        }
+        window.addEventListener("pointerup", free, true); window.addEventListener("pointercancel", free, true);
+      }, true);
+      function onRelease(draw) { if (held) waitingDraw = draw; else draw(); }
+      // The adoption file changes the credentials, never a row of the List, so the List stands as drawn.
+      function paintAround() { if (L.lens === "creds") { paintList(); return; } paintLens(); paintRecs(recsHost, college, credSet(college)); paintCards(); }
+      if (!adoptState.data && !adoptState.error) loadAdopt().then(function () { if (host.isConnected) onRelease(waitingDraw ? paintList : paintAround); });
       if (state) stat.hidden = true;
       else if (typeof window.fetch === "function") {
         stat.textContent = "Reading " + college + "'s program data…";
         readCollegeRecords(college).then(function (got) {
           if (pickedCollege !== college || !host.isConnected) return;
-          recs = got.records; rowsMemo = null;
           stat.textContent = "";
           paintCollegeStatus(stat, college, collegeStatus(got));
-          paintList();
+          onRelease(function () { recs = got.records; rowsMemo = null; paintList(); });
         }, function (e) {
           if (pickedCollege !== college || !host.isConnected) return;
           recsErr = (e && e.message) || "the read failed";
