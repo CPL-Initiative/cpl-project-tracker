@@ -1,7 +1,7 @@
 ---
 title: "Implementation Funding tab / the $35M model — lane state"
 created: 2026-08-28
-updated: 2026-12-17
+updated: 2026-12-27
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -21,7 +21,7 @@ related:
 
 - **DECIDED (Sam, 2026-12-17, S835): one timing wording and simpler credit steps on #5030 (approved for prod 2026-12-17).** The top note, the credit panels and the FAQ say the page updates every 24 hours from MAP, except the noncredit attestation, which updates immediately. Credit Priorities 1 and 2's How to maximize funding lists the $0 note's four steps; the upload step adds high school articulated courses (Cx) and JSTs for all enrolled military (test W5).
 - **DECIDED (Sam, 2026-12-17, S835): noncredit Priority 2 counts the day it is filed.** *"can you count the nc attestation on the day it's filed?"* The page earns Priority 2 from the live commitments and p2 attestations (`earnFraction`, `ncTransReported`) before the overnight build; the build then agrees. Its $0 note is one plain instruction with no step heading, and its *How to meet it* closes the note and opens Priority 2's How to meet it. #5030; tests 7a/7b, W3e, W3f.
-**SHIPPED (#5030 merged 2026-12-17, S835), approved for prod by Sam after Malone's review.** Sam: *"I want to be very careful about changes to this page because the colleges are actively using it daily."* **DECIDED (Sam's words in `cpl_memory`, slugs `r-funding-*-sam-2026-12-17`):** the noncredit course attestation count card loses its four squares (`simple_view.js`); the college name is plain text in the regular font with the row toggle and opens no bottom bar, while the details row's CPL landing page link still opens the page in a new tab; *Why are my qualified funds $0?* sits beside How to maximize funding on each $0 priority row, only for an institution whose Funds Qualified So Far reads $0 in all (the mock's audit: 17 of 118, exactly those 17); its panel (`whyHtml` in `funding-model/maximize_bar.js`) defines applied credit as CPL added to a student's CPL Plan in MAP, not yet transcribed, and its Priority 1 steps are: act on each CR marked Needs Action, if the college has not yet set up default credit for basic military training, and if it has not yet, consider articulating the CRs its students hold most often, all sources, as MAP Student Intake lists them; noncredit rows gain How to maximize funding; the NC Priority 2 row's link reads *Explanation of NC Priority 2*. **DECIDED (S833):** the steps stay general, since tailoring them per college would publish each college's default-credit set-up. **Closed (S836n, 2026-12-18):** COBIx's two follow-up tests. #5044 (merged 2026-12-18) pins the institution-level $0 gate as W6 in `tests/funding_maximize_bar.test.js`; the older-attestation branch left the page under Sam's *"use just card 2 for all instances"* (COBIx on #5030, 21:02Z Dec 17), so it has nothing to test. The day-filed question is answered: NC Priority 2 counts an attestation the day it is filed (Sam, 2026-12-17).
+**The page is used by colleges every day (Sam, 2026-12-17):** *"I want to be very careful about changes to this page because the colleges are actively using it daily."* Anything seen on it waits for his word. #5030 (S835) is live and its two follow-up tests are closed; its rulings (`r-funding-*-sam-2026-12-17`): verbatim in [`cpl_funding_lessons_archive_5`](../../cpl_funding_lessons_archive_5.md), *Moved from the lane (S880)*.
 
 **Found (S833):** Feather River's credit $0 was right, and 15 of 17 eligible colleges with nothing applied have not set up default credit: lessons, *S833*.
 
@@ -98,7 +98,7 @@ related:
 
 ✅ **COBI's Share menu opens the public page (Sam, 2026-10-29, S520, #2565):** *CPL Funding* (`data-nav-link="public-funding"`, `funding-model/`), after the Public Library; his words: lessons, *S520*. Guard `tests/share_public_funding.test.js`.
 
-✅ **THE PUBLIC PAGE'S HEADER (Sam, 2026-10-26, #2478).** Its links and their order: lessons, *Moved from the lane (S507)*; the version's place: lessons, *Moved from the lane (S506)*. **Edit this page shows only inside COBI's Public page view** (`edit_page.js`: `window.self !== window.top`), never at the public address. Step 1 names the chosen view in words (Sheet 133 card 2).
+✅ **THE PUBLIC PAGE'S HEADER (Sam, 2026-10-26, #2478; on the blue since 2026-12-27, #5595).** Links on the page and the memo carry no underline at rest (Sam, 2026-12-27: *"yes, let's lose the underlines on funding page"*); COBI's own funding tab keeps its lines until its UI pass. The links' order and the version's place: lessons, *Moved from the lane (S507)* and *(S506)*. **Edit this page shows only inside COBI's Public page view** (`edit_page.js`: `window.self !== window.top`), never at the public address. Step 1 names the chosen view in words (Sheet 133 card 2).
 
 ⭐ **WCAG 2.2 AA (the Summit sweep, 10-30):** keep `funding-model-mycpl` in every sweep, the one target that opens My Institution; the rest moved verbatim to lessons, *Moved from the lane (SkyCloudberry)*.
 

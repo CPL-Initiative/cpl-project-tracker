@@ -71,7 +71,7 @@
     var st = make("style");
     st.id = "pe-css";
     st.textContent = [
-      "#edit-page-btn[aria-pressed=\"true\"]{color:var(--seal-blue); text-decoration-thickness:2px}",
+      "#edit-page-btn[aria-pressed=\"true\"]{color:var(--seal-blue); text-decoration:underline 2px}",
       ".pe-bar{display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; padding:10px 14px; margin:0 0 12px;",
       "  background:var(--tint-cobalt); border-radius:4px; color:var(--text-strong); font-size:.95rem}",
       ".pe-bar p{margin:0; max-width:none}",
@@ -79,7 +79,8 @@
       ".pe-blk{display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin:0 0 12px; padding:8px 12px;",
       "  background:var(--tint-cobalt); border-radius:4px; font-size:.92rem; color:var(--text-strong)}",
       ".pe-w{font:inherit; font-size:.92rem; font-weight:600; color:var(--cobalt); background:none; border:0; padding:0 2px;",
-      "  min-height:24px; text-decoration:underline; text-underline-offset:3px; cursor:pointer}",
+      "  min-height:24px; text-decoration:none; text-underline-offset:3px; cursor:pointer}",
+      ".pe-w:is(:hover,:focus-visible), .pe-w[aria-pressed=\"true\"]{text-decoration:underline 2px}",
       ".pe-w[aria-pressed=\"true\"]{color:var(--crimson)}",
       ".pe-w:focus-visible, .pe-pos select:focus-visible, .pe-ed textarea:focus-visible, .pe-title input:focus-visible{",
       "  outline:2px solid var(--focus-ring); outline-offset:2px; border-radius:2px}",

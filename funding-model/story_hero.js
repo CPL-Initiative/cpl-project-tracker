@@ -76,7 +76,8 @@
       ".fh-slide.fit img.sh-back{position:absolute;inset:0;object-fit:cover;object-position:50% 50%;transform:scale(1.15);transform-origin:50% 50%;filter:blur(18px) brightness(.8)}",
       ".fh-slide.bg-black,.fh-slide.bg-kevin{background:var(--fh-black)}",
       ".fh-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--fh-chip);" +
-        "color:var(--fh-head);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}",
+        "color:var(--fh-head);font:inherit;font-size:.86rem;text-decoration:none;text-underline-offset:3px;cursor:pointer}",
+      ".fh-pause:is(:hover,:focus-visible){text-decoration:underline}",
       ".fh-pause:focus-visible{outline:2px solid var(--focus-ring,#1671D9);outline-offset:2px}",
       ".fh-sig{grid-area:sig;position:relative;z-index:1;align-self:end;justify-self:end;max-width:34rem;text-align:right;margin-right:clamp(-44px,-3vw,-18px);" +
         "padding:14px 0 40px clamp(16px,4vw,40px);display:grid;gap:4px;font-family:var(--serif,Georgia,serif)}",
