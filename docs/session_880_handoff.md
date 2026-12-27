@@ -10,9 +10,10 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (00:48Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (00:50Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **00:50Z: THE COUNT CHECK FOR PULL-REQUEST RUNS IS #5565** (draft, `cobix-review`, branch `claude/fast-run-counts`, `cc1/wt_pin`, head `ea45b2a7`): ready it once its test is green AND #5564 has merged. Told Sam and #3358 that main was red. Background `bjbbzs7xl` holds the changed tests of every open branch to their counts (`cc1/counts_all.txt`).
 - **00:48Z: WHY THE OUTSIDE TEST PASSED ON #5560 AND MAIN WENT RED:** a pull request's fast run starts each picked jsdom test with `node` alone and reads only its exit code; the recorded check counts (`tests/check_floor.json`, `tests/lib/check_ledger.js`) are compared only by `tests/run.js` in the full run on `main`. So a removed check slips through every pull request. SMALL FOLLOW-UP PR (workflow, so `cobix-review`): the fast job's jsdom step (`js-tests.yml` about 3817) compares each picked test's count with its floor from its log; `cc1/sweep.sh` does the same.
 - **00:48Z: THE FIX FOR MAIN IS #5564** (`fixes-main`, one number: `exhibits_requests.test.js` 19 to 18; #5560 removed that check with the Progress page and missed the count). Low risk: it merges by itself once `test` is green. Then #5557, #5562, #5563 can merge.
 - **00:47Z: MAIN IS RED. Nothing merges until it is fixed (the merge workflow says so for #5557, #5562, #5563).** Find the red test in the newest *JS tests* run on `main`, fix it, label the PR `fixes-main`.
