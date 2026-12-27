@@ -1,0 +1,475 @@
+{
+  "_what": "Receipt for kb/migrations/2026-12-27_s880_courses_rulings.sql: the rulings of 2026-12-27 on Disciplines to confirm, batches 6 and 7.",
+  "migration": "kb/migrations/2026-12-27_s880_courses_rulings.sql",
+  "rollback": "kb/migrations/2026-12-27_s880_courses_rulings_rollback.sql",
+  "filer": "kb/_file_courses_dec27.py",
+  "source_csv": [
+    "kb/reference/courses_rulings_2026-12-27_subjects.csv",
+    "kb/reference/courses_rulings_2026-12-27_cross_listed.csv"
+  ],
+  "table": "public.kb_curation",
+  "cohort_reviewer_email": [
+    "cc-subjects-s880@bot"
+  ],
+  "decided_at": "2026-12-27",
+  "rows": 754,
+  "by_field": {
+    "discipline_bulk_confirm": {
+      "bulk": 657
+    },
+    "discipline": {
+      "single": 88,
+      "full": 8
+    },
+    "cross_listed_disciplines": {
+      "also listed": 1
+    }
+  },
+  "rows_md5": "e2b3f2cc586b4c1686c8e8f20d3372aa",
+  "before_values": "none: INSERT only",
+  "status": "built, not applied",
+  "remint_inputs": {
+    "singles_under_another_code": [
+      {
+        "mid": "CULN M1208",
+        "to_subject": "Travel Services",
+        "to_code": "TRVL"
+      },
+      {
+        "mid": "HTEC M9003",
+        "to_subject": "Older Adults: Noncredit",
+        "to_code": "OLAD"
+      },
+      {
+        "mid": "POLS M1076",
+        "to_subject": "Chicano Studies",
+        "to_code": "ETHN"
+      },
+      {
+        "mid": "ENGL M1292",
+        "to_subject": "Film and Media Studies",
+        "to_code": "FTVE"
+      },
+      {
+        "mid": "ENGL M1414",
+        "to_subject": "Communication Studies",
+        "to_code": "COMM"
+      },
+      {
+        "mid": "ENGL M1325",
+        "to_subject": "Film and Media Studies",
+        "to_code": "FTVE"
+      },
+      {
+        "mid": "ENGL M9031",
+        "to_subject": "Library Science",
+        "to_code": "LIBR"
+      },
+      {
+        "mid": "ENGL M1105",
+        "to_subject": "Film and Media Studies",
+        "to_code": "FTVE"
+      },
+      {
+        "mid": "ENGL M1381",
+        "to_subject": "Film and Media Studies",
+        "to_code": "FTVE"
+      },
+      {
+        "mid": "COMP M9003",
+        "to_subject": "Graphic Arts",
+        "to_code": "GFCD"
+      },
+      {
+        "mid": "COMP M9010",
+        "to_subject": "Graphic Arts",
+        "to_code": "GFCD"
+      },
+      {
+        "mid": "COMP M9072",
+        "to_subject": "Graphic Arts",
+        "to_code": "GFCD"
+      },
+      {
+        "mid": "COMP M1002",
+        "to_subject": "Graphic Arts",
+        "to_code": "GFCD"
+      },
+      {
+        "mid": "COMP M9051",
+        "to_subject": "Graphic Arts",
+        "to_code": "GFCD"
+      },
+      {
+        "mid": "COMP M9005",
+        "to_subject": "Graphic Arts",
+        "to_code": "GFCD"
+      },
+      {
+        "mid": "COMP M9050",
+        "to_subject": "Photography",
+        "to_code": "PHOT"
+      },
+      {
+        "mid": "COMP M1020",
+        "to_subject": "Graphic Arts",
+        "to_code": "GFCD"
+      },
+      {
+        "mid": "COMP M1073",
+        "to_subject": "Multimedia",
+        "to_code": "MULT"
+      },
+      {
+        "mid": "COMP M9014",
+        "to_subject": "Photography",
+        "to_code": "PHOT"
+      },
+      {
+        "mid": "COMP M1087",
+        "to_subject": "Multimedia",
+        "to_code": "MULT"
+      },
+      {
+        "mid": "COMP M9011",
+        "to_subject": "Graphic Arts",
+        "to_code": "GFCD"
+      },
+      {
+        "mid": "ELEC M9019",
+        "to_subject": "Business",
+        "to_code": "BUSI"
+      },
+      {
+        "mid": "ELEC M9020",
+        "to_subject": "Chemistry",
+        "to_code": "CHEM"
+      },
+      {
+        "mid": "ELEC M9063",
+        "to_subject": "Construction Technology",
+        "to_code": "CNST"
+      },
+      {
+        "mid": "AGEH M1074",
+        "to_subject": "Ornamental Horticulture",
+        "to_code": "HORT"
+      },
+      {
+        "mid": "AGMA M1035",
+        "to_subject": "Forestry/Natural Resources",
+        "to_code": "ENVR"
+      },
+      {
+        "mid": "AGRI M1002",
+        "to_subject": "Forestry/Natural Resources",
+        "to_code": "ENVR"
+      },
+      {
+        "mid": "AGEH M1003",
+        "to_subject": "Ornamental Horticulture",
+        "to_code": "HORT"
+      },
+      {
+        "mid": "AGRI M1023",
+        "to_subject": "Ornamental Horticulture",
+        "to_code": "HORT"
+      },
+      {
+        "mid": "AGRI M1034",
+        "to_subject": "Forestry/Natural Resources",
+        "to_code": "ENVR"
+      },
+      {
+        "mid": "AGEH M1002",
+        "to_subject": "Ornamental Horticulture",
+        "to_code": "HORT"
+      },
+      {
+        "mid": "AGEH M1004",
+        "to_subject": "Ornamental Horticulture",
+        "to_code": "HORT"
+      },
+      {
+        "mid": "AGRI M1005",
+        "to_subject": "Forestry/Natural Resources",
+        "to_code": "ENVR"
+      },
+      {
+        "mid": "PHSC M1047",
+        "to_subject": "Art",
+        "to_code": "ARTS"
+      },
+      {
+        "mid": "NRSR M1289",
+        "to_subject": "Psychiatric Technician",
+        "to_code": "NURP"
+      },
+      {
+        "mid": "NRSR M9001",
+        "to_subject": "Licensed Vocational Nursing",
+        "to_code": "VNRS"
+      },
+      {
+        "mid": "BUSI M1434",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1390",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1365",
+        "to_subject": "Counseling",
+        "to_code": "COUN"
+      },
+      {
+        "mid": "BUSI M9138",
+        "to_subject": "Furniture Making",
+        "to_code": "WWKF"
+      },
+      {
+        "mid": "BUSI M1423",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1295",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1269",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1424",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1093",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1335",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1341",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1009",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1439",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1076",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1453",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1455",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1012",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1224",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1097",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1336",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M9165",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M9176",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M9011",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M9017",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1090",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1035",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1054",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1092",
+        "to_subject": "Political Science",
+        "to_code": "POLS"
+      },
+      {
+        "mid": "BUSI M1137",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "DENT M1110",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "DENT M1125",
+        "to_subject": "Nursing",
+        "to_code": "NRSR"
+      },
+      {
+        "mid": "DENT M1115",
+        "to_subject": "Nursing",
+        "to_code": "NRSR"
+      },
+      {
+        "mid": "EDUC M9038",
+        "to_subject": "Recreation Administration",
+        "to_code": "RECR"
+      },
+      {
+        "mid": "EDUC M9046",
+        "to_subject": "Recreation Administration",
+        "to_code": "RECR"
+      },
+      {
+        "mid": "EDUC M9047",
+        "to_subject": "Recreation Administration",
+        "to_code": "RECR"
+      },
+      {
+        "mid": "EDUC M9052",
+        "to_subject": "Recreation Administration",
+        "to_code": "RECR"
+      },
+      {
+        "mid": "EDUC M9054",
+        "to_subject": "Recreation Administration",
+        "to_code": "RECR"
+      },
+      {
+        "mid": "PUBS M1030",
+        "to_subject": "Construction Management",
+        "to_code": "CNSM"
+      },
+      {
+        "mid": "FDNT M1028",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9029",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9030",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9031",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9032",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M1051",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M1026",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M1058",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9036",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9035",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9037",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9039",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9040",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      },
+      {
+        "mid": "FDNT M9041",
+        "to_subject": "Culinary Arts/Food Technology",
+        "to_code": "CULN"
+      }
+    ]
+  }
+}

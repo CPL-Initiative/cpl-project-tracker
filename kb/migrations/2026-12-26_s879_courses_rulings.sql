@@ -1,10 +1,10 @@
 -- declared-rows: public.kb_curation 2920
 -- The rulings of 2026-12-26 on the Courses card, as kb_curation rows: cid_pattern_fold_look fold 58, keep 174; cid_pattern_fold_retire keep 1, retire 83; discipline full 28, single 22; discipline_bulk_confirm bulk 2554.
 -- Written by kb/_file_courses_dec26.py from kb/reference/courses_rulings_2026-12-26_folds.csv and kb/reference/courses_rulings_2026-12-26_subjects.csv; rows md5 b604400bdcfb2d99a97bc8806a5b2c30.
--- INSERT only, ON CONFLICT DO NOTHING, two cohorts (cc-folds-s879@bot, cc-subjects-s879@bot). A row a person saved first stands, and the exact count then
+-- INSERT only, ON CONFLICT DO NOTHING, cohort cc-folds-s879@bot, cc-subjects-s879@bot. A row a person saved first stands, and the exact count then
 -- rolls the whole file back with nothing written; refile from a fresh read.
 -- A retire is recorded here. The number itself retires at the next re-mint (docs/coursecontrolnumber_remint.md).
--- Applies from main through kb/migrations/.apply (supabase-migrate.yml) once the PR merges.
+-- Merging this file applies nothing: a later one-line pull request names it in kb/migrations/.apply (supabase-migrate.yml).
 -- Privacy (Rule 10 a3): a college, a course code, a title and a course number per row; no student or staff detail.
 -- RECEIPT: kb/migrations/2026-12-26_s879_courses_rulings_receipt.json
 -- ROLLBACK: kb/migrations/2026-12-26_s879_courses_rulings_rollback.sql

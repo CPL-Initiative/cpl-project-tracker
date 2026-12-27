@@ -33,5 +33,199 @@
   },
   "rows_md5": "b604400bdcfb2d99a97bc8806a5b2c30",
   "before_values": "none: INSERT only",
-  "status": "built, not applied"
+  "status": "built, not applied",
+  "remint_inputs": {
+    "retires": [
+      "ADDS M1012",
+      "ADDS M1014",
+      "AGAS M1090",
+      "AGPS M1029",
+      "AGPS M1115",
+      "ARTH M1013",
+      "ARTS M1121",
+      "ARTS M1165",
+      "AUTO M1180",
+      "BIOL M1139",
+      "BIOL M1150",
+      "BIOL M1170",
+      "BIOT M1012",
+      "BRDC M1040",
+      "BSOT M1021",
+      "BSOT M1071",
+      "BSOT M1091",
+      "BSOT M1099",
+      "BSOT M1165",
+      "BSOT M1187",
+      "BSOT M1188",
+      "BUSI M1085",
+      "CDEV M1125",
+      "CHEM M1018",
+      "CHEM M1019",
+      "COMM M1058",
+      "COUN M1089",
+      "CRIM M1158",
+      "CULN M1125",
+      "DENT M1077",
+      "DENT M1078",
+      "ELCT M1013",
+      "ELET M1038",
+      "ENGL M1004",
+      "ENGL M1134",
+      "ENGR M1003",
+      "ENGR M1028",
+      "ENGR M1051",
+      "ENGR M1071",
+      "ENVS M1045",
+      "ETHN M1012",
+      "ETHN M1013",
+      "FIRE M1102",
+      "FIRE M1107",
+      "FIRE M1311",
+      "GEOL M1017",
+      "GEOL M1019",
+      "GEOL M1027",
+      "GEOL M1038",
+      "GEOL M1043",
+      "HEIT M1033",
+      "HIST M1095",
+      "HLTH M1085",
+      "HLTH M1096",
+      "HLTH M1161",
+      "HORT M1018",
+      "HORT M1115",
+      "HUMA M1098",
+      "ITIS M1100",
+      "ITIS M1232",
+      "ITIS M1285",
+      "ITIS M1332",
+      "ITIS M1346",
+      "ITIS M1464",
+      "JOUR M1069",
+      "KINE M1476",
+      "MATH M1143",
+      "MATH M1287",
+      "MUSC M1014",
+      "MUSI M1002",
+      "MUSI M1402",
+      "MUSI M1547",
+      "MUSI M1583",
+      "MUSI M1595",
+      "PHIL M1007",
+      "PHSC M1018",
+      "POLS M1067",
+      "POLS M1070",
+      "PSYC M1012",
+      "PSYC M1091",
+      "THTR M1001",
+      "THTR M1146",
+      "THTR M1151"
+    ],
+    "singles_under_another_code": [
+      {
+        "mid": "COUN M1100",
+        "to_subject": "Ethnic Studies",
+        "to_code": "ETHS"
+      },
+      {
+        "mid": "HIST M1195",
+        "to_subject": "Counseling",
+        "to_code": "COUN"
+      },
+      {
+        "mid": "INDT M1145",
+        "to_subject": "Aviation",
+        "to_code": "AVIA"
+      },
+      {
+        "mid": "FTVE M1096",
+        "to_subject": "Commercial Music",
+        "to_code": "MUSC"
+      },
+      {
+        "mid": "FTVE M1103",
+        "to_subject": "Commercial Music",
+        "to_code": "MUSC"
+      },
+      {
+        "mid": "MUSI M1229",
+        "to_subject": "Drama/Theater Arts",
+        "to_code": "THTR"
+      },
+      {
+        "mid": "KINE M1466",
+        "to_subject": "Fire Technology",
+        "to_code": "FIRE"
+      },
+      {
+        "mid": "KINE M1298",
+        "to_subject": "Fire Technology",
+        "to_code": "FIRE"
+      },
+      {
+        "mid": "KINE M1804",
+        "to_subject": "Recreation Administration",
+        "to_code": "RECR"
+      },
+      {
+        "mid": "KINE M1805",
+        "to_subject": "Recreation Administration",
+        "to_code": "RECR"
+      },
+      {
+        "mid": "HUMA M1113",
+        "to_subject": "Broadcasting Technology",
+        "to_code": "BRDC"
+      },
+      {
+        "mid": "BIOL M1270",
+        "to_subject": "Dental Technology",
+        "to_code": "DENT"
+      },
+      {
+        "mid": "BIOL M1158",
+        "to_subject": "Counseling",
+        "to_code": "COUN"
+      },
+      {
+        "mid": "CRIM M1063",
+        "to_subject": "Health",
+        "to_code": "HLTH"
+      },
+      {
+        "mid": "CRIM M1330",
+        "to_subject": "Work Experience Instructors",
+        "to_code": "WEXP"
+      },
+      {
+        "mid": "IDST M9206",
+        "to_subject": "Political Science",
+        "to_code": "POLS"
+      },
+      {
+        "mid": "IDST M9316",
+        "to_subject": "History",
+        "to_code": "HIST"
+      },
+      {
+        "mid": "IDST M9354",
+        "to_subject": "History",
+        "to_code": "HIST"
+      },
+      {
+        "mid": "BSOT M1260",
+        "to_subject": "Health Information Technology",
+        "to_code": "HEIT"
+      },
+      {
+        "mid": "BSOT M1107",
+        "to_subject": "Health Information Technology",
+        "to_code": "HEIT"
+      },
+      {
+        "mid": "BSOT M1490",
+        "to_subject": "Health Information Technology",
+        "to_code": "HEIT"
+      }
+    ]
+  }
 }
