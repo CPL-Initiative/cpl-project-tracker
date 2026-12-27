@@ -1,0 +1,54 @@
+{
+ "run": "52089303357",
+ "read_by": "S880n, 2026-12-27",
+ "colleges": [
+  "Foothill College"
+ ],
+ "note": "Read from each page window (run 52089303357, Foothill alone, after two seeds: the district chancellor's contact page and the college's leadership page). All five people the table holds were found, each written here exactly as held; nothing new and nobody gone. Run 52089038394, an hour earlier with the first seed only, printed the district's Executive Leadership Team page (Dianna Rose, Vice Chancellor, Human Resources and Equal Employment Opportunity; Steve Crow, Acting Vice Chancellor, Business Services; Ron Sha, Acting Vice Chancellor, Technology and Innovation; Christopher Dela Rosa, Interim President, De Anza College). This run did not reach that page, so none of them is filed here.",
+ "unmatched_titles": {
+  "why": "Titles that match none of Sam's variants, or staff beneath an office's lead; never filled from a guess.",
+  "rows": []
+ },
+ "rows": [
+  {
+   "college": "Foothill College",
+   "position": "college_ceo",
+   "title_as_printed": "President",
+   "name": "Kristina Whalen, Ph.D.",
+   "email": "whalenkristina@fhda.edu",
+   "source_url": "https://foothill.edu/president/leadership.html"
+  },
+  {
+   "college": "Foothill College",
+   "position": "district_ceo",
+   "title_as_printed": "Chancellor",
+   "name": "Lee D. Lambert",
+   "email": "",
+   "source_url": "https://www.fhda.edu/_chancellor/"
+  },
+  {
+   "college": "Foothill College",
+   "position": "vice_chancellor",
+   "title_as_printed": "Vice Chancellor, Strategy, Institutional Effectiveness, and Engagement",
+   "name": "Gohar Momjian",
+   "email": "",
+   "source_url": "https://www.fhda.edu/_chancellor/a-chancellors-office-contact-info.html"
+  },
+  {
+   "college": "Foothill College",
+   "position": "vpaa",
+   "title_as_printed": "Vice President, Instruction",
+   "name": "Stacy Gleixner, Ph.D.",
+   "email": "gleixnerstacy@fhda.edu",
+   "source_url": "https://foothill.edu/president/leadership.html"
+  },
+  {
+   "college": "Foothill College",
+   "position": "vpss",
+   "title_as_printed": "Vice President, Student Services",
+   "name": "Laurie Scolari, Ed.D.",
+   "email": "scolarilaurie@fhda.edu",
+   "source_url": "https://foothill.edu/president/leadership.html"
+  }
+ ]
+}

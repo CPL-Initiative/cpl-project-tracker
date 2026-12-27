@@ -151,8 +151,8 @@
    "source": "California Community Colleges — Foothill College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 9 of this row's 11 credential titles. With none: Remote Sensing & Digital Image Processing; Horticultural & Landscape Photography. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 9 of this row's 11 credential titles, the same as on 2026-12-20. With none: Remote Sensing & Digital Image Processing; Horticultural & Landscape Photography. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Darkroom 1 (MAPPRS-P72-1-001)",
@@ -184,8 +184,8 @@
    "source": "California Community Colleges — GRART course exams (college not in the Oct 26 MAP list)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 10 of this row's 11 credential titles. With none: Adobe Photoshop Basics. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 10 of this row's 11 credential titles, the same as on 2026-12-20. With none: Adobe Photoshop Basics. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Adobe Photoshop Basics (MAPCXS-G3AP-1-001)",
@@ -217,8 +217,8 @@
    "source": "California Community Colleges — Merced College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 10 of this row's 11 credential titles. With none: Fire Hydraulics. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 10 of this row's 11 credential titles, the same as on 2026-12-20. With none: Fire Hydraulics. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Acute Medical/Surgical and Nursing of the Childbearing Family (MAPCXS-RAMA-1-001)",
@@ -250,8 +250,8 @@
    "source": "California Community Colleges — Los Angeles Mission College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 9 of this row's 10 credential titles. With none: Engineering Graphics. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 9 of this row's 10 credential titles, the same as on 2026-12-20. With none: Engineering Graphics. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Engineering Graphics (MAPCXS-DE-E-1-001)",
@@ -283,8 +283,8 @@
    "source": "International Code Council (ICC)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 9 of this row's 10 credential titles. With none: California Residential Code Certification. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 9 of this row's 10 credential titles, the same as on 2026-12-20. With none: California Residential Code Certification. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Building Plans Examiner (MAPICI-BPE-1-001)",
@@ -316,8 +316,8 @@
    "source": "California Community Colleges — Los Angeles Pierce College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 6 of this row's 7 credential titles. With none: Research Methods & Statistics in Criminal Justice. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 6 of this row's 7 credential titles, the same as on 2026-12-20. With none: Research Methods & Statistics in Criminal Justice. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Applications in Crime Analysis (MAPCXS-AJ3-1-1-001)",
@@ -349,8 +349,8 @@
    "source": "California Community Colleges — Santa Ana College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 2 of this row's 5 credential titles. With none: Engineering Drawing; Solidworks Advanced Solid Modeling; Solidworks Intermediate Solid Modeling. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 2 of this row's 5 credential titles, the same as on 2026-12-20. With none: Engineering Drawing; Solidworks Advanced Solid Modeling; Solidworks Intermediate Solid Modeling. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Basic Mechanical Blueprint Reading (MAPPRA-BMBR-1-001)",
@@ -382,8 +382,8 @@
    "source": "California Community Colleges — ARHS course exams (college not in the Oct 26 MAP list)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 3 of this row's 4 credential titles. With none: Museum & Gallery Techniques. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 3 of this row's 4 credential titles, the same as on 2026-12-20. With none: Museum & Gallery Techniques. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Asian Art History (MAPCXS-EFA8-1-001)",
@@ -415,8 +415,8 @@
    "source": "California Community Colleges — Moorpark College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 3 of this row's 4 credential titles. With none: Class Piano — Beginning 2. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 3 of this row's 4 credential titles, the same as on 2026-12-20. With none: Class Piano — Beginning 2. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Class Piano — Beginning 2 (MAPCXS-CP-B-1-001)",
@@ -448,8 +448,8 @@
    "source": "Local High School",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 3 of this row's 4 credential titles. With none: Intro to Renewable Energy. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 3 of this row's 4 credential titles, the same as on 2026-12-20. With none: Intro to Renewable Energy. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Intro to Renewable Energy (MAPCXH-RES-1-001)",
@@ -481,8 +481,8 @@
    "source": "American Red Cross / American Heart Association",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 1 of this row's 2 credential titles. With none: Adult CPR & Standard First Aid. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 1 of this row's 2 credential titles, the same as on 2026-12-20. With none: Adult CPR & Standard First Aid. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Adult CPR & Standard First Aid (MAPICI-HFA-1-001)",
@@ -512,8 +512,8 @@
    "source": "The credited course or credit-by-exam page in the catalog at San Jose City College; MAP exhibit MAPCXS-C1CB-1-001 (local title: CNSTR 101A Credit by Exam)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Generic Credit by Exam — San Jose City College. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles, the same as on 2026-12-20. With none: Generic Credit by Exam — San Jose City College. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Generic Credit by Exam — San Jose City College; exhibit MAPCXS-C1CB-1-001; at San Jose City College"
@@ -542,8 +542,8 @@
    "source": "California Consortium of Addiction Programs and Professionals (CCAPP) issuer or credential page for this title; the catalog or credited-course page at Cuesta College; MAP exhibit MAPICI-ATSC-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Intro to Addiction Studies: Addiction and the Community. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles, the same as on 2026-12-20. With none: Intro to Addiction Studies: Addiction and the Community. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Intro to Addiction Studies: Addiction and the Community; exhibit MAPICI-ATSC-1-001; at Cuesta College"
@@ -572,8 +572,8 @@
    "source": "California Department of Public Health (CDPH) issuer or credential page for this title; the catalog or credited-course page at Los Angeles Pierce College; MAP exhibit MAPICI-CNA(-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Certified Nursing Assistant (CNA). Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles, the same as on 2026-12-20. With none: Certified Nursing Assistant (CNA). Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Certified Nursing Assistant (CNA); exhibit MAPICI-CNA(-1-001; at Los Angeles Pierce College"
@@ -602,8 +602,8 @@
    "source": "Defense Language Institute (DLI) issuer or credential page for this title; the catalog or credited-course page at City College of San Francisco; MAP exhibit MAPSAM-RDLP-1-001, MAPSAM-RDLP1-1-001, MAPSAM-RDLP4-1-001, MAPSAM-RDLP5-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Defense Language Proficiency Test (DLPT) — Russian. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles, the same as on 2026-12-20. With none: Defense Language Proficiency Test (DLPT) — Russian. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Defense Language Proficiency Test (DLPT) — Russian; exhibit MAPSAM-RDLP-1-001, MAPSAM-RDLP1-1-001, MAPSAM-RDLP4-1-001; at City College of San Francisco"
@@ -632,8 +632,8 @@
    "source": "Johnson Controls Training Institute issuer or credential page for this title; the catalog or credited-course page at San Bernardino Valley College; MAP exhibit MAPICI-MSBA-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: Building Automation System (BAS) Certification — Manufacturer and Vendor. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles, the same as on 2026-12-20. With none: Building Automation System (BAS) Certification — Manufacturer and Vendor. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Building Automation System (BAS) Certification — Manufacturer and Vendor; exhibit MAPICI-MSBA-1-001; at San Bernardino Valley College"
@@ -662,8 +662,8 @@
    "source": "U.S. Occupational Safety and Health Administration (OSHA) issuer or credential page for this title; the catalog or credited-course page at San Jose City College; MAP exhibit MAPICI-C1IC-1-001, MAPICI-OC1-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-27",
-   "recheck_note": "Rechecked 2026-12-20 (S847n): a live kb_curation read at 2026-12-20T11:15Z, by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles. With none: OSHA Safety Training. Outcome not recorded for those; the row stays.",
+   "recheck_on": "2027-01-03",
+   "recheck_note": "Rechecked 2026-12-27 (S880n, the 09:12Z firing): a live kb_curation read (database time 2026-12-27T09:15Z), by title with its spaces collapsed, finds a saved subj_override on 0 of this row's 1 credential titles, the same as on 2026-12-20. With none: OSHA Safety Training. Outcome not recorded for those; the row stays.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "OSHA Safety Training; exhibit MAPICI-C1IC-1-001, MAPICI-OC1-1-001; at San Jose City College"

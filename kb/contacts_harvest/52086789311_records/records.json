@@ -1,0 +1,54 @@
+{
+ "run": "52086789311",
+ "read_by": "S880n, 2026-12-27",
+ "colleges": [
+  "Antelope Valley College"
+ ],
+ "note": "Read from each page window (run 52086789311, the six colleges earlier weekly reads left owed). Antelope Valley: the president's page answered this time and all five people the table holds were found, each written here exactly as held; nothing new. Not in the load: Foothill (the chancellor's contact page was again among 30 unread links; it is now a seed, and run 52089038394 reads Foothill again), College of the Sequoias and Cuyamaca (homepage only, no excerpts, as on Nov 15), De Anza (403, as on Nov 15), Cosumnes River (seven pages answered this time; none prints a name beside a title on Sam's list).",
+ "unmatched_titles": {
+  "why": "Titles that match none of Sam's variants, or staff beneath an office's lead; never filled from a guess.",
+  "rows": []
+ },
+ "rows": [
+  {
+   "college": "Antelope Valley College",
+   "position": "college_ceo",
+   "title_as_printed": "Superintendent/President",
+   "name": "Dr. Jennifer Zellet",
+   "email": "jennifer.zellet@avc.edu",
+   "source_url": "https://www.avc.edu/about-avc/office-superintendentpresident"
+  },
+  {
+   "college": "Antelope Valley College",
+   "position": "vpaa",
+   "title_as_printed": "VP Academic Affairs",
+   "name": "Kathryn Mitchell",
+   "email": "kathryn.mitchell@avc.edu",
+   "source_url": "https://www.avc.edu/directory"
+  },
+  {
+   "college": "Antelope Valley College",
+   "position": "vpbs",
+   "title_as_printed": "VP Administrative Services",
+   "name": "Shami Brar",
+   "email": "shami.brar@avc.edu",
+   "source_url": "https://www.avc.edu/directory"
+  },
+  {
+   "college": "Antelope Valley College",
+   "position": "vpss",
+   "title_as_printed": "Vice President Student Services",
+   "name": "Idania Padron",
+   "email": "idania.padron@avc.edu",
+   "source_url": "https://www.avc.edu/directory"
+  },
+  {
+   "college": "Antelope Valley College",
+   "position": "vrc",
+   "title_as_printed": "Director, Veterans Resource Center",
+   "name": "Jimmy Guevara",
+   "email": "jimmy.guevara@avc.edu",
+   "source_url": "https://www.avc.edu/directory"
+  }
+ ]
+}
