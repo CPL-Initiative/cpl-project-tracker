@@ -774,7 +774,10 @@ GUEST_TENANTS = {"bakersfield": "bakersfield", "westvalley": "west_valley", "dea
                  "mccd": "merced", "calbright": "calbright_credit",
                  # Santiago Canyon (S776n, 2026-12-06): the census names its own eLumen site; the sac.curriqunet.com index
                  # holds Santa Ana's courses (hunt-courses-santiago-canyon-outline-host).
-                 "sccollege": "santiago_canyon"}
+                 "sccollege": "santiago_canyon",
+                 # Palo Verde (S880, 2026-12-27): Sam found its public page, pvc.elumenapp.com/public/?orgEntityId=13, on
+                 # 2026-12-08; its accreditation page lists outcomes under older codes only.
+                 "pvc": "palo_verde"}
 GUEST_KEPT = ("course_id", "control_number", "tenant", "code_printed", "title", "units", "units_max",
               "credit_status", "start_term", "end_term", "description")
 
