@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 42 (17:56Z)
+- **Official course text: draft [#5605](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5605)**, head `071f6ab7e`, label `cobix-review`, subscribed. The ruling's row and the lane's DECIDED line are in it. Ready line once `test` is green. The helper's three open points: seven common course number titles differ from the official list, three titles have a broken dash (BIOL C1000H, MATH C2210E, MATH C2211E), and the draft writer on `claude/synth-descriptions-s880` must call `official()` first.
+- **#5600 reads clean** (all its tests green, cleared by COBIx): the workflow merges it. Then the Courses steps: fresh check of `kb_curation` saves since `2026-12-27 13:38:16+00` (0 expected), Ready line on #5598.
+- Accessibility on #5604: schema, schema-dark and review pass; review-dark is running; doors, governance, systems and close still to start.
+
 ## NEWEST STATE, 41 (17:50Z)
 - **Slides: draft [#5604](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5604)**, head `8a0ae70d7`, label `cobix-review`, picture sent to Sam. Accessibility runs in the background: `scratchpad/a11y_deck.txt` (eight targets `commons-slides-*`; the first four started, then governance, systems, close and schema-dark's partners still to start). Mark it ready with its Ready line once `test` is green and those pass. Tick the accessibility box in its text then.
 - Next: the private page's figures (block 40), then the official course text's pull request (block 39).
