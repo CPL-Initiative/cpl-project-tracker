@@ -31,10 +31,11 @@ const PAGES = [
   { page: "funding-model/index.html", link: "../library/public_band.css", header: "funding-model/story_hero.js", adds: /classList\.add\("fh-hero"[^)]*\)/g },
   { page: "library/index.html", link: "./public_band.css", tag: /<section class="hero[^>]*>/g },
   { page: "library/adopt/index.html", link: "../public_band.css", tag: /<section class="hero[^>]*>/g },
+  { page: "library/cpl-opportunity/index.html", link: "../public_band.css", also: "college_cpl_workbook.js", tag: /<div class="cpo-hero\b(?!-)[^>]*>/g },
 ];
 PAGES.forEach((p) => {
   check("(4) " + p.page + " links the shared band", read(p.page).includes('<link rel="stylesheet" href="' + p.link + '">'));
-  const adds = read(p.header || p.page).match(p.adds || p.tag) || [];
+  const adds = (read(p.header || p.page) + (p.also ? read(p.also) : "")).match(p.adds || p.tag) || [];
   check("(4) " + p.page + " puts it on its header, wherever the header is drawn", adds.length > 0 && adds.every((a) => /\bcpl-band\b/.test(a)), adds);
 });
 console.log(n - bad + "/" + n + " checks passed"); process.exit(bad ? 1 : 0);
