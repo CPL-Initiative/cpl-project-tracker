@@ -10,6 +10,11 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). Sam's opening line was the standard one, no new direction. Sky 879 is closed and no other session is live. No pull request was open at the start.
 
+## SAM, typed Dec 27 at about 21:41Z (1:50 PM PT), NEWEST: *"yes, let's lose the underlines on funding page. if you think best, we could keep a faint gray or blue underline..."*
+- **= the yes for the funding page's own links.** My call, since he left it to me: **no underline at rest, the same as every other public page** (blue is the signal; a link inside a sentence is a little bolder; the line returns on hover and keyboard focus). The faint line is not used, so the page matches the rest; say so to him in one line.
+- **Scope:** `funding-model/` links only. *"I don't want anything else changed on the page"* still holds: no figure, word, box or layout changes. High risk path, so COBIx reviews; `tests/public_links_rest_plain.test.js` takes the page in. Before and after pictures with live figures in the six boxes (the way the header's pictures were made), measured pixel for pixel outside the links. **DO THIS NOW, ahead of the fold.**
+- Still open with him: Sierra's blue header (#5623).
+
 ## SAM, typed Dec 27 at about 17:11Z (9:11 AM PT), NEWEST: *"Move the 40 courses"* = the yes to *"Shall I move those 40 courses to the subjects you first ruled?"*
 - **The 40:** the 39 in `left_out.held_for_a_person` of the two receipts (5 and 34), and BUSI M1434 (saved on its own as Business, ruled Accounting). BUSI M1365 is not one of them: it stays Interdisciplinary Studies.
 - **How:** a third file of its own, so #5600 is not pushed again: 39 `discipline` inserts (`ON CONFLICT DO NOTHING`, cohort `cc-subjects-s880b@bot`) and one guarded update for BUSI M1434 (only while it still reads Business; the row is copied to a backup table first, before-value on the receipt, undo line; no email in the file). Its pull request also closes the tracked row `hunt-courses-rulings-confirmed-since-s880` with his words, and adds his ruling to `sam_rulings.md`. Label `cobix-review`. **Order:** #5600 merges, #5598 applies 2,685, then 499, then these 40. Fresh key check before each.
@@ -23,6 +28,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 - Path: fresh live read first (join both files on `(course_id, field)` against the live table, expect 0 already there; Sam's own newer saves win), then a small PR pointing `kb/migrations/.apply` at each file, one at a time, `cobix-review`, Ready line; it applies from `main` after the merge; then one live SELECT on the receipt. Adds rows only; undo is by the cohort's reviewer name. **The yes does not cover the 83 retirements or the re-mint of the 130; both stay on hold.**
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
+
+## NEWEST STATE, 103 (written Dec 27, 21:41Z)
+
+- **The fold's own tests fail after the refresh:** `foldlook_rulings`, `foldretire_rulings` (5/16), `cid_pattern_folds` (10/12), `cid_pattern_folds_test.py` (3 failed); `commons_cdc_fold` passes. Likely cause: they read the live worklist, which held 237 open courses and 86 emptied M-IDs and now holds 5 and 2. Read `$S/foldwork/*.log`, then give each test its own state (never weaken one). After the funding links.
 
 ## NEWEST STATE, 102 (written Dec 27, 21:50Z)
 
