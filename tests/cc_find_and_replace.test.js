@@ -32,13 +32,16 @@ check("(A) no words, no changes", rows({ find: "" }).length === 0, rows({ find: 
 const site = rows({ col: "school", find: "Cert. Hall", rep: "Certificate Hall" })[0];
 check("(A) ⭐ a training site keeps its college when its name changes", !!site && JSON.stringify(site.ans.sites) === '[{"site":"Certificate Hall","college":"Taft College"},{"site":"Main Hall","college":""}]', site && site.ans);
 
+{ const site = (c2) => SW.rows([{ key: "T", name: "T", was: {}, lines: { school: ["East Hall", "West Hall"] }, sites: [{ site: "East Hall", college: "Taft College" }, { site: "West Hall", college: c2 }] }], { col: "school", find: "East Hall", rep: "West Hall", mcase: true, whole: true })[0];
+  check("(A) ⭐ two training sites at two colleges never become one, which would drop a college", /two colleges would become one/.test(site("Kern College").lack), site("Kern College"));
+  check("(A) two training sites at one college can become one", !/become one/.test(site("Taft College").lack || "") && site("Taft College").ans.sites.length === 1, site("Taft College")); }
 /* (B) the page, on the real files, with a stand-in for the saved decisions */
 const REAL = JSON.parse(fs.readFileSync(path.join(ROOT, "credential_reference_data.js"), "utf8").replace(/^[\s\S]*?=\s*(?=\{)/, "").replace(/;\s*$/, "")).unified_titles;
 const TYPES = JSON.parse(fs.readFileSync(path.join(ROOT, "kb/exhibit_left_map.json"), "utf8")).canonicals, groupOf = (t) => (TYPES[t] || {}).group;
-const plain = REAL.map((r) => r.ut).filter((t) => /^[A-Z][A-Za-z ]{12,}$/.test(t)), graded = plain.filter((t) => groupOf(t) === "graded")[3], cert = plain.filter((t) => groupOf(t) === "cert")[3];
+const plain = REAL.map((r) => r.ut).filter((t) => /^[A-Z][A-Za-z ]{12,}$/.test(t)), graded = plain.filter((t) => groupOf(t) === "graded")[3], cert = plain.filter((t) => groupOf(t) === "cert")[3], cert2 = plain.filter((t) => groupOf(t) === "cert")[4];
 (async function () {
   const P = M.page(ROOT, "all"), w = P.w, d = w.document, was = w.fetch, DB = {}, sent = [];
-  let lost = false;
+  let lost = false, cut = 0;   /* cut: the sign-in lapses once this many more writes have gone through */
   const put = (id, field, value) => { DB[id + "|" + field] = { course_id: id, field, value, reviewed_at: new Date(Date.UTC(2026, 11, 27, 0, 0, sent.length)).toISOString(), reviewer_email: "reviewer@example.org", reviewer_label: "" }; return DB[id + "|" + field]; };
   const s = { access_token: "stand-in", email: "reviewer@example.org", expires_at: 4102444800 };
   w.fetch = function (url, init) {
@@ -51,6 +54,7 @@ const plain = REAL.map((r) => r.ut).filter((t) => /^[A-Z][A-Za-z ]{12,}$/.test(t
       return say(200, Object.values(DB).filter((r) => (!fields.length || fields.includes(r.field)) && (!pre || r.course_id.indexOf(pre) === 0) && (!ids || ids.indexOf('"' + r.course_id + '"') >= 0) && (!one || r.course_id === one) && (!name || String(r.value).toLowerCase() === name.toLowerCase())));
     }
     sent.push({ how, q, body: init.body && JSON.parse(init.body) });
+    if (cut && !--cut) lost = "writes";
     if (how === "POST") return say(201, [].concat(JSON.parse(init.body)).map((r) => put(r.course_id, r.field, r.value)));
     /* a save is changed or taken back by its course, its field and the time it was answered with, as the database does it */
     const f = (/field=eq\.([^&]*)/.exec(q) || [])[1], at = (/reviewed_at=eq\.([^&]*)/.exec(q) || [])[1], some = (/course_id=in\.\((.*?)\)&/.exec(q) || [])[1] || "";
@@ -84,6 +88,25 @@ const plain = REAL.map((r) => r.ut).filter((t) => /^[A-Z][A-Za-z ]{12,}$/.test(t
   const again = (DB[PRE + graded + "|unified_title_override"] || {}).value;
   $("#ccol-swap-undo").click(); await until(() => /^Undone/.test(txt($("#ccol-swap-said"))));
   check("(B) ⭐ a name a person saved is what the words are looked for in, and Undo gives that name back", again === "Named Again" && (DB[PRE + graded + "|unified_title_override"] || {}).value === "Named Once Before", [again, DB]);
+  Object.keys(DB).forEach((k) => { delete DB[k]; });
+
+  /* Undo after someone else has saved one of the titles: that save stands, and every other title still goes back (COBIx on #5610) */
+  const A1 = "Acoustical Soffits", A2 = "Framing Ceilings and Soffits", NAME = "unified_title_override", now = (t, f) => (DB[PRE + t + "|" + (f || NAME)] || {}).value, other = (t, f, v) => { DB[PRE + t + "|" + f] = { course_id: PRE + t, field: f, value: v, reviewed_at: "2026-12-27T09:00:00.000Z", reviewer_email: "other@example.org", reviewer_label: "" }; };
+  const press = async () => { $("#ccol-swap-save").click(); await until(() => /^Saved/.test(txt($("#ccol-swap-said")))); return txt($("#ccol-swap-said")); }, back = async () => { $("#ccol-swap-undo").click(); await until(() => /^(Undone|Nothing)/.test(txt($("#ccol-swap-said")))); return txt($("#ccol-swap-said")); };
+  put(PRE + A2, NAME, "Framing Ceilings and Soffits Saved");
+  $("#ccol-swap-whole").click(); type("#ccol-swap-find", "Soffits"); type("#ccol-swap-rep", "Soffit Panels"); await show();
+  const two = await press(); other(A1, NAME, "Someone Else Name"); const mixed = await back();
+  check("(B) ⭐ Undo gives back every title but the one someone else has saved since, and says so", two === "Saved 2 of 2." && now(A2) === "Framing Ceilings and Soffits Saved" && now(A1) === "Someone Else Name" && mixed === "Undone for 1 of 2 titles. Someone has saved one of them since, so it stays.", [two, mixed, DB]);
+  check("(B) the title that stays says why beside it, and no Undo is left", /Someone has saved this title since, so it stays\./.test(txt($(".ccol-swap-list"))) && !$("#ccol-swap-undo"), txt($(".ccol-swap-list")));
+  Object.keys(DB).forEach((k) => { delete DB[k]; });
+  put(PRE + A2, NAME, "Framing Ceilings and Soffits Saved"); await show(); await press(); cut = 1; const half = await back(), kept = [now(A1), now(A2)].filter((v) => /Panels/.test(v || "")).length;
+  check("(B) ⭐ a sign-in that lapses partway through Undo says how far it got and keeps the rest to press again", /^Undone for 1 of 2 titles\. .*Press Undo again for the one left\.$/.test(half) && kept === 1 && !!$("#ccol-swap-undo"), [half, DB]);
+  lost = false; const rest = await back();
+  check("(B) ⭐ the second press takes back the one that was left", /^Undone\. /.test(rest) && now(A1) === undefined && now(A2) === "Framing Ceilings and Soffits Saved", [rest, DB]);
+  Object.keys(DB).forEach((k) => { delete DB[k]; });
+  $("#ccol-swap-whole").click(); type("#ccol-swap-find", cert2); type("#ccol-swap-rep", cert); await show(); await press();
+  const pair = Object.keys(DB).length; other(cert2, "unified_title_merge_confirm", "Joined By Someone Else"); const whole = await back();
+  check("(B) ⭐ a join is two rows, and with one of them saved since, both stay", pair === 2 && Object.keys(DB).length === 2 && now(cert2, "unified_title_merge_confirm") === "Joined By Someone Else" && whole === "Nothing was taken back. Someone has saved this title since, so it stays.", [pair, whole, DB]);
   Object.keys(DB).forEach((k) => { delete DB[k]; });
 
   put(PRE + graded, "training_sites_override", JSON.stringify([{ site: "Cert. Hall", college: "Taft College" }]));

@@ -931,6 +931,11 @@
     });
   }
   /* `stay`: another name gets past this stop, so the title stays in hand. `to`: the title a join lands on, for the receipt. */
+  /* Whether each row a save wrote for a title still holds what it wrote: rows are { field, now }. */
+  function titleStands(item, rows) {
+    var id = CRED + item.key;
+    return standing([id], EX_ALL).then(function (got) { var live = got[id] || {}; return rows.every(function (r) { return live[r.field] === r.now; }); });
+  }
   function titleCheck(item, ans) {
     var id = CRED + item.key, into = ans.ruling === "name" && titleInto(item, ans.name);
     var mine = ans.ruling === "name" ? [EX.name, EX.join] : ans.ruling === "school" ? [EX.sites, EX.school] : [EX.agency, EX.more];
@@ -977,7 +982,9 @@
       if (now.join("|") === was.join("|")) return null;
       var ans = F.col === "name" ? { ruling: "name", name: now[0] } : { ruling: F.col, lines: each(now) };
       if (F.col === "school") ans.sites = x.sites.map(function (s, i) { return { site: now[i], college: s.college }; }).filter(function (s, i, all) { return s.site && all.map(function (o) { return o.site; }).indexOf(s.site) === i; });
-      return { item: x, was: was.join("; "), now: now.filter(Boolean).join("; "), ans: ans, lack: now.some(function (v) { return !v; }) ? "Left out: nothing would stand in its place." : titleLacks(x, ans) };
+      /* one new name for two sites at two colleges would drop a college, so a person sets that one */
+      var clash = F.col === "school" && x.sites.some(function (s, i) { return x.sites.some(function (o, k) { return k < i && now[k] === now[i] && tidy(o.college) !== tidy(s.college); }); });
+      return { item: x, was: was.join("; "), now: now.filter(Boolean).join("; "), ans: ans, lack: now.some(function (v) { return !v; }) ? "Left out: nothing would stand in its place." : clash ? "Left out: two training sites at two colleges would become one. Set it in the title editor." : titleLacks(x, ans) };
     }).filter(Boolean);
   }
 
@@ -1112,7 +1119,7 @@
 
   var api = { JOBS: JOBS, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
-    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, titles: { match: titleMatch, item: titleItem, swap: { items: swapItems, rows: swapRows, check: titleCheck, said: titleSaid } }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
+    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, titles: { match: titleMatch, item: titleItem, swap: { items: swapItems, rows: swapRows, stands: titleStands, check: titleCheck, said: titleSaid } }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_JOBS = api;
 })(typeof window !== "undefined" ? window : null);

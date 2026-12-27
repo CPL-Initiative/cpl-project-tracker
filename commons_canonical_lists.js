@@ -4003,7 +4003,7 @@
             r.saved = true; n++;
             F.took = F.took.concat(got.rows.map(function (w) {
               var back = (res.rows || []).filter(function (y) { return y.course_id === w.course_id && y.field === w.field; })[0];
-              return Object.assign({ course_id: w.course_id, field: w.field, at: back && back.reviewed_at, of: r }, w.was != null ? { value: w.was } : {});
+              return Object.assign({ course_id: w.course_id, field: w.field, at: back && back.reviewed_at, of: r, now: w.value }, w.was != null ? { value: w.was } : {});
             }));
             return next(i + 1);
           });
@@ -4011,14 +4011,32 @@
       }
       return next(0).catch(function () { end(" The page could not reach COBI’s records, so the rest were not tried."); });
     }
+    /* One title after another, so a title someone has saved since stays as they left it and every other one still goes back. A title's rows go back together or not at all. */
     function undo() {
+      var titles = F.took.map(function (k) { return k.of; }).filter(function (r, i, a) { return a.indexOf(r) === i; }), n = 0, stay = 0;
       F.busy = true; F.said = "Taking it back…"; repaint("#ccol-swap");
-      return saver().take(F.took.map(function (k) { var o = Object.assign({}, k); delete o.of; return o; })).then(function (res) {
-        if (!res.ok || !res.taken) return done(res.ok ? refusalText({ reason: "nothing_of_yours" }) : refusalText(res));
-        var all = res.taken >= F.took.length;
-        F.took.forEach(function (k) { if (all) k.of.saved = false; }); F.took = [];
-        done(all ? "Undone. Each title is as it was." : "Undone in part. Someone changed the others since, so those stay.");
-      }).catch(lost);
+      function end(why) {
+        var one = stay === 1, more = titles.length - n - stay;
+        done((n === titles.length ? "Undone. Each title is as it was." : n ? "Undone for " + fmt(n) + " of " + fmt(titles.length) + " titles." : "Nothing was taken back.") +
+          (stay ? " Someone has saved " + (titles.length === 1 ? "this title" : one ? "one of them" : fmt(stay) + " of them") + " since, so " + (one ? "it stays." : "they stay.") : "") +
+          (why ? " " + why + (more ? " Press Undo again for the " + (more === 1 ? "one" : fmt(more)) + " left." : "") : ""));
+      }
+      function next(i) {
+        if (i >= titles.length) return end();
+        var r = titles[i], keys = F.took.filter(function (k) { return k.of === r; });
+        function over(back) {
+          F.took = F.took.filter(function (k) { return k.of !== r; }); r.saved = false;
+          if (back) n++; else { stay++; r.stop = "Someone has saved this title since, so it stays."; }
+          return next(i + 1);
+        }
+        return T.stands(r.item, keys).then(function (ours) {
+          if (!ours) return over(false);
+          return saver().take(keys.map(function (k) { var o = Object.assign({}, k); delete o.of; delete o.now; return o; })).then(function (res) {
+            return !res.ok && res.reason !== "nothing_of_yours" ? end(refusalText(res)) : over(res.ok && res.taken >= keys.length);
+          });
+        });
+      }
+      return next(0).catch(function () { end("The page could not reach COBI\u2019s records."); });
     }
     var pick = el("select", { id: "ccol-swap-in", "aria-label": "Look in" });
     SWAP_IN.forEach(function (o) { pick.appendChild(el("option", { value: o[0], text: o[1] })); }); pick.value = F.col;

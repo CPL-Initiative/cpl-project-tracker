@@ -718,7 +718,7 @@
     "cc_exhibit_path_chips.test.js": 15,
     "cc_list_download.test.js": 9,
     "cc_combinations_waiting.test.js": 6,
-    "cc_find_and_replace.test.js": 22,
+    "cc_find_and_replace.test.js": 29,
     "check_counts_in_logs.test.js": 8
   }
 }
