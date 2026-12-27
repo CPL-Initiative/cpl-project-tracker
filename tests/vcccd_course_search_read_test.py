@@ -7,7 +7,8 @@ live call here):
       and 17; words an edit struck out are never read as current; sub-items stay with their item; "N/A" is no outcome;
   (2) the terms: robots.txt is asked first, once, and a closed path is refused before any request; a 401, 403, 429 or a
       challenge stops the run at once, with no second try; a 500 is tried again; only the course search is ever asked;
-  (3) a college's read asks only the record courses the search lists, in the college's own letter, files each with
+  (3) a college's read asks only the record courses the search lists, a common course number and a noncredit course
+      among them (the first draft kept the college's own letter and dropped 91 of Ventura's 1,073), files each with
       confidence 85 and the flag, names the record courses the search lacks, and says when a refusal cut it short;
   (4) the loader posts every SLO and objective row of a filed read and skips none;
   (5) an outline that names another college loads nothing.
@@ -74,7 +75,10 @@ class Host:
         if self.after is not None and n > self.after:
             return self.status, self.headers, b""
         if "route=search" in url:
-            return 200, {}, raw("search_subject_ACCT.json")
+            d = json.loads(raw("search_subject_ACCT.json"))
+            d["results"] += [{"key": "900", "code": "ENGL C1000", "title": "Academic Reading and Writing"},
+                             {"key": "901", "code": "ESL N100A", "title": "Beginning ESL"}]
+            return 200, {}, json.dumps(d).encode()
         key = self.asked[-1][1]["key"]
         name = {"key:42": "ACCT_M01", "key:55": "ACCT_R101", "key:64": "ACCT_V01A"}.get(key, "ACCT_V01A")
         return 200, {}, raw("detail_%s.json" % name)
@@ -112,7 +116,7 @@ except SystemExit:
     check("(2) only the course search is ever asked", True)
 
 real = V._load
-RECORDS = {"ventura": {"ACCT V01A", "ACCT V01B", "ACCT V999"}, "moorpark": {"ACCT M01"}, "oxnard": {"ACCT R101"}}
+RECORDS = {"ventura": {"ACCT V01A", "ACCT V01B", "ACCT V999", "ENGL C1000", "ESL N100A"}, "moorpark": {"ACCT M01"}, "oxnard": {"ACCT R101"}}
 
 
 def fake(name, file):
@@ -128,13 +132,14 @@ with tempfile.TemporaryDirectory() as tmp:
     path = os.path.join(tmp, "vcccd_ventura", "read_123456789_p1of1.json")
     d = json.load(open(path))
     codes = [x["code"] for x in d["rows"]]
-    check("(3) only the record courses the search lists are asked", codes == ["ACCT V01A", "ACCT V01B"], codes)
+    check("(3) only the record courses the search lists are asked", codes == ["ACCT V01A", "ACCT V01B", "ENGL C1000", "ESL N100A"], codes)
     check("(3) a record course the search lacks is named", d["gaps"]["codes"] == ["ACCT V999"], d["gaps"])
+    check("(3) the form's date placeholder is no date", V.date_of("MM/DD/YYYY") is None and V.date_of("09/16/2025") == "09/16/2025")
     check("(3) every row carries confidence 85 and the flag", all(x["confidence"] == 85 and V.FLAG in x["flags"] for x in d["rows"]))
     check("(3) the description and the control number come along", d["rows"][0]["control_number"] == "CCC000650000" and d["rows"][0]["description"].startswith("This course explores"), d["rows"][0]["description"])
     rows, skipped = L.rows_from([path])[:2]
     kinds = sorted(x.get("kind") for x in rows)
-    check("(4) the loader posts every outcome and objective row and skips none", kinds == ["objective", "objective", "slo", "slo"] and not skipped, (kinds, skipped))
+    check("(4) the loader posts every outcome and objective row and skips none", kinds == ["objective"] * 4 + ["slo"] * 4 and not skipped, (kinds, skipped))
     s = V.read_college(reader(Host(refuse_after=1)), "ventura", "123456780", None, tmp)
     d = json.load(open(os.path.join(tmp, "vcccd_ventura", "read_123456780_p1of1.json")))
     check("(3) a read a refusal cut short keeps what it holds and says so", len(d["rows"]) == 1 and d["complete"] is False and "403" in d["stopped"], (len(d["rows"]), d["complete"]))

@@ -49,9 +49,10 @@ DELAY_S = 4.0
 STOP_STATUS = (401, 403, 429)
 FLAG, CONFIDENCE = "source_vcccd_course_search", 85   # COBIx's terms on #4449, section 6
 RULING = "Sam, 2026-11-30 2:04 PM PT (keep hunting) and 2026-12-26 (the missing pieces run); terms: #4449 section 6"
-# college -> the search's college value, the program records' folder, the name the outline prints, the code's letter
-COLLEGES = {"moorpark": ("1", "Moorpark College", "M"), "oxnard": ("2", "Oxnard College", "R"),
-            "ventura": ("3", "Ventura College", "V")}
+# college (the program records' folder) -> the search's college value and the name the outline prints. The code's letter
+# (M, R, V) is no test of the college: a common course number (ENGL C1000) and a noncredit course (ESL N100A) carry
+# another one. The search sorts by college and each outline names its own.
+COLLEGES = {"moorpark": ("1", "Moorpark College"), "oxnard": ("2", "Oxnard College"), "ventura": ("3", "Ventura College")}
 NOTHING = re.compile(r"^(n/?a|none|tbd|not applicable|-+|\.+)\.?$", re.I)
 LEADING = re.compile(r"^\s*(?:\(?\d{1,2}[.)]|\(?[a-zA-Z][.)]|[\u2022\u25cf\u00b7\u2013*-])\s+")
 
@@ -215,6 +216,11 @@ def text_of(field: str | None) -> str | None:
     return tidy(" ".join(words)) or None
 
 
+def date_of(s: str | None) -> str | None:
+    """A printed date; the form's own placeholder (MM/DD/YYYY) and N/A are none."""
+    return s.strip() if re.fullmatch(r"\s*\d{1,2}/\d{1,2}/\d{2,4}\s*", s or "") else None
+
+
 def row_of(listed: dict, status, d: dict | None, slug: str, code: str, key: str | None, S) -> dict:
     d = d or {}
     slo, obj = items_of(d.get("student_learning_outcomes")), items_of(d.get("course_objectives"))
@@ -242,7 +248,7 @@ def row_of(listed: dict, status, d: dict | None, slug: str, code: str, key: str 
             "description": text_of(d.get("description")), "control_number": d.get("control_number") or None,
             "start_term": d.get("start_term") or None, "credit_type": d.get("credit_type") or None,
             "units": units, "cid_printed": tidy(d.get("c_id_cim") or "") or None,
-            "approved": {"curriculum_committee": d.get("curriculum_committee2") or None, "cccco": d.get("cccco") or None}}
+            "approved": {"curriculum_committee": date_of(d.get("curriculum_committee2")), "cccco": date_of(d.get("cccco"))}}
 
 
 def spread(keys: list[str], n: int) -> list[str]:
@@ -256,10 +262,10 @@ def spread(keys: list[str], n: int) -> list[str]:
 
 def read_college(reader: Reader, slug: str, run: str, sample: int | None, out_root: str) -> dict:
     S = _load("simple_syllabus_read", "_simple_syllabus_read.py")
-    value, college, letter = COLLEGES[slug]
+    value = COLLEGES[slug][0]
     got = reader.search([{"field": "col", "value": value}])
     listed = json.loads(got["raw"].decode("utf-8")).get("results") or [] if got["status"] == 200 else []
-    listed = [x for x in listed if re.match(r"^\S+ %s" % letter, str(x.get("code") or ""))]
+    listed = [x for x in listed if x.get("code") and x.get("key")]
     record_raw = {}
     for c in S.record_codes(slug):
         r = S.course_key.raw_key(c.replace("&", ""))

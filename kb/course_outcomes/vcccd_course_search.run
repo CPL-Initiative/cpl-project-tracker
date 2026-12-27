@@ -1,2 +1,4 @@
 # One line per run of kb/_vcccd_course_search_read.py (the workflow adds --run). Change a line to run it.
---sample 5
+--full --college ventura
+--full --college moorpark
+--full --college oxnard
