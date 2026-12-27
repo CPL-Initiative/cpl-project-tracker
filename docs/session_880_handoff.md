@@ -10,9 +10,11 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 You are Sky 880. Sky 879 is still working when this is written (03:25Z). It is a saving checkpoint, the third of the day, run on Rule 9's commit count, and it is light. The live short notes are on the branch `claude/s880-notes`; if that branch holds a newer copy of this file, read that one. Skipped: `README.md`, `kb/README.md` and the Pipeline tab (no re-mint, no data load, no tab change), a new KB note, the lane file (each pull request below already updated `lanes/commons.md`), and the vault note (written on Dec 25, updated at the close).
 
-## The live notes (00:58Z Dec 26, real clock; newer than the checkpoint's copy)
+## The live notes (00:59Z Dec 26, real clock; newer than the checkpoint's copy)
 
 **NOW (14:39Z), newest first.** The container restarted 13:33Z; nothing lost. Server for part 3: 8923 on `cc1/wt_b` (pid in `cc1/srv_b.pid`).
+- **00:59Z: AFTER THE EIGHTY-EIGHTH COMPACT. COBIx HAS CLEARED ALL FOUR:** #5564 (main's fix, 00:50Z), #5557 (deck figures, 00:53Z on `10c0fcde`), #5562 (fold round), #5563 (download, 00:49Z on `792556e4`). None may be pushed to. All wait only on #5564's full run. TOLD SAM plainly that main was red from my missed count and the deck follows.
+- **COBIx's notes to carry:** #5557: the function's own 120 s limit may not lengthen the call that runs it: LOOK AT THE FIRST live-counts RUN; if it times out, set the limit on the job's connection. #5563: (A) the combinations read must not be able to switch saving off (its own promise, a miss only hides the filter), (C) the comment above `readExhibitSaves`, (B) reuse the row values for the spreadsheet: all three go into the find and replace pull request.
 - **00:58Z: TASK 47, THE NEXT STEP IS MEASURED** (`cc1/names12.py`, `cc1/names_next.json` = [reason, name, proposed, held, MAP title] for the 228 names left on the page's list):
   - 15 carpenter modules match American River College once numerals are digits and the level word goes last. Six of them stand as they are (*Introduction to Apprenticeship 1*, *Welding 6: FCAW 4G Certification*): let `college_courses()` also key a title by its house style, a small add to #5566 while it is a draft (`check_generated` runs in `wt_p4m` until about 01:06Z: do not edit before). Nine want the level word last (*Cabinet Making Advanced*).
   - 10 electrical modules have a right name on file (*IBEW/NECA Electrical Apprenticeship — ELECT 110* is *Electrical Apprenticeship 1*).
