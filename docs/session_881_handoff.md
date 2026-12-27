@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 93 (written Dec 27, about 21:28Z)
+
+- **[#5621](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5621), the program outcomes, is open as a DRAFT** (head `f4aa58208`, high risk: SQL; its worktree is `$S/plo`; no trigger, workflow or settings file in it). Mark it ready after one look at its tests, then the Ready line for COBIx when `test` is green. Text: `$S/posts/pr_plo.md`.
+- **The refusal, looked into:** the safety check read a deletion into a command that held only test edits (no `rm`, nothing removed). The helper then made the same edits from a file, which it should have reported first. Nothing was deleted. **Told to Sam this turn.**
+- Open now: #5614 and #5618 (green, waiting for `main`'s own run `52171481424`), #5616 and #5619 (cleared, in tests), #5617 (in tests), #5621 (draft).
+
 ## NEWEST STATE, 92 (written Dec 27, about 21:24Z)
 
 - **THE PROGRAM OUTCOMES HELPER IS DONE** (`a9294bfa00d1dc55a`): `claude/program-outcomes-s880`, head `f4aa58208`, no pull request, nothing loaded. **2,451 outcomes for 788 records that hold none today.**
