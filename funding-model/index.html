@@ -92,8 +92,15 @@ h3{font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
 .nc-h{margin-top:1.8em}
 p{margin:0 0 1em}
 p,li{max-width:var(--measure)}
-a{color:var(--cobalt); text-decoration-thickness:1px; text-underline-offset:2px}
-a:hover{text-decoration-thickness:2px}
+/* A link is a blue word with no line at rest (Sam, 2026-12-27, on this page: "yes, let's lose the underlines on funding page").
+   The line returns under the pointer and at keyboard focus, and inside a sentence the word is a little bolder. */
+a{color:var(--cobalt); text-decoration:none; text-underline-offset:2px}
+a:not(.btn):is(:hover,:focus-visible){text-decoration:underline 2px}
+:where(p,li,dd,figcaption,li > span) > a:not(.btn,.toc a,.cplh-panel a,nav a){font-weight:600; letter-spacing:-.01em}
+/* The funding tables come from cpl_funding.js, which COBI's own view shares, so their words are set here, for this page alone.
+   :is(#cplFundingMount,body) lends the weight of an id, so the rule wins over that script's own. */
+:is(#cplFundingMount,body) :is([class*="cplfund-"],[class*="cf-"]):is(a,button,[role="button"],.cf-lpname):not(:hover,:focus-visible,[aria-pressed="true"],[aria-expanded="true"],.cplfund-pubsec-name){text-decoration-line:none}
+:is(#cplFundingMount,body) :is([class*="cplfund-"],[class*="cf-"]):is(a,button,[role="button"]):focus-visible{text-decoration-line:underline}
 :focus-visible{outline:2px solid var(--focus-ring); outline-offset:3px; border-radius:3px}
 .skip{position:absolute; left:-9999px; top:0; background:var(--surface-opaque); color:var(--cobalt);
   padding:10px 16px; border:1px solid var(--border-strong); border-radius:0 0 6px 0; z-index:20; font-weight:600}
@@ -120,7 +127,7 @@ a:hover{text-decoration-thickness:2px}
 /* Priority 2's "Report transition support" (#4510 PR 3): filled, as the spec asks, in this page's own tokens
    (--seal-blue is scoped away from the cards). White on cobalt reads above 4.5:1. */
 .btn.nct-go{background:var(--cobalt); border-color:var(--cobalt); color:var(--surface-opaque); min-height:32px; padding:4px 14px}
-.btn.nct-go:hover{background:var(--cobalt); text-decoration:underline}
+.btn.nct-go:is(:hover,:focus-visible){background:var(--cobalt); text-decoration:underline}
 .nct-chip{display:inline-block; border:1px solid var(--cobalt); border-radius:4px; padding:1px 6px; margin:0 4px 4px 0; font-size:.8rem}
 
 /* ── the public header (the library's): the CPL Initiative lockup to the
@@ -137,7 +144,7 @@ a:hover{text-decoration-thickness:2px}
    Resource Links opens the library's list, each link with a line in gray saying what it is
    (--text-muted on --surface-opaque). The page's controls follow it, Collapse all last. */
 .cplh-end{display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; min-width:0}
-.cplh-links .btn[aria-expanded="true"]{color:var(--seal-blue); text-decoration-thickness:2px}
+.cplh-links .btn[aria-expanded="true"]{color:var(--seal-blue); text-decoration:underline 2px}
 .cplh-panel{position:absolute; z-index:60; top:100%; right:clamp(16px,4vw,28px); width:min(38rem, calc(100% - 2*clamp(16px,4vw,28px))); margin-top:1px; padding:6px 18px; background:var(--surface-opaque); border:1px solid var(--border-strong); border-radius:4px}
 .cplh-panel[hidden]{display:none}
 .cplh-nav{margin:0; padding:0; list-style:none}
@@ -174,9 +181,9 @@ a:hover{text-decoration-thickness:2px}
 .mh-actions .btn, .mh-actions .btn.primary, .cplh-links .btn{
   background:none; border:0; border-radius:2px; padding:2px 0; min-height:24px;
   color:var(--cobalt); font-size:.95rem; font-weight:400;
-  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px}
-.mh-actions .btn:hover, .mh-actions .btn.primary:hover, .cplh-links .btn:hover{
-  background:none; color:var(--seal-blue); text-decoration-thickness:2px}
+  text-decoration:none; text-underline-offset:3px}
+.mh-actions .btn:is(:hover,:focus-visible), .mh-actions .btn.primary:is(:hover,:focus-visible), .cplh-links .btn:is(:hover,:focus-visible){
+  background:none; color:var(--seal-blue); text-decoration:underline 2px}
 /* A phone's title block (Sam, 2026-10-29: "tighten things up on mobile view"): its air halved. */
 @media (max-width:560px){
   .masthead{padding-block:6px}
