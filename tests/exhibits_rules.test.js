@@ -11,6 +11,7 @@
 //   - the writes: Send to the routine writes one request row (cer_procedure_request, JSON); Turn on and Discard
 //     write the request's switch row, merging on its key; signed out, nothing is written;
 //   - Teach a rule is a form in this view, since the Review card that carried it retired;
+//   - the words on file print no internal tool's name;
 //   - the record around it: Governance maps the three fields to DR-07.
 //
 // Run from repo root: `npm test` (or `node tests/exhibits_rules.test.js`).
@@ -85,7 +86,7 @@ function load(opts) {
     function bad(status) { return Promise.resolve({ ok: false, status: status, json: function () { return Promise.resolve({}); } }); }
     if (url === "kb/exhibits_review.json") return ok(REVIEW);
     if (url === "kb/exhibits_sweep.json") return opts.noFiles ? bad(404) : ok(SWEEP);
-    if (url === "kb/cer_procedures.json") return opts.noFiles ? bad(404) : ok(STORE);
+    if (url === "kb/cer_procedures.json") return opts.noFiles ? bad(404) : ok(opts.store || STORE);
     if (url === "kb/cer_procedures_out/latest.json") return ok(REPORT);
     if (/\/rest\/v1\/kb_curation/.test(url) && (init.method || "GET") === "GET") return opts.rowsFail ? bad(503) : ok(opts.rows || rows());
     if (/\/rest\/v1\/kb_curation/.test(url)) return Promise.resolve({ ok: true, status: 201, json: function () { return Promise.resolve(null); } });
@@ -233,6 +234,14 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
   await t.M.boot(); await settle();
   check("a rules file that fails says it could not be read",
     /The procedures could not be read\./.test(txt(t.d.getElementById("exhibits-root"))) && /Another look's rules could not be read\./.test(txt(t.d.getElementById("exhibits-root"))));
+
+  // ── the words a reader sees: the names of the team's own tools stay off the page (Sam, 2026-11-24) ──
+  const REAL = JSON.parse(fs.readFileSync("kb/cer_procedures.json", "utf8"));
+  t = load({ hash: "#exhibits/rules", store: REAL });
+  await t.M.boot(); await settle();
+  const heads = Array.from(t.d.querySelectorAll("#exh-rules-procs ~ .exh-rq-list h4")).map(txt);
+  check("every procedure on file draws, and none prints the name of an internal tool",
+    REAL.procedures.every(function (p) { return heads.indexOf(p.name) >= 0; }) && !/\b(?:COBIx|Sky)\b/.test(txt(t.d.getElementById("exhibits-root"))));
 
   // ── rows that cannot be read ──
   t = load({ hash: "#exhibits/rules", rowsFail: true });

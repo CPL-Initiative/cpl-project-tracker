@@ -81,7 +81,7 @@
       "on": true,
       "rule": "A Credit by Exam title for one course (Credit by Exam - Construction I, Industry Training Evidence for ENGR 50) takes the name of the course it is aligned to when the title names that course, tidied as Sam keeps it: title case for a title in capitals, level numerals in Arabic, and for &, a colon for a dash, the level word last. California Community Colleges issues it. A school's title, two aligned courses, a name the course does not share, an abbreviation with periods, or a title the classifier already named another way stays with a person.",
       "lanes": ["course-exam"],
-      "source": {"who": "Sam", "date": "2026-12-14", "words": "Sam's 103 held-title rulings, relayed by COBIx on issue #4791: the Credit by Exam titles he kept take the course's own name, tidied", "skill": "Rule 5c, Rule 5g"}
+      "source": {"who": "Sam", "date": "2026-12-14", "words": "Sam's 103 held-title rulings on issue #4791: the Credit by Exam titles he kept take the course's own name, tidied", "skill": "Rule 5c, Rule 5g"}
     },
     {
       "id": "issuer-issues-the-card",
