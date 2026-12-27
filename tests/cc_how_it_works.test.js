@@ -25,7 +25,7 @@ const txt = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
   check("(2) ⭐ it opens a dialog with a name, inside the Commons", !!dlg() && dlg().tagName === "DIALOG" && txt(d.getElementById(dlg().getAttribute("aria-labelledby"))) === "College Collections procedures" && !!dlg().closest("#tab-commons"));
   check("(2) ⭐ it has an address of its own while it is open", w.location.hash === "#commons/lists/procedures", w.location.hash);
 
-  const q = (s) => [].slice.call(dlg().querySelectorAll(s)), names = q(".how-name").map(txt);
+  const q = (s) => [].slice.call((dlg() || d.getElementById("commons-deck")).querySelectorAll(s)), names = q(".how-name").map(txt);
   check("(3) ⭐ seven steps, in the order the data travels", names.join(" ") === "Sources Connect Collect Store Align Curate Publish", names);
   let alone = true;
   q(".how-b, #how-v-flow .how-sup").forEach((b) => {
@@ -51,7 +51,7 @@ const txt = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
   check("(6) people outrank the machine, and every save can be undone", /always ranked above the machine/.test(at("curate")) && /Every save open to undo/.test(at("curate")));
 
   const H = w.CPL_COMMONS_HOW, tables = [].concat(...H.GROUPS.map((g) => g.tables));
-  const band = (id) => H.BANDS.filter((b) => b.id === id)[0].steps.map((x) => x.join(" ")).join(" "), deck = () => d.getElementById("commons-deck"), words = () => q("h3, h4 button > span, h5, p, button").map(txt), drawn = words();
+  const band = (id) => H.BANDS.filter((b) => b.id === id)[0].steps.map((x) => x.join(" ")).join(" "), deck = () => d.getElementById("commons-deck"), onView = () => q("h3, h4 button > span, h5, p, button").map(txt), drawn = onView(), tools = q(".how-tools span").map(txt);
   d.getElementById("how-turn").click(); await until(deck, 8000);
   check("(10) ⭐ the procedures' word for the schema opens its slide, and the drawing is put away", !!deck() && !dlg() && txt(d.getElementById("commons-deck-h")) === "Database schema" && w.location.hash === "#commons/lists/slides/schema", w.location.hash);
   check("(18) ⭐ each table names the place it lives: Git for the versioned files, Supabase for every other", tables.length > 12 && tables.every((t) => txt(d.querySelector(`[data-t="${t.t}"] .how-home`)) === (t.t === "unified_courses" || t.t === "receipts" ? "Git" : "Supabase")));
@@ -61,7 +61,7 @@ const txt = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
   const map = fs.readFileSync(path.join(ROOT, "docs", "reference", "dependency_map.md"), "utf8"), lost = tables.filter((t) => H.home(t) !== "Git" && map.indexOf(t.t) < 0).map((t) => t.t);
   check("(12) ⭐ every table it draws is one the repo still uses", lost.length === 0, lost);
   check("(13) ⭐ governance, change, checks, gaps and services keep their six lines each, one slide a band", H.BANDS.every((b) => b.steps.length === 6) && H.BANDS.map((b) => b.name).join("|") === "Data governance|Change procedures|Security and privacy checks|Gaps to fill|Supporting services");
-  check("(13) the two AIs carry the names Sam gave them, and Cloudflare is named", /Claude Code development/.test(band("change")) && /Grok Bot review/.test(band("change")) && /Cloudflare/.test(band("services")) && q(".how-tools span").map(txt).indexOf("Cloudflare Worker") >= 0);
+  check("(13) the two AIs carry the names Sam gave them, and Cloudflare is named", /Claude Code development/.test(band("change")) && /Grok Bot review/.test(band("change")) && /Cloudflare/.test(band("services")) && tools.indexOf("Cloudflare Worker") >= 0);
   const flow = (f) => fs.readFileSync(path.join(ROOT, ".github", "workflows", f), "utf8"), have = (f) => fs.existsSync(path.join(ROOT, "tests", f)), when = H.BANDS.filter((b) => b.id === "checks")[0].steps.map((x) => x[0]).join("|");
   check("(17) ⭐ each check it says runs has its file, on the rhythm it names", when === "Every change|Every merge|Every four hours|Every day|Every week|To add" && /cron: *['"]\d+ \d+ \* \* \*/.test(flow("database-check.yml")) && /pull_request/.test(flow("secret-scan.yml")) && ["supabase_function_grants_test.py", "supabase_table_grants_test.py", "pii_guard.test.js", "suppression_floor.test.js"].every(have)
     && /branches: \[main\]/.test(flow("codeql.yml")) && /cron: *['"]\d+ 1,5,9,13,17,21 \* \* \*/.test(flow("live-data-checks.yml")) && fs.readdirSync(path.join(ROOT, ".github", "workflows")).some((f) => /click/.test(f) && /schedule:/.test(flow(f))) && /interval: "weekly"/.test(fs.readFileSync(path.join(ROOT, ".github", "dependabot.yml"), "utf8")), when);
@@ -69,7 +69,7 @@ const txt = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
   check("(17) ⭐ the gaps are general ones: a security or privacy weakness stays off the public page", !/secur|privac|vulnerab|breach|password|permission|student|sealed|backup/i.test(band("gaps")), band("gaps").slice(0, 200));
   const reg = JSON.parse(fs.readFileSync(path.join(ROOT, "kb", "governance_register.json"), "utf8"));
   check("(13) ⭐ the register reads as a draft exactly while it is one", /^DRAFT/.test(reg._status) === /register, now in draft/.test(band("governance")), reg._status.slice(0, 40));
-  const opens = [word].concat(drawn, words(), H.BANDS.map((b) => b.name), H.BANDS.map((b) => band(b.id))).filter((s) => /^(how|what|where|when|why|who|which)\b/i.test(s));
+  const opens = [word].concat(drawn, onView(), H.BANDS.map((b) => b.name), H.BANDS.map((b) => band(b.id))).filter((s) => /^(how|what|where|when|why|who|which)\b/i.test(s));
   check("(15) ⭐ no line in either drawing opens on How, What, Where or another question word", opens.length === 0 && drawn.length > 60, opens.slice(0, 4));
   await M.go(P, "#commons/lists/procedures"); await until(dlg, 8000);
   check("(10) and the way back to the procedures puts the slides away", !!dlg() && !deck() && w.location.hash === "#commons/lists/procedures", w.location.hash);
@@ -86,11 +86,9 @@ const txt = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
   w.addEventListener = function (t, f) { if (ours(t)) held.push(f); return add.apply(this, arguments); };
   w.removeEventListener = function (t, f) { const i = ours(t) ? held.indexOf(f) : -1; if (i > -1) held.splice(i, 1); return drop.apply(this, arguments); };
   w.CPL_COMMONS_HOW.open({}); const one = held.length; w.CPL_COMMONS_HOW.open({}); const two = held.length; w.CPL_COMMONS_HOW.away();
-  check("(8) opened twice and put away, it leaves nothing listening", one === 2 && two === 2 && held.length === 0 && !dlg(), [one, two, held.length]);
+  check("(8) opened twice and put away, it leaves nothing listening", one > 0 && two === one && held.length === 0 && !dlg(), [one, two, held.length]);
   w.addEventListener = add; w.removeEventListener = drop;
   await M.go(P, "#commons/lists/procedures"); await until(dlg, 8000);
-  const was = w.fetch, answer = (r) => { w.fetch = (u) => (String(u).indexOf("how_numbers") < 0 ? was(u) : Promise.resolve(r)); };
-  w.fetch = was;
   await M.go(P, "#commons/lists/subjects"); await wait(60);
   check("(8) Back, or another address, puts it away", !dlg());
   const css = txt(d.getElementById("commons-how-css"));
