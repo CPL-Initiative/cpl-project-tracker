@@ -1,0 +1,372 @@
+course_id,kind,discipline
+AGEH M1074,single,Ornamental Horticulture
+AGAS M1011,bulk,Agriculture
+AGAS M1054,bulk,Agriculture
+AGAS M1005,bulk,Agriculture
+AGMA M1035,single,Forestry/Natural Resources
+AGPS M1023,bulk,Agriculture
+AGPS M1022,bulk,Agriculture
+AGPS M1028,bulk,Agriculture
+AGRI M1002,single,Forestry/Natural Resources
+AGAS M1010,bulk,Agriculture
+AGAS M1018,bulk,Agriculture
+AGEH M1003,single,Ornamental Horticulture
+AGMA M1002,bulk,Agriculture
+AGRI M1023,single,Ornamental Horticulture
+AGAS M1001,bulk,Agriculture
+AGAS M1034,bulk,Agriculture
+AGAS M1049,bulk,Agriculture
+AGAS M1050,bulk,Agriculture
+AGAS M1056,bulk,Agriculture
+AGAS M1057,bulk,Agriculture
+AGAS M1060,bulk,Agriculture
+AGAS M1092,bulk,Agriculture
+AGAS M1122,bulk,Agriculture
+AGAS M1125,bulk,Agriculture
+AGAS M1006,bulk,Agriculture
+AGAS M1008,bulk,Agriculture
+AGAS M1009,bulk,Agriculture
+AGAS M1017,bulk,Agriculture
+AGAS M1039,bulk,Agriculture
+AGAS M1111,bulk,Agriculture
+AGPS M1008,bulk,Agriculture
+AGRI M1034,single,Forestry/Natural Resources
+AGAS M1132,bulk,Agriculture
+AGPS M1070,bulk,Agriculture
+AGAS M1118,bulk,Agriculture
+AGAS M1129,bulk,Agriculture
+AGRI M1071,bulk,Agriculture
+AGRI M9003,bulk,Agriculture
+AGAS M1004,bulk,Agriculture
+AGAS M1012,bulk,Agriculture
+AGAS M1013,bulk,Agriculture
+AGAS M1014,bulk,Agriculture
+AGAS M1021,bulk,Agriculture
+AGRI M1031,bulk,Agriculture
+AGPS M1063,bulk,Agriculture
+AGRI M1058,bulk,Agriculture
+AGAS M1002,bulk,Agriculture
+AGAS M1052,bulk,Agriculture
+AGAS M1139,bulk,Agriculture
+AGRI M1025,bulk,Agriculture
+AGAB M1001,bulk,Agriculture
+AGAS M1065,bulk,Agriculture
+AGAS M1089,bulk,Agriculture
+AGAS M1090,bulk,Agriculture
+AGPS M1115,bulk,Agriculture
+AGAB M1002,bulk,Agriculture
+AGAS M1036,bulk,Agriculture
+AGEH M1002,single,Ornamental Horticulture
+AGEH M1004,single,Ornamental Horticulture
+AGMA M1061,bulk,Agriculture
+AGMA M9001,bulk,Agriculture
+AGMA M9005,bulk,Agriculture
+AGPS M1032,bulk,Agriculture
+AGPS M1142,bulk,Agriculture
+AGRI M1003,bulk,Agriculture
+AGRI M1005,single,Forestry/Natural Resources
+AGRI M1024,bulk,Agriculture
+AGRI M1026,bulk,Agriculture
+AGRI M1032,bulk,Agriculture
+AGRI M1068,bulk,Agriculture
+AGRI M9009,bulk,Agriculture
+AGPS M1031,bulk,Agriculture
+PHSC M1054,bulk,Physical Sciences
+PHSC M1049,bulk,Physical Sciences
+PHSC M1050,bulk,Physical Sciences
+PHSC M1048,bulk,Physical Sciences
+PHSC M1052,bulk,Physical Sciences
+PHSC M1047,single,Art
+PHSC M1053,bulk,Physical Sciences
+NRSR M1289,single,Psychiatric Technician
+NRSR M1225,bulk,Nursing
+NRSR M1028,bulk,Nursing
+NRSR M9001,single,Licensed Vocational Nursing
+NRSR M1201,bulk,Nursing
+NRSR M1206,bulk,Nursing
+NRSR M1211,bulk,Nursing
+NRSR M1241,bulk,Nursing
+NRSR M1026,bulk,Nursing
+NRSR M1171,bulk,Nursing
+NRSR M1034,bulk,Nursing
+NRSR M1003,bulk,Nursing
+NRSR M1007,bulk,Nursing
+SLNA M1099,bulk,"Sign Language, American"
+SLNA M1100,bulk,"Sign Language, American"
+SLNA M1012,bulk,"Sign Language, American"
+SLNA M1065,bulk,"Sign Language, American"
+SLNA M1080,bulk,"Sign Language, American"
+BUSI M1283,full,Business
+BUSI M1418,full,Business
+BUSI M1434,single,Accounting
+BUSI M1396,full,Business
+BUSI M1390,single,Office Technologies
+BUSI M1212,bulk,Business
+BUSI M9028,bulk,Business
+BUSI M1365,single,Counseling
+BUSI M9091,bulk,Business
+BUSI M1243,bulk,Business
+BUSI M1304,bulk,Business
+BUSI M9001,bulk,Business
+BUSI M9008,bulk,Business
+BUSI M9020,bulk,Business
+BUSI M9022,bulk,Business
+BUSI M9025,bulk,Business
+BUSI M9037,bulk,Business
+BUSI M9046,bulk,Business
+BUSI M9049,bulk,Business
+BUSI M9051,bulk,Business
+BUSI M9052,bulk,Business
+BUSI M9053,bulk,Business
+BUSI M9066,bulk,Business
+BUSI M9072,bulk,Business
+BUSI M9074,bulk,Business
+BUSI M9092,bulk,Business
+BUSI M9094,bulk,Business
+BUSI M9095,bulk,Business
+BUSI M9099,bulk,Business
+BUSI M9100,bulk,Business
+BUSI M9105,bulk,Business
+BUSI M9106,bulk,Business
+BUSI M9107,bulk,Business
+BUSI M9108,bulk,Business
+BUSI M9109,bulk,Business
+BUSI M9110,bulk,Business
+BUSI M9111,bulk,Business
+BUSI M9113,bulk,Business
+BUSI M9136,bulk,Business
+BUSI M9138,single,Furniture Making
+BUSI M9145,bulk,Business
+BUSI M9152,bulk,Business
+BUSI M9156,bulk,Business
+BUSI M9160,bulk,Business
+BUSI M1222,bulk,Business
+BUSI M1324,bulk,Business
+BUSI M1423,single,Office Technologies
+BUSI M1517,bulk,Business
+BUSI M1261,bulk,Business
+BUSI M1295,single,Office Technologies
+BUSI M1269,single,Office Technologies
+BUSI M1273,bulk,Business
+BUSI M1339,bulk,Business
+BUSI M1424,single,Office Technologies
+BUSI M1463,bulk,Business
+BUSI M9166,bulk,Business
+BUSI M1093,single,Office Technologies
+BUSI M1184,bulk,Business
+BUSI M1335,single,Office Technologies
+BUSI M1338,bulk,Business
+BUSI M1341,single,Office Technologies
+BUSI M1381,bulk,Business
+BUSI M1407,bulk,Business
+BUSI M9102,bulk,Business
+BUSI M9135,bulk,Business
+BUSI M1009,single,Accounting
+BUSI M1439,single,Accounting
+BUSI M9124,bulk,Business
+BUSI M1076,single,Accounting
+BUSI M1156,bulk,Business
+BUSI M1351,bulk,Business
+BUSI M9120,bulk,Business
+BUSI M1096,bulk,Business
+BUSI M1291,bulk,Business
+BUSI M1453,single,Accounting
+BUSI M1455,single,Accounting
+BUSI M1502,bulk,Business
+BUSI M1511,bulk,Business
+BUSI M1522,bulk,Business
+BUSI M9163,bulk,Business
+BUSI M1012,single,Accounting
+BUSI M1103,bulk,Business
+BUSI M1119,bulk,Business
+BUSI M1165,bulk,Business
+BUSI M1224,single,Office Technologies
+BUSI M1254,bulk,Business
+BUSI M1278,bulk,Business
+BUSI M1380,bulk,Business
+BUSI M1392,bulk,Business
+BUSI M1410,bulk,Business
+BUSI M1097,single,Office Technologies
+BUSI M1106,bulk,Business
+BUSI M1151,bulk,Business
+BUSI M1188,bulk,Business
+BUSI M1193,bulk,Business
+BUSI M1198,bulk,Business
+BUSI M1336,single,Office Technologies
+BUSI M9024,bulk,Business
+BUSI M1312,bulk,Business
+BUSI M1507,bulk,Business
+BUSI M1515,bulk,Business
+BUSI M9164,bulk,Business
+BUSI M9165,single,Accounting
+BUSI M9176,single,Office Technologies
+BUSI M1117,bulk,Business
+BUSI M1179,bulk,Business
+BUSI M1214,bulk,Business
+BUSI M9011,single,Accounting
+BUSI M9017,single,Accounting
+BUSI M9034,bulk,Business
+BUSI M9035,bulk,Business
+BUSI M9073,bulk,Business
+BUSI M9075,bulk,Business
+BUSI M9081,bulk,Business
+BUSI M9084,bulk,Business
+BUSI M9085,bulk,Business
+BUSI M9086,bulk,Business
+BUSI M9143,bulk,Business
+BUSI M9146,bulk,Business
+BUSI M1090,single,Office Technologies
+BUSI M1035,single,Accounting
+BUSI M1095,bulk,Business
+BUSI M1182,bulk,Business
+BUSI M1241,bulk,Business
+BUSI M1250,bulk,Business
+BUSI M1364,bulk,Business
+BUSI M1400,bulk,Business
+BUSI M9050,bulk,Business
+BUSI M9076,bulk,Business
+BUSI M1054,single,Accounting
+BUSI M1122,bulk,Business
+BUSI M1124,bulk,Business
+BUSI M1172,bulk,Business
+BUSI M1200,bulk,Business
+BUSI M1317,bulk,Business
+BUSI M1436,bulk,Business
+BUSI M1442,bulk,Business
+BUSI M9014,bulk,Business
+BUSI M9048,bulk,Business
+BUSI M9062,bulk,Business
+BUSI M9064,bulk,Business
+BUSI M9065,bulk,Business
+BUSI M9077,bulk,Business
+BUSI M9123,bulk,Business
+BUSI M9157,bulk,Business
+BUSI M1100,bulk,Business
+BUSI M1160,bulk,Business
+BUSI M1187,bulk,Business
+BUSI M1202,bulk,Business
+BUSI M1252,bulk,Business
+BUSI M1315,bulk,Business
+BUSI M1325,bulk,Business
+BUSI M1441,bulk,Business
+BUSI M1468,bulk,Business
+BUSI M9117,bulk,Business
+BUSI M9118,bulk,Business
+BUSI M9167,bulk,Business
+BUSI M9168,bulk,Business
+BUSI M9172,bulk,Business
+BUSI M1355,bulk,Business
+BUSI M9047,bulk,Business
+BUSI M1092,single,Political Science
+BUSI M1127,bulk,Business
+BUSI M1137,single,Office Technologies
+BUSI M1240,bulk,Business
+BUSI M1438,bulk,Business
+DENT M1110,single,Office Technologies
+DENT M1125,single,Nursing
+DENT M1045,bulk,Dental Technology
+DENT M1047,bulk,Dental Technology
+DENT M1109,bulk,Dental Technology
+DENT M1115,single,Nursing
+DENT M1119,bulk,Dental Technology
+DENT M1121,bulk,Dental Technology
+DENT M1128,bulk,Dental Technology
+DENT M1048,bulk,Dental Technology
+DENT M1116,bulk,Dental Technology
+DENT M1117,bulk,Dental Technology
+DENT M1134,bulk,Dental Technology
+DENT M1051,bulk,Dental Technology
+DENT M1099,bulk,Dental Technology
+DENT M1007,bulk,Dental Technology
+RSPT M1050,bulk,Respiratory Technologies
+RSPT M1057,bulk,Respiratory Technologies
+RSPT M1051,bulk,Respiratory Technologies
+RSPT M1065,bulk,Respiratory Technologies
+EDUC M1050,bulk,Education
+EDUC M1031,bulk,Education
+EDUC M1065,bulk,Education
+EDUC M1003,bulk,Education
+EDUC M1005,bulk,Education
+EDUC M1023,bulk,Education
+EDUC M1041,bulk,Education
+EDUC M9011,bulk,Education
+EDUC M1624,bulk,Education
+EDUC M9053,bulk,Education
+EDUC M1021,bulk,Education
+EDUC M1055,bulk,Education
+EDUC M1066,bulk,Education
+EDUC M9041,bulk,Education
+EDUC M9044,bulk,Education
+EDUC M1017,bulk,Education
+EDUC M1029,bulk,Education
+EDUC M1070,bulk,Education
+EDUC M1032,bulk,Education
+EDUC M9032,bulk,Education
+EDUC M9038,single,Recreation Administration
+EDUC M9039,bulk,Education
+EDUC M9042,bulk,Education
+EDUC M9045,bulk,Education
+EDUC M9046,single,Recreation Administration
+EDUC M9047,single,Recreation Administration
+EDUC M9048,bulk,Education
+EDUC M9050,bulk,Education
+EDUC M9051,bulk,Education
+EDUC M9052,single,Recreation Administration
+EDUC M9054,single,Recreation Administration
+EDUC M9029,bulk,Education
+EDUC M1038,bulk,Education
+JOUR M1022,bulk,Journalism
+JOUR M1354,bulk,Journalism
+JOUR M1042,bulk,Journalism
+PUBS M1017,bulk,Public Safety
+PUBS M1019,bulk,Public Safety
+PUBS M1020,bulk,Public Safety
+PUBS M1022,bulk,Public Safety
+PUBS M1023,bulk,Public Safety
+PUBS M1026,bulk,Public Safety
+PUBS M1029,bulk,Public Safety
+PUBS M1032,bulk,Public Safety
+PUBS M1035,bulk,Public Safety
+PUBS M1036,bulk,Public Safety
+PUBS M1030,single,Construction Management
+PUBS M1031,bulk,Public Safety
+PUBS M1024,bulk,Public Safety
+PUBS M1025,bulk,Public Safety
+PUBS M1028,bulk,Public Safety
+PUBS M1033,bulk,Public Safety
+FDNT M1028,single,Culinary Arts/Food Technology
+FDNT M1067,bulk,Nutritional Science/Dietetics
+FDNT M9029,single,Culinary Arts/Food Technology
+FDNT M9030,single,Culinary Arts/Food Technology
+FDNT M9031,single,Culinary Arts/Food Technology
+FDNT M9032,single,Culinary Arts/Food Technology
+FDNT M1047,bulk,Nutritional Science/Dietetics
+FDNT M1051,single,Culinary Arts/Food Technology
+FDNT M1227,bulk,Nutritional Science/Dietetics
+FDNT M1029,bulk,Nutritional Science/Dietetics
+FDNT M1038,bulk,Nutritional Science/Dietetics
+FDNT M1057,bulk,Nutritional Science/Dietetics
+FDNT M1044,bulk,Nutritional Science/Dietetics
+FDNT M1041,bulk,Nutritional Science/Dietetics
+FDNT M1026,single,Culinary Arts/Food Technology
+FDNT M1031,bulk,Nutritional Science/Dietetics
+FDNT M1035,bulk,Nutritional Science/Dietetics
+FDNT M1063,bulk,Nutritional Science/Dietetics
+FDNT M1049,bulk,Nutritional Science/Dietetics
+FDNT M1021,bulk,Nutritional Science/Dietetics
+FDNT M1048,bulk,Nutritional Science/Dietetics
+FDNT M1058,single,Culinary Arts/Food Technology
+FDNT M9036,single,Culinary Arts/Food Technology
+FDNT M1023,bulk,Nutritional Science/Dietetics
+FDNT M1037,bulk,Nutritional Science/Dietetics
+FDNT M1056,bulk,Nutritional Science/Dietetics
+FDNT M1020,bulk,Nutritional Science/Dietetics
+FDNT M1043,bulk,Nutritional Science/Dietetics
+FDNT M1045,bulk,Nutritional Science/Dietetics
+FDNT M1065,bulk,Nutritional Science/Dietetics
+FDNT M9035,single,Culinary Arts/Food Technology
+FDNT M9037,single,Culinary Arts/Food Technology
+FDNT M9039,single,Culinary Arts/Food Technology
+FDNT M9040,single,Culinary Arts/Food Technology
+FDNT M9041,single,Culinary Arts/Food Technology
+FDNT M1062,bulk,Nutritional Science/Dietetics
