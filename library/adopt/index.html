@@ -84,11 +84,14 @@ body { margin: 0; color: var(--ink); background: var(--page); background-image: 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 700; color: var(--heading); text-wrap: balance; }
 p { margin: 0; max-width: var(--cpl-measure, none); }
-a { color: var(--link); text-underline-offset: 3px; }
+/* A clickable word is blue, with no line at rest; the line returns under the pointer and at keyboard focus (Sam, 2026-12-27: "take off the underlines on
+   the links and just rely on the blue to indicate clickable"). The chosen view, sort and theme and an open Links menu keep theirs: there it marks a state. */
+a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
+:is(a, .word, .fold-h, .cred h3 button, .mx tbody th button, .sk-more button, button.sk-open):is(:hover, :focus-visible) { text-decoration: underline; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* 25px, one past the 24px floor (S641): exactly 24 reads 23.9 at a 90% or 133% browser zoom. */
-.word { background: none; border: 0; padding: 0 2px; min-height: 25px; min-width: 25px; font: inherit; font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.word[aria-pressed="true"] { color: var(--heading); text-decoration-thickness: 2px; }
+.word { background: none; border: 0; padding: 0 2px; min-height: 25px; min-width: 25px; font: inherit; font-weight: 700; color: var(--link); text-decoration: none; text-underline-offset: 3px; cursor: pointer; }
+.word[aria-pressed="true"] { color: var(--heading); text-decoration: underline; text-decoration-thickness: 2px; }
 .wrap { padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
 body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); }
 
@@ -173,7 +176,7 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
 .cred { min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .cred h3 { font-family: var(--sans); font-size: 1rem; line-height: 1.3; }
-.cred h3 button { display: inline-block; min-height: 24px; background: none; border: 0; padding: 0; text-align: left; color: var(--link); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cred h3 button { display: inline-block; min-height: 24px; background: none; border: 0; padding: 0; text-align: left; color: var(--link); font: inherit; font-weight: 700; text-decoration: none; text-underline-offset: 3px; cursor: pointer; }
 .cred .meta { color: var(--muted); font-size: .86rem; }
 .cred .says { font-size: .92rem; }
 .cred .pills, .panel .pills { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -199,8 +202,7 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .fold-intro { margin-top: 6px; font-size: .9rem; color: var(--hero-link); }
 .hero.intro-closed { grid-template-columns: minmax(0, 1fr); }
 .hero.intro-closed .hero-content { padding-right: var(--gutter-r); }
-.fold-h { display: inline-flex; align-items: baseline; gap: 8px; min-height: 24px; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; cursor: pointer; }
-.fold-h:hover { text-decoration-color: currentColor; }
+.fold-h { display: inline-flex; align-items: baseline; gap: 8px; min-height: 24px; background: none; border: 0; padding: 0; font: inherit; color: var(--link); text-align: left; text-decoration: none; text-underline-offset: 4px; cursor: pointer; }
 .fold-h::after { content: attr(data-word); font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--link); }
 .sel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .sel-row .chips-sel { margin-top: 8px; }
@@ -233,7 +235,7 @@ dl.rep dd { margin: 0; color: var(--heading); font-weight: 700; }
 table.dom { min-width: 820px; }
 table.dom td, table.dom th { vertical-align: top; }
 .chips .lbl { color: var(--muted); }
-.chip { display: inline-flex; align-items: center; min-height: 24px; padding: 1px 9px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.chip { display: inline-flex; align-items: center; min-height: 24px; padding: 1px 9px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--link); font-weight: 600; text-decoration: none; text-underline-offset: 2px; }
 .chips .more { color: var(--muted); }
 .list-more { margin-top: 16px; }
 .empty { color: var(--muted); padding: 18px 0; }
@@ -256,8 +258,7 @@ table.dom td, table.dom th { vertical-align: top; }
 .tbl tbody tr.band th .cnt { font-family: var(--sans); font-size: .82rem; color: var(--muted); margin-left: 8px; font-weight: 600; }
 .tbl td button.word { padding: 0; font-weight: 600; text-align: left; }
 .tbl td .sub { display: block; color: var(--muted); font-size: .82rem; }
-.tbl td button.dd { color: var(--ink); text-decoration-color: var(--line-strong); font-weight: 400; }
-.tbl td button.dd:hover { color: var(--link); }
+.tbl td button.dd { font-weight: 400; }
 /* The List, one line a credential (Sam, 2026-11-06): a cell too long ends in an ellipsis, its title holds the rest; the
    box is a screen tall and draws the next batch as the reader nears its end. */
 #ad-tbl-wrap { max-height: max(420px, 72vh); }
@@ -283,7 +284,7 @@ table.dom td, table.dom th { vertical-align: top; }
 .mx thead th.ch button:hover { background: var(--row-alt); }
 .mx thead th.corner { left: 0; z-index: 4; text-align: left; padding: 8px; color: var(--heading); }
 .mx tbody th { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left; font-weight: 600; padding: 0 8px; color: var(--ink); }
-.mx tbody th button { min-height: 24px; background: none; border: 0; padding: 0; text-align: left; font: inherit; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.25; }
+.mx tbody th button { min-height: 24px; background: none; border: 0; padding: 0; text-align: left; font: inherit; font-weight: 600; color: var(--link); text-decoration: none; text-underline-offset: 2px; cursor: pointer; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.25; }
 .mx tbody tr { height: 44px; }
 .mx tbody tr.grp-row th, .mx tbody tr.grp-row td { background: var(--grp-bg); border-right: 0; }
 .mx tbody tr.grp-row th { font-family: var(--serif); font-size: .98rem; color: var(--heading); border-left: 4px solid var(--gold); }
@@ -311,6 +312,8 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 .panel .kicker { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
 .panel h2 { font-size: 1.45rem; margin-top: 4px; }
 .panel .meta { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+/* A link inside a sentence or beside plain words is a little bolder than they are, drawn a hair closer so it takes the room it took. */
+.panel :is(p, li) > a:not(.chip) { font-weight: 600; letter-spacing: -.01em; }
 .panel .pills { margin-top: 8px; }
 .panel h3 { font-family: var(--sans); font-size: .95rem; margin-top: 20px; color: var(--heading); }
 .panel .focus { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: var(--pill-bg); }
@@ -381,7 +384,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 .panel ul.sk-list li { margin: 3px 0; }
 .panel .sk-w { color: var(--muted); }
 .panel .sk-more { margin: 8px 0 0; }
-.panel .sk-more button, .panel .sk-src button.sk-open { font: inherit; font-weight: 600; color: var(--link); background: none; border: 0; padding: 2px 0; min-height: 24px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.panel .sk-more button, .panel .sk-src button.sk-open { font: inherit; font-weight: 600; color: var(--link); background: none; border: 0; padding: 2px 0; min-height: 24px; cursor: pointer; text-decoration: none; text-underline-offset: 3px; text-align: left; }
 .panel .sk-src { margin: 10px 0 0; }
 .panel .sk-note, .sk-bar .sk-note { display: block; color: var(--muted); font-size: .78rem; margin-top: 2px; }
 .sk-bar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; height: min(62vh, 640px); display: none; flex-direction: column; background: var(--surface); border-top: 2px solid #002F6D; box-shadow: 0 -10px 30px var(--shadow); }
@@ -389,7 +392,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 .sk-bar-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
 .sk-bar-title { font-weight: 700; color: var(--heading); }
 .sk-bar-url { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; color: var(--muted); font-size: .84rem; user-select: all; }
-.sk-bar-top button.word { font: inherit; font-weight: 600; color: var(--link); background: none; border: 0; padding: 4px 2px; min-height: 28px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.sk-bar-top button.word { font: inherit; font-weight: 600; color: var(--link); background: none; border: 0; padding: 4px 2px; min-height: 28px; cursor: pointer; text-decoration: none; text-underline-offset: 3px; }
 .sk-bar-top a { color: var(--link); }
 .sk-copied { color: var(--heading); font-size: .84rem; }
 .sk-bar-frame { flex: 1 1 auto; width: 100%; border: 0; background: #FFFFFF; }
@@ -429,7 +432,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 /* Links (Sam, 2026-10-26): one word opens the list, each link with a line in gray saying what it
    is, "so new-to-CPL users will not be immediately lost in our acronyms". --muted on --surface:
    5.75:1 light, 7.73:1 dark. */
-.cplh-links .word[aria-expanded="true"] { color: var(--heading); text-decoration-thickness: 2px; }
+.cplh-links .word[aria-expanded="true"] { color: var(--heading); text-decoration: underline; text-decoration-thickness: 2px; }
 .cplh-panel { position: absolute; top: 100%; right: var(--gutter-r); width: min(38rem, calc(100% - var(--gutter-l) - var(--gutter-r))); margin-top: 1px; padding: 6px 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 30px var(--shadow); }
 .cplh-panel[hidden] { display: none; }
 .cplh-nav { margin: 0; padding: 0; list-style: none; }
@@ -439,8 +442,9 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 .cplh-desc { color: var(--muted); font-size: .9rem; }
 .cplh-theme { display: flex; gap: .9rem; align-items: center; }
 .cplh-theme span { color: var(--muted); }
-.cplh-theme button { background: none; border: 0; padding: 0 2px; min-height: 25px; min-width: 25px; font: inherit; font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.cplh-theme button[aria-pressed="true"] { color: var(--heading); text-decoration-thickness: 2px; }
+.cplh-theme button { background: none; border: 0; padding: 0 2px; min-height: 25px; min-width: 25px; font: inherit; font-weight: 700; color: var(--link); text-decoration: none; text-underline-offset: 3px; cursor: pointer; }
+.cplh-theme button:is(:hover, :focus-visible) { text-decoration: underline; }
+.cplh-theme button[aria-pressed="true"] { color: var(--heading); text-decoration: underline; text-decoration-thickness: 2px; }
 @media (max-width: 560px) { .cplh-logo img { height: 40px; } .cplh-nav li { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <header class="cplh" role="banner">
@@ -639,7 +643,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 <script src="./adopt.js"></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,inherit);text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 27, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261227-173839Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 27, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261227-184221Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>
