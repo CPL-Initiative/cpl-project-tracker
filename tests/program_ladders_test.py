@@ -10,7 +10,8 @@ committed file the build would rewrite.
 
 And, since 2026-12-27: "Every course carries in" where the degree lists every course and takes only some (Rio Hondo
 38641 in 03239); a shortfall the record cannot prove (the same certificate in 32591, whose second choice takes "Any
-course not used above"); a pathway joined by a common word, or by CIP 99.9999, which the state's export labels
+course not used above"); room read into a list that is whole, because its courses print no units (Monterey 03653) or
+are taken again (Canyons 41576); a pathway joined by a common word, or by CIP 99.9999, which the state's export labels
 Unknown; a program listed twice in search.json.
 
 Run from repo root: python3 tests/program_ladders_test.py
@@ -175,6 +176,27 @@ check("M is what the certificate asks for, not what it lists", count(
     [lst("Core", "all", FOUR)]) == (3, 3))
 check("a printed total a whole course above the lists is room in any of them", count(CERT, [
     lst("3 units of history", "choose_units", FOUR[:2], 3), lst("3 units of law", "choose_units", FOUR[2:], 3)], total=12) == (4, 4))
+ELECTIVES = [lst("3 units of history", "choose_units", FOUR[:2], 3), lst("3 units of law", "choose_units", FOUR[2:], 3)]
+check("unless a note calls those units general education",
+      count(CERT, ELECTIVES, total=12, notes=["The total includes at least 6 units in general education."]) == (2, 4)
+      and count(CERT, ELECTIVES, total=12, notes=["The total includes 2 units in general education."]) == (4, 4))
+
+
+def cut(name="Core", units=3, total=9, notes=(), prints=6):
+    """The count in a degree whose core prints 6 units and names one course, beside a list that takes 3 units."""
+    return count(CERT, [lst(name, "all", ["AJ 110"], stated=(prints, prints), units=units),
+                        lst("3 units from", "choose_units", FOUR, 3)], total=total, notes=notes)
+
+
+check("a required list that prints a whole course more than it names is room for one, where the total needs it",
+      cut() == (2, 4) and cut(total=None) == (2, 4) and cut(total=6) == (1, 4))
+check("a list that prints under a course more is not cut short: a course's units changed", cut(prints=5, total=8) == (1, 4))
+check("nor is one whose course prints no units: the list's units are its course's", cut(units=None) == (1, 4))
+check("nor is one that reaches its units by taking its course again, in the heading or in a note",
+      cut("Core, each course may be taken 2 times") == (1, 4) and cut(notes=["AJ 110 must be taken twice."]) == (1, 4)
+      and cut(notes=["Courses in the Core list must be repeated once."]) == (1, 4))
+check("a note about another course, or about a row printed twice, does not close it",
+      cut(notes=["AJ 111 must be taken twice."]) == (2, 4) and cut(notes=["AJ 110 is printed twice."]) == (2, 4))
 check("a \"choose 1\" list whose printed units one course cannot carry is read by its units", count(CERT, [
     lst("Select at least 9 elective units", "choose_courses", FOUR + OTHERS, 1, (9, 9))]) == (3, 4))
 check("a degree's list that names a course twice for two needs is matched, never counted twice", count(CERT, [
@@ -192,6 +214,20 @@ check("a certificate that prints 18 units and lists 12 proves no count",
       N.proven(whole, whole, 2, 4) and not N.proven(torn, whole, 2, 4) and not N.proven(torn, whole, 4, 4))
 check("a degree that prints 18 units and lists 12 proves no course left out, and still proves that every course counts",
       not N.proven(whole, torn, 2, 4) and N.proven(whole, torn, 4, 4))
+lost_row = N.plan({"blocks": [lst("Required", "all", FOUR, stated=(15, 15))], "program": {"total_units": {"min": 15, "max": 15}}}, B.code_key)
+check("nor does a record whose own list is cut short, on either side",
+      not N.proven(lost_row, whole, 4, 4) and not N.proven(whole, lost_row, 3, 4) and N.proven(whole, lost_row, 4, 4))
+# Option 1 prints 9 units and names one course of 3; Option 2 names all three.
+OPTIONS = [lst("Core", "all", FOUR[:1]), lst("Option 1", "all", FOUR[1:2], stated=(9, 9), group="Options"),
+           lst("Option 2", "all", FOUR[1:], stated=(9, 9), group="Options")]
+check("a certificate's option that is cut short is not read while another is whole, and the count is proven",
+      count(OPTIONS, [lst("Choose two", "choose_courses", FOUR, 2)]) == (2, 4)
+      and N.proven(N.plan({"blocks": OPTIONS}, B.code_key), whole, 2, 4))
+check("where every option is cut short, the count reads them and proves nothing",
+      count(OPTIONS[:2], [lst("Choose two", "choose_courses", FOUR, 2)]) == (2, 2)
+      and not N.proven(N.plan({"blocks": OPTIONS[:2]}, B.code_key), whole, 2, 2))
+check("a degree with one option cut short proves no course left out",
+      not N.proven(whole, N.plan({"blocks": OPTIONS}, B.code_key), 3, 4))
 hours = N.plan({"blocks": [lst("Core", "all", ["AJN 1", "AJN 2", "AJN 3"])]}, B.code_key,
                versions={"AJN 1": {"AJ 101"}, "AJN 2": {"AJ 102"}})
 check("a noncredit course counts as its credit version", N.count(hours, N.plan({"blocks": CERT}, B.code_key)) == (2, 3))
@@ -307,6 +343,17 @@ check("live: the degree's side says the same", (pair("rio_hondo", "03239", "3864
 HINDI = pair("de_anza", "45187", "45128") or {}
 check("live: De Anza 45187 counts 1 of its 4 courses in the Mandarin degree, though it holds 13 of the 16 it names",
       [HINDI.get(k) for k in ("kind", "shared", "of", "counts", "asks")] == ["mostly", 13, 16, 1, 4])
+# Monterey's academy options print 24 and 25 units over courses with no units of their own; Foothill's support list
+# takes 18 units; Canyons' applied music is "each course may be taken 4 times"; 16 of MiraCosta's 52 units are general
+# education. None of these is room for another course.
+READ = {(s, a, b): (pair(s, a, b) or {}).get("counts") for s, a, b in (
+    ("monterey_peninsula", "39356", "03653"), ("foothill", "39983", "06027"), ("foothill", "41328", "06027"),
+    ("college_of_the_canyons", "42191", "41576"), ("miracosta", "16844", "07879"))}
+check("live: a list that is whole gives no room: Monterey 2 of 3, Foothill 4 of 6 twice, Canyons 3 of 9, MiraCosta 8 of 9",
+      list(READ.values()) == [2, 4, 4, 3, 8])
+# Ohlone's certificate has three specializations. Its film option prints 15 units and names two of its five courses.
+check("live: Ohlone 44383 counts 6 of its 9 courses in Virtual Production, by an option whose courses are all on file",
+      [(pair("ohlone", "44383", "44254") or {}).get(k) for k in ("counts", "asks")] == [6, 9])
 check("live: no card says most where half or fewer count and the records prove it", not [
     (s, a, e["control_number"]) for s, d in real.items() for a, v in d["programs"].items() for e in v["leads_to"]
     if e["kind"] == "mostly" and "asks" not in e and halved(s, a, e["control_number"])])
@@ -352,10 +399,11 @@ check("live: every certificate stop says which degree it leads into, and all but
           and 0 <= e.get("counts", 0) <= e.get("asks", 0) for w, e in certs)
       and sum(1 for _, e in certs if "asks" not in e) * 50 < len(certs))
 # Pierce's 20-unit certificate is the tail of a list whose first page is not in the record; the degree Sacramento City's
-# certificate leads into opens "partial; table begins before page 275".
+# certificate leads into opens "partial; table begins before page 275"; the degree Imperial Valley's electricians lead
+# into prints 32 units over the 28 its courses carry, and the lost row is likely ELTT 104.
 check("live: a stop states no N of M where a record prints units that none of its lists accounts for", all(
     [("into" in w[k], "asks" in w[k]) for w in pathways(s, k)] == [(True, False)]
-    for s, k in (("los_angeles_pierce", "10726"), ("sacramento_city", "23009"))))
+    for s, k in (("los_angeles_pierce", "10726"), ("sacramento_city", "23009"), ("imperial_valley", "21466"))))
 joined = collections.Counter((s, e["control_number"]) for s, _, e in stops if e["level"] != "bachelor")
 check("live: a program below the bachelor's stands in one pathway", max(joined.values()) == 1)
 search = B.search_doc(records, real)

@@ -11,9 +11,10 @@ course not used above", so all four count.
 
 N OF M. M is how many courses the certificate asks a student to take, which is fewer than it lists wherever it offers
 a choice. N is the most of those courses that fill what the degree's own lists ask for. Both come from the best way
-through the two programs: the options that lose the fewest courses, then the ones that ask for the fewest. The other
-courses may still count as electives toward the degree's units; the records do not say which, so nothing here claims
-they do or do not.
+through the two programs: the options that lose the fewest courses, then the ones that ask for the fewest. An option of
+the certificate that is cut short (below) is not read while another is whole: Ohlone 44383's film option names two of
+its five courses. The other courses may still count as electives toward the degree's units; the records do not say
+which, so nothing here claims they do or do not.
 
 A LIST'S ROOM. An all-required list takes each course it names, one course to a line ("A or B" is one line). A list
 that asks for a number of courses takes that number. A list that asks for units takes courses until its units are
@@ -23,16 +24,19 @@ NEVER A SHORTFALL THE RECORD CANNOT PROVE. Where the page leaves room no list ac
   leftover courses   "any course not used above", in a heading or in the reader's note, opens the earlier lists to
                      this one (Rio Hondo 32591).
   units in common    A printed program total a whole course above everything the lists ask for is units taken from any
-                     of them (Cuyamaca 18629: 3 units of Humanities, 3 of Fine Arts, 18 in all).
-  a list cut short   An all-required list that prints more units than its courses carry, in a program whose total
-                     needs them (Cuesta 30452's General Business Concentration).
-  units, not a count A list read as "choose 1" whose printed units one course cannot carry is read by its units,
-                     unless its heading prints the count (MiraCosta 15546, "Select at least 9 elective units").
-proven() says whether the two records carry the count at all. A record can print a whole course more than all its
-lists hold: a list is missing from it (Sacramento City 12285 opens "partial; table begins before page 275"), or the
-page asks for units the lists do not place (City of San Francisco 38267, "a minimum of 16 units" with no minimum on
-its electives). A certificate's M is not known from such a record, and such a degree does not show that a course its
-lists do not name is left out.
+                     of them (Cuyamaca 18629: 3 units of Humanities, 3 of Fine Arts, 18 in all), unless a note calls
+                     them general education (MiraCosta 07879).
+  a list cut short   An all-required list that prints a whole course more than the courses it names, in a program whose
+                     total needs it (Cuesta 30452's General Business Concentration). A list that reaches its units by
+                     taking a course again is whole (Canyons 41576, "each course may be taken 4 times"), and so, as far
+                     as anyone can tell, is one whose courses print no units (Monterey 03653's academy).
+  units, not a count A list read as "choose 1" whose printed units one course cannot carry (MiraCosta 15546, "Select at
+                     least 9 elective units") is read by its units, unless its heading prints the count.
+proven() says whether the two records carry the count at all. A record can leave a whole course of its units without a
+course: a list is missing from it (Sacramento City 12285 opens "partial; table begins before page 275"), a list is cut
+short (Imperial Valley 16809), or the page asks for units the lists do not place (City of San Francisco 38267, "a
+minimum of 16 units" with no minimum on its electives). A certificate's M is not known from such a record, and such a
+degree does not show that a course its lists do not name is left out.
 
 Standard library only. The build that calls it: kb/_build_program_ladders.py. Test: tests/program_ladders_test.py.
 """
@@ -64,6 +68,10 @@ COUNT_PRINTED = re.compile(
 SEVERAL_OPTIONS = re.compile(
     r"\b(?:choose|select|complete|take)\s+(two|three|four|[2-4])\b[^:.]{0,40}\b(?:options|specializations|groups|areas|"
     r"emphas[ei]s|pathways|pair(?:ing)?s|tracks|concentrations)\b", re.I)
+# "each course may be taken 4 times", "Take MUS-39 twice", "must be repeated"; never "EDUC 132 is printed twice".
+REPEATED = re.compile(r"\brepeat|\b(?:taken?|enroll(?:ed)?|completed?)\b[^.;]{0,60}?\b(?:times|twice)\b"
+                      r"|\b(?:per|each) semester\b", re.I)
+GENERAL = re.compile(r"\b(\d+(?:\.\d+)?)\s+(?:GE units|units (?:in|of) general education)\b", re.I)
 SEPARATOR = re.compile(r"\s*:\s*|\s+[-\u2013\u2014]+\s+|\s*;\s*|\s*\u2014\s*")
 CORE = re.compile(r"\s*(?:required|core)\b", re.I)
 PART = re.compile(
@@ -109,6 +117,7 @@ def plan(record, code_key, units=None, versions=None):
     """The record's lists as the count reads them. `versions` rewrites each code as a set of codes: a noncredit
     course as its credit versions, so a noncredit program is counted by the credit courses it leads to."""
     hours, units = in_hours(record), {} if in_hours(record) else (units or {})
+    notes = [str(n) for n in record.get("notes") or []]
     lists = []
     for b in record.get("blocks") or []:
         stated = b.get("stated") or {}
@@ -116,13 +125,16 @@ def plan(record, code_key, units=None, versions=None):
         name, rule = str(b.get("name") or ""), b.get("rule")
         least, most = _num(b.get("minimum")), _num(b.get("maximum"))
         size = ONE_COURSE if not hours else (least or lo or ONE_COURSE)
-        courses, span = [], []
+        courses, span, known, printed = [], [], True, []
         for c in b.get("courses") or []:
             alts = _choices(c)
             codes = [k for k in (code_key(a.get("code")) for a in alts) if k]
             filed = [units[k] for k in codes if units.get(k)]
-            both = [_num(a.get(f)) for a in alts for f in ("units", "units_max") if _num(a.get(f))] or filed or [size]
+            both = [_num(a.get(f)) for a in alts for f in ("units", "units_max") if _num(a.get(f))] or filed
+            known = known and bool(both)
+            both = both or [size]
             span.append((min(both), max(both)))
+            printed += [str(a.get("code")) for a in alts if a.get("code")]
             if codes:
                 own = [_num(a.get("units")) for a in alts if _num(a.get("units"))] or filed or [size]
                 if versions is not None:
@@ -131,17 +143,19 @@ def plan(record, code_key, units=None, versions=None):
         block = {"name": name, "rule": rule, "group": b.get("option_group"), "courses": courses, "span": span,
                  "lo": lo, "hi": hi}
         block["takes"] = _takes(block, least, most)
+        printed += [k for k in [name.split("(")[0].strip()] if len(k) > 3]                # a note may name the list
+        again = REPEATED.search(name) or any(REPEATED.search(n) and any(k in n for k in printed) for n in notes)
+        block["missing"] = _missing(block) if known and not again else 0.0
         lists.append(block)
     total = (record.get("program") or {}).get("total_units") or {}
     total = [_num(total.get(f)) for f in ("min", "max") if _num(total.get(f))]
-    return {"lists": lists, "total": (min(total), max(total)) if total else None,
-            "notes": [str(n) for n in record.get("notes") or []]}
+    return {"lists": lists, "total": (min(total), max(total)) if total else None, "notes": notes}
 
 
 def _read(p, what):
-    """The plan's ways, leftover lists or open units, read the first time a count asks."""
+    """The plan's ways, whole ways, leftover lists or open units, read the first time a count asks."""
     if what not in p:
-        p[what] = {"ways": _ways, "leftover": _leftover, "open": _open_units}[what](p)
+        p[what] = {"ways": _ways, "whole": _whole_ways, "leftover": _leftover, "open": _open_units}[what](p)
     return p[what]
 
 
@@ -237,32 +251,52 @@ def _carries(b, longest=False):
     return max(sum(units[:b["takes"][2]] if b["takes"] else units), b["hi"] or 0)
 
 
-def _held(p, longest=False):
-    """The most units the program's lists hold together, on any way through it."""
-    return max(sum(max(_carries(b, longest), b["hi"] or 0) for b in (p["lists"][i] for i in w)
-                   if b["rule"] != "recommended") for w in _read(p, "ways"))
+def _missing(b):
+    """The units an all-required list prints beyond the courses it names: a whole course or more, else 0."""
+    left = (b["lo"] or 0.0) - _carries(b)
+    if b["rule"] != "all" or not b["span"] or left < ONE_COURSE - 0.05:
+        return 0.0
+    return (b["hi"] or b["lo"]) - _carries(b)
+
+
+def _fills(b, longest=False):
+    """The units a list accounts for: what its courses carry, or what it prints."""
+    return 0.0 if b["rule"] == "recommended" else max(_carries(b, longest), b["hi"] or 0.0)
+
+
+def _beyond(p, total, longest=False):
+    """The units of a printed total beyond all the lists, on the fullest way through the program, less the units a
+    note calls general education."""
+    left = total - max(sum(_fills(p["lists"][i], longest) for i in w) for w in _read(p, "ways"))
+    return 0.0 if any(abs(float(g) - left) < 0.05 for n in p["notes"] for g in GENERAL.findall(n)) else left
+
+
+def _missing_on(p, way):
+    """The units missing from the lists of one way, where the program's total needs them."""
+    blocks = [p["lists"][i] for i in way]
+    missing = sum(b["missing"] for b in blocks)
+    needed = not p["total"] or sum(_fills(b) for b in blocks) - missing < p["total"][0] - 0.05
+    return missing if needed else 0.0
+
+
+def _whole_ways(p):
+    """The ways whose lists name courses for all the units they print."""
+    return [w for w in _read(p, "ways") if not _missing_on(p, w)]
 
 
 def _open_units(p):
     """For each way, the units the page prints that no list accounts for."""
-    lists, total, ways, common = p["lists"], p["total"], _read(p, "ways"), 0.0
-    if total:
-        # Under a whole course, the difference is a four-unit course in a three-unit list, not room.
-        if total[1] - _held(p) >= ONE_COURSE - 0.05 and total[1] - _held(p, True) > 0.05:
-            common = total[1] - _held(p)
-    out = []
-    for w in ways:
-        cut = sum((b["hi"] or b["lo"]) - _carries(b) for b in (lists[i] for i in w)
-                  if b["rule"] == "all" and b["lo"] and b["span"] and _carries(b) < b["lo"] - 0.95)
-        needed = not total or sum(_carries(lists[i]) for i in w) < total[0] - 0.05
-        out.append(round(common + (cut if needed else 0.0), 2))
-    return out
+    total, common = p["total"], 0.0
+    # Under a whole course, the difference is a four-unit course in a three-unit list, not room.
+    if total and _beyond(p, total[1]) >= ONE_COURSE - 0.05 and _beyond(p, total[1], True) > 0.05:
+        common = _beyond(p, total[1])
+    return [round(common + _missing_on(p, w), 2) for w in _read(p, "ways")]
 
 
 def as_listed(codes):
     """A degree that takes every course it lists, each once: the count with no list's limit."""
     b = {"name": "", "rule": "all", "group": None, "lo": None, "hi": None, "takes": None, "span": [],
-         "courses": [(frozenset([k]), ONE_COURSE) for k in sorted(codes)]}
+         "missing": 0.0, "courses": [(frozenset([k]), ONE_COURSE) for k in sorted(codes)]}
     return {"lists": [b], "total": None, "notes": []}
 
 
@@ -496,7 +530,7 @@ def _count_way(cert, cway, degree, dway, open_units):
 def count(cert, degree):
     """(N, M): of the M courses the certificate asks for, the N that count in the degree's own lists."""
     best = None
-    for cway in _read(cert, "ways"):
+    for cway in _read(cert, "whole") or _read(cert, "ways"):
         for dway, open_units in zip(_read(degree, "ways"), _read(degree, "open")):
             n, m = _count_way(cert, cway, degree, dway, open_units)
             if best is None or (m - n, m) < (best[1] - best[0], best[1]):
@@ -506,15 +540,16 @@ def count(cert, degree):
     return best
 
 
-def _short_of_its_total(p):
-    """Whether the record prints a whole course more than all its lists hold: units no list accounts for."""
-    return bool(p["total"]) and p["total"][0] - _held(p) >= ONE_COURSE - 0.05
+def _total_held(p):
+    """Whether the lists hold the program's printed total, to within a course."""
+    return not p["total"] or _beyond(p, p["total"][0]) < ONE_COURSE - 0.05
 
 
 def proven(cert, degree, n, m):
-    """Whether the two records carry the count N of M: the certificate's lists account for its units, so M is known,
-    and so do the degree's wherever a course is said not to count."""
-    return not _short_of_its_total(cert) and (n == m or not _short_of_its_total(degree))
+    """Whether the two records carry the count N of M: the certificate's lists hold all the units it prints, so M is
+    known; and where a course is said not to count, so do the degree's, on every way through it."""
+    known = _total_held(cert) and bool(_read(cert, "whole"))
+    return known and (n == m or (_total_held(degree) and len(_read(degree, "whole")) == len(_read(degree, "ways"))))
 
 
 def short_of_room(cert, codes, n, m):

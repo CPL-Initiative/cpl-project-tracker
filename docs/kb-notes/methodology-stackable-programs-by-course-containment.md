@@ -54,7 +54,7 @@ and elective courses at each college, which makes the question answerable from t
 degree (4,427 pairs) and 4,664 at 80% or more; 27 of 35 active bachelor's link to a harvested associate; 8,295 programs
 carry at least one link.
 
-The page printed *Every course carries in* for every pair wholly inside. The count (2026-12-27) found 457 of 4,854 such
+The page printed *Every course carries in* for every pair wholly inside. The count (2026-12-27) found 460 of 4,854 such
 pairs where the degree has no place for them all, and the title rule took away 22 of 45 same-field links.
 
 ## When this applies (and when it doesn't)
@@ -62,8 +62,8 @@ pairs where the degree has no place for them all, and the title rule took away 2
 It needs both records harvested with their course lists; a program with a named gap in its record can miss a stack it
 has, and a record that prints a whole course more than its lists hold proves no count. The count is what the degree's own
 lists take. The other courses may still count as electives, which the records do not say, and neither containment nor the
-count says that the college advertises the stack. Across colleges it does not apply: course codes are local, so a cross-college stack needs the common course
-layer (M-IDs) instead.
+count says that the college advertises the stack. Across colleges it does not apply: course codes are local, so a
+cross-college stack needs the common course layer (M-IDs) instead.
 
 ## See also
 
