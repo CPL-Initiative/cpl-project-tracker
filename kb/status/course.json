@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T15:36:45Z",
+  "written_at": "2026-12-27T16:27:33Z",
   "project": "course",
   "next_step": {
-    "title": "Filing the ruled courses, then the renumbering",
-    "text": "3,674 rulings on courses are built as two files and wait for approval. Once they are filed, the next renumbering moves the misfiled courses to their subjects, when it is approved."
+    "title": "The ruled courses go in, then the renumbering",
+    "text": "3,674 rulings on courses are approved and are going into the live list, one file at a time. The next renumbering then moves the misfiled courses to their subjects, when it is approved."
   },
   "changes": [
+    {
+      "at": "2026-12-27T16:21:00Z",
+      "text": "The 3,674 rulings on courses were approved. The first file, 2,920 rows, waits for its review (PR 5598)."
+    },
     {
       "at": "2026-12-27T14:40:00Z",
       "text": "A test wrote descriptions for 20 common courses from what their colleges teach. None is on a page yet."
