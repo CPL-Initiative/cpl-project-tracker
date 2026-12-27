@@ -2723,7 +2723,8 @@
   function openWords() {
     var tab = state.tab, words = state.words, rows = bagFor(tab).rows;
     if (!words) return Promise.resolve();
-    function named(t) { return rows.filter(function (r) { return esc(r.title) === t; })[0]; }
+    /* a row answers to its title, and a course to its shared ID, which outlives a new title */
+    function named(t) { return rows.filter(function (r) { return esc(r.title) === t; })[0] || (tab === "courses" && rows.filter(function (r) { return esc(r.code) === t; })[0]); }
     function open(row) { state.words = state.query = esc(row.title); state.picked[tab] = rowKey(tab, row); }
     if (named(words)) { open(named(words)); return Promise.resolve(); }
     var A = window.CPL_COMMONS_ASE;
@@ -3268,7 +3269,7 @@
       var numbers = got[0];
       if (turn !== deckTurn || !state.deck) return;
       if (!window.CPL_COMMONS_DECK || !window.CPL_COMMONS_HOW) { state.deck = ""; noteAddress(); return; }
-      CPL_COMMONS_DECK.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), at: state.deck, how: CPL_COMMONS_HOW, vision: VISION, numbers: numbers, example: got[1], deck: got[2], outcomes: outcomes, subtitle: SUBTITLE,
+      CPL_COMMONS_DECK.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), at: state.deck, how: CPL_COMMONS_HOW, vision: VISION, numbers: numbers, example: got[1], deck: got[2], bridge: got[3], outcomes: outcomes, subtitle: SUBTITLE,
         cards: function () { return shownLists().filter(function (k) { return META[k].mission; }).map(function (k) { var n = session() ? tabCount(k) : ""; return { key: k, name: META[k].label, line: META[k].mission + ".", count: /^[1-9]/.test(n) ? n : "" }; }); },
         draw: function (view) { openHow(view); }, moved: function (key) { state.deck = key; noteAddress(); }, closed: function (left) {
           state.deck = ""; if (left) return;
@@ -3278,7 +3279,7 @@
     }
     state.deck = slide || "cover"; noteAddress();
     onPress("commons_how.js", "CPL_COMMONS_HOW", function () { onPress("commons_deck.js", "CPL_COMMONS_DECK", function () {
-      Promise.all(["how_numbers", "deck_example", "deck_numbers"].map(published)).then(show);   /* no file, no slide */
+      Promise.all(["how_numbers", "deck_example", "deck_numbers", "deck_bridge"].map(published)).then(show);   /* no file, no slide */
     }); });
   }
 

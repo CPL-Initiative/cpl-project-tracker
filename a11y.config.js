@@ -1029,6 +1029,11 @@ async function seedCommonsSlides(page, theme, word, title) {
     require("child_process").execFileSync("python3", ["kb/_build_deck_example.py", "--out", out], { cwd: __dirname });
     await page.route("**/kb/status/deck_example.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
   }
+  if (word === "bridge") {
+    const out = require("path").join(require("os").tmpdir(), "deck_bridge_" + process.pid + ".json");
+    require("child_process").execFileSync("python3", ["kb/_build_deck_bridge.py", "--out", out], { cwd: __dirname });
+    await page.route("**/kb/status/deck_bridge.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
+  }
   /* the counts are built at publish too: the ones the deck's own test reads stand in for them */
   await page.route("**/kb/status/deck_numbers.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(require("path").join(__dirname, "tests", "fixtures", "deck_numbers.json"), "utf8") }));
   /* the address opened the deck before those files were in place: leave it, and come back to it */
@@ -4424,6 +4429,14 @@ module.exports = {
     routes: [{ hash: "commons/lists/slides/figures", name: "commons-slides-figures" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsSlides(page, "light", "figures", "Results for students and colleges"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-bridge": {
+    file: "index.html",
+    title: "College Collections: the slide that joins courses to credentials",
+    routes: [{ hash: "commons/lists/slides/bridge", name: "commons-slides-bridge" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "bridge", "Courses connected to credentials for equal access"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-systems": {
