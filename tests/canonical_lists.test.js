@@ -196,6 +196,13 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   check("(courses) the row shows the M-ID", /HIST M1129/.test(courses.d.querySelector(".ccol-table").textContent) && !/ENGL C1000/.test(courses.d.querySelector("tbody").textContent));
   check("(description) a synthesized description is shown with its source",
     /A survey of California history/.test(courses.d.querySelector(".ccol-side").textContent) && /local catalog \(representative\/modal\)/.test(courses.d.querySelector(".ccol-side").textContent));
+  check("(description) a college's text is not called a draft", !/a draft/.test(courses.d.querySelector(".ccol-side").textContent));
+  const drafted = mount("#commons/lists/courses", { teamPass: "correct-horse", details: { "HIST M1129": { d: "Surveys California history.", s: "Draft from 9 college catalog texts, for faculty to revise" } } });
+  await drafted.w.CPL_CANONICAL_LISTS.boot(drafted.d.getElementById("commons-root"), "courses");
+  await settle();
+  const said = drafted.d.querySelector(".ccol-side").textContent;
+  check("(description) a draft says it is one, in the heading and with the number of college texts (Sam, 2026-12-27)",
+    /Description, a draft/.test(said) && /Source: Draft from 9 college catalog texts, for faculty to revise\./.test(said), said.slice(0, 300));
   check("(description) skills are not invented for the course",
     /No skill statements are stored on this record/.test(courses.d.querySelector(".ccol-side").textContent));
 

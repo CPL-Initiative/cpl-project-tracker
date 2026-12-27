@@ -119,7 +119,7 @@ function tab(opts) {
     /* opts.late: the reference arrives well after the page has drawn, as its 10 MB do on a slow line. */
     if (opts.late && s === "unified_courses_data.js" && Date.now() < (w.__late = w.__late || Date.now() + 600)) { setTimeout(() => w.CPL_TABS.loadScript(s, name, cb), 50); return; }
     if (s === "commons_list.js") { const e = w.document.createElement("script"); e.textContent = LIST_SRC; w.document.body.appendChild(e); }
-    if (s === "unified_courses_details.js") w.CPL_UC_DETAILS = { "WELD M1109": { d: "Shielded metal arc welding in flat and horizontal positions." } };
+    if (s === "unified_courses_details.js") w.CPL_UC_DETAILS = { "WELD M1109": { d: "Shielded metal arc welding in flat and horizontal positions.", s: opts.details || "" } };
     if (s === "unified_courses_members.js") {
       w.CPL_UC_MEMBERS = JSON.parse(JSON.stringify(MEMBERS));
       if (opts.under) w.CPL_UC_MEMBERS.members[opts.under[0]] = [w.CPL_UC_MEMBERS.members[opts.under[1]][0]];

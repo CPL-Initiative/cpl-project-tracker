@@ -29,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _read_ccn_templates as templates  # noqa: E402
+import draft_descriptions as dd  # noqa: E402
 import official_descriptions as od  # noqa: E402
 
 fails = []
@@ -190,6 +191,35 @@ log = said.getvalue()
 check("the build counts them and names each with no official text",
       "the official description shows on 4 of 6 C-ID and CCN courses; no official text on file for ZZZ 900, ZZZ 910" in log)
 check("the build names each saved description set aside", "a saved description gives way to the official text on AAA 110" in log)
+
+# E. A draft (Sam, 2026-12-27: "Write the 2,514 drafts") stands behind the official text and behind a person's saved text, says it is a draft,
+# and follows its course through a re-mint.
+print("E. the drafts")
+label = od.DRAFT % 9
+pile = {i: {"d": "A draft.", "s": label} for i in ("ACCT M1116", "ITIS 150", "ZZZ 999", "ENGL C1000")}
+shown = lambda i, system, kept: od.choose(i, system, od.load(), kept, pile)
+old = {"d": "One college's text.", "s": "local catalog (representative/modal)"}
+check("an M-ID shows its draft, labeled with the number of texts", shown("ACCT M1116", "M-ID", old), {"d": "A draft.", "s": label})
+check("the label opens on the word Draft, which the pages look for", label.startswith("Draft from 9 college catalog texts"))
+check("a description a person saved is never replaced", shown("ACCT M1116", "M-ID", {"d": "Saved.", "s": "curated"})["d"], "Saved.")
+check("a C-ID with an official text never shows a draft", shown("ITIS 150", "C-ID", old)["s"], od.CID)
+check("a CCN with an official text never shows a draft", shown("ENGL C1000", "CCN-ID", old)["s"], od.CCN)
+check("a C-ID with no official text on file takes none either", shown("ZZZ 999", "C-ID", old), {"d": old["d"], "s": od.NO_OFFICIAL})
+check("an M-ID with no draft keeps what it had", shown("ACCT M1", "M-ID", old), old)
+import alias_chain  # noqa: E402
+chain = list(alias_chain.ALIAS_MAPS)
+moved, to = next((k, alias_chain.resolve_id(k, alias_chain.load_maps(chain[-1:]))) for k in alias_chain.load_alias(chain[-1]))
+said = {moved: {"d": "x", "also": "", "from": ["1"] * 5}}
+check("a draft follows its course through a later re-mint", list(od._today({"ids_through": chain[-2], "drafts": said})), [to])
+check("and stays put when the store already knows it", list(od._today({"ids_through": chain[-1], "drafts": said})), [moved])
+texts = ["Covers welding safety, blueprint reading and metal cutting for the shop."] * 2 + ["Covers welding safety and metal cutting."] * 3 + ["Kiln glazing."]
+one = {"description": "Covers welding safety, blueprint reading, and metal cutting used in a shop that joins and shapes metal.", "some_also": ""}
+check("a draft whose words the texts share breaks nothing", [b for b in dd.judge(dict(one, description="Welding safety, blueprint reading, metal cutting, welding, cutting metal, reading blueprint, shop safety, and metal shop welding."), texts, share=3)], [])
+check("a word one text in six names is refused", "glazing 1" in "".join(dd.judge(dict(one, description=one["description"] + " Includes kiln glazing."), texts, share=3)))
+check("a title and a draft that say opposite things wait", dd.against("Great Religions of the Eastern World", "Surveys major Western religions"), "eastern")
+if os.path.exists(dd.STORE):
+    n, bad = dd.verify()
+    check("the store keeps its own rules (%s drafts)" % format(n, ","), bad, [])
 
 print("\n%s" % ("FAILED: " + "; ".join(fails) if fails else "all checks passed"))
 sys.exit(1 if fails else 0)
