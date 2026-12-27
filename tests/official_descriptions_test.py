@@ -153,8 +153,8 @@ FILES = {
         {"descriptor": n, "title": "Course " + n, "description": "The official words of %s." % n} for n in ("AAA 100", "AAA 110", "BBB 200 S")]},
     os.path.join("reference", "ccn_courses.json"): {"courses": [
         {"ccn": "CCC C1000", "subject": "CCC", "title": "Course C", "description": "The official words of CCC C1000."}], "templates_only": []},
-    # The most common college text under each number: what these courses showed, labeled "C-ID", before the rule.
-    os.path.join("reference", "coci_courses.json"): {"courses": {n: {"description": "One college's words for %s." % n, "description_source": "C-ID"}
+    # The most common college text under each number: what these courses showed, labeled "C-ID" by the builder, before the rule.
+    os.path.join("reference", "coci_courses.json"): {"courses": {n: {"description": "One college's words for %s." % n}
                                                                  for n in ("AAA 100", "AAA 110", "ZZZ 900", "CCC C1000")}}}
 with tempfile.TemporaryDirectory() as td:
     kdir, odir = os.path.join(td, "kb"), os.path.join(td, "out")
