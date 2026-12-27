@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 80 (written Dec 27, about 20:46Z). DO THIS FIRST
+
+- **#5615 has a second test with the same fault:** `lints (2)` failed on `tests/priority_order_of_operations.test.js`, checks (O5) line 96 to 99 and (O7): they build on today's live `kb/status/mapped_remint_readiness.json` and expect the Courses gate unmet. **Mend it the same way** in worktree `$S/bandpages` (branch `claude/priority-test-own-state-s880`): give the test its own figures (`pool` 2650, `needs_text` 584, so the gate is unmet) through the builder's `files`, keep (O2) on the live file, and add the met state (526). Then look for any other test that expects it: `grep -lE "remint" tests/*.js` and run those that build the list. Rebuild `kb/status/commons.json` as CI does before running (the step *Commons status rebuilt from this tree, then every test that reads it*). Push, update the pull request's text (`$S/posts/pr_prio.md`).
+- The generated-files check for the exhibit names is still at its last line, *dependency map* (`$S/mv/gen_names.log`).
+
 ## NEWEST STATE, 79 (written Dec 27, about 20:50Z)
 
 - **Exhibit names follow-up to #5583: built, committed and pushed** on `claude/exhibit-names-kinds-s880` (worktree `$S/official`), **no pull request yet.** Three narrow holds (`reordered`, `colon-and`, `generic` for a bare program name after a school's name), the dry run lists passing names by evidence, one sentence in the fixture. 79 names passed before, 73 now; the six held: Automotive Technology, Dental Assisting, Medical Core, Nursing Skills and Clinical Simulation Laboratory Beginning, Proofreading and Text-Editing Skills, Safety & Survival. COBIx's option A as written (hold every reordered name) was NOT built: moving the level word last is Sam's Rule 5g (2026-07-08).
