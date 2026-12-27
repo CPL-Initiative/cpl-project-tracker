@@ -33,7 +33,7 @@
   },
   "rows_md5": "e7039c3481a527f54263f370f2e7dc4e",
   "before_values": "none: INSERT only",
-  "status": "built, not applied",
+  "status": "applied",
   "rulings": 2920,
   "left_out": {
     "read": "kb/reference/courses_rulings_saved_live_2026-12-27.csv",
@@ -236,5 +236,23 @@
         "to_code": "HEIT"
       }
     ]
+  },
+  "applied": {
+    "pull_request": 5598,
+    "run": 52147479041,
+    "at": "2026-12-27T17:49:24Z",
+    "ledger_version": "20261227174924",
+    "backup_table": "public.kb_curation_backup_m20261227174924",
+    "live_read": {
+      "at": "2026-12-27T17:49:49Z",
+      "query": "count of public.kb_curation, in all and by reviewer_email",
+      "rows_before": 47966,
+      "rows_after": 50651,
+      "by_cohort": {
+        "cc-folds-s879@bot": 316,
+        "cc-subjects-s879@bot": 2369
+      },
+      "saved_by_anyone_else_since_the_check": 0
+    }
   }
 }
