@@ -24,6 +24,9 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 62 (19:29Z)
+- **#5610 (find and replace) is with COBIx:** `test` green on `3707ead27`, Ready line posted, behind the five. Push nothing to it. Six wait on COBIx now: #5606, #5607, #5603, #5608, #5605, #5610.
+
 ## NEWEST STATE, 61 (19:23Z)
 - **A saving checkpoint is being written** by a documents helper: brief `scratchpad/brief_cp2.md`, branch `claude/s880-checkpoint-2`, worktree `cp2`; it reports the head and a list for `cpl_memory` (`scratchpad/cp2_memory_rows.md`). I read it, file the memory rows, open the draft pull request (docs only, low risk), and file up to two friction issues. It changes the *underlined words* line of `CLAUDE.md` to Sam's December 27 ruling.
 - The 19:19Z check: #5603, #5605, #5606, #5607, #5608 clean and still without a COBIx comment; #5610 in tests. Next check about 20:13Z.
