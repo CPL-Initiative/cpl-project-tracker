@@ -1,0 +1,31 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3, round 3 (docs/plans/missing_pieces_run_plan.md). The first read (plo_san_francisco_s880, run 52156407648) printed the 297 pages of the 2026-27 catalog that name an outcome. Seven of San Francisco's 48 records with no outcomes need a page it did not print. Two lists run over a page's last line: Social Justice Studies: African American Studies A.A.-T 41637 (page 385 holds outcomes 1 and 2) and Critical Pacific Islands & Oceania A.A. 36081 (page 364 holds 1 to 6). Five programs stand in the 2025-26 catalog only, which their records name: iPhone App Programming 37601 (page 229), Entrepreneurship in Visual Media Design 40177 (468), Build Automation for DevOps & QA 40705 (226), Database Administration 40706 (228), Entrepreneurship and Innovation in Journalism 41353 (353). Pages 139, 207, 237 and 332 settle four more: whether the Economics certificate 46360 prints any, the section Biological Sciences 19037 was read from, the community health worker specialties, and Geology's heading. Two loads, one after the other, no model call and no table write.",
+ "college": "City College of San Francisco",
+ "questions": {
+  "outcomes": "The lines under each program's Learning Outcomes heading, to the end of the list."
+ },
+ "keywords": [
+  "Page (?:139|207|237|312|332|365|386|225|226|227|228|229|352|353|467|468)(?!\\d)",
+  "iPhone App Programming",
+  "Entrepreneurship in Visual Media Design",
+  "Build Automation for DevOps",
+  "Database Administration",
+  "Entrepreneurship and Innovation in Journalism"
+ ],
+ "pdf_page_cap": 60,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf"
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf"
+  }
+ ]
+}
