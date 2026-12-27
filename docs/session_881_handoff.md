@@ -29,6 +29,17 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 114 (Dec 27, 22:24Z by the clock)
+
+- **#5626 merged 22:22Z,** so `supabase-migrate.yml` writes round 1 now. Next: read back (De Anza 225 records and 759 outcomes, Rio Hondo 212 and 932, Santiago Canyon 251 and 438), then round 2 in its own pull request from worktree `plo` (marker: `file=kb/migrations/2026-12-27_s880_plo_round_2.sql`, `name=s880_plo_round_2`), with those counts in its text.
+- **The live CPL Pathways front page and Sierra's guide are built** (helper `a9c67c18017ff2929`, finished): `claude/pathways-live-front-s880` at `c79cb2c74`, worktree `front`, on main `3d3db583d`, no pull request yet. Picture `$S/walk_mock/20261227_CPL_Pathways_live_front_page.png`. 120 affected test files pass; accessibility 18 of 18, light and dark; 190 presses on the two views, none failed.
+  - Today's front page moved: finder, filters, columns, spreadsheet, status and figure cards to `#cpl-pathways/programs`; `/credentials`; `/colleges` (new); `/college/<name>`; Ask Sierra in place; record checks for signed-in reviewers only.
+  - Fixed on the way (both also on main): links to stackable programs opened nothing; going back to every college kept the old list.
+  - Differs from the mock: COBI's rail and header stay; the college step is a menu; for a course at another college Sierra says the college decides and matching is planned; lists, college and program pages keep today's look, underlines included, until they are built.
+  - Left out: 17 of 41 pathways to a bachelor's whose degree page does not show the link (`leads_to`), Moreno Valley's Emergency Management (28 courses) among them. `scripts/pathways_walk.js` must open `#cpl-pathways/programs`.
+  - The helper's two questions, answered by me on the mock Sam approved: the daily greeting stays off this page; the 11 stock photos stay on `/programs` until that page is built.
+  - **Next:** look at the picture, show Sam, open the pull request (does it touch a high-risk path?), then brief the next step (the pathway page).
+
 ## NEWEST STATE, 113 (Dec 27, 22:20Z by the clock)
 
 - **#5623 merged 22:17Z and is live;** looked at on the site wide and on a phone (white ridgeline, gold *Ask*, the seal, nothing failed to load). Told Sam. **Left:** the ruling's row and the lane line, in a docs pull request after #5624 merges.
