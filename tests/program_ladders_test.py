@@ -170,6 +170,20 @@ check("and a note that only refuses a used course leaves the list closed", count
 check("a refusal before the permission does not close it (Santiago Canyon 32042)", count(CERT, TWO_LISTS + [dict(LAST, name="Choose one")],
       notes=["List B adds 'a course from List A. May not be a course used to satisfy the requirements in List A.' "
              "The second List B course may be any unused List A course (AJ 104, AJ 105)"]) == (4, 4))
+
+
+def one(name, *codes):
+    return lst(name, "choose_courses", codes, 1)
+
+
+NAMED = [one("Core: choose one", *FOUR[:2]), one("List A", *FOUR[2:]), one("List B", "AJ 110"), one("Restricted electives", "AJ 111")]
+OPENED = {"List B also allows any course not already used.": 3, "Unused List A courses may also count toward List B.": 3,
+          "Restricted electives may also be met with core courses not already used.": 3,
+          "List A also allows 'any core course not already used'.": 2, "The last list also takes any course not used above.": 3,
+          "The 18-unit minimum is a general rule and not used here.": 2, "Any of the following courses may not be used twice.": 2,
+          "The plan of study recommends any course not already taken.": 2, "Take any course not already used in any of the lists.": 4}
+check("a leftover rule opens the list it names, to the lists it names, and no other",
+      {n: count(CERT, NAMED, notes=[n])[0] for n in OPENED} == OPENED)
 check("the degree's options are read one at a time, the one that takes the most", count(CERT, [
     lst("Option 1", "all", FOUR[:2] + OTHERS, group="Options"), lst("Option 2", "all", FOUR[1:], group="Options")]) == (3, 4))
 check("and so are the certificate's, the shortest where every course of each counts", count([lst("Core", "all", FOUR[:1]),
@@ -268,6 +282,30 @@ check("a certificate that prints 18 units and lists 12 proves no count",
       N.proven(whole, whole, 2, 4) and not N.proven(torn, whole, 2, 4) and not N.proven(torn, whole, 4, 4))
 check("a degree that prints 18 units and lists 12 proves no course left out, and still proves that every course counts",
       not N.proven(whole, torn, 2, 4) and N.proven(whole, torn, 4, 4))
+
+
+def shown(n, blocks, total=None, *notes, **program):
+    """Whether the degree's page shows that n of the four courses count, where its lists and the rest let n in."""
+    degree = plan(blocks, total, notes, **program)
+    return (N.count(whole, degree)[0], N.proven(whole, degree, n, 4)) == (n, True)
+
+
+ANY = "Any course not used above may be taken."
+check("a note that does not say which list takes the leftover courses proves no count, unless a heading says it",
+      count(CERT, NAMED, notes=[ANY]) == (4, 4) and not shown(4, NAMED, None, ANY) and not short(NAMED, [ANY], n=3)
+      and shown(3, NAMED[:3] + [one("One course not used above", "AJ 111")], None, ANY))
+check("units no list accounts for prove no count, unless the page says that they come from its lists",
+      [shown(4, ELECTIVES, 12, *n) for n in ((), ["The remaining 6 units may come from either list."],
+       ["Then complete additional courses from A and/or B."], ["Select 12 units from the following groups."],
+       ["Select 6 units from the following groups."], ["The remaining units may come from any of the following courses."])]
+      == [False, True, True, True, False, False])
+SIXTY = {"degree_total": {"min": 60, "max": 60}, "ge_units": {"min": 24, "max": 24}, "open_elective_units": 24}
+check("nor do those of a total worked out from the 60", not shown(4, ELECTIVES, None, **SIXTY)
+      and shown(4, ELECTIVES, None, "The remaining units may come from either list.", **SIXTY))
+check("a choice with no number that a total leaves room for proves its count", shown(2, [CORE, FREE], 12) and shown(2, [CORE, FREE], (6, 12)))
+QUARTER = dict(FREE, minimum=9, courses=[dict(c, units=None) for c in FREE["courses"]])
+check("a course no record prints units for has the state's: two of 4.5 fill 9 units, where three of 3 would", [
+    N.count(cert, N.plan({"blocks": [QUARTER]}, B.loose, state=s))[0] for s in (None, {B.loose(k): (4.5, 4.5) for k in FOUR})] == [3, 2])
 lost_row = plan([lst("Required", "all", FOUR, stated=(15, 15))], 15)
 check("nor does a record whose own list is cut short, on either side",
       not N.proven(lost_row, whole, 4, 4) and not N.proven(whole, lost_row, 3, 4) and N.proven(whole, lost_row, 4, 4))
@@ -425,22 +463,29 @@ check("live: Ohlone 44383 counts 6 of its 9 courses in Virtual Production, by an
 # Cabrillo 10017 prints no total for its major: 60 units less 24 of general education and 18 of electives leave 18, over
 # three lists of 3. Grossmont 19820 asks for 18 units, a course of them in business and one in economics. Orange Coast
 # 08628 has 6 units required and 12 elective, and prints no units beside a course; the state's table does. Merced 41427
-# takes up to 3 units from a list of electives. Antelope Valley files ELTE 105 on the certificate and ELTE105 on the
+# takes up to 3 units from a list of electives. MiraCosta 36442 asks for two electives as "2", and the state's table has
+# courses of 1 unit among them. Ohlone 22938's Area 5 takes what Areas 1 to 4 left over, and they take a course each;
+# Ventura 31361 takes one course of art history beside its core. Antelope Valley files ELTE 105 on the certificate and ELTE105 on the
 # degree, and today's links compare the codes as filed.
 SAYS = {k: [(e or {}).get(x) for x in ("counts", "asks")] for k, e in (
     ("Cabrillo 46388", next((w["46388"] for w in pathways("cabrillo", "46388") if w["46388"]["into"] == "10017"), None)),
     ("Grossmont 21359", pair("grossmont", "21359", "19820")), ("Orange Coast 19473", pair("orange_coast", "19473", "08628")),
-    ("Merced 41427", pair("merced", "41427", "41472")),
+    ("Merced 41427", pair("merced", "41427", "41472")), ("Ohlone 35542", pair("ohlone", "35542", "22938")),
+    ("Ventura 46481", pair("ventura", "46481", "31361")),
+    ("MiraCosta 21980", next((w["21980"] for w in pathways("miracosta", "21980") if w["21980"]["into"] == "36442"), None)),
     ("Antelope Valley 19460", next((w["19460"] for w in pathways("antelope_valley", "19460") if w["19460"]["into"] == "02149"), None)))}
 check("live: units no list prints a number for are room, and only as many as the page leaves",
       SAYS == {"Cabrillo 46388": [6, 6], "Grossmont 21359": [6, 9], "Orange Coast 19473": [6, 9], "Merced 41427": [3, 4],
-               "Antelope Valley 19460": [7, 7]})
+               "Ohlone 35542": [4, 6], "Ventura 46481": [2, 5], "MiraCosta 21980": [11, 11], "Antelope Valley 19460": [7, 7]})
 # Cerritos's English degree also takes "any language course other than English"; Cuyamaca's counts BOT-123, 124 and 125 as
 # one selection; San Francisco's takes SPAN 2 "or both" SPAN 2A and 2B; Santiago Canyon's record "begins mid-section".
+# College of the Desert 13485 has 63 units, 3 more than its lists and its general education print, and does not say what
+# they are; nor does Foothill 32281, whose total is above its lists.
 QUIET = [pair(*x) or {} for x in (("cerritos", "43127", "31114"), ("cuyamaca", "07748", "05051"),
-                                  ("city_of_san_francisco", "38907", "16993"), ("santiago_canyon", "19625", "11908"))]
-check("live: where a page says more than its lists do, the link says listed and gives no number",
-      [(e.get("listed"), "asks" in e) for e in QUIET] == [(True, False)] * 4)
+                                  ("city_of_san_francisco", "38907", "16993"), ("santiago_canyon", "19625", "11908"),
+                                  ("college_of_the_desert", "18690", "13485"), ("foothill", "44253", "32281"))]
+check("live: where a page says more than its lists do, or less, the link says listed and gives no number",
+      [(e.get("listed"), "asks" in e) for e in QUIET] == [(True, False)] * 6)
 every, most = list(carries_in("contains")), list(carries_in("mostly"))
 check("live: a card says every course carries in only where the records show that every one counts", every and all(p and n == m for n, m, p in every))
 check("live: and most courses only where they show that more than half do", most and all(p and 2 * n > m for n, m, p in most))

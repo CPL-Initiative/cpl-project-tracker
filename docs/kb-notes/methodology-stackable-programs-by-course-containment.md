@@ -55,8 +55,8 @@ and elective courses at each college, which makes the question answerable from t
 degree (4,427 pairs) and 4,664 at 80% or more; 27 of 35 active bachelor's link to a harvested associate; 8,295 programs
 carry at least one link.
 
-The page printed *Every course carries in* for every pair wholly inside. The count (2026-12-27) found 430 of 4,854 such
-pairs where the degree has no place for them all and 78 where the records do not show how many count, and the title rule
+The page printed *Every course carries in* for every pair wholly inside. The count (2026-12-27) found 427 of 4,854 such
+pairs where the degree has no place for them all and 97 where the records do not show how many count, and the title rule
 took away 22 of 45 same-field links.
 
 ## When this applies (and when it doesn't)

@@ -28,7 +28,8 @@ are the ones its own list prints, else the least another record of the college p
 
 NEVER A SHORTFALL THE RECORD CANNOT PROVE. Where the page leaves room no list accounts for, the room is given:
   leftover courses   "any course not used above", in a heading or in the reader's note, opens the earlier lists to
-                     this one (Rio Hondo 32591).
+                     this one (Rio Hondo 32591). A note opens the list it names, to the lists it names: Ohlone 22938's
+                     "unused Area 1-4 courses may also count toward Area 5" gives Area 4 nothing.
   units in common    A printed program total whose least is a whole course above everything the lists ask for is units
                      taken from any of them, and the total is their limit (Grossmont 19820: 18 units, with a course
                      each in business and economics). A short course in a list leaves more for the rest. A note that
@@ -48,7 +49,10 @@ Francisco 38267, "a minimum of 16 units" with no minimum on its electives). A ce
 record, and such a degree does not show that a course its lists do not name is left out. Nor is a shortfall stated
 where the page says more than its lists do (_unlisted): a list takes courses it does not name (Cabrillo 12365, "or any
 HSERV course"), two courses count as one choice (Cuyamaca 05051), or the page is cut and prints no total (Santiago
-Canyon 11908).
+Canyon 11908). And a count that needs room the page does not plainly give proves nothing (_strict): the units no list
+accounts for, unless the page says that they come from its lists (it does at Grossmont 19822, "from either category";
+it does not at College of the Desert 13485), and leftover courses, where a note does not say which list takes them
+(Fullerton 44959).
 
 Standard library only. The build that calls it: kb/_build_program_ladders.py. Test: tests/program_ladders_test.py.
 """
@@ -61,20 +65,31 @@ import re
 EPS = 1e-6
 CHOICES = ("choose_courses", "choose_units")
 ONE_COURSE = 3.0         # a course: the units of one that no source prints, and the least gap that is a course
-SEARCH_LIMIT = 2000      # the placements tried for one pair; the most any has needed is 457 (2026-12-27)
+SEARCH_LIMIT = 4000      # the placements tried for one pair; the most any has needed is 1,487 (2026-12-27)
 WAYS_LIMIT = 400         # the ways through one program's options
 
 WORD = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 _N = r"(one|two|three|four|five|six|[1-6])"
 _USED = r"(?:used|taken|selected|chosen|completed|counted|applied|satisf\w+)"
 _NOT_USED = r"(?:not|n't)\s+(?:(?:already|previously|yet|been|being|otherwise|also)\s+)*" + _USED
-# "any course not used above", "one course from List A not already taken"; never "the following courses may not be used".
+_WORDS = r"(?:[^.;:]|\.(?=\d|\s+not\b))"          # the words of one clause: the points of "B.2." end none
+# "any course not used above", "one course from List A not already taken", "or Core courses not already used"; never
+# "the following courses may not be used", nor "a general rule and not used here".
 LEFTOVER = re.compile(
-    r"\bunused\b|\b(?:any|anything|one|a|an|another|additional)\b(?:(?!\b(?:following|below|was|were|is|are|if)\b)"
-    r"[^.;:]){0,90}?\b" + _NOT_USED + r"|\bmay use course from[^.;:]{0,60}?\b" + _NOT_USED
+    r"\bunused\b|\b(?:any|anything)\b(?:(?!\b(?:following|below|was|were|is|are|if)\b)" + _WORDS + r"){0,90}?\b" + _NOT_USED
+    + r"|\b(?:one|an?(?=\s)|another|additional)\b(?:(?!\b(?:following|below|was|were|is|are|if)\b|(?:,|\band)\s+not\b)"
+    + _WORDS + r"){0,90}?\b" + _NOT_USED
+    + r"|\b(?:also|may|allows?|accepts?|or)\b(?:(?!\b(?:following|below|only)\b)" + _WORDS
+    + r"){0,90}?\bcourses?(?:\(s\))?\s+" + _NOT_USED
+    + r"|\bcourses?(?:\(s\))?(?:\s+from\b[^.;:]{0,60}?)?\s+" + _NOT_USED
+    + r"(?:\s*\([^)]*\))?[^.;:]{0,90}?\b(?:may|or the following)\b"
+    + r"|\bmay use course from[^.;:]{0,60}?\b" + _NOT_USED + r"|\bor from\b[^.;:(]{0,60}?\(\s*" + _NOT_USED
     + r"|\badditional courses? listed above\b|\bany remaining courses?\b", re.I)
+ADVICE = re.compile(r"\b(?:recommend|encourag|advis)", re.I)       # words that advise a student ask for nothing
+# "may also satisfy List B", "count toward Area 5", "may count as an elective": the list that takes them comes after.
+TAKER = re.compile(r"\b(?:satisf(?:y|ies)|fill|towards?|counts? (?:as|in|for))\b", re.I)
 LIST_NAME = re.compile(
-    r"\b(list|categor(?:y|ie)|group|area|section)s?\s+((?:[a-h]|\d{1,2}|i{1,3}|iv)\b(?:\s*(?:,|and|or|&|/)\s*"
+    r"\b(list|categor(?:y|ie)|group|area|section|concentration)s?\s+((?:[a-h]|\d{1,2}|i{1,3}|iv)\b(?:\s*(?:,|and|or|&|/)\s*"
     r"(?:(?:list|category|group|area|section)\s+)?(?:[a-h]|\d{1,2}|i{1,3}|iv)\b)*)", re.I)
 COUNT_PRINTED = re.compile(
     r"\b%s\b(?:\s*\(\d\))?\s+(?:additional\s+)?(?:courses?\b|(?:of|from)\s+the\s+following\b)" % _N, re.I)
@@ -85,9 +100,16 @@ SEVERAL_OPTIONS = re.compile(
 # "each course may be taken 4 times", "Take MUS-39 twice", "must be repeated"; never "EDUC 132 is printed twice".
 REPEATED = re.compile(r"\brepeat|\b(?:taken?|enroll(?:ed)?|completed?)\b[^.;]{0,60}?\b(?:times|twice)\b"
                       r"|\b(?:per|each) semester\b", re.I)
-# "remaining units may come from any of the lists", "from either category"; never "from any of the following courses".
-ANY_LIST = re.compile(r"\bremaining units\b[^.;]{0,40}?\bfrom (?:either|any)(?: of the)? (?:category|categories|lists?"
-                      r"|areas?|groups?)\b", re.I)
+# The page says that the units its lists do not ask for come from the same lists: "the remaining 12 units may come from
+# either list", "additional courses from A, B and/or C", "across both lists"; never "from any of the following courses".
+SHARED = re.compile(
+    r"\bremaining (?:\d+(?:\.\d+)? )?units\b[^.;]{0,60}?\bfrom (?:either|any|both)\b(?: of)?(?: the(?:se)?)?"
+    r"(?: (?:two|three|four|five|same))*\s+(?:category|categories|lists?|areas?|groups?|blocks?)\b"
+    r"|\badditional courses? (?:from|in) [A-H]\b"
+    r"|\bacross (?:both|all|the (?:two|three|four|five)) (?:categories|lists|areas|groups|blocks)\b", re.I)
+# "Complete 18 units from the following courses (at least one each from Science and Math)", where 18 is the total.
+TOTAL_FROM = re.compile(r"\b(?:select|choose|complete|take)\b[^.;:]{0,40}?\b(\d+(?:\.\d+)?)(?:\s*-\s*\d+(?:\.\d+)?)?"
+                        r" units,? (?:from|with|across)\b", re.I)
 # A list open to courses it does not name: "or any HSERV course", "any 200 series agriculture course", "students may
 # substitute two of the courses"; never "any 2 courses".
 UNNAMED = re.compile(
@@ -201,10 +223,10 @@ def plan(record, code_key, units=None, versions=None, state=None):
 
 
 def _read(p, what):
-    """The plan's ways, whole ways, leftover lists, open units or unlisted rules, read the first time a count asks."""
+    """One reading of the plan (its ways, its leftover rules, its open units), made the first time a count asks."""
     if what not in p:
         p[what] = {"ways": _ways, "whole": _whole_ways, "leftover": _leftover, "open": _open_units,
-                   "unlisted": _unlisted}[what](p)
+                   "unlisted": _unlisted, "strict": _strict}[what](p)
     return p[what]
 
 
@@ -281,7 +303,7 @@ def _fold(p, way):
     inside = max(asks, p["total"][1] - sum(_fills(lists[i]) for i in rest)) >= ONE_COURSE - 0.05
     every = own if inside else [b for b in own if b["hi"]]
     top = sum(b["hi"] or math.inf for b in every)
-    if inside and any(ANY_LIST.search(n) for n in p["notes"]):
+    if inside and _shares(p):
         every = [b for b in lists if "of" not in b]
     top = min(top, sum(s[1] for b in every for s in b["span"]))
     lists.append({"name": "", "rule": "choose_units", "group": None, "lo": None, "hi": None, "missing": 0.0, "of": free,
@@ -297,7 +319,7 @@ def _also(p, way, i):
     choice the lists that take no units of their own."""
     lists = p["lists"]
     met = {x: j for j in way for x in lists[j].get("of", [j])}
-    out = {met[x] for y in lists[i].get("of", [i]) for x in _read(p, "leftover").get(y, ()) if x in met}
+    out = {met[x] for y in lists[i].get("of", [i]) for x in _read(p, "leftover")[1].get(y, ()) if x in met}
     if lists[i]["rule"] in CHOICES:
         out |= {j for j in way if lists[j].get("of") and not lists[j]["takes"][2]}
     return sorted(out - {i})
@@ -309,20 +331,64 @@ def _list_names(text):
             for x in re.findall(r"\b([a-h]|\d{1,2}|i{1,3}|iv)\b", m.group(2), re.I)}
 
 
+def _lead(name):
+    """A heading's own words, up to its rule: "restricted electives"; "" for a heading that is a rule alone."""
+    lead = re.split(r"\s*[(:;,]|\s[-\u2013\u2014]\s|\s*\d", name.strip())[0].strip().lower()
+    rule = re.match(r"(?:choose|select|complete|plus|take|and|any|minimum|at least|one|two|three)\b", lead)
+    return "" if rule or len(lead) < 8 else lead
+
+
+def _takers(lists, choices, clause, m):
+    """The choices a note's leftover clause speaks of: by letter or number, by heading, as the electives, or as the
+    last. None where it does not say."""
+    if len(choices) == 1:
+        return choices
+    at = m.start()
+    if re.search(r"\b(?:list|category|group|area|section)s?\s+$", clause[:at], re.I) and re.match(
+            r"\w\s+(?!courses?\b)", clause[at:], re.I):
+        at += 1                                              # the A of "List A also allows", no article
+    to = TAKER.search(clause, m.end())
+    electives = [i for i in choices if re.search(r"\belectives?\b", lists[i]["name"], re.I)]
+    for text in (clause[:at], clause[to.end():] if to else ""):
+        name = LIST_NAME.search(text)
+        who = _list_names(name.group(0)) if name else set()
+        if any(_list_names(b["name"][:60]) & who for b in lists):
+            return [i for i in choices if _list_names(lists[i]["name"][:60]) & who]
+        hit = [i for i in choices if _lead(lists[i]["name"]) and _lead(lists[i]["name"]) in text.lower()]
+        if hit or (len(electives) == 1 and re.search(r"\belectives?\b", text, re.I)):
+            return hit or electives
+    last = r"\b(?:last|final|second)\b" if len(choices) == 2 else r"\b(?:last|final)\b"
+    return choices[-1:] if re.search(last, clause[:at], re.I) else None
+
+
+def _given(lists, i, clause, m):
+    """The earlier lists whose unused courses the clause gives to list i: the ones it names by letter or number, with
+    the core where it names that too; all of them where it names none, or a range ("Areas 1-4")."""
+    said = clause[max(0, m.start() - 9):m.end() + 25]        # "List A courses not used for List A"
+    names, core = _list_names(said), re.search(r"\b(?:core|required)\b", said, re.I)
+    named = [j for j in range(i) if _list_names(lists[j]["name"][:60]) & names
+             or core and re.search(r"\b(?:core|required)\b", lists[j]["name"], re.I)]
+    return named if names and named and not re.search(r"\b\w\s*[-\u2013]\s*\w\b", said) else list(range(i))
+
+
 def _leftover(p):
-    """{list: the earlier lists whose unused courses it also takes}, from its heading or the reader's notes."""
+    """(sure, wide): {list: the earlier lists whose unused courses it also takes}. Sure: its heading says so, or a note
+    that says which list it speaks of. Wide: a note that does not say opens every choice, unless a heading has the
+    rule it repeats."""
     lists = p["lists"]
     choices = [i for i, b in enumerate(lists) if i and b["rule"] in CHOICES and "of" not in b]
-    named = {i: _list_names(lists[i]["name"][:60]) for i in choices}
-    out = {i: list(range(i)) for i in choices if LEFTOVER.search(lists[i]["name"])}
+    found = {i: LEFTOVER.search(lists[i]["name"]) for i in choices}
+    sure = {i: _given(lists, i, lists[i]["name"], m) for i, m in found.items() if m}
+    vague, printed = False, bool(sure)
     for note in p["notes"]:
-        for clause in re.split(r";|(?<=[a-z'\"\)])\.\s", note):
+        for clause in re.split(r";|(?<=[a-z'\"\)])\.\s(?![Oo]r\b)", note):
             m = LEFTOVER.search(clause)
-            if m:
-                who = _list_names(clause[:m.start()])
-                for i in [i for i in choices if named[i] & who] or choices:
-                    out.setdefault(i, list(range(i)))
-    return out
+            if m and not ADVICE.search(clause[:m.start()]):
+                who = _takers(lists, choices, clause, m)
+                vague = vague or who is None and not printed
+                for i in who or ():
+                    sure[i] = sorted({*sure.get(i, ()), *_given(lists, i, clause, m)})
+    return sure, {i: list(range(i)) for i in choices} if vague else sure
 
 
 def _carries(b, longest=False):
@@ -397,6 +463,22 @@ def _open_units(p):
     if total and not _total_held(p, 1) and _beyond(p, 1, True) > 0.05:
         return [(round(total[1] - sum(_still(lists[i], ()) for i in w), 2), True) for w in _read(p, "ways")]
     return [(round(_missing_on(p, w), 2), False) for w in _read(p, "ways")]
+
+
+def _shares(p):
+    """Whether the page says that the units its lists do not ask for come from the same lists."""
+    return any(SHARED.search(t) or p["total"] and any(abs(float(n) - p["total"][0]) < EPS for n in TOTAL_FROM.findall(t))
+               for t in p["notes"] + [b["name"] for b in p["lists"]])
+
+
+def _strict(p):
+    """The plan less the room its page does not plainly give: units no list accounts for, unless the page says they
+    come from its lists, and leftover courses in a list no note names. None where that takes nothing away."""
+    sure, wide = _read(p, "leftover")
+    guessed = any(units for units, _ in _read(p, "open")) and not _shares(p)
+    if sure == wide and not guessed:
+        return None
+    return dict(p, leftover=(sure, sure), open=[(0.0, False) for _ in p["open"]] if guessed else p["open"])
 
 
 def _unlisted(p):
@@ -718,11 +800,18 @@ def _asks_known(cert):
     return min(sum(_still(b, ()) for b in w) for w in ways) - cert["total"][1] < ONE_COURSE - 0.05
 
 
+def _firm(cert, degree, n, m):
+    """Whether the count needs no room the degree's page does not plainly give (_strict)."""
+    strict = _read(degree, "strict")
+    return strict is None or count(cert, strict) == (n, m)
+
+
 def proven(cert, degree, n, m):
     """Whether the two records carry the count N of M: the certificate's lists ask for the units it prints, no more and
-    no less, so M is known; and where a course is said not to count, the degree's hold its own, on every way."""
-    known = _asks_known(cert) and _total_held(cert, 0) and bool(_read(cert, "whole"))
-    return known and (n == m or (_all_listed(cert, degree) and _total_held(degree, 1)
+    no less, so M is known; the degree's page gives the room; and where a course is said not to count, the degree's
+    lists hold its own units, on every way."""
+    known = _asks_known(cert) and _total_held(cert, 0) and bool(_read(cert, "whole")) and _firm(cert, degree, n, m)
+    return known and (n == m or (_all_listed(cert, degree) and (_total_held(degree, 1) or _shares(degree))
                                  and len(_read(degree, "whole")) == len(_read(degree, "ways"))))
 
 
@@ -730,7 +819,7 @@ def short_of_room(cert, degree, codes, n, m):
     """Whether the degree's limits keep a course it lists from counting: the count loses more courses than it would
     if every course among `codes`, the degree's whole set, had a place. Not said where the certificate's lists do not
     say what it asks for: one of them may be no requirement (MiraCosta 21991)."""
-    if n == m or not (_asks_known(cert) and _all_listed(cert, degree)):
+    if n == m or not (_asks_known(cert) and _all_listed(cert, degree) and _firm(cert, degree, n, m)):
         return False
     a, b = count(cert, as_listed(codes))
     return m - n > b - a
