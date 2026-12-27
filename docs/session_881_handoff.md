@@ -29,6 +29,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 112 (Dec 27, 22:17Z by the clock)
+
+- **#5625 (Courses fold):** `suite (2)` failed on `1c4ce84ce` (one test, `priority_row_acts`: a ruling on Copper Mountain's CS 86 matched its broad pattern). Fixed and pushed as `b93af9590`; the other five suites had passed. The priority list now says *ruled ADDS M1012 to retire*, not *retired*. That failure's notice needs nothing more.
+- **#5623 (Sierra's blue header):** ready, green, `clean`; waits only for the merge workflow. **#5624 (funding links):** when `test` is green on `82bbcb15e4d9394a0d692eba7e1c7d5894c07425`, post the Ready line for COBIx. **#5626 (first 688 outcomes):** cleared by COBIx, waits on `test`.
+- The 22:15Z check-in fired: everything it named has merged. A new one is armed for about 23:10Z.
+- Told Sam at 22:16Z: Sierra's yes recorded, the failed test and its fix, the wording of the retirements. Sam has nothing open to answer.
+
 ## NEWEST STATE, 111 (Dec 27, 22:13Z by the clock, after the twenty-ninth compact)
 
 - **#5623 (Sierra's blue header):** ready, every check green, low risk, so it merges by itself. PR text carries Sam's words. `cpl_memory` row `r-sierra-page-takes-the-blue-header-sam-2026-12-27` is saved and logged. **Left, in one docs pull request after #5624 merges:** a row in `sam_rulings.md`; one line in `docs/reference/lanes/sierra-page-redesign.md` (it holds 19,954 of 20,000 bytes, so move a finished paragraph to its lessons doc first); then see the page live.
