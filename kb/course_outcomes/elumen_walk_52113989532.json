@@ -1,14 +1,14 @@
 {
  "run": "52113989532",
- "at": "2026-12-27T13:45:41Z",
+ "at": "2026-12-27T13:58:27Z",
  "tenants": [
   {
-   "tenant": "mendocino",
+   "tenant": "barstow",
    "signed_in": true,
-   "departments": 77,
-   "listed": 1021,
+   "departments": 65,
+   "listed": 468,
    "deactivated": 0,
-   "read": 1021,
+   "read": 468,
    "unread": 0,
    "stopped": null
   }
