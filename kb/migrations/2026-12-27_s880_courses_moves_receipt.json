@@ -1,0 +1,432 @@
+{
+  "_what": "Receipt for kb/migrations/2026-12-27_s880_courses_moves.sql: 40 courses move to the common subject first ruled for each.",
+  "migration": "kb/migrations/2026-12-27_s880_courses_moves.sql",
+  "rollback": "kb/migrations/2026-12-27_s880_courses_moves_rollback.sql",
+  "filer": "kb/_file_courses_moves_dec27.py",
+  "source_receipts": [
+    "kb/migrations/2026-12-26_s879_courses_rulings_receipt.json",
+    "kb/migrations/2026-12-27_s880_courses_rulings_receipt.json"
+  ],
+  "table": "public.kb_curation",
+  "cohort_reviewer_email": [
+    "cc-subjects-s880b@bot"
+  ],
+  "decided_at": "2026-12-27",
+  "decided_in_the_words": "Move the 40 courses",
+  "rows": 40,
+  "rows_md5": "57cae288e6ab427011892a1cb10db7c0",
+  "new_rows": [
+    {
+      "course": "BUSI M1009",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1012",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1035",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1054",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1076",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1090",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1092",
+      "to": "Political Science",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1093",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1097",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1137",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1224",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1269",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1295",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1335",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1336",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1341",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1390",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1423",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1424",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1439",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1453",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M1455",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M9011",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M9017",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M9138",
+      "to": "Furniture Making",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M9165",
+      "to": "Accounting",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "BUSI M9176",
+      "to": "Office Technologies",
+      "confirmed_as": "Business"
+    },
+    {
+      "course": "CRIM M1063",
+      "to": "Health",
+      "confirmed_as": "Administration of Justice"
+    },
+    {
+      "course": "CRIM M1330",
+      "to": "Work Experience Instructors",
+      "confirmed_as": "Administration of Justice"
+    },
+    {
+      "course": "ENGL M1105",
+      "to": "Film and Media Studies",
+      "confirmed_as": "English"
+    },
+    {
+      "course": "ENGL M1292",
+      "to": "Film and Media Studies",
+      "confirmed_as": "English"
+    },
+    {
+      "course": "ENGL M1325",
+      "to": "Film and Media Studies",
+      "confirmed_as": "English"
+    },
+    {
+      "course": "ENGL M1381",
+      "to": "Film and Media Studies",
+      "confirmed_as": "English"
+    },
+    {
+      "course": "ENGL M1414",
+      "to": "Communication Studies",
+      "confirmed_as": "English"
+    },
+    {
+      "course": "ENGL M9031",
+      "to": "Library Science",
+      "confirmed_as": "English"
+    },
+    {
+      "course": "FTVE M1096",
+      "to": "Commercial Music",
+      "confirmed_as": "Film and Media Studies"
+    },
+    {
+      "course": "FTVE M1103",
+      "to": "Commercial Music",
+      "confirmed_as": "Film and Media Studies"
+    },
+    {
+      "course": "HIST M1195",
+      "to": "Counseling",
+      "confirmed_as": "History"
+    },
+    {
+      "course": "HTEC M9003",
+      "to": "Older Adults: Noncredit",
+      "confirmed_as": "Health Care Ancillaries"
+    }
+  ],
+  "before_values": [
+    {
+      "course": "BUSI M1434",
+      "field": "discipline",
+      "value": "Business",
+      "reviewed_at": "2026-12-27 13:37:57.179+00",
+      "to": "Accounting"
+    }
+  ],
+  "stays": {
+    "BUSI M1365": "saved on its own as Interdisciplinary Studies; not one of the 40"
+  },
+  "remint_inputs": {
+    "singles_under_another_code": [
+      {
+        "mid": "BUSI M1009",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1012",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1035",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1054",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1076",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1090",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1092",
+        "to_subject": "Political Science",
+        "to_code": "POLS"
+      },
+      {
+        "mid": "BUSI M1093",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1097",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1137",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1224",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1269",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1295",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1335",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1336",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1341",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1390",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1423",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1424",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "BUSI M1439",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1453",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M1455",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M9011",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M9017",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M9138",
+        "to_subject": "Furniture Making",
+        "to_code": "WWKF"
+      },
+      {
+        "mid": "BUSI M9165",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      },
+      {
+        "mid": "BUSI M9176",
+        "to_subject": "Office Technologies",
+        "to_code": "BSOT"
+      },
+      {
+        "mid": "CRIM M1063",
+        "to_subject": "Health",
+        "to_code": "HLTH"
+      },
+      {
+        "mid": "CRIM M1330",
+        "to_subject": "Work Experience Instructors",
+        "to_code": "WEXP"
+      },
+      {
+        "mid": "ENGL M1105",
+        "to_subject": "Film and Media Studies",
+        "to_code": "FTVE"
+      },
+      {
+        "mid": "ENGL M1292",
+        "to_subject": "Film and Media Studies",
+        "to_code": "FTVE"
+      },
+      {
+        "mid": "ENGL M1325",
+        "to_subject": "Film and Media Studies",
+        "to_code": "FTVE"
+      },
+      {
+        "mid": "ENGL M1381",
+        "to_subject": "Film and Media Studies",
+        "to_code": "FTVE"
+      },
+      {
+        "mid": "ENGL M1414",
+        "to_subject": "Communication Studies",
+        "to_code": "COMM"
+      },
+      {
+        "mid": "ENGL M9031",
+        "to_subject": "Library Science",
+        "to_code": "LIBR"
+      },
+      {
+        "mid": "FTVE M1096",
+        "to_subject": "Commercial Music",
+        "to_code": "MUSC"
+      },
+      {
+        "mid": "FTVE M1103",
+        "to_subject": "Commercial Music",
+        "to_code": "MUSC"
+      },
+      {
+        "mid": "HIST M1195",
+        "to_subject": "Counseling",
+        "to_code": "COUN"
+      },
+      {
+        "mid": "HTEC M9003",
+        "to_subject": "Older Adults: Noncredit",
+        "to_code": "OLAD"
+      },
+      {
+        "mid": "BUSI M1434",
+        "to_subject": "Accounting",
+        "to_code": "ACCT"
+      }
+    ]
+  },
+  "status": "built, not applied"
+}
