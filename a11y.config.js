@@ -1029,7 +1029,7 @@ async function seedCommonsSlides(page, theme, word, title) {
     require("child_process").execFileSync("python3", ["kb/_build_deck_example.py", "--out", out], { cwd: __dirname });
     await page.route("**/kb/status/deck_example.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
   }
-  if (word === "bridge") {
+  if (word === "bridge" || word === "review") {   /* both slides read the one file */
     const out = require("path").join(require("os").tmpdir(), "deck_bridge_" + process.pid + ".json");
     require("child_process").execFileSync("python3", ["kb/_build_deck_bridge.py", "--out", out], { cwd: __dirname });
     await page.route("**/kb/status/deck_bridge.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
@@ -1045,10 +1045,11 @@ async function seedCommonsSlides(page, theme, word, title) {
   await page.waitForTimeout(900);
 }
 
-// The database schema is a slide a reader presses (Sam, 2026-12-27): a key is pressed, so its lit tables are measured too.
+// The database schema is a slide a reader presses (Sam, 2026-12-27): a key is pressed, so its lit tables are measured too. This one lights a planned
+// table and leaves two others unlit.
 async function seedCommonsSchema(page, theme) {
   await seedCommonsSlides(page, theme, "schema", "Database schema");
-  await page.evaluate(() => document.querySelector('#commons-deck .how-key[data-k="credential"]').click());
+  await page.evaluate(() => document.querySelector('#commons-deck .how-key[data-k="mid"]').click());
   await page.waitForTimeout(300);
 }
 
@@ -4436,6 +4437,38 @@ module.exports = {
     routes: [{ hash: "commons/lists/slides/bridge", name: "commons-slides-bridge" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsSlides(page, "light", "bridge", "Courses connected to credentials for equal access"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-review": {
+    file: "index.html",
+    title: "College Collections: the slide of a credit review, for credit from another college",
+    routes: [{ hash: "commons/lists/slides/review", name: "commons-slides-review" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "review", "One shared course list behind every credit decision"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-review-dark": {
+    file: "index.html",
+    title: "College Collections: the slide of a credit review, dark",
+    routes: [{ hash: "commons/lists/slides/review", name: "commons-slides-review-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "dark", "review", "One shared course list behind every credit decision"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-doors": {
+    file: "index.html",
+    title: "College Collections: the slide of three doors to one shared course list",
+    routes: [{ hash: "commons/lists/slides/doors", name: "commons-slides-doors" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "doors", "Three doors to one shared course list"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-governance": {
+    file: "index.html",
+    title: "College Collections: the data governance slide, with its planned partner line",
+    routes: [{ hash: "commons/lists/slides/governance", name: "commons-slides-governance" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "governance", "Data governance"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-systems": {

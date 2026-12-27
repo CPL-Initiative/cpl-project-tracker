@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The figures of the deck's slide 'bridge': courses connected to credentials, on one example (Sam, 2026-12-27).
+"""The figures of the deck's slide 'bridge': courses connected to credentials, on one example (Sam, 2026-12-27), and of the slide 'review'.
 
 The picks stand in kb/reference/deck_bridge_example.json: one shared ID and one credential. Every figure is counted here at each publish:
   the local courses, their colleges and titles     unified_courses_members.js (one college under two names is one college)
@@ -10,6 +10,13 @@ The picks stand in kb/reference/deck_bridge_example.json: one shared ID and one 
   the programs that list one of the courses        kb/reference/coci_program_course_file.csv.gz, active programs and courses
   the map                                          veteran-sprint-map/california.geojson and data.py, each college's place at city level
 A figure whose source cannot be read is left out, never shown as zero. With no members or no map there is no slide.
+
+The slide 'review' (credit from another college, planned) has an example of its own, the picks' "review": one shared ID that many colleges teach.
+  its credit courses, colleges and pairs           unified_courses_members.js; a course with no units is noncredit and is left out, and a pair is two
+                                                   courses at two different colleges
+  the courses C-ID's faculty reviewers approved    kb/reference/cid_articulations.json, C-ID's own list, with the day it was taken
+  the courses with a description on file           unified_courses_member_desc.js, in step with the members
+  the courses whose outcomes are collected         the newest kb/status/mid_outcomes_compare_*.json.gz
 
     python3 kb/_build_deck_bridge.py --out kb/status/deck_bridge.json      (never committed)
 """
@@ -136,6 +143,48 @@ def awarding(root, pick, mine):
     return {at[int(i)] for i, v in got.items() if v and any((at[int(i)], code(c)) in mine for c, _ in v[1])}
 
 
+def named(c):
+    """A college's name as it writes it: the members file holds Cañada College with a broken letter."""
+    c = c.strip()
+    try:
+        return c.encode("latin-1").decode("utf-8")
+    except UnicodeError:
+        return c
+
+
+def approved(root, i, listed):
+    """How many of an ID's courses C-ID's faculty reviewers have approved for it, and the day C-ID's list was taken. The join is the college and
+    the course code, never the title. A code left over on both sides joins on its number, because a college may write its subject two ways
+    (MUSIC 10 and MUS 10). Two courses approved only as a pair are left out."""
+    ref = read(root, "kb/reference/cid_articulations.json")
+    bare = lambda s: re.sub(r"[^A-Z0-9]", "", code(s))
+    theirs = {(named(a["college"]), bare(a["subject"] + " " + a["number"])): (named(a["college"]), bare(a["number"]))
+              for a in ref["articulations"] if a["cid"] == i and not a.get("sequence")}
+    ours = {(named(c), bare(n)): (named(c), bare(n.split()[-1])) for c, n in listed}
+    left = {v for k, v in theirs.items() if k not in ours}
+    return sum(1 for k, v in ours.items() if k in theirs or v in left) or None, ref["_ingested_at"]
+
+
+def described(root, i, n, keep):
+    """How many of an ID's kept courses have their description on file. The file holds all the members in their order; out of step, it counts for nothing."""
+    D = js(root, "unified_courses_member_desc.js")["desc"][i]
+    if len(D) != n:
+        raise ValueError("the descriptions are out of step with the members")
+    return sum(1 for k in keep if (D[k] or "").strip()) or None
+
+
+def review(root, pick, one, mem):
+    """The slide 'review': one shared ID, and the evidence on file beside each of its credit courses. Noncredit courses carry no units, and none is credit to bring."""
+    i, rows = pick["id"], mem["members"][pick["id"]]
+    keep = [n for n, x in enumerate(rows) if x.get("u")]
+    listed = [(mem["colleges"][rows[k]["c"]].strip(), code(rows[k]["n"])) for k in keep]
+    at = [one.get(c, c) for c, _ in listed]
+    said = maybe("the courses C-ID approved", lambda: approved(root, i, listed)) if pick["id_kind"] == "C-ID" else None
+    return {"id": i, "id_kind": pick["id_kind"], "course": pick["course"], "courses": len(keep), "colleges": len(set(at)),
+            "pairs": sum(1 for n, a in enumerate(at) for b in at[n + 1:] if a != b), "approved": said and said[0], "approved_as_of": said and said[0] and said[1],
+            "descriptions": maybe("the descriptions on file", lambda: described(root, i, len(rows), keep)), "outcomes": maybe("the outcomes collected", lambda: outcomes(root, pick, listed)) or None}
+
+
 def outcomes(root, pick, listed):
     newest = sorted(glob.glob(os.path.join(root, "kb/status/mid_outcomes_compare_*.json.gz")))[-1]
     with gzip.open(newest, "rt", encoding="utf-8") as f:
@@ -177,7 +226,8 @@ def build(root=ROOT, pick=None):
             "courses": len(rows), "colleges": len(colleges), "titles": len({re.sub(r"\s+", " ", x["t"]).strip().lower() for x in rows}),
             "outcomes": maybe("the outcomes collected", lambda: outcomes(root, pick, listed)), "skills": [s["domain"] for s in skills] if skills else None,
             "illustrative": "illustrative" in align.get("method", "") if align else None, "today": len(today) or None,
-            "programs": reach[0], "program_colleges": reach[1], "programs_as_of": reach[2], "map": drawn(root, pick, colleges, today)}
+            "programs": reach[0], "program_colleges": reach[1], "programs_as_of": reach[2], "map": drawn(root, pick, colleges, today),
+            "review": maybe("the review example", lambda: review(root, pick["review"], one, mem)) if pick.get("review") else None}
 
 
 if __name__ == "__main__":
@@ -188,3 +238,4 @@ if __name__ == "__main__":
     with open(out, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
     print("deck bridge:", ", ".join("%s %s" % (k, d[k]) for k in ("courses", "colleges", "titles", "outcomes", "today", "programs")), "%d bytes" % len(json.dumps(d)))
+    print("deck review:", ", ".join("%s %s" % (k, v) for k, v in (d["review"] or {"left out": "no example"}).items()))
