@@ -10,7 +10,7 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 Spend: not available; 2026-12-27T12:54Z to 2026-12-27T15:45Z.
 
-You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (8:35 AM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note; the vault note and the friction step come at the close. The running notes are on `claude/s881-notes`; the 21 memory rows are on `kb/receipts/cpl_memory_s880_2026-12-27.json`, whose `status` says when they were written.
+You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (8:35 AM PT, December 27), and it refreshes this file at its close. A full one; skipped: the Pipeline tab (no re-mint), both READMEs and a new KB note; the vault note comes at the close. Friction: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB. The running notes are on `claude/s881-notes`; the 21 memory rows are on `kb/receipts/cpl_memory_s880_2026-12-27.json`, whose `status` says when they were written.
 
 **Read in order:** this file · [`commons`](reference/lanes/commons.md) · [`my-college-action-page`](reference/lanes/my-college-action-page.md) · [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) · [the missing pieces plan](plans/missing_pieces_run_plan.md) · the December 27 rows of [`sam_rulings`](reference/sam_rulings.md) · COBIx's newest comments on the open pull requests and [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358).
 
@@ -25,7 +25,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 - **CPL Pathways:** a CPL chip keeps the reader's place (#5585), a pathway has an address to share (#5586), the front page shows its figures in seconds (#5588, seen live), and the first press on a program counts (#5592).
 - **College Collections:** more exhibit names pass on evidence (#5583); a daily limit on the rows the public forms add (#5584, applied); the M-ID strategy note (#5581).
 - **The funding page's header** is the College Collections header (#5595).
-- **Outlines going in, one college at a time** (`claude/elumen-loads-s880`): Mendocino is live, 1,974 rows for 991 courses; then Barstow, Woodland and Palo Verde.
+- **Outlines going in, one college at a time** (`claude/elumen-loads-s880`): Mendocino (1,974 rows), Barstow (920) and Woodland (642) are live; Palo Verde follows.
 
 ## Next, in order
 1. **The live CPL Pathways pages, like [the mock](https://claude.ai/artifact/YUD2xUAbL5jRZfztzwt1cc)** (private; Sam's yes, 7:58 AM PT; [`my-college-action-page`](reference/lanes/my-college-action-page.md)). **Nothing goes live until his two additions are on the mock and he has seen it** (8:08 and 8:11 AM PT): Credit for Being You as one journey with CPL Pathways, and room for credit from another college, whose words and plan are in the vault's `20261227` project note. Under way: the front page and Sierra's guide (`claude/pathways-live-front-s880`), the plan for the other seven views (`claude/pathways-build-plan-s880`), the blue header on the other public pages (`claude/public-band-pages-s880`). New rules: that header is the public standard, and links lose their underline at rest ([spec](kb-notes/reference-ui-design-system.md)).
