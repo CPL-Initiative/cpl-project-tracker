@@ -81,6 +81,29 @@ One ID lets one piece of work serve every college that teaches the course.
 **On December 27, 2026,** the shared description and the chips are live. The shared SLO set comes next: outcomes are collected course by
 course and are not yet consolidated. The alignment scores on file are illustrative.
 
+## The life of an M-ID, today and envisioned
+
+Sam, December 27, 2026: *"can you add a slide to illustrate the lifecycle of a MID, bot how it takes shape currently and is used and how
+in the future it is envisioned as the model curricula reference to submit a new CIDx application."* The College Collections slide *The life
+of an M-ID* draws three parts.
+
+1. **Takes shape, today.** Local courses that have no C-ID or CCN join under one M-ID. Their descriptions and learning outcomes gather
+   under it.
+2. **In use, today.** A student brings it to any college that teaches the course and asks for credit. Approved CPL at one or more colleges
+   strengthens it, and feedback from colleges refines it.
+3. **Model curriculum, envisioned.** Discipline faculty shape the joined description and outcomes into one model curriculum and submit it
+   for a C-IDx. With the Academic Senate's approval, the C-IDx takes the M-ID's place.
+
+The Academic Senate decides the third part, so pages tag it *Envisioned*. Its handbook (Fall 2022,
+`docs/reference/cid_tmc_adt_handbook_f2022.pdf`) sets the terms:
+
+- C-ID has covered *"non-transfer-oriented career education fields"* since 2007, and for these *"only community college faculty are
+  involved in the development and review processes."*
+- The approval covers the shared description. Each college then submits its own course for peer review, and *"colleges with an approved
+  C-ID designator must accept other college courses with the same approval."*
+- The paper for one course is a *course descriptor*. *Model curriculum* is the handbook's name for a whole certificate or degree, so the
+  application itself should say *descriptor*.
+
 ## Rules that follow
 
 - No page, letter or slide says or implies that an M-ID guarantees transfer.
