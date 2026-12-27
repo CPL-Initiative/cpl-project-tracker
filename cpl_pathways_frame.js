@@ -246,7 +246,9 @@
         p.trail.appendChild(el("li", null, [at]));
       });
     }
-    p.band.className = "cplpf-band cpl-band is-" + o.shape + (o.shape === "tall" && o.hero === false ? " no-story" : "");
+    // The standard's shade lies under a line of words that crosses the light on the header's floor; a story stands on the light itself.
+    var tall = o.shape === "tall";
+    p.band.className = "cplpf-band cpl-band " + (tall ? "" : "cpl-band-words ") + "is-" + o.shape + (tall && o.hero === false ? " no-story" : "");
     seatHero(o.shape === "tall" ? o.hero || null : null);
     p.head.hidden = !o.title;
     if (p.title.textContent !== (o.title || "")) p.title.textContent = o.title || "";
