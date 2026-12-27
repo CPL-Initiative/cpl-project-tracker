@@ -1,5 +1,5 @@
 {
- "_about": "The example on the slide 'bridge' of the College Collections deck: one credential and one course, from the local courses to equal access at every college that teaches it. Sam, December 27, 2026, typed in session: \"i want the slide to show how in the end, all colleges with intro to networking adopt the exhibit and now students get equal access throughout the system.\" Later that morning Sam asked for another CompTIA certification, one whose course has no C-ID, \"Because it would need an MID.\" Linux+ is that one: Network+, A+, Security+, Cloud+, Project+, PenTest+ and CySA+ each have a C-ID course. \"review\" is the example on the next slide, credit from another college, which is planned: a course many colleges teach, whose C-ID joins them. This file holds the picks and the map points only. kb/_build_deck_bridge.py counts every figure at each publish.",
+ "_about": "The example on the slide 'bridge' of the College Collections deck: one credential and one course, from the local courses to equal access at every college that teaches it. Sam, December 27, 2026, typed in session: \"i want the slide to show how in the end, all colleges with intro to networking adopt the exhibit and now students get equal access throughout the system.\" Later that morning Sam asked for another CompTIA certification, one whose course has no C-ID, \"Because it would need an MID.\" Linux+ is that one: Network+, A+, Security+, Cloud+, Project+, PenTest+ and CySA+ each have a C-ID course. \"review\" is the example on the next slide, credit from another college, which is planned: a course many colleges teach, whose C-ID joins them. Its courses are already approved, so they need no new review (Sam, December 27, 2026: \"they have already been through an approval process and don't need another one\"); \"no_c_id\" is the course an evaluator looks at, one that has no C-ID. This file holds the picks and the map points only. kb/_build_deck_bridge.py counts every figure at each publish.",
  "id": "ITIS M1050",
  "id_kind": "M-ID",
  "course": "Introduction to Unix/Linux",
@@ -8,7 +8,12 @@
  "review": {
   "id": "MUS 100",
   "id_kind": "C-ID",
-  "course": "Music Appreciation"
+  "course": "Music Appreciation",
+  "no_c_id": {
+   "id": "ITIS M1050",
+   "id_kind": "M-ID",
+   "course": "Introduction to Unix/Linux"
+  }
  },
  "one_college": {
   "San Diego College of Continuing Education Credit": "San Diego College of Continuing Education"
