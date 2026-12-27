@@ -436,8 +436,8 @@ table.data tr.total td, table.data tr.total th { font-weight: 700; background: v
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 12px 14px; box-shadow: var(--shadow);
 }
-.res a.res-title { font-weight: 700; color: var(--seal-blue-text); display: inline-block; min-height: 24px; padding: 3px 0 0; text-decoration: none; }
-.res a.res-title:hover { text-decoration: underline; }
+.res a.res-title { font-weight: 700; color: var(--cobalt); display: inline-block; min-height: 24px; padding: 3px 0 0; text-decoration: none; }
+.res a.res-title:hover, .res a.res-title:focus-visible { text-decoration: underline; }
 .res .res-desc { font-size: .86rem; color: var(--muted); margin-top: 3px; }
 
 /* ── Image figures (preserved screenshots) ─────────────────────────────── */
@@ -475,7 +475,7 @@ figure figcaption { font-size: .85rem; color: var(--muted); padding: 8px 14px; b
 /* ── TOC ───────────────────────────────────────────────────────────────── */
 .toc { columns: 2; column-gap: 28px; font-size: .94rem; }
 .toc a { display: block; padding: 5px 0; font-weight: 400; text-decoration: none; }  /* ≥24px target height (WCAG 2.5.8) */
-.toc a:hover { text-decoration: underline; }
+.toc a:hover, .toc a:focus-visible { text-decoration: underline; }
 @media (max-width: 560px) { .toc { columns: 1; } }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
@@ -560,7 +560,7 @@ button.fs-show-all {
   font: inherit; font-weight: 400; font-size: 1rem; line-height: 1.4;
   color: var(--cobalt); text-decoration: none; cursor: pointer;
 }
-button.fs-show-all:hover, button.fs-show-all:focus-visible { text-decoration: none; }
+button.fs-show-all:hover, button.fs-show-all:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 button.fs-show-all:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 2px; }
 button.fs-show-all[hidden] { display: none !important; }
 

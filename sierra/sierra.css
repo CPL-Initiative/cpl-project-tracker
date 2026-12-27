@@ -166,7 +166,7 @@ a { text-decoration: none; text-underline-offset: 3px; }
   flex: 0 0 auto; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; cursor: pointer;
   font: 700 1rem var(--sierra-font); color: var(--sierra-on-heading); background: var(--sierra-heading);
 }
-.s-send:hover { text-decoration: underline; text-underline-offset: 3px; }
+.s-send:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
 .s-send:disabled { opacity: .6; cursor: default; text-decoration: none; }
 
 .s-status { font-size: .875rem; color: var(--sierra-muted); }

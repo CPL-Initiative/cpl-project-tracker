@@ -193,7 +193,7 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .badge { display: inline-flex; align-items: center; min-height: 24px; padding: 1px 9px; border-radius: 999px; font: inherit; font-size: .76rem; font-weight: 700; white-space: nowrap; border: 1px solid transparent; cursor: pointer; }
 .badge.sw { background: var(--b-sw-bg); color: var(--b-sw-fg); border-color: var(--b-sw-line); }
 .badge.ai { background: var(--b-ai-bg); color: var(--b-ai-fg); border: 1px dashed var(--b-ai-line); }
-.badge:hover { text-decoration: underline; text-underline-offset: 2px; }
+.badge:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 2px; }
 .tbl td.rec .badges { flex-wrap: nowrap; gap: 4px; }
 .tbl td.rec .badge { font-size: .7rem; padding: 0 7px; }
 /* Folds (#3405, Sam 2026-11-16): the introduction starts closed, the review strip and each field group open; a review
@@ -643,7 +643,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 <script src="./adopt.js"></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 27, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261227-184221Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 27, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261227-201201Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

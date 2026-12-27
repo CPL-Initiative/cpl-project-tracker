@@ -320,6 +320,9 @@ check("the program reads CPL Initiative, outside Sam's title",
   const back = (sel) => (rules.find(([s]) => s === `${sel}:hover, ${sel}:focus-visible`) || [])[1] || "";
   check("(i1) CSS: ⭐ the underline returns under the pointer and at keyboard focus, on a link and on a control",
     ["a", ".btn"].every((sel) => /text-decoration:\s*underline/.test(back(sel))) && /text-decoration:\s*none/.test((rules.find(([s]) => s === ".btn") || [])[1] || ""));
+  // On its card a resource's title is the one word to press, and navy is the ink of the headings above it.
+  check("(i1) CSS: ⭐ a resource's title is link blue, apart from a heading's navy",
+    /color:\s*var\(--cobalt\)/.test((rules.find(([s]) => s === ".res a.res-title") || [])[1] || ""));
   const OPT_OUT = [".toc a", ".person .pe a", ".res a.res-title", ".skip-link"];
   const offenders = rules.filter(([sel, body]) => /font-weight:(?!\s*600\b)/.test(body) &&
     sel.split(",").map((s) => s.trim()).some((s) => /(^|[\s>+~])a([.:#\[]|$)|\.skip-link/.test(s) && OPT_OUT.indexOf(s) < 0));

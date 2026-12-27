@@ -866,7 +866,8 @@ body.u-dark .u-views-menu,body.u-dark .u-show-menu,body.u-dark .sug{box-shadow:0
 .u-skip:focus{left:8px;top:8px}
 .u-tok-go{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;
   display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;min-height:24px}
-.u-tok-go:hover .u-tok-l{color:var(--text-strong);text-decoration:underline}
+.u-tok-go:hover .u-tok-l{color:var(--text-strong)}
+.u-tok-go:is(:hover,:focus-visible) .u-tok-l{text-decoration:underline}
 .u-tok-go:focus-visible{outline:2px solid var(--cobalt);outline-offset:1px;border-radius:4px}
 .u-tok-k{font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
 .u-tok-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
