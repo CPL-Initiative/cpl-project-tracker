@@ -153,15 +153,23 @@ TWO_LISTS = [lst("Core", "all", ["AJ 101"]), lst("Choose two", "choose_courses",
 check("a course the core takes leaves its place in the choice to another", count(CERT, [
     lst("Core", "all", ["AJ 101"]), lst("Choose one", "choose_courses", ["AJ 101", "AJ 102"], 1),
     lst("Choose one", "choose_courses", ["AJ 102", "AJ 104"], 1)]) == (3, 4))
+check("a course placed on an \"A or B\" line moves to its other line when the next course needs that one", count(
+    [lst("Required", "all", ["AJ 101", "AJ 102"])], [lst("Core", "all", ["AJ 101/AJ 102", "AJ 101/AJ 104"])]) == (2, 2))
 LAST = lst("Choose one course from the following list: (Any course not used above)", "choose_courses", ["AJ 110"], 1)
 check("\"Any course not used above\" opens the list to what the choices above left over", count(CERT, TWO_LISTS + [LAST]) == (4, 4)
       and count(CERT, TWO_LISTS + [dict(LAST, name="Choose one")]) == (3, 4))
 check("a reader's note that says so opens it too", count(CERT, TWO_LISTS + [dict(LAST, name="Choose one")],
       notes=["The second list also takes any course not used in the first."]) == (4, 4))
-check("and a list that refuses a used course stays closed", count(CERT, TWO_LISTS + [dict(LAST, name="Choose one")],
-      notes=["A course may not be used in two lists."]) == (3, 4))
+check("and a note that only refuses a used course leaves the list closed", count(CERT, TWO_LISTS + [dict(LAST, name="Choose one")],
+      notes=["A course may not be used in two lists.", "The last course cannot be one used above."]) == (3, 4))
+check("a refusal before the permission does not close it (Santiago Canyon 32042)", count(CERT, TWO_LISTS + [dict(LAST, name="Choose one")],
+      notes=["List B adds 'a course from List A. May not be a course used to satisfy the requirements in List A.' "
+             "The second List B course may be any unused List A course (AJ 104, AJ 105)"]) == (4, 4))
 check("the degree's options are read one at a time, the one that takes the most", count(CERT, [
-    lst("Option 1", "all", FOUR[:2] + OTHERS, group="Options"), lst("Option 2", "all", FOUR[:3], group="Options")]) == (3, 4))
+    lst("Option 1", "all", FOUR[:2] + OTHERS, group="Options"), lst("Option 2", "all", FOUR[1:], group="Options")]) == (3, 4))
+check("and so are the certificate's, the shortest where every course of each counts", count([lst("Core", "all", FOUR[:1]),
+    lst("Option 1", "all", FOUR[1:3], group="Options"), lst("Option 2", "all", FOUR[3:], group="Options")],
+    [lst("Core", "all", FOUR)]) == (2, 2))
 check("M is what the certificate asks for, not what it lists", count(
     [lst("Core", "all", FOUR[:2]), lst("Choose one", "choose_courses", FOUR[2:] + OTHERS, 1)],
     [lst("Core", "all", FOUR)]) == (3, 3))

@@ -55,7 +55,6 @@ _NOT_USED = r"(?:not|n't)\s+(?:(?:already|previously|yet|been|being|otherwise|al
 LEFTOVER = re.compile(
     r"\bunused\b|\b(?:any|anything|one|a|an|another)\b(?:(?!\b(?:following|below|was|were|is|are|if)\b)[^.;:]){0,90}?\b"
     + _NOT_USED + r"|\bmay use course from[^.;:]{0,60}?\b" + _NOT_USED, re.I)
-REFUSES = re.compile(r"\b(?:cannot|can't|must be|may not)\b", re.I)
 LIST_NAME = re.compile(
     r"\b(list|categor(?:y|ie)|group|area|section)s?\s+((?:[a-h]|\d{1,2}|i{1,3}|iv)\b(?:\s*(?:,|and|or|&|/)\s*"
     r"(?:(?:list|category|group|area|section)\s+)?(?:[a-h]|\d{1,2}|i{1,3}|iv)\b)*)", re.I)
@@ -217,7 +216,7 @@ def _leftover(p):
     for note in p["notes"]:
         for clause in re.split(r";|(?<=[a-z'\"\)])\.\s", note):
             m = LEFTOVER.search(clause)
-            if m and not REFUSES.search(clause[:m.start()]):
+            if m:
                 who = _list_names(clause[:m.start()])
                 for i in [i for i in choices if named[i] & who] or choices:
                     out.setdefault(i, list(range(i)))
