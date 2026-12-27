@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-26_s879_form_day_limits.sql
-name=s879_form_day_limits
+file=kb/migrations/2026-12-26_s879_courses_rulings.sql
+name=s879_courses_rulings
