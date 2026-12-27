@@ -4,7 +4,8 @@
 -- INSERT only, ON CONFLICT DO NOTHING, cohort cc-subjects-s880@bot. A row a person saved first stands, and the exact count then
 -- rolls the whole file back with nothing written; refile from a fresh read.
 -- Left out of its 754 rulings, from the read in kb/reference/courses_rulings_saved_live_2026-12-27.csv:
--- 221 courses a person has already saved in the Commons, and 34 held for a person (the receipt lists them).
+-- 221 courses a person has already saved in the Commons, and 34 held for a person (the receipt lists them; they wait
+-- on the tracked row hunt-courses-rulings-confirmed-since-s880, which has a recheck date).
 -- A course ruled into another common subject keeps its number until the next re-mint (docs/coursecontrolnumber_remint.md).
 -- Merging this file applies nothing: a later one-line pull request names it in kb/migrations/.apply (supabase-migrate.yml).
 -- Privacy (Rule 10 a3): a college, a course code, a title and a course number per row; no student or staff detail.

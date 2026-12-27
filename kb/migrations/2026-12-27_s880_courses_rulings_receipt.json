@@ -215,7 +215,8 @@
         "ruled": "Office Technologies",
         "since_confirmed_as": "Business"
       }
-    ]
+    ],
+    "held_on_hunt_row": "hunt-courses-rulings-confirmed-since-s880"
   },
   "remint_inputs": {
     "singles_under_another_code": [

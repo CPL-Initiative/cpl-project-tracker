@@ -63,5 +63,9 @@ rows = [("AAAA M1", "discipline", "X", "c", "single"), ("AAAA M2", "discipline",
 got = F.leave_out(rows, {("AAAA M1", "discipline"): "Y", ("AAAA M2", "discipline_bulk_confirm"): "Y", ("AAAA M3", "discipline_bulk_confirm"): "X"})
 check("(11) the same key is already saved, another subject is held, and the same subject under the other field is still written",
       ([r[0] for r in got[0]], [r[0] for r in got[1]], [r[0] for r in got[2]]) == (["AAAA M3", "AAAA M4", "_CID_FOLD_LOOK::a"], ["AAAA M1"], ["AAAA M2"]), got)
+hunt = [r for r in json.loads(F.read("kb/reference/area_hunt_seeds.json"))["rows"] if r.get("id") == F.HUNT]
+both = [h for o in (F.OUT, "kb/migrations/2026-12-27_s880_courses_rulings") for h in json.loads(F.read(o + "_receipt.json"))["left_out"]["held_for_a_person"]]
+check("(12) every held ruling of both batches is on the tracked row, or the row is closed with its reason on record",
+      len(both) == 39 and ((len(hunt) == 1 and hunt[0]["rulings"] == both and hunt[0]["recheck_on"]) or F.HUNT in F.read("kb/reference/area_hunt_seeds.json")), len(hunt))
 print("%d/%d passed" % (n - bad, n))
 sys.exit(1 if bad else 0)

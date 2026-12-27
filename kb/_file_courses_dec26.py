@@ -34,6 +34,8 @@ FOLDS = "kb/reference/cid_pattern_folds.json"
 SUBJECTS = "kb/reference/courses_rulings_2026-12-26_subjects.csv"
 CODES = "kb/discipline_canonical_subj4.json"   # each common subject's own code
 SAVED = "kb/reference/courses_rulings_saved_live_2026-12-27.csv"
+# The held rulings of both batches wait on this row of kb/reference/area_hunt_seeds.json (COBIx, #5600): none drops out silently.
+HUNT = "hunt-courses-rulings-confirmed-since-s880"
 OUT = "kb/migrations/2026-12-26_s879_courses_rulings"
 COHORT = "cc-folds-s879@bot"
 SUBJECT_COHORT = "cc-subjects-s879@bot"
@@ -156,7 +158,8 @@ def build(out, date, what, rows, sources, filer, note, extra=None):
 -- INSERT only, ON CONFLICT DO NOTHING, cohort %s. A row a person saved first stands, and the exact count then
 -- rolls the whole file back with nothing written; refile from a fresh read.
 -- Left out of its %d rulings, from the read in %s:
--- %d courses a person has already saved in the Commons, and %d held for a person (the receipt lists them).
+-- %d courses a person has already saved in the Commons, and %d held for a person (the receipt lists them; they wait
+-- on the tracked row %s, which has a recheck date).
 -- %s
 -- Merging this file applies nothing: a later one-line pull request names it in kb/migrations/.apply (supabase-migrate.yml).
 -- Privacy (Rule 10 a3): a college, a course code, a title and a course number per row; no student or staff detail.
@@ -166,7 +169,7 @@ def build(out, date, what, rows, sources, filer, note, extra=None):
 insert into public.kb_curation (course_id, field, value, reviewer_email) values
 %s
 on conflict do nothing;
-""" % (len(rows), date, what, words, filer, " and ".join(sources), md5, ", ".join(cohorts), ruled, SAVED, len(done), len(held), note, out, out, body)
+""" % (len(rows), date, what, words, filer, " and ".join(sources), md5, ", ".join(cohorts), ruled, SAVED, len(done), len(held), HUNT, note, out, out, body)
     back = """-- declared-rows: public.kb_curation %d
 -- Rollback of %s.sql. Read live first (docs/reference/data_write_rollback.md) and set the count to the rows this will
 -- touch. It takes out this file's cohort only (%s); a row a person saved since under the same key carries that
@@ -180,7 +183,8 @@ delete from public.kb_curation
                "rows": len(rows), "by_field": count, "rows_md5": md5, "before_values": "none: INSERT only", "status": "built, not applied",
                "rulings": ruled, "left_out": {"read": SAVED, "already_saved_by_a_person": len(done),
                "saved_under_another_subject": [{"course": c, "ruled": v, "saved": w} for c, _, v, w in other],
-               "held_for_a_person": [{"course": c, "ruled": v, "since_confirmed_as": w} for c, _, v, w in held]}}
+               "held_for_a_person": [{"course": c, "ruled": v, "since_confirmed_as": w} for c, _, v, w in held],
+               "held_on_hunt_row": HUNT}}
     receipt.update(extra or {})
     return {out + ".sql": sql, out + "_rollback.sql": back, out + "_receipt.json": json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"}
 
