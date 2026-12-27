@@ -9,7 +9,7 @@
 //   A. One line, in Sam's shape, built from the check record given: the standard, the date, the report linked.
 //   B. A piece with no passing check reads the division's Not yet certified, with no link.
 //   C. The line sits before the Ask Sierra script, which stays last in <body>; a second stamp replaces it in place.
-//   D. Presentation: plain words and no glyph; the link is an underlined word; the colors are the public header's
+//   D. Presentation: plain words and no glyph; the link is a blue word (Sam, 2026-12-27); the colors are the public header's
 //      tokens (no raw hex), and those tokens meet AA 4.5:1 on the page's own background in Light and in Dark.
 //
 // Run: node tests/library_check_footer.test.js
@@ -66,7 +66,8 @@ check("C ⭐ a second stamp replaces the line in place: one block, never two", (
 
 const block = (passed.match(/<!-- cpl-library-check:[\s\S]*?<!-- \/cpl-library-check -->/) || [""])[0];
 check("D ⭐ plain words: no glyph or symbol in the line", /^[\x20-\x7E]*$/.test(p.textContent));
-check("D the link is an underlined word", /\.cpl-check-line a\{color:var\(--cplh-link,inherit\);text-decoration:underline\}/.test(block));
+check("D the link is a blue word with no line at rest, bolder in its sentence; the line returns under the pointer and at keyboard focus",
+  /\.cpl-check-line a\{color:var\(--cplh-link,var\(--link,inherit\)\);font-weight:600;text-decoration:none/.test(block) && /\.cpl-check-line a:is\(:hover,:focus-visible\)\{text-decoration:underline\}/.test(block));
 check("D ⭐ its colors are the public header's tokens, never a raw hex, and no style attribute",
   /color:var\(--cplh-muted,inherit\)/.test(block) && !/#[0-9a-f]{3,8}\b/i.test(block) && !/\sstyle=/.test(block));
 check("D the line's width follows the page's measure lever", /max-width:var\(--cpl-measure,none\)/.test(block));
