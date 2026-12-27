@@ -475,7 +475,8 @@ NODES = {
                                                  {"id": 93, "text": ""}]},
     "_getPage?catalogId=7&id=92": {"page": {"id": 92, "text": "Program Summary"}, "body": [{"text": LIST}]},
     "_getPage?catalogId=7&id=91": {"page": {"id": 91, "text": "Requirements"}, "body": [{"text": "<p>BAKE 1</p>"}]},
-    "_getNavigation?id=7&parentId=2": {"navs": [{"id": 13, "text": "Math - AS-T", "aliaspath": "1/2/math-ast"}]},
+    "_getPage?catalogId=7&id=2": {"page": {"id": 2, "text": "Programs"}, "body": [{"navlist": [{"id": 80}]}]},
+    "_getNavigation?id=7&parentId=80": {"navs": [{"id": 13, "text": "Math - AS-T", "aliaspath": "1/2/math-ast"}]},
     "_getPage?catalogId=7&id=13": {"page": {"id": 13, "text": "Math - AS-T", "aliaspath": "1/2/math-ast"},
                                    "body": [{"text": "<style>.outcome {}</style><h5>Learning Outcomes</h5><p>Prove a theorem.</p>"}]},
     "_getPage?catalogId=7&id=14": 403,
@@ -515,7 +516,7 @@ check(rec["cq_outcomes"]["found_on"] == 92 and [r[0] for r in rec["cq_outcomes"]
       "cq_outcomes: an entry of tabs is read Summary first, and no tab after the one that prints them")
 asked, rec = _entry("1/2/math-ast", cache)
 again, _ = _entry("1/2/math-ast", cache)
-check(rec["cq_outcomes"]["node"] == "13" and len(asked) == 2 and len(again) == 1 and rec["cq_outcomes"]["outcomes"] == []
+check(rec["cq_outcomes"]["node"] == "13" and len(asked) == 3 and len(again) == 1 and rec["cq_outcomes"]["outcomes"] == []
       and rec["cq_outcomes"]["unlisted"] == ["Learning Outcomes\nProve a theorem."] and rec["access"] == "ok",
       "cq_outcomes: an address that ends in a word is found in its section's list, read once; outcomes in no list print their text")
 asked, rec = _entry("1/2/14", cache)

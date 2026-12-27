@@ -743,15 +743,17 @@ def cq_outcomes_read(reader, url: str, catalog: int, errors: list, sections: dic
     if not steps:
         return {"error": "cq_outcomes needs an entry's iq address, .../iq/.../<node>"}
     node = steps[-1]
+    page = lambda n: get("%s/Catalog/_getPage?catalogId=%d&id=%s" % (root, catalog, n))  # noqa: E731
+    navs = lambda n: (get("%s/Catalog/_getNavigation?id=%d&parentId=%s" % (root, catalog, n)) or {}).get("navs") or []  # noqa: E731
     if not node.isdigit():
+        # the section's own page names its lists, and a list names its entries (as cq_index walks them)
         section = steps[-2] if len(steps) > 1 else ""
         if section not in sections:
-            sections[section] = (get("%s/Catalog/_getNavigation?id=%d&parentId=%s" % (root, catalog, section)) or {}).get("navs") or []
+            sections[section] = [n for nl in C.cq_lists(page(section)) for n in navs(nl.get("id"))]
         entry = next((n for n in sections[section] if (n.get("aliaspath") or "").split("/")[-1] == node), None)
         if not entry:
             return {"error": "%s is not among the %d entries its section lists" % (node, len(sections[section]))}
         node = str(entry.get("id"))
-    page = lambda n: get("%s/Catalog/_getPage?catalogId=%d&id=%s" % (root, catalog, n))  # noqa: E731
     own = page(node)
     if own is None:
         return {"node": node, "error": "the entry's page did not answer"}
@@ -776,8 +778,7 @@ def cq_outcomes_read(reader, url: str, catalog: int, errors: list, sections: dic
             out["unlisted"].append(text[:CQ_TEXT_SHOWN])
         if p is own:
             for nl in C.cq_lists(own):
-                kids = (get("%s/Catalog/_getNavigation?id=%d&parentId=%s" % (root, catalog, nl.get("id"))) or {}).get("navs") or []
-                kids = [k for k in kids if not C.cq_hidden(k) and not C.cq_is_program(k)]
+                kids = [k for k in navs(nl.get("id")) if not C.cq_hidden(k) and not C.cq_is_program(k)]
                 tabs += sorted(kids, key=lambda k: not CQ_SUMMARY_TAB.search(k.get("text") or ""))
             tabs = tabs[:CQ_TABS_READ]
         while tabs and "page" not in tabs[0]:
