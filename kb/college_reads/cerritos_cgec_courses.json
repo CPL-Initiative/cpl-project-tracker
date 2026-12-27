@@ -1,0 +1,22 @@
+{
+ "_readme": "S880, 2026-12-27. The CPL Pathways page lists Cerritos's eight general education areas (CGEC 1A to 7). This read prints which courses the college's own catalog lists under area 1A and area 3, so a course finished at another college is matched to the right area. One load, no model call.",
+ "college": "Cerritos College",
+ "questions": {
+  "area_1a": "The courses listed under CGEC area 1A, English Composition (is ENGL C1000 there?).",
+  "area_3": "The music courses listed under CGEC area 3, Arts and Humanities (is a music appreciation course there?)."
+ },
+ "keywords": [
+  "ENGL ?C?[0-9]{3,4}[A-Z]?[^<\"]{0,120}",
+  "(?:MUS|MUSC|MUSI) ?[0-9]{1,4}[A-Z]?[^<\"]{0,120}",
+  "[Aa]rea [0-9][A-C]?[^<\"]{0,160}",
+  "CGEC[^<\"]{0,160}",
+  "[Mm]usic [Aa]ppreciation[^<\"]{0,120}",
+  "[Aa]merican [Ii]nstitutions[^<\"]{0,160}"
+ ],
+ "pages": [
+  {
+   "answers": ["area_1a", "area_3"],
+   "url": "https://cerritos-public.courseleaf.com/policies-and-resources/graduation-and-transfer-requirements/cgec/"
+  }
+ ]
+}
