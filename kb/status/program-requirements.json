@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-27T16:28:17Z",
+  "written_at": "2026-12-27T20:22:18Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Loading the course outlines just read",
-    "text": "Course outlines read at nine colleges wait to be loaded, one college at a time, and two more colleges are being read. The missing catalog records come after."
+    "title": "Program outcomes where a college prints them",
+    "text": "22 colleges print outcomes for 2,606 program records that hold none. The first three colleges load next, once a second reader has checked them."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-27T20:17:00Z",
+      "text": "No program record moved in this stretch. Course outlines are live at eleven more colleges, 8,305 outlines: Mendocino, Barstow, Woodland, Palo Verde, Imperial Valley, Madera, Yuba, College of the Canyons, Ventura, Moorpark and Oxnard (PRs 5601, 5602, 5603 and 5608). 22 colleges print the outcomes that 2,606 program records lack; none is loaded yet."
+    },
     {
       "at": "2026-12-27T15:48:00Z",
       "text": "No program record moved in this stretch. Course outlines were read at Mendocino, Barstow, Woodland, Palo Verde, Imperial Valley, Madera, Ventura, Yuba and College of the Canyons, and wait to be loaded (PRs 5587, 5590 and 5591)."

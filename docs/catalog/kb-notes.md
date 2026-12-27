@@ -447,7 +447,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Methodology — visual PDF read (not text parse) for layout-encoded facts](../kb-notes/methodology-visual-pdf-read-for-layout-encoded-facts.md) | methodology | published | 2026-07-01 |  |
 | [Methodology — when you can't decide for someone, route to a determination they already made](../kb-notes/methodology-route-to-a-determination-they-already-made.md) | methodology | published | 2026-08-05 | 2026-08-05 |
 | [Methodology — XSS audit when a previously-trusted field becomes curator-editable](../kb-notes/methodology-xss-audit-on-curator-editable-fields.md) | methodology | published | 2026-05-28 | 2026-05-29 |
-| [Methodology: bulk-writing beside a live curator — snapshot decay + conflict-yielding writes](../kb-notes/methodology-live-curation-concurrency.md) | methodology | published | 2026-07-09 |  |
+| [Methodology: bulk-writing beside a live curator — snapshot decay + conflict-yielding writes](../kb-notes/methodology-live-curation-concurrency.md) | methodology | published | 2026-07-09 | 2026-12-27 |
 | [Methodology: dark→light recolor mapping (COBI tokens)](../kb-notes/methodology-dark-to-light-recolor-mapping.md) | methodology | published | 2026-06-30 | 2026-06-30 |
 | [Migrate the display, not just the data — a faithful migration can still lose everything that mattered](../kb-notes/methodology-migrate-the-display-not-just-the-data.md) | methodology | published | 2026-08-19 |  |
 | [Minimization happens twice — what you request, and what you keep](../kb-notes/methodology-minimisation-happens-twice.md) | methodology | published | 2026-08-19 | 2026-08-19 |

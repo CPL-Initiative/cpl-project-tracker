@@ -135,9 +135,14 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
   the light changes the ground from place to place. On the funding page the lowest are
   4.88 to 1 for the large title and 5.53 to 1 for small text. A small word in the
   brightest corner stands on a 38 percent shade. The keyboard's ring is white here.
+- **A header whose words cross the light takes `cpl-band-words` too,** which adds
+  that shade behind them. A Library piece gets both from `library/piece_header.js`,
+  so a new piece carries the header without a line of its own.
 - **On paper the header keeps its light ground,** where white words would vanish.
-- **Rollout.** One page at a time, a picture to Sam before each. What has it and what
-  is next: [`my-college-action-page`](../reference/lanes/my-college-action-page.md).
+- **Live since December 27** on the funding page (#5595) and 25 more public pages
+  (#5609). Sierra's page and the live CPL Pathways pages take it next.
+  A page that comes next goes with a picture to Sam first. The list and what is left:
+  [`my-college-action-page`](../reference/lanes/my-college-action-page.md).
 
 ## Controls: blue words (Sam, 2026-12-27)
 
