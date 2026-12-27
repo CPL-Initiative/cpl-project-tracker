@@ -24,6 +24,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 38 (17:32Z)
+- **#5600: COBIx says No blockers on `2885af9ce`, twice (17:29Z, 17:30Z).** It merges by the workflow when `test` is green on that head; push nothing. Own check-in 18:21Z.
+- **In the moves pull request** (branch `claude/courses-40-moves-s880`): the tracked row's `actions` become the step still owed (*Open the moves pull request*), so nobody can press *Leave them as saved* against the answer (COBIx's option b).
+
 ## NEWEST STATE, 37 (17:27Z)
 - **#5600's `suite (6)` failed, and it is mine:** `tests/commons_hunts.test.js` (1), the tracked row had no `actions` (nor `examples`, `from`, `pillar`). Fixed in `refile_wt`, commit `2885af9ce` (**pushed 17:29Z, all 35 tests that read the hunts files pass**; Ready line once `test` is green on it; the row now also carries Sam's answer and recheck 2026-12-28). It is being tested in a full copy joined with `main` (`scratchpad/verify`, results `scratchpad/verify_logs/summary.txt`, script `verify_run.sh`): every test that reads the hunts files. Push once when all are 0, then a Ready line on the new head. **Count one miss for the grounding test** (a second fix to my own fix, the same row).
 - `moves40` changes the same row: when it is rebased, drop its change to `area_hunt_seeds.json` (this one says it).
