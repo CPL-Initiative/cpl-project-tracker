@@ -21,6 +21,18 @@ data = {"core": [course(k) for k in groups[0]], "Reinforcing": [course(k) for k 
         "creds": sorted([[c.replace(" — ", ", "), len(v)] for c, v in fam.items() if len(v) > 3], key=lambda t: -t[1]), "one": sum(len(v) <= 3 for v in fam.values()),
         "all": len({c for x in C.values() for c in x["here"]["credentials"]}), "units": [A["figure"]["total"]["min"], A["figure"]["total"]["max"]], "n": A["counts"]["courses"], "here": A["counts"]["here"], "chip": K["chip"]}
 W = J("walk.json"); U = lambda ks: "%g" % sum(float(units.get(k) or 0) for k in ks)
-W["list"] = [[c.replace(" — ", ", "), "%d courses" % len(v) if len(v) > 1 else next(iter(v)), U(v)] for c, v in sorted(fam.items(), key=lambda t: -len(t[1]))[:3]] + [["OSHA 30, by Cerritos’s own exam", "IWAP 41.09", U(["IWAP 41.09"])]]
+found = {}
+def walk(x):
+    if isinstance(x, dict):
+        k = x.get("course_code") or x.get("code") or ""
+        if str(k).startswith("IWAP") and x.get("outcomes"): found[k] = [o if isinstance(o, str) else o.get("text", "") for o in x["outcomes"]]
+        [walk(v) for v in x.values()]
+    elif isinstance(x, list): [walk(v) for v in x]
+walk(json.load(open(sys.argv[1] + "/kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json")))
+code = lambda k: re.sub(r"\.0+$", "", k)
+W["courses"] = {k: {"slo": found.get(k, []), "here": [c.replace(" — ", ", ") for c in x["here"]["credentials"]], "common": "%s, %s" % (x["identity"]["title"], x["identity"]["id"]) if x.get("identity") else ""} for k, x in C.items()}
+print("courses with outcomes", sum(bool(v["slo"]) for v in W["courses"].values()), "of", len(W["courses"])); W["hero"] = open(os.path.join(H, "hero.txt")).read()
+clearer = lambda t: t.replace("FIW Orientation", "Field Ironworker Orientation")
+W["list"] = [[clearer(c.replace(" — ", ", ")), "%d courses" % len(v) if len(v) > 1 else next(iter(v)), U(v)] for c, v in sorted(fam.items(), key=lambda t: -len(t[1]))[:3]] + [["OSHA 30, by Cerritos’s own exam", "IWAP 41.09", U(["IWAP 41.09"])]]
 page = open(os.path.join(H, "page.html")).read().replace("/*ROOT*/", root).replace("/*CHIP*/", K["css"]).replace("/*WALK*/null", json.dumps(W, ensure_ascii=False)).replace("/*DATA*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
 open(os.path.join(H, "index.html"), "w").write(page); print(len(page) // 1024, "KB;", {k: len(v) if isinstance(v, list) else v for k, v in data.items() if k != "chip"})
