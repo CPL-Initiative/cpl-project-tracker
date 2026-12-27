@@ -1,0 +1,422 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 4. The 54 records that hold no outcomes, each read from its own entry in the catalog's data, which prints them (kb/program_outcomes_leads.json). Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Cuesta College",
+ "questions": {
+  "outcomes": "The program's learning outcomes, under their heading, with the program's title and award."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30126",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30218",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30170",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30171",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30129",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30173",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30239",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30130",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30219",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30095",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30252",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30186",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30113",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30235",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30075",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30255",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30080",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30257",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30096",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30167",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30192",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30082",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30138",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30152",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30127",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30231",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30242",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30253",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30157",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30128",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30216",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30077",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30094",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30147",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30243",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30104",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30153",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30249",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30132",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30169",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30139",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30250",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30158",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30237",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30217",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30174",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32561",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32617",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32618",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32673",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32751",
+   "cq_outcomes": true,
+   "cq_catalog": 15
+  }
+ ]
+}
