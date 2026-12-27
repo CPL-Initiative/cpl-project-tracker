@@ -6954,12 +6954,12 @@
    "found_on": "2026-12-27",
    "recheck_on": "2026-12-28",
    "recheck_note": "Answered December 27, 9:11 AM PT: \"Move the 40 courses\". The moves are filed in a pull request of their own after the two files of rulings are applied, and this row closes when they are live.",
-   "leaves_when": "The person says whether these courses move as first ruled. Then each move is filed and applied, or the row closes with the courses as saved.",
+   "leaves_when": "The 40 moves are live in the Courses list.",
    "frees": {
     "n": 40,
     "what": "Courses rulings: 39 held for a person, and BUSI M1434, saved on its own as Business after being ruled Accounting"
    },
-   "owner": "Sam",
+   "owner": "Sky (Courses)",
    "rulings": [
     {
      "course": "HIST M1195",
@@ -7164,8 +7164,7 @@
    "key": "hunt-courses-rulings-confirmed-since-s880",
    "source": "Courses rulings of December 26 and 27, 2026",
    "actions": [
-    "Move them as first ruled",
-    "Leave them as saved"
+    "Open the moves pull request"
    ],
    "examples": [
     "BUSI M1076: ruled Accounting, confirmed as Business",
@@ -8240,6 +8239,32 @@
     "owner": "Sky"
    },
    "area": "exhibits"
+  },
+  {
+   "id": "hunt-courses-rulings-confirmed-since-s880",
+   "kind": "correct",
+   "fields": [
+    "leaves_when"
+   ],
+   "reason": "Sam answered on December 27 at 9:11 AM PT (Move the 40 courses), so the row now carries the step still owed instead of the question.",
+   "on": "2026-12-27",
+   "by": "S880",
+   "before": {
+    "leaves_when": "The person says whether these courses move as first ruled. Then each move is filed and applied, or the row closes with the courses as saved."
+   }
+  },
+  {
+   "id": "hunt-courses-rulings-confirmed-since-s880",
+   "kind": "correct",
+   "fields": [
+    "owner"
+   ],
+   "reason": "Sam answered on December 27 at 9:11 AM PT (Move the 40 courses), so the row now carries the step still owed instead of the question.",
+   "on": "2026-12-27",
+   "by": "S880",
+   "before": {
+    "owner": "Sam"
+   }
   }
  ]
 }

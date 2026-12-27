@@ -3493,6 +3493,10 @@ jobs:
       - name: Simple Syllabus reads (Cerritos, Fresno City; one syllabus per course, fixtures, load rows)
         if: matrix.shard == 3
         run: python3 tests/simple_syllabus_read_test.py
+      # Ventura, Moorpark and Oxnard outlines from the district's course search (S880, #4449): saved outlines, no network.
+      - name: Ventura district course search reads (robots first, stops at a refusal, struck text, load rows)
+        if: matrix.shard == 3
+        run: python3 tests/vcccd_course_search_read_test.py
       # Delta's 2026-27 SLO book, Sam's hand-over (S786, #4447): the CSV byte for byte, SLOs as printed, the
       # cross-listed record codes, unmatched courses flagged and listed, and the loader taking the read. No network.
       - name: Delta SLO hand-over (converter, key, cross-listed codes, load rows)

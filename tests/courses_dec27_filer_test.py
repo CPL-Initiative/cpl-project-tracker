@@ -61,5 +61,23 @@ check("(12) every ruling is accounted for: 499 to write, 221 already saved, 34 h
       (len(ROWS), left["already_saved_by_a_person"], len(left["held_for_a_person"]), receipt["rulings"]) == (499, 221, 34, 754) and 499 + 221 + 34 == 754)
 check("(12) the two saved under another subject are named, and neither is written", [e["course"] for e in left["saved_under_another_subject"]] == ["BUSI M1434", "BUSI M1365"]
       and not {"BUSI M1434", "BUSI M1365"} & {r[0] for r in ROWS}, left["saved_under_another_subject"])
+# The 40 courses that move to the common subject first ruled for each (kb/_file_courses_moves_dec27.py).
+import _file_courses_moves_dec27 as M  # noqa: E402
+new, changed = M.moves()
+made = M.files()
+sql, back, rec = made[M.OUT + ".sql"], made[M.OUT + "_rollback.sql"], json.loads(made[M.OUT + "_receipt.json"])
+check("(M1) the three committed files are what the receipts say", F.main(["--check"], M.files) == 0)
+check("(M2) 39 new rows and 1 changed, the count the header declares", (len(new), len(changed), sql.splitlines()[0]) == (39, 1, "-- declared-rows: public.kb_curation 40"))
+check("(M3) every course held for a person is moved, and none of the 40 is in either file of rulings",
+      not {m[0] for m in new + changed} & {l.split("'")[1] for o in (F.OUT, "kb/migrations/2026-12-27_s880_courses_rulings")
+                                          for l in F.read(o + ".sql").splitlines() if l.startswith("  ('") and "', 'discipline', " in l})
+check("(M4) BUSI M1365, saved on its own, stays", M.STAYS not in sql.split("insert into")[1] and M.STAYS in rec["stays"])
+check("(M5) a new row is written only while the group confirm still names the subject it did", "k.field = 'discipline_bulk_confirm' and k.value = m.confirmed_as" in sql and "on conflict do nothing" in sql)
+check("(M6) the changed row is changed only while it is the row that was read, and its value before is on the receipt",
+      "and value = 'Business'" in sql and "reviewed_at = '2026-12-27 13:37:57.179+00'" in sql and rec["before_values"][0]["value"] == "Business")
+check("(M7) the undo takes out this cohort's 39 rows only and gives the changed row its subject back",
+      "reviewer_email = 'cc-subjects-s880b@bot'" in back and "course_id <> 'BUSI M1434'" in back and "set value = 'Business'" in back)
+ADDRESS = __import__("re").compile(r"[A-Za-z0-9._-]+@(?!bot\b)[A-Za-z0-9-]+[.][A-Za-z]")
+check("(M8) no address of a person in any of the three files, and the check sees one", not [t for t in made.values() if ADDRESS.search(t)] and bool(ADDRESS.search("a row by some.one@college.edu")))
 print("%d/%d passed" % (n - bad, n))
 sys.exit(1 if bad else 0)

@@ -10,6 +10,8 @@ WHAT THIS GUARDS:
       `_seed_file_rows()` reads only `rows` (#4159's head 612d5515 filed one there);
   (4) every gap names a row: a gap whose id no row carries is an orphan left when its row was retired or split
       (S773 removed three: hunt-courses-mtsac-webcms, hunt-courses-elumen-8, hunt-courses-elumen-5-shells).
+  (5) a row's `frees`, where it has one, is {"n": <whole number, or null when unknown>, "what": ...}. A sentence there reads well and stops
+      the hunt reader, which adds the numbers up (S880, #5600).
 
 Run from repo root: python3 tests/area_hunt_seeds_totals_test.py
 Or against another copy:  python3 tests/area_hunt_seeds_totals_test.py PATH
@@ -50,6 +52,10 @@ check("no hunt row sits in gaps (only rows reach _seed_file_rows)", not misfiled
 row_ids = {r.get("id") for r in rows}
 orphans = [g.get("id") for g in (d.get("gaps") or []) if isinstance(g, dict) and g.get("id") not in row_ids]
 check("every gap names a row (no orphan gap left by a retired row)", not orphans, orphans)
+
+loose = [r.get("id") for r in rows if r.get("frees") is not None
+         and not (isinstance(r["frees"], dict) and type(r["frees"].get("n")) in (int, type(None)))]
+check("every frees is a count with its words, never a sentence", not loose, loose)
 
 if FAILS:
     print("%d FAILED" % len(FAILS))
