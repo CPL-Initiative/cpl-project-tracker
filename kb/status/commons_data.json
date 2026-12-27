@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-27T14:24:29Z",
+  "written_at": "2026-12-27T14:36:35Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -27424,14 +27424,10 @@
           "name": "Fullerton College"
         },
         "imperial_valley": {
-          "partial": {
-            "words": "partial: a trial read 12 of 537 outlines",
-            "basis": "trial",
-            "source": "kb/course_outcomes/trial_52115200890/read.json"
-          },
           "why": "read_on_branch",
           "words": "read on a branch, not merged (claude/slo-imperial-s880, December 27, 2026)",
           "reads": [
+            "kb/course_outcomes/imperial/read_52118488036_p1of1.json",
             "kb/course_outcomes/trial_52115200890/read.json"
           ],
           "branch": "claude/slo-imperial-s880",

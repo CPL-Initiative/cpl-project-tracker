@@ -21,6 +21,15 @@
    "slugs": "barstow_community"
   },
   {
+   "path": "kb/course_outcomes/imperial/read_52118488036_p1of1.json",
+   "at": "2026-12-27T14:31:22Z",
+   "wanted": 537,
+   "slice": 537,
+   "trial": false,
+   "branch": "claude/slo-imperial-s880",
+   "slugs": "imperial_valley"
+  },
+  {
    "path": "kb/course_outcomes/trial_52115200890/read.json",
    "at": "2026-12-27T13:28:30Z",
    "wanted": 537,
