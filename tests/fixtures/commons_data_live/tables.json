@@ -1,5 +1,5 @@
 {
- "_about": "A made-up slice of the five tables kb/_commons_data_live.py reads, for tests/commons_data_live_test.py and `python3 kb/_commons_data_live.py --fixture`. Every value is invented; the person columns carry a stand-in name the export must never read.",
+ "_about": "A made-up slice of the five tables kb/_commons_data_live.py reads and the answer of the one function it calls, for tests/commons_data_live_test.py and `python3 kb/_commons_data_live.py --fixture`. Every value is invented; the person columns carry a stand-in name the export must never read.",
  "coci_college_programs": [
   {"college": "Allan Hancock College", "control_number": "A1", "status": "Active", "program_title": "Accounting AS"},
   {"college": "Allan Hancock College", "control_number": "A2", "status": "Active", "program_title": "Biology AS-T"},
@@ -41,5 +41,6 @@
  "program_source_registry": [
   {"college": "Allan Hancock College", "catalog_url": "https://catalog.example.edu/?q=hidden", "cms_public_view": null, "sequence_source": "none_found", "corrected_by": "Pat Person (stand-in)"},
   {"college": "North Orange Continuing Education Credit", "catalog_url": null, "cms_public_view": "https://cms.example.edu/", "sequence_source": "ppm", "corrected_by": null}
- ]
+ ],
+ "collection_totals": {"local_courses": 40, "slo_statements": 30, "slo_courses": 12, "slo_colleges": 2, "slo_wordings": 25, "plo_statements": 9, "plo_programs": 4, "plo_colleges": 2, "plo_wordings": 8}
 }

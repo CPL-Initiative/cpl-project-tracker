@@ -1,0 +1,6 @@
+{
+ "_about": "The targets the College Collections slide deck shows beside a count. A target is a ruling on record, never a count, so its words are kept here with the ruling's date and its row in cpl_memory. kb/_build_deck_numbers.py publishes the words alone.",
+ "targets": {
+  "courses": { "words": "2,000 to 2,500 common courses", "ruled_on": "2026-08-24", "memory": "sam-ccr-target-2000-2500-nationwide" }
+ }
+}
