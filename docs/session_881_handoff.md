@@ -24,6 +24,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 74 (written Dec 27, about 20:30Z)
+
+- **#5614 is red, and `main` probably is too:** `tests/priority_items.test.js` (I10) reads first three `confirm, skills, stuck`; it wants the mapped remint second. The slide's change touches none of it. Likely cause: the *Harvest gap census* commits on `main` (20:03Z to 20:19Z) that follow each of my outline loads, or another committed status file. The run of `js-tests.yml` on `main` at `14cc2a39e` (52165479994) had no result yet. **Do first:** prove it on `main`, find what moved `skills` up, mend it in one small pull request labeled `fixes-main`, say so once on #5614.
+
 ## NEWEST STATE, 73 (written Dec 27, about 20:33Z)
 
 **SAM, typed about 12:30 PM PT, verbatim:** *"the private page looks great. put it in the team library and I'll get a link to [the partner]:)"* (the name is left out here; this repository is public).
