@@ -337,6 +337,10 @@ function noForm(t) {
     const trs = () => Array.from(t.d.querySelectorAll(".ccl-move-table tbody tr")).map(txt);
     check("(13) ⭐ then a table of that subject's common courses: id, title with its description in small type, units, local courses",
       trs().join("|") === "WELD M1109Welding IShielded metal arc welding in flat and horizontal positions.3 units3", trs().join("|"));
+    t.w.CPL_UC_DETAILS["WELD M1109"].s = "Draft from 9 college catalog texts, for faculty to revise";
+    subj.dispatchEvent(new t.w.Event("change")); await until(() => /Draft from 9/.test(trs().join("|")));
+    check("(13) a drafted description says it is a draft (Sam, 2026-12-27)",
+      /Welding IDraft from 9 college catalog texts, for faculty to revise: Shielded metal arc welding/.test(trs().join("|")), trs().join("|"));
     const words = t.d.querySelector(".ccl-move-words");
     words.value = "pipe"; words.dispatchEvent(new t.w.Event("input"));
     check("(13) words typed narrow the table", trs().length === 0 && /0 common courses in WELD Welding|0 common courses in Welding/.test(txt(t.d.querySelector(".ccl-move-ctrls"))), txt(t.d.querySelector(".ccl-move-ctrls")));
