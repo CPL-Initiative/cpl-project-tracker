@@ -8,6 +8,14 @@ const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, ".
 let n = 0, bad = 0; const check = (name, ok, why) => { n++; if (!ok) bad++; console.log((ok ? "PASS " : "FAIL ") + name + (ok ? "" : "  -> " + JSON.stringify(why))); };
 const B = require("../scripts/build_public_band.js"), css = read("library/public_band.css");
 check("(1) the shared band is the College Collections header's own ground", css === B.css(), "run node scripts/build_public_band.js");
+// The numbers come from the College Collections code and the colors from the dashboard's tokens; a value that goes missing stops the build by name.
+const K = require("../commons_canonical_lists.js"), CODE = read("commons_canonical_lists.js"), TOKENS = read("CPL_Dashboard.html"), says = (from) => { try { B.css(from); return "built"; } catch (e) { return e.message; } };
+const without = (o, k) => { const c = Object.assign({}, o); delete c[k]; return c; };
+["RAYS", "LIGHT", "lightOver", "SEAL", "sealed"].forEach((k) => check("(1) with no " + k + " the build stops and says so", says({ band: without(K, k) }).includes(" needs " + k + ","), says({ band: without(K, k) })));
+check("(1) a missing part of the light or the seal is named too", says({ band: Object.assign({}, K, { LIGHT: without(K.LIGHT, "band") }) }).includes("LIGHT.band") && ["file", "wide", "phone"].every((k) => says({ band: Object.assign({}, K, { SEAL: without(K.SEAL, k) }) }).includes("SEAL." + k)));
+["--seal-blue", "--on-seal-blue", "--lib-sig-mark"].forEach((t) => check("(1) with no " + t + " token the build stops and says so", says({ page: TOKENS.split(t + ":").join("--gone:") }).includes(" needs " + t + ","), says({ page: TOKENS.split(t + ":").join("--gone:") })));
+["--cmn-beam", "--cmn-beam-deep"].forEach((t) => check("(1) with no " + t + " the build stops and says so", says({ code: CODE.split(t + ":").join("--gone:") }).includes(" needs " + t + ",")));
+check("(1) the builder holds no color of its own", !/#[0-9a-f]{3,8}\b/i.test(read("scripts/build_public_band.js")));
 const urls = [...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
 check("(2) the seal it draws is a file the site serves", urls.length === 3 && urls.every((u) => fs.existsSync(path.join(ROOT, "library", u)) && read(".github/pages_allowlist.txt").includes("commons_seal.svg")), urls);
 check("(2) nothing paints on paper", css.replace(/\/\*[^]*?\*\//g, "").split(/(?=@media)/).filter((x) => x.trim()).every((x) => /^@media screen/.test(x.trim())));
