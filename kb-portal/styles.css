@@ -39,7 +39,12 @@ body {
   min-height: 100vh;
 }
 .container { max-width: 760px; margin: 0 auto; padding: 24px; width: 100%; }
-a { color: var(--cobalt); }
+/* A link is blue with no line at rest; the line returns under the pointer and at keyboard focus (Sam, 2026-12-27: "take off the underlines on the links
+   and just rely on the blue to indicate clickable"). Inside a sentence it is a little bolder than the words around it, drawn a hair closer so it takes
+   the room it took. :where, so a list entry or a control that sets its own look keeps it. */
+a { color: var(--cobalt); text-decoration: none; text-underline-offset: 3px; }
+a:where(:hover, :focus-visible) { text-decoration: underline; }
+:where(p, .foot) > a, .markdown-body :is(p, li, td) a { font-weight: 600; letter-spacing: -.01em; }
 
 /* A skip link, off screen until it takes focus. */
 .skip-link { position: absolute; left: -9999px; top: 0; }
