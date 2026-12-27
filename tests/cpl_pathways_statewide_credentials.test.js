@@ -40,6 +40,7 @@ const ADOPT = {
     { t: "AI Only", i: "CompTIA", s: "11", p: 3, ai: 1, a: [[1, 3, ""]], c: [[0, "CIS 9"]] },
     { t: "AI Two", i: "Microsoft", s: "11", p: 3, ai: 1, a: [[1, 3, ""]], c: [[0, "CIS 10"]] },
     { t: "Plain Could", i: "Someone", s: "11", p: 3, a: [[1, 3, ""]], c: [[0, "CIS 11"]] },
+    { t: "Awarded Nowhere Yet", i: "Someone", s: "11", p: 3, a: [], c: [[1, "CIS 12"]] },   // no college awards credit for it, so it earns credit nowhere
   ],
 };
 
@@ -75,7 +76,7 @@ function load(opts) {
   const cards = [...root.querySelectorAll(".cplpw-card")];
   check("five cards, Credentials second (no Confirmed card, S758)", cards.length === 5 && txt(cards[1].querySelector(".cplpw-card-l")) === "Credentials",
     cards.map((c) => txt(c.querySelector(".cplpw-card-l"))).join(" | "));
-  check("the Credentials card counts the credentials that earn credit somewhere", txt(cards[1].querySelector(".cplpw-card-n")) === "8");
+  check("the Credentials card counts the credentials that earn credit somewhere, never one no college awards yet", txt(cards[1].querySelector(".cplpw-card-n")) === "8");
   check("the CPL here card says what it counts in plain words", /a student can already earn at least one course through credit for prior learning/.test(txt(cards[2])));
   const head = [...root.querySelectorAll("#cplpw-list thead th")].map(txt);
   check("the statewide List names each program's college", head.some((h) => /^College\b/.test(h)), head.join(" | "));

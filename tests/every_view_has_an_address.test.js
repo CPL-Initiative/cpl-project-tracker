@@ -28,7 +28,7 @@ const TABS = [
   ["letters", ["comms.js"]], ["implementation-funding", ["cpl_funding.js"]], ["csm-workspace", ["csm_workspace.js"]],
   ["tmc-builder", ["tmc_builder.js"]], ["exhibit-adoption", ["statewide_interactive.js"]], ["cip-crosswalk", ["cip_crosswalk.js"]],
   ["memory", ["cpl_memory.js"]], ["raci", ["raci.js"]], ["map-users", ["map_users.js"]], ["sierra-training", ["sierra_training.js"]],
-  ["college-briefing", ["college_briefing.js"]], ["cpl-pathways", ["cpl_pathways.js"]], ["cpl-news", ["cpl_news.js"]],
+  ["college-briefing", ["college_briefing.js"]], ["cpl-pathways", ["cpl_pathways.js", "cpl_pathways_front.js", "cpl_pathways_guide.js"]], ["cpl-news", ["cpl_news.js"]],
   ["nc-learning-partners", ["nc_learning_partners.js"]], ["gr-priorities", ["gr_priorities.js"]], ["commons", ["commons.js"]],
   ["map-data-quality", ["map_data_quality.js", "map_cleanup_views.js"]], ["admin", ["admin.js"]],
   ["activities-projects", ["dashboard_filters.js"]], ["contracts", ["contracts.js"]], ["map-queue", ["map_team_queue.js"]],
@@ -64,6 +64,13 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "coci-lookup
     check("(D) " + id + " keeps no view in browser storage for the return",
       !/(local|session)Storage\.setItem\([^)]*(?:view_?addr|return_?view|cpl_view)/i.test(all));
   });
+  // (E) CPL Pathways (Sam, 2026-12-27): the bare address is its front page, #cpl-pathways/guide is Sierra's guide, and each
+  // list of the whole state has its own. The round trips are in tests/cpl_pathways_address.test.js, cpl_pathways_front.test.js
+  // and cpl_pathways_guide.test.js; the two views write no address themselves, so there is one writer.
+  const PATHS = fs.readFileSync("cpl_pathways.js", "utf8"), PVIEWS = ["frame", "front", "guide"].map((f) => fs.readFileSync("cpl_pathways_" + f + ".js", "utf8")).join("\n");
+  check("(E) ⭐ cpl-pathways/guide opens from its arrival and reports its address",
+    /spot = plan\.words\.guide \? "guide" : any \? "list" : "front";/.test(PATHS) && /if \(viewUp\(\)\) return "cpl-pathways" \+ \(spot === "guide" \? "\/guide" : ""\);/.test(PATHS));
+  check("(E) the front page and the guide keep no view, answer or college in browser storage", !/(local|session)Storage/.test(PVIEWS));
   // (E) a Library piece (Sam, 2026-12-10): #library/piece/<id> opens the List with the piece in the bar, and the tab
   // reports it while the piece is open. The round trip is in tests/library_piece_address.test.js.
   const LIB = fs.readFileSync("library.js", "utf8");
