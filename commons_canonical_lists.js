@@ -830,10 +830,17 @@
     }
     return page(0);
   }
-  /* The live saves behind the waiting exhibit titles: their own keys only, 40 to a request, and the holds. A read with
-     no answer in 20 seconds fails, and a failed read turns saving off (exhStop). */
+  /* Every saved name and combination, for the Combinations waiting filter alone. It is the one wide read here, so it never turns saving off:
+     a failure, or no answer in 10 seconds, only leaves that filter out until the next opening. */
+  function readJoins() {
+    var timer = null, late = new Promise(function (ok) { timer = setTimeout(function () { ok([]); }, 10000); });
+    return Promise.race([readCuration(CRED_PREFIX, [CRED_TITLE, CRED_JOIN]).catch(function () { return []; }), late])
+      .then(function (rows) { clearTimeout(timer); return rows; });
+  }
+  /* The live saves behind the waiting exhibit titles (their own keys only, 40 to a request), the holds, and the combinations. A read of the
+     first two with no answer in 20 seconds fails, and a failed read turns saving off (exhStop). */
   function readExhibitSaves(rows) {
-    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"]), readCuration(CRED_PREFIX, [CRED_TITLE, CRED_JOIN])], timer = null;
+    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"]), readJoins()], timer = null;
     rows.forEach(function (r) {
       if (!r.pending) return;
       if (r.pending.kind === "rename") ids.push(CRED_PREFIX + r.pending.current);
@@ -2512,6 +2519,16 @@
       ".ccol-desk-top h3{margin:0;font-size:16px;}",
       ".ccol-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
       ".ccol-ai-pick span{display:block;font-size:12px;color:var(--cmn-muted);}",
+      ".ccol-ai-pick input{font:inherit;width:100%;box-sizing:border-box;min-height:32px;padding:2px 8px;border:1px solid var(--cmn-muted);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
+      ".ccol-swap-in{grid-column:1/-1;}",
+      ".ccol-swap-tick{display:flex;gap:8px;align-items:flex-start;min-height:24px;}",
+      ".ccol-swap-tick input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--cmn-accent);}",
+      ".ccol-swap-tick span span{display:block;overflow-wrap:anywhere;}",
+      ".ccol-swap-list{list-style:none;margin:10px 0 0;padding:0;}",
+      ".ccol-swap-list li{padding:8px 0;border-top:1px solid var(--cmn-line);}",
+      ".ccol-swap-list p{margin:2px 0 0 28px;}",
+      ".ccol-swap-list p:empty{display:none;}",
+      ".ccol-swap-was{color:var(--cmn-muted);}",
       ".ccol-ai-pick select{font:inherit;width:100%;min-height:32px;border:1px solid var(--cmn-muted);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
       "#ccol-ai-list{margin:0 0 8px;padding-left:22px;line-height:1.45;}",
       "#ccol-ai-list li{margin:0 0 12px;}",
@@ -2953,7 +2970,7 @@
   /* A job whose round can look a code up opens when it is off the Priority List too, so a finished job still corrects one. It has no number. */
   function jobHere(id) {
     var e = jobTable() && jobTable().entry(id), K = roundOf(id), b = e && listBot(e.list);
-    return jobOf(id) || (PRIO.data && e && e.name && K && K.find ? { id: id, name: e.name, pillar: "Curate", list: "", owner_bot: b ? { area: b.area } : null } : undefined);
+    return jobOf(id) || (PRIO.data && e && e.name && (e.box || K && K.find) ? { id: id, name: e.name, pillar: "Curate", list: "", owner_bot: b ? { area: b.area } : null } : undefined);
   }
   /* A key number's figure: { n, done } where n is null when its source is unread, never a zero. */
   function figureOf(q) {
@@ -3940,6 +3957,107 @@
     else done();
     return node;
   }
+  /* Find and replace across the exhibit titles on the list, kept from the old Exhibits list (Sam, 2026-11-01 and 2026-12-26). Every change is on
+     the screen with its own tick before anything saves; each one then passes the title editor's checks, one title at a time, and Undo gives back
+     what this press replaced. The fields stay as typed for the visit. */
+  var SWAP_MOST = 200, SWAP_IN = [["name", "Titles"], ["agency", "Issuing agencies"], ["school", "Training sites"]];
+  function swapNode() {
+    var F = state.swap || (state.swap = { col: "name", find: "", rep: "", mcase: false, whole: false, plan: null, said: "", busy: false, took: [] });
+    var T = jobTable().titles.swap, S = saver(), can = !!S && S.standing() === "signed_in", titles = state.listed || [];
+    var box = el("section", { class: "ccol-round", id: "ccol-swap", tabindex: "0", "aria-label": "Find and replace" }), say = el("p", { class: "ccol-src", id: "ccol-swap-said", role: "status", text: F.said });
+    function field(id, label, value, on) {
+      var i = el("input", { type: "text", id: id, value: value, autocomplete: "off" });
+      i.addEventListener("input", function () { on(i.value); });
+      return el("label", { class: "ccol-ai-pick" }, [el("span", { text: label }), i]);
+    }
+    function tick(id, label, on, set) {
+      var i = el("input", { type: "checkbox", id: id }); i.checked = on;
+      i.addEventListener("change", function () { set(i.checked); });
+      return el("label", { class: "ccol-swap-tick" }, [i, el("span", { text: label })]);
+    }
+    function press(id, text, go, off, main) { var b = el("button", { type: "button", class: main ? "ccol-next" : "ccol-word", id: id, text: text, disabled: F.busy || off ? "" : null }); b.addEventListener("click", go); return b; }
+    function done(text) { F.busy = false; F.said = text; if (state.swap === F) repaint("#ccol-swap"); }
+    function named(n) { return fmt(n) + (n === 1 ? " title" : " titles"); }
+    function lost() { done("COBI’s records could not be read just now. Try again."); }
+    function show() {
+      if (!F.find) return done("Type the words to find.");
+      F.busy = true; F.plan = null; F.took = []; F.said = "Reading the titles and what people saved…"; repaint("#ccol-swap");
+      return loadSaver().then(function () { return T.items(titles); }).then(function (items) {
+        F.plan = T.rows(items, F); F.plan.forEach(function (r) { r.on = !r.lack; });
+        done(F.plan.length ? named(F.plan.length) + " would change." + (F.plan.length > SWAP_MOST ? " The first " + fmt(SWAP_MOST) + " are here; show the changes again after saving them." : "") : "None of these " + fmt(titles.length) + " titles holds those words there.");
+      }).catch(lost);
+    }
+    function mine() { return (F.plan || []).slice(0, SWAP_MOST).filter(function (r) { return r.on && !r.lack && !r.saved; }); }
+    function save() {
+      var go = mine(), n = 0, stopped = 0;
+      F.busy = true; F.took = []; F.said = "Saving…"; repaint("#ccol-swap");
+      function end(more) { done("Saved " + fmt(n) + " of " + fmt(go.length) + "." + (stopped ? " " + named(stopped) + (stopped === 1 ? " was" : " were") + " not saved, for the reason beside " + (stopped === 1 ? "it." : "each.") : "") + (more || "")); }
+      function next(i) {
+        if (i >= go.length) return end();
+        var r = go[i], at = document.getElementById("ccol-swap-said"); r.stop = "";
+        if (at) at.textContent = "Saving " + fmt(i + 1) + " of " + fmt(go.length) + "…";
+        return T.check(r.item, r.ans).then(function (got) {
+          if (got.stop) { r.stop = got.stop; stopped++; return next(i + 1); }
+          return saver().put(got.rows).then(function (res) {
+            if (!res.ok) { r.stop = refusalText(res); stopped++; return end(i + 1 < go.length ? " The rest were not tried." : ""); }
+            r.saved = true; n++;
+            F.took = F.took.concat(got.rows.map(function (w) {
+              var back = (res.rows || []).filter(function (y) { return y.course_id === w.course_id && y.field === w.field; })[0];
+              return Object.assign({ course_id: w.course_id, field: w.field, at: back && back.reviewed_at, of: r, now: w.value }, w.was != null ? { value: w.was } : {});
+            }));
+            return next(i + 1);
+          });
+        });
+      }
+      return next(0).catch(function () { end(" The page could not reach COBI’s records, so the rest were not tried."); });
+    }
+    /* One title after another, so a title someone has saved since stays as they left it and every other one still goes back. A title's rows go back together or not at all. */
+    function undo() {
+      var titles = F.took.map(function (k) { return k.of; }).filter(function (r, i, a) { return a.indexOf(r) === i; }), n = 0, stay = 0;
+      F.busy = true; F.said = "Taking it back…"; repaint("#ccol-swap");
+      function end(why) {
+        var one = stay === 1, more = titles.length - n - stay;
+        done((n === titles.length ? "Undone. Each title is as it was." : n ? "Undone for " + fmt(n) + " of " + fmt(titles.length) + " titles." : "Nothing was taken back.") +
+          (stay ? " Someone has saved " + (titles.length === 1 ? "this title" : one ? "one of them" : fmt(stay) + " of them") + " since, so " + (one ? "it stays." : "they stay.") : "") +
+          (why ? " " + why + (more ? " Press Undo again for the " + (more === 1 ? "one" : fmt(more)) + " left." : "") : ""));
+      }
+      function next(i) {
+        if (i >= titles.length) return end();
+        var r = titles[i], keys = F.took.filter(function (k) { return k.of === r; });
+        function over(back) {
+          F.took = F.took.filter(function (k) { return k.of !== r; }); r.saved = false;
+          if (back) n++; else { stay++; r.stop = "Someone has saved this title since, so it stays."; }
+          return next(i + 1);
+        }
+        return T.stands(r.item, keys).then(function (ours) {
+          if (!ours) return over(false);
+          return saver().take(keys.map(function (k) { var o = Object.assign({}, k); delete o.of; delete o.now; return o; })).then(function (res) {
+            return !res.ok && res.reason !== "nothing_of_yours" ? end(refusalText(res)) : over(res.ok && res.taken >= keys.length);
+          });
+        });
+      }
+      return next(0).catch(function () { end("The page could not reach COBI\u2019s records."); });
+    }
+    var pick = el("select", { id: "ccol-swap-in", "aria-label": "Look in" });
+    SWAP_IN.forEach(function (o) { pick.appendChild(el("option", { value: o[0], text: o[1] })); }); pick.value = F.col;
+    pick.addEventListener("change", function () { F.col = pick.value; });
+    box.appendChild(el("p", { text: "The words change in " + (titles.length === 1 ? "the one title" : "the " + fmt(titles.length) + " titles") + " the list shows now. Every change is shown first." }));
+    box.appendChild(el("div", { class: "ccol-ai-picks" }, [el("label", { class: "ccol-ai-pick ccol-swap-in" }, [el("span", { text: "Look in" }), pick]), field("ccol-swap-find", "Find", F.find, function (v) { F.find = v; }), field("ccol-swap-rep", "Replace with", F.rep, function (v) { F.rep = v; })]));
+    box.appendChild(el("div", { class: "ccol-ai-acts" }, [tick("ccol-swap-case", "Match capitals", F.mcase, function (v) { F.mcase = v; }), tick("ccol-swap-whole", "The whole value only", F.whole, function (v) { F.whole = v; })]));
+    var ready = mine().length;
+    box.appendChild(el("div", { class: "ccol-ai-acts" }, [ready ? press("ccol-swap-save", "Save " + (ready === 1 ? "this change" : "these " + fmt(ready) + " changes"), save, !can, true) : null,
+      press("ccol-swap-show", "Show the changes", show, !titles.length, !ready), F.took.length ? press("ccol-swap-undo", "Undo this replace", undo) : null]));
+    box.appendChild(say);
+    if (F.plan && F.plan.length) box.appendChild(el("ul", { class: "ccol-swap-list", "aria-label": "The changes" }, F.plan.slice(0, SWAP_MOST).map(function (r, i) {
+      var t = el("input", { type: "checkbox", id: "ccol-swap-" + i, disabled: r.lack || r.saved || F.busy ? "" : null }), name = r.item.key;
+      t.checked = !!r.on && !r.lack; t.addEventListener("change", function () { r.on = t.checked; repaint("#ccol-swap-" + i); });
+      return el("li", {}, [el("label", { class: "ccol-swap-tick" }, [t, el("span", {}, [F.col === "name" ? null : el("span", { class: "ccol-ai-name", text: name }), el("span", { class: "ccol-swap-was", text: "Now: " + r.was }), el("span", { class: "ccol-swap-now", text: "After: " + (r.now || "nothing") })])]),
+        el("p", { class: r.stop ? "ccol-err" : "ccol-src", text: r.saved ? "Saved." : r.stop || r.lack || (F.col === "name" && /^join it to /.test(T.said(r.item, r.ans)) ? "This will " + T.said(r.item, r.ans) + "." : "") })]);
+    })));
+    if (!S) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "Saving is not available on this page right now. Reload it to try again." }));
+    else if (!can) box.appendChild(signInBlock());
+    return box;
+  }
   function jobDesk() {
     var A = state.ai, J = jobTable(), it = jobHere(A.job), box = el("div", { id: "ccol-ai", "data-view": A.view, "data-job": A.job });
     box.appendChild(wordBtn("Back to the jobs", function () { A.view = A.job = A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-back" }));
@@ -3971,7 +4089,7 @@
       /* The round itself starts with its first item, so the line that names one is left to the jobs without a round. */
       var w = k[0] === "Start with" && r && r.round ? "" : J.said(it, k[0]); if (w) box.appendChild(el("p", { class: "ccol-ai-said" }, [el("strong", { text: k[1] + ": " }), w]));
     });
-    var hand = handNode(it.id); if (hand) box.appendChild(hand);
+    var hand = it.id === "replace" ? swapNode() : handNode(it.id); if (hand) box.appendChild(hand);
     var acted = actedNode(it); if (acted) box.appendChild(acted);
     if ((it.parked || []).length) { box.appendChild(el("div", { class: "ccol-ai-name", text: "Done and parked" })); box.appendChild(parkedNode(it)); }
     if (r && r.failed) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "The items of this job could not be read. Reload the page to try again." }));
@@ -4330,7 +4448,9 @@
         got.textContent = saveSheet("college-collections-" + tab.replace(/_/g, "-"), sheetHeads(hr), rowsAll.map(function (r) { return sheetCells(rowTr(r)); }));
       });
       note.appendChild(sheet); note.appendChild(got);
+      if (tab === "exhibits") note.appendChild(el("a", { class: "ccol-word", id: "ccol-replace", href: "#commons/lists/exhibits/job/replace", text: "Find and replace" }));
     }
+    if (tab === "exhibits") state.listed = rowsAll.filter(function (r) { return !r.pending; }).map(function (r) { return r.title; });
     var cols = el("span", { class: "ccol-cols", role: "group", "aria-label": "Columns" });
     if (hideableCols(tab).length) cols.appendChild(el("span", { text: "Columns:" }));
     hideableCols(tab).forEach(function (col) {
