@@ -1,0 +1,6471 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "imperial",
+ "load_run": "52139283945",
+ "reads": [
+  "kb/course_outcomes/imperial/read_52118488036_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1074,
+ "inserted": 1074,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 179879,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACCT 100"
+  },
+  {
+   "id": 179880,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACCT 100"
+  },
+  {
+   "id": 179881,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACCT 210"
+  },
+  {
+   "id": 179882,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACCT 210"
+  },
+  {
+   "id": 179883,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACCT 220"
+  },
+  {
+   "id": 179884,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACCT 220"
+  },
+  {
+   "id": 179885,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACCT 240"
+  },
+  {
+   "id": 179886,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACCT 240"
+  },
+  {
+   "id": 179887,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 101"
+  },
+  {
+   "id": 179888,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 101"
+  },
+  {
+   "id": 179889,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 102"
+  },
+  {
+   "id": 179890,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 102"
+  },
+  {
+   "id": 179891,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 103"
+  },
+  {
+   "id": 179892,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 103"
+  },
+  {
+   "id": 179893,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 104"
+  },
+  {
+   "id": 179894,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 104"
+  },
+  {
+   "id": 179895,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 105"
+  },
+  {
+   "id": 179896,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 105"
+  },
+  {
+   "id": 179897,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 106"
+  },
+  {
+   "id": 179898,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ACR 106"
+  },
+  {
+   "id": 179899,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 101"
+  },
+  {
+   "id": 179900,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 101"
+  },
+  {
+   "id": 179901,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 110"
+  },
+  {
+   "id": 179902,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 110"
+  },
+  {
+   "id": 179903,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 176"
+  },
+  {
+   "id": 179904,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 176"
+  },
+  {
+   "id": 179905,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 177"
+  },
+  {
+   "id": 179906,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 177"
+  },
+  {
+   "id": 179907,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 178"
+  },
+  {
+   "id": 179908,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 178"
+  },
+  {
+   "id": 179909,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 200"
+  },
+  {
+   "id": 179910,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 200"
+  },
+  {
+   "id": 179911,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 220"
+  },
+  {
+   "id": 179912,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 220"
+  },
+  {
+   "id": 179913,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 221"
+  },
+  {
+   "id": 179914,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 221"
+  },
+  {
+   "id": 179915,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 230"
+  },
+  {
+   "id": 179916,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 230"
+  },
+  {
+   "id": 179917,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 235"
+  },
+  {
+   "id": 179918,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 235"
+  },
+  {
+   "id": 179919,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 240"
+  },
+  {
+   "id": 179920,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 240"
+  },
+  {
+   "id": 179921,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 251"
+  },
+  {
+   "id": 179922,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ADS 251"
+  },
+  {
+   "id": 179923,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 110"
+  },
+  {
+   "id": 179924,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 110"
+  },
+  {
+   "id": 179925,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 120"
+  },
+  {
+   "id": 179926,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 120"
+  },
+  {
+   "id": 179927,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 130"
+  },
+  {
+   "id": 179928,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 130"
+  },
+  {
+   "id": 179929,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 134"
+  },
+  {
+   "id": 179930,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 134"
+  },
+  {
+   "id": 179931,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 136"
+  },
+  {
+   "id": 179932,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 136"
+  },
+  {
+   "id": 179933,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 140"
+  },
+  {
+   "id": 179934,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 140"
+  },
+  {
+   "id": 179935,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 170"
+  },
+  {
+   "id": 179936,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 170"
+  },
+  {
+   "id": 179937,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 220"
+  },
+  {
+   "id": 179938,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 220"
+  },
+  {
+   "id": 179939,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 230"
+  },
+  {
+   "id": 179940,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 230"
+  },
+  {
+   "id": 179941,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AG 245"
+  },
+  {
+   "id": 179942,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AG 245"
+  },
+  {
+   "id": 179943,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 032"
+  },
+  {
+   "id": 179944,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 032"
+  },
+  {
+   "id": 179945,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 033"
+  },
+  {
+   "id": 179946,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 033"
+  },
+  {
+   "id": 179947,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 060"
+  },
+  {
+   "id": 179948,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 060"
+  },
+  {
+   "id": 179949,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 062"
+  },
+  {
+   "id": 179950,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 062"
+  },
+  {
+   "id": 179951,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 100"
+  },
+  {
+   "id": 179952,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AHP 100"
+  },
+  {
+   "id": 179953,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AIS 106"
+  },
+  {
+   "id": 179954,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AIS 106"
+  },
+  {
+   "id": 179955,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AIS 108"
+  },
+  {
+   "id": 179956,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AIS 108"
+  },
+  {
+   "id": 179957,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 100"
+  },
+  {
+   "id": 179958,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 100"
+  },
+  {
+   "id": 179959,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 102"
+  },
+  {
+   "id": 179960,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 102"
+  },
+  {
+   "id": 179961,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 104"
+  },
+  {
+   "id": 179962,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 104"
+  },
+  {
+   "id": 179963,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 106"
+  },
+  {
+   "id": 179964,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 106"
+  },
+  {
+   "id": 179965,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 108"
+  },
+  {
+   "id": 179966,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 108"
+  },
+  {
+   "id": 179967,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 110"
+  },
+  {
+   "id": 179968,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 110"
+  },
+  {
+   "id": 179969,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 121"
+  },
+  {
+   "id": 179970,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 121"
+  },
+  {
+   "id": 179971,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 141"
+  },
+  {
+   "id": 179972,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 141"
+  },
+  {
+   "id": 179973,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 222"
+  },
+  {
+   "id": 179974,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 222"
+  },
+  {
+   "id": 179975,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 223"
+  },
+  {
+   "id": 179976,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 223"
+  },
+  {
+   "id": 179977,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 224"
+  },
+  {
+   "id": 179978,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AJ 224"
+  },
+  {
+   "id": 179979,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 100"
+  },
+  {
+   "id": 179980,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 100"
+  },
+  {
+   "id": 179981,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 102"
+  },
+  {
+   "id": 179982,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 102"
+  },
+  {
+   "id": 179983,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 104"
+  },
+  {
+   "id": 179984,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 104"
+  },
+  {
+   "id": 179985,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 110"
+  },
+  {
+   "id": 179986,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 110"
+  },
+  {
+   "id": 179987,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 112"
+  },
+  {
+   "id": 179988,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 112"
+  },
+  {
+   "id": 179989,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 200"
+  },
+  {
+   "id": 179990,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 200"
+  },
+  {
+   "id": 179991,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 202"
+  },
+  {
+   "id": 179992,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 202"
+  },
+  {
+   "id": 179993,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 210"
+  },
+  {
+   "id": 179994,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 210"
+  },
+  {
+   "id": 179995,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 212"
+  },
+  {
+   "id": 179996,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 212"
+  },
+  {
+   "id": 179997,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 220"
+  },
+  {
+   "id": 179998,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "AMSL 220"
+  },
+  {
+   "id": 179999,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH 102"
+  },
+  {
+   "id": 180000,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH 102"
+  },
+  {
+   "id": 180001,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH 106"
+  },
+  {
+   "id": 180002,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH 106"
+  },
+  {
+   "id": 180003,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH 108"
+  },
+  {
+   "id": 180004,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH 108"
+  },
+  {
+   "id": 180005,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH 120"
+  },
+  {
+   "id": 180006,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH 120"
+  },
+  {
+   "id": 180007,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 180008,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 180009,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APEL 105"
+  },
+  {
+   "id": 180010,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APEL 105"
+  },
+  {
+   "id": 180011,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APEL 106"
+  },
+  {
+   "id": 180012,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APEL 106"
+  },
+  {
+   "id": 180013,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APEL 107"
+  },
+  {
+   "id": 180014,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APEL 107"
+  },
+  {
+   "id": 180015,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APEL 108"
+  },
+  {
+   "id": 180016,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APEL 108"
+  },
+  {
+   "id": 180017,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APGN 105"
+  },
+  {
+   "id": 180018,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APGN 105"
+  },
+  {
+   "id": 180019,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APGN 106"
+  },
+  {
+   "id": 180020,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APGN 106"
+  },
+  {
+   "id": 180021,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APGN 107"
+  },
+  {
+   "id": 180022,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APGN 107"
+  },
+  {
+   "id": 180023,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APGN 108"
+  },
+  {
+   "id": 180024,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APGN 108"
+  },
+  {
+   "id": 180025,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APHY 105"
+  },
+  {
+   "id": 180026,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APHY 105"
+  },
+  {
+   "id": 180027,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APHY 106"
+  },
+  {
+   "id": 180028,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APHY 106"
+  },
+  {
+   "id": 180029,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APHY 107"
+  },
+  {
+   "id": 180030,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APHY 107"
+  },
+  {
+   "id": 180031,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APHY 108"
+  },
+  {
+   "id": 180032,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APHY 108"
+  },
+  {
+   "id": 180033,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APIN 105"
+  },
+  {
+   "id": 180034,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APIN 105"
+  },
+  {
+   "id": 180035,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APIN 106"
+  },
+  {
+   "id": 180036,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APIN 106"
+  },
+  {
+   "id": 180037,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APIN 107"
+  },
+  {
+   "id": 180038,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APIN 107"
+  },
+  {
+   "id": 180039,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APIN 108"
+  },
+  {
+   "id": 180040,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APIN 108"
+  },
+  {
+   "id": 180041,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APLN 105"
+  },
+  {
+   "id": 180042,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APLN 105"
+  },
+  {
+   "id": 180043,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APLN 106"
+  },
+  {
+   "id": 180044,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APLN 106"
+  },
+  {
+   "id": 180045,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APLN 107"
+  },
+  {
+   "id": 180046,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APLN 107"
+  },
+  {
+   "id": 180047,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APLN 108"
+  },
+  {
+   "id": 180048,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APLN 108"
+  },
+  {
+   "id": 180049,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APMT 105"
+  },
+  {
+   "id": 180050,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APMT 105"
+  },
+  {
+   "id": 180051,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APMT 106"
+  },
+  {
+   "id": 180052,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APMT 106"
+  },
+  {
+   "id": 180053,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APMT 107"
+  },
+  {
+   "id": 180054,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APMT 107"
+  },
+  {
+   "id": 180055,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APMT 108"
+  },
+  {
+   "id": 180056,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APMT 108"
+  },
+  {
+   "id": 180057,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APPL 105"
+  },
+  {
+   "id": 180058,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APPL 105"
+  },
+  {
+   "id": 180059,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APPL 106"
+  },
+  {
+   "id": 180060,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APPL 106"
+  },
+  {
+   "id": 180061,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APPL 107"
+  },
+  {
+   "id": 180062,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APPL 107"
+  },
+  {
+   "id": 180063,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APPL 108"
+  },
+  {
+   "id": 180064,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APPL 108"
+  },
+  {
+   "id": 180065,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APRL 105"
+  },
+  {
+   "id": 180066,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APRL 105"
+  },
+  {
+   "id": 180067,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APRL 106"
+  },
+  {
+   "id": 180068,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APRL 106"
+  },
+  {
+   "id": 180069,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APRL 107"
+  },
+  {
+   "id": 180070,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APRL 107"
+  },
+  {
+   "id": 180071,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APRL 108"
+  },
+  {
+   "id": 180072,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APRL 108"
+  },
+  {
+   "id": 180073,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APSB 105"
+  },
+  {
+   "id": 180074,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APSB 105"
+  },
+  {
+   "id": 180075,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APSB 106"
+  },
+  {
+   "id": 180076,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APSB 106"
+  },
+  {
+   "id": 180077,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APSB 107"
+  },
+  {
+   "id": 180078,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APSB 107"
+  },
+  {
+   "id": 180079,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APSB 108"
+  },
+  {
+   "id": 180080,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APSB 108"
+  },
+  {
+   "id": 180081,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APSC 105"
+  },
+  {
+   "id": 180082,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APSC 105"
+  },
+  {
+   "id": 180083,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APSC 106"
+  },
+  {
+   "id": 180084,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APSC 106"
+  },
+  {
+   "id": 180085,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APSC 107"
+  },
+  {
+   "id": 180086,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APSC 107"
+  },
+  {
+   "id": 180087,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APSC 108"
+  },
+  {
+   "id": 180088,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APSC 108"
+  },
+  {
+   "id": 180089,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APTL 105"
+  },
+  {
+   "id": 180090,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APTL 105"
+  },
+  {
+   "id": 180091,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APTL 106"
+  },
+  {
+   "id": 180092,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APTL 106"
+  },
+  {
+   "id": 180093,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APTL 107"
+  },
+  {
+   "id": 180094,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APTL 107"
+  },
+  {
+   "id": 180095,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "APTL 108"
+  },
+  {
+   "id": 180096,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "APTL 108"
+  },
+  {
+   "id": 180097,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 110"
+  },
+  {
+   "id": 180098,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 110"
+  },
+  {
+   "id": 180099,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 112"
+  },
+  {
+   "id": 180100,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 112"
+  },
+  {
+   "id": 180101,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 180102,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 180103,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 122"
+  },
+  {
+   "id": 180104,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 122"
+  },
+  {
+   "id": 180105,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 124"
+  },
+  {
+   "id": 180106,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 124"
+  },
+  {
+   "id": 180107,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 126"
+  },
+  {
+   "id": 180108,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 126"
+  },
+  {
+   "id": 180109,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 128"
+  },
+  {
+   "id": 180110,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 128"
+  },
+  {
+   "id": 180111,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 130"
+  },
+  {
+   "id": 180112,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 130"
+  },
+  {
+   "id": 180113,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 160"
+  },
+  {
+   "id": 180114,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 160"
+  },
+  {
+   "id": 180115,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 170"
+  },
+  {
+   "id": 180116,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 170"
+  },
+  {
+   "id": 180117,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 220"
+  },
+  {
+   "id": 180118,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 220"
+  },
+  {
+   "id": 180119,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 222"
+  },
+  {
+   "id": 180120,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 222"
+  },
+  {
+   "id": 180121,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ART 260"
+  },
+  {
+   "id": 180122,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ART 260"
+  },
+  {
+   "id": 180123,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ARTH 103"
+  },
+  {
+   "id": 180124,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ARTH 103"
+  },
+  {
+   "id": 180125,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ARTH 104"
+  },
+  {
+   "id": 180126,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ARTH 104"
+  },
+  {
+   "id": 180127,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 180128,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 180129,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 180130,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 180131,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 180132,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 180133,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 120"
+  },
+  {
+   "id": 180134,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 120"
+  },
+  {
+   "id": 180135,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 121"
+  },
+  {
+   "id": 180136,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 121"
+  },
+  {
+   "id": 180137,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 122"
+  },
+  {
+   "id": 180138,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 122"
+  },
+  {
+   "id": 180139,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 123"
+  },
+  {
+   "id": 180140,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 123"
+  },
+  {
+   "id": 180141,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 124"
+  },
+  {
+   "id": 180142,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 124"
+  },
+  {
+   "id": 180143,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 125"
+  },
+  {
+   "id": 180144,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 125"
+  },
+  {
+   "id": 180145,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 126"
+  },
+  {
+   "id": 180146,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 126"
+  },
+  {
+   "id": 180147,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 127"
+  },
+  {
+   "id": 180148,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 127"
+  },
+  {
+   "id": 180149,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 128"
+  },
+  {
+   "id": 180150,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 128"
+  },
+  {
+   "id": 180151,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 129"
+  },
+  {
+   "id": 180152,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 129"
+  },
+  {
+   "id": 180153,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 130"
+  },
+  {
+   "id": 180154,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 130"
+  },
+  {
+   "id": 180155,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 131"
+  },
+  {
+   "id": 180156,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 131"
+  },
+  {
+   "id": 180157,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 132"
+  },
+  {
+   "id": 180158,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 132"
+  },
+  {
+   "id": 180159,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 133"
+  },
+  {
+   "id": 180160,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 133"
+  },
+  {
+   "id": 180161,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 134"
+  },
+  {
+   "id": 180162,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 134"
+  },
+  {
+   "id": 180163,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 135"
+  },
+  {
+   "id": 180164,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 135"
+  },
+  {
+   "id": 180165,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 136"
+  },
+  {
+   "id": 180166,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 136"
+  },
+  {
+   "id": 180167,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 137"
+  },
+  {
+   "id": 180168,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 137"
+  },
+  {
+   "id": 180169,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 138"
+  },
+  {
+   "id": 180170,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 138"
+  },
+  {
+   "id": 180171,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 139"
+  },
+  {
+   "id": 180172,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 139"
+  },
+  {
+   "id": 180173,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 164"
+  },
+  {
+   "id": 180174,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 164"
+  },
+  {
+   "id": 180175,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 165"
+  },
+  {
+   "id": 180176,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 165"
+  },
+  {
+   "id": 180177,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 166"
+  },
+  {
+   "id": 180178,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 166"
+  },
+  {
+   "id": 180179,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 167"
+  },
+  {
+   "id": 180180,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ATHL 167"
+  },
+  {
+   "id": 180181,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 090"
+  },
+  {
+   "id": 180182,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 090"
+  },
+  {
+   "id": 180183,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 124"
+  },
+  {
+   "id": 180184,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 124"
+  },
+  {
+   "id": 180185,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 140"
+  },
+  {
+   "id": 180186,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 140"
+  },
+  {
+   "id": 180187,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 150"
+  },
+  {
+   "id": 180188,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 150"
+  },
+  {
+   "id": 180189,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 180"
+  },
+  {
+   "id": 180190,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 180"
+  },
+  {
+   "id": 180191,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 182"
+  },
+  {
+   "id": 180192,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 182"
+  },
+  {
+   "id": 180193,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 200"
+  },
+  {
+   "id": 180194,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 200"
+  },
+  {
+   "id": 180195,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 202"
+  },
+  {
+   "id": 180196,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 202"
+  },
+  {
+   "id": 180197,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 204"
+  },
+  {
+   "id": 180198,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 204"
+  },
+  {
+   "id": 180199,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 206"
+  },
+  {
+   "id": 180200,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 206"
+  },
+  {
+   "id": 180201,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 220"
+  },
+  {
+   "id": 180202,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL 220"
+  },
+  {
+   "id": 180203,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 180204,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 180205,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 015"
+  },
+  {
+   "id": 180206,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 015"
+  },
+  {
+   "id": 180207,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 101"
+  },
+  {
+   "id": 180208,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 101"
+  },
+  {
+   "id": 180209,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 110"
+  },
+  {
+   "id": 180210,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 110"
+  },
+  {
+   "id": 180211,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 120"
+  },
+  {
+   "id": 180212,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 120"
+  },
+  {
+   "id": 180213,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 130"
+  },
+  {
+   "id": 180214,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 130"
+  },
+  {
+   "id": 180215,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 135"
+  },
+  {
+   "id": 180216,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 135"
+  },
+  {
+   "id": 180217,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 140"
+  },
+  {
+   "id": 180218,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 140"
+  },
+  {
+   "id": 180219,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 145"
+  },
+  {
+   "id": 180220,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 145"
+  },
+  {
+   "id": 180221,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 180"
+  },
+  {
+   "id": 180222,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 180"
+  },
+  {
+   "id": 180223,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 185"
+  },
+  {
+   "id": 180224,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 185"
+  },
+  {
+   "id": 180225,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 220"
+  },
+  {
+   "id": 180226,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BLDC 220"
+  },
+  {
+   "id": 180227,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 058"
+  },
+  {
+   "id": 180228,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 058"
+  },
+  {
+   "id": 180229,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 059"
+  },
+  {
+   "id": 180230,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 059"
+  },
+  {
+   "id": 180231,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 063"
+  },
+  {
+   "id": 180232,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 063"
+  },
+  {
+   "id": 180233,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 105"
+  },
+  {
+   "id": 180234,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 105"
+  },
+  {
+   "id": 180235,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 108"
+  },
+  {
+   "id": 180236,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 108"
+  },
+  {
+   "id": 180237,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 124"
+  },
+  {
+   "id": 180238,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 124"
+  },
+  {
+   "id": 180239,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 126"
+  },
+  {
+   "id": 180240,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 126"
+  },
+  {
+   "id": 180241,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 132"
+  },
+  {
+   "id": 180242,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 132"
+  },
+  {
+   "id": 180243,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 136"
+  },
+  {
+   "id": 180244,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 136"
+  },
+  {
+   "id": 180245,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 144"
+  },
+  {
+   "id": 180246,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 144"
+  },
+  {
+   "id": 180247,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 145"
+  },
+  {
+   "id": 180248,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 145"
+  },
+  {
+   "id": 180249,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 148"
+  },
+  {
+   "id": 180250,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 148"
+  },
+  {
+   "id": 180251,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 154"
+  },
+  {
+   "id": 180252,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 154"
+  },
+  {
+   "id": 180253,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 156"
+  },
+  {
+   "id": 180254,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 156"
+  },
+  {
+   "id": 180255,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 164"
+  },
+  {
+   "id": 180256,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 164"
+  },
+  {
+   "id": 180257,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 169"
+  },
+  {
+   "id": 180258,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 169"
+  },
+  {
+   "id": 180259,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 172"
+  },
+  {
+   "id": 180260,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 172"
+  },
+  {
+   "id": 180261,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 180"
+  },
+  {
+   "id": 180262,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 180"
+  },
+  {
+   "id": 180263,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 260"
+  },
+  {
+   "id": 180264,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 260"
+  },
+  {
+   "id": 180265,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 805"
+  },
+  {
+   "id": 180266,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "BUS 805"
+  },
+  {
+   "id": 180267,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 100"
+  },
+  {
+   "id": 180268,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 100"
+  },
+  {
+   "id": 180269,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 101"
+  },
+  {
+   "id": 180270,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 101"
+  },
+  {
+   "id": 180271,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 102"
+  },
+  {
+   "id": 180272,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 102"
+  },
+  {
+   "id": 180273,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 103"
+  },
+  {
+   "id": 180274,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 103"
+  },
+  {
+   "id": 180275,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 105"
+  },
+  {
+   "id": 180276,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 105"
+  },
+  {
+   "id": 180277,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 106"
+  },
+  {
+   "id": 180278,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 106"
+  },
+  {
+   "id": 180279,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 107"
+  },
+  {
+   "id": 180280,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 107"
+  },
+  {
+   "id": 180281,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 120"
+  },
+  {
+   "id": 180282,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 120"
+  },
+  {
+   "id": 180283,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 121"
+  },
+  {
+   "id": 180284,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 121"
+  },
+  {
+   "id": 180285,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 122"
+  },
+  {
+   "id": 180286,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 122"
+  },
+  {
+   "id": 180287,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 123"
+  },
+  {
+   "id": 180288,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 123"
+  },
+  {
+   "id": 180289,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 124"
+  },
+  {
+   "id": 180290,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 124"
+  },
+  {
+   "id": 180291,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 126"
+  },
+  {
+   "id": 180292,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 126"
+  },
+  {
+   "id": 180293,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 200"
+  },
+  {
+   "id": 180294,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV 200"
+  },
+  {
+   "id": 180295,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 180296,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 180297,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 082"
+  },
+  {
+   "id": 180298,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 082"
+  },
+  {
+   "id": 180299,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 085"
+  },
+  {
+   "id": 180300,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 085"
+  },
+  {
+   "id": 180301,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 100"
+  },
+  {
+   "id": 180302,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 100"
+  },
+  {
+   "id": 180303,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 200"
+  },
+  {
+   "id": 180304,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 200"
+  },
+  {
+   "id": 180305,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 202"
+  },
+  {
+   "id": 180306,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 202"
+  },
+  {
+   "id": 180307,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 204"
+  },
+  {
+   "id": 180308,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 204"
+  },
+  {
+   "id": 180309,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 206"
+  },
+  {
+   "id": 180310,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 206"
+  },
+  {
+   "id": 180311,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 230"
+  },
+  {
+   "id": 180312,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHEM 230"
+  },
+  {
+   "id": 180313,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHIC 100"
+  },
+  {
+   "id": 180314,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHIC 100"
+  },
+  {
+   "id": 180315,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHIC 110"
+  },
+  {
+   "id": 180316,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHIC 110"
+  },
+  {
+   "id": 180317,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHIC 141"
+  },
+  {
+   "id": 180318,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHIC 141"
+  },
+  {
+   "id": 180319,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CHIC 180"
+  },
+  {
+   "id": 180320,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CHIC 180"
+  },
+  {
+   "id": 180321,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 101"
+  },
+  {
+   "id": 180322,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 101"
+  },
+  {
+   "id": 180323,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 115"
+  },
+  {
+   "id": 180324,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 115"
+  },
+  {
+   "id": 180325,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 120"
+  },
+  {
+   "id": 180326,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 120"
+  },
+  {
+   "id": 180327,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 121"
+  },
+  {
+   "id": 180328,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 121"
+  },
+  {
+   "id": 180329,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 124"
+  },
+  {
+   "id": 180330,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 124"
+  },
+  {
+   "id": 180331,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 125"
+  },
+  {
+   "id": 180332,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 125"
+  },
+  {
+   "id": 180333,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 130"
+  },
+  {
+   "id": 180334,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 130"
+  },
+  {
+   "id": 180335,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 131"
+  },
+  {
+   "id": 180336,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 131"
+  },
+  {
+   "id": 180337,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 137"
+  },
+  {
+   "id": 180338,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 137"
+  },
+  {
+   "id": 180339,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 149"
+  },
+  {
+   "id": 180340,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 149"
+  },
+  {
+   "id": 180341,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 150"
+  },
+  {
+   "id": 180342,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 150"
+  },
+  {
+   "id": 180343,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 151"
+  },
+  {
+   "id": 180344,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 151"
+  },
+  {
+   "id": 180345,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 159"
+  },
+  {
+   "id": 180346,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 159"
+  },
+  {
+   "id": 180347,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 160"
+  },
+  {
+   "id": 180348,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 160"
+  },
+  {
+   "id": 180349,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 161"
+  },
+  {
+   "id": 180350,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 161"
+  },
+  {
+   "id": 180351,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 162"
+  },
+  {
+   "id": 180352,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 162"
+  },
+  {
+   "id": 180353,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 163"
+  },
+  {
+   "id": 180354,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 163"
+  },
+  {
+   "id": 180355,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 166"
+  },
+  {
+   "id": 180356,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 166"
+  },
+  {
+   "id": 180357,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 167"
+  },
+  {
+   "id": 180358,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 167"
+  },
+  {
+   "id": 180359,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 180"
+  },
+  {
+   "id": 180360,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 180"
+  },
+  {
+   "id": 180361,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 202"
+  },
+  {
+   "id": 180362,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 202"
+  },
+  {
+   "id": 180363,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 210"
+  },
+  {
+   "id": 180364,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 210"
+  },
+  {
+   "id": 180365,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 806"
+  },
+  {
+   "id": 180366,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CIS 806"
+  },
+  {
+   "id": 180367,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "COMM 110"
+  },
+  {
+   "id": 180368,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "COMM 110"
+  },
+  {
+   "id": 180369,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "COMM 130"
+  },
+  {
+   "id": 180370,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "COMM 130"
+  },
+  {
+   "id": 180371,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "COMM 150"
+  },
+  {
+   "id": 180372,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "COMM 150"
+  },
+  {
+   "id": 180373,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "COMM 180"
+  },
+  {
+   "id": 180374,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "COMM 180"
+  },
+  {
+   "id": 180375,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 180376,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 180377,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 180378,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 180379,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CS 221"
+  },
+  {
+   "id": 180380,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CS 221"
+  },
+  {
+   "id": 180381,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CS 231"
+  },
+  {
+   "id": 180382,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CS 231"
+  },
+  {
+   "id": 180383,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CS 240"
+  },
+  {
+   "id": 180384,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CS 240"
+  },
+  {
+   "id": 180385,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CS 281"
+  },
+  {
+   "id": 180386,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CS 281"
+  },
+  {
+   "id": 180387,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 055"
+  },
+  {
+   "id": 180388,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 055"
+  },
+  {
+   "id": 180389,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 100"
+  },
+  {
+   "id": 180390,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 100"
+  },
+  {
+   "id": 180391,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 104"
+  },
+  {
+   "id": 180392,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 104"
+  },
+  {
+   "id": 180393,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 206"
+  },
+  {
+   "id": 180394,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 206"
+  },
+  {
+   "id": 180395,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 208"
+  },
+  {
+   "id": 180396,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "CSI 208"
+  },
+  {
+   "id": 180397,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 180398,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 180399,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 180400,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 180401,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EDUC 200"
+  },
+  {
+   "id": 180402,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EDUC 200"
+  },
+  {
+   "id": 180403,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ELTR 120"
+  },
+  {
+   "id": 180404,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ELTR 120"
+  },
+  {
+   "id": 180405,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ELTT 101"
+  },
+  {
+   "id": 180406,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ELTT 101"
+  },
+  {
+   "id": 180407,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ELTT 102"
+  },
+  {
+   "id": 180408,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ELTT 102"
+  },
+  {
+   "id": 180409,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ELTT 103"
+  },
+  {
+   "id": 180410,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ELTT 103"
+  },
+  {
+   "id": 180411,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ELTT 104"
+  },
+  {
+   "id": 180412,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ELTT 104"
+  },
+  {
+   "id": 180413,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EMT 105"
+  },
+  {
+   "id": 180414,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EMT 105"
+  },
+  {
+   "id": 180415,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 200"
+  },
+  {
+   "id": 180416,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 200"
+  },
+  {
+   "id": 180417,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 202"
+  },
+  {
+   "id": 180418,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 202"
+  },
+  {
+   "id": 180419,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 204"
+  },
+  {
+   "id": 180420,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 204"
+  },
+  {
+   "id": 180421,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 206"
+  },
+  {
+   "id": 180422,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 206"
+  },
+  {
+   "id": 180423,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 225"
+  },
+  {
+   "id": 180424,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 225"
+  },
+  {
+   "id": 180425,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 235"
+  },
+  {
+   "id": 180426,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 235"
+  },
+  {
+   "id": 180427,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 245"
+  },
+  {
+   "id": 180428,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EMTP 245"
+  },
+  {
+   "id": 180429,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 105"
+  },
+  {
+   "id": 180430,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 105"
+  },
+  {
+   "id": 180431,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 210"
+  },
+  {
+   "id": 180432,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 210"
+  },
+  {
+   "id": 180433,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 220"
+  },
+  {
+   "id": 180434,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 220"
+  },
+  {
+   "id": 180435,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 221"
+  },
+  {
+   "id": 180436,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 221"
+  },
+  {
+   "id": 180437,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 224"
+  },
+  {
+   "id": 180438,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 224"
+  },
+  {
+   "id": 180439,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 225"
+  },
+  {
+   "id": 180440,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 225"
+  },
+  {
+   "id": 180441,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 226"
+  },
+  {
+   "id": 180442,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 226"
+  },
+  {
+   "id": 180443,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 250"
+  },
+  {
+   "id": 180444,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 250"
+  },
+  {
+   "id": 180445,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 257"
+  },
+  {
+   "id": 180446,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 257"
+  },
+  {
+   "id": 180447,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 270"
+  },
+  {
+   "id": 180448,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL 270"
+  },
+  {
+   "id": 180449,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 180450,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 180451,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 180452,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 180453,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 180454,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 180455,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 180456,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 180457,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 100"
+  },
+  {
+   "id": 180458,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 100"
+  },
+  {
+   "id": 180459,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 150"
+  },
+  {
+   "id": 180460,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 150"
+  },
+  {
+   "id": 180461,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 210"
+  },
+  {
+   "id": 180462,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 210"
+  },
+  {
+   "id": 180463,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 212"
+  },
+  {
+   "id": 180464,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 212"
+  },
+  {
+   "id": 180465,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 220"
+  },
+  {
+   "id": 180466,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 220"
+  },
+  {
+   "id": 180467,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 240"
+  },
+  {
+   "id": 180468,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 240"
+  },
+  {
+   "id": 180469,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 241"
+  },
+  {
+   "id": 180470,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENGR 241"
+  },
+  {
+   "id": 180471,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ENVS 110"
+  },
+  {
+   "id": 180472,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ENVS 110"
+  },
+  {
+   "id": 180473,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 102"
+  },
+  {
+   "id": 180474,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 102"
+  },
+  {
+   "id": 180475,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 103"
+  },
+  {
+   "id": 180476,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 103"
+  },
+  {
+   "id": 180477,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 104"
+  },
+  {
+   "id": 180478,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 104"
+  },
+  {
+   "id": 180479,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 105"
+  },
+  {
+   "id": 180480,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 105"
+  },
+  {
+   "id": 180481,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 106"
+  },
+  {
+   "id": 180482,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 106"
+  },
+  {
+   "id": 180483,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 112"
+  },
+  {
+   "id": 180484,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 112"
+  },
+  {
+   "id": 180485,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 120"
+  },
+  {
+   "id": 180486,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 120"
+  },
+  {
+   "id": 180487,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 121"
+  },
+  {
+   "id": 180488,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 121"
+  },
+  {
+   "id": 180489,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 126"
+  },
+  {
+   "id": 180490,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 126"
+  },
+  {
+   "id": 180491,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 128"
+  },
+  {
+   "id": 180492,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 128"
+  },
+  {
+   "id": 180493,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 129"
+  },
+  {
+   "id": 180494,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 129"
+  },
+  {
+   "id": 180495,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 170"
+  },
+  {
+   "id": 180496,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 170"
+  },
+  {
+   "id": 180497,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 171"
+  },
+  {
+   "id": 180498,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 171"
+  },
+  {
+   "id": 180499,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 172"
+  },
+  {
+   "id": 180500,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 172"
+  },
+  {
+   "id": 180501,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 209"
+  },
+  {
+   "id": 180502,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 209"
+  },
+  {
+   "id": 180503,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 211"
+  },
+  {
+   "id": 180504,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 211"
+  },
+  {
+   "id": 180505,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 219"
+  },
+  {
+   "id": 180506,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 219"
+  },
+  {
+   "id": 180507,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 221"
+  },
+  {
+   "id": 180508,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 221"
+  },
+  {
+   "id": 180509,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 222"
+  },
+  {
+   "id": 180510,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 222"
+  },
+  {
+   "id": 180511,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 224"
+  },
+  {
+   "id": 180512,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 224"
+  },
+  {
+   "id": 180513,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ES 226"
+  },
+  {
+   "id": 180514,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ES 226"
+  },
+  {
+   "id": 180515,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 106"
+  },
+  {
+   "id": 180516,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 106"
+  },
+  {
+   "id": 180517,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 107"
+  },
+  {
+   "id": 180518,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 107"
+  },
+  {
+   "id": 180519,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 108"
+  },
+  {
+   "id": 180520,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 108"
+  },
+  {
+   "id": 180521,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 880"
+  },
+  {
+   "id": 180522,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 880"
+  },
+  {
+   "id": 180523,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 881"
+  },
+  {
+   "id": 180524,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 881"
+  },
+  {
+   "id": 180525,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 890"
+  },
+  {
+   "id": 180526,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 890"
+  },
+  {
+   "id": 180527,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 891"
+  },
+  {
+   "id": 180528,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 891"
+  },
+  {
+   "id": 180529,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 892"
+  },
+  {
+   "id": 180530,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 892"
+  },
+  {
+   "id": 180531,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 893"
+  },
+  {
+   "id": 180532,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 893"
+  },
+  {
+   "id": 180533,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 894"
+  },
+  {
+   "id": 180534,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 894"
+  },
+  {
+   "id": 180535,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 895"
+  },
+  {
+   "id": 180536,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "ESL 895"
+  },
+  {
+   "id": 180537,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 090"
+  },
+  {
+   "id": 180538,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 090"
+  },
+  {
+   "id": 180539,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 110"
+  },
+  {
+   "id": 180540,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 110"
+  },
+  {
+   "id": 180541,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 115"
+  },
+  {
+   "id": 180542,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 115"
+  },
+  {
+   "id": 180543,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 125"
+  },
+  {
+   "id": 180544,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 125"
+  },
+  {
+   "id": 180545,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 135"
+  },
+  {
+   "id": 180546,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 135"
+  },
+  {
+   "id": 180547,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 162"
+  },
+  {
+   "id": 180548,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 162"
+  },
+  {
+   "id": 180549,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 165"
+  },
+  {
+   "id": 180550,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "EWIR 165"
+  },
+  {
+   "id": 180551,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 100"
+  },
+  {
+   "id": 180552,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 100"
+  },
+  {
+   "id": 180553,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 101"
+  },
+  {
+   "id": 180554,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 101"
+  },
+  {
+   "id": 180555,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 102"
+  },
+  {
+   "id": 180556,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 102"
+  },
+  {
+   "id": 180557,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 103"
+  },
+  {
+   "id": 180558,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 103"
+  },
+  {
+   "id": 180559,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 104"
+  },
+  {
+   "id": 180560,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 104"
+  },
+  {
+   "id": 180561,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 108"
+  },
+  {
+   "id": 180562,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 108"
+  },
+  {
+   "id": 180563,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 140"
+  },
+  {
+   "id": 180564,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 140"
+  },
+  {
+   "id": 180565,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 142"
+  },
+  {
+   "id": 180566,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 142"
+  },
+  {
+   "id": 180567,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 144"
+  },
+  {
+   "id": 180568,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 144"
+  },
+  {
+   "id": 180569,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 220"
+  },
+  {
+   "id": 180570,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 220"
+  },
+  {
+   "id": 180571,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 221"
+  },
+  {
+   "id": 180572,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 221"
+  },
+  {
+   "id": 180573,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 222"
+  },
+  {
+   "id": 180574,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 222"
+  },
+  {
+   "id": 180575,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 223"
+  },
+  {
+   "id": 180576,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 223"
+  },
+  {
+   "id": 180577,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 231"
+  },
+  {
+   "id": 180578,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 231"
+  },
+  {
+   "id": 180579,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 246"
+  },
+  {
+   "id": 180580,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 246"
+  },
+  {
+   "id": 180581,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 247"
+  },
+  {
+   "id": 180582,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 247"
+  },
+  {
+   "id": 180583,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 248"
+  },
+  {
+   "id": 180584,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 248"
+  },
+  {
+   "id": 180585,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 249"
+  },
+  {
+   "id": 180586,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 249"
+  },
+  {
+   "id": 180587,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 250"
+  },
+  {
+   "id": 180588,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FIRE 250"
+  },
+  {
+   "id": 180589,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FREN 100"
+  },
+  {
+   "id": 180590,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FREN 100"
+  },
+  {
+   "id": 180591,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FREN 110"
+  },
+  {
+   "id": 180592,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FREN 110"
+  },
+  {
+   "id": 180593,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FREN 201"
+  },
+  {
+   "id": 180594,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FREN 201"
+  },
+  {
+   "id": 180595,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "FREN 211"
+  },
+  {
+   "id": 180596,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "FREN 211"
+  },
+  {
+   "id": 180597,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 100"
+  },
+  {
+   "id": 180598,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 100"
+  },
+  {
+   "id": 180599,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 102"
+  },
+  {
+   "id": 180600,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 102"
+  },
+  {
+   "id": 180601,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 108"
+  },
+  {
+   "id": 180602,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 108"
+  },
+  {
+   "id": 180603,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 111"
+  },
+  {
+   "id": 180604,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 111"
+  },
+  {
+   "id": 180605,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 140"
+  },
+  {
+   "id": 180606,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 140"
+  },
+  {
+   "id": 180607,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 155"
+  },
+  {
+   "id": 180608,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOG 155"
+  },
+  {
+   "id": 180609,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOL 100"
+  },
+  {
+   "id": 180610,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOL 100"
+  },
+  {
+   "id": 180611,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOL 110"
+  },
+  {
+   "id": 180612,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOL 110"
+  },
+  {
+   "id": 180613,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOL 130"
+  },
+  {
+   "id": 180614,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOL 130"
+  },
+  {
+   "id": 180615,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GEOL 140"
+  },
+  {
+   "id": 180616,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GEOL 140"
+  },
+  {
+   "id": 180617,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GLST 101"
+  },
+  {
+   "id": 180618,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GLST 101"
+  },
+  {
+   "id": 180619,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "GLST 102"
+  },
+  {
+   "id": 180620,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "GLST 102"
+  },
+  {
+   "id": 180621,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HE 102"
+  },
+  {
+   "id": 180622,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HE 102"
+  },
+  {
+   "id": 180623,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HE 103"
+  },
+  {
+   "id": 180624,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HE 103"
+  },
+  {
+   "id": 180625,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HE 104"
+  },
+  {
+   "id": 180626,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HE 104"
+  },
+  {
+   "id": 180627,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HE 106"
+  },
+  {
+   "id": 180628,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HE 106"
+  },
+  {
+   "id": 180629,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HE 108"
+  },
+  {
+   "id": 180630,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HE 108"
+  },
+  {
+   "id": 180631,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HE 200"
+  },
+  {
+   "id": 180632,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HE 200"
+  },
+  {
+   "id": 180633,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 100"
+  },
+  {
+   "id": 180634,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 100"
+  },
+  {
+   "id": 180635,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 101"
+  },
+  {
+   "id": 180636,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 101"
+  },
+  {
+   "id": 180637,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 110"
+  },
+  {
+   "id": 180638,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 110"
+  },
+  {
+   "id": 180639,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 111"
+  },
+  {
+   "id": 180640,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 111"
+  },
+  {
+   "id": 180641,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 130"
+  },
+  {
+   "id": 180642,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 130"
+  },
+  {
+   "id": 180643,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 131"
+  },
+  {
+   "id": 180644,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 131"
+  },
+  {
+   "id": 180645,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 132"
+  },
+  {
+   "id": 180646,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 132"
+  },
+  {
+   "id": 180647,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 180648,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 180649,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 160"
+  },
+  {
+   "id": 180650,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 160"
+  },
+  {
+   "id": 180651,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 220"
+  },
+  {
+   "id": 180652,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 220"
+  },
+  {
+   "id": 180653,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 222"
+  },
+  {
+   "id": 180654,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 222"
+  },
+  {
+   "id": 180655,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 225"
+  },
+  {
+   "id": 180656,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST 225"
+  },
+  {
+   "id": 180657,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 180658,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 180659,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 180660,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 180661,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HUM 100"
+  },
+  {
+   "id": 180662,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HUM 100"
+  },
+  {
+   "id": 180663,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "HUM 226"
+  },
+  {
+   "id": 180664,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "HUM 226"
+  },
+  {
+   "id": 180665,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "INST 080"
+  },
+  {
+   "id": 180666,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "INST 080"
+  },
+  {
+   "id": 180667,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "INST 085"
+  },
+  {
+   "id": 180668,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "INST 085"
+  },
+  {
+   "id": 180669,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "INST 090"
+  },
+  {
+   "id": 180670,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "INST 090"
+  },
+  {
+   "id": 180671,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MA 071"
+  },
+  {
+   "id": 180672,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MA 071"
+  },
+  {
+   "id": 180673,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MA 073"
+  },
+  {
+   "id": 180674,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MA 073"
+  },
+  {
+   "id": 180675,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MA 075"
+  },
+  {
+   "id": 180676,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MA 075"
+  },
+  {
+   "id": 180677,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MA 077"
+  },
+  {
+   "id": 180678,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MA 077"
+  },
+  {
+   "id": 180679,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MA 081"
+  },
+  {
+   "id": 180680,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MA 081"
+  },
+  {
+   "id": 180681,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MA 083"
+  },
+  {
+   "id": 180682,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MA 083"
+  },
+  {
+   "id": 180683,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MA 085"
+  },
+  {
+   "id": 180684,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MA 085"
+  },
+  {
+   "id": 180685,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MA 087"
+  },
+  {
+   "id": 180686,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MA 087"
+  },
+  {
+   "id": 180687,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 105"
+  },
+  {
+   "id": 180688,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 105"
+  },
+  {
+   "id": 180689,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 110"
+  },
+  {
+   "id": 180690,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 110"
+  },
+  {
+   "id": 180691,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 112"
+  },
+  {
+   "id": 180692,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 112"
+  },
+  {
+   "id": 180693,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 114"
+  },
+  {
+   "id": 180694,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 114"
+  },
+  {
+   "id": 180695,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 122"
+  },
+  {
+   "id": 180696,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 122"
+  },
+  {
+   "id": 180697,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 150"
+  },
+  {
+   "id": 180698,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 150"
+  },
+  {
+   "id": 180699,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 170"
+  },
+  {
+   "id": 180700,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 170"
+  },
+  {
+   "id": 180701,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 190"
+  },
+  {
+   "id": 180702,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 190"
+  },
+  {
+   "id": 180703,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 210"
+  },
+  {
+   "id": 180704,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 210"
+  },
+  {
+   "id": 180705,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 220"
+  },
+  {
+   "id": 180706,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 220"
+  },
+  {
+   "id": 180707,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 230"
+  },
+  {
+   "id": 180708,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH 230"
+  },
+  {
+   "id": 180709,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 180710,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 180711,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 180712,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 180713,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 100"
+  },
+  {
+   "id": 180714,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 100"
+  },
+  {
+   "id": 180715,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 102"
+  },
+  {
+   "id": 180716,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 102"
+  },
+  {
+   "id": 180717,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 110"
+  },
+  {
+   "id": 180718,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 110"
+  },
+  {
+   "id": 180719,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 112"
+  },
+  {
+   "id": 180720,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 112"
+  },
+  {
+   "id": 180721,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 180722,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 180723,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 122"
+  },
+  {
+   "id": 180724,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 122"
+  },
+  {
+   "id": 180725,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 140"
+  },
+  {
+   "id": 180726,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 140"
+  },
+  {
+   "id": 180727,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 142"
+  },
+  {
+   "id": 180728,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 142"
+  },
+  {
+   "id": 180729,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 150"
+  },
+  {
+   "id": 180730,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 150"
+  },
+  {
+   "id": 180731,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 152"
+  },
+  {
+   "id": 180732,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 152"
+  },
+  {
+   "id": 180733,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 156"
+  },
+  {
+   "id": 180734,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 156"
+  },
+  {
+   "id": 180735,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 157"
+  },
+  {
+   "id": 180736,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 157"
+  },
+  {
+   "id": 180737,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 160"
+  },
+  {
+   "id": 180738,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 160"
+  },
+  {
+   "id": 180739,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 162"
+  },
+  {
+   "id": 180740,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 162"
+  },
+  {
+   "id": 180741,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 171"
+  },
+  {
+   "id": 180742,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 171"
+  },
+  {
+   "id": 180743,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 175"
+  },
+  {
+   "id": 180744,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 175"
+  },
+  {
+   "id": 180745,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 177"
+  },
+  {
+   "id": 180746,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 177"
+  },
+  {
+   "id": 180747,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 178"
+  },
+  {
+   "id": 180748,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 178"
+  },
+  {
+   "id": 180749,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 185"
+  },
+  {
+   "id": 180750,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 185"
+  },
+  {
+   "id": 180751,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 186"
+  },
+  {
+   "id": 180752,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 186"
+  },
+  {
+   "id": 180753,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 180754,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 180755,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 212"
+  },
+  {
+   "id": 180756,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 212"
+  },
+  {
+   "id": 180757,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 220"
+  },
+  {
+   "id": 180758,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 220"
+  },
+  {
+   "id": 180759,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 222"
+  },
+  {
+   "id": 180760,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 222"
+  },
+  {
+   "id": 180761,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 240"
+  },
+  {
+   "id": 180762,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 240"
+  },
+  {
+   "id": 180763,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 242"
+  },
+  {
+   "id": 180764,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 242"
+  },
+  {
+   "id": 180765,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 250"
+  },
+  {
+   "id": 180766,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 250"
+  },
+  {
+   "id": 180767,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 252"
+  },
+  {
+   "id": 180768,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 252"
+  },
+  {
+   "id": 180769,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 260"
+  },
+  {
+   "id": 180770,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 260"
+  },
+  {
+   "id": 180771,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 262"
+  },
+  {
+   "id": 180772,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "MUS 262"
+  },
+  {
+   "id": 180773,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 100"
+  },
+  {
+   "id": 180774,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 100"
+  },
+  {
+   "id": 180775,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 107"
+  },
+  {
+   "id": 180776,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 107"
+  },
+  {
+   "id": 180777,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 109"
+  },
+  {
+   "id": 180778,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 109"
+  },
+  {
+   "id": 180779,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 123"
+  },
+  {
+   "id": 180780,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 123"
+  },
+  {
+   "id": 180781,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 127"
+  },
+  {
+   "id": 180782,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 127"
+  },
+  {
+   "id": 180783,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 128"
+  },
+  {
+   "id": 180784,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 128"
+  },
+  {
+   "id": 180785,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 218"
+  },
+  {
+   "id": 180786,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 218"
+  },
+  {
+   "id": 180787,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 219"
+  },
+  {
+   "id": 180788,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 219"
+  },
+  {
+   "id": 180789,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 223"
+  },
+  {
+   "id": 180790,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 223"
+  },
+  {
+   "id": 180791,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 227"
+  },
+  {
+   "id": 180792,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "NURS 227"
+  },
+  {
+   "id": 180793,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PHIL 100"
+  },
+  {
+   "id": 180794,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PHIL 100"
+  },
+  {
+   "id": 180795,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PHIL 104"
+  },
+  {
+   "id": 180796,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PHIL 104"
+  },
+  {
+   "id": 180797,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PHSC 110"
+  },
+  {
+   "id": 180798,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PHSC 110"
+  },
+  {
+   "id": 180799,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 105"
+  },
+  {
+   "id": 180800,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 105"
+  },
+  {
+   "id": 180801,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 110"
+  },
+  {
+   "id": 180802,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 110"
+  },
+  {
+   "id": 180803,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 200"
+  },
+  {
+   "id": 180804,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 200"
+  },
+  {
+   "id": 180805,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 202"
+  },
+  {
+   "id": 180806,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 202"
+  },
+  {
+   "id": 180807,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 204"
+  },
+  {
+   "id": 180808,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PHYS 204"
+  },
+  {
+   "id": 180809,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PLNT 100"
+  },
+  {
+   "id": 180810,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PLNT 100"
+  },
+  {
+   "id": 180811,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PLNT 150"
+  },
+  {
+   "id": 180812,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PLNT 150"
+  },
+  {
+   "id": 180813,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PLNT 200"
+  },
+  {
+   "id": 180814,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PLNT 200"
+  },
+  {
+   "id": 180815,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PLNT 250"
+  },
+  {
+   "id": 180816,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PLNT 250"
+  },
+  {
+   "id": 180817,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "POLS 100"
+  },
+  {
+   "id": 180818,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "POLS 100"
+  },
+  {
+   "id": 180819,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "POLS 104"
+  },
+  {
+   "id": 180820,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "POLS 104"
+  },
+  {
+   "id": 180821,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "POLS 106"
+  },
+  {
+   "id": 180822,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "POLS 106"
+  },
+  {
+   "id": 180823,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "POLS 110"
+  },
+  {
+   "id": 180824,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "POLS 110"
+  },
+  {
+   "id": 180825,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 180826,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 180827,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "POST 160"
+  },
+  {
+   "id": 180828,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "POST 160"
+  },
+  {
+   "id": 180829,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "POST 162"
+  },
+  {
+   "id": 180830,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "POST 162"
+  },
+  {
+   "id": 180831,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "POST 164"
+  },
+  {
+   "id": 180832,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "POST 164"
+  },
+  {
+   "id": 180833,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 120"
+  },
+  {
+   "id": 180834,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 120"
+  },
+  {
+   "id": 180835,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 130"
+  },
+  {
+   "id": 180836,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 130"
+  },
+  {
+   "id": 180837,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 142"
+  },
+  {
+   "id": 180838,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 142"
+  },
+  {
+   "id": 180839,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 144"
+  },
+  {
+   "id": 180840,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 144"
+  },
+  {
+   "id": 180841,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 146"
+  },
+  {
+   "id": 180842,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 146"
+  },
+  {
+   "id": 180843,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 200"
+  },
+  {
+   "id": 180844,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 200"
+  },
+  {
+   "id": 180845,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 201"
+  },
+  {
+   "id": 180846,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 201"
+  },
+  {
+   "id": 180847,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 204"
+  },
+  {
+   "id": 180848,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 204"
+  },
+  {
+   "id": 180849,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 206"
+  },
+  {
+   "id": 180850,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 206"
+  },
+  {
+   "id": 180851,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 208"
+  },
+  {
+   "id": 180852,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 208"
+  },
+  {
+   "id": 180853,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 210"
+  },
+  {
+   "id": 180854,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 210"
+  },
+  {
+   "id": 180855,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 211"
+  },
+  {
+   "id": 180856,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 211"
+  },
+  {
+   "id": 180857,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 212"
+  },
+  {
+   "id": 180858,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 212"
+  },
+  {
+   "id": 180859,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 214"
+  },
+  {
+   "id": 180860,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSY 214"
+  },
+  {
+   "id": 180861,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 180862,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 180863,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "READ 111"
+  },
+  {
+   "id": 180864,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "READ 111"
+  },
+  {
+   "id": 180865,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "RELS 100"
+  },
+  {
+   "id": 180866,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "RELS 100"
+  },
+  {
+   "id": 180867,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "RELS 104"
+  },
+  {
+   "id": 180868,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "RELS 104"
+  },
+  {
+   "id": 180869,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 102"
+  },
+  {
+   "id": 180870,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 102"
+  },
+  {
+   "id": 180871,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 110"
+  },
+  {
+   "id": 180872,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 110"
+  },
+  {
+   "id": 180873,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 120"
+  },
+  {
+   "id": 180874,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 120"
+  },
+  {
+   "id": 180875,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 150"
+  },
+  {
+   "id": 180876,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 150"
+  },
+  {
+   "id": 180877,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 180"
+  },
+  {
+   "id": 180878,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 180"
+  },
+  {
+   "id": 180879,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 206"
+  },
+  {
+   "id": 180880,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SOC 206"
+  },
+  {
+   "id": 180881,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 180882,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 180883,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 100"
+  },
+  {
+   "id": 180884,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 100"
+  },
+  {
+   "id": 180885,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 110"
+  },
+  {
+   "id": 180886,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 110"
+  },
+  {
+   "id": 180887,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 200"
+  },
+  {
+   "id": 180888,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 200"
+  },
+  {
+   "id": 180889,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 210"
+  },
+  {
+   "id": 180890,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 210"
+  },
+  {
+   "id": 180891,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 220"
+  },
+  {
+   "id": 180892,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 220"
+  },
+  {
+   "id": 180893,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 221"
+  },
+  {
+   "id": 180894,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 221"
+  },
+  {
+   "id": 180895,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 222"
+  },
+  {
+   "id": 180896,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 222"
+  },
+  {
+   "id": 180897,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 223"
+  },
+  {
+   "id": 180898,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 223"
+  },
+  {
+   "id": 180899,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 225"
+  },
+  {
+   "id": 180900,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SPAN 225"
+  },
+  {
+   "id": 180901,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 180902,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 180903,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "SW 220"
+  },
+  {
+   "id": 180904,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "SW 220"
+  },
+  {
+   "id": 180905,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "THEA 100"
+  },
+  {
+   "id": 180906,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "THEA 100"
+  },
+  {
+   "id": 180907,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "THEA 120"
+  },
+  {
+   "id": 180908,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "THEA 120"
+  },
+  {
+   "id": 180909,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "VN 110"
+  },
+  {
+   "id": 180910,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "VN 110"
+  },
+  {
+   "id": 180911,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "VN 112"
+  },
+  {
+   "id": 180912,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "VN 112"
+  },
+  {
+   "id": 180913,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "VN 114"
+  },
+  {
+   "id": 180914,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "VN 114"
+  },
+  {
+   "id": 180915,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "VN 116"
+  },
+  {
+   "id": 180916,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "VN 116"
+  },
+  {
+   "id": 180917,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "VN 120"
+  },
+  {
+   "id": 180918,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "VN 120"
+  },
+  {
+   "id": 180919,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "VN 122"
+  },
+  {
+   "id": 180920,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "VN 122"
+  },
+  {
+   "id": 180921,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "VN 124"
+  },
+  {
+   "id": 180922,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "VN 124"
+  },
+  {
+   "id": 180923,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "VN 130"
+  },
+  {
+   "id": 180924,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "VN 130"
+  },
+  {
+   "id": 180925,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "VN 132"
+  },
+  {
+   "id": 180926,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "VN 132"
+  },
+  {
+   "id": 180927,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WE 201"
+  },
+  {
+   "id": 180928,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WE 201"
+  },
+  {
+   "id": 180929,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WE 220"
+  },
+  {
+   "id": 180930,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WE 220"
+  },
+  {
+   "id": 180931,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 100"
+  },
+  {
+   "id": 180932,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 100"
+  },
+  {
+   "id": 180933,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 115"
+  },
+  {
+   "id": 180934,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 115"
+  },
+  {
+   "id": 180935,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 125"
+  },
+  {
+   "id": 180936,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 125"
+  },
+  {
+   "id": 180937,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 135"
+  },
+  {
+   "id": 180938,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 135"
+  },
+  {
+   "id": 180939,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 225"
+  },
+  {
+   "id": 180940,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 225"
+  },
+  {
+   "id": 180941,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 230"
+  },
+  {
+   "id": 180942,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WELD 230"
+  },
+  {
+   "id": 180943,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WT 105"
+  },
+  {
+   "id": 180944,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WT 105"
+  },
+  {
+   "id": 180945,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WT 110"
+  },
+  {
+   "id": 180946,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WT 110"
+  },
+  {
+   "id": 180947,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WT 140"
+  },
+  {
+   "id": 180948,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WT 140"
+  },
+  {
+   "id": 180949,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WT 205"
+  },
+  {
+   "id": 180950,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WT 205"
+  },
+  {
+   "id": 180951,
+   "kind": "objective",
+   "college": "Imperial Valley College",
+   "course_code": "WT 210"
+  },
+  {
+   "id": 180952,
+   "kind": "slo",
+   "college": "Imperial Valley College",
+   "course_code": "WT 210"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (179879, 179880, 179881, 179882, 179883, 179884, 179885, 179886, 179887, 179888, 179889, 179890, 179891, 179892, 179893, 179894, 179895, 179896, 179897, 179898, 179899, 179900, 179901, 179902, 179903, 179904, 179905, 179906, 179907, 179908, 179909, 179910, 179911, 179912, 179913, 179914, 179915, 179916, 179917, 179918, 179919, 179920, 179921, 179922, 179923, 179924, 179925, 179926, 179927, 179928, 179929, 179930, 179931, 179932, 179933, 179934, 179935, 179936, 179937, 179938, 179939, 179940, 179941, 179942, 179943, 179944, 179945, 179946, 179947, 179948, 179949, 179950, 179951, 179952, 179953, 179954, 179955, 179956, 179957, 179958, 179959, 179960, 179961, 179962, 179963, 179964, 179965, 179966, 179967, 179968, 179969, 179970, 179971, 179972, 179973, 179974, 179975, 179976, 179977, 179978, 179979, 179980, 179981, 179982, 179983, 179984, 179985, 179986, 179987, 179988, 179989, 179990, 179991, 179992, 179993, 179994, 179995, 179996, 179997, 179998, 179999, 180000, 180001, 180002, 180003, 180004, 180005, 180006, 180007, 180008, 180009, 180010, 180011, 180012, 180013, 180014, 180015, 180016, 180017, 180018, 180019, 180020, 180021, 180022, 180023, 180024, 180025, 180026, 180027, 180028, 180029, 180030, 180031, 180032, 180033, 180034, 180035, 180036, 180037, 180038, 180039, 180040, 180041, 180042, 180043, 180044, 180045, 180046, 180047, 180048, 180049, 180050, 180051, 180052, 180053, 180054, 180055, 180056, 180057, 180058, 180059, 180060, 180061, 180062, 180063, 180064, 180065, 180066, 180067, 180068, 180069, 180070, 180071, 180072, 180073, 180074, 180075, 180076, 180077, 180078, 180079, 180080, 180081, 180082, 180083, 180084, 180085, 180086, 180087, 180088, 180089, 180090, 180091, 180092, 180093, 180094, 180095, 180096, 180097, 180098, 180099, 180100, 180101, 180102, 180103, 180104, 180105, 180106, 180107, 180108, 180109, 180110, 180111, 180112, 180113, 180114, 180115, 180116, 180117, 180118, 180119, 180120, 180121, 180122, 180123, 180124, 180125, 180126, 180127, 180128, 180129, 180130, 180131, 180132, 180133, 180134, 180135, 180136, 180137, 180138, 180139, 180140, 180141, 180142, 180143, 180144, 180145, 180146, 180147, 180148, 180149, 180150, 180151, 180152, 180153, 180154, 180155, 180156, 180157, 180158, 180159, 180160, 180161, 180162, 180163, 180164, 180165, 180166, 180167, 180168, 180169, 180170, 180171, 180172, 180173, 180174, 180175, 180176, 180177, 180178, 180179, 180180, 180181, 180182, 180183, 180184, 180185, 180186, 180187, 180188, 180189, 180190, 180191, 180192, 180193, 180194, 180195, 180196, 180197, 180198, 180199, 180200, 180201, 180202, 180203, 180204, 180205, 180206, 180207, 180208, 180209, 180210, 180211, 180212, 180213, 180214, 180215, 180216, 180217, 180218, 180219, 180220, 180221, 180222, 180223, 180224, 180225, 180226, 180227, 180228, 180229, 180230, 180231, 180232, 180233, 180234, 180235, 180236, 180237, 180238, 180239, 180240, 180241, 180242, 180243, 180244, 180245, 180246, 180247, 180248, 180249, 180250, 180251, 180252, 180253, 180254, 180255, 180256, 180257, 180258, 180259, 180260, 180261, 180262, 180263, 180264, 180265, 180266, 180267, 180268, 180269, 180270, 180271, 180272, 180273, 180274, 180275, 180276, 180277, 180278, 180279, 180280, 180281, 180282, 180283, 180284, 180285, 180286, 180287, 180288, 180289, 180290, 180291, 180292, 180293, 180294, 180295, 180296, 180297, 180298, 180299, 180300, 180301, 180302, 180303, 180304, 180305, 180306, 180307, 180308, 180309, 180310, 180311, 180312, 180313, 180314, 180315, 180316, 180317, 180318, 180319, 180320, 180321, 180322, 180323, 180324, 180325, 180326, 180327, 180328, 180329, 180330, 180331, 180332, 180333, 180334, 180335, 180336, 180337, 180338, 180339, 180340, 180341, 180342, 180343, 180344, 180345, 180346, 180347, 180348, 180349, 180350, 180351, 180352, 180353, 180354, 180355, 180356, 180357, 180358, 180359, 180360, 180361, 180362, 180363, 180364, 180365, 180366, 180367, 180368, 180369, 180370, 180371, 180372, 180373, 180374, 180375, 180376, 180377, 180378, 180379, 180380, 180381, 180382, 180383, 180384, 180385, 180386, 180387, 180388, 180389, 180390, 180391, 180392, 180393, 180394, 180395, 180396, 180397, 180398, 180399, 180400, 180401, 180402, 180403, 180404, 180405, 180406, 180407, 180408, 180409, 180410, 180411, 180412, 180413, 180414, 180415, 180416, 180417, 180418, 180419, 180420, 180421, 180422, 180423, 180424, 180425, 180426, 180427, 180428, 180429, 180430, 180431, 180432, 180433, 180434, 180435, 180436, 180437, 180438, 180439, 180440, 180441, 180442, 180443, 180444, 180445, 180446, 180447, 180448, 180449, 180450, 180451, 180452, 180453, 180454, 180455, 180456, 180457, 180458, 180459, 180460, 180461, 180462, 180463, 180464, 180465, 180466, 180467, 180468, 180469, 180470, 180471, 180472, 180473, 180474, 180475, 180476, 180477, 180478, 180479, 180480, 180481, 180482, 180483, 180484, 180485, 180486, 180487, 180488, 180489, 180490, 180491, 180492, 180493, 180494, 180495, 180496, 180497, 180498, 180499, 180500, 180501, 180502, 180503, 180504, 180505, 180506, 180507, 180508, 180509, 180510, 180511, 180512, 180513, 180514, 180515, 180516, 180517, 180518, 180519, 180520, 180521, 180522, 180523, 180524, 180525, 180526, 180527, 180528, 180529, 180530, 180531, 180532, 180533, 180534, 180535, 180536, 180537, 180538, 180539, 180540, 180541, 180542, 180543, 180544, 180545, 180546, 180547, 180548, 180549, 180550, 180551, 180552, 180553, 180554, 180555, 180556, 180557, 180558, 180559, 180560, 180561, 180562, 180563, 180564, 180565, 180566, 180567, 180568, 180569, 180570, 180571, 180572, 180573, 180574, 180575, 180576, 180577, 180578, 180579, 180580, 180581, 180582, 180583, 180584, 180585, 180586, 180587, 180588, 180589, 180590, 180591, 180592, 180593, 180594, 180595, 180596, 180597, 180598, 180599, 180600, 180601, 180602, 180603, 180604, 180605, 180606, 180607, 180608, 180609, 180610, 180611, 180612, 180613, 180614, 180615, 180616, 180617, 180618, 180619, 180620, 180621, 180622, 180623, 180624, 180625, 180626, 180627, 180628, 180629, 180630, 180631, 180632, 180633, 180634, 180635, 180636, 180637, 180638, 180639, 180640, 180641, 180642, 180643, 180644, 180645, 180646, 180647, 180648, 180649, 180650, 180651, 180652, 180653, 180654, 180655, 180656, 180657, 180658, 180659, 180660, 180661, 180662, 180663, 180664, 180665, 180666, 180667, 180668, 180669, 180670, 180671, 180672, 180673, 180674, 180675, 180676, 180677, 180678, 180679, 180680, 180681, 180682, 180683, 180684, 180685, 180686, 180687, 180688, 180689, 180690, 180691, 180692, 180693, 180694, 180695, 180696, 180697, 180698, 180699, 180700, 180701, 180702, 180703, 180704, 180705, 180706, 180707, 180708, 180709, 180710, 180711, 180712, 180713, 180714, 180715, 180716, 180717, 180718, 180719, 180720, 180721, 180722, 180723, 180724, 180725, 180726, 180727, 180728, 180729, 180730, 180731, 180732, 180733, 180734, 180735, 180736, 180737, 180738, 180739, 180740, 180741, 180742, 180743, 180744, 180745, 180746, 180747, 180748, 180749, 180750, 180751, 180752, 180753, 180754, 180755, 180756, 180757, 180758, 180759, 180760, 180761, 180762, 180763, 180764, 180765, 180766, 180767, 180768, 180769, 180770, 180771, 180772, 180773, 180774, 180775, 180776, 180777, 180778, 180779, 180780, 180781, 180782, 180783, 180784, 180785, 180786, 180787, 180788, 180789, 180790, 180791, 180792, 180793, 180794, 180795, 180796, 180797, 180798, 180799, 180800, 180801, 180802, 180803, 180804, 180805, 180806, 180807, 180808, 180809, 180810, 180811, 180812, 180813, 180814, 180815, 180816, 180817, 180818, 180819, 180820, 180821, 180822, 180823, 180824, 180825, 180826, 180827, 180828, 180829, 180830, 180831, 180832, 180833, 180834, 180835, 180836, 180837, 180838, 180839, 180840, 180841, 180842, 180843, 180844, 180845, 180846, 180847, 180848, 180849, 180850, 180851, 180852, 180853, 180854, 180855, 180856, 180857, 180858, 180859, 180860, 180861, 180862, 180863, 180864, 180865, 180866, 180867, 180868, 180869, 180870, 180871, 180872, 180873, 180874, 180875, 180876, 180877, 180878, 180879, 180880, 180881, 180882, 180883, 180884, 180885, 180886, 180887, 180888, 180889, 180890, 180891, 180892, 180893, 180894, 180895, 180896, 180897, 180898, 180899, 180900, 180901, 180902, 180903, 180904, 180905, 180906, 180907, 180908, 180909, 180910, 180911, 180912, 180913, 180914, 180915, 180916, 180917, 180918, 180919, 180920, 180921, 180922, 180923, 180924, 180925, 180926, 180927, 180928, 180929, 180930, 180931, 180932, 180933, 180934, 180935, 180936, 180937, 180938, 180939, 180940, 180941, 180942, 180943, 180944, 180945, 180946, 180947, 180948, 180949, 180950, 180951, 180952);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
