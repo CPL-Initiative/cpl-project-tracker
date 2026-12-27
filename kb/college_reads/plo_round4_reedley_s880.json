@@ -1,0 +1,1510 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 4. The 192 records that hold no outcomes, each read from its own entry in the catalog's data, which prints them (kb/program_outcomes_leads.json). Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Reedley College",
+ "questions": {
+  "outcomes": "The program's learning outcomes, under their heading, with the program's title and award."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3209",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3216",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3416",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3523/3300",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3511/3232",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3385",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3514/3253",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3538/3403",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3510/3229",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3349",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3356",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3524/3306",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3375",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3539/3406",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3423",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3376",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3313",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3321",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3315",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3508/3220",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3508/3219",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3245",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3395",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3332",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3335",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3340",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3393",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3345",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3271",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3275",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3530/3343",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3530/3344",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3386",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3355",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3350",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3415",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3414",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3418",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3410",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3390",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3389",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3204",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3203",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3269",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3236",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3338",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3510/3147",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3239",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3241",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3242",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3243",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3238",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3240",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3277",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3273",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3532/3358",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3422",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3513/3249",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3274",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3362",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3363",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3333",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3521/3292",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3417",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3538/3402",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3508/3222",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3635",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3513/3250",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3206",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3353",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3383",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3539/3405",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3508/3221",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3352",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3413",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3511/3233",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3215",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3525/3308",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3314",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3320",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3360",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3370",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3361",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3217",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3421",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3276",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3141",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3535/3381",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3411",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3412",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3369",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3368",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3366",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3367",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3244",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3506/3212",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3506/3211",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3424",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3374",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3372",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3378",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3379",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3373",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3377",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3537/3399",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3235",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3542/3426",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3522/3295",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3522/3297",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3522/3296",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3325",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3542/3427",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3323",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3316",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3319",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3537/3398",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3521/3291",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3237",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3521/3293",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3511/3408",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3326",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3522/3298",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3280",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3279",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3282",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3284",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3281",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3286",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3283",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3285",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3387",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3388",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3337",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3391",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3341",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3334",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3339",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3394",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3396",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3392",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3202",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3148",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3317",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3324",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3322",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3336",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3510/3146",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3347",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3348",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3354",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3510/3227",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3510/3228",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3205",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3513/3251",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3527/3329",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3287",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3247",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3634/3157",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3289",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3288",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3318",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3208",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3207",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3710/3713",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3710/3712",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3144",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3145",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3634/3694",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3643",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3270",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3303",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3304",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3142",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3143",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3514/3254",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3642",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3648",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3662",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3661",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3655",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3654",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3653",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3651",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3652",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3659",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3657",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3656",
+   "cq_outcomes": true,
+   "cq_catalog": 23
+  }
+ ]
+}
