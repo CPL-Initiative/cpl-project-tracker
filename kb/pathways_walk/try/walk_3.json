@@ -1,0 +1,274 @@
+{
+ "lane": "3",
+ "walked": "2026-12-27T14:33Z",
+ "page": "http://127.0.0.1:8791/index.html",
+ "parts": 10,
+ "failing": 0,
+ "writesStopped": [],
+ "errors": [],
+ "rows": [
+  {
+   "part": "the page opens for American River College",
+   "ok": true,
+   "ms": 10933
+  },
+  {
+   "part": "American River College: its programs",
+   "ok": true,
+   "cards": [
+    "364 Pathways 364 catalog records",
+    "166 Credentials Earn credit at American River College; 571 more it could add",
+    "158 CPL here Programs where a student can already earn at least one course through credit ",
+    "279 Could adopt Programs with a course another college awards credit for prior learning, a",
+    "31 For consideration Programs with a course a statewide credit recommendation names 6 prog"
+   ],
+   "list": {
+    "rows": 364,
+    "says": "364 pathways",
+    "first": [
+     "3D Modeling and Texturing",
+     "3D Rigging Technical Director",
+     "3D Technical Director",
+     "Accounting"
+    ]
+   },
+   "sees": {
+    "heads": [
+     "American River College",
+     "Recommended credentials American River College could adopt (65)",
+     "CompTIA Network+",
+     "ASE A1: Engine Repair",
+     "ASE A6: Electrical/Electronic Systems",
+     "ASE A2: Automatic Transmission/Transaxle"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "364Pathways364 catalog records",
+     "166CredentialsEarn credit at American Rive",
+     "158CPL herePrograms where a student can al",
+     "279Could adoptPrograms with a course anoth",
+     "31For considerationPrograms with a course ",
+     "Show all 65",
+     "Open San Diego City’s exhibit in MAP (Requ",
+     "Open Bakersfield’s exhibit in MAP (Request",
+     "Open Santa Ana’s exhibit in MAP (Request Q",
+     "Open Long Beach’s exhibit in MAP (Request ",
+     "Programs (364)",
+     "Credentials (166 earn credit here, 571 cou",
+     "91% complete",
+     "10,477 SLOs",
+     "Degrees (134)",
+     "Certificates (230)",
+     "Noncredit (0)",
+     "Course maps (0)",
+     "CPL here (158)",
+     "Could adopt (279)",
+     "For consideration (31)",
+     "Confirmed (0)",
+     "Fails a check (28)",
+     "Clear the selection",
+     "Wrap text",
+     "Download these 364 as a spreadsheet",
+     "Program, A to Z",
+     "Award",
+     "Total",
+     "Courses",
+     "CPL here",
+     "Could adopt",
+     "For consideration",
+     "Record",
+     "3D Modeling and Texturing",
+     "3D Rigging Technical Director",
+     "3D Technical Director",
+     "Accounting",
+     "Accounting Clerk",
+     "Acoustical Installer Apprenticeship",
+     "Acoustical Installer Level I",
+     "Acoustical Installer Level II",
+     "Acoustical Installer Level III"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 39830,
+    "high": 2216,
+    "sideways": 0
+   },
+   "ms": 3669
+  },
+  {
+   "part": "American River College: the finder, welding",
+   "ok": true,
+   "list": {
+    "rows": 3,
+    "says": "3 pathways",
+    "first": [
+     "Welding Metallurgy and Inspection (270 hours)",
+     "Welding Technology",
+     "Welding Technology"
+    ]
+   },
+   "ms": 1534
+  },
+  {
+   "part": "American River College: a program opens",
+   "ok": true,
+   "at": "#cpl-pathways",
+   "sees": {
+    "heads": [
+     "Welding Metallurgy and Inspection (270 hours)",
+     "Requirements, as the catalog prints them",
+     "Certificate Requirements",
+     "Gaps and misreads"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "Back to American River College's pathways",
+     "By requirement",
+     "By term",
+     "College",
+     "Student or public",
+     "Ask Sierra",
+     "2026-2027 catalog",
+     "Program learning outcomes, as the catalog ",
+     "WELD 1173 units",
+     "Listed on CVCCVC",
+     "WELD 1183 units",
+     "WELD 3003 units",
+     "Adopt",
+     "WELD 3023 units",
+     "WELD 3162 units"
+    ],
+    "courses": 5,
+    "cpl": 0,
+    "adopt": 1,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 5001,
+    "high": 1449,
+    "sideways": 0
+   },
+   "ms": 2832
+  },
+  {
+   "part": "American River College: a course code opens its details",
+   "ok": true,
+   "says": "WELD 117 3 units Close Ultrasonic Testing Level One Certificate Requirements, all of these Listed on CVC Listed in the California Virtual Campus catalog; check CVC for sections this term. CATALOG DESCRIPTION This course covers the theory, technique, application, and evaluation used in the material p",
+   "closes": true,
+   "ms": 5700
+  },
+  {
+   "part": "American River College: Adopt opens the request",
+   "ok": true,
+   "says": "Request Adopt: WELD 300 Introduction to Welding American River College, Welding Metallurgy and Inspection (270 hours) Close Check the exhibits American River College should consider, then send one request. The CPL team routes it to your curriculum office. 7 exhibits for WELD 300 AWS Welder Qualifica",
+   "closes": true,
+   "ms": 5629
+  },
+  {
+   "part": "American River College: programs that stack",
+   "ok": true,
+   "says": "none shown",
+   "ms": 0
+  },
+  {
+   "part": "American River College: the view by term",
+   "ok": true,
+   "sees": {
+    "heads": [
+     "Welding Metallurgy and Inspection (270 hours)",
+     "Pathway, term by term",
+     "Term 1",
+     "Term 2",
+     "Term 3",
+     "Term 4",
+     "Not yet placed in a term: 5 courses",
+     "Gaps and misreads"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "Back to American River College's pathways",
+     "By requirement",
+     "By term",
+     "College",
+     "Student or public",
+     "Ask Sierra",
+     "2026-2027 catalog",
+     "Program learning outcomes, as the catalog "
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 5170,
+    "high": 1449,
+    "sideways": 0
+   },
+   "ms": 966
+  },
+  {
+   "part": "American River College: the student's view",
+   "ok": true,
+   "sees": {
+    "heads": [
+     "Welding Metallurgy and Inspection (270 hours)",
+     "Requirements, as the catalog prints them",
+     "Certificate Requirements"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "Back to American River College's pathways",
+     "By requirement",
+     "By term",
+     "College",
+     "Student or public",
+     "Ask Sierra",
+     "2026-2027 catalog",
+     "Program learning outcomes, as the catalog ",
+     "WELD 1173 units",
+     "WELD 1183 units",
+     "WELD 3003 units",
+     "WELD 3023 units",
+     "WELD 3162 units"
+    ],
+    "courses": 5,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 3877,
+    "high": 900,
+    "sideways": 0
+   },
+   "ms": 1420
+  },
+  {
+   "part": "American River College: back to the college's programs",
+   "ok": true,
+   "list": {
+    "rows": 3,
+    "says": "3 pathways",
+    "first": [
+     "Welding Metallurgy and Inspection (270 hours)",
+     "Welding Technology",
+     "Welding Technology"
+    ]
+   },
+   "ms": 893
+  }
+ ]
+}

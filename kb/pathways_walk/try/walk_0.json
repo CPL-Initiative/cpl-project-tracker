@@ -1,0 +1,126 @@
+{
+ "lane": "0",
+ "walked": "2026-12-27T14:32Z",
+ "page": "http://127.0.0.1:8791/index.html",
+ "parts": 4,
+ "failing": 1,
+ "writesStopped": [],
+ "errors": [],
+ "rows": [
+  {
+   "part": "the page opens for Cerritos College",
+   "ok": true,
+   "ms": 10825
+  },
+  {
+   "part": "Cerritos College: its programs",
+   "ok": true,
+   "cards": [
+    "308 Pathways 305 catalog records and 3 course maps and directory entries",
+    "74 Credentials Earn credit at Cerritos College; 468 more it could add",
+    "16 CPL here Programs where a student can already earn at least one course through credit f",
+    "217 Could adopt Programs with a course another college awards credit for prior learning, a",
+    "27 For consideration Programs with a course a statewide credit recommendation names"
+   ],
+   "list": {
+    "rows": 308,
+    "says": "308 pathways",
+    "first": [
+     "Acting",
+     "Administration of Justice",
+     "Advanced English as a Second Language",
+     "Advanced Manufacturing and Automation"
+    ]
+   },
+   "sees": {
+    "heads": [
+     "Cerritos College",
+     "Recommended credentials Cerritos College could adopt (45)",
+     "CompTIA Network+",
+     "ASE A1: Engine Repair",
+     "CompTIA A+",
+     "ASE A2: Automatic Transmission/Transaxle"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "308Pathways305 catalog records and 3 cours",
+     "74CredentialsEarn credit at Cerritos Colle",
+     "16CPL herePrograms where a student can alr",
+     "217Could adoptPrograms with a course anoth",
+     "27For considerationPrograms with a course ",
+     "Show all 45",
+     "Open Long Beach’s exhibit in MAP (Request ",
+     "Programs (308)",
+     "Credentials (74 earn credit here, 468 coul",
+     "Degrees (151)",
+     "Certificates (140)",
+     "Noncredit (15)",
+     "Course maps (2)",
+     "CPL here (16)",
+     "Could adopt (217)",
+     "For consideration (27)",
+     "Confirmed (12)",
+     "Fails a check (0)",
+     "Clear the selection",
+     "Wrap text",
+     "Download these 308 as a spreadsheet",
+     "Program, A to Z",
+     "Award",
+     "Total",
+     "Courses",
+     "CPL here",
+     "Could adopt",
+     "For consideration",
+     "Record",
+     "Acting",
+     "Administration of Justice",
+     "Advanced English as a Second Language",
+     "Advanced Manufacturing and Automation",
+     "American Sign Language",
+     "Anthropology",
+     "Applied Photography",
+     "Apprenticeship: Field Ironworkers",
+     "Apprenticeship: Field Ironworkers Reinforc",
+     "Apprenticeship: Field Ironworkers Structur",
+     "Architectural Computer-Aided Drafting and ",
+     "Architectural Drafting and Design",
+     "Architectural Practice",
+     "Architectural Studies"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 31106,
+    "high": 2102,
+    "sideways": 0
+   },
+   "ms": 1064
+  },
+  {
+   "part": "Cerritos College: the finder, ironworker",
+   "ok": true,
+   "list": {
+    "rows": 5,
+    "says": "5 pathways",
+    "first": [
+     "Apprenticeship: Field Ironworkers",
+     "Apprenticeship: Field Ironworkers Reinforcing",
+     "Apprenticeship: Field Ironworkers Structural",
+     "Field Ironworker Supervisor"
+    ]
+   },
+   "ms": 1559
+  },
+  {
+   "part": "Cerritos College: a program opens",
+   "ok": false,
+   "note": "locator.scrollIntoViewIfNeeded: Element is not attached to the DOM Call log: - attempting scroll into view action - waiting for element to be stable",
+   "ms": 80
+  }
+ ]
+}

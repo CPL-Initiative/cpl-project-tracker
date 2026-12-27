@@ -1,0 +1,239 @@
+{
+ "lane": "front",
+ "walked": "2026-12-27T14:33Z",
+ "page": "http://127.0.0.1:8791/index.html",
+ "parts": 5,
+ "failing": 0,
+ "writesStopped": [],
+ "errors": [],
+ "rows": [
+  {
+   "part": "the front page",
+   "ok": true,
+   "clock": {
+    "list": 5208,
+    "figures": 6006,
+    "databaseReads": 10
+   },
+   "paintingFirst": true,
+   "cards": [
+    "20,041 Pathways 20,041 catalog records",
+    "2,508 Credentials Earn credit at a California community college",
+    "5,499 CPL here Programs where a student can already earn at least one course through credi",
+    "15,114 Could adopt Programs with a course another college awards credit for prior learning",
+    "2,457 For consideration Programs with a course a statewide credit recommendation names 827"
+   ],
+   "list": {
+    "rows": 400,
+    "says": "20,041 pathways, the first 400 shown",
+    "first": [
+     "Accounting",
+     "Accounting",
+     "Accounting: Bookkeeping",
+     "Administration of Justice"
+    ]
+   },
+   "sees": {
+    "heads": [
+     "Every college, every program"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Pause photos",
+     "20,041Pathways20,041 catalog records",
+     "2,508CredentialsEarn credit at a Californi",
+     "5,499CPL herePrograms where a student can ",
+     "15,114Could adoptPrograms with a course an",
+     "2,457For considerationPrograms with a cour",
+     "Programs (20,041)",
+     "Credentials (2,508 earn credit)",
+     "Degrees (9,315)",
+     "Certificates (8,184)",
+     "Noncredit (2,489)",
+     "Course maps (0)",
+     "CPL here (5,499)",
+     "Could adopt (15,114)",
+     "For consideration (2,457)",
+     "Confirmed (33)",
+     "Fails a check (0)",
+     "Clear the sort",
+     "Clear the selection",
+     "Wrap text",
+     "Download these 20,041 as a spreadsheet",
+     "Program",
+     "College, A to Z",
+     "Award",
+     "Total",
+     "Courses",
+     "CPL here",
+     "Could adopt",
+     "For consideration",
+     "Record",
+     "Accounting",
+     "Accounting: Bookkeeping",
+     "Administration of Justice",
+     "Advanced English Language Development",
+     "Agribusiness: Wine Business",
+     "Agribusiness: Enology/Viticulture",
+     "Agribusiness: Viticulture",
+     "Agricultural Business",
+     "Agricultural Pest Control Adviser Preparat",
+     "Agricultural Plant Science",
+     "Agricultural Science",
+     "Agriculture",
+     "Animation & Game Art",
+     "Animation Foundation",
+     "Annual Firefighter In-Service Training"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 45817,
+    "high": 1513,
+    "sideways": 0
+   },
+   "ms": 9546
+  },
+  {
+   "part": "the filter words",
+   "ok": true,
+   "got": {
+    "Degrees": "9,315 pathways, the first 400 shown",
+    "Certificates": "8,184 pathways, the first 400 shown",
+    "Noncredit": "2,489 pathways, the first 400 shown",
+    "CPL here": "5,499 pathways, the first 400 shown",
+    "Could adopt": "15,114 pathways, the first 400 shown",
+    "All": "20,041 pathways, the first 400 shown"
+   },
+   "ms": 6342
+  },
+  {
+   "part": "the finder across the state",
+   "ok": true,
+   "list": {
+    "rows": 201,
+    "says": "201 pathways",
+    "first": [
+     "Welding Technology: General Welding",
+     "Welding Technology: General Welding",
+     "Welding Technology: Metal Fabrication",
+     "Welding Technology: Pipe Welding"
+    ]
+   },
+   "ms": 1584
+  },
+  {
+   "part": "the Credentials side",
+   "ok": true,
+   "list": {
+    "rows": 0,
+    "says": "2,508 credentials, the first 400 shown",
+    "first": []
+   },
+   "sees": {
+    "heads": [
+     "Every college, every program"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Pause photos",
+     "20,041Pathways20,041 catalog records",
+     "2,508CredentialsEarn credit at a Californi",
+     "5,499CPL herePrograms where a student can ",
+     "15,114Could adoptPrograms with a course an",
+     "2,457For considerationPrograms with a cour",
+     "Programs (20,041)",
+     "Credentials (2,508 earn credit)",
+     "Clear the selection",
+     "Wrap text",
+     "Download these 2,508 as a spreadsheet",
+     "Credential, A to Z",
+     "Issuer",
+     "Field",
+     "Recommended",
+     "Colleges",
+     "Median units",
+     "Could adopt",
+     "10-Key Data Entry",
+     "2D CAD 1",
+     "2D Design 1",
+     "2D Foundations",
+     "3D Digital Modeling",
+     "Abutments",
+     "Academic Planning",
+     "Academic Reading and Writing",
+     "Accelerated Academic English for Nonnative",
+     "Accounting for Small Business",
+     "ACE Health Coach Certification",
+     "Acetylene Welding, Cutting and Brazing",
+     "Acoustical Ceilings",
+     "Acoustical Soffits",
+     "Acrylic Painting 1",
+     "ACSM Certified Personal Trainer (CPT)",
+     "Acute Medical/Surgical Nursing and Mental ",
+     "Administrative Professional",
+     "Adobe Certified Professional: Visual Desig",
+     "Adobe Illustrator 1",
+     "Adobe InDesign 1",
+     "Adobe Photoshop 1",
+     "Adult Health Care 1",
+     "Adult Health Care 2",
+     "Adult Health Care 4",
+     "Adult Nursing",
+     "Adult Nursing Laboratory"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 50996,
+    "high": 1453,
+    "sideways": 0
+   },
+   "ms": 3877
+  },
+  {
+   "part": "the Cerritos bachelor's degree",
+   "ok": true,
+   "sees": {
+    "heads": [
+     "Field Ironworker Supervisor — Bachelor of Science"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "Back to Cerritos College's pathways",
+     "Discussion Draft",
+     "Active",
+     "Tabled",
+     "PDF",
+     "SLOs",
+     "◆ CLEP × 4",
+     "◆ CLEP × 3",
+     "◆ CLEP × 6",
+     "Program record (LAOCRC / Regional CTE)",
+     "Cerritos College Field Ironworkers apprent",
+     "Apprenticeship: Field Ironworkers A.S. (ca",
+     "EdSource — final approval (2026-02)",
+     "MAP CPL Insights Dashboard"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 12,
+    "text": 11593,
+    "high": 3601,
+    "sideways": 0
+   },
+   "ms": 6514
+  }
+ ]
+}

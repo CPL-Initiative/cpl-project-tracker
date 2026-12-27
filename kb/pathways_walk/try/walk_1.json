@@ -1,0 +1,314 @@
+{
+ "lane": "1",
+ "walked": "2026-12-27T14:33Z",
+ "page": "http://127.0.0.1:8791/index.html",
+ "parts": 11,
+ "failing": 1,
+ "writesStopped": [
+  "POST https://us.i.posthog.com/decide/",
+  "POST https://exceptions-na2.hubspot.com/frontend/observability/page-tracking/store/",
+  "POST https://app-na2.hubspot.com/api/cartographer/v1/rhumb",
+  "POST https://metrics-fe-na2.hubspot.com/cartographer/v1/ipl",
+  "POST https://metrics-fe-na2.hubspot.com/metrics/v1/frontend/custom/send"
+ ],
+ "errors": [],
+ "rows": [
+  {
+   "part": "the page opens for Norco College",
+   "ok": true,
+   "ms": 10342
+  },
+  {
+   "part": "Norco College: its programs",
+   "ok": true,
+   "cards": [
+    "152 Pathways 152 catalog records",
+    "222 Credentials Earn credit at Norco College; 328 more it could add",
+    "127 CPL here Programs where a student can already earn at least one course through credit ",
+    "117 Could adopt Programs with a course another college awards credit for prior learning, a",
+    "29 For consideration Programs with a course a statewide credit recommendation names"
+   ],
+   "list": {
+    "rows": 152,
+    "says": "152 pathways",
+    "first": [
+     "3D GAME Modeling and Animation",
+     "3D GAME Modeling and Animation",
+     "3D MECHANICAL DRAFTING",
+     "3D MECHANICAL DRAFTING"
+    ]
+   },
+   "sees": {
+    "heads": [
+     "Norco College",
+     "Recommended credentials Norco College could adopt (17)",
+     "CompTIA Network+",
+     "CompTIA Tech+",
+     "Cisco Certified Network Associate (CCNA)",
+     "Paramedic License"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "152Pathways152 catalog records",
+     "222CredentialsEarn credit at Norco College",
+     "127CPL herePrograms where a student can al",
+     "117Could adoptPrograms with a course anoth",
+     "29For considerationPrograms with a course ",
+     "Show all 17",
+     "Open Chaffey’s exhibit in MAP (Request Qui",
+     "Open De Anza’s exhibit in MAP (Request Qui",
+     "Open Moreno Valley’s exhibit in MAP (Reque",
+     "Programs (152)",
+     "Credentials (222 earn credit here, 328 cou",
+     "Degrees (78)",
+     "Certificates (52)",
+     "Noncredit (22)",
+     "Course maps (0)",
+     "CPL here (127)",
+     "Could adopt (117)",
+     "For consideration (29)",
+     "Confirmed (0)",
+     "Fails a check (0)",
+     "Clear the selection",
+     "Wrap text",
+     "Download these 152 as a spreadsheet",
+     "Program, A to Z",
+     "Award",
+     "Total",
+     "Courses",
+     "CPL here",
+     "Could adopt",
+     "For consideration",
+     "Record",
+     "3D GAME Modeling and Animation",
+     "3D MECHANICAL DRAFTING",
+     "Accounting Basics for Small Business",
+     "Administration & Information Systems",
+     "Administration of Justice",
+     "Administration of Justice: Corrections",
+     "Advanced American College English",
+     "Agriculture Plant Science",
+     "Anthropology",
+     "Apprenticeship Carpentry, Acoustical Insta",
+     "Apprenticeship Carpentry, Concrete",
+     "Apprenticeship Carpentry, Drywall Finisher"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 16824,
+    "high": 2079,
+    "sideways": 0
+   },
+   "ms": 981
+  },
+  {
+   "part": "Norco College: the finder, construction",
+   "ok": true,
+   "list": {
+    "rows": 2,
+    "says": "2 pathways",
+    "first": [
+     "Construction Management",
+     "Construction Management"
+    ]
+   },
+   "ms": 1533
+  },
+  {
+   "part": "Norco College: a program opens",
+   "ok": true,
+   "at": "#cpl-pathways",
+   "sees": {
+    "heads": [
+     "Construction Management",
+     "Stackable programs",
+     "Requirements, as the catalog prints them",
+     "Required Courses",
+     "Electives (6-7 units)",
+     "Gaps and misreads"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "Back to Norco College's pathways",
+     "By requirement",
+     "By term",
+     "College",
+     "Student or public",
+     "Ask Sierra",
+     "2026-2027 catalog",
+     "Program learning outcomes, as the catalog ",
+     "Construction Management",
+     "Why",
+     "CON-623 units",
+     "CON-733 units",
+     "CON-743 units",
+     "CON-803 units",
+     "ENE-273 units",
+     "MAG-513 units",
+     "CPL",
+     "CON-63A3 units",
+     "CON-643 units",
+     "CON-663 units",
+     "ELE-773 units",
+     "ELE-4083.5 units",
+     "ELE-4093.5 units",
+     "Adopt",
+     "ELE-4243.5 units",
+     "ELE-4253.5 units"
+    ],
+    "courses": 14,
+    "cpl": 5,
+    "adopt": 1,
+    "cplAndAdopt": 1,
+    "cplAndAdoptNoted": 1,
+    "slos": 0,
+    "text": 5784,
+    "high": 1779,
+    "sideways": 0
+   },
+   "ms": 2990
+  },
+  {
+   "part": "Norco College: a course code opens its details",
+   "ok": true,
+   "says": "CON-62 3 units Close Print Reading for Construction Required Courses, all of these Listed on CVC Listed in the California Virtual Campus catalog; check CVC for sections this term. CATALOG DESCRIPTION CON-62 : Print Reading for Construction Prerequisite: None An overview of construction print and spe",
+   "closes": true,
+   "ms": 5691
+  },
+  {
+   "part": "Norco College: a CPL chip opens the college's landing page",
+   "ok": true,
+   "says": "Get credit at Norco College MAG-51 · Elements of Supervision MAP cannot open these exhibits by their codes, so the page opens on every course Close CPL FOR THIS COURSE M1 Armor Crewman Supply Administration and Operations Specialist Aviation Ordnanceman (AO) Combat Engineer Corporals Electrician's M",
+   "closes": true,
+   "ms": 7180
+  },
+  {
+   "part": "Norco College: Adopt opens the request",
+   "ok": false,
+   "note": "locator.click: Timeout 6000ms exceeded. Call log: - waiting for locator('.cplpw-rcadopt').filter({ visible: true }).first() - locator resolved to <button type=\"button\" class=\"cplpw-rcadopt\" aria-expanded=\"false\" aria-has",
+   "ms": 6013
+  },
+  {
+   "part": "Norco College: programs that stack",
+   "ok": true,
+   "says": "Stackable programs Construction Management Certificate · 24–25 units This program Construction Management A.S. · 24–25 units Every course carries in Why",
+   "ms": 1
+  },
+  {
+   "part": "Norco College: the view by term",
+   "ok": true,
+   "sees": {
+    "heads": [
+     "Construction Management",
+     "Stackable programs",
+     "Pathway, term by term",
+     "Term 1",
+     "Term 2",
+     "Term 3",
+     "Term 4",
+     "Not yet placed in a term: 14 courses",
+     "Gaps and misreads"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "Back to Norco College's pathways",
+     "By requirement",
+     "By term",
+     "College",
+     "Student or public",
+     "Ask Sierra",
+     "2026-2027 catalog",
+     "Program learning outcomes, as the catalog ",
+     "Construction Management",
+     "Why"
+    ],
+    "courses": 0,
+    "cpl": 0,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 5605,
+    "high": 1779,
+    "sideways": 0
+   },
+   "ms": 1010
+  },
+  {
+   "part": "Norco College: the student's view",
+   "ok": true,
+   "sees": {
+    "heads": [
+     "Construction Management",
+     "Stackable programs",
+     "Requirements, as the catalog prints them",
+     "Required Courses",
+     "Electives (6-7 units)"
+    ],
+    "words": [
+     "Choose a collegeAllan Hancock CollegeAmeri",
+     "Create My College CPL Plan",
+     "Download CPL Extract",
+     "Back to Norco College's pathways",
+     "By requirement",
+     "By term",
+     "College",
+     "Student or public",
+     "Ask Sierra",
+     "2026-2027 catalog",
+     "Program learning outcomes, as the catalog ",
+     "Construction Management",
+     "Why",
+     "CON-623 units",
+     "CON-733 units",
+     "CON-743 units",
+     "CON-803 units",
+     "ENE-273 units",
+     "MAG-513 units",
+     "CPL",
+     "CON-63A3 units",
+     "CON-643 units",
+     "CON-663 units",
+     "ELE-773 units",
+     "ELE-4083.5 units",
+     "ELE-4093.5 units",
+     "ELE-4243.5 units",
+     "ELE-4253.5 units"
+    ],
+    "courses": 14,
+    "cpl": 5,
+    "adopt": 0,
+    "cplAndAdopt": 0,
+    "cplAndAdoptNoted": 0,
+    "slos": 0,
+    "text": 4471,
+    "high": 1355,
+    "sideways": 0
+   },
+   "ms": 1485
+  },
+  {
+   "part": "Norco College: back to the college's programs",
+   "ok": true,
+   "list": {
+    "rows": 2,
+    "says": "2 pathways",
+    "first": [
+     "Construction Management",
+     "Construction Management"
+    ]
+   },
+   "ms": 885
+  }
+ ]
+}

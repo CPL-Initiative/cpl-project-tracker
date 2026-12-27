@@ -1,0 +1,45 @@
+{
+ "lane": "phone",
+ "walked": "2026-12-27T14:32Z",
+ "page": "http://127.0.0.1:8791/index.html",
+ "parts": 3,
+ "failing": 0,
+ "writesStopped": [],
+ "errors": [],
+ "rows": [
+  {
+   "part": "on a phone: the front",
+   "ok": true,
+   "clock": {
+    "list": 5887,
+    "figures": 6508,
+    "databaseReads": 10
+   },
+   "high": 2460,
+   "sideways": 0,
+   "ms": 10120
+  },
+  {
+   "part": "on a phone: the college",
+   "ok": true,
+   "clock": {
+    "list": 1588,
+    "figures": 1750,
+    "databaseReads": 32
+   },
+   "high": 3934,
+   "sideways": 0,
+   "ms": 4747
+  },
+  {
+   "part": "on a phone: the degree",
+   "ok": true,
+   "clock": {
+    "databaseReads": 17
+   },
+   "high": 6099,
+   "sideways": 0,
+   "ms": 7934
+  }
+ ]
+}
