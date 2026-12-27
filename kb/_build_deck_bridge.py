@@ -180,9 +180,12 @@ def review(root, pick, one, mem):
     listed = [(mem["colleges"][rows[k]["c"]].strip(), code(rows[k]["n"])) for k in keep]
     at = [one.get(c, c) for c, _ in listed]
     said = maybe("the courses C-ID approved", lambda: approved(root, i, listed)) if pick["id_kind"] == "C-ID" else None
-    return {"id": i, "id_kind": pick["id_kind"], "course": pick["course"], "courses": len(keep), "colleges": len(set(at)),
+    out = {"id": i, "id_kind": pick["id_kind"], "course": pick["course"], "courses": len(keep), "colleges": len(set(at)),
             "pairs": sum(1 for n, a in enumerate(at) for b in at[n + 1:] if a != b), "approved": said and said[0], "approved_as_of": said and said[0] and said[1],
             "descriptions": maybe("the descriptions on file", lambda: described(root, i, len(rows), keep)), "outcomes": maybe("the outcomes collected", lambda: outcomes(root, pick, listed)) or None}
+    if pick.get("no_c_id"):   # the course an evaluator looks at: one that has no C-ID, so nothing has approved it yet
+        out["no_c_id"] = maybe("the example with no C-ID", lambda: review(root, pick["no_c_id"], one, mem))
+    return out
 
 
 def outcomes(root, pick, listed):
