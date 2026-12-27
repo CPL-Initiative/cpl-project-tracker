@@ -24,6 +24,10 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 47 (18:02Z)
+- **Yuba and College of the Canyons, the plan:** a fresh branch `claude/slo-yuba-canyons-s880` from `main` (the old one, `claude/slo-elumen-yuba-s880`, has no shared history here; print no `--name-only` of its older commit, it lists the whole tree). Bring over only `kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json`, `_p2of2.json`, `kb/course_outcomes/elumen_yc/read_52124287558_*`, `kb/course_outcomes/elumen_walk_52124287558.json`, and the two names in `GUEST_TENANTS` (`kb/_laccd_elumen_read.py`, commit `28749c52b`), then settle with `settle_guest` (`main`'s file, about line 1175; its option is among the last `add_argument` lines). Then a dry load, the pull request, two loads.
+- Nothing else is unpushed.
+
 ## NEWEST STATE, 46 (18:00Z)
 - **COURSES, GROUP 1 IS LIVE:** 2,685 rows (316 folds + 2,369 subjects), run 52147479041, read back 17:49:49Z: 50,651 rows, 47,966 before, nobody else has saved since. **TELL SAM** (promised: *"I'll tell you when each group is live"*).
 - **Group 2: draft [#5606](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5606)**, head `36896c916` (`.apply` names the December 27 file, 499 rows; group 1's receipt and the lane line are in it). Ready line once `test` is green; on the merge it applies: read live (50,651 + 499 = 51,150; cohort `cc-subjects-s880@bot` 499), then its receipt.
