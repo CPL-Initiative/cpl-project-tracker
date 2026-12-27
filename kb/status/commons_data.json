@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2026-12-27T15:19:04Z",
+  "written_at": "2026-12-27T15:32:15Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -27465,24 +27465,26 @@
         },
         "imperial_valley": {
           "why": "read_on_branch",
-          "words": "read on a branch, not merged (claude/slo-imperial-s880, December 27, 2026)",
+          "words": "read on a branch, not merged (claude/outline-readers-s880, December 27, 2026)",
           "reads": [
+            "kb/course_outcomes/imperial/read_52118488036_p1of1.json",
             "kb/course_outcomes/imperial/read_52118488036_p1of1.json",
             "kb/course_outcomes/trial_52115200890/read.json"
           ],
-          "branch": "claude/slo-imperial-s880",
+          "branch": "claude/outline-readers-s880",
           "name": "Imperial Valley College"
         },
         "madera": {
           "why": "read_on_branch",
-          "words": "read on a branch, not merged (claude/slo-madera-s880, December 27, 2026)",
+          "words": "read on a branch, not merged (claude/outline-readers-s880, December 27, 2026)",
           "reads": [
+            "kb/course_outcomes/madera/read_52119799261_p1of1.json",
             "kb/course_outcomes/madera/read_52119799261_p1of1.json",
             "kb/course_outcomes/trial_52115204957/read.json",
             "kb/course_outcomes/trial_52119113535/read.json",
             "kb/course_outcomes/trial_52119113535/read.json"
           ],
-          "branch": "claude/slo-madera-s880",
+          "branch": "claude/outline-readers-s880",
           "name": "Madera College"
         },
         "mendocino": {
