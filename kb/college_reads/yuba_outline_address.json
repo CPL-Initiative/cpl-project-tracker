@@ -1,0 +1,37 @@
+{
+ "_readme": "Missing pieces run (Sam, 2026-12-26; docs/plans/missing_pieces_run_plan.md, step 1). Yuba College's own pages name eLumen as its curriculum system; this read looks for the address of its public course outlines. Three page loads, no sign-in.",
+ "college": "Yuba College",
+ "questions": {
+  "outline_address": "The address of the college's public course outlines, or of its eLumen site."
+ },
+ "keywords": [
+  "elumen",
+  "outlines? of record",
+  "public"
+ ],
+ "pages": [
+  {
+   "url": "https://yc.yccd.edu/academics/curriculum-committee/",
+   "answers": [
+    "outline_address"
+   ],
+   "retry": true,
+   "links": "elumen|outline|curric",
+   "links_cap": 80
+  },
+  {
+   "url": "https://yc.yccd.edu/wp-content/uploads/2024/12/Yuba-College-Course-Outline-Revision-Process-10.10.24.pdf",
+   "answers": [
+    "outline_address"
+   ],
+   "retry": true
+  },
+  {
+   "url": "https://yc.yccd.edu/wp-content/uploads/2025/08/Curriculum-Committee-Training-2025-2026.pdf",
+   "answers": [
+    "outline_address"
+   ],
+   "retry": true
+  }
+ ]
+}

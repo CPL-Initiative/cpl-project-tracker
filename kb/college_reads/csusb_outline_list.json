@@ -1,0 +1,24 @@
+{
+ "_readme": "Missing pieces run (Sam, 2026-12-26; docs/plans/missing_pieces_run_plan.md, step 1). CSU San Bernardino's articulation office keeps a page that lists where each community college posts its course outlines. One page load: the links it lists, for the 26 colleges with no course outcomes on file.",
+ "college": "California State University, San Bernardino",
+ "questions": {
+  "outline_addresses": "The outline address the page gives for each community college."
+ },
+ "keywords": [
+  "elumen",
+  "curriqunet",
+  "curricunet",
+  "course outline"
+ ],
+ "pages": [
+  {
+   "url": "https://www.csusb.edu/ciac/external-resources/course-outlines",
+   "answers": [
+    "outline_addresses"
+   ],
+   "retry": true,
+   "links": "http",
+   "links_cap": 400
+  }
+ ]
+}
