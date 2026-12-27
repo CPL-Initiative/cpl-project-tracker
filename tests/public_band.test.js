@@ -30,6 +30,7 @@ check("(3) the keyboard's ring is white on the blue", rule(ON + ":is(a,button,su
 const PAGES = [
   { page: "funding-model/index.html", link: "../library/public_band.css", header: "funding-model/story_hero.js", adds: /classList\.add\("fh-hero"[^)]*\)/g },
   { page: "library/index.html", link: "./public_band.css", tag: /<section class="hero[^>]*>/g },
+  { page: "library/adopt/index.html", link: "../public_band.css", tag: /<section class="hero[^>]*>/g },
 ];
 PAGES.forEach((p) => {
   check("(4) " + p.page + " links the shared band", read(p.page).includes('<link rel="stylesheet" href="' + p.link + '">'));

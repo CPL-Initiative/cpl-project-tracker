@@ -397,7 +397,20 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 .sk-bar-pdf { padding: 24px 16px; margin: 0; max-width: 70ch; }
 @media (max-width: 560px) { .sk-bar { height: 70vh; } .panel .sk-sec { padding: 10px 10px 8px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): the College Collections blue, its light and the
+   seal come from ../public_band.css, and only the colors of what stands on it follow. The figure boxes, the pickers and their lists keep their own
+   ground, so they keep their own colors; a pressed box takes a white ring clear of it. On paper the light ground stays. */
+@media screen {
+  .hero.cpl-band { --title: var(--on-band); --hero-link: var(--on-band); --logo-plate: var(--on-band); --chip: color-mix(in srgb, var(--band) 90%, transparent); }
+  .hero.cpl-band :is(.start .lab, .start .word, .field label, .pick > .lab, .hero-pause, .hero-sig .cap, .hero-sig .hd) { color: var(--on-band); }
+  .hero.cpl-band .title-accent { background: var(--band-gold); }
+  .hero.cpl-band .kpi[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--band), 0 0 0 4px var(--on-band); }
+  .hero.cpl-band .pick-pop { color: var(--ink); }
+  :root .hero.cpl-band .pick-pop :is(a, button, input):focus-visible { outline-color: var(--accent); }
+  :root:not([data-theme="dark"]) .hero.cpl-band .sh-logo { box-shadow: 3px 0 0 3px var(--logo-plate), -3px 0 0 3px var(--logo-plate); }
+}
 </style>
+<link rel="stylesheet" href="../public_band.css">
 </head>
 <body>
 <a class="skip-link" href="#results">Skip to the credentials</a>
@@ -504,7 +517,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 </script>
 <!-- cpl-public-header:end -->
 <main id="main">
-  <section class="hero" aria-labelledby="ad-title">
+  <section class="hero cpl-band" aria-labelledby="ad-title">
     <div class="hero-content">
       <div class="title-row">
         <div><h1 id="ad-title">Credential Catalog</h1><div class="title-accent" aria-hidden="true"></div></div>
