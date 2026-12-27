@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second read. The entry's own page holds a tab list alone, so the first read showed neither program's text (42985 holds none, 04326 holds outcomes). This opens the program's page once as a browser draws it and prints what its tabs fetched. A read of the named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Feather River College",
+ "questions": {
+  "outcomes": "Whether this page prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1796",
+   "network": true,
+   "network_find": [
+    "utcome(s)",
+    "utcomes",
+    "u003cli"
+   ]
+  }
+ ]
+}

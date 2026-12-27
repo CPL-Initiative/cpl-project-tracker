@@ -1,0 +1,22 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second read. The program pages print no outcomes (30530, 37758), and the catalog's own section list names section 11, Learning Outcomes - Program & Institutional Level Outcomes (node 22171, read 52156348010). This asks for that one section as the catalog's own page call gives it, whole, so each program's list keeps its headings and items. A read of the named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Rio Hondo College",
+ "questions": {
+  "outcomes": "Whether this page prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "capture_lines": 20000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22171",
+   "capture_view": true
+  }
+ ]
+}
