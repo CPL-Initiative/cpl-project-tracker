@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-27T00:06:51Z",
+ "written_at": "2026-12-27T06:45:10Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 5471,
+     "n": 5665,
      "of": 6292,
-     "words": "titles carry a review stamp (824 AI-checked, each counted at 0.75); 3,192 credentials, 2,813 of 3,615 records stamped",
+     "words": "titles carry a review stamp (1,082 AI-checked, each counted at 0.75); 3,192 credentials, 2,813 of 3,615 records stamped",
      "open": "#commons/lists/exhibits"
     }
    ],
@@ -144,24 +144,24 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-26T19:50:50Z",
+    "at": "2026-12-27T06:20:46Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6292,
     "backlog": 0,
-    "stamped": 5677,
+    "stamped": 5935,
     "person": 2841,
-    "cohort": 2836,
+    "cohort": 3094,
     "credentials": 3192,
-    "ai_checked": 824,
+    "ai_checked": 1082,
     "ai_checked_weight": 0.75,
-    "credited": 5471,
+    "credited": 5665,
     "confirmed": 2841,
     "records": 3615,
     "records_stamped": 2813,
     "saved_at": "2026-12-24T15:11:47Z",
-    "fold_at": "2026-12-26T19:50:50Z",
+    "fold_at": "2026-12-27T06:20:46Z",
     "map_titles": 5914,
     "unclassified": 0,
     "left_map": 1,
@@ -272,7 +272,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-26T20:15:00+00:00",
+    "at": "2026-12-27T06:44:17+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -2212,7 +2212,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-26T19:50:47Z",
+    "at": "2026-12-27T06:20:42Z",
     "every_hours": 24
    },
    "facts": {
@@ -2225,7 +2225,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-26",
+    "scanned_at": "2026-12-27",
     "procedures_on": 6
    },
    "sources": [
@@ -2969,7 +2969,7 @@
   "eleven": 115,
   "max": 88,
   "lines": 4271,
-  "at": "2026-12-26T19:53:02+00:00",
+  "at": "2026-12-27T06:23:46+00:00",
   "source": "credential_reference_data.js",
   "colleges_from": "kb/exhibits_adoption.json"
  },

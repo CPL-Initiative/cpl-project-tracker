@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-26T19:37:20.439836+00:00",
+  "scraped_at": "2026-12-27T06:18:37.669792+00:00",
   "feed_date": "2026-12-26",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
@@ -337,7 +337,7 @@
       "NonMilitaryStudents": 1922,
       "AprenticeStudents": 14,
       "AreaCredits": 5220,
-      "CourseCredits": 8142.500000000003,
+      "CourseCredits": 8142.500000000002,
       "ElectiveCredits": 0,
       "TranscribedAverage": 1.7225198141568738,
       "EnrolledMilitaryStudents": 1172,
