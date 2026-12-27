@@ -48,6 +48,8 @@ def from_live(job, row):
         return None
     at = row.get("reviewed_at") or ""
     out = {k: v[k] for k in names + ("title", "control_number", "members_before") if k in v}
+    if v["ruling"] == "fold" and str(v.get("to") or "").strip():
+        out["to"] = str(v["to"]).strip()   # another C-ID or CCN than the one proposed; the item keeps the proposed one in its key
     out.update(ruling=v["ruling"], date=when(at).astimezone(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d"), at=at,
                who="A reviewer" if is_person(row.get("reviewer_email")) else "COBI", words=v.get("words") or "",
                source="College Collections, the job round")
