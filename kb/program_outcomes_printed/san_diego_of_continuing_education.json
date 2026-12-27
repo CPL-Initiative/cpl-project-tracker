@@ -1,0 +1,462 @@
+{
+ "_readme": "The learning outcomes San Diego College of Continuing Education prints, one row a department, and the catalog's lists that say which department a program is in; filed by kb/_program_outcomes_printed.py. The college prints none for a single program.",
+ "college": "San Diego College of Continuing Education",
+ "slug": "san_diego_of_continuing_education",
+ "road": "department_page",
+ "source": "https://slo.sdcce.edu/",
+ "read_date": "2026-12-27",
+ "read_run": "52151792359",
+ "page_sha256": "ccddda1eca96e7730e2aefb90daf66ab5d2903a94bdc2233c664be1d54fff2fd",
+ "catalog": {
+  "address": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf",
+  "read_date": "2026-11-22",
+  "read_runs": [
+   "44968521109",
+   "44968975726"
+  ],
+  "areas": [
+   {
+    "area": "Air Conditioning and Heating",
+    "pdf_page": 43,
+    "department": "Automotive, Skilled & Technical Trades (ASTT)",
+    "page_4_line": null,
+    "lines": [
+     "Air Conditioning/Heating"
+    ]
+   },
+   {
+    "area": "Automotive",
+    "pdf_page": 43,
+    "department": "Automotive, Skilled & Technical Trades (ASTT)",
+    "page_4_line": "Automotive; Skilled and Technical Trades",
+    "lines": [
+     "Auto Body and Paint Technician Program",
+     "Automotive Technician Program",
+     "Brake/Suspension and Light Service",
+     "Technician Program",
+     "Combined Upholstery Trades Program",
+     "Quick Service Technician",
+     "Service Advisor Program"
+    ]
+   },
+   {
+    "area": "Business, Accounting and Entrepreneurship",
+    "pdf_page": 46,
+    "department": "Business, Computers and Information Technology",
+    "page_4_line": "Business, Accounting and Entrepreneurship; Digital Media and Programming; Information Technology",
+    "lines": [
+     "Account Clerk Program",
+     "Administrative Professional: Communication Skills",
+     "Administrative Professional: Entry Level Skills",
+     "Administrative Professional: Technical Skills",
+     "Advanced Project Management",
+     "Artificial Intelligence for Business",
+     "Business Sales",
+     "Google for Business",
+     "Project Management",
+     "Small Business Growth Program",
+     "Small Business Planning Program"
+    ]
+   },
+   {
+    "area": "Child Development",
+    "pdf_page": 50,
+    "department": "Child Development",
+    "page_4_line": "Child Development",
+    "lines": [
+     "Child Care Provider Training",
+     "Child Home Care Training",
+     "Early Learner Development",
+     "Early Learner Enrichment",
+     "Infant Care Specialist",
+     "Infant and Toddler Development",
+     "Infant and Toddler Enrichment",
+     "Instructional Aide",
+     "Introduction to Child Care as a Career",
+     "School-Age Care and Leadership",
+     "School-Age Tutoring",
+     "Three to Five-Year-Old Specialty Curriculum"
+    ]
+   },
+   {
+    "area": "Clothing & Textiles",
+    "pdf_page": 53,
+    "department": "Hospitality and Consumer Sciences (HCS)",
+    "page_4_line": "Clothing and Textiles; Hospitality and Culinary Arts",
+    "lines": [
+     "Advanced Sewn Product Construction",
+     "Clothing Construction Program",
+     "Essential Digital Tools for Manufacturing",
+     "Fashion Retail Business Program",
+     "Industrial Sewing and Manufacturing",
+     "Pattern Fitting Technician",
+     "Patternmaking for Product Development",
+     "Product and Textile Surface",
+     "Treatments: Digital Printing",
+     "Product and Textile Surface",
+     "Treatments: Embroidery",
+     "Sewn Product Business Program",
+     "Sewn Product Construction Essentials",
+     "Textile Product Innovator"
+    ]
+   },
+   {
+    "area": "Digital Media & Programming",
+    "pdf_page": 57,
+    "department": "Business, Computers and Information Technology",
+    "page_4_line": "Business, Accounting and Entrepreneurship; Digital Media and Programming; Information Technology",
+    "lines": [
+     "CMS (Content Management Systems)",
+     "Data Management with Python",
+     "Digital Design",
+     "Digital Photography",
+     "Front End Web Developer I",
+     "Front End Web Developer II",
+     "Full-Stack Web Developer",
+     "Intro to Digital Design Careers",
+     "Introduction to Software Development",
+     "Mobile Application Development Program",
+     "Motion and Video Production",
+     "Programming with JavaScript",
+     "Programming with Python",
+     "Visual and Vector Design",
+     "Web Design and Content Management"
+    ]
+   },
+   {
+    "area": "English as a Second Language",
+    "pdf_page": 62,
+    "department": "English as a Second Language and Citizenship",
+    "page_4_line": "English as a Second Language & Citizenship",
+    "lines": [
+     "Advanced English as a Second Language Program",
+     "Advanced Prevocational ESL",
+     "Beginning English as a Second Language Program",
+     "Beginning Low Prevocational ESL",
+     "Beginning High Prevocational ESL",
+     "English as a Second Language Beginning",
+     "Listening and Speaking",
+     "English as a Second Language Citizenship",
+     "English as a Second Language",
+     "Conversation Program",
+     "English as a Second Language Grammar",
+     "English as a Second Language",
+     "Multilevel Citizenship",
+     "English as a Second Language Pronunciation",
+     "English as a Second Language Reading",
+     "Intermediate English as a Second",
+     "Language Program",
+     "Intermediate Low Prevocational ESL",
+     "Intermediate High Prevocational ESL"
+    ]
+   },
+   {
+    "area": "Healthcare Careers",
+    "pdf_page": 66,
+    "department": "Healthcare Careers (HCC)",
+    "page_4_line": "Healthcare Careers",
+    "lines": [
+     "Health Unit Coordinator",
+     "Introduction to Healthcare Careers",
+     "Nurse Assistant Acute Care Program",
+     "Nurse Assistant in Behavioral Health Program",
+     "Nurse Assistant Rehabilitative Program",
+     "Nursing Assistant Training Program",
+     "Ophthalmic Assistant",
+     "Optical Technician",
+     "Personal Care Assistant/Caregiver Program"
+    ]
+   },
+   {
+    "area": "High School Diploma, High School Equivalency & Basic Skills",
+    "pdf_page": 69,
+    "department": "High School/GED Preparation",
+    "page_4_line": "High School Diploma/High School Equivalency and Basic Skills",
+    "lines": [
+     "Elementary Basic Skills Program",
+     "High School Equivalency Preparation Level 1",
+     "High School Equivalency Preparation Level 2",
+     "Introduction to Career and College Readiness",
+     "Secondary Education Completion Program"
+    ]
+   },
+   {
+    "area": "Hospitality & Culinary Arts",
+    "pdf_page": 71,
+    "department": "Hospitality and Consumer Sciences (HCS)",
+    "page_4_line": "Clothing and Textiles; Hospitality and Culinary Arts",
+    "lines": [
+     "Baking and Pastry Arts I",
+     "Baking and Pastry Arts II",
+     "Culinary Arts Advanced Program",
+     "Culinary Arts Program",
+     "Culinary Nutrition",
+     "Introduction to Hospitality Industry"
+    ]
+   },
+   {
+    "area": "Information Technology",
+    "pdf_page": 73,
+    "department": "Business, Computers and Information Technology",
+    "page_4_line": "Business, Accounting and Entrepreneurship; Digital Media and Programming; Information Technology",
+    "lines": [
+     "AWS Cloud Operations Administration",
+     "AWS Cloud Solutions",
+     "Certified Network Associate (CCNA)",
+     "Cloud Solutions AWS-Specialty Machine Learning",
+     "Cloud Solutions AWS-Specialty Security",
+     "Cyber Threat and Response",
+     "Cybersecurity Analyst",
+     "Desktop Technician",
+     "Linux Server Administration Program",
+     "Network Technician",
+     "Security Essentials",
+     "Web Server Technologies and Applications",
+     "Windows System Administration Program"
+    ]
+   },
+   {
+    "area": "Skilled & Technical Trades",
+    "pdf_page": 78,
+    "department": "Automotive, Skilled & Technical Trades (ASTT)",
+    "page_4_line": "Automotive; Skilled and Technical Trades",
+    "lines": [
+     "Electronic Technician Program",
+     "Gas Metal and Flux Cored Arc Welding",
+     "Gas Tungsten Arc Welding",
+     "Metal Fabrication Program",
+     "Pipe Welding Program",
+     "Plumbing Program",
+     "Shielded Metal Arc Welding",
+     "SolidWorks Design"
+    ]
+   }
+  ]
+ },
+ "counts": {
+  "departments": 10,
+  "outcomes": 35
+ },
+ "departments": [
+  {
+   "key": "Automotive, Skilled & Technical Trades (ASTT)",
+   "title": "Automotive, Skilled & Technical Trades (ASTT)",
+   "award": null,
+   "control_number": null,
+   "department": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Automotive, Skilled & Technical Trades (ASTT) Department SLOs",
+   "lines": [
+    "Automotive, Skilled & Technical Trades (ASTT) Department SLOs",
+    "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+    "Students demonstrate effective communication skills.",
+    "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+    "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives."
+   ],
+   "outcomes": [
+    "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+    "Students demonstrate effective communication skills.",
+    "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+    "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives."
+   ],
+   "mission": "Mission Statement: Automotive, Skilled & Technical Trades (ASTT) provides adults with vocational education and job training in a variety of disciplines (automotive, auto body, welding, metal fabrication, plumbing, heating/ventilation/air conditioning, electronics, pre-apprenticeship, upholstery). Through an organized sequence of courses, individuals receive rigorous content aligned with challenging academic standards and relevant technical skill proficiency that meet industry standards. Upon completion, students will be prepared for either careers in current/emerging professions with an industry recognized certificate, or further education with potential college credit toward an associate’s degree."
+  },
+  {
+   "key": "Business, Computers and Information Technology",
+   "title": "Business, Computers and Information Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Business, Computers and Information Technology Department SLOs",
+   "lines": [
+    "Business, Computers and Information Technology Department SLOs",
+    "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+    "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+    "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+    "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field."
+   ],
+   "outcomes": [
+    "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+    "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+    "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+    "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field."
+   ],
+   "mission": "Mission Statement: The Business, Computers and Information Technology Program provides adults open access to transformational career technical education programs. Through skill building, upskilling and reskilling, BIT provides the San Diego community the opportunity to transition to college and work by providing hands-on and project based training in current technology, foundational skills, and business practices with real-work simulations. Lead by industry experienced instructors; these programs build student confidence for future employment, promotion, and entrepreneurial opportunities."
+  },
+  {
+   "key": "Child Development",
+   "title": "Child Development",
+   "award": null,
+   "control_number": null,
+   "department": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Child Development Department SLOs",
+   "lines": [
+    "Child Development Department SLOs",
+    "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+    "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+    "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+    "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals."
+   ],
+   "outcomes": [
+    "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+    "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+    "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+    "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals."
+   ],
+   "mission": "Mission Statement: Child development students acquire an understanding of their important role as a primary teacher of the children in their care. Through exposure to child development principles and opportunities to practice and master skills that complement each child’s age appropriate needs, students learn lifelong skills leading to careers in child development, as well as successful and effective parenting."
+  },
+  {
+   "key": "Counseling and Student Success",
+   "title": "Counseling and Student Success",
+   "award": null,
+   "control_number": null,
+   "department": "Counseling and Student Success",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Counseling and Student Success Department SLOs",
+   "lines": [
+    "Counseling and Student Success Department SLOs",
+    "Students will know the steps, resources, and choices to define, clarify or achieve their goals.",
+    "Students will know and be able to utilize basic information regarding registration procedures and educational options offered through SDCCE and SDCCD.",
+    "Students will know basic information on student rights and responsibilities.",
+    "Students will know about available career resources and services."
+   ],
+   "outcomes": [
+    "Students will know the steps, resources, and choices to define, clarify or achieve their goals.",
+    "Students will know and be able to utilize basic information regarding registration procedures and educational options offered through SDCCE and SDCCD.",
+    "Students will know basic information on student rights and responsibilities.",
+    "Students will know about available career resources and services."
+   ],
+   "mission": "Mission Statement: Counseling and Student Success ensures student success by providing support services in the following areas: orientation; assessment for placement into classes; academic, career, college transition and personal counseling. Counselors are also available to assist with the development of a student education plan to support your educational and career goals."
+  },
+  {
+   "key": "Disability Support Programs and Services",
+   "title": "Disability Support Programs and Services",
+   "award": null,
+   "control_number": null,
+   "department": "Disability Support Programs and Services",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Disability Support Programs and Services Department SLOs",
+   "lines": [
+    "Disability Support Programs and Services Department SLOs",
+    "Students will manage the positive and negative forces in their lives to persist in class as they pursue lifelong learning.",
+    "Students will establish a goal and make progress toward that goal.",
+    "Students will make progress toward mastering skills addressed in class.",
+    "Students will use self advocacy skills to cope with changing situations in their lives."
+   ],
+   "outcomes": [
+    "Students will manage the positive and negative forces in their lives to persist in class as they pursue lifelong learning.",
+    "Students will establish a goal and make progress toward that goal.",
+    "Students will make progress toward mastering skills addressed in class.",
+    "Students will use self advocacy skills to cope with changing situations in their lives."
+   ],
+   "mission": "Mission Statement: Disability Support Programs and Services (DSPS) offers a variety of classes and services designed to facilitate the success of students with disabilities in reaching their educational, personal and vocational goals."
+  },
+  {
+   "key": "Emeritus",
+   "title": "Emeritus",
+   "award": null,
+   "control_number": null,
+   "department": "Emeritus",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Emeritus Department SLOs",
+   "lines": [
+    "Emeritus Department SLOs",
+    "Social responsibility: Emeritus students acquire interpersonal skills to function effectively in a multicultural and diverse environment by comparing and evaluating their work in a respectful manner.",
+    "Effective Communication: Emeritus students practice collaborative endeavors as they communicate facts, ideas, and feelings clearly by practicing verbal and non-verbal techniques.",
+    "Critical Thinking: Emeritus students work toward the accomplishment of lifelong learning goals through education designed to engage them in interactive communicative activities that promote critical thinking.",
+    "Personal and Professional Development: Emeritus students engage in learning activities to promote positive and successful aging in the 21st century."
+   ],
+   "outcomes": [
+    "Social responsibility: Emeritus students acquire interpersonal skills to function effectively in a multicultural and diverse environment by comparing and evaluating their work in a respectful manner.",
+    "Effective Communication: Emeritus students practice collaborative endeavors as they communicate facts, ideas, and feelings clearly by practicing verbal and non-verbal techniques.",
+    "Critical Thinking: Emeritus students work toward the accomplishment of lifelong learning goals through education designed to engage them in interactive communicative activities that promote critical thinking.",
+    "Personal and Professional Development: Emeritus students engage in learning activities to promote positive and successful aging in the 21st century."
+   ],
+   "mission": "Mission Statement: The Emeritus Program provides adults 55+ the opportunity to acquire a quality education specifically designed to offer lifelong learning opportunities in the areas of positive aging: personal growth, critical thinking, independence, community engagement, advocacy for self and others, mental and physical well-being, creativity, self-expression, and economic self-sufficiency."
+  },
+  {
+   "key": "English as a Second Language and Citizenship",
+   "title": "English as a Second Language and Citizenship",
+   "award": null,
+   "control_number": null,
+   "department": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "English as a Second Language and Citizenship Department SLOs",
+   "lines": [
+    "English as a Second Language and Citizenship Department SLOs",
+    "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+    "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+    "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners."
+   ],
+   "outcomes": [
+    "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+    "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+    "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners."
+   ],
+   "mission": "Mission Statement: English as a Second Language and Citizenship offers up-to-date English language instruction to learners seeking to communicate with English speakers, acquire basic literacy skills, learn about the culture and customs of the United States and fulfill their goals as family members, workers, community participants, and lifelong learners."
+  },
+  {
+   "key": "Healthcare Careers (HCC)",
+   "title": "Healthcare Careers (HCC)",
+   "award": null,
+   "control_number": null,
+   "department": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Healthcare Careers (HCC) Department SLOs",
+   "lines": [
+    "Healthcare Careers (HCC) Department SLOs",
+    "A program graduate will be able to apply the knowledge gained from the CNA course to pass the California state written and practical certification examination.",
+    "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+    "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal."
+   ],
+   "outcomes": [
+    "A program graduate will be able to apply the knowledge gained from the CNA course to pass the California state written and practical certification examination.",
+    "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+    "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal."
+   ],
+   "mission": "Mission Statement: Healthcare Careers provides education and training in entry level healthcare careers (Personal Care Assistant/Caregiver, Nursing Assistant (NA) Training, Nurse Assistant Acute Care, Nurse Assistant Rehabilitative, Nurse Assistant in Behavioral Health). These programs offer training in health care specific skills as well as providing the basic educational skills and career paths to assist the individual to transition to Healthcare and Nursing Programs offered by the San Diego Community College District and other local community and baccalaureate colleges."
+  },
+  {
+   "key": "High School/GED Preparation",
+   "title": "High School/GED Preparation",
+   "award": null,
+   "control_number": null,
+   "department": "High School/GED Preparation",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "High School/GED Preparation Department SLOs",
+   "lines": [
+    "High School/GED Preparation Department SLOs",
+    "HS/ASE/ABE students will demonstrate the ability to apply knowledge of a course objective by applying it to a current event/issue.",
+    "HS/ASE/ABE students will formulate a goal, set-up a plan of action, and evaluate success.",
+    "HS/ASE/ABE students will describe how they would integrate a course principle into a real life situation."
+   ],
+   "outcomes": [
+    "HS/ASE/ABE students will demonstrate the ability to apply knowledge of a course objective by applying it to a current event/issue.",
+    "HS/ASE/ABE students will formulate a goal, set-up a plan of action, and evaluate success.",
+    "HS/ASE/ABE students will describe how they would integrate a course principle into a real life situation."
+   ],
+   "mission": "Mission Statement: High School/GED Preparation offers flexible, accessible, up-to-date programs for adults seeking basic literacy in reading, mathematics, completion of high school, GED/high school equivalency, competency in the English language, citizenship, vocational skills or enrichment."
+  },
+  {
+   "key": "Hospitality and Consumer Sciences (HCS)",
+   "title": "Hospitality and Consumer Sciences (HCS)",
+   "award": null,
+   "control_number": null,
+   "department": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Hospitality and Consumer Sciences (HCS) Department SLOs",
+   "lines": [
+    "Hospitality and Consumer Sciences (HCS) Department SLOs",
+    "Students completing a food/nutrition course or program will be able to demonstrate and apply concepts, techniques, and related skills through hands-on food preparation, demonstration, nutrition education, and group learning tasks to enhance personal and professional development within the hospitality industry.",
+    "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects."
+   ],
+   "outcomes": [
+    "Students completing a food/nutrition course or program will be able to demonstrate and apply concepts, techniques, and related skills through hands-on food preparation, demonstration, nutrition education, and group learning tasks to enhance personal and professional development within the hospitality industry.",
+    "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects."
+   ],
+   "mission": "Mission Statement: Students completing courses or programs in Continuing Education's Hospitality and Consumer Sciences department will gain knowledge and skills in any of the possible subject matter offerings (foods/nutrition/culinary arts/hospitality/fashion production/fashion/merchandising /textiles/interior design/life management/consumer issues and personal development) in order to prepare for vocational careers in the above and to positively affect one's quality of life."
+  }
+ ]
+}

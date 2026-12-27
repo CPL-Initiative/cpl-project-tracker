@@ -117,7 +117,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+    "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+    "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+    "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals."
+   ],
    "careers": [
     "child care occupations"
    ]
@@ -166,5 +171,57 @@
   "HMDV586",
   "HMDV591"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_san_diego_of_continuing_education_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog lists it under Child Development, in the department Child Development",
+  "source": {
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Child Development Department SLOs",
+   "printed_title": "Child Development",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/san_diego_of_continuing_education.json",
+   "key": "Child Development"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -1,5 +1,5 @@
 {
- "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. North Orange (81 records) is left out: it is a person's own hunt.",
+ "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt.",
  "read_date": "2026-12-27",
  "colleges": 25,
  "records_with_no_outcomes": 2826,
@@ -69,6 +69,9 @@
      "read": "college-page-read run 52159988192",
      "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/rio_hondo.json"
    ]
   },
   {
@@ -120,6 +123,9 @@
      "read": "the public view's own guest sign-in, from this session's machine",
      "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/santiago_canyon_public_view.json"
    ]
   },
   {
@@ -158,6 +164,10 @@
      "read": "eLumen's catalog content call, from this session's machine",
      "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/de_anza.json",
+    "kb/program_outcomes_printed/de_anza_public_view.json"
    ]
   },
   {
@@ -212,7 +222,7 @@
    "sample_line": "Demonstrate skills and knowledge required in the field of restaurant management including: …",
    "address": "https://catalog.glendale.edu/programs/RM-AS/program-learning-outcomes-i1Fvq",
    "outcomes_set_by": "program",
-   "note": "The outcomes have a tab of their own beside the requirements tab. The reader opened the requirements tab only (11194 and 36416 opened).",
+   "note": "The outcomes have a tab of their own beside the requirements tab. The reader opened the requirements tab only (11194 and 36416 opened). The college's public eLumen view gives them too, by control number, and was read whole the same day.",
    "pages_opened": [
     {
      "url": "https://catalog.glendale.edu/programs/RM-AS/completion-requirements-zaZdl",
@@ -242,6 +252,9 @@
      "read": "college-page-read run 52156348010",
      "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/glendale_community_public_view.json"
    ]
   },
   {
@@ -282,7 +295,7 @@
    "sample_line": "Demonstrate an understanding of the physical, mechanical, and electrical principles required in engineering analyses.",
    "address": "https://catalog.mccd.edu/programs/09350.AS/requisites-ojrrt",
    "outcomes_set_by": "program",
-   "note": "Neither tab prints them. The record the page itself loads carries them, and the reader hears that record already and keeps only its courses (07718 and 24382 opened).",
+   "note": "Neither tab prints them. The record the page itself loads carries them, and the reader hears that record already and keeps only its courses (07718 and 24382 opened). The college's public eLumen view gives them too, by control number, and was read whole the same day.",
    "pages_opened": [
     {
      "url": "https://catalog.mccd.edu/programs/09350.AS/requisites-ojrrt",
@@ -312,6 +325,9 @@
      "read": "college-page-read run 52158277791",
      "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/merced_public_view.json"
    ]
   },
   {
@@ -320,11 +336,11 @@
    "records_with_no_outcomes": 162,
    "records": 162,
    "answer": "b",
-   "heading": "Program Level Learning Outcomes (PLOs)",
-   "sample_line": null,
-   "address": "https://www.elcamino.edu/academics/outcomes/program-level-learning-outcomes/plo-statements-alignment-timelines.php",
+   "heading": "Program SLOs:",
+   "sample_line": "Prepare accurate financial statements and associated footnotes, management accounting reports, and tax returns of the business entity both manually and using financial accounting software.",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf",
    "outcomes_set_by": "department",
-   "note": "The program pages print none (02519 and 37186 opened). The outcomes office's page links one statement a department, as a PDF; Accounting's answers 404. No statement has been read yet, so there is no sample line.",
+   "note": "The program pages print none (02519 and 37186 opened). One PDF of 24 pages, Program Student Learning Outcomes, prints a list for each department (Accounting, Division: Business). Three of its pages have been read; one more read of the same file gives the rest. The Business division's page prints the same two Accounting outcomes. The outcomes office's page links one statement a department, and the two opened (Accounting, Anthropology) answer 404.",
    "pages_opened": [
     {
      "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3657&print",
@@ -352,6 +368,34 @@
      "status": 200,
      "access": "ok",
      "read": "college-page-read run 52159988192",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/slo/PLO_Statements_Alignment_Timelines/ACCTG%20Program%20PLO%20Statements.pdf",
+     "status": 404,
+     "access": "unreachable",
+     "read": "college-page-read run 52160715749",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/slo/PLO_Statements_Alignment_Timelines/ANTH%20Program%20PLO%20Statements.pdf",
+     "status": 404,
+     "access": "unreachable",
+     "read": "college-page-read run 52161091538",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52161091538",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/divisions/business/student-learning-outcomes.aspx",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52161091538",
      "date": "2026-12-27"
     }
    ]
@@ -452,6 +496,9 @@
      "read": "college-page-read run 52151792359",
      "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/san_diego_of_continuing_education.json"
    ]
   },
   {
@@ -616,6 +663,9 @@
      "read": "eLumen's catalog content call, from this session's machine",
      "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/antelope_valley.json"
    ]
   },
   {
@@ -654,6 +704,9 @@
      "read": "eLumen's catalog content call, from this session's machine",
      "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/contra_costa.json"
    ]
   },
   {

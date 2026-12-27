@@ -44,6 +44,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import _program_outcomes_printed as P  # noqa: E402
+
 COLLEGE_DIR = os.path.join(HERE, "program_requirements_college")
 PRINTED = os.path.join(HERE, "program_outcomes_printed")
 SESSION, DAY, DASHED = "S880", "20261227", "2026-12-27"
@@ -82,7 +85,10 @@ RULES = {
     "page_of_the_newer_version": ("outcomes_of_the_programs_newer_version", 65, "own_page",
                                   "the record's page is now its newer version's, and prints that version's number"),
     "department_set": ("outcomes_set_by_the_department", 50, "department_set",
-                       "the college sets one list for the department, and every program of the department takes it"),
+                       "the college sets one list for a department and none for a program; the catalog puts the record's "
+                       "program in the department"),
+    "department_set_program_not_named": ("outcomes_set_by_the_department", 30, "department_set",
+                                         "the same, and the department's page names the programs it covers without this one"),
 }
 FLAG = re.compile(r"^[a-z0-9_]+$")
 
@@ -379,22 +385,80 @@ def match_own_page(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
     return got, skips
 
 
+# ── a list the college sets for a department ─────────────────────────────────
+# San Diego College of Continuing Education prints ten lists, one a department, and none for a program. Its catalog lists
+# each certificate program under an area, and its page 4 says which areas make up a department. An outcome whose own words
+# name a kind of program, or a course, is only for the programs that have it.
+SD = "san_diego_of_continuing_education"
+SD_ONLY = (
+    ("a food/nutrition course or program", "food and nutrition programs", lambda area, codes: area == "Hospitality & Culinary Arts"),
+    ("a fashion production course or program", "fashion programs", lambda area, codes: area == "Clothing & Textiles"),
+    ("the CNA course", "programs with the nursing assistant course, HLTH 605", lambda area, codes: "HLTH 605" in codes),
+)
+# The state's title beside the catalog's line, read one by one.
+SD_LISTED = {"24148": "Certified Network Associate (CCNA)", "40474": "High School Equivalency Preparation Level 1",
+             "40475": "High School Equivalency Preparation Level 2"}
+# The healthcare page covers "entry level healthcare careers" and names five programs. These four are not among them.
+SD_NOT_NAMED = ("38005", "42360", "46213", "46214")
+SD_NOT_LISTED = "the catalog's lists of certificate programs do not name it, so its department is not known"
+
+
+def list_key(t: str) -> str:
+    """A program's words, with ESL spelled out and no last word Program: the state and the catalog's lists vary those,
+    and a hyphen (Full Stack, Full-Stack)."""
+    t = re.sub(r"\bESL\b", "English as a Second Language", t or "").lower().replace("&", " and ")
+    return re.sub(r" program$", "", re.sub(r"[^a-z0-9]+", " ", t).strip())
+
+
+def area_of(title: str, areas: list[dict]) -> dict | None:
+    """The one area whose printed list names the program: a line of it, or the two lines a break made of one."""
+    want = list_key(title)
+    hits = [a for a in areas if any(list_key(" ".join(a["lines"][i:i + n])) == want for n in (1, 2) for i in range(len(a["lines"])))]
+    return hits[0] if len(hits) == 1 else None
+
+
+def match_department(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
+    doc = printed(slug)
+    by_department = {r["key"]: r for r in P.rows_of(doc)}
+    got, skips = {}, {}
+    for cn, rec in recs.items():
+        area = area_of(SD_LISTED.get(cn) or rec["title"], doc["catalog"]["areas"])
+        if not area:
+            skips[cn] = SD_NOT_LISTED
+            continue
+        codes = {c.get("code") for b in rec["record"].get("blocks") or [] for c in b.get("courses") or []}
+        r, left = by_department[area["department"]], []
+        for text in r["outcomes"]:
+            left += [(text, whom) for words, whom, has in SD_ONLY if words in text and not has(area["area"], codes)]
+        why = "the catalog lists it under %s, in the department %s" % (area["area"], r["title"])
+        for text, whom in left:
+            why += "; outcome %d is left out, because its own words are for %s" % (r["outcomes"].index(text) + 1, whom)
+        if cn in SD_NOT_NAMED:
+            why += "; the department's page names five programs, and this is not one of them"
+        out = {t for t, _w in left}
+        got[cn] = ("department_set_program_not_named" if cn in SD_NOT_NAMED else "department_set", slug,
+                   {**r, "outcomes": [t for t in r["outcomes"] if t not in out]}, why)
+    return got, skips
+
+
 # ── the colleges, and the round that loads each ──────────────────────────────
 COLLEGES = {
     "de_anza": {"college": "De Anza College", "match": lambda recs: match_own_page("de_anza", recs)},
     "rio_hondo": {"college": "Rio Hondo College", "match": match_rio_hondo},
     "santiago_canyon": {"college": "Santiago Canyon College", "match": lambda recs: match_public_view("santiago_canyon", recs)},
+    SD: {"college": "San Diego College of Continuing Education", "match": lambda recs: match_department(SD, recs)},
 }
 # One migration a round, because kb/migrations/.apply names one file. Each college keeps its own batch key and its own
 # undo statement.
-ROUNDS = {1: ("de_anza", "rio_hondo", "santiago_canyon")}
+ROUNDS = {1: ("de_anza", "rio_hondo", "santiago_canyon"), 2: (SD,)}
 # What a read-only SELECT said just before a round was handed over: the college's live rows with no outcome are the same
 # records as the committed ones (their control numbers, compared by md5), so every row of the batch is among them.
 LIVE_CHECK = {
-    slug: {"read_at": "2026-12-27T19:59Z", "rows_with_no_outcome": n, "same_records_as_committed": True,
+    slug: {"read_at": "2026-12-27T%sZ" % at, "rows_with_no_outcome": n, "same_records_as_committed": True,
            "trial": "the statement's own expression as a SELECT on four rows of the round: the list it leaves is the printed "
                     "set, nothing else in the record or in checks changes, and the undo gives back the row as it was"}
-    for slug, n in (("de_anza", 225), ("rio_hondo", 295), ("santiago_canyon", 253))}
+    for slug, n, at in (("de_anza", 225, "19:59"), ("rio_hondo", 295, "19:59"), ("santiago_canyon", 253, "19:59"),
+                        (SD, 100, "20:13"))}
 # After the load: the read-back's own answer for a college (rows, with_outcomes, outcomes), with read_at and apply_run.
 LIVE_RESULT: dict[str, dict] = {}
 
@@ -495,8 +559,9 @@ def migration_sql(rnd: int, built: dict) -> str:
                                          _qj(checks_block(recs[cn]["plo_handover"]))) for cn in sorted(recs)]
     said, vals = "\n".join(said), ",\n".join(vals)
     names = ", ".join(COLLEGES[s]["college"] for s in built)
+    who = "%d colleges print" % len(built) if len(built) > 1 else "the college prints"
     return f"""-- declared-rows: public.program_requirement_records {n}
--- The learning outcomes {len(built)} colleges print, added to {n} program records that hold none (S880, the missing pieces
+-- The learning outcomes {who}, added to {n} program records that hold none (S880, the missing pieces
 -- run, step 3; Sam, 2026-12-26). Built by kb/_program_outcomes_add.py --round {rnd}; --check fails when this file no longer
 -- matches. {names}.
 -- ADD-ONLY. Each row keeps everything it holds; its empty outcome list takes the printed set. The guard: every one of the

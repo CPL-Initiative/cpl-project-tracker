@@ -18,10 +18,16 @@ THE SOURCES, by --slug:
   rio_hondo                                section 11 of its curriQunet catalog, one page that prints every program's
                                            outcomes under a line for the program and its award. --page names that page's
                                            saved answer (/Catalog/_getPage?catalogId=16&id=22171, page read 52159988192).
+  san_diego_of_continuing_education        slo.sdcce.edu, one page that prints a list for each department and none for a
+                                           program. --page names its saved text (page read 52151792359), --catalog the
+                                           saved text of the catalog's PDF (page reads 44968521109 and 44968975726), whose
+                                           lists of certificate programs say which department a program is in. The file
+                                           holds departments where the others hold programs, and the catalog's lists.
   a college with a public eLumen view      kb/_elumen_guest_programs.py writes that file itself.
 
     python3 kb/_program_outcomes_printed.py --slug de_anza --pages DIR --read
     python3 kb/_program_outcomes_printed.py --slug rio_hondo --page FILE
+    python3 kb/_program_outcomes_printed.py --slug san_diego_of_continuing_education --page FILE --catalog FILE FILE
 Guard: tests/program_outcomes_add_test.py.
 """
 from __future__ import annotations
@@ -44,7 +50,8 @@ import _program_requirements_college as C  # noqa: E402
 
 PRINTED = os.path.join(HERE, "program_outcomes_printed")
 COLLEGES = {"de_anza": "De Anza College", "antelope_valley": "Antelope Valley College",
-            "contra_costa": "Contra Costa College", "rio_hondo": "Rio Hondo College"}
+            "contra_costa": "Contra Costa College", "rio_hondo": "Rio Hondo College",
+            "san_diego_of_continuing_education": "San Diego College of Continuing Education"}
 EL_API = "https://api-prod.elumenapp.com"
 EL_DELAY = 2.5
 UA = "CPL-Initiative/1.0"
@@ -215,8 +222,93 @@ def rh_rows(page: dict) -> tuple[list[dict], list[str]]:
     return rows, unread
 
 
+# ── San Diego College of Continuing Education: a list for each department ────
+SD_ADDRESS = "https://slo.sdcce.edu/"
+SD_CATALOG = "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf"
+SD_HEAD = re.compile(r"^(.+) Department SLOs(?: · 1)?$")
+SD_MISSION = "Mission Statement: "
+ASTT, BIT, HCS = ("Automotive, Skilled & Technical Trades (ASTT)", "Business, Computers and Information Technology",
+                  "Hospitality and Consumer Sciences (HCS)")
+# Each area the catalog heads a list of certificate programs with, the line of its page 4 that puts the areas of one
+# department together (one program dean a line), and that department as the outcomes page names it. Page 4 has no line
+# for air conditioning; the outcomes page's own mission statement names it.
+SD_TRADES = "Automotive; Skilled and Technical Trades"
+SD_BUSINESS = "Business, Accounting and Entrepreneurship; Digital Media and Programming; Information Technology"
+SD_AREAS = {
+    "Air Conditioning and Heating": (None, ASTT), "Automotive": (SD_TRADES, ASTT), "Skilled & Technical Trades": (SD_TRADES, ASTT),
+    "Business, Accounting and Entrepreneurship": (SD_BUSINESS, BIT), "Digital Media & Programming": (SD_BUSINESS, BIT),
+    "Information Technology": (SD_BUSINESS, BIT),
+    "Child Development": ("Child Development", "Child Development"),
+    "Clothing & Textiles": ("Clothing and Textiles; Hospitality and Culinary Arts", HCS),
+    "Hospitality & Culinary Arts": ("Clothing and Textiles; Hospitality and Culinary Arts", HCS),
+    "English as a Second Language": ("English as a Second Language & Citizenship", "English as a Second Language and Citizenship"),
+    "Healthcare Careers": ("Healthcare Careers", "Healthcare Careers (HCC)"),
+    "High School Diploma, High School Equivalency & Basic Skills": (
+        "High School Diploma/High School Equivalency and Basic Skills", "High School/GED Preparation"),
+}
+
+
+def sd_departments(text: str) -> list[dict]:
+    """One row a department. The page prints a mission statement, a heading (Child Development Department SLOs), and each
+    outcome under its number. The institution's own five stand above the first department and are no program's."""
+    rows, mission, now, numbered = [], None, None, False
+    for line in (C.cq_line(x) for x in text.split("\n")):
+        head = SD_HEAD.match(line)
+        if line.startswith(SD_MISSION):
+            mission, now = line, None
+        elif head:
+            now = row(key=head.group(1), title=head.group(1), department=head.group(1), address=SD_ADDRESS,
+                      heading=head.group(1) + " Department SLOs", lines=[head.group(1) + " Department SLOs"], mission=mission)
+            rows.append(now)
+            numbered = line.endswith("· 1")
+        elif now is not None and re.match(r"^\d$", line):
+            numbered = True
+        elif now is not None and numbered and line:
+            now["lines"].append(line)
+            now["outcomes"].append(line)
+            numbered = False
+        elif line:
+            now = None
+    return rows
+
+
+def sd_areas(text: str) -> list[dict]:
+    """The catalog's areas, each with the lines of its list of certificate programs, as wrapped. The list stands under
+    the area's name, and ends at the first program's own heading."""
+    lines, out, page = [C.cq_line(x) for x in text.split("\n")], [], None
+    at = next(i for i, x in enumerate(lines) if x == "[pdf page 4]")
+    deans = " ".join(lines[at:next(i for i, x in enumerate(lines) if x == "[pdf page 5]")])
+    for i, line in enumerate(lines):
+        m = re.match(r"^\[pdf page (\d+)\]$", line)
+        page = int(m.group(1)) if m else page
+        if line != "Certificate Programs":
+            continue
+        above = " ".join(lines[max(0, i - 6):i])
+        area = next((a for a in SD_AREAS if above.endswith(a)), None)
+        group, department = SD_AREAS.get(area) or (None, None)
+        if not area or (group and group not in deans):
+            raise SystemExit("the catalog heads a list of programs with a name this does not know: %s" % above[-80:])
+        end = next(j for j in range(i, len(lines)) if re.match(r"^Certificate of (Completion|Competency):", lines[j]))
+        out.append({"area": area, "pdf_page": page, "department": department, "page_4_line": group, "lines": lines[i + 1:end]})
+    if {a["area"] for a in out} != set(SD_AREAS):
+        raise SystemExit("areas not found: %s" % ", ".join(sorted(set(SD_AREAS) - {a["area"] for a in out})))
+    return out
+
+
 # ── the file ─────────────────────────────────────────────────────────────────
+def rows_of(doc: dict) -> list[dict]:
+    """The file's printed rows: programs, or departments where the college sets one list for each."""
+    return doc.get("departments") or doc["programs"]
+
+
 def document(slug: str, rows: list[dict], source: dict) -> dict:
+    if source["road"] == "department_page":
+        return {"_readme": "The learning outcomes %s prints, one row a department, and the catalog's lists that say which "
+                           "department a program is in; filed by kb/_program_outcomes_printed.py. The college prints none for "
+                           "a single program." % COLLEGES[slug],
+                "college": COLLEGES[slug], "slug": slug, **source,
+                "counts": {"departments": len(rows), "outcomes": sum(len(r["outcomes"]) for r in rows)},
+                "departments": sorted(rows, key=lambda r: r["key"])}
     return {"_readme": "The learning outcomes %s prints for its programs, one row a printed program, filed by "
                        "kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it." % COLLEGES[slug],
             "college": COLLEGES[slug], "slug": slug, **source,
@@ -231,7 +323,10 @@ def main(argv=None) -> int:
     ap.add_argument("--slug", required=True, choices=sorted(COLLEGES))
     ap.add_argument("--pages", help="eLumen colleges: the folder of saved answers")
     ap.add_argument("--read", action="store_true", help="eLumen colleges: ask for the pages the folder lacks")
-    ap.add_argument("--page", help="rio_hondo: the section's saved answer")
+    ap.add_argument("--page", help="rio_hondo: the section's saved answer; San Diego: the outcomes page's saved text")
+    ap.add_argument("--catalog", nargs="+", help="San Diego: the catalog's saved text, one file a page read, in order")
+    ap.add_argument("--catalog-read", nargs="+", metavar="DATE RUN",
+                    help="San Diego: the day the catalog was read, then the number of each page read")
     ap.add_argument("--date", required=True, help="the day the pages were read, YYYY-MM-DD")
     ap.add_argument("--run", help="the page read's run number, where a runner read the page")
     a = ap.parse_args(argv)
@@ -242,6 +337,18 @@ def main(argv=None) -> int:
         source = {"road": "catalog_section", "source": RH_ADDRESS, "read_date": a.date, "read_run": a.run,
                   "page_sha256": sha("".join(b.get("text") or "" for b in page.get("body") or [])),
                   "lines_no_rule_reads": unread}
+    elif a.slug == "san_diego_of_continuing_education":
+        with open(a.page, encoding="utf-8") as fh:
+            page = fh.read()
+        rows = sd_departments(page)
+        text = ""
+        for f in a.catalog:
+            with open(f, encoding="utf-8") as fh:
+                text += fh.read() + "\n"
+        source = {"road": "department_page", "source": SD_ADDRESS, "read_date": a.date, "read_run": a.run,
+                  "page_sha256": sha(page),
+                  "catalog": {"address": SD_CATALOG, "read_date": a.catalog_read[0], "read_runs": a.catalog_read[1:],
+                              "areas": sd_areas(text)}}
     else:
         if a.read:
             el_read(el_addresses(a.slug, empty=True), a.pages)

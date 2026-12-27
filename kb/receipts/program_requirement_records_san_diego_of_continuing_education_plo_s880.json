@@ -1,0 +1,3709 @@
+{
+ "session": "S880",
+ "college": "San Diego College of Continuing Education",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 2,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_2.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_2_rollback.sql",
+ "batch": "plo_san_diego_of_continuing_education_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_san_diego_of_continuing_education_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/san_diego_of_continuing_education.json"
+ ],
+ "counts": {
+  "records": 100,
+  "programs_filled": 100,
+  "outcomes_added": 322,
+  "by_rule": {
+   "department_set": {
+    "programs": 96,
+    "outcomes": 314,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 50,
+    "rule": "the college sets one list for a department and none for a program; the catalog puts the record's program in the department"
+   },
+   "department_set_program_not_named": {
+    "programs": 4,
+    "outcomes": 8,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 30,
+    "rule": "the same, and the department's page names the programs it covers without this one"
+   }
+  },
+  "kept_as_they_are": 0,
+  "left_with_none": 0,
+  "left_with_none_by_reason": {}
+ },
+ "skipped": [],
+ "rows": [
+  {
+   "control_number": "24081",
+   "title": "Quick Service Technician",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Automotive, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24143",
+   "title": "Nursing Assistant Training Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC)",
+   "printed": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "A program graduate will be able to apply the knowledge gained from the CNA course to pass the California state written and practical certification examination.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24148",
+   "title": "Cisco Certified Network Associate (CCNA)",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24237",
+   "title": "Clothing Construction Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24241",
+   "title": "Auto Body and Paint Technician Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Automotive, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24279",
+   "title": "Culinary Arts Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Hospitality & Culinary Arts, in the department Hospitality and Consumer Sciences (HCS); outcome 2 is left out, because its own words are for fashion programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a food/nutrition course or program will be able to demonstrate and apply concepts, techniques, and related skills through hands-on food preparation, demonstration, nutrition education, and group learning tasks to enhance personal and professional development within the hospitality industry.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24332",
+   "title": "Automotive Technician Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Automotive, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24333",
+   "title": "Combined Upholstery Trades Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Automotive, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24419",
+   "title": "Secondary Education Completion Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under High School Diploma, High School Equivalency & Basic Skills, in the department High School/GED Preparation",
+   "printed": "High School/GED Preparation",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "HS/ASE/ABE students will demonstrate the ability to apply knowledge of a course objective by applying it to a current event/issue.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "HS/ASE/ABE students will formulate a goal, set-up a plan of action, and evaluate success.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "HS/ASE/ABE students will describe how they would integrate a course principle into a real life situation.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30772",
+   "title": "Beginning English as a Second Language Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30773",
+   "title": "Intermediate English as a Second Language Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30789",
+   "title": "Advanced English as a Second Language Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30790",
+   "title": "Brake/Suspension and Light Service Technician Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Automotive, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31482",
+   "title": "Electronic Technician Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Skilled & Technical Trades, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31483",
+   "title": "Shielded Metal Arc Welding",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Skilled & Technical Trades, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31484",
+   "title": "Gas Metal and Flux-Cored Arc Welding",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Skilled & Technical Trades, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31486",
+   "title": "Gas Tungsten Arc Welding",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Skilled & Technical Trades, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31487",
+   "title": "Metal Fabrication Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Skilled & Technical Trades, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32671",
+   "title": "Project Management Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Business, Accounting and Entrepreneurship, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33135",
+   "title": "Front End Web Developer I",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33136",
+   "title": "Front End Web Developer II",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33403",
+   "title": "Network Technician",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33783",
+   "title": "Desktop Technician",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33867",
+   "title": "Security Essentials",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33869",
+   "title": "Linux Server Administration Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35139",
+   "title": "Small Business Growth Program",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Business, Accounting and Entrepreneurship, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35841",
+   "title": "Service Advisor",
+   "award": null,
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Automotive, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35966",
+   "title": "Administrative Professional: Entry Level Skills",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Business, Accounting and Entrepreneurship, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35967",
+   "title": "Administrative Professional: Technical Skills",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Business, Accounting and Entrepreneurship, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35968",
+   "title": "Administrative Professional: Communication Skills",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Business, Accounting and Entrepreneurship, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36588",
+   "title": "ESL Conversation Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36887",
+   "title": "ESL Pronunciation",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36895",
+   "title": "Cybersecurity Analyst",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36896",
+   "title": "Cyber Threat and Response",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37546",
+   "title": "ESL Grammar",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37828",
+   "title": "ESL Reading",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38005",
+   "title": "Health Unit Coordinator",
+   "award": "Noncredit program",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC); outcome 1 is left out, because its own words are for programs with the nursing assistant course, HLTH 605; the department's page names five programs, and this is not one of them",
+   "printed": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38411",
+   "title": "Visual and Vector Design",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38412",
+   "title": "Digital Design",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38693",
+   "title": "Nurse Assistant in Behavioral Health Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC)",
+   "printed": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "A program graduate will be able to apply the knowledge gained from the CNA course to pass the California state written and practical certification examination.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38694",
+   "title": "Nurse Assistant Rehabilitative Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC)",
+   "printed": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "A program graduate will be able to apply the knowledge gained from the CNA course to pass the California state written and practical certification examination.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38695",
+   "title": "Nurse Assistant Acute Care Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC)",
+   "printed": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "A program graduate will be able to apply the knowledge gained from the CNA course to pass the California state written and practical certification examination.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38720",
+   "title": "English as a Second Language Multilevel Citizenship",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39186",
+   "title": "Programming with Python",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39187",
+   "title": "Data Management with Python",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39640",
+   "title": "Personal Care Assistant/Caregiver Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC); outcome 1 is left out, because its own words are for programs with the nursing assistant course, HLTH 605",
+   "printed": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39700",
+   "title": "AWS Cloud Solutions",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39924",
+   "title": "Child Care Provider Training",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39925",
+   "title": "Child Home Care Training",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39926",
+   "title": "Early Learner Development",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39927",
+   "title": "Early Learner Enrichment",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39928",
+   "title": "Infant and Toddler Development",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39929",
+   "title": "Infant and Toddler Enrichment",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39930",
+   "title": "Infant Care Specialist",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39936",
+   "title": "Web Design and Content Management",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40118",
+   "title": "Baking and Pastry Arts I",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Hospitality & Culinary Arts, in the department Hospitality and Consumer Sciences (HCS); outcome 2 is left out, because its own words are for fashion programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a food/nutrition course or program will be able to demonstrate and apply concepts, techniques, and related skills through hands-on food preparation, demonstration, nutrition education, and group learning tasks to enhance personal and professional development within the hospitality industry.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40119",
+   "title": "Baking and Pastry Arts II",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Hospitality & Culinary Arts, in the department Hospitality and Consumer Sciences (HCS); outcome 2 is left out, because its own words are for fashion programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a food/nutrition course or program will be able to demonstrate and apply concepts, techniques, and related skills through hands-on food preparation, demonstration, nutrition education, and group learning tasks to enhance personal and professional development within the hospitality industry.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40120",
+   "title": "Culinary Nutrition",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Hospitality & Culinary Arts, in the department Hospitality and Consumer Sciences (HCS); outcome 2 is left out, because its own words are for fashion programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a food/nutrition course or program will be able to demonstrate and apply concepts, techniques, and related skills through hands-on food preparation, demonstration, nutrition education, and group learning tasks to enhance personal and professional development within the hospitality industry.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40123",
+   "title": "Introduction to Hospitality Industry",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Hospitality & Culinary Arts, in the department Hospitality and Consumer Sciences (HCS); outcome 2 is left out, because its own words are for fashion programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a food/nutrition course or program will be able to demonstrate and apply concepts, techniques, and related skills through hands-on food preparation, demonstration, nutrition education, and group learning tasks to enhance personal and professional development within the hospitality industry.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40469",
+   "title": "Beginning High Prevocational ESL",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40470",
+   "title": "Beginning Low Prevocational ESL",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40471",
+   "title": "Intermediate High Prevocational ESL",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40472",
+   "title": "Advanced Prevocational ESL",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40474",
+   "title": "High School Equivalency Preparation 1",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under High School Diploma, High School Equivalency & Basic Skills, in the department High School/GED Preparation",
+   "printed": "High School/GED Preparation",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "HS/ASE/ABE students will demonstrate the ability to apply knowledge of a course objective by applying it to a current event/issue.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "HS/ASE/ABE students will formulate a goal, set-up a plan of action, and evaluate success.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "HS/ASE/ABE students will describe how they would integrate a course principle into a real life situation.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40475",
+   "title": "High School Equivalency Preparation 2",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under High School Diploma, High School Equivalency & Basic Skills, in the department High School/GED Preparation",
+   "printed": "High School/GED Preparation",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "HS/ASE/ABE students will demonstrate the ability to apply knowledge of a course objective by applying it to a current event/issue.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "HS/ASE/ABE students will formulate a goal, set-up a plan of action, and evaluate success.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "HS/ASE/ABE students will describe how they would integrate a course principle into a real life situation.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40516",
+   "title": "Advanced Project Management",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Business, Accounting and Entrepreneurship, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40517",
+   "title": "School-Age Care and Leadership",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40532",
+   "title": "Intermediate Low Prevocational ESL",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41451",
+   "title": "Intro to Digital Design Careers",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41468",
+   "title": "Introduction to Career and College Readiness",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under High School Diploma, High School Equivalency & Basic Skills, in the department High School/GED Preparation",
+   "printed": "High School/GED Preparation",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "HS/ASE/ABE students will demonstrate the ability to apply knowledge of a course objective by applying it to a current event/issue.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "HS/ASE/ABE students will formulate a goal, set-up a plan of action, and evaluate success.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "HS/ASE/ABE students will describe how they would integrate a course principle into a real life situation.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41595",
+   "title": "Three to Five-Year-Old Specialty Curriculum",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41623",
+   "title": "Introduction to Child Care as a Career",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41626",
+   "title": "Full Stack Web Developer",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42016",
+   "title": "English as a Second Language Citizenship",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42155",
+   "title": "Business Sales",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Business, Accounting and Entrepreneurship, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42360",
+   "title": "Introduction to Healthcare Careers",
+   "award": "Noncredit program",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC); outcome 1 is left out, because its own words are for programs with the nursing assistant course, HLTH 605; the department's page names five programs, and this is not one of them",
+   "printed": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42361",
+   "title": "Instructional Aide",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42646",
+   "title": "Digital Photography",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44332",
+   "title": "Patternmaking for Product Development",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44333",
+   "title": "Product and Textile Surface Treatments: Embroidery",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44334",
+   "title": "Industrial Sewing and Manufacturing",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44335",
+   "title": "Product and Textile Surface Treatments: Digital Printing",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44336",
+   "title": "Sewn Product Construction Essentials",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44337",
+   "title": "Advanced Sewn Product Construction",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44338",
+   "title": "Pattern Fitting Technician",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44339",
+   "title": "Essential Digital Tools for Manufacturing",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44340",
+   "title": "CMS (Content Management Systems)",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45374",
+   "title": "English as a Second Language Beginning Listening and Speaking",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under English as a Second Language, in the department English as a Second Language and Citizenship",
+   "printed": "English as a Second Language and Citizenship",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "ESL students effectively listen to and speak with people of diverse backgrounds to fulfill communication tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "ESL students demonstrate appropriate reading and critical thinking skills to process information related to their roles as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "ESL students demonstrate effective writing skills to fulfill writing tasks as workers, family members, community members, and/or lifelong learners.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45439",
+   "title": "Artificial Intelligence for Business",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Business, Accounting and Entrepreneurship, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45440",
+   "title": "Programming with JavaScript",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45441",
+   "title": "Cloud Solutions AWS-Specialty Machine Learning",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45442",
+   "title": "Introduction to Software Development",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Digital Media & Programming, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45443",
+   "title": "Cloud Solutions AWS-Specialty Security",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45444",
+   "title": "Google for Business",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Business, Accounting and Entrepreneurship, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46209",
+   "title": "School-Age Tutoring",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Child Development, in the department Child Development",
+   "printed": "Child Development",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically assess significant systems that influence the development and well-being of children, families and communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills necessary to provide nurturing and ethical caregiving based on theory, practice and recent research in the field of child development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effectively communicate with children, families and industry professionals across diverse populations and lifestyles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine specialized vocational paths to integrate caregiving strategies that support inclusion and respect to their career and life goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46210",
+   "title": "Textile Product Innovator",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Clothing & Textiles, in the department Hospitality and Consumer Sciences (HCS); outcome 1 is left out, because its own words are for food and nutrition programs",
+   "printed": "Hospitality and Consumer Sciences (HCS)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a fashion production course or program will be able to understand and apply concepts, technologies-related skills, and techniques by completing class projects.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46211",
+   "title": "AWS Cloud Operations Administration",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Information Technology, in the department Business, Computers and Information Technology",
+   "printed": "Business, Computers and Information Technology",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students completing a BIT software course will be able to demonstrate the use of the software tools to effectively communicate with others in person, with paper documents or online.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "BIT students will demonstrate the capability to work in teams of other diverse individuals to apply Information Technology solutions to a problem.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "BIT students will demonstrate the ability to use Information Technology and software tools to support decision processes and critical thinking.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "BIT students will pursue continued Information Technology education to complete short term goals such as website development, and also continue with long term programs that will keep them current in this rapidly changing field.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46212",
+   "title": "SolidWorks Design",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog lists it under Skilled & Technical Trades, in the department Automotive, Skilled & Technical Trades (ASTT)",
+   "printed": "Automotive, Skilled & Technical Trades (ASTT)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students demonstrate effective communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students critically process information, make decisions, and solve problems independently or cooperatively.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students pursue short term and life-long learning goals, mastering necessary skills and using resource management and self advocacy skills to cope with changing situations in their lives.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46213",
+   "title": "Optical Technician",
+   "award": "Noncredit program",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC); outcome 1 is left out, because its own words are for programs with the nursing assistant course, HLTH 605; the department's page names five programs, and this is not one of them",
+   "printed": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46214",
+   "title": "Ophthalmic Assistant",
+   "award": "Noncredit program",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC); outcome 1 is left out, because its own words are for programs with the nursing assistant course, HLTH 605; the department's page names five programs, and this is not one of them",
+   "printed": "Healthcare Careers (HCC)",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_2_rollback.sql through kb/migrations/.apply: its San Diego College of Continuing Education statement empties the 100 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_san_diego_of_continuing_education_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-27T20:13Z",
+  "rows_with_no_outcome": 100,
+  "same_records_as_committed": true,
+  "trial": "the statement's own expression as a SELECT on four rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_san_diego_of_continuing_education_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 100,
+  "with_outcomes": 100,
+  "outcomes": 322
+ },
+ "live_select_result": null
+}
