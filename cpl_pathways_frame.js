@@ -46,7 +46,8 @@
     BAND + " .cplpf-trail, " + BAND + " .cplpf-who { padding:1px 12px; margin-left:-12px; border-radius:999px; background:color-mix(in srgb, var(--band, var(--seal-blue)) 38%, transparent); }",
     BAND + " .cplpf-who > *, " + BAND + " .cplpf-as > * { line-height:24px; }",
     BAND + " .cplpf-word, " + BAND + " .cplpf-word[aria-pressed=true] { color:inherit; font-weight:600; }",
-    BAND + " .cplpf-word[aria-pressed=true] { font-weight:700; }",
+    /* Both sides are white here, so the one that is on carries the bar the List's own Show row puts under its open word. */
+    BAND + " .cplpf-word[aria-pressed=true] { font-weight:700; box-shadow:inset 0 -2px 0 currentColor; }",
     BAND + " :focus-visible { outline:3px solid var(--on-band, var(--white)); outline-offset:2px; border-radius:4px; }",
     BAND + ".is-flat .cplpf-head { padding-bottom:24px; }",
     BAND + ".is-slim .cplpf-bar { padding-bottom:12px; padding-top:12px; }",
@@ -88,10 +89,10 @@
 
     /* The page's own parts. */
     IN + " { container:cplpf / inline-size; color:var(--text-body); font:16px/1.5 " + SANS + "; }",
-    TAB + " .cplpf-word { display:inline-block; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; color:var(--cobalt); text-align:left; text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
+    TAB + " .cplpf-word { display:inline-block; min-width:24px; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; color:var(--cobalt); text-align:left; text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
     TAB + " .cplpf-word:hover, " + TAB + " .cplpf-word:focus-visible { text-decoration:underline; }",
     TAB + " p .cplpf-word { font-weight:600; }",
-    TAB + " .cplpf-word[aria-pressed=true] { color:var(--text-strong); font-weight:700; }",
+    TAB + " .cplpf-word[aria-pressed=true] { color:var(--text-strong); font-weight:700; text-decoration:none; }",
     TAB + " .cplpf-word[hidden], " + TAB + " .cplpf-go[hidden] { display:none; }",
     IN + " :focus-visible, " + TAB + " .cplpf-guide :focus-visible, " + TAB + " .cplpf-guide:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; border-radius:4px; }",
     TAB + " .cplpf-go { display:inline-block; min-height:46px; padding:12px 22px; border:0; border-radius:8px; background:var(--seal-blue); color:var(--on-seal-blue, var(--white)); font:700 1rem/1.35 " + SANS + "; text-align:center; cursor:pointer; }",

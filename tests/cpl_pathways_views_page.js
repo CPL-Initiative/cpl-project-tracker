@@ -34,7 +34,8 @@ const TABLE = ROWS.map((r) => ({ college: COLLEGES[r[0]], control_number: r[1], 
   counts: r.length > 5 ? { here: r[5], adopt: r[6], consider: r[7], courses: r[8] } : null })).sort((a, b) => (a.college + a.control_number < b.college + b.control_number ? -1 : 1));
 const to = (n) => ({ leads_to: [{ control_number: n }] });
 const LADDERS = {
-  "index.json": { colleges: { "Santa Ana College": "santa_ana", "Norco College": "norco", "El Camino College": "el_camino", "Foothill College": "foothill" } },
+  "index.json": { colleges: { "Cerritos College": "cerritos", "Santa Ana College": "santa_ana", "Norco College": "norco", "El Camino College": "el_camino", "Foothill College": "foothill" } },
+  "cerritos.json": { programs: { "42158": { leads_to: [{ control_number: "41001", record: true, title: "Welding", award: "Certificate of Achievement", kind: "same_field", cip: "48.0508" }] } } },
   "santa_ana.json": { programs: { "04207": to("46284"), "04208": to("46284") } },
   "norco.json": { programs: { "50001": to("50009"), "50002": to("50009") } },
   "el_camino.json": { programs: { "43001": {} } },

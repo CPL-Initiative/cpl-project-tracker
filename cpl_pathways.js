@@ -1970,10 +1970,10 @@
       return (e.note ? e.note + ". " : "") + "The college’s planned degree; the state’s program file does not list it yet.";
     return "";
   }
-  // The address of a target inside this tab (every view has an address), or "" when it has none here.
+  // The address of a target inside this tab (every view has an address), on the side on screen, or "" when it has none here.
   function stackHref(e, college) {
     var c = "#cpl-pathways/college/" + encodeURIComponent(college);
-    if (e.record && e.control_number) return c + "/record/" + encodeURIComponent(e.control_number);
+    if (e.record && e.control_number) return c + "/record/" + encodeURIComponent(e.control_number) + (roepView.who === "public" ? "/public" : "");
     if (e.pathway) return c + "/pathway/" + encodeURIComponent(e.pathway);
     return "";
   }
@@ -5192,9 +5192,17 @@
       carries: carries, credentials: credSet, loadCredentials: loadAdopt, creditFailed: function () { return !!adoptState.error; }
     };
   }
-  /* A record opens on the side View as names. */
   function sentence(words) { words = String(words || "").trim(); return words.charAt(0).toUpperCase() + words.slice(1); }
-  function viewerAsSaid() { if (frame()) roepView.who = frame().say.view === "student" ? "public" : "college"; }
+  /* A program opens on the side View as names. An address that starts a visit on a program names its side, and the visit
+     keeps it (sideNamed waits for the frame's file). */
+  var sideNamed = null;
+  function viewerAsSaid() {
+    var F = frame();
+    if (!F) return;
+    if (sideNamed) F.say.view = sideNamed;
+    sideNamed = null;
+    roepView.who = F.say.view === "student" ? "public" : "college";
+  }
   /* The List a press, a search or an address opens: fresh, or, with keep, as the reader left it. */
   function openList(college, to, keep) {
     var words = String(to.words || "").replace(/\s+/g, " ").trim(), L = listMem.L;
@@ -5360,7 +5368,8 @@
     if (!plan.words.guide) openList(pickedCollege, { words: plan.search, f: plan.f, lens: plan.words.credentials ? "creds" : plan.words.colleges ? "colleges" : "" }, true);
     roepView.lay = plan.words.term ? "term" : "req";
     roepView.who = plan.words.public ? "public" : "college";
-    if (!wantPath) viewerAsSaid();
+    if (came && plan.record) sideNamed = plan.words.public ? "student" : "college";
+    if (sideNamed || !wantPath) viewerAsSaid();
     ccrWho = plan.words.curate ? "college" : "student";
     mineOpen = !!plan.words.mine && !!plan.college;   // My College belongs to a college
     return true;
@@ -5635,6 +5644,7 @@
       if (i === -1 || !items[i]) { showList(); return; }
       var it = items[i];
       collegeOf(i);
+      if (shownIdent === "none") viewerAsSaid();
       shownIdent = itemIdent(it, i); shownItem = it;
       header();
       roepOpening++; // a record read still in flight no longer owns the view
@@ -6191,6 +6201,7 @@
       var left = 3;
       function landed() {
         if (--left) return;
+        if (sideNamed) viewerAsSaid();
         if (viewUp()) { render(root, data, null, null, null); rendered = true; }
         next();
       }

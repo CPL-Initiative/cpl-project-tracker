@@ -16,7 +16,8 @@
 //       asks for less motion, and a page that stands without them;
 //   (i) Back, the side menu's press and another tab: nobody starts over;
 //   (j) late or missing files: the page stands on its own files, and without them the tab opens on its List;
-//   (k) the link rule, the shared header, tokens in place of raw hex, plain words, American headings.
+//   (k) the link rule, the shared header, tokens in place of raw hex, plain words, American headings;
+//   (l) a program that opens on the other side: the visit's side holds from a List, an address and a stackable program.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_front.test.js`).
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -25,6 +26,7 @@ function check(name, ok, why) { results.push([name, !!ok, why]); }
 const txt = V.txt, FILES = ["cpl_pathways_frame.js", "cpl_pathways_front.js", "cpl_pathways_guide.js"];
 const COUNTS = "programs where credit already counts", ALL = "programs in all", ADOPT = "programs with a course that another college already credits";
 const above0 = (k) => V.ROWS.filter((r) => r[k] > 0).length;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 (async () => {
   // ── (a) the figures ──
@@ -206,6 +208,34 @@ const above0 = (k) => V.ROWS.filter((r) => r[k] > 0).length;
   p = await V.open({ loader: "none" });
   while (p.queue.length) await p.next();
   check("⭐ (j) where the two views' files never load, the tab opens on its List, as it did", txt(p.root.querySelector(".cplpw-h")) === "Every college, every program" && p.rows().length === 12 && p.at() === "#cpl-pathways" && !p.errors.length, [txt(p.root).slice(0, 200), p.errors]);
+  p.w.close();
+
+  // ── (l) the side a program opens on ──
+  const ON = (q) => [q.at(), txt(q.root.querySelector(".cplpw-rcontrols [data-value=public][aria-pressed=true], .cplpw-rcontrols [data-value=college][aria-pressed=true]"))];
+  const arriveLate = async (hash) => { const q = await V.open({ hash, loader: "late" }); while (q.queue.length) await q.next(); return q; };
+  p = await arriveLate("#cpl-pathways/programs");
+  await p.press("Apprenticeship: Field Ironworkers");
+  check("⭐ (l) a visit that starts on a List opens a program on the student's side, though the views' files landed after it", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158/public", "Student or public"]), ON(p));
+  const step = () => [...p.root.querySelectorAll(".cplpw-rstack a")].find((a) => txt(a) === "Welding");
+  check("⭐ (l) a stackable program's link keeps the student's side", step() && step().getAttribute("href") === "#cpl-pathways/college/Cerritos%20College/record/41001/public", step() && step().getAttribute("href"));
+  await p.press("College");
+  check("⭐ (l) and the college's side, once that is the one on screen", ON(p)[0] === "#cpl-pathways/college/Cerritos%20College/record/42158" && step().getAttribute("href") === "#cpl-pathways/college/Cerritos%20College/record/41001", [ON(p), step() && step().getAttribute("href")]);
+  await p.press("CPL Pathways");
+  check("(l) one choice for the visit: the front page is viewed as that side too", p.find("College").getAttribute("aria-pressed") === "true" && p.find("Student").getAttribute("aria-pressed") === "false");
+  p.w.close();
+  p = await arriveLate("#cpl-pathways/college/Cerritos%20College/record/42158");
+  check("⭐ (l) a link to a program's college side opens there", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158", "College"]), ON(p));
+  await p.press(/^Ask Sierra ?to guide me$/);
+  check("(l) and Sierra speaks to a college", /^Sierra\. (Look for the word Adopt|The CPL mark shows each course that already earns credit here)/.test(txt(p.root.querySelector(".cplpf-guide"))), txt(p.root.querySelector(".cplpf-guide")));
+  await p.press("CPL Pathways");
+  check("(l) and the visit stays on that side", p.find("College").getAttribute("aria-pressed") === "true");
+  await p.choose(p.root.querySelector(".cplpf-front select"), "Cerritos College");
+  await p.press("Open my college"); await p.press("Apprenticeship: Field Ironworkers");
+  check("⭐ (l) so the next program opens on it", ON(p)[1] === "College", ON(p));
+  p.w.close();
+  p = await arriveLate("#cpl-pathways/college/Cerritos%20College/record/42158/public");
+  check("⭐ (l) a link to the student's side opens there", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158/public", "Student or public"]), ON(p));
+  check("(l) none of them threw", !p.errors.length, p.errors);
   p.w.close();
 
   // ── (k) the look ──
