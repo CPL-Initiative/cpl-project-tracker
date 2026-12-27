@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-27T15:03:56Z",
- "head": "8413cb8139fc0f457eef57f9a1943ad879d810de",
+ "generated_at": "2026-12-27T15:19:35Z",
+ "head": "948ad592195db344e205f5db8ccb562f1cf79909",
  "items": [
   {
    "id": "confirm",
@@ -474,7 +474,7 @@
      "k": "load",
      "status": "cobi",
      "reason": "A read is on file; queued on COBI to load",
-     "n": 7,
+     "n": 8,
      "names": [
       "Barstow Community College",
       "Imperial Valley College",
@@ -482,7 +482,8 @@
       "Mendocino College",
       "Palo Verde College",
       "Ventura College",
-      "Woodland Community College"
+      "Woodland Community College",
+      "Yuba College"
      ],
      "to": "#commons/bar/outlines"
     },
@@ -490,11 +491,10 @@
      "k": "elumen",
      "status": "ruled",
      "reason": "Covered by your eLumen delegate ruling; COBI reads as your delegate",
-     "n": 3,
+     "n": 2,
      "names": [
       "Calbright College",
-      "Compton College",
-      "Yuba College"
+      "Compton College"
      ],
      "to": "#commons/bar/outlines"
     },

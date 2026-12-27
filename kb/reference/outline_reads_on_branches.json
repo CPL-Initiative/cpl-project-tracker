@@ -64,6 +64,15 @@
    "trial": false,
    "branch": "claude/slo-vcccd-s880",
    "slugs": "ventura"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json",
+   "at": "2026-12-27T15:05:34Z",
+   "wanted": 805,
+   "slice": 801,
+   "trial": false,
+   "branch": "claude/slo-elumen-yuba-s880",
+   "slugs": "yuba"
   }
  ],
  "skipped": []
