@@ -467,10 +467,14 @@
   }
 
   // ── The full story, from the student's name (UI spec v8, item 12) ──────────────────────────────────────────────
-  // On every Hero header the name is an underlined button; it opens a clean popup with the photo, the name, the units
-  // before the program or pathway, the full quote and the college logo. Escape, a click outside or Close dismisses it
-  // and focus returns to the name; the hero's rotation pauses while it is open. Its rules are its own (injected once),
-  // in the hero's tokens with light fallbacks, so every page draws the same popup.
+  // On every Hero header the name is a button; it opens a clean popup with the photo, the name, the units before the
+  // program or pathway, the full quote and the college logo. Escape, a click outside or Close dismisses it and focus
+  // returns to the name; the hero's rotation pauses while it is open. Its rules are its own (injected once), in the
+  // hero's tokens with light fallbacks, so every page draws the same popup. The popup's words are link blue with no line
+  // at rest (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable");
+  // the line returns under the pointer and at keyboard focus. The name takes the ink of the heading it stands in: on the
+  // public pages' blue header it rests with no line too (public_band.css), and on a light ground, where nothing else
+  // would say that it can be pressed, it keeps one.
   var MODAL_CSS = ".shm-back{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,25,51,.55);}" +
     ".shm{position:relative;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:0;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:12px;" +
       "background:var(--surface,#fff);color:var(--ink,#17243B);box-shadow:0 18px 48px rgba(0,0,0,.28);font-family:var(--sans,Inter,ui-sans-serif,system-ui,sans-serif);}" +
@@ -488,11 +492,12 @@
     ".shm-units b{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.2rem,1.6rem + 1.6vw,3rem);line-height:1;color:var(--title,#072C66);}" +
     ".shm-story{margin:0;padding-top:12px;border-top:1px solid var(--line,#D6DCE5);font-size:1rem;line-height:1.55;}" +
     ".shm-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px;}" +
-    ".shm-more{color:var(--link,#0D5BC6);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center;}" +
+    ".shm-more{color:var(--link,#0D5BC6);text-decoration:none;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center;}" +
     ".shm-more:focus-visible{outline:3px solid var(--accent,#1671D9);outline-offset:2px;}" +
     ".shm-text .sh-logo{display:block;max-height:52px;max-width:14rem;width:auto;height:auto;object-fit:contain;padding:4px;border-radius:4px;background:#fff;}" +
     ".shm-close{position:absolute;top:10px;right:12px;z-index:2;font:inherit;font-size:.95rem;min-height:28px;padding:2px 10px;border:0;border-radius:999px;background:var(--surface,#fff);" +
-      "color:var(--link,#0D5BC6);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}" +
+      "color:var(--link,#0D5BC6);text-decoration:none;text-underline-offset:3px;cursor:pointer;}" +
+    ":is(.shm-more,.shm-close):is(:hover,:focus-visible){text-decoration:underline;}" +
     ".shm-close:focus-visible,.sh-name:focus-visible{outline:3px solid var(--accent,#1671D9);outline-offset:2px;}" +
     ".sh-name{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em;}" +
     "@media (max-width:620px){.shm{grid-template-columns:minmax(0,1fr);}.shm-photo{min-height:220px;border-radius:12px 12px 0 0;}}" +
@@ -554,7 +559,7 @@
     closeBtn.focus();
     return { close: close, el: back };
   }
-  // The name as the underlined button that opens the story (item 12). el is the name's element; returns the button.
+  // The name as the button that opens the story (item 12). el is the name's element; returns the button.
   function nameButton(el, p, o) {
     el = typeof el === "string" ? document.querySelector(el) : el;
     if (!el) return null;
