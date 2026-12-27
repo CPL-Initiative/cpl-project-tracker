@@ -18,10 +18,10 @@ pieces of our college collections next. Maybe there are untried options to get t
 data needed as well as new procedures to write all the synthetic disrupters still needed."* (By voice: *synthetic
 disrupters* are the synthesized descriptions.)
 
-**State (S880, December 27, 7:50 AM PT): begun, and nothing is loaded yet.** Step 1 is read or being read at every
-college but San Diego Continuing Education. College of the Canyons came out of Step 2 and is read. Step 4's test of
-20 courses is run. Step 3 has not started. The *Dec 27* columns below say what happened; the live state and each load's
-command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
+**State (S880, December 27, 11:40 AM PT): six colleges are loaded, 3,181 courses.** Five more are read and load one at a
+time: Yuba, College of the Canyons (out of Step 2) and the Ventura district's three. San Diego Continuing Education's
+outlines print no course outcomes. Step 3's search for program outcomes has begun. Step 4's test of 20 courses is run,
+and Sam ruled on it. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
 outlines and [`commons`](../reference/lanes/commons.md) for the descriptions.
 
 The figures were read live on 2026-12-27 between 01:23Z and 01:30Z, for COCI's active programs and their courses. Count
@@ -46,11 +46,11 @@ data type, with what blocked it). Start there, never from the hunt list alone. R
 
 | College | Courses with no outcomes | Lead on file | First move | Dec 27 |
 |---|---|---|---|---|
-| Ventura, Moorpark, Oxnard | 867, 845, 510 | The district's public *Course Outlines of Record* search, `https://catalog.vcccd.edu/course-search/`, with a details API | Work out the request from the page, one request at a time, for ACCT V01A, V01B and V02. Its robots.txt closes `/js/`, `/search/` and `/pdf/` | **Ventura read whole:** 870 outlines, 867 with outcomes. Moorpark and Oxnard are being read. One reader serves all three |
-| Mendocino, Yuba, Barstow, Woodland | 537, 443, 302, 242 | *eLumen possible view* (Sam's list of November 29); no address confirmed | Find each address, then read it as the public or with the guest sign-in | **All four read** through eLumen's guest view (tenants `mendocino`, `yc`, `barstow`, `wcc`): 992, 801, 462 and 321 outlines |
-| Imperial Valley, Madera, San Diego Continuing Education | 560, 471, 267 | Public curriQunet outlines whose one sampled page printed no outcomes. Chaffey's same verdict came from a bad sample. San Diego's rows disagree: the census says outcomes print, the path registry says none | Open three outlines at each. Imperial's Simple Syllabus library has 34 syllabi, about 19 of its courses | **Imperial Valley (537) and Madera (459) read whole:** their outlines print everything, under headings our reader did not know. San Diego Continuing Education **not started** |
+| Ventura, Moorpark, Oxnard | 867, 845, 510 | The district's public *Course Outlines of Record* search, `https://catalog.vcccd.edu/course-search/`, with a details API | Work out the request from the page, one request at a time, for ACCT V01A, V01B and V02. Its robots.txt closes `/js/`, `/search/` and `/pdf/` | **All three read whole** by one reader: 870, 853 and 640 outlines, 2,349 of the 2,363 with outcomes (#5603). Their loads are next |
+| Mendocino, Yuba, Barstow, Woodland | 537, 443, 302, 242 | *eLumen possible view* (Sam's list of November 29); no address confirmed | Find each address, then read it as the public or with the guest sign-in | **All four read** through eLumen's guest view (tenants `mendocino`, `yc`, `barstow`, `wcc`). **Live:** Mendocino 991, Barstow 460, Woodland 320 (#5601). Yuba's 801 are loading (#5608) |
+| Imperial Valley, Madera, San Diego Continuing Education | 560, 471, 267 | Public curriQunet outlines whose one sampled page printed no outcomes. Chaffey's same verdict came from a bad sample. San Diego's rows disagree: the census says outcomes print, the path registry says none | Open three outlines at each. Imperial's Simple Syllabus library has 34 syllabi, about 19 of its courses | **Live:** Imperial Valley 537 and Madera 459 (#5602): their outlines print everything, under headings our reader did not know. **San Diego Continuing Education, answered from our own files:** its 199 outlines print no course outcome. Its program outcomes stand by department at `https://slo.sdcce.edu/` |
 | Compton, Calbright | 491, 30 | eLumen trial shells, never read; the address is not in the registry | The guest sign-in, the one sign-in ruled for a session (Sam, 2026-11-29; [`blocked_sources`](../reference/blocked_sources.md)) | **Nothing to read:** the guest sign-in works and lists no course at either. Recheck Dec 29 |
-| Palo Verde | 342 | `https://www.paloverde.edu/accreditation/slo.html` lists 501 outcomes for 174 courses under older codes; archived 2025-26 course pages exist | Match the older codes, and mark the rows with their year | **Read** through eLumen (tenant `pvc`, 414 outlines), so the older codes are not needed |
+| Palo Verde | 342 | `https://www.paloverde.edu/accreditation/slo.html` lists 501 outcomes for 174 courses under older codes; archived 2025-26 course pages exist | Match the older codes, and mark the rows with their year | **Live** (#5601): 414 outlines read through eLumen (tenant `pvc`), so the older codes are not needed |
 
 ## Step 2. Colleges that need a person or a partner (10,150 courses at 13 colleges)
 
@@ -59,7 +59,7 @@ data type, with what blocked it). Start there, never from the hunt list alone. R
 | Fullerton, Cypress, North Orange Continuing Education | 1,409, 1,070, 309 | Sam is working on this district himself. Ask him where it stands |
 | Santa Monica | 1,343 | No automated reads (Sam); its robots.txt closes the host |
 | Pasadena, MiraCosta | 1,318, 528 | Behind a sign-in; Pasadena's access is asked for. Their older public searches did not answer on Dec 27 (30-second timeouts) |
-| Canyons, Taft | 1,188, 356 | Sam emailed both about December 11; recheck December 29. **Canyons has a public eLumen page** (tenant `canyons`, found Dec 27 on CSU San Bernardino's [list of outline sites](https://www.csusb.edu/ciac/external-resources/course-outlines)); 1,960 outlines read, 1,956 with outcomes, on `claude/slo-elumen-yuba-s880` |
+| Canyons, Taft | 1,188, 356 | Sam emailed both about December 11; recheck December 29. **Canyons has a public eLumen page** (tenant `canyons`, found Dec 27 on CSU San Bernardino's [list of outline sites](https://www.csusb.edu/ciac/external-resources/course-outlines)); 1,960 outlines read, 1,956 with outcomes (#5608); its load follows Yuba's |
 | Citrus | 1,007 | Waits for a CourseLeaf API (Sam, 2026-12-08) |
 | Ohlone, Copper Mountain | 739, 192 | The outline host refuses |
 | Cañada, Skyline | 425, 266 | The district's outline host is closed by robots.txt; Skyline shows three outlines |
@@ -86,8 +86,10 @@ stay in the outline queue (`python3 scripts/next_slo_colleges.py --all`); 36 col
 1. List the 1,832 programs by the reason on file and open three real ones per reason. `collect_hunts.json` holds 25
    rows held for a person, 18 pages not found, 7 wrong sections and 6 tool gaps.
 2. Start with San Francisco (92) and Skyline (50).
-3. For the 3,133 records with no outcomes, open two program pages at each of the seven colleges named in the table. Either
-   the catalog prints none, or the reader misses the heading. A reader fix frees a whole college.
+3. For the 3,133 records with no outcomes, open two program pages at each college. Either the catalog prints none, or
+   the reader misses the heading. A reader fix frees a whole college. **Begun December 27** at the 26 colleges that lack
+   40 or more (2,907 records; `claude/program-outcomes-s880`): nine colleges' pages print the outcomes for 825 of them,
+   outside the text the reader was given.
 4. Two records are ready once a listed host is settled: Monterey Peninsula's two chemistry programs (the lane's
    *Monterey Peninsula's catalog, corrected*).
 
@@ -113,12 +115,16 @@ written from the title, and the procedure keeps that promise.
 alone and compare it with the descriptor. Measure the cost on those 20; a cost above a standing limit is Sam's call.
 
 **The test is run (S880, `kb/_synth_descriptions.py` on `claude/synth-descriptions-s880`).** A writer that saw 226 college
-texts for 20 courses, and none of the official ones, used about 11,000 tokens a course. Of its 2,061 citations, 1,926
-stand by their words, and a second reader on another model upheld 130 of the other 134. **Left to do:** take out each
-topic that fewer than half the colleges name, then one page for Sam with the draft, the official text and today's text
-side by side. Two rulings govern the text and were missing here: it says what most colleges teach, always labeled as
-written (`sam-reverses-chosen-not-written-description-ruling-2026-09-10`), and outcomes complete it where no description
-is reliable (`sam-cor-description-from-slos-2026-11-13`).
+texts for 20 courses, and none of the official ones. Of its 2,061 citations, 1,926 stand by their words, and a second
+reader on another model upheld 130 of the 134 it read. Seven of the 20 are weaker than the official text. Counting every
+token, a course costs about 220,000, three quarters of them text read again from the cache
+(`kb/synth_descriptions/cost.json`). Sam saw all 20 beside the official text and ruled (8:51 AM PT, December 27): *"on the
+course descriptions, any time there is a CID or CCN, we just go with the official text. We only need to draft
+descriptions for MIDs and standalones."* #5605 puts the official text on all 539 of those courses. **Left to do:** the
+writer skips a course that has one, then a cheaper way, because the 2,511 common courses with five or more college texts
+pass the standing cost limit, which is Sam's to lift. Two rulings govern a draft: it says what most colleges teach,
+always labeled as written (`sam-reverses-chosen-not-written-description-ruling-2026-09-10`), and outcomes complete it
+where no description is reliable (`sam-cor-description-from-slos-2026-11-13`).
 
 **Beside it:** Sam also wants the unique outcomes consolidated to *"their most basic forms."* The live lists hold
 274,352 SLO statements in 223,665 wordings and 62,470 PLO statements in 43,242. That needs its own plan on
@@ -126,15 +132,16 @@ is reliable (`sam-cor-description-from-slos-2026-11-13`).
 
 ## The order, and what is next
 
-**Done on December 27 (S880):** the Ventura district's samples and Ventura's full read (2); Imperial Valley and Madera
-(3, two of its three); Palo Verde (4, by another road); the eLumen six (5); the test of 20 descriptions (6).
+**Done on December 27 (S880):** the Ventura district read whole; Mendocino, Barstow, Woodland, Palo Verde, Imperial
+Valley and Madera live; Yuba and College of the Canyons read; San Diego Continuing Education answered; the test of 20
+descriptions, with Sam's ruling on it.
 
 **Next, in order:**
 
-1. Load what is read, one college at a time, each with its receipt: the four eLumen colleges, then Imperial Valley and
-   Madera, then the Ventura district, Yuba and College of the Canyons.
-2. Three outlines at San Diego Continuing Education, whose rows disagree.
+1. The five loads, one college at a time, each with its receipt: Yuba, College of the Canyons, Ventura, Moorpark, Oxnard.
+2. Program outcomes (Step 3, item 3): the first three colleges up to the load, a second reader, then the load; San Diego
+   Continuing Education's by department.
 3. Count again.
 4. The missing catalog records by reason (Step 3).
-5. The page of descriptions for Sam, then the first batch.
+5. The writer of descriptions skips the 539, then a cheaper way, with its cost to Sam.
 6. One card for Sam on the state copies, with the North Orange question.

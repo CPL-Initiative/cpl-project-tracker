@@ -162,9 +162,10 @@ is First Light formatted."* Checkpoint step 9 runs this loop on the one view
   both HTMLs (Rule 4), never a hand-picked color. A fallback hex is safe only behind a
   token the theme defines: check each `var(--x,` the view writes against `index.html`
   (S370: My College's undefined `--link` painted #0B5CAD on the dark ground, 2.47:1).
-  **Controls are underlined
-  words** (Sam, 2026-10-09): convert the view's boxed and filled buttons to the
-  word form in `reference-ui-design-system`, "Controls", and re-measure targets.
+  **Controls are blue
+  words with no underline at rest** (Sam, 2026-12-27): convert the view's boxed and
+  filled buttons and its underlined words to the word form in
+  `reference-ui-design-system`, "Controls", and re-measure targets.
 
 Measure at 390 px as well as desktop. A view that opens on a question or a gate
 measures only that first screen: give it a seeded target that reaches the page a reader

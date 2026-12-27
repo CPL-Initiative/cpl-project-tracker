@@ -73,9 +73,10 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | LACCD's class schedule search (PeopleSoft guest), each subject code beside its printed title at the nine LACCD colleges | Found (Sam, 2026-11-26) | Subjects (local subject titles), Courses | Read each college's subject list from the guest search on the runners; file the titles through `kb/_file_found_subject_titles.py` with the page as the finding |
 | MAP College Contacts report: IT Contact, Lead Manager, Primary Contact Phone, the VRC official from the MAP cohort application (each with its email) | Found (Sam's screenshot, 2026-11-24); the sync reads the report's other 22 fields | Student-contact routing, the CSM Workspace | Add the fields to `CONTACTS_FIELD_MAP` in `map/sync_map_users.py` after a value-signature probe confirms each exact API name (MAP rejects the whole report on an unknown column), with columns on `map_college_contacts`; the Noncredit CPL Lead field follows when ITPI adds it (Sam is asking Pedro) |
 | The MAP website's CPL Success Stories page | Connected, by hand (S822) | My CPL Stories | Kristen loads new stories in the manager first, so the page becomes a check, not a source |
-| The Ventura district's public course search | Connected at Ventura; Moorpark and Oxnard being read (S880) | Courses (outcomes, objectives) | The reader's pull request, then three loads |
+| The Ventura district's public course search | Connected, its three colleges read whole (S880, #5603) | Courses (outcomes, objectives) | Three loads: Ventura, Moorpark, Oxnard |
 | CSU San Bernardino's list of course outline sites | Connected, read once (S880) | Courses | Look a college up here before asking it where its outlines are |
 | Colleges' own CPL standing for each course | Found (S880) | Courses, CPL Pathways | Read Madera's report 511 whole, then show Sam what it would add |
+| San Diego College of Continuing Education's outcomes page | Read once (S880) | Programs (outcomes) | Match each department's outcomes to its programs, flagged as the department's |
 
 ### CPL-AI, the Foundation and ASCCC's certification recommendations
 Faculty-reviewed credit recommendations for 115 industry certifications, each paired with courses colleges could
@@ -363,8 +364,8 @@ Found by COBIx (#4449, 2026-12-09); read by Sky 880 on 2026-12-27. Holder: the V
 at https://catalog.vcccd.edu/course-search/. What it holds: every active outline at Ventura, Moorpark and Oxnard, with its
 description, outcomes, objectives, control number and start term. Its robots.txt allows the search and closes `/js/`,
 `/search/` and `/pdf/`. Plug-in: outcomes and objectives for about 2,200 courses that had none, flag
-`source_vcccd_course_search`, confidence 85. Connection: none needed; `kb/_vcccd_course_search_read.py`
-(`claude/slo-vcccd-s880`) asks for one course every four seconds. Lane:
+`source_vcccd_course_search`, confidence 85. Connection: none needed; `kb/_vcccd_course_search_read.py` (#5603) asks for
+one course every few seconds and has read all 2,363. Lane:
 [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
 
 ### CSU San Bernardino's list of course outline sites
@@ -383,3 +384,12 @@ No, on each outline and in its report 511; San Jose City has report 276 (845 row
 517 (944 rows). Plug-in: a college's own word beside each course in CPL Pathways and the Courses list. Connection: none
 needed to read. Nothing is loaded or shown; whether to show it is Sam's call. Lane:
 [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### San Diego College of Continuing Education's outcomes page
+Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at
+https://slo.sdcce.edu/, one public page. What it holds: *Program Student Learning Outcomes* for about ten departments, four
+or so each (Automotive, Skilled and Technical Trades; Business, Computers and Information Technology; Child Development).
+They belong to a department and not to one program. Plug-in: outcomes for its 100 program records that hold none, flag
+`outcomes_set_by_the_department`, confidence 50. Connection: one page read through `kb/_college_page_read.py`
+(run 52151792359; the plan is on `claude/sdcce-outcomes-read-s880`). Its course outcomes sit in an assessment system that
+looks to need a sign-in, so nobody tried it. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
