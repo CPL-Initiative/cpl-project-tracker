@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1802,
-    "bytes": 21934913,
+    "bytes": 21938153,
     "over_budget": 9,
     "handoff_max": 880,
     "always_loaded_files": 1,
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 536938,
+        "bytes": 537379,
         "over": 3
       },
       "handoff": {
         "files": 829,
-        "bytes": 7123398,
+        "bytes": 7126197,
         "over": 1
       }
     },
@@ -59,13 +59,12 @@
       "oversized_doc": 9,
       "citation_drift": 1,
       "house_voice": 1,
-      "american_spelling": 1,
       "vault_heavy_path": 120
     },
     "vault": {
-      "files": 35715,
-      "bytes": 1789688913,
-      "heavy_bytes": 1197128028,
+      "files": 35718,
+      "bytes": 1790165006,
+      "heavy_bytes": 1197285419,
       "heavy_share": 0.669,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -155,7 +154,7 @@
         "cpl-project-tracker/kb/status/statewide_subject_codes.json",
         "cpl-project-tracker/library/adopt/adopt_data.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_mccd/read_50444419293_p1of1.json",
-        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-26.json.gz",
+        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-12-27.json.gz",
         "cpl-project-tracker/coci_lookup_desc_D.js",
         "cpl-project-tracker/prototype/noncredit_video/narration.mp3",
         "cpl-project-tracker/kb/course_outcomes/elumen_westvalley/read_46312672023_p1of1.json",
@@ -246,13 +245,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20909,
+        "bytes": 21350,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 909,
-        "ratio": 1.05
+        "over_by": 1350,
+        "ratio": 1.07
       },
-      "message": "20,909 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "21,350 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -333,21 +332,6 @@
       "path": "docs/session_777_handoff.md"
     },
     {
-      "rule": "american_spelling",
-      "fixable": false,
-      "detail": {
-        "total": 1,
-        "forms": {
-          "cancelled": {
-            "n": 1,
-            "prefer": "canceled"
-          }
-        }
-      },
-      "message": "1 British form — cancelled→canceled",
-      "path": "docs/session_880_handoff.md"
-    },
-    {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "kb/program_requirements_college",
@@ -402,10 +386,10 @@
       "fixable": false,
       "path": "kb/course_outline_index",
       "detail": {
-        "bytes": 20143047,
+        "bytes": 20298168,
         "kind": "dir"
       },
-      "message": "directory totals 20,143,047 B inside the vault"
+      "message": "directory totals 20,298,168 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1220,12 +1204,12 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "kb/status/mid_outcomes_compare_2026-12-26.json.gz",
+      "path": "kb/status/mid_outcomes_compare_2026-12-27.json.gz",
       "detail": {
-        "bytes": 2593071,
+        "bytes": 2595341,
         "kind": "file"
       },
-      "message": "2,593,071 B single file inside the vault"
+      "message": "2,595,341 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
