@@ -91,3 +91,20 @@ Friction issues: [#5484](https://github.com/CPL-Initiative/cpl-project-tracker/i
 - **Let go:** this firing held no pull request subscription, check-in or artifact watch.
 
 Mode: single (3 programs ready, 76 outline pages due, 0 open requests). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: model cost not measured + $0 paid reads; 06:12-06:19 UTC. Collected: 0/0 rows; outline rows 0 (the read is in flight). Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+
+**The 08:12Z firing.** No session was live (the newest open pull request last moved at 07:06Z), so it ran as S880n. Lock `S880n 2026-12-27T08:12Z`, taken and released. The dashboard run for the day already stood (52067425845).
+
+- **Mode: one session, no workers.** Ready to read: 3 programs (floor 25; 30 wait on a reader change), so no paid read and no capture; the outline queue had one read to load.
+- **#5573 (the credential watch and this section) had failed its lint on one British spelling in the section above;** the word is mended and the pull request merged on a passing test.
+- **Crafton Hills College's new-only reread is live** ([#5571](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5571), merged). Read 52067593461 asked for 76 outlines and all answered HTTP 200; 66 print SLOs (326 outcomes). The standing test passed 30 of 30 before the load. Load 52080307239 inserted 133 rows (66 SLO, 67 objective), kept 1,123 and skipped 19, each named on the receipt `kb/receipts/course_outcomes_craftonhills_52080307239.json`, whose rollback line is the undo. Live at about 08:30Z: 66 SLO and 67 objective rows under that read. Memory: `m-crafton-hills-new-only-reread-loaded-s880n`.
+- **Clovis Community College's fresh index adds none:** run 52067596634 holds an outline for 428 of its record courses, as before. Its two files merged inside #5571, and #5572 is closed with a pointer, because its head was the runner's commit and no test ran on it.
+- **A run started by mistake and canceled.** Carrying Clovis's trigger file onto the Crafton Hills branch started a second Clovis index run (52081234796). It was canceled while still queued, read no page and committed nothing. Next time an index's files move to another branch, leave `kb/course_outline_index/.run` behind until the merge.
+- **Steps 6 to 10** were read or run by the 06:12Z firing two hours earlier and were not run again.
+- **No vault note:** a night firing writes none (the vault's rule of 2026-12-19); this section is the record.
+- **Let go:** this firing held no pull request subscription, check-in or artifact watch.
+
+| Hunt row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-crafton-hills-ten-outlines-no-slo-parsed-s880n` | Ten of the 76 outlines (BIOL 130, FIRET 049, OCEAN 100 and seven more) answered 200 with objectives and no SLO parsed; the pages' text is not filed and the session cannot reach the host | The CPL queue (nightly) | 2026-12-28 |
+
+Mode: single (3 programs ready, 76 outline pages loaded, 0 open requests). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: model cost not measured + $0 paid reads; 08:12-08:45 UTC. Collected: 133/0 rows; outline rows 133. Substantive PRs merged: 2 (#5571, #5573). Waiting on COBIx: none. Hunt rows added: 1.
