@@ -1,0 +1,542 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 4. The 69 records that hold no outcomes, each read from its own entry in the catalog's data, which prints them (kb/program_outcomes_leads.json). Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Santa Ana College",
+ "questions": {
+  "outcomes": "The program's learning outcomes, under their heading, with the program's title and award."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35919",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36141/35877",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36138/35882",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36025",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/36342",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36007",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35955",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36143/35869",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36052",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36055",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36026",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35953",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35954",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36152/36210",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36263",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36264",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36265",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36267",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36268",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36145/35866",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36266",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36138/35883",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36051",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36126/35940",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36151/36211",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36150/35853",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36222",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36149/35855",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/36952",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36140/35881",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/archive/19/iq/28133/29901/29644",
+   "cq_outcomes": true,
+   "cq_catalog": 19
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36031",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35920",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36128/35577",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36081",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36130/35927",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36113/36002",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36127/35923",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36129/35912",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36175/36270",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36043",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/archive/19/iq/28133/29912/29617",
+   "cq_outcomes": true,
+   "cq_catalog": 19
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36086",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36040",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/35541/36502",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36039",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36119/35977",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36408",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36094",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36093",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35987",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36095",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35875",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36132/35913",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35873",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36050",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36106/36282",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36042",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36101/36088",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36110/36011",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/35574",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36144/35543",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/35975",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36137/36346",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36485",
+   "cq_outcomes": true,
+   "cq_catalog": 28
+  }
+ ]
+}
