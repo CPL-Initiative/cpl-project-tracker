@@ -28,7 +28,7 @@ d = B.build()
 pick = B.read(ROOT, 'kb/reference/deck_bridge_example.json')
 mem = B.js(ROOT, 'unified_courses_members.js')
 rows = mem['members'][pick['id']]
-names = {mem['colleges'][x['c']] for x in rows}
+names = {mem['colleges'][x['c']].strip() for x in rows}
 ad = B.read(ROOT, 'kb/exhibits_adoption.json')
 dots = d['map']['dots']
 
@@ -38,7 +38,7 @@ check('(2) a course code reads the same with and without its leading zeros', B.c
 given = {ad['colleges'][int(i)]: [B.code(c) for c, _ in v[1]] for i, v in ad['credentials'][pick['credential']]['a'].items() if v}
 mine = {}
 for x in rows:
-    mine.setdefault(mem['colleges'][x['c']], set()).add(B.code(x['n']))
+    mine.setdefault(mem['colleges'][x['c']].strip(), set()).add(B.code(x['n']))
 want = {c for c, L in given.items() if mine.get(c, set()) & set(L)}
 check('(3) the colleges of today award the credential on a course under this ID, and only they are lit', d['today'] == len(want) == sum(1 for p in dots if p[2] == 0) > 0, [d['today'], len(want)])
 check('(3) a college that awards it on another course alone is not counted', len(given) > len(want), [len(given), len(want)])
@@ -50,7 +50,15 @@ check('(5) no dot covers another, and none stands outside the state', near > 6.6
 check('(5) the map is drawn the same way at every run', B.build()['map'] == d['map'])
 check('(6) the outcomes collected, the skill areas and the programs are counted', 0 < d['outcomes'] <= d['courses'] and len(d['skills']) == 5 and d['programs'] > d['program_colleges'] > 0, [d['outcomes'], d['skills'], d['programs']])
 check('(6) the program count carries the day its file was saved', re.match(r'20\d\d-\d\d-\d\dT', d['programs_as_of'] or ''), d['programs_as_of'])
-check('(7) the statewide description names the credential, and the first scores are marked illustrative as their file says', d['names_credential'] is True and d['illustrative'] is True, [d['names_credential'], d['illustrative']])
+cids = B.read(ROOT, 'kb/reference/cid_descriptors.json')['descriptors']
+check('(7) the example has an M-ID because no C-ID is its own and none names the credential (Sam, 2026-12-27: "Because it would need an MID.")',
+      d['id_kind'] == 'M-ID' and d['no_cid'] is True and not [c for c in cids if c['descriptor'] == pick['id'] or pick['credential'] in (c.get('description') or '')], d['no_cid'])
+over = B.build(pick=dict(pick, credential='CompTIA Cloud+'))
+check('(7) a certification that a C-ID names is never said to have none', over['no_cid'] is False, over['no_cid'])
+net = B.build(pick=dict(pick, id='ITIS 150', id_kind='C-ID', credential='CompTIA Network+'))
+check('(7) a C-ID example says its own: the statewide description names the credential, and two names of one college count once',
+      net['names_credential'] is True and net['no_cid'] is False and net['colleges'] < len({mem['colleges'][x['c']].strip() for x in mem['members']['ITIS 150']}), [net['names_credential'], net['colleges']])
+check('(7) the title is the live list\'s own, and the first scores are marked illustrative as their file says', bool(d['title']) and d['illustrative'] is True, [d['title'], d['illustrative']])
 check('(8) the picks hold no count', not re.search(r'"(courses|colleges|today|programs|outcomes)"\s*:', open(os.path.join(ROOT, 'kb/reference/deck_bridge_example.json'), encoding='utf-8').read()))
 
 # a source that cannot be read leaves its figure out; the slide still stands
@@ -69,7 +77,7 @@ less = B.build(pick=dict(pick))
 sys.stderr = sys.__stderr__
 B.read = real
 check('(9) a figure whose source is missing is None, never zero, and no college is lit by guess',
-      less['today'] is None and less['skills'] is None and less['illustrative'] is None and less['names_credential'] is False and all(p[2] for p in less['map']['dots']) and less['courses'] == d['courses'], [less['today'], less['skills']])
+      less['today'] is None and less['skills'] is None and less['illustrative'] is None and less['names_credential'] is False and less['no_cid'] is False and all(p[2] for p in less['map']['dots']) and less['courses'] == d['courses'], [less['today'], less['skills']])
 with tempfile.TemporaryDirectory() as t:
     os.makedirs(os.path.join(t, 'kb/reference'))
     with gzip.GzipFile(os.path.join(t, 'kb/reference/coci_program_course_file.csv.gz'), 'wb', mtime=1784223583) as f:
