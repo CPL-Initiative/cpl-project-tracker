@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-27T06:45:10Z",
+ "written_at": "2026-12-27T08:42:42Z",
  "rows": [
   {
    "key": "requirements",
@@ -2295,9 +2295,9 @@
    ],
    "pair": [
     {
-     "n": 134412,
+     "n": 134738,
      "of": null,
-     "words": "outcomes read from 77,415 courses at 93 colleges",
+     "words": "outcomes read from 77,481 courses at 93 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2305,8 +2305,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 134412,
-    "courses": 77415,
+    "outcomes": 134738,
+    "courses": 77481,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -2402,11 +2402,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 182
+    "reads": 183
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-25T06:26:12Z",
+    "at": "2026-12-27T06:23:47Z",
     "every_hours": null
    },
    "sources": [
