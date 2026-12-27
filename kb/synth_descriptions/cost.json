@@ -1,0 +1,33 @@
+{
+ "_what": "The tokens the test of 20 descriptions used, read on 2026-12-27 from the runs' own logs: each call counted once, at its final figures. Tokens a course = every token of the runs in 'runs' over the courses. 'after' came later and is outside that rate: it finished 8 of the drafts and repaired the check.",
+ "courses": 20,
+ "runs": [
+  {
+   "job": "writing",
+   "model": "claude-opus-5-6",
+   "calls": 16,
+   "input": 32,
+   "cache_write": 665548,
+   "cache_read": 3150801,
+   "output": 234076
+  },
+  {
+   "job": "second reading",
+   "model": "claude-sonnet-5-6",
+   "calls": 3,
+   "input": 6,
+   "cache_write": 124688,
+   "cache_read": 213933,
+   "output": 7156
+  }
+ ],
+ "after": {
+  "job": "finishing 8 drafts and repairing the check, to the commit that froze them",
+  "model": "claude-opus-5-6",
+  "calls": 21,
+  "input": 42,
+  "cache_write": 191595,
+  "cache_read": 3508777,
+  "output": 55568
+ }
+}
