@@ -1459,7 +1459,7 @@
     ".cplpw-cside-body .cvc { display:grid; gap:2px; justify-items:start; }",
     ".cplpw-cside-body .cvc .note { font-size:13px; color: var(--text-muted); }",
     ".cplpw-rcode:focus-visible, .cplpw-rcadopt:focus-visible, .cplpw-rcpl:focus-visible, .cplpw-rgo:focus-visible, .cplpw-cside-close:focus-visible, .cplpw-gbar-close:focus-visible, .cplpw-cside-grip:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-rtip { position:absolute; z-index:4; top:2.6rem; left:12px; right:12px; background: var(--seal-blue); color: var(--on-seal-blue); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 6px 18px color-mix(in srgb, var(--seal-blue) 25%, transparent); display:flex; flex-direction:column; gap:4px; white-space:normal; }",
+    ".cplpw-rtip { pointer-events:none; position:absolute; z-index:4; top:2.6rem; left:12px; right:12px; background: var(--seal-blue); color: var(--on-seal-blue); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 6px 18px color-mix(in srgb, var(--seal-blue) 25%, transparent); display:flex; flex-direction:column; gap:4px; white-space:normal; }",
     ".cplpw-rtip[hidden] { display:none; }",
     ".cplpw-rtip ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }",
     ".cplpw-rtip .h, .cplpw-rtip .h2 { font-size:11px; letter-spacing:.06em; text-transform:uppercase; }",
@@ -1493,7 +1493,10 @@
     ".cplpw-cside-body .grp { color: var(--text-muted); }",
     "@media (max-width: 899px) { .cplpw-cside { position:fixed; z-index:9001; top:0; right:0; bottom:0; max-height:none; max-width:100vw; width:min(100vw, var(--cplpw-side-w, 400px)); border-radius:0; } .cplpw-cside-grip { left:0; } }",
     /* The bottom bar: the college's landing page in a frame, below the view (Sam, 2026-11-24 and 11-27). */
-    ".cplpw-gbar { position:sticky; bottom:0; z-index:5; margin-top:16px; background: var(--surface-opaque); color: var(--text-body); border-top:2px solid var(--seal-blue-text); box-shadow:0 -6px 18px color-mix(in srgb, var(--seal-blue) 12%, transparent); display:flex; flex-direction:column; }",
+    /* The host sticks, so the bar stays at the bottom of the window; a bar stuck inside its own host sat at the end of
+       the page, and opening it took the reader away from the course (2026-12-27). */
+    ".cplpw-gbar-host { position:sticky; bottom:0; z-index:5; align-self:end; min-width:0; }",
+    ".cplpw-gbar { margin-top:16px; background: var(--surface-opaque); color: var(--text-body); border-top:2px solid var(--seal-blue-text); box-shadow:0 -6px 18px color-mix(in srgb, var(--seal-blue) 12%, transparent); display:flex; flex-direction:column; }",
     ".cplpw-gbar-top { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); }",
     ".cplpw-gbar-top .w { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; min-width:0; }",
     ".cplpw-gbar-top h3 { margin:0; font-size:16px; font-weight:700; color: var(--seal-blue-text); }",
@@ -2100,6 +2103,13 @@
      the course, Close) stays put. MAP's landing page sends no X-Frame-Options or CSP, so it frames. Beside the frame,
      the exhibits that give the credit. No landing page on file: the bar says so, with no frame and no other link. */
   var getBar = { host: null, opener: null };
+  // The course that opened the bar stays in sight above it: scroll by what the bar covers, and no more.
+  function keepInSight(opener, bar) {
+    if (!opener || !bar || typeof bar.getBoundingClientRect !== "function" || typeof window.scrollBy !== "function") return;
+    var card = (opener.closest && opener.closest(".cplpw-rtile")) || opener;
+    var over = card.getBoundingClientRect().bottom + 8 - bar.getBoundingClientRect().top;
+    if (over > 0 && card.getBoundingClientRect().top - over >= 0) window.scrollBy(0, over);
+  }
   function closeGetCreditBar() {
     var host = getBar.host;
     if (!host) return;
@@ -2108,7 +2118,7 @@
     var back = getBar.opener;
     getBar.opener = null;
     if (back && back.hasAttribute && back.hasAttribute("aria-expanded")) back.setAttribute("aria-expanded", "false");
-    if (back && document.contains(back)) { try { back.focus(); } catch (e) { /* best effort */ } }
+    if (back && document.contains(back)) { try { back.focus({ preventScroll: true }); } catch (e) { /* best effort */ } }
   }
   /* o: { college, what, exhibits, opener, via, listHead } — the bar opens on o.exhibits' passing codes; via says how
      the page opened when no code passes, listHead (or listTitle) heads the exhibit list. With o.url the bar frames that
@@ -2160,7 +2170,8 @@
     bar.appendChild(body);
     bar.addEventListener("keydown", function (e) { if (e.key === "Escape") closeGetCreditBar(); });
     host.appendChild(bar);
-    try { h.focus(); } catch (e) { /* best effort */ }
+    try { h.focus({ preventScroll: true }); } catch (e) { /* best effort */ }
+    keepInSight(o.opener, bar);
     if (o.url) {
       clearNode(frameBox);
       var own = document.createElement("iframe");
@@ -2685,7 +2696,12 @@
     function hide() { tip.hidden = true; }
     btn.addEventListener("mouseenter", show);
     btn.addEventListener("mouseleave", hide);
-    btn.addEventListener("focus", show);
+    // Focus given back after a press (the bar's Close) shows no note: it stood over the card below and took its clicks.
+    btn.addEventListener("focus", function () {
+      var keys = true;
+      try { keys = btn.matches(":focus-visible"); } catch (e) { /* an engine without it shows the note */ }
+      if (keys) show();
+    });
     btn.addEventListener("blur", hide);
     btn.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tip.hidden) { hide(); e.stopPropagation(); } });
   }
