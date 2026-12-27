@@ -18,11 +18,12 @@ const family = Object.keys(rel.families || {})[0], member = Object.keys(((rel.fa
 const PRE = "_CREDENTIAL_REVIEW::", NAME = "unified_title_override", JOIN = "unified_title_merge_confirm";
 const row = (title, field, value) => ({ course_id: PRE + title, field: field, value: value, reviewed_at: "2026-12-26T00:00:00Z", reviewer_label: "" });
 
-/* the page, with these decisions saved */
-async function list(saved) {
+/* the page, with these decisions saved; `fails` picks the reads that get no good answer */
+async function list(saved, fails) {
   const P = M.page(ROOT, "all"), w = P.w, d = w.document, was = w.fetch;
   w.fetch = function (url, init) {
     if (!/\/rest\/v1\//.test(String(url))) return was.call(this, url, init);
+    if (fails && fails(decodeURIComponent(String(url)))) return Promise.resolve({ ok: false, status: 500, headers: { get: () => null }, json: () => Promise.resolve({ message: "down" }), text: () => Promise.resolve("down") });
     const q = decodeURIComponent(String(url)), field = ((/field=in\.\(([^)]*)\)/.exec(q) || [])[1] || "").split(","), pre = (/course_id=like\.([^*]*)\*/.exec(q) || [])[1];
     const rows = /kb_curation/.test(q) && pre ? saved.filter((r) => field.indexOf(r.field) >= 0 && r.course_id.indexOf(pre) === 0) : [];
     return Promise.resolve({ ok: true, status: 200, headers: { get: (h) => (/content-range/i.test(h) ? "0-" + rows.length + "/" + rows.length : "application/json") }, json: () => Promise.resolve(rows), text: () => Promise.resolve(JSON.stringify(rows)) });
@@ -46,6 +47,11 @@ async function list(saved) {
   check("(1) ⭐ its details say what it joins and when it leaves", L.side().indexOf("Saved as one title with " + other + ". The nightly build joins them") >= 0, L.side().slice(0, 500));
   const none = await list([row(member, NAME, family), row(member, JOIN, family)]);
   check("(2) ⭐ with none waiting the word is not on the page", !none.word(), txt(none.word()));
+
+  /* COBIx, #5563: this read feeds one filter. That saving stays on without it is checked in canonical_lists_exhibits.test.js (5). */
+  const lost = await list([row(joined, NAME, other), row(joined, JOIN, other)], (u) => u.indexOf("course_id=like." + PRE) >= 0);
+  await M.settle(600);
+  check("(3) a failed read of combinations leaves the list whole and only this filter out", lost.rows().length > 0 && !lost.word(), [lost.rows().length, txt(lost.word())]);
 
   console.log(`\n${n - bad}/${n} checks passed`);
   process.exit(bad ? 1 : 0);

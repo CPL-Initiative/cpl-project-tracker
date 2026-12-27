@@ -830,10 +830,17 @@
     }
     return page(0);
   }
-  /* The live saves behind the waiting exhibit titles: their own keys only, 40 to a request, and the holds. A read with
-     no answer in 20 seconds fails, and a failed read turns saving off (exhStop). */
+  /* Every saved name and combination, for the Combinations waiting filter alone. It is the one wide read here, so it never turns saving off:
+     a failure, or no answer in 10 seconds, only leaves that filter out until the next opening. */
+  function readJoins() {
+    var timer = null, late = new Promise(function (ok) { timer = setTimeout(function () { ok([]); }, 10000); });
+    return Promise.race([readCuration(CRED_PREFIX, [CRED_TITLE, CRED_JOIN]).catch(function () { return []; }), late])
+      .then(function (rows) { clearTimeout(timer); return rows; });
+  }
+  /* The live saves behind the waiting exhibit titles (their own keys only, 40 to a request), the holds, and the combinations. A read of the
+     first two with no answer in 20 seconds fails, and a failed read turns saving off (exhStop). */
   function readExhibitSaves(rows) {
-    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"]), readCuration(CRED_PREFIX, [CRED_TITLE, CRED_JOIN])], timer = null;
+    var ids = [], jobs = [readCuration(EXH_HOLD, ["list_hold"]), readJoins()], timer = null;
     rows.forEach(function (r) {
       if (!r.pending) return;
       if (r.pending.kind === "rename") ids.push(CRED_PREFIX + r.pending.current);
