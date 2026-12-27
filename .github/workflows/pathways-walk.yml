@@ -1,0 +1,39 @@
+name: CPL Pathways walk
+# Opens the published CPL Pathways page as a visitor, presses each working part and files the report with its pictures
+# (scripts/pathways_walk.js). It reads only: the script stops every request that would write. A push that changes
+# kb/pathways_walk/.run on a claude/** branch runs it and commits the report there; a dispatch does the same.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['kb/pathways_walk/.run']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pathways-walk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  walk:
+    if: github.actor != 'github-actions[bot]' && startsWith(github.ref, 'refs/heads/claude/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install the browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.62.1
+          bash scripts/install_browser.sh node
+      - name: Walk the page
+        run: |
+          for lane in front phone 0 1 2 3; do (node scripts/pathways_walk.js kb/pathways_walk/latest "$lane" > "/tmp/$lane.log" 2>&1 || true) & done; wait
+          for lane in front phone 0 1 2 3; do echo "== $lane"; cut -c1-500 "/tmp/$lane.log"; done
+      - name: File the report
+        run: |
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add kb/pathways_walk/latest && git commit -q -m "CPL Pathways walk: the report" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
