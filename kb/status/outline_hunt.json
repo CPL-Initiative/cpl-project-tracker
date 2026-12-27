@@ -647,6 +647,22 @@
   },
   {
    "rank": 40,
+   "college": "Sierra College",
+   "college_read": true,
+   "code": "NRSR 21",
+   "course_title": "Nursing Fundamentals and Geriatric Nursing",
+   "units": 11,
+   "mid": "NRSR M1270",
+   "mid_title": "Nursing Fundamentals and Geriatric Nursing",
+   "discipline": "Nursing",
+   "districts": 5,
+   "members": 5,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 41,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -662,7 +678,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 41,
+   "rank": 42,
    "college": "Diablo Valley College",
    "college_read": true,
    "code": "DRAMA 129",
@@ -678,7 +694,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 42,
+   "rank": 43,
    "college": "Santa Rosa Junior College",
    "college_read": true,
    "code": "AJ 363",
@@ -694,7 +710,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 43,
+   "rank": 44,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 122",
@@ -710,7 +726,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 44,
+   "rank": 45,
    "college": "Cerritos College",
    "college_read": true,
    "code": "PTA 245",
@@ -726,7 +742,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 45,
+   "rank": 46,
    "college": "Yuba College",
    "college_read": true,
    "code": "RADT 9",
@@ -742,7 +758,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 46,
+   "rank": 47,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 205",
@@ -758,7 +774,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 47,
+   "rank": 48,
    "college": "Hartnell College",
    "college_read": true,
    "code": "JFS 700",
@@ -774,7 +790,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 48,
+   "rank": 49,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -790,7 +806,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 49,
+   "rank": 50,
    "college": "Riverside City College",
    "college_read": true,
    "code": "AUT 53A",
@@ -801,22 +817,6 @@
    "discipline": "Automotive Technology",
    "districts": 5,
    "members": 6,
-   "districts_with_text": 0,
-   "class_now": "Not enough text",
-   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
-  },
-  {
-   "rank": 50,
-   "college": "Lassen College",
-   "college_read": true,
-   "code": "AJ 65",
-   "course_title": "Adult Corrections Officer Supplemental Core Course",
-   "units": 4,
-   "mid": "CRIM M1049",
-   "mid_title": "Adult Corrections Officer Supplemental Core Course",
-   "discipline": "Administration of Justice",
-   "districts": 5,
-   "members": 5,
    "districts_with_text": 0,
    "class_now": "Not enough text",
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
