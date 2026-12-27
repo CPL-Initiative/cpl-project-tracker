@@ -62,7 +62,12 @@ def fixture(root):
         CTCNC + "706": may("Access Floor Systems"),
         "ASE T2, T8, + Residency Units": may("ASE Certificate Bundles: T2 + T8"),
         "AP: Biology": may("AP Biology"), "AP Biology (score 3)": person("AP Biology"),
+        "Advanced Watercolor Painting": may("Watercolor Painting Advanced"), "Social Media, Self-Promotion": may("Social Media and Self-Promotion"),
+        "SUMMIT HIGH SCHOOL- Global Business Design": may("Global Business Design"),
         # each of these is held
+        "Beginning Nursing Skills/Clinical Simulation Laboratory": may("Nursing Skills and Clinical Simulation Laboratory Beginning"),
+        "Proofreading: Text-Editing Skills": may("Proofreading and Text-Editing Skills"),
+        "Medical Core - Canyon High School": may("Medical Core"),
         "EHS 280 Floral Design - Industry Certification": may("Floral Design (Industry Certification)"),
         "C++ Programming II": may("C++ Programming II"),
         "Advanced AutoCAD": may("Advanced AutoCAD"),
@@ -123,6 +128,8 @@ def fixture(root):
     put(root, "kb/credentials.json", {
         "Trench Rescue": [{"issuing_agency": "California State Fire Training (SFT)", "training_agency": "California Department of Forestry and Fire Protection (CAL FIRE)"}],
         "Center for Financial Training (CFT): Supervision": [{"issuing_agency": "Center for Financial Training (CFT)", "training_agency": None}],
+        "Global Business Design": [{"issuing_agency": "Summit High School", "training_agency": "Summit High School"}],
+        "Medical Core": [{"issuing_agency": "Canyon High School", "training_agency": "Canyon High School"}],
         "Autodesk Revit": [{"issuing_agency": "Autodesk", "training_agency": None}]})
     ase = "National Institute for Automotive Service Excellence (ASE)"
     put(root, "kb/it_ai_credential_catalog.json", {"credentials": [
@@ -148,6 +155,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for n, kind in (("Real Estate Finance", "words"), ("Automotive Fuel Systems", "course"), ("Access Floor Systems", "module"), ("Introduction to Apprenticeship 1", "module"),
                     ("ASE Certificate Bundles: T2 + T8", "same-tests"), ("Music Theory 1", "words"), ("Poultry Science (Industry Certification)", "batch"),
                     ("Trench Rescue", "agency"), ("Center for Financial Training (CFT): Supervision", "agency"),
+                    ("Watercolor Painting Advanced", "words"), ("Social Media and Self-Promotion", "spelled-out"), ("Global Business Design", "agency"),
                     ("Ironworker Apprenticeship: Post Tensioning 2", "spelled-out"), ("ASE A5: Brakes", "official"), ("Certified Pharmacy Technician (CPhT)", "official")):
         check("passes on exact evidence (%s): %s" % (kind, n), got[n][0] == N.PASS and kind in ev(n), got[n])
     for n, rule in (("Floral Design (Industry Certification)", "cpl-type"), ("C++ Programming II", "numerals"),
@@ -156,7 +164,8 @@ with tempfile.TemporaryDirectory() as tmp:
                     ("Basic Automotive Air Conditioning Systems", "ase"), ("Business Communications", "twin"),
                     ("WELD 210", "course-code"), ("Spanish", "language"), ("Work Experience", "generic"),
                     ("Safe Boating Certification", "cert-name"), ("FIW Rigging Basics", "abbreviation"),
-                    ("Mach Tool Technology", "abbreviation"), ("Introduction to Administration of Justice", "common-course")):
+                    ("Nursing Skills and Clinical Simulation Laboratory Beginning", "reordered"), ("Proofreading and Text-Editing Skills", "colon-and"),
+                    ("Medical Core", "generic"), ("Mach Tool Technology", "abbreviation"), ("Introduction to Administration of Justice", "common-course")):
         check("⭐ held by the naming rule (%s), though the words agree: %s" % (rule, n), got[n][0] is None and rule in got[n][2], got[n])
     check("⭐ a batch vouches only for the name it gave: one changed since is judged like any other", got["Swine Production (Industry Certification)"][0] is None
           and "batch" not in ev("Swine Production (Industry Certification)"), got["Swine Production (Industry Certification)"])
@@ -178,6 +187,12 @@ with tempfile.TemporaryDirectory() as tmp:
     check("a combined ASE title names exactly the tests of the MAP title", not ev("ASE Certificate Bundles: T3 + T4 + T5"),
           got["ASE Certificate Bundles: T3 + T4 + T5"])
 
+    listed = N.by_kind([{"name": "Trench Rescue", "titles": {"Cal Fire\tTrench Rescue": ["agency"]}}, {"name": "Pottery 1", "titles": {"Pottery 1": ["words", "course"]}},
+                        {"name": "Rope Rescue", "titles": {"Cal Fire Rope Rescue": ["agency"]}}])
+    check("the dry run lists the passing names under their evidence, the largest group first, each with its MAP titles", listed == [
+        "passing on agency: 2", "  Trench Rescue  <-  Cal Fire Trench Rescue", "  Rope Rescue  <-  Cal Fire Rope Rescue",
+        "passing on course + words: 1", "  Pottery 1  <-  Pottery 1"], listed)
+
     now = datetime(2026, 12, 27, 8, 0, tzinfo=timezone.utc)
     s = A.apply(tmp, now, out=lambda *_: None)
     ut = json.load(open(os.path.join(tmp, "kb", "unified_titles.json"), encoding="utf-8"))
@@ -186,8 +201,9 @@ with tempfile.TemporaryDirectory() as tmp:
             "ASE T2, T8, + Residency Units", "AP: Biology", "MUST 121 Music Theory 1",
             "ANSC 230\tPoultry Science - Industry Certification", "Cal Fire Trench Rescue", "Center for Financial Training CFTA-0015 Supervision",
             "IW- Post Tensioning II", "Automotive Services Excellence 5 (A5) Certificate + Practical Assessment",
-            "PHT 074 - Pharmacy Seminar (students who are Certified Pharmacy Technician)", "Cisco Networking Academy Gold"}
-    check("⭐ the nightly stamps exactly the names that pass, a title MAP stopped listing among them", stamped == want and s["on_evidence"] == 14, sorted(stamped ^ want))
+            "PHT 074 - Pharmacy Seminar (students who are Certified Pharmacy Technician)", "Cisco Networking Academy Gold",
+            "Advanced Watercolor Painting", "Social Media, Self-Promotion", "SUMMIT HIGH SCHOOL- Global Business Design"}
+    check("⭐ the nightly stamps exactly the names that pass, a title MAP stopped listing among them", stamped == want and s["on_evidence"] == 17, sorted(stamped ^ want))
     check("a MAP title a person saved under another name is left to that save", not ut["Knife Skills"].get("reviewed_at"), ut["Knife Skills"])
     where = os.path.join(tmp, "kb", "receipts", "exhibit_ai_checked")
     rec = json.load(open(os.path.join(where, os.listdir(where)[0]), encoding="utf-8"))
