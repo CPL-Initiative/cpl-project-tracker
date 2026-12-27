@@ -174,7 +174,7 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   d.getElementById("commons-deck-print-go").click();
   check("(11) ⭐ paper carries every slide, one to a page, with no button on it", !!printed && printed.pages.join("|") === titles.join("|") && printed.buttons === 0 && printed.way.indexOf(SAID[0].outcomes[0]) > 0 && printed.hidden === "true" && printed.on, printed);
   check("(22) ⭐ paper carries both maps of the bridge and the drawing of the review, and no link it could not follow", printed.span[0] === 2 && printed.span[1] === 0 && printed.span[2] === 1, printed.span);
-  check("(11) ⭐ the pages carry the yellow and the light's own colors, and paper never takes the phone's layout", /--cmn-sun-beam/.test(printed && printed.style || "") && !/@media \(max-width/.test(d.getElementById("commons-deck-css").textContent), printed && printed.style);
+  check("(11) ⭐ the pages carry the yellow and the light's own colors, and paper never takes the phone's layout", /--cmn-sun-beam/.test(printed && printed.style || "") && ["commons-deck-css", "commons-how-css"].every((x) => !/@media \(max-width/.test(d.getElementById(x).textContent)), printed && printed.style);
   w.dispatchEvent(new w.Event("afterprint")); check("(11) a saved PDF is named for the deck, and the page is as it was once the print window closes", printed.named === "College Collections slide deck" && d.title !== printed.named && !d.getElementById("commons-deck-print") && !d.documentElement.classList.contains("deck-prints"));
   {
     /* the course's link carries its shared ID, which outlives a new title: it opens that course and no other */
