@@ -99,13 +99,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T20:42:05Z",
+  "written_at": "2026-12-27T23:43:59Z",
   "project": "exhibit",
   "next_step": {
     "title": "The count after the nightly, then the old list leaves",
-    "text": "The list of exhibit names not curated should fall from 235 to about 207 after the next nightly. Then the old Exhibits list and its side panel leave the tab."
+    "text": "The list of exhibit names not curated should fall from 235 to between 207 and 213 after the next nightly. The change that takes the old Exhibits list and its side panel out of the tab is built and comes next."
   },
   "changes": [
+    {
+      "at": "2026-12-27T21:31:00Z",
+      "text": "Six exhibit names wait for a person before the name check may pass them: the level word on the wrong half of a title, a colon read as and, or a bare program name left when a school's name comes off (PR 5618). Of 683 names, 73 pass."
+    },
     {
       "at": "2026-12-27T20:38:00Z",
       "text": "Find and replace across exhibit titles is live: it shows each change before it is saved, 200 at a time, with an Undo that goes title by title (PR 5610)."

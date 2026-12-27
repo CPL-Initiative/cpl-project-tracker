@@ -20,8 +20,8 @@ disrupters* are the synthesized descriptions.)
 
 **State (S880, December 27, 3:40 PM PT): eleven colleges are loaded, 8,305 outlines,** College of the Canyons among them
 (out of Step 2). San Diego Continuing Education's outlines print no course outcomes. Step 3 has put program outcomes on
-788 more records at four colleges, and thirteen more colleges are in work. Step 4's first test of 20 courses is run, Sam
-ruled on it, and a cheaper way is in test. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
+788 more records at four colleges, and thirteen more colleges are in work. Step 4 has its procedure and Sam's go to write
+2,514 drafts. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
 outlines and [`commons`](../reference/lanes/commons.md) for the descriptions.
 
 The figures were read live on 2026-12-27 between 01:23Z and 01:30Z, for COCI's active programs and their courses. Count
@@ -121,11 +121,15 @@ reader on another model upheld 130 of the 134 it read. Seven of the 20 are weake
 token, a course costs about 220,000, three quarters of them text read again from the cache
 (`kb/synth_descriptions/cost.json`). Sam saw all 20 beside the official text and ruled (8:51 AM PT, December 27): *"on the
 course descriptions, any time there is a CID or CCN, we just go with the official text. We only need to draft
-descriptions for MIDs and standalones."* #5605 put the official text on all 539 of those courses. **Left to do:** the
-writer skips a course that has one, then a cheaper way, because the 2,511 common courses with five or more college texts
-pass the standing cost limit, which is Sam's to lift. Two rulings govern a draft: it says what most colleges teach,
-always labeled as written (`sam-reverses-chosen-not-written-description-ruling-2026-09-10`), and outcomes complete it
-where no description is reliable (`sam-cor-description-from-slos-2026-11-13`).
+descriptions for MIDs and standalones."* #5605 put the official text on all 539 of those courses.
+
+**A cheaper way, and the go (December 27, 3:42 PM PT).** Code counts what the college texts share, and the writer writes
+only the sentences: about 9,300 tokens a course. Sam: *"Write the 2,514 drafts"*, for the M-IDs with five or more college
+texts, at about $27. A topic counts when a third of the colleges name it, no longer most of them
+(`sam-reverses-chosen-not-written-description-ruling-2026-09-10`), and each draft is labeled as one. **Left to do:** the
+drafts on `claude/lean-descriptions-s880`, COBIx's review of the batch, then the page. An M-ID with fewer texts waits for
+outcomes to complete it (`sam-cor-description-from-slos-2026-11-13`), and a course one college teaches keeps that
+college's text.
 
 **Beside it:** Sam also wants the unique outcomes consolidated to *"their most basic forms."* The live lists hold
 274,352 SLO statements in 223,665 wordings and 62,470 PLO statements in 43,242. That needs its own plan on
@@ -144,6 +148,5 @@ Sam's ruling on it.
    `claude/program-outcomes-2-s880`; then the five that print a set for a whole department, 585.
 2. Count again.
 3. The missing catalog records by reason (Step 3).
-4. The cheaper writer of descriptions, for M-IDs and standalone courses only, in test on
-   `claude/lean-descriptions-s880`; then its results and its cost to Sam.
+4. The 2,514 drafted descriptions (Step 4), in work on `claude/lean-descriptions-s880`.
 5. One card for Sam on the state copies, with the North Orange question.

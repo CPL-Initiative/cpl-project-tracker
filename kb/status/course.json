@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T20:22:17Z",
+  "written_at": "2026-12-27T23:43:59Z",
   "project": "course",
   "next_step": {
-    "title": "The renumbering of the misfiled courses",
-    "text": "The rulings on courses are written. The list of folds is refreshed from them next. The renumbering of the misfiled courses, with 83 retirements, waits for approval."
+    "title": "Drafted descriptions for M-IDs",
+    "text": "As of December 27, 2,514 M-IDs have five or more college descriptions. Each takes a drafted one, labeled as a draft and reviewed before it shows. Five courses and two empty M-IDs still need a ruling. The renumbering of the misfiled courses, with 83 retirements, waits for approval."
   },
   "changes": [
+    {
+      "at": "2026-12-27T22:38:00Z",
+      "text": "The course rulings are filed in the lists the pages read: 58 more courses fold into their C-ID, 825 in all, and 174 stay where they are. 83 M-IDs are ruled to retire, and none is retired yet (PR 5625)."
+    },
     {
       "at": "2026-12-27T20:07:00Z",
       "text": "40 courses moved to the subject first ruled for them: 12 from Business to Accounting, 14 from Business to Office Technologies, 4 from English to Film and Media Studies, and 10 others (PRs 5607 and 5612)."

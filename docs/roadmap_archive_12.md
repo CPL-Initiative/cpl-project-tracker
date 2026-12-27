@@ -534,6 +534,16 @@ while a pathway is open, and accepted that the statewide search retires with *Al
 
 ## Moved from lanes/common-subjects-reference.md (S880, third checkpoint)
 
+**LIVE (#4010, #4030, S759): Sam's 377 noncredit saves** (373 rows under `subjects-nc-s758@bot`; undo `kb/migrations/2026-11-30_s758_nc_subject_saves_rollback.sql`): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S761)*.
+
+**LIVE (#4008, S760): the four rule families** (`cpr-nc-voce`, `art-family`, `film-studies-ftve`, `nc-clear-cut-mq`; score 90, source `family_rule`; the four `r-subject-family-*-sam-2026-11-30` rows live): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S764)*. **NEXT:** `commons_subjects.js` has no label for `family_rule` yet.
+
+**LIVE (#4057, PR S, S762): Sam's 148 Subjects college saves** (`subjects-s761@bot`, run 46786135819; the #4063 ruled markers): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S764)*.
+
+**The re-mint for the new joins** (`r-full-remint-for-new-joins-sam-2026-11-28`; the dry run #3955 moved 346 M-IDs, the apply #3958 merged 2026-11-28): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S761)*.
+
+**LIVE (#3976, S755): the held ask counts what a decision frees** (57 held courses under 23 codes, not 1,394): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S756)*.
+
 **LIVE: the Courses rulings (Sam's typed yes, 8:21 AM PT, Dec 27: *"yes on the courses"*, `r-write-the-courses-rulings-sam-2026-12-27`).** 3,674 rulings, of which he had saved 451 himself in the Commons that morning, between 5:30 and 5:38; those stand as he saved them, and #5600 took them out of both files. **(1) LIVE:** December 26, 2,685 rows (316 folds, 2,369 subject confirmations), #5598, read back at 17:49Z: 50,651 rows in the table, 47,966 before. **(2) LIVE:** December 27, 499 rows for the last 21 subjects of *Disciplines to confirm* (`r-courses-rulings-batches-6-7-sam-2026-12-27`), #5606, run 52160237932 at 19:34Z: 51,150 rows in the table. **(3) LIVE:** the 40 courses where his first ruling and his later save disagree moved to the subject he first ruled (Sam, 9:11 AM PT: *"Move the 40 courses"*): 39 rows added, BUSI M1434 from Business to Accounting under a guard, BUSI M1365 left in Interdisciplinary Studies (#5607, then #5612, run 52164246807). Read back at 20:16Z: 51,189 rows. #5616 puts that read on the receipt and closes `hunt-courses-rulings-confirmed-since-s880`. **NEXT:** `kb/fold_rulings.py`, then `kb/_build_cid_pattern_folds.py --refresh`. The 83 retirements wait with the re-mint.
 
 ## Moved from lanes/commons.md (S880, third checkpoint)
@@ -544,3 +554,7 @@ while a pathway is open, and accepted that the statewide search retires with *Al
 **The common courses' descriptions (missing pieces, step 4).** The official text comes first (the DECIDED line above; #5605, merged 19:47Z). SkyView and Gather show it once the site publishes, and the course list at the next daily build: 457 of the 539 change.
 - **Tested, not on a page:** 20 drafts beside the official text, shown to Sam at 16:48Z (`claude/synth-descriptions-s880`: `kb/_synth_descriptions.py`, `kb/synth_descriptions/`). 1,926 of their 2,061 citations stand by their words, and a second reader upheld 130 of the 134 it read. Seven are weaker than the official text, Introduction to Logic (PHIL 110) most.
 - **NEXT:** the writer calls `official()` first and skips those courses. Then a cheaper way: at about 220,000 tokens a course, the 2,511 common courses with five or more college texts pass the standing cost limit, which is Sam's to lift. A draft says what most colleges teach, labeled as written (`sam-reverses-chosen-not-written-description-ruling-2026-09-10`), completed from outcomes where no text is reliable (`sam-cor-description-from-slos-2026-11-13`). Until then nearly every other common course shows one college's own text, called *synthesized* (`ensureCourseNarrative`).
+
+## Moved from INDEX.md, *Update history* (S880, third checkpoint)
+
+- 2026-12-26 (Sky 879, Sam's session, light checkpoint, the second of the day): #5510 to #5516 and #5518 (key numbers that open what they count, story photos, the Subjects page's work moved into the Subjects card, a repaired `main`), #5519 (the old Subjects page goes, open). Handoff `session_880_handoff.md`.
