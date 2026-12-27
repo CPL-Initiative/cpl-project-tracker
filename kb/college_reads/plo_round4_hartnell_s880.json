@@ -1,0 +1,644 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 4. The 92 records that hold no outcomes were read from the program's Requirements tab; its General tab prints them (kb/program_outcomes_leads.json). Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Hartnell College",
+ "questions": {
+  "outcomes": "The program's learning outcomes, under their heading, with the program's title and award."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.BIO/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BOTB/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.BST/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.KIN/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.WLD/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NRN/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.NVN/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADJ/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ECE/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CISCS/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.PHO/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.CHCX/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.DA/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.DWMD/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GSTEM/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GSB/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GAH/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.LPHS/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGR/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.ADD/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADD/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BST/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.DA/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WD/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WLD/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.PHO/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADJ/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.MAT/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ECE/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ENG/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.POL/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGRP/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CISC/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AST/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ETP/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ADJ/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT-SOC/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PHY/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SART/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADT/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.HIS/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.KIN/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.THA/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SPA/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.MUS/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ECO/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.EGN/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.TAC/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.GEL/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BIO/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.CHM/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.AGR/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MD/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.CS/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.APS/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SJ/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BIW1/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BIW2/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EGN/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.FTVE/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NVN/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.LAW/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.BCL/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BUS2/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGFS/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EMT/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSC/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSF/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.FS/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.BEG/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.ADV/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.HIGH/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.LOW/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.INT/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.MECHA/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MECHA/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MUS/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.TPER/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.SPA/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/BS.RC/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.WAR/general-aoYks",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CALGETC/general-aoYks",
+   "capture_view": true
+  }
+ ]
+}

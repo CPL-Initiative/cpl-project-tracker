@@ -1,0 +1,30 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 4. Two of Merritt's 70 pages, whose addresses end in a word. The first read (run 52181712267) could not find them, because it asked the wrong list for their entries, and never opened them. No model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule.",
+ "college": "Merritt College",
+ "questions": {
+  "outcomes": "The program's learning outcomes, under their heading, with the program's title and award."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/math2-ast",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/conservation-resource-mgmt",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  }
+ ]
+}
