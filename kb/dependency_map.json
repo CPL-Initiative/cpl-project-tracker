@@ -4,9 +4,9 @@
   "supabase_tables": 545,
   "rpcs": 75,
   "edge_functions": 16,
-  "file_datasets": 1838,
+  "file_datasets": 1845,
   "external_services": 216,
-  "consumers": 889,
+  "consumers": 891,
   "workflows": 87,
   "data_js_files": 73,
   "tabs": 38
@@ -1375,7 +1375,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1886
+     "line": 1889
     },
     {
      "id": "module:admin.js",
@@ -1403,7 +1403,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3484
+     "line": 3523
     },
     {
      "id": "module:commons_front.js",
@@ -2160,7 +2160,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1194
+     "line": 1197
     }
    ],
    "main_committers": []
@@ -2846,7 +2846,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1451
+     "line": 1454
     }
    ],
    "main_committers": []
@@ -2865,7 +2865,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1796
+     "line": 1799
     },
     {
      "id": "module:college_briefing.js",
@@ -2883,7 +2883,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3159
+     "line": 3191
     },
     {
      "id": "module:cpl_funding.js",
@@ -3581,7 +3581,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 105
+     "line": 199
     },
     {
      "id": "module:cpl_pathways.js",
@@ -3697,7 +3697,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1897
+     "line": 1900
     },
     {
      "id": "module:dashboard_filters.js",
@@ -4999,7 +4999,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1845
+     "line": 1848
     },
     {
      "id": "module:cip_crosswalk.js",
@@ -5016,7 +5016,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3330
+     "line": 3369
     },
     {
      "id": "module:commons_eta_clock.js",
@@ -5178,7 +5178,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2211
+     "line": 2214
     }
    ],
    "main_committers": []
@@ -6138,7 +6138,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 66
+     "line": 69
     },
     {
      "id": "script:kb/assist/_build_cb05_transfer_status.py",
@@ -6763,7 +6763,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2095
+     "line": 2098
     },
     {
      "id": "module:admin.js",
@@ -7794,7 +7794,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1795
+     "line": 1827
     }
    ],
    "served": true,
@@ -7807,7 +7807,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4752
+     "line": 4809
     }
    ],
    "served": true,
@@ -7863,7 +7863,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3891
+     "line": 3938
     },
     {
      "id": "module:commons_data.js",
@@ -8002,7 +8002,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 789
+     "line": 811
     },
     {
      "id": "script:scripts/build_cr_list_preview.py",
@@ -8244,7 +8244,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2486
+     "line": 2489
     },
     {
      "id": "module:college_briefing.js",
@@ -8464,7 +8464,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1511
+     "line": 1514
     },
     {
      "id": "module:cpl_funding.js",
@@ -8648,7 +8648,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 69
+     "line": 72
     }
    ],
    "served": true,
@@ -8741,7 +8741,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 97
+     "line": 100
     },
     {
      "id": "script:kb/_build_program_ladders.py",
@@ -8923,14 +8923,14 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 4259
+     "line": 4262
     },
     {
      "id": "module:commons_jobs.js",
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 819
+     "line": 843
     },
     {
      "id": "module:cpl_pathways.js",
@@ -9484,7 +9484,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 264
+     "line": 270
     }
    ],
    "served": false,
@@ -9497,7 +9497,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 995
+     "line": 1004
     }
    ],
    "served": false,
@@ -11608,6 +11608,19 @@
    "main_committers": []
   },
   "file:kb/_build_deck_example.py": {
+   "consumers": [
+    {
+     "id": "workflow:pages.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/_build_deck_numbers.py": {
    "consumers": [
     {
      "id": "workflow:pages.yml",
@@ -13841,6 +13854,13 @@
      "direction": "read",
      "how": "literal",
      "line": 18
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 146
     }
    ],
    "served": true,
@@ -14685,6 +14705,13 @@
      "direction": "read",
      "how": "literal",
      "line": 401
+    },
+    {
+     "id": "script:kb/exhibit_name_check.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 164
     }
    ],
    "producers": [
@@ -18046,7 +18073,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 163
+     "line": 169
     },
     {
      "id": "script:kb/_collect_hunts.py",
@@ -18252,6 +18279,13 @@
      "line": 113
     },
     {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 158
+    },
+    {
      "id": "script:kb/_build_left_map.py",
      "kind": "script",
      "direction": "read",
@@ -18422,6 +18456,13 @@
      "direction": "read",
      "how": "literal",
      "line": 651
+    },
+    {
+     "id": "script:kb/exhibit_name_check.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 156
     }
    ],
    "served": false,
@@ -19506,6 +19547,13 @@
      "line": 624
     },
     {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 82
+    },
+    {
      "id": "script:kb/_build_local_subject_recommendations.py",
      "kind": "script",
      "direction": "read",
@@ -20448,7 +20496,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 50
+     "line": 56
     },
     {
      "id": "script:kb/exhibit_blocker_rules.py",
@@ -20754,6 +20802,13 @@
      "line": 68
     },
     {
+     "id": "script:kb/exhibit_name_check.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 139
+    },
+    {
      "id": "script:kb/who_gives_credit.py",
      "kind": "script",
      "direction": "read",
@@ -20875,6 +20930,13 @@
      "tabs": [
       "exhibits"
      ]
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 146
     },
     {
      "id": "script:kb/_build_exhibits_related.py",
@@ -21405,7 +21467,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 164
+     "line": 170
     }
    ],
    "served": false,
@@ -21531,6 +21593,13 @@
      "direction": "read",
      "how": "literal",
      "line": 807
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 145
     },
     {
      "id": "script:kb/_build_exhibit_cert_links.py",
@@ -22679,7 +22748,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 643
+     "line": 652
     }
    ],
    "served": false,
@@ -22757,7 +22826,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 530
+     "line": 539
     },
     {
      "id": "script:kb/_course_id_rescore_estimate.py",
@@ -24570,6 +24639,13 @@
      "line": 112
     },
     {
+     "id": "script:kb/_build_deck_example.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 56
+    },
+    {
      "id": "script:kb/_build_side_by_side.py",
      "kind": "script",
      "direction": "read",
@@ -24631,6 +24707,13 @@
      "direction": "read",
      "how": "literal",
      "line": 47
+    },
+    {
+     "id": "script:kb/exhibit_name_check.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 128
     }
    ],
    "served": true,
@@ -24867,6 +24950,13 @@
      "line": 46
     },
     {
+     "id": "script:kb/exhibit_name_check.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 128
+    },
+    {
      "id": "script:kb/slash_titles.py",
      "kind": "script",
      "direction": "read",
@@ -25075,7 +25165,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 644
+     "line": 653
     },
     {
      "id": "script:kb/_build_course_top_consensus.py",
@@ -25694,6 +25784,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/reference/deck_targets.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 77
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/eacr_cip_title_rules.json": {
    "consumers": [
     {
@@ -26195,7 +26298,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 333
+     "line": 342
     },
     {
      "id": "script:kb/_build_spend_daily.py",
@@ -26334,6 +26437,13 @@
      "direction": "read",
      "how": "literal",
      "line": 45
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 24
     },
     {
      "id": "script:kb/_mq_handbook_parse.py",
@@ -27554,7 +27664,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 165
+     "line": 171
     }
    ],
    "served": false,
@@ -27567,7 +27677,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 167
+     "line": 173
     }
    ],
    "served": true,
@@ -27620,6 +27730,19 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/status/canonical_lists_registry.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 23
+    }
+   ],
+   "served": true,
+   "main_committers": []
+  },
   "file:kb/status/cdc_integrations.json": {
    "consumers": [
     {
@@ -27635,6 +27758,13 @@
      "direction": "read",
      "how": "literal",
      "line": 59
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 164
     }
    ],
    "served": true,
@@ -27797,7 +27927,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 158
+     "line": 164
     },
     {
      "id": "script:kb/_build_commons_status.py",
@@ -27805,6 +27935,13 @@
      "direction": "read",
      "how": "literal",
      "line": 1250
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 22
     },
     {
      "id": "script:kb/_build_how_numbers.py",
@@ -28040,7 +28177,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 159
+     "line": 165
     },
     {
      "id": "script:kb/_collected_first_listed.py",
@@ -28868,6 +29005,13 @@
   },
   "file:kb/status/statewide_subject_codes.json": {
    "consumers": [
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 82
+    },
     {
      "id": "script:kb/_csr_propose_codes.py",
      "kind": "script",
@@ -29830,7 +29974,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 51
+     "line": 57
     }
    ],
    "producers": [
@@ -30014,6 +30158,13 @@
      "direction": "read",
      "how": "literal",
      "line": 217
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 139
     },
     {
      "id": "script:kb/_build_exhibit_repoint_list.py",
@@ -30258,7 +30409,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 49
+     "line": 55
     },
     {
      "id": "script:kb/exhibit_blocker_rules.py",
@@ -30266,6 +30417,13 @@
      "direction": "read",
      "how": "literal",
      "line": 401
+    },
+    {
+     "id": "script:kb/exhibit_name_check.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 152
     }
    ],
    "producers": [
@@ -30798,6 +30956,13 @@
      "direction": "write",
      "how": "literal",
      "line": 15
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 160
     }
    ],
    "served": true,
@@ -31094,6 +31259,13 @@
      "direction": "read",
      "how": "literal",
      "line": 235
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 124
     },
     {
      "id": "script:scripts/innovation_showcase/build.py",
@@ -32865,7 +33037,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 576
+     "line": 585
     },
     {
      "id": "script:kb/_build_commons_status.py",
@@ -33192,7 +33364,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 560
+     "line": 611
     },
     {
      "id": "script:scripts/cobix_merge.py",
@@ -33287,6 +33459,19 @@
    "consumers": [
     {
      "id": "workflow:harvest-gap-census.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/check_counts_in_logs.js": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -34666,6 +34851,13 @@
      "direction": "read",
      "how": "literal",
      "line": 124
+    },
+    {
+     "id": "script:kb/exhibit_name_check.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 165
     }
    ],
    "producers": [
@@ -34866,7 +35058,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 560
+     "line": 611
     }
    ],
    "served": true,
@@ -36003,6 +36195,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/collection_totals_sql_proof.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/college_activity_applied_rate_test.py": {
    "consumers": [
     {
@@ -37091,6 +37296,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/deck_numbers_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/delta_handover_convert_test.py": {
    "consumers": [
     {
@@ -37454,6 +37672,19 @@
    "main_committers": []
   },
   "file:tests/exhibit_fold_sets_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/exhibit_name_check_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -43137,7 +43368,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 644
+     "line": 653
     }
    ],
    "served": false,
@@ -43563,7 +43794,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 734
+     "line": 758
     },
     {
      "id": "script:excel_to_dashboard.py",
@@ -43622,6 +43853,13 @@
      "line": 935
     },
     {
+     "id": "script:kb/_build_cid_pattern_folds.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 264
+    },
+    {
      "id": "script:kb/_build_crosslist_decision_sheet.py",
      "kind": "script",
      "direction": "read",
@@ -43634,6 +43872,13 @@
      "direction": "read",
      "how": "literal",
      "line": 53
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 64
     },
     {
      "id": "script:kb/_build_discipline_blanks_worklist.py",
@@ -43777,7 +44022,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1155
+     "line": 1185
     },
     {
      "id": "script:excel_to_dashboard.py",
@@ -43847,7 +44092,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 358
+     "line": 385
     },
     {
      "id": "script:kb/_build_esl_fold_preview.py",
@@ -44051,7 +44296,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1492
+     "line": 1522
     },
     {
      "id": "script:excel_to_dashboard.py",
@@ -44115,6 +44360,13 @@
      "direction": "read",
      "how": "literal",
      "line": 52
+    },
+    {
+     "id": "script:kb/_build_deck_numbers.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 71
     },
     {
      "id": "script:kb/_build_esl_fold_preview.py",
@@ -57263,7 +57515,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 3225
+     "line": 3263
     },
     {
      "id": "module:commons_data.js",
@@ -73592,7 +73844,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1091
+     "line": 1094
     },
     {
      "id": "module:coci_lookup.js",
@@ -73619,7 +73871,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 822
+     "line": 844
     },
     {
      "id": "module:commons_front.js",
@@ -80370,7 +80622,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1364
+     "line": 1367
     },
     {
      "id": "module:nc_cip_picker.js",
@@ -83747,7 +83999,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 2203
+     "line": 2235
     },
     {
      "id": "module:cpl_pathways.js",
@@ -101425,6 +101677,7 @@
     "tests/credential_volume_refresh_sql_proof.py",
     "tests/commons_handover_note_sql_proof.py",
     "tests/nc_cip_category_sql_proof.py",
+    "tests/collection_totals_sql_proof.py",
     "tests/handover_mark_filed_sql_proof.py",
     "tests/handover_pickup_test.py",
     "tests/ccr_doubt_test.py",
@@ -101738,6 +101991,7 @@
     "tests/clep_official_titles_test.py",
     "tests/fold_unclassified_test.py",
     "tests/exhibit_ai_checked_test.py",
+    "tests/exhibit_name_check_test.py",
     "tests/commons_status_build_test.py",
     "tests/commons_data_status_build_test.py",
     "tests/catalog_coverage_test.py",
@@ -101927,6 +102181,7 @@
     "tests/session_spend_build_test.py",
     "tests/how_numbers_test.py",
     "tests/deck_example_test.py",
+    "tests/deck_numbers_test.py",
     "tests/blocked_catalogs_test.py",
     "tests/blocked_hosts_test.py",
     "tests/cor_still_needed_test.py",
@@ -101999,6 +102254,7 @@
     "tests/powershell_ascii_test.py",
     "tests/custom_report_payload_test.py",
     "tests/partner_crosswalk_test.py",
+    "scripts/check_counts_in_logs.js",
     "scripts/check_generated.sh",
     "scripts/pages_size_check.sh"
    ],
@@ -102188,6 +102444,7 @@
     "kb/_build_commons_filters.py",
     "kb/_build_session_spend.py",
     "kb/_build_how_numbers.py",
+    "kb/_build_deck_numbers.py",
     "kb/_build_deck_example.py",
     "scripts/stamp_asset_versions.py"
    ],
@@ -103041,6 +103298,7 @@
   "kb/reference/credential_link_checks.json",
   "kb/reference/dash_aug8_baseline.json",
   "kb/reference/deck_pathway_example.json",
+  "kb/reference/deck_targets.json",
   "kb/reference/elumen_renamed_course_pages.json",
   "kb/reference/exhibits_corrections_2026-12-07_emergency_smpl",
   "kb/reference/exhibits_production_2026-12-04",
