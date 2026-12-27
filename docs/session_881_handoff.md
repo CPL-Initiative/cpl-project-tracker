@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 57 (18:52Z, after the twenty-first compact)
+- **THE HEADER IS LIVE** (#5609 merged 18:44Z, on the site 18:47Z). Seven of its pages opened there, wide and at phone size (CPL Library, Credential Catalog, My CPL Story, Innovation Showcase, Fact Sheet, veteran map, SkyView): the band shows on each, no page error, no sideways scroll. The Library's own list did not load in that look because this machine cannot reach the database; `library/cpl-overview/` was a wrong address of mine. Sierra's ridgeline logo shows on *Ask Sierra* there too (#5597). **Told Sam: not yet.**
+- **COBIx answered #5609 in four minutes and has not commented on #5603, #5605, #5606, #5607 or #5608** (Ready lines 17:39Z to 18:14Z). Asked on #3358, with the order: #5606, #5607, #5603, #5608, #5605.
+- Next in hand: match San Diego Continuing Education's department outcomes to its 97 program records (block 55).
+
 ## NEWEST STATE, 56 (18:46Z)
 - **#5609 (header, 25 pages) is cleared by COBIx** on `bbfa7c30c` (18:44Z); the workflow merges it. Push nothing to it. Then: look at five of the pages live, tell Sam, and rebase the links branch (block 54). COBIx's three optional improvements to `scripts/a11y.js` went to the links helper as one commit of its own.
 
