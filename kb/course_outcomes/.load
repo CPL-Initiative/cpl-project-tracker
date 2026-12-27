@@ -1,3 +1,3 @@
-host=elumen_wcc
-slugs=woodland_community
-run=2026-12-27T16:31Z S880 Woodland Community College outline read 52113989532, settled by #5590 (insert-only; 321 outlines read, all with an SLO list; two courses the state files under Yuba College load there with their flag)
+host=elumen_pvc
+slugs=palo_verde
+run=2026-12-27T16:35Z S880 Palo Verde College outline read 52113989532, settled by #5590 (insert-only; 414 outlines read, all with an SLO list)
