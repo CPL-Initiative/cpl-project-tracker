@@ -182,9 +182,11 @@ check("(2) an emptied M-ID has no member entry left", not [k for k in emptied if
 # (5) the committed file
 c = doc.get("counts") or {}
 landed, left_out = doc.get("landed") or [], doc.get("left_out") or []
+# A row folded on a person's look keeps its flags, so it is told apart from the rows the pattern folded by itself.
+kept, looked = doc.get("kept") or [], [r for r in folded if r.get("person_flags")]
 check("(5) every one of the CSV's 808 folds and 238 flagged rows is still in one list",
       [len(rows) + sum(r["from_list"] == name for r in landed + left_out) for rows, name in
-       ((folded, "folded"), (flagged + (doc.get("kept") or []), "flagged_for_review"))] == [808, 238]
+       (([r for r in folded if not r.get("person_flags")], "folded"), (flagged + kept + looked, "flagged_for_review"))] == [808, 238]
       and (c.get("folded"), c.get("flagged_for_review"), c.get("landed"), c.get("left_out"))
       == (len(folded), len(flagged), len(landed), len(left_out)), c)
 check("(5) the person-flagged rows sit under their own key, none folded",
@@ -195,10 +197,14 @@ check("(5) a row that left a list says why, and a landed one names its C-ID grou
 check("(5) no folded row is a With Support title", not [r for r in folded if cpf.is_support(r["title"], r["target_title"])])
 check("(5) every flagged row and every emptied M-ID has its recheck date",
       all(r.get("recheck_on") == "2026-12-09" for r in flagged + (doc.get("emptied_mids") or [])))
-check("(5) every folded row is dated and ruled", all(r.get("folded_on") == "2026-12-02" and r.get("ruled_by") == "Sam Lee"
-                                                     for r in folded))
+rulings = {(r["college"], r["course"], r["target"]): r for r in json.load(open(os.path.join(ROOT, "kb/reference/foldlook_rulings.json"), encoding="utf-8"))["rulings"]}
+said = lambda r: (rulings.get((r["college"], r["course"], r["target"])) or {})
+check("(5) every folded row is dated and ruled: the pattern's on December 2, and a looked-at one on the day of its own ruling",
+      all(r.get("ruled_by") and r.get("folded_on") == (said(r).get("date") if r.get("person_flags") else "2026-12-02") for r in folded)
+      and all(said(r).get("ruling") == "fold" for r in looked) and all(said(r).get("ruling") == "keep" for r in kept),
+      [(r["college"], r["course"], r.get("folded_on"), said(r).get("date"), said(r).get("ruling")) for r in looked if r.get("folded_on") != said(r).get("date")][:3])
 unplaced = {(u["college"], u["course"]) for u in doc.get("unplaced") or []}
-nulls = {(r["college"], r["course"]) for r in folded + flagged if not r.get("control_number")}
+nulls = {(r["college"], r["course"]) for r in folded + flagged + kept if not r.get("control_number")}
 check("(5) an unplaced row keeps its place with a null control number, and is listed with its reason",
       unplaced == nulls and all(u.get("reason") for u in doc.get("unplaced") or []), (sorted(unplaced), sorted(nulls)))
 check("(5) the source CSV is named with its sha256", len((doc.get("_source") or {}).get("sha256") or "") == 64)

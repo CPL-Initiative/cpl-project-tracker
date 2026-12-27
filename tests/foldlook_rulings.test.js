@@ -24,7 +24,11 @@ const B = require("../scripts/build_priority_items.js");
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
-const FOLDS = J("kb/reference/cid_pattern_folds.json");
+const FOLDS = J("tests/fixtures/cid_pattern_folds_before_rulings.json");
+/* The state before the rulings of 2026-12-26 were filed (S880): every check below starts from it, so a ruling on file never moves a count here. */
+const BEFORE = { "kb/reference/cid_pattern_folds.json": FOLDS, "kb/reference/foldlook_rulings.json": { rulings: [] }, "kb/reference/foldretire_rulings.json": { rulings: [] } };
+const build = (o) => B.build(Object.assign({}, o, { files: Object.assign({}, BEFORE, (o || {}).files) }));
+
 const FILE = J("kb/reference/foldlook_rulings.json");
 const FLAG = FOLDS.flagged_for_review, N = FLAG.length;   /* the counts come from the file: a refresh or a ruling moves them */
 const AT = "2026-12-06T09:00:00-08:00";
@@ -37,11 +41,16 @@ const MUS = FLAG.filter((x) => x.control_number === "CCC000632414");
 MUS.push(Object.assign({}, MUS[0], { college: "Citrus College" }));
 
 (async function () {
-  check("(0) the committed file has zero rulings; the fixture rows exist", Array.isArray(FILE.rulings) && FILE.rulings.length === 0 && /not a C-ID approval/.test(FILE._what)
+  check("(0) every ruling on file is a fold or a keep of a named course, with its day; the fixture rows exist", FILE.rulings.length >= 232 && FILE.rulings.every((r) => /^(fold|keep)$/.test(r.ruling) && r.college && r.course && r.target && /^\d{4}-\d\d-\d\d$/.test(r.date)) && /not a C-ID approval/.test(FILE._what)
     && ART && SOC && SOC.control_number == null && MUS.length === 2 && MUS[0].college !== MUS[1].college, [!!ART, SOC && SOC.control_number, MUS.length]);
 
-  /* ── (1) the committed files ── */
-  const doc = await B.build({ now: "2026-12-06T00:00:00Z", head: null });
+  /* The live files: a course ruled is out of the count, and the count is the file's own. */
+  const now = await B.build({ now: "2026-12-06T00:00:00Z", head: null }), open = J("kb/reference/cid_pattern_folds.json").flagged_for_review;
+  const card = now.items.find((x) => x.id === "foldlook"), done = new Set(FILE.rulings.map((r) => r.college + "|" + r.course + "|" + r.target));
+  check("(0) ⭐ the live card counts only the courses still open, and none of them is ruled", card ? card.n === open.length && card.sam_acted.length === FILE.rulings.length && !open.some((x) => done.has(x.college + "|" + x.course + "|" + x.target)) : !open.length, card && [card.n, open.length, card.sam_acted.length]);
+
+  /* ── (1) the files before any ruling ── */
+  const doc = await build({ now: "2026-12-06T00:00:00Z", head: null });
   const it1 = doc.items.find((x) => x.id === "foldlook");
   check("(1) ⭐ an empty rulings file leaves n at every flagged course and sam_acted empty", it1 && it1.n === N && it1.metric === N + " courses to fold or keep" && it1.sam_acted.length === 0, it1 && [it1.n, it1.metric]);
   check("(1) Start with still begins with Santa Ana College ART 233; the count names the rulings file", it1 && /\nStart with: Santa Ana College ART 233 Advanced Drawing to ARTS 205 \(level word differs/.test(it1.prompt)
@@ -49,7 +58,7 @@ MUS.push(Object.assign({}, MUS[0], { college: "Citrus College" }));
   check("(1) live_overlay names the overlay; needsSam unchanged", it1 && it1.live_overlay === B.LIVE_OVERLAY.foldlook && /cid_pattern_fold_look/.test(it1.live_overlay) && it1.needs_sam.ruling === true);
 
   /* ── (2) one fold, through the committed-file path the builder reads ── */
-  const doc2 = await B.build({ files: { "kb/reference/foldlook_rulings.json": { rulings: [row(ART, "fold", AT)] } }, now: "2026-12-06T00:00:00Z", head: null });
+  const doc2 = await build({ files: { "kb/reference/foldlook_rulings.json": { rulings: [row(ART, "fold", AT)] } }, now: "2026-12-06T00:00:00Z", head: null });
   const it2 = doc2.items.find((x) => x.id === "foldlook");
   check("(2) ⭐ one fold on Santa Ana College ART 233: n drops by one and the tail Acted on 1 more", it2 && it2.n === N - 1
     && it2.metric === (N - 1) + " courses to fold or keep; acted on 1 more: Santa Ana College ART 233 Dec 6, 2026", it2 && it2.metric);
@@ -59,7 +68,7 @@ MUS.push(Object.assign({}, MUS[0], { college: "Citrus College" }));
     && it2.sam_acted[0].what === "folded Santa Ana College ART 233 into ARTS 205" && /\nActed on this Dec 6, 2026: folded Santa Ana College ART 233 into ARTS 205\.\n/.test(it2.prompt), it2 && it2.sam_acted);
 
   /* ── unit cases on one page ── */
-  const page = await B.loadPage({});
+  const page = await B.loadPage({ files: BEFORE });
   const F = page.F, M = page.M, FL = F.foldlook, J0 = FL.FOLDLOOK;
   const job = () => F.jobItems(M, F.needsModel(M), {}).find((it) => it.key === "foldlook");
   const use = (rows) => { const D = FL.merge(J0, rows); M.foldlook = D; J0.data = D; return D; };
