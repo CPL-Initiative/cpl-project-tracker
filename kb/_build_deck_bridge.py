@@ -15,6 +15,7 @@ The slide 'review' (credit from another college, planned) has an example of its 
   its credit courses, colleges and pairs           unified_courses_members.js; a course with no units is noncredit and is left out, and a pair is two
                                                    courses at two different colleges
   the courses C-ID's faculty reviewers approved    kb/reference/cid_articulations.json, C-ID's own list, with the day it was taken
+  the colleges with approved CPL on its courses    kb/exhibits_adoption.json, for any credential
   the courses with a description on file           unified_courses_member_desc.js, in step with the members
   the courses whose outcomes are collected         the newest kb/status/mid_outcomes_compare_*.json.gz
 
@@ -143,6 +144,14 @@ def awarding(root, pick, mine):
     return {at[int(i)] for i, v in got.items() if v and any((at[int(i)], code(c)) in mine for c, _ in v[1])}
 
 
+def approved_cpl(root, i, mine, one):
+    """How many colleges have approved credit for prior learning, for any credential, on one of an ID's courses (MAP's nightly record). Sam, December 27, 2026:
+    approved CPL at one or more colleges "strengthens the case for it's use as a common course reference"."""
+    ad = read(root, "kb/exhibits_adoption.json")
+    at = [one.get(c.strip(), c.strip()) for c in ad["colleges"]]
+    return len({at[int(k)] for e in ad["credentials"].values() for k, v in (e.get("a") or {}).items() if v and any((at[int(k)], code(c)) in mine for c, _ in v[1])}) or None
+
+
 def named(c):
     """A college's name as it writes it: the members file holds Cañada College with a broken letter."""
     c = c.strip()
@@ -182,7 +191,8 @@ def review(root, pick, one, mem):
     said = maybe("the courses C-ID approved", lambda: approved(root, i, listed)) if pick["id_kind"] == "C-ID" else None
     out = {"id": i, "id_kind": pick["id_kind"], "course": pick["course"], "courses": len(keep), "colleges": len(set(at)),
             "pairs": sum(1 for n, a in enumerate(at) for b in at[n + 1:] if a != b), "approved": said and said[0], "approved_as_of": said and said[0] and said[1],
-            "descriptions": maybe("the descriptions on file", lambda: described(root, i, len(rows), keep)), "outcomes": maybe("the outcomes collected", lambda: outcomes(root, pick, listed)) or None}
+            "descriptions": maybe("the descriptions on file", lambda: described(root, i, len(rows), keep)), "outcomes": maybe("the outcomes collected", lambda: outcomes(root, pick, listed)) or None,
+            "cpl": maybe("the colleges with approved CPL", lambda: approved_cpl(root, i, set(zip(at, [n for _, n in listed])), one))}
     if pick.get("no_c_id"):   # the course an evaluator looks at: one that has no C-ID, so nothing has approved it yet
         out["no_c_id"] = maybe("the example with no C-ID", lambda: review(root, pick["no_c_id"], one, mem))
     return out

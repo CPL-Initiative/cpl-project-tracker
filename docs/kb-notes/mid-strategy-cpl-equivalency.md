@@ -60,6 +60,11 @@ transcribes CPL credit, every other one honors it when the student moves.
 The receiving college still has to find which of its own courses matches. **The shared ID is that evidence:** it shows that two courses
 with different titles and codes are the same course for CPL.
 
+**Approved CPL at one or more colleges strengthens the case** for the M-ID as a common course reference (Sam, December 27, 2026). Beside
+an M-ID, show how many of its colleges have approved credit for prior learning, for any credential, on one of its courses, counted from
+MAP's nightly record. On that day, Introduction to Unix/Linux (ITIS M1050) had it at 4 of its 20 colleges. A course with an approved C-ID
+needs no such case: it has already been approved, and nobody approves it again.
+
 CSU and UC are outside that duty. Subdivision (c) has the community college system work with CSU, and encourages work with UC, toward
 the same acceptance. An M-ID promises nothing on their behalf.
 
