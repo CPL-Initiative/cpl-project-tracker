@@ -177,7 +177,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hero-visual { min-height: 200px; } .field-for { flex-basis: 100%; max-width: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .piece:hover { transform: none; } }
+/* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): the College Collections blue, its light and the
+   seal come from public_band.css, and only the colors of what stands on it follow. A college's logo keeps its size on a light plate. On paper
+   the light ground stays. */
+@media screen {
+  .hero.cpl-band { --title: var(--on-band); --heading: var(--on-band); --link: var(--on-band); --accent: var(--on-band); --gold: var(--band-gold); --logo-plate: var(--on-band);
+    --sig-mark: var(--band-gold); --sig-glow: var(--band); --chip: color-mix(in srgb, var(--band) 90%, transparent); }
+  :root:not([data-theme="dark"]) .hero.cpl-band .sh-logo { box-shadow: 3px 0 0 3px var(--logo-plate), -3px 0 0 3px var(--logo-plate); }
+}
 </style>
+<link rel="stylesheet" href="./public_band.css">
 </head>
 <body>
 <a class="skip-link" href="#pieces">Skip to the library</a>
@@ -284,7 +293,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 </script>
 <!-- cpl-public-header:end -->
 <main id="main">
-  <section class="hero" aria-labelledby="lib-title">
+  <section class="hero cpl-band" aria-labelledby="lib-title">
     <div class="hero-content">
       <h1 id="lib-title">CPL Library</h1>
       <div class="title-accent" aria-hidden="true"></div>

@@ -412,6 +412,54 @@ function CONTRAST() {
     return stops.length ? stops : null;
   };
 
+  /* WHERE AN ELEMENT'S OWN WORDS PUT INK ON SCREEN. A ground no style can name is read off a photograph, pixel by pixel, so the area read has to be
+     the words' own. Until 2026-12-27 it was every line box under the element, which cried wolf once the public headers turned white on blue:
+       · a chip inside a sentence has its own ground and is measured on its own, yet its white counted against the sentence around it;
+       · a 210px name's line box starts above its letters, in the white row over the header;
+       · behind an open panel, or the slide in front, the photograph shows what lies over the word;
+       · a label kept for screen readers alone, a 1px box that clips its words, puts none on screen.
+     So: the element's own text, from its tallest letter to its lowest, where nothing opaque lies over it. */
+  const pen = document.createElement("canvas").getContext("2d");
+  const coveredAt = (el, x, y) => {
+    let t = document.elementFromPoint(x, y);
+    if (!t || t.contains(el) || el.contains(t)) return false;
+    for (; t && !t.contains(el); t = t.parentElement) {
+      const c = parse(getComputedStyle(t).backgroundColor);
+      if (c && c.a === 1) return true;
+    }
+    return false;
+  };
+  const inkBoxes = (el, cs) => {
+    const lines = [], open = [];
+    for (let q = el; q && q !== document.body; q = q.parentElement) {
+      const b = q.getBoundingClientRect();
+      if (b.width <= 1 && b.height <= 1 && getComputedStyle(q).overflow !== "visible") return { boxes: [], covered: true };
+    }
+    pen.font = cs.font;
+    el.childNodes.forEach((n) => {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      const range = document.createRange(); range.setStart(n, n.data.search(/\S/)); range.setEnd(n, n.data.trimEnd().length);   // a space beside a chip is no ink
+      const m = pen.measureText(cs.textTransform === "uppercase" ? n.textContent.toUpperCase() : n.textContent);
+      const above = Math.max(0, m.fontBoundingBoxAscent - m.actualBoundingBoxAscent - 1), below = Math.max(0, m.fontBoundingBoxDescent - m.actualBoundingBoxDescent - 1);
+      Array.from(range.getClientRects()).filter((r) => r.width > 1 && r.height > 1)
+        .forEach((r) => lines.push({ left: r.left, right: r.left + r.width, top: r.top + above, tall: Math.max(1, r.height - above - below) }));
+    });
+    // A word that takes no pointer is never the topmost hit, so nothing can be said of what covers it.
+    if (cs.pointerEvents === "none") open.push(...lines);
+    else lines.forEach((l) => {                    // 6px steps along the line; a step a panel's edge crosses is left out whole
+      const at = (x) => coveredAt(el, Math.min(x, l.right - 1), l.top + l.tall / 2);
+      let from = null;
+      for (let x = l.left, hid = at(x); x < l.right; x += 6) {
+        const next = at(x + 6);
+        if (!hid && !next && from === null) from = x;
+        if ((hid || next) && from !== null) { open.push({ ...l, left: from, right: x }); from = null; }
+        hid = next;
+      }
+      if (from !== null) open.push({ ...l, left: from });
+    });
+    return { boxes: open.map((l) => [l.left + scrollX, l.top + scrollY, l.right - l.left, l.tall]), covered: lines.length > 0 && !open.length };
+  };
+
   const results = [], unmeasurable = [], notPainted = [];
   const seen = new Set();
   /* THE PAGE BEHIND A NATIVE MODAL DIALOG IS NOT WHAT IS ON SCREEN. showModal() makes it inert without an [inert] mark and lays the dialog
@@ -472,9 +520,9 @@ function CONTRAST() {
     const text = (el.textContent || "").trim().slice(0, 40);
 
     if (image || (!bg && !stops)) {
-      const range = document.createRange(); range.selectNodeContents(el);
-      unmeasurable.push({ el: label, color: cs.color, why: image ? "image background" : "no opaque background found", fg, need, size, text,
-        boxes: Array.from(range.getClientRects()).filter((r) => r.width > 1 && r.height > 1).map((r) => [r.left + scrollX, r.top + scrollY, r.width, r.height]) });
+      const ink = inkBoxes(el, cs);
+      if (ink.covered) { seen.delete(label + "|" + cs.color); notPainted.push(label); return; }   // the next word of its kind is still measured
+      unmeasurable.push({ el: label, color: cs.color, why: image ? "image background" : "no opaque background found", fg, need, size, text, boxes: ink.boxes });
       return;
     }
 
@@ -783,7 +831,7 @@ function MOTION(known) {
           fails.forEach((f) => note(route.name, `contrast  ${f.ratio}:1 (needs ${f.need}) ${f.fg || "?"} on ${f.bg || "?"} ${f.el} ${f.size}px [${f.over}] "${f.text}"`));
           c.unmeasurable.forEach((u) => note(route.name, `contrast  unmeasurable: ${u.el} ${u.color} — ${u.why}`));
           if (verbose) console.log(`   ${route.name || "(page)"}: ${c.results.length - fails.length}/${c.results.length} painted pairs meet AA` +
-            (c.notPainted.length ? `; ${c.notPainted.length} not painted yet (opacity 0 — scroll reveal)` : ""));
+            (c.notPainted.length ? `; ${c.notPainted.length} not on screen (opacity 0, a scroll reveal; under an open panel; or for screen readers alone)` : ""));
 
           const h = await page.evaluate(HEADINGS);
           if (h.first !== 1) note(route.name, `headings  starts at h${h.first === null ? "—(none)" : h.first}, not h1`);

@@ -170,22 +170,24 @@ button { font: inherit; color: inherit; }
 .s-status.s-error { color: var(--sierra-crimson); font-weight: 600; }
 
 /* Arriving: starter questions where the paintings were, as words. The links and
-   starters read in regular weight (Sam, 2026-10-25). */
+   starters read in regular weight (Sam, 2026-10-25). Blue says clickable (Sam,
+   2026-12-27): a starter and New question carry no underline at rest; it returns
+   under the pointer and at keyboard focus. */
 .s-try { display: grid; gap: 4px; }
 .s-try-label { margin: 0; font: 700 .875rem var(--sierra-font); color: var(--sierra-heading); }
 .s-try-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
 .s-try-q {
   background: none; border: 0; padding: 4px 2px; min-height: 32px; cursor: pointer; text-align: left;
   font: 400 1rem var(--sierra-font); color: var(--sierra-cobalt);
-  text-decoration: underline; text-underline-offset: 3px;
+  text-decoration: none; text-underline-offset: 3px;
 }
-.s-try-q:hover { text-decoration-thickness: 2px; }
+.s-try-q:hover, .s-try-q:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
 .s-word {
   background: none; border: 0; padding: 8px 4px; min-height: 40px; cursor: pointer;
   font: 400 1rem var(--sierra-font); color: var(--sierra-cobalt);
-  text-decoration: underline; text-underline-offset: 3px;
+  text-decoration: none; text-underline-offset: 3px;
 }
-.s-word:hover { text-decoration-thickness: 2px; }
+.s-word:hover, .s-word:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* The views. The greeting stays in the accessibility tree while reading, so the
    page keeps its h1; it is clipped the way .s-sr is, never display:none. */
