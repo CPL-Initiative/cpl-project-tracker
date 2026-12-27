@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 77 (written Dec 27, about 20:40Z)
+
+- **[#5616](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5616), the receipts** (`claude/receipts-outlines-moves-s880`, worktree `$S/verify`, head `18d0885bc`): live reads for Yuba, Canyons, Ventura, Moorpark, Oxnard and the 40 moves; the Library record's receipt without its link; two tracked rows closed. High-risk path (`kb/migrations/`), so it needs *Ready for COBIx review on <head>* once `test` is green, which waits on #5615.
+- **Not needed after all:** clearing `vcccd_course_search.run`. An emptied file would make the reader's step fail, and as it stands it starts nothing.
+- **Still owed on the Courses rulings:** `python3 kb/fold_rulings.py --live <export> --write` and `kb/_build_cid_pattern_folds.py --refresh`, then their own small pull request.
+- **Merge order now:** #5615 (fixes `main`), then #5614 (the M-ID life slide), #5616, #5610.
+
 ## NEWEST STATE, 76 (written Dec 27, about 20:33Z by the clock; 72 to 75 below carry times up to ten minutes ahead of it)
 
 - **#5610 pushed with its mend** (`07393c059`), text updated, COBIx answered. Its `test` will fail until #5615 lands, because `main` is red. **Left:** post *Ready for COBIx review on 07393c059b514cd0ec8567a88534b39ec64bcafd* once `test` is green on its head (or on the head the workflow freshens).
