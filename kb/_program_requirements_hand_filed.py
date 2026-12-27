@@ -118,6 +118,18 @@ def sha(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+def before_outcomes(rec: dict) -> dict:
+    """A record file as it stood before printed program outcomes were added to it (its plo_handover block, S819 and
+    S880). A manifest pins the record as filed, and a hand-over of outcomes only adds."""
+    h = rec.get("plo_handover")
+    if not isinstance(h, dict):
+        return rec
+    out = json.loads(json.dumps(rec))
+    del out["plo_handover"]
+    out["record"]["program"]["outcomes"] = (h.get("before") or {}).get("outcomes") or []
+    return out
+
+
 def hand_filed_record(staged: dict, staged_sha: str, batch: str = BATCH) -> dict:
     """The record as filed: the staged record less its staging block, with the batch's hand run and the hand_filed
     block."""
@@ -249,7 +261,7 @@ def check(manifest_file: str = MANIFEST, dest_dir: str = COLLEGE_DIR) -> list[st
             except (OSError, ValueError):
                 bad.append("%s %s: not filed" % (slug, r["control_number"]))
                 continue
-            if sha(rec) != r["sha256"]:
+            if sha(before_outcomes(rec)) != r["sha256"]:
                 bad.append("%s %s: the filed record differs from the manifest" % (slug, r["control_number"]))
     return bad
 
