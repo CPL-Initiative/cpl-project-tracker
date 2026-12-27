@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 89 (written Dec 27, about 21:18Z)
+
+- **Told Sam (this turn):** the links picture and #5619; find and replace is on the live site (College Collections, the Exhibits list, the words *Find and replace*), not seen on screen from here because the list needs the database; the life slide goes live when its tests pass; Sierra's header is being built and will be shown first. **ASKED SAM, once: should the funding page's own links lose their underline too?** Until a yes, that page stays as it is.
+- **Helper at work on Sierra's header:** `a74865bd88e02bcd2`, branch `claude/sierra-header-s880` cut from `78a83e5f4` (rebase onto `main` after #5619 merges: `git rebase --onto origin/main 78a83e5f4`). Goes live only after Sam sees the built page and says yes.
+- **On the live site at 21:12Z:** find and replace (#5610), *Approved CPL* on the review slide (#5613). Not yet looked for: the official course text (#5605).
+- **Next:** #5616's Ready line when `test` is green; then the old Exhibits list and its side panel leave the tab (`docs/reference/commons_views_retirement_plan.md`, item 12, part 4); the Courses rulings' fold.
+
 ## NEWEST STATE, 88 (written Dec 27, about 21:16Z)
 
 - **#5614 pushed** with one line changed (*one course descriptor, the paper behind a C-IDx*), because the merge workflow said only a push would move it: it had freshened it while `main` was still red. COBIx told on the pull request. Low risk: it merges when `test` is green. Then see it live and tell Sam.
