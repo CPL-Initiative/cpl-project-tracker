@@ -1,0 +1,10 @@
+const { chromium } = require("playwright"), fs = require("fs"), [, , PORT] = process.argv;
+const rows = [{ course_code: "IWAP 40.07", kind: "slo", outcomes: JSON.parse(fs.readFileSync(__dirname + "/slos_iwap4007.json", "utf8")), source_url: "https://cerritos.simplesyllabus.com/api2/doc-html/5d3lmfstq" }];
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  await p.route("**/kb/status/deck_numbers.json*", (r) => r.fulfill({ contentType: "application/json", body: fs.readFileSync(__dirname + "/real_numbers.json", "utf8") }));
+  await p.route(/supabase\.co/, (r) => r.fulfill({ status: 200, contentType: "application/json", body: /course_outcomes/.test(r.request().url()) && /course_code=in/.test(r.request().url()) ? JSON.stringify(rows) : "[]" }));
+  await p.goto("http://127.0.0.1:" + PORT + "/index.html#commons/lists/slides", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await p.waitForSelector("#commons-deck h3", { timeout: 60000 }); await p.waitForTimeout(1200);
+  await p.evaluate(() => { window.print = () => {}; document.getElementById("commons-deck-print-go").click(); }); await p.emulateMedia({ media: "print" }); await p.waitForTimeout(300);
+  console.log(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll(".deck-page")].map((g, i) => { const t = g.getBoundingClientRect(), h = g.querySelector("h3").getBoundingClientRect(), s = g.querySelector(".deck-slide"); let low = 0; g.querySelectorAll("*").forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && r.height) low = Math.max(low, r.bottom - t.top); }); return [i + 1, Math.round(t.width) + "x" + Math.round(t.height), Math.round(h.left - t.left), Math.round(h.top - t.top), Math.round(h.height), parseFloat(getComputedStyle(g.querySelector("h3")).fontSize), Math.round(low)].join(" "); }))).replace(/","/g, "\n"));
+  await b.close(); })().catch((e) => { console.error(String(e.stack || e).slice(0, 500)); process.exit(1); });
