@@ -2512,6 +2512,15 @@
       ".ccol-desk-top h3{margin:0;font-size:16px;}",
       ".ccol-ai-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;}",
       ".ccol-ai-pick span{display:block;font-size:12px;color:var(--cmn-muted);}",
+      ".ccol-ai-pick input{font:inherit;width:100%;box-sizing:border-box;min-height:32px;padding:2px 8px;border:1px solid var(--cmn-muted);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
+      ".ccol-swap-tick{display:flex;gap:8px;align-items:flex-start;min-height:24px;}",
+      ".ccol-swap-tick input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--cmn-accent);}",
+      ".ccol-swap-tick span span{display:block;overflow-wrap:anywhere;}",
+      ".ccol-swap-list{list-style:none;margin:10px 0 0;padding:0;}",
+      ".ccol-swap-list li{padding:8px 0;border-top:1px solid var(--cmn-line);}",
+      ".ccol-swap-list p{margin:2px 0 0 28px;}",
+      ".ccol-swap-list p:empty{display:none;}",
+      ".ccol-swap-was{color:var(--cmn-muted);}",
       ".ccol-ai-pick select{font:inherit;width:100%;min-height:32px;border:1px solid var(--cmn-muted);border-radius:6px;background:var(--cmn-surface);color:inherit;}",
       "#ccol-ai-list{margin:0 0 8px;padding-left:22px;line-height:1.45;}",
       "#ccol-ai-list li{margin:0 0 12px;}",
@@ -2952,7 +2961,7 @@
   /* A job whose round can look a code up opens when it is off the Priority List too, so a finished job still corrects one. It has no number. */
   function jobHere(id) {
     var e = jobTable() && jobTable().entry(id), K = roundOf(id), b = e && listBot(e.list);
-    return jobOf(id) || (PRIO.data && e && e.name && K && K.find ? { id: id, name: e.name, pillar: "Curate", list: "", owner_bot: b ? { area: b.area } : null } : undefined);
+    return jobOf(id) || (PRIO.data && e && e.name && (e.box || K && K.find) ? { id: id, name: e.name, pillar: "Curate", list: "", owner_bot: b ? { area: b.area } : null } : undefined);
   }
   /* A key number's figure: { n, done } where n is null when its source is unread, never a zero. */
   function figureOf(q) {
@@ -3945,20 +3954,21 @@
     }
     function press(id, text, go, off, main) { var b = el("button", { type: "button", class: main ? "ccol-next" : "ccol-word", id: id, text: text, disabled: F.busy || off ? "" : null }); b.addEventListener("click", go); return b; }
     function done(text) { F.busy = false; F.said = text; if (state.swap === F) repaint("#ccol-swap"); }
+    function named(n) { return fmt(n) + (n === 1 ? " title" : " titles"); }
     function lost() { done("COBI’s records could not be read just now. Try again."); }
     function show() {
       if (!F.find) return done("Type the words to find.");
       F.busy = true; F.plan = null; F.took = []; F.said = "Reading the titles and what people saved…"; repaint("#ccol-swap");
       return loadSaver().then(function () { return T.items(titles); }).then(function (items) {
         F.plan = T.rows(items, F); F.plan.forEach(function (r) { r.on = !r.lack; });
-        done(F.plan.length ? count(F.plan.length, "title") + " would change." + (F.plan.length > SWAP_MOST ? " The first " + fmt(SWAP_MOST) + " are here; show the changes again after saving them." : "") : "None of these " + fmt(titles.length) + " titles holds those words there.");
+        done(F.plan.length ? named(F.plan.length) + " would change." + (F.plan.length > SWAP_MOST ? " The first " + fmt(SWAP_MOST) + " are here; show the changes again after saving them." : "") : "None of these " + fmt(titles.length) + " titles holds those words there.");
       }).catch(lost);
     }
     function mine() { return (F.plan || []).slice(0, SWAP_MOST).filter(function (r) { return r.on && !r.lack && !r.saved; }); }
     function save() {
       var go = mine(), n = 0, stopped = 0;
       F.busy = true; F.took = []; F.said = "Saving…"; repaint("#ccol-swap");
-      function end(more) { done("Saved " + fmt(n) + " of " + fmt(go.length) + "." + (stopped ? " " + count(stopped, "title") + (stopped === 1 ? " was" : " were") + " not saved, for the reason beside " + (stopped === 1 ? "it." : "each.") : "") + (more || "")); }
+      function end(more) { done("Saved " + fmt(n) + " of " + fmt(go.length) + "." + (stopped ? " " + named(stopped) + (stopped === 1 ? " was" : " were") + " not saved, for the reason beside " + (stopped === 1 ? "it." : "each.") : "") + (more || "")); }
       function next(i) {
         if (i >= go.length) return end();
         var r = go[i], at = document.getElementById("ccol-swap-said"); r.stop = "";

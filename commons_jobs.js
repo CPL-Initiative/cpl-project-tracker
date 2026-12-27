@@ -974,7 +974,7 @@
     course: { list: "courses", name: "Correct a common course", files: [], pick: function () { return { words: "one common course", round: [], items: [], find: courseFound }; } },
     title: { list: "exhibits", name: "Correct an exhibit title", files: [], pick: function () { return { words: "one exhibit title", round: [], items: [], find: titleFound }; } },
     /* Off the Priority List too: a word beside the Exhibits list opens it. Its box is in commons_canonical_lists.js (swapNode). */
-    replace: { list: "exhibits", name: "Find and replace in exhibit titles", files: [] },
+    replace: { list: "exhibits", name: "Find and replace in exhibit titles", files: [], box: true },
     misfile: { list: "courses", files: [HELD, RULINGS.misfile.file], pick: function (F, D) {
       var open = misfileItems(F[HELD], D);
       return { keys: open.map(function (x) { return x.key; }), words: "the courses with no ruling yet", round: open };
