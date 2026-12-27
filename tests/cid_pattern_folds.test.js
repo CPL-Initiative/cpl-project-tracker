@@ -59,8 +59,10 @@ const DAY = dnum("2026-12-15"), RECHECK = mondayAfter(DAY);
   const FO = F.foldsOf(FOLDS);
   check("(1) foldsOf reads the emptied M-IDs and the flagged rows", FO && FO.emptied.length === FOLDS.emptied_mids.length && FO.emptied.length > 0
     && FO.flagged.length === FOLDS.flagged_for_review.length && FO.folded === FOLDS.folded.length, FO && [FO.emptied.length, FO.flagged.length, FO.folded]);
-  check("(1) three real examples for a person's first look", FO && FO.examples.length === 3
-    && FO.examples[0].college === "Santa Ana College" && FO.examples[0].course === "ART 233" && FO.examples[0].target === "ARTS 205", FO && FO.examples[0]);
+  /* The builder names one example for each kind of flag, up to three; the rulings of 2026-12-26 left one kind. */
+  const EX = FOLDS.flagged_examples, open = (e) => FOLDS.flagged_for_review.some((r) => r.college === e.college && r.course === e.course && r.target === e.target);
+  check("(1) the real examples for a person's first look come from the file, and each is still flagged", FO && FO.examples.length === EX.length && EX.length <= 3
+    && (EX.length > 0 || !FOLDS.flagged_for_review.length) && FO.examples.every((e, i) => e.course === EX[i].course && open(e)), FO && FO.examples[0]);
   check("(1) no file, no jobs", F.foldsOf(null) === null);
 
   // (2)
@@ -72,8 +74,9 @@ const DAY = dnum("2026-12-15"), RECHECK = mondayAfter(DAY);
       && F.JOB_CARD.foldretire === "courses" && /to retire/.test(R.metric) && /Nothing is deleted/.test(R.holds), R);
   check("(2) ⭐ the flagged rows are one Curate job for a person's look, Sam's, rechecked on the first Monday after the data day, on the Courses card",
     L && L.pillar === "Curate" && L.n === FOLDS.flagged_for_review.length && L.owner === "CPL curator" && L.recheck === RECHECK && F.JOB_CARD.foldlook === "courses", L);
-  check("(2) the flagged job's first line names Santa Ana College ART 233 Advanced Drawing to ARTS 205 and its flag",
-    L && /^Santa Ana College ART 233 Advanced Drawing to ARTS 205 \(level word differs/.test(L.first), L && L.first);
+  const e0 = EX[0];
+  check("(2) the flagged job's first line names the first example, its C-ID and its flag",
+    L && L.first.indexOf([e0.college, e0.course, e0.title, "to", e0.target].join(" ") + " (" + String(e0.person_flags).slice(0, 20)) === 0, L && L.first);
   check("(2) the emptied job's first line names a real M-ID", R && R.first.indexOf(FOLDS.emptied_mids[0].mid) === 0, R && R.first);
 
   // (5) a fold not applied is said on the Priority List (COBIx's review of #4101), never skipped in silence
