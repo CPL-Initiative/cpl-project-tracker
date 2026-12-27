@@ -79,7 +79,6 @@
     BAND + ".is-tall.no-story .cplpf-head { min-height:0; padding-bottom:44px; }",
     BAND + " .shh { background:none; color:inherit; --title:var(--on-band, var(--white)); --heading:var(--on-band, var(--white)); --sig-mark:var(--band-gold, var(--mustard-on-dark)); --sig-glow:color-mix(in srgb, var(--band, var(--seal-blue)) 95%, transparent); --logo-plate:var(--on-band, var(--white)); --logo-pad:5px 9px; --photo-black:var(--lib-photo-fill-black); --photo-kevin:var(--lib-photo-fill-kevin); min-height:clamp(440px, 33vw, 540px); }",
     BAND + " .shh-sig { padding-left:var(--cplpf-side); }",
-    BAND + " .shh .sh-name { color:inherit; }",
     BAND + " .shh-slide { opacity:0; transition:opacity 1.2s; }",
     BAND + " .shh-slide.on { opacity:1; }",
     BAND + " .cplpf-pause { position:absolute; z-index:4; right:16px; bottom:12px; min-height:26px; padding:2px 12px; border:0; border-radius:999px; font:400 .92rem/1.5 " + SANS + "; color:inherit; background:color-mix(in srgb, var(--band, var(--seal-blue)) 88%, transparent); text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
