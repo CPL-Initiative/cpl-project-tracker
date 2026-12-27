@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 79 (written Dec 27, about 20:50Z)
+
+- **Exhibit names follow-up to #5583: built, committed and pushed** on `claude/exhibit-names-kinds-s880` (worktree `$S/official`), **no pull request yet.** Three narrow holds (`reordered`, `colon-and`, `generic` for a bare program name after a school's name), the dry run lists passing names by evidence, one sentence in the fixture. 79 names passed before, 73 now; the six held: Automotive Technology, Dental Assisting, Medical Core, Nursing Skills and Clinical Simulation Laboratory Beginning, Proofreading and Text-Editing Skills, Safety & Survival. COBIx's option A as written (hold every reordered name) was NOT built: moving the level word last is Sam's Rule 5g (2026-07-08).
+- **Left on it:** `$S/mv/gen_names.log` (want `exit=0`) and `$S/mv/eac.log` (want `exit=0`); put both results in `$S/posts/pr_names3.md` where it says GEN and EAC; open the pull request (low risk: `kb/*.py`, tests; ready at once); say on it that option A was narrowed and why.
+- **COBIx's second comment on #5610** names a narrow race: if someone saves between `stands` and `take`, `take` can drop the added rows and return before it puts the replaced name back. Follow-up after the merge: one `commons_save` call that checks and writes from one read, for every lightning round.
+- **Then:** Sierra's page (the blue header). The helper on links (`a74865bd88e02bcd2`) drew its two pictures, so give it that page when it reports.
+
 ## NEWEST STATE, 78 (written Dec 27, about 20:36Z)
 
 - **COBIx cleared #5614** (head `57b1e0f11`, `main` merged in by the workflow) **and #5610** (head `07393c059`), so #5610 needs no Ready line. Both merge once #5615 is in and their `test` is green.
