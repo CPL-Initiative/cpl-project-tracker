@@ -2700,7 +2700,7 @@
   function jobTail() { return state.job ? "/job/" + state.job + (state.seek ? "/" + encodeURIComponent(state.seek) : "") : ""; }
   function address() {
     var tab = state.tab || "subjects";
-    if (state.how) return "commons/lists/procedures" + (state.how === "database" ? "/database" : "");
+    if (state.how) return "commons/lists/procedures";
     if (state.deck) return "commons/lists/slides" + (state.deck !== "cover" ? "/" + state.deck : "");
     var tail = jobTail(), A = state.desk === "assist" && state.ai;
     if (tail) return "commons/lists/" + tab + tail;
@@ -3233,24 +3233,24 @@
     (state.host.closest("#tab-commons") || document.body).appendChild(d);
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
   }
-  /* Procedures, the two linked drawings (Sam, 2026-12-26: "a visual schematic ... showing the tech stack and procedures"; "add a button to it on the CC header").
+  /* Procedures, one drawing; the database schema beside it is a slide since 2026-12-27 (Sam, 2026-12-26: "a visual schematic ... showing the tech stack and procedures"; "add a button to it on the CC header").
      commons_how.js draws it and is read on the press. #commons/lists/procedures is its own address, so the link can be sent to a reader. */
   function onPress(file, name, done) {
     if (window[name]) { done(); return; }
     if (window.CPL_TABS && CPL_TABS.loadScript) { CPL_TABS.loadScript(file, name, done); return; }
     var sc = document.createElement("script"); sc.src = file; sc.onload = done; sc.onerror = done; document.head.appendChild(sc);
   }
-  function openHow(view) {
+  function openHow() {
     function show() {
       if (!state.how) return;
       if (!window.CPL_COMMONS_HOW) { state.how = false; noteAddress(); return; }
-      CPL_COMMONS_HOW.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), view: state.how, turned: function (v) { state.how = v; noteAddress(); }, deck: function () { openDeck(); }, closed: function (left) {
+      CPL_COMMONS_HOW.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), deck: function (slide) { openDeck(slide); }, closed: function (left) {
         state.how = false; if (left) return;   /* the reader went somewhere else: that address stands */
         noteAddress();
         var b = document.getElementById("ccol-how-open"); if (b) b.focus();
       } });
     }
-    state.how = view === "database" ? view : "flow"; noteAddress();
+    state.how = true; noteAddress();
     onPress("commons_how.js", "CPL_COMMONS_HOW", show);
   }
   /* The same story as slides (Sam, 2026-12-26: "add a slide deck button to a deck based on all this. start with vision and basics and move progressively to
@@ -3271,7 +3271,7 @@
       if (!window.CPL_COMMONS_DECK || !window.CPL_COMMONS_HOW) { state.deck = ""; noteAddress(); return; }
       CPL_COMMONS_DECK.open({ host: state.host.closest("#tab-commons"), light: lightOver(LIGHT.how, 1), at: state.deck, how: CPL_COMMONS_HOW, vision: VISION, numbers: numbers, example: got[1], deck: got[2], bridge: got[3], outcomes: outcomes, subtitle: SUBTITLE,
         cards: function () { return shownLists().filter(function (k) { return META[k].mission; }).map(function (k) { var n = session() ? tabCount(k) : ""; return { key: k, name: META[k].label, line: META[k].mission + ".", count: /^[1-9]/.test(n) ? n : "" }; }); },
-        draw: function (view) { openHow(view); }, moved: function (key) { state.deck = key; noteAddress(); }, closed: function (left) {
+        draw: function () { openHow(); }, moved: function (key) { state.deck = key; noteAddress(); }, closed: function (left) {
           state.deck = ""; if (left) return;
           noteAddress();
           var b = document.getElementById("ccol-deck-open"); if (b) b.focus();
@@ -5295,8 +5295,8 @@
     if (deck) CPL_COMMONS_DECK.away();
     else if (p[0] !== "slides" && state.deck) { state.deck = ""; deckTurn += 1; }   /* gone elsewhere while the deck was still loading: it stays shut */
     if (p[0] === "slides") { if (how) CPL_COMMONS_HOW.away(); return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openDeck(p[1]); return v; }); }
-    if (p[0] === "procedures" && how) { CPL_COMMONS_HOW.turn(p[1]); return null; }   /* one drawing is open: its address turns to the other */
-    if (p[0] === "procedures") return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openHow(p[1]); return v; });
+    if (p[0] === "procedures" && how) return null;   /* it is open */
+    if (p[0] === "procedures") return Promise.resolve(bootList(root, shownLists()[0], opts)).then(function (v) { openHow(); return v; });
     if (how) CPL_COMMONS_HOW.away();   /* Back, or another address, puts it away */
     function jobAt(id) { var to = jobTable() ? jobTable().address(id) : ""; return to ? to.slice("#commons/lists/".length) : "assist"; }
     function open(to) { return Promise.resolve(to === "assist" ? boot(root, to, opts) : bootList(root, to, opts)).then(function (v) { if (location.hash === at) noteAddress(); return v; }); }

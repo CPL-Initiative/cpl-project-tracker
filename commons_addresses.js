@@ -39,6 +39,7 @@
     /* A job opens on the list that carries it, which the page finds (boot in commons_canonical_lists.js). */
     ["commons/jobs", function (p) { return "#commons/lists/" + (p[0] ? "job/" + p[0] : "assist"); }],
     ["commons/needs-you", "#commons/lists/assist"],
+    ["commons/lists/procedures/database", "#commons/lists/slides/schema"],   /* the interactive schema is a slide (Sam, 2026-12-27) */
     ["commons/subjects", subjects],
     ["canonical-subj4", "#commons/lists/subjects"],
     ["cr-reference", function (p) { return "#commons/lists/crs" + (QUEUES.indexOf(p[0]) >= 0 ? "/" + p[0] : ""); }],
