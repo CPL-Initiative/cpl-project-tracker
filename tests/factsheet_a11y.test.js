@@ -293,9 +293,11 @@ check("the program reads CPL Initiative, outside Sam's title",
 //
 //  (i1) LINKS IN RUNNING TEXT (WCAG 1.4.1, axe link-in-text-block, 21 links).
 //       Cobalt against the body ink is 1.25-1.35:1, so color alone could not
-//       mark a link in a sentence or a list. Links are underlined at rest; the
-//       only opt-outs are links that carry another cue, and no link in prose
-//       may wear an opt-out's selector.
+//       mark a link in a sentence or a list. Since 2026-12-27 a link carries no
+//       underline at rest (Sam: "just rely on the blue to indicate clickable");
+//       weight 600 is the cue that is not color, and the underline returns under
+//       the pointer and at keyboard focus. The only opt-outs from that weight are
+//       links that stand alone, and no link in prose may wear an opt-out's selector.
 {
   const noComments = CSS.replace(/\/\*[\s\S]*?\*\//g, "");
   const p = noComments.indexOf("@media print");
@@ -310,16 +312,19 @@ check("the program reads CPL Initiative, outside Sam's title",
   }
   const rules = [...screen.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [m[1].trim(), m[2]]);
   const bareA = rules.find(([sel]) => sel === "a");
-  check("(i1) CSS: a link is underlined at rest",
-    !!bareA && /text-decoration:\s*underline/.test(bareA[1]) && /text-underline-offset:\s*3px/.test(bareA[1]));
-  const OPT_OUT = [".toc a", ".res a.res-title", ".skip-link"];
-  const offenders = rules.filter(([sel, body]) => /text-decoration:\s*none/.test(body) &&
+  check("(i1) CSS: ⭐ a link has no underline at rest and weight 600, the cue that is not color",
+    !!bareA && /text-decoration:\s*none/.test(bareA[1]) && /font-weight:\s*600/.test(bareA[1]) && /text-underline-offset:\s*3px/.test(bareA[1]));
+  const back = (sel) => (rules.find(([s]) => s === `${sel}:hover, ${sel}:focus-visible`) || [])[1] || "";
+  check("(i1) CSS: ⭐ the underline returns under the pointer and at keyboard focus, on a link and on a control",
+    ["a", ".btn"].every((sel) => /text-decoration:\s*underline/.test(back(sel))) && /text-decoration:\s*none/.test((rules.find(([s]) => s === ".btn") || [])[1] || ""));
+  const OPT_OUT = [".toc a", ".person .pe a", ".res a.res-title", ".skip-link"];
+  const offenders = rules.filter(([sel, body]) => /font-weight:(?!\s*600\b)/.test(body) &&
     sel.split(",").map((s) => s.trim()).some((s) => /(^|[\s>+~])a([.:#\[]|$)|\.skip-link/.test(s) && OPT_OUT.indexOf(s) < 0));
-  check("(i1) CSS: only the Contents list, resource titles and the skip link drop the underline" +
+  check("(i1) CSS: only the Contents list, an email under a name, the resource titles and the skip link set another weight" +
     (offenders.length ? " (also: " + offenders.map((r) => r[0]).join(" | ") + ")" : ""), offenders.length === 0);
   const prose = [...d.querySelectorAll("main p a, main li a, main figcaption a, main .note a, main h3 a, .cplh-page > a, footer a")];
   const optedOut = prose.filter((a) => a.matches(OPT_OUT.join(", ")));
-  check("(i1) every link in running text (" + prose.length + ") keeps the underline: none wears an opt-out selector",
+  check("(i1) every link in running text (" + prose.length + ") keeps that weight: none wears an opt-out selector",
     prose.length >= 21 && optedOut.length === 0);
 }
 

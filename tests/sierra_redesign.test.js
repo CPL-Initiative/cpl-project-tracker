@@ -330,6 +330,12 @@ function ask(w, text) {
         const m = new RegExp("\\" + sel + " \\{[^}]*font: (\\d+) ").exec(CSS);
         return m && m[1] === "400";
       }) && /\.s-theme-btn\[aria-pressed="true"\] \{[^}]*font-weight: 700/.test(CSS));
+    // Blue says clickable (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable").
+    check("(8) ⭐ a starter and New question carry no underline at rest; it returns under the pointer and at keyboard focus",
+      [".s-try-q", ".s-word"].every(function (sel) {
+        const at = CSS.split(sel + " {")[1] || "", back = CSS.split(sel + ":hover, " + sel + ":focus-visible {")[1] || "";
+        return /text-decoration: none/.test(at.split("}")[0]) && /text-decoration: underline/.test(back.split("}")[0]);
+      }));
     check("(8) the side bar asks for the panel, with the host's theme", /'\?panel=1&theme='/.test(fs.readFileSync("sierra/sidebar.js", "utf8")));
     // The CPL Initiative mark in her footer (Sam, 2026-10-24: "Maybe put the CPL Initiative logo in her footer").
     const foot = (HTML.match(/<footer class="s-foot">[\s\S]*?<\/footer>/) || [""])[0];

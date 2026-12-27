@@ -89,13 +89,14 @@ header.brand .sub { font-size: 0.82rem; opacity: 0.85; }
 }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn {
-  /* Controls are underlined words (Sam, 2026-10-09): no border, no fill, 24px tall. */
+  /* Controls are words (Sam, 2026-10-09): no border, no fill, 24px tall. Blue says clickable (Sam, 2026-12-27): no underline at
+     rest; it returns under the pointer and at keyboard focus. */
   display: inline-flex; align-items: center; min-height: 24px;
   border: 0; background: none; color: var(--cobalt); font: inherit; font-size: 0.95rem; font-weight: 600;
   padding: 2px 0; cursor: pointer;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration: none; text-underline-offset: 3px;
 }
-.btn:hover { text-decoration-thickness: 2px; }
+.btn:hover, .btn:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
 .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--cobalt); outline-offset: 2px;
 }
@@ -106,8 +107,7 @@ header.brand .btn { color: var(--on-seal); }
 header.brand .btn:focus-visible { outline-color: var(--on-seal); }
 /* The public header standard (Sam, 2026-12-27: "a new standard for all of our public views"): on its own, the portal's header
    carries the College Collections light and seal (../library/public_band.css). Its small words stand in the light's brightest
-   corner, on a 38 percent shade of the band, and its link shows its underline under the pointer and the keyboard only. */
-@media screen { header.brand.cpl-band a.btn:not(:hover, :focus-visible) { text-decoration-line: none; } }
+   corner, on a 38 percent shade of the band. */
 @media screen and (min-width: 1181px) {
   header.brand.cpl-band > div:first-child { --shade: color-mix(in srgb, var(--band) 38%, transparent); background: var(--shade); box-shadow: 0 0 8px 5px var(--shade); }
 }

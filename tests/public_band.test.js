@@ -60,6 +60,8 @@ const pieces = fs.readdirSync(path.join(ROOT, "library")).filter((d) => fs.exist
 const outside = pieces.filter((d) => { const t = read("library/" + d + "/index.html"); return !/sierra\/sidebar\.js/.test(t) || !HEAD.test(t); });
 check("(4) every Library piece takes it through piece_header.js", pieces.length > 10 && JSON.stringify(outside) === JSON.stringify(SKETCH), outside);
 // Inside COBI the portal and the veteran map keep the header they had.
+const PORTAL = read("kb-portal/styles.css"), WORD = (PORTAL.match(/\n\.btn \{([^}]*)\}/) || [])[1] || "", BACK = (PORTAL.match(/\n\.btn:hover, \.btn:focus-visible \{([^}]*)\}/) || [])[1] || "";
+check("(3) the KB portal's words carry no underline at rest; it returns under the pointer and at keyboard focus", /text-decoration: none/.test(WORD) && /font-weight: 600/.test(WORD) && /text-decoration: underline/.test(BACK), [WORD, BACK]);
 check("(4) framed in COBI, the portal's header drops it", /if \(window\.self !== window\.top\) document\.querySelector\("header\.brand"\)\.classList\.remove\("cpl-band"\)/.test(read("kb-portal/index.html")));
 check("(4) framed in COBI, the veteran map's header drops it", read("veteran-sprint-map/ca_cpl_map_selfcontained.html").includes('if(document.documentElement.classList.contains("embed"))document.querySelector("main>header").className="";'));
 console.log(n - bad + "/" + n + " checks passed"); process.exit(bad ? 1 : 0);
