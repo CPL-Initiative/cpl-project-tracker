@@ -21,7 +21,7 @@
   var STAFF = "College staff or faculty", SERVED = "Serving or served in the military";
   var ADOPT = "Credentials our college could adopt", CREDIT = "Credit for experience";
   var TRADE = "An apprenticeship or job training", SCHOOL = "A high school or adult school class", CARD = "A safety card, license or exam",
-    MILITARY = "Military training", FRESH = "Starting fresh", ANY = "Any college";
+    MILITARY = "Military training", COURSE = "A course at another college", FRESH = "Starting fresh", ANY = "Any college";
   function staff(said) { return said[0] === STAFF; }
   /* The questions, Sierra's line above each, and the choices the answers so far leave. */
   var ASKS = [
@@ -29,8 +29,8 @@
       of: function () { return ["A student, or thinking about college", SERVED, "A counselor helping a student", STAFF]; } },
     { q: "Your goal", say: "Good to meet you. Tell me where you\u2019re headed.",
       of: function (said) { return staff(said) ? [ADOPT, "One program, start to end"] : ["A career", "A degree or certificate", CREDIT]; } },
-    { q: "Your experience", say: "Now the part that can save you time: anything you\u2019ve already learned.",
-      of: function (said) { return staff(said) ? null : [TRADE, SCHOOL, CARD, MILITARY, FRESH]; } },
+    { q: "Your experience", say: "Do you have training, a certificate or college courses already?",
+      of: function (said) { return staff(said) ? null : [TRADE, SCHOOL, CARD, MILITARY, COURSE, FRESH]; } },
     { q: "Your college", say: "Last one. I can look everywhere, or at one college.", college: true,
       of: function (said) { return staff(said) ? [] : [ANY]; } }
   ];
@@ -94,6 +94,14 @@
       var m = whole();
       return m ? mapOut(m, "A high school or adult school class can earn credit there before college begins.") : counting();
     }
+    // A course at another college: the college decides on it today, and nothing here matches it yet, so the line promises
+    // no credit. It says what the reader can do now and that the match is planned.
+    function fromCollege() {
+      var rows = programs(at);
+      if (!rows) return wait;
+      if (!rows.length) return page(rows);
+      return out((at || "Each college") + " decides on credit from another college. Open a program to see the courses it asks for, then ask a counselor there about the ones you have taken. Matching them here is planned.", "See the programs", { college: at });
+    }
     function toAdopt() {
       var set = know.credentials(at), rows = programs(at);
       if (!rows || (!set && !know.creditFailed())) return wait;
@@ -126,6 +134,7 @@
 
     if (staff(said)) return goal === ADOPT ? toAdopt() : oneProgram();
     if (have === CARD) return credentials();
+    if (have === COURSE) return fromCollege();
     if (have === MILITARY) return at && goal !== CREDIT ? counting() : credentials("military", "military training");
     if (goal === CREDIT && have !== FRESH) return have === TRADE ? credentials("apprenticeship", "apprenticeships") : credentials("high school", "high schools");
     return have === TRADE ? apprenticeships() : have === SCHOOL ? fromSchool() : counting();
@@ -137,7 +146,7 @@
     IN + " .cplpf-box > .cplpf-guide { padding:12px 18px; }",
     IN + " .cplpf-h2 { margin:22px 0 0; }",
     IN + " .cplpf-h2:focus { outline:none; }",
-    IN + " .cplpf-picks { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap:10px; }",
+    IN + " .cplpf-picks { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap:10px; }",
     IN + " .cplpf-picks button { width:100%; height:100%; min-height:58px; padding:12px 16px; text-align:left; border:1px solid var(--cobalt); border-radius:12px; background:var(--surface-opaque); color:var(--seal-blue-text); font:600 1rem/1.4 \"Source Sans 3\", system-ui, sans-serif; cursor:pointer; }",
     IN + " .cplpf-picks button:hover { background:color-mix(in srgb, var(--cobalt-on-dark) 14%, var(--surface-opaque)); }",
     IN + " .cplpf-one { display:flex; flex-wrap:wrap; gap:12px 14px; align-items:end; margin:16px 0 0; }",
