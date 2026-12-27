@@ -27,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = "kb/reference/courses_rulings_2026-12-26_folds.csv"
 FOLDS = "kb/reference/cid_pattern_folds.json"
 SUBJECTS = "kb/reference/courses_rulings_2026-12-26_subjects.csv"
+CODES = "kb/discipline_canonical_subj4.json"   # each common subject's own code
 OUT = "kb/migrations/2026-12-26_s879_courses_rulings"
 COHORT = "cc-folds-s879@bot"
 SUBJECT_COHORT = "cc-subjects-s879@bot"
@@ -67,10 +68,10 @@ def fold_rows():
     return out
 
 
-def subject_rows():
+def subject_rows(path=SUBJECTS):
     """Every subject ruling as (course_id, field, subject, kind). A course named twice, or an unknown kind, stops the run."""
     out, seen = [], set()
-    for r in csv.DictReader(read(SUBJECTS).splitlines()):
+    for r in csv.DictReader(read(path).splitlines()):
         cid, kind, name = r["course_id"], r["kind"], r["discipline"]
         if kind not in KINDS or cid in seen or not name or name != name.strip() or not re.match(r"^[A-Z][A-Z-]* M?[0-9A-Z]+$", cid):
             raise SystemExit("not a ruling this file can write: %s" % r)
@@ -83,22 +84,36 @@ def lit(s):
     return "'" + s.replace("'", "''") + "'"
 
 
-def files():
-    R = [(c, f, json.dumps(v, ensure_ascii=False), COHORT, v["ruling"]) for c, f, v in fold_rows()] + [(c, f, v, SUBJECT_COHORT, k) for c, f, v, k in subject_rows()]
-    body = ",\n".join("  (%s, %s, %s, %s)" % (lit(c), lit(f), lit(v), lit(who)) for c, f, v, who, _ in R)
+def remint_inputs(rows):
+    """The single rulings whose new common subject carries another code than the course number does: those numbers change at
+    the next re-mint. One line each, so the re-mint reads them here (COBIx, #5555)."""
+    codes = json.loads(read(CODES))["disciplines"]
+    out = []
+    for cid, _, name, kind in rows:
+        code = (codes.get(name) or {}).get("canonical_subj4")
+        if kind == "single" and code != cid.split(" ")[0]:
+            out.append({"mid": cid, "to_subject": name, "to_code": code})
+    return out
+
+
+def build(out, date, what, rows, sources, filer, note, extra=None):
+    """The three files of one batch of rulings. rows: (course_id, field, value, cohort, word); word is what the ruling said."""
+    body = ",\n".join("  (%s, %s, %s, %s)" % (lit(c), lit(f), lit(v), lit(who)) for c, f, v, who, _ in rows)
     md5 = hashlib.md5(body.encode("utf-8")).hexdigest()
-    count = {}
-    for _, f, _, _, word in R:
+    count, cohorts = {}, []
+    for _, f, _, who, word in rows:
         count.setdefault(f, {}).setdefault(word, 0)
         count[f][word] += 1
-    fields = ", ".join(lit(f) for f in sorted(count))
+        if who not in cohorts:
+            cohorts.append(who)
+    words = "; ".join("%s %s" % (f, ", ".join("%s %d" % (k, n) for k, n in sorted(c.items()))) for f, c in sorted(count.items()))
     sql = """-- declared-rows: public.kb_curation %d
--- The rulings of 2026-12-26 on the Courses card, as kb_curation rows: %s.
--- Written by kb/_file_courses_dec26.py from %s; rows md5 %s.
--- INSERT only, ON CONFLICT DO NOTHING, two cohorts (%s). A row a person saved first stands, and the exact count then
+-- The rulings of %s on %s, as kb_curation rows: %s.
+-- Written by %s from %s; rows md5 %s.
+-- INSERT only, ON CONFLICT DO NOTHING, cohort %s. A row a person saved first stands, and the exact count then
 -- rolls the whole file back with nothing written; refile from a fresh read.
--- A retire is recorded here. The number itself retires at the next re-mint (docs/coursecontrolnumber_remint.md).
--- Applies from main through kb/migrations/.apply (supabase-migrate.yml) once the PR merges.
+-- %s
+-- Merging this file applies nothing: a later one-line pull request names it in kb/migrations/.apply (supabase-migrate.yml).
 -- Privacy (Rule 10 a3): a college, a course code, a title and a course number per row; no student or staff detail.
 -- RECEIPT: %s_receipt.json
 -- ROLLBACK: %s_rollback.sql
@@ -106,24 +121,34 @@ def files():
 insert into public.kb_curation (course_id, field, value, reviewer_email) values
 %s
 on conflict do nothing;
-""" % (len(R), "; ".join("%s %s" % (f, ", ".join("%s %d" % (k, n) for k, n in sorted(c.items()))) for f, c in sorted(count.items())), CSV + " and " + SUBJECTS, md5, COHORT + ", " + SUBJECT_COHORT, OUT, OUT, body)
+""" % (len(rows), date, what, words, filer, " and ".join(sources), md5, ", ".join(cohorts), note, out, out, body)
     back = """-- declared-rows: public.kb_curation %d
 -- Rollback of %s.sql. Read live first (docs/reference/data_write_rollback.md) and set the count to the rows this will
--- touch. It takes out the two cohorts' rows only; a row a person saved since under the same key carries that person's
--- address and stays.
+-- touch. It takes out this file's cohort only (%s); a row a person saved since under the same key carries that
+-- person's address and stays.
 delete from public.kb_curation
  where reviewer_email in (%s)
    and field in (%s);
-""" % (len(R), OUT, lit(COHORT) + ", " + lit(SUBJECT_COHORT), fields)
-    receipt = {"_what": "Receipt for %s.sql: the rulings of 2026-12-26 on the Courses card." % OUT, "migration": OUT + ".sql", "rollback": OUT + "_rollback.sql",
-               "filer": "kb/_file_courses_dec26.py", "source_csv": [CSV, SUBJECTS], "table": "public.kb_curation", "cohort_reviewer_email": [COHORT, SUBJECT_COHORT], "decided_at": "2026-12-26",
-               "rows": len(R), "by_field": count, "rows_md5": md5, "before_values": "none: INSERT only", "status": "built, not applied"}
-    return {OUT + ".sql": sql, OUT + "_rollback.sql": back, OUT + "_receipt.json": json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"}
+""" % (len(rows), out, ", ".join(cohorts), ", ".join(lit(c) for c in cohorts), ", ".join(lit(f) for f in sorted(count)))
+    receipt = {"_what": "Receipt for %s.sql: the rulings of %s on %s." % (out, date, what), "migration": out + ".sql", "rollback": out + "_rollback.sql",
+               "filer": filer, "source_csv": sources, "table": "public.kb_curation", "cohort_reviewer_email": cohorts, "decided_at": date,
+               "rows": len(rows), "by_field": count, "rows_md5": md5, "before_values": "none: INSERT only", "status": "built, not applied"}
+    receipt.update(extra or {})
+    return {out + ".sql": sql, out + "_rollback.sql": back, out + "_receipt.json": json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"}
 
 
-def main(argv):
+def files():
+    folds, subjects = fold_rows(), subject_rows()
+    R = [(c, f, json.dumps(v, ensure_ascii=False), COHORT, v["ruling"]) for c, f, v in folds] + [(c, f, v, SUBJECT_COHORT, k) for c, f, v, k in subjects]
+    return build(OUT, "2026-12-26", "the Courses card", R, [CSV, SUBJECTS], "kb/_file_courses_dec26.py",
+                 "A retire is recorded here. The number itself retires at the next re-mint (docs/coursecontrolnumber_remint.md).",
+                 {"remint_inputs": {"retires": sorted(v["mid"] for _, f, v in folds if f == "cid_pattern_fold_retire" and v["ruling"] == "retire"),
+                                    "singles_under_another_code": remint_inputs(subjects)}})
+
+
+def main(argv, build_files=files):
     bad = []
-    for path, text in files().items():
+    for path, text in build_files().items():
         if "--check" in argv:
             have = read(path) if os.path.exists(os.path.join(ROOT, path)) else ""
             if path.endswith("_receipt.json") and have:   # the receipt gains its read-back after the apply

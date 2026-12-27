@@ -77,7 +77,8 @@
     { id: "credential", name: "unified_title", home: "chatbox_credentials", says: "Common credential naming: one title across every college\u2019s local wording." },
     { id: "college", name: "college", home: "program_source_registry", says: "College of record: the college that keeps the original." }
   ];
-  var PUB = "public read", REV = "reviewers save", JOB = "jobs only", GIT = "file in Git";
+  var PUB = "public read", REV = "reviewers save", JOB = "jobs only", GIT = "versioned file";
+  function home(t) { return t.who === GIT ? "Git" : "Supabase"; }   /* where a table lives (Sam, 2026-12-27: "tag onto things ... where the data lives? eg, supabase or git") */
   var GROUPS = [
     { name: "Programs", tables: [
       { t: "program_source_registry", who: PUB, pk: ["college"], on: { college: "college" }, more: "catalog_url, catalog_year" },
@@ -182,12 +183,10 @@
       ".how-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}.how-view[hidden]{display:none;}",
       ".how-keys{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin:0 0 6px;}.how-keys p{margin:0;font-size:13px;line-height:24px;color:" + MIX(78) + ";}.how-key{padding:2px 0;min-height:26px;background:none;border:0;font-size:13.5px;line-height:22px;color:var(--on-seal-blue);cursor:pointer;text-decoration:underline;text-decoration-color:" + MIX(50) + ";text-underline-offset:5px;}.how-key[aria-pressed=true]{font-weight:700;text-decoration-color:" + SUN + ";text-decoration-thickness:2px;}",
       ".how-says{margin:0 0 12px;font-size:15px;line-height:22px;min-height:22px;color:" + MIX(90) + ";}",
-      ".how-db{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;}.how h3:focus{outline:none;}.how-says .how-code{font-size:12.5px;}#how-v-database{margin-top:-18px;}.how-db h4{margin:0 0 7px;font-size:16px;line-height:22px;font-weight:600;}.how-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}.how-wires path{fill:none;stroke:" + MIX(28) + ";stroke-width:1;}.how-wires path.on{stroke:" + SUN + ";stroke-width:1.6;}",
+      ".how-db{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;}.how h3:focus{outline:none;}.how-says .how-code{font-size:12.5px;}.how-db h4{margin:0 0 7px;font-size:16px;line-height:22px;font-weight:600;}.how-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}.how-wires path{fill:none;stroke:" + MIX(28) + ";stroke-width:1;}.how-wires path.on{stroke:" + SUN + ";stroke-width:1.6;}",
       ".how-t{position:relative;box-sizing:border-box;margin:0 0 7px;padding:5px 9px 6px;border:1px solid " + MIX(34) + ";border-radius:5px;background:color-mix(in srgb,var(--on-seal-blue) 6%,var(--seal-blue));font-size:11.5px;line-height:16px;overflow-wrap:anywhere;}.how-t[data-on]{border-color:" + SUN + ";box-shadow:0 0 18px color-mix(in srgb," + SUN + " 22%,transparent);}",
-      ".how-t h5{margin:0;font:inherit;font-weight:600;color:var(--on-seal-blue);}.how-t p{margin:0;color:" + MIX(80) + ";}.how-t b{font-weight:400;color:" + SUN + ";}.how-t .how-acc{font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;font-size:12px;color:" + MIX(80) + ";}",
-".how-six.how-nums .how-step h5{font-size:25px;line-height:30px;font-variant-numeric:tabular-nums;}.how-when{grid-column:1/-1;margin:-6px 0 0;font-size:13px;line-height:18px;color:" + MIX(78) + ";}",
-      ".how-bands{margin-top:6px;padding:9px 0 9px;}.how-six{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 24px;padding:0;border-top:0;}.how-six .how-step h5{font-size:15px;line-height:20px;}.how-six .how-step p{margin-top:3px;font-size:13.5px;line-height:19px;}",
-      "@media (max-width:1000px){.how-top{flex-wrap:wrap;}.how-base{margin-left:-30px;}.how-flow>.how-panel{margin-left:-30px;}.how-db,.how-six{grid-template-columns:minmax(0,1fr);}.how-bands{margin-left:0;}.how-db h4{margin-top:12px;}.how-wires{display:none;}.how-t{font-size:12.5px;line-height:19px;}}",
+      ".how-t h5{margin:0;font:inherit;font-weight:600;color:var(--on-seal-blue);}.how-t p{margin:0;color:" + MIX(80) + ";}.how-t b{font-weight:400;color:" + SUN + ";}.how-home{display:inline-block;margin-right:2px;padding:0 6px;border-radius:4px;background:" + MIX(20) + ";color:var(--on-seal-blue);font-weight:600;}.how-t .how-acc{font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;font-size:12px;color:" + MIX(80) + ";}",
+      "@media (max-width:1000px){.how-top{flex-wrap:wrap;}.how-base{margin-left:-30px;}.how-flow>.how-panel{margin-left:-30px;}.how-db{grid-template-columns:minmax(0,1fr);}.how-db h4{margin-top:12px;}.how-wires{display:none;}.how-t{font-size:12.5px;line-height:19px;}}",
       "@media (prefers-reduced-motion:reduce){.how-track::after{animation:none;display:none;}}"
     ].join("\n");
     document.head.appendChild(s);
@@ -227,8 +226,10 @@
     return v;
   }
   /* The second drawing: the tables, the keys that join them, and how the data is governed. A key lights every table it joins. */
-  function dbView() {
-    var key = KEYS[0], bands = BANDS, tables = [].concat.apply([], GROUPS.map(function (g) { return g.tables; })), wires = document.createElementNS("http://www.w3.org/2000/svg", "svg"), v;
+  /* The database schema a reader can press, shown on its slide (Sam, 2026-12-27: "can you make the interactive schema a slide rather than a stand alone?"). */
+  function schemaView(paper) {   /* on paper nothing can be pressed: the tables stand alone */
+    css();
+    var key = KEYS[0], tables = [].concat.apply([], GROUPS.map(function (g) { return g.tables; })), wires = document.createElementNS("http://www.w3.org/2000/svg", "svg"), v;
     wires.setAttribute("class", "how-wires"); wires.setAttribute("aria-hidden", "true");
     function card(name) { return v.querySelector('[data-t="' + name + '"]'); }
     function draw() {
@@ -248,94 +249,66 @@
         });
       });
     }
-    /* Sam, 2026-12-26: "add in any metrics to dba view ... how many sessions we've run". Counted at each publish (kb/_build_how_numbers.py). */
-    function numbers(d) {
-      var rows = ((d && d.rows) || []).filter(function (r) { return typeof r.n === "number" && r.says; });
-      if (!rows.length || !d.counted_at || bands.length > BANDS.length) return;
-      var x = { id: "numbers", name: "Key figures", steps: rows.map(function (r) { return [r.n.toLocaleString("en-US"), r.says]; }) }, p = panel(x), when = new Date(d.counted_at);
-      p.className = "how-panel how-six how-nums";
-      p.appendChild(el("p", { class: "how-when", text: "Counted at last publication, " + when.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }) }));
-      bands = bands.concat([x]); v.querySelector(".how-bands").appendChild(bandWord(x)); v.appendChild(p);
-    }
-    function bandWord(x) {
-      var b = el("button", { type: "button", class: "how-sup", id: "how-b-" + x.id, "aria-expanded": "false", "aria-controls": "how-p-" + x.id }, [el("span", { text: x.name })]);
-      b.addEventListener("click", function () { band(x.id); }); return el("h4", {}, [b]);
-    }
-    function band(id) {
-      bands.forEach(function (x) { var on = x.id === id; v.querySelector("#how-b-" + x.id).setAttribute("aria-expanded", on ? "true" : "false"); v.querySelector("#how-p-" + x.id).hidden = !on; });
-    }
     function choose(k) {
       key = k;
       var on = tables.filter(function (t) { return t.on[k.id]; });
       tables.forEach(function (t) { if (t.on[k.id]) card(t.t).setAttribute("data-on", ""); else card(t.t).removeAttribute("data-on"); });
-      KEYS.forEach(function (x) { v.querySelector("#how-k-" + x.id).setAttribute("aria-pressed", x === k ? "true" : "false"); });
+      KEYS.forEach(function (x) { v.querySelector('[data-k="' + x.id + '"]').setAttribute("aria-pressed", x === k ? "true" : "false"); });
       var says = v.querySelector(".how-says"); says.textContent = k.says + " Tables joined: ";
       on.forEach(function (t, i) { says.appendChild(el("span", { class: "how-code", text: t.t })); says.appendChild(document.createTextNode(i === on.length - 1 ? "." : i === on.length - 2 ? " and " : ", ")); });
       draw();
     }
-    v = el("div", { class: "how-view", id: "how-v-database", hidden: "" }, [
+    v = el("div", { class: "how-schema" }, (paper ? [] : [
       el("div", { class: "how-keys", role: "group", "aria-label": "Keys" }, [el("p", { text: "Keys" })].concat(KEYS.map(function (k) {
-        var b = el("button", { type: "button", class: "how-key how-code", id: "how-k-" + k.id, "aria-pressed": "false", text: k.name });
+        var b = el("button", { type: "button", class: "how-key how-code", "data-k": k.id, "aria-pressed": "false", text: k.name });
         b.addEventListener("click", function () { choose(k); }); return b;
-      }))), el("p", { class: "how-says", role: "status" }),
-      el("div", { class: "how-db" }, [wires].concat(GROUPS.map(function (g) {
+      }))), el("p", { class: "how-says", role: "status" })]).concat([
+      el("div", { class: "how-db" }, (paper ? [] : [wires]).concat(GROUPS.map(function (g) {
         return el("div", {}, [el("h4", { text: g.name })].concat(g.tables.map(function (t) {
           var joins = Object.keys(t.on).map(function (k) { return t.on[k]; }).filter(function (c, i, a) { return t.pk.indexOf(c) < 0 && a.indexOf(c) === i; });
-          return el("div", { class: "how-t how-code", "data-t": t.t }, [el("h5", { text: t.t }), el("p", { class: "how-acc", text: t.who }),
+          return el("div", { class: "how-t how-code", "data-t": t.t }, [el("h5", { text: t.t }), el("p", { class: "how-acc" }, [el("span", { class: "how-home", text: home(t) }), document.createTextNode(" " + t.who)]),
             el("p", {}, [el("b", { text: "PK " }), document.createTextNode(t.pk.join(", "))])].concat(joins.length ? [el("p", {}, [el("b", { text: "join " }), document.createTextNode(joins.join(", "))])] : [], [el("p", { text: t.more })]));
         })));
-      }))),
-      el("div", { class: "how-base how-bands" }, BANDS.map(bandWord))].concat(BANDS.map(function (x) { var p = panel(x); p.className = "how-panel how-six"; return p; })));
-    band(BANDS[0].id);
+      })))]));
+    if (paper) return v;
     choose(key);
-    if (window.fetch) Promise.resolve().then(function () { return fetch("kb/status/how_numbers.json"); }).then(function (r) { return r && r.ok ? r.json() : null; }).then(numbers).catch(function () {});   /* no file, no band */
     v.redraw = draw;
     return v;
   }
-  var STORED = "Postgres on Supabase, with common courses versioned in Git.";   /* the slide deck says it too */
-  var VIEWS = {
-    flow: { title: "College Collections procedures", sub: "College records collected, aligned and published as one shared statewide collection. Select a step for its procedures.", to: "database", word: "Database schema" },
-    database: { title: "College Collections database schema", sub: STORED + " Select a key for the tables it joins.", to: "flow", word: "Procedures" }
-  };
+  var STORED = "Postgres on Supabase, with common courses versioned in Git.";
+  var CHATBOX = "Tables named chatbox began with the CPL chatbox on map.rccd.edu, now Sierra. College Collections reads them too.";   /* Sam, 2026-12-27: "is chatbox referring to sierra ai?" */
+  var TITLE = "College Collections procedures", SUB = "College records collected, aligned and published as one shared statewide collection. Select a step for its procedures.";
   var live = null;   /* the drawing that is open, if one is */
   function open(opts) {
     opts = opts || {}; css();
     if (live) live.away(true);
-    var d = el("dialog", { class: "how", id: "commons-how", "aria-labelledby": "commons-how-h" }), flow = flowView(opts.stage), db = dbView(), at = "flow";
-    function again() { if (at === "database") db.redraw(); }
+    var d = el("dialog", { class: "how", id: "commons-how", "aria-labelledby": "commons-how-h" }), flow = flowView(opts.stage);
     function done(left) {
       if (!d.parentNode) return;
-      window.removeEventListener("resize", again); window.removeEventListener("hashchange", moved);
+      window.removeEventListener("hashchange", moved);
       d.parentNode.removeChild(d); live = null; if (opts.closed) opts.closed(left === true);
     }
     function moved() { if (!/^#commons(\/|$)/.test(location.hash)) done(true); }   /* another tab puts it away */
     function shut() { if (typeof d.close === "function" && d.open) d.close(); else done(); }
-    var title = el("h3", { id: "commons-how-h", tabindex: "-1" }), sub = el("p", { class: "how-sub" }), body;
-    var close = el("button", { type: "button", class: "how-close", text: "Close" }), turn = el("button", { type: "button", class: "how-close", id: "how-turn" });
-    var deck = opts.deck ? el("button", { type: "button", class: "how-close", id: "how-deck", "aria-haspopup": "dialog", text: "Slide deck" }) : null;
-    if (deck) deck.addEventListener("click", function () { done(true); opts.deck(); });
-    function show(view) {
-      at = VIEWS[view] ? view : "flow";
-      title.textContent = VIEWS[at].title; sub.textContent = VIEWS[at].sub; turn.textContent = VIEWS[at].word;
-      flow.hidden = at !== "flow"; db.hidden = at !== "database"; body.scrollTop = 0; again();
-    }
+    var title = el("h3", { id: "commons-how-h", tabindex: "-1", text: TITLE }), sub = el("p", { class: "how-sub", text: SUB }), body;
+    var close = el("button", { type: "button", class: "how-close", text: "Close" }), acts = [];
+    /* the schema and the whole story are slides: each word puts the drawing away and opens its slide */
+    if (opts.deck) acts = [["how-turn", "Database schema", "schema"], ["how-deck", "Slide deck"]].map(function (x) {
+      var b = el("button", { type: "button", class: "how-close", id: x[0], "aria-haspopup": "dialog", text: x[1] }); b.addEventListener("click", function () { done(true); opts.deck(x[2]); }); return b;
+    });
     close.addEventListener("click", shut);
-    function to(view) { if (at !== view) { show(view); title.focus(); } if (opts.turned) opts.turned(at); }
-    turn.addEventListener("click", function () { to(VIEWS[at].to); });
-    body = el("div", { class: "how-body", role: "region", tabindex: "0", "aria-labelledby": "commons-how-h" }, [flow, db]);
-    var box = el("div", { class: "how-in" }, [el("div", { class: "how-grid", "aria-hidden": "true" }), el("div", { class: "how-top" }, [title, el("div", { class: "how-acts" }, deck ? [turn, deck, close] : [turn, close])]), sub, body]);
+    body = el("div", { class: "how-body", role: "region", tabindex: "0", "aria-labelledby": "commons-how-h" }, [flow]);
+    var box = el("div", { class: "how-in" }, [el("div", { class: "how-grid", "aria-hidden": "true" }), el("div", { class: "how-top" }, [title, el("div", { class: "how-acts" }, acts.concat([close]))]), sub, body]);
     if (opts.light) box.style.backgroundImage = opts.light;
     d.appendChild(box);
     d.addEventListener("close", done);
     d.addEventListener("click", function (e) { if (e.target === d) shut(); });
     (opts.host || document.body).appendChild(d);
-    show(opts.view);
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
-    window.addEventListener("resize", again); window.addEventListener("hashchange", moved); again();
-    live = { turn: to, away: done };
+    window.addEventListener("hashchange", moved);
+    live = { away: done };
     return d;
   }
-  function turnTo(view) { if (live) live.turn(VIEWS[view] ? view : "flow"); }
   function away() { if (live) live.away(true); }
-  window.CPL_COMMONS_HOW = { open: open, turn: turnTo, away: away, STAGES: STAGES, SUPPORTS: SUPPORTS, KEYS: KEYS, GROUPS: GROUPS, BANDS: BANDS, STORED: STORED };
+  window.CPL_COMMONS_HOW = { open: open, away: away, schema: schemaView, home: home, CHATBOX: CHATBOX, STAGES: STAGES, SUPPORTS: SUPPORTS, KEYS: KEYS, GROUPS: GROUPS, BANDS: BANDS, STORED: STORED };
 })();

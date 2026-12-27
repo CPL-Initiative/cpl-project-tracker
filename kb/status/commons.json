@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-27T13:36:28Z",
+ "written_at": "2026-12-27T16:06:14Z",
  "rows": [
   {
    "key": "requirements",
@@ -2086,7 +2086,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-26T10:17:37Z",
+    "at": "2026-12-26T17:40:32Z",
     "every_hours": null
    },
    "facts": {
@@ -2297,7 +2297,7 @@
     {
      "n": 134738,
      "of": null,
-     "words": "outcomes read from 77,481 courses at 93 colleges",
+     "words": "outcomes read from 79,658 courses at 99 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -2306,18 +2306,20 @@
    ],
    "facts": {
     "outcomes": 134738,
-    "courses": 77481,
+    "courses": 79658,
     "colleges": [
      "allan_hancock",
      "american_river",
      "antelope_valley",
      "bakersfield",
+     "barstow_community",
      "berkeley_city",
      "cabrillo",
      "cerritos",
      "cerro_coso_community",
      "chabot",
      "chaffey",
+     "citrus",
      "city_of_san_francisco",
      "clovis_community",
      "coalinga",
@@ -2364,6 +2366,7 @@
      "los_angeles_trade_technical",
      "los_angeles_valley",
      "los_medanos",
+     "mendocino",
      "merced",
      "merritt",
      "mission",
@@ -2375,6 +2378,7 @@
      "napa_valley",
      "norco",
      "orange_coast",
+     "palo_verde",
      "palomar",
      "pasadena_city",
      "porterville",
@@ -2400,13 +2404,15 @@
      "southwestern",
      "victor_valley",
      "west_los_angeles",
-     "west_valley"
+     "west_valley",
+     "woodland_community",
+     "yuba"
     ],
-    "reads": 183
+    "reads": 187
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-27T06:23:47Z",
+    "at": "2026-12-27T14:22:23Z",
     "every_hours": null
    },
    "sources": [

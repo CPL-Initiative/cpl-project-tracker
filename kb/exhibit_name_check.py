@@ -12,6 +12,12 @@ A name passes at 95 when both halves hold for every MAP title under it.
        module   the MAP title names a numbered apprenticeship module, and the college that runs the
                 apprenticeship lists a course of that name under the trade's own code (MODULES)
        same-tests  a combined ASE title names exactly the tests the MAP title names
+       agency   the MAP title's words, less the name of the agency that gives or teaches it, are the name's words
+                ("Cal Fire Trench Rescue"). An agency only the name carries is a guess, so it is never taken out
+       spelled-out  the same words once the short forms in SPELLED are written out ("IW- Post Tensioning II")
+       official  the name is the one its issuer uses (the industry catalog, less the rows only MAP vouches for; for ASE,
+                "ASE <code>: <test>"), and the MAP title names that same credential: its test code, or its whole name in
+                one piece. Never for AP, CLEP or IB: "AP Calculus BC/AB Subscore" holds "AP Calculus BC" and is another score
        batch    a batch a person accepted gave the MAP title this very name (Sam, 2026-12-19: a batch he accepted is
                 curated). Today that is the pair re-point of 2026-12-15, applied on his digest, which named the
                 certification side of a title "... (Industry Certification)". No naming rule is held against it.
@@ -86,6 +92,64 @@ def load(root, rel, default=None):
         return default
 
 
+# Short forms that MAP titles use, written out for a comparison only. IW is the ironworkers' apprenticeship.
+SPELLED = {"iw": "ironworker apprenticeship", "gen": "general", "intro": "introduction", "interp": "interpretation", "mgmt": "management",
+           "adv": "advanced", "prin": "principles", "admin": "administration", "rop": "regional occupational program"}
+ACE_NUMBER = re.compile(r"\b[A-Z]{2,4}-\d{4}\b")
+ASE_NAME = re.compile(r"^ASE ([A-Z]{1,3}\d{1,2}): (.+)$")
+ASE_LISTED = re.compile(r"(?: - |\()([A-Z]{1,3}\d{1,2})\)?:? (.+)$")
+LETTERS = re.compile(r"\s*\([A-Za-z&/-]{2,10}\)")
+
+
+def spelled(t):
+    """A title's words written out: short forms, digits for numerals, no "and", no closing "program" or "course"."""
+    ws = " ".join(SPELLED.get(w, w) for w in words(style.restyle_title(rules.to_arabic(ACE_NUMBER.sub(" ", t))))).split()
+    ws = [w for w in ws if w != "and"]
+    while len(ws) > 1 and ws[-1] in ("program", "course"):
+        ws.pop()
+    return ws
+
+
+def without(ws, phrases):
+    """The words left once each phrase is taken out wherever it stands whole."""
+    for p in phrases:
+        i = 0
+        while p and i + len(p) <= len(ws):
+            if ws[i:i + len(p)] == p:
+                ws = ws[:i] + ws[i + len(p):]
+            else:
+                i += 1
+    return ws
+
+
+def explained(name):
+    """The letters a name writes out itself: "Center for Financial Training (CFT)"."""
+    out = set()
+    for m in re.finditer(r"\(([A-Z]{2,6})\)", name):
+        firsts = iter(w[0].upper() for w in re.findall(r"[A-Za-z]+", name[:m.start()]))
+        if all(x in firsts for x in m.group(1)):
+            out.add(m.group(1))
+    return out
+
+
+def issuer_names(root):
+    """(the words of every credential name an issuer uses, ASE's test code -> the words of its test)."""
+    names, ase = set(), collections.defaultdict(set)
+    for c in (load(root, "kb/it_ai_credential_catalog.json", {}) or {}).get("credentials") or []:
+        if not set(c.get("sources") or []) - {"MAP"}:
+            continue   # our own exhibit names stand in the catalog too, and a name is no evidence of itself
+        names.add(" ".join(words(LETTERS.sub("", c.get("name") or ""))))
+        m = ASE_LISTED.search(c.get("name") or "") if "Automotive Service Excellence" in (c.get("issuer") or "") else None
+        if m:
+            ase[m.group(1)].add(" ".join(words(m.group(2))))
+    return names, ase
+
+
+def twin(name):
+    """Two names with one key are one credential written twice: "Emergency Medical Responder" and "... (EMR)"."""
+    return rules.twin_key(LETTERS.sub("", TYPE_PAREN.sub("", name)))
+
+
 def words(t):
     t = re.sub(r"[’']", "", (t or "")).replace("&", " and ")
     return re.findall(r"[a-z0-9]+", t.lower())
@@ -152,6 +216,8 @@ class Check:
         self.ut = load(root, "kb/unified_titles.json", {}) or {}
         self.courses, self.ids = college_courses(root)
         self.official = official_titles(root)
+        self.creds = load(root, "kb/credentials.json", {}) or {}
+        self.issued, self.ase = issuer_names(root)
         self.batch = {}
         for path in sorted(glob.glob(os.path.join(root, "kb", "cred_rename_out", "*-pairs*", "pair_undo.json"))):
             for raw, x in ((load(root, os.path.relpath(path, root), {}) or {}).get("unified_titles") or {}).items():
@@ -172,7 +238,7 @@ class Check:
         self.known = {w for n in self.settled for w in words(n)}
         self.twins = collections.defaultdict(set)
         for name in self.names:
-            self.twins[rules.twin_key(TYPE_PAREN.sub("", name))].add(name)
+            self.twins[twin(name)].add(name)
 
     def common_course(self, raw):
         """The title of the C-ID or common course number of the one course this MAP title was articulated to (Rule 5c)."""
@@ -183,6 +249,24 @@ class Check:
         got = {self.official.get(ccn) or self.official.get(cid) or "" for ccn, cid in
                (self.ids[k] for k in ((c, rules.norm_code(s, n)) for c in one.get("colleges") or []) if k in self.ids)}
         return got.pop() if len(got) == 1 else ""
+
+    def agencies(self, name):
+        """Who gives or teaches this credential: for each agency, its full name and the letters in parentheses, longest first."""
+        out = []
+        for r in self.creds.get(name) or []:
+            for a in (r.get("issuing_agency"), r.get("training_agency")):
+                if a:
+                    own = [spelled(LETTERS.sub("", a))] + [words(x) for x in re.findall(r"\(([^)]*)\)", a)]
+                    out.append(sorted((p for p in own if p), key=len, reverse=True))
+        return out
+
+    def named_by_issuer(self, raw, name):
+        """The name is the issuer's own, and this MAP title names that same credential."""
+        m = ASE_NAME.match(name)
+        if m:
+            return " ".join(words(m.group(2))) in self.ase.get(m.group(1), ()) and set(ASE_TEST.findall(raw)) == {m.group(1)}
+        full = " ".join(words(LETTERS.sub("", name)))
+        return " " in full and full in self.issued and not rules.EXAM_BRAND.search(name) and " %s " % full in " %s " % " ".join(words(raw))
 
     def evidence(self, raw, name):
         """The kinds of exact evidence that this MAP title is this name."""
@@ -207,6 +291,17 @@ class Check:
         if re.search(r"\bASE\b|Automotive Service Excellence", raw) and ASE_FAMILY.match(name):
             if set(ASE_TEST.findall(raw)) and set(ASE_TEST.findall(raw)) == set(ASE_TEST.findall(name)):
                 out.append("same-tests")
+        said = [spelled(t) for t in (TYPE_TAIL.sub("", raw.strip()), bare(raw))]
+        if spelled(TYPE_PAREN.sub("", name)) in said and "words" not in out:
+            out.append("spelled-out")
+        for t in said:
+            here = [p for own in self.agencies(name) if without(t, own) != t for p in own]
+            left = without(t, here)
+            if here and left and left == without(spelled(TYPE_PAREN.sub("", name)), here):
+                out.append("agency")
+                break
+        if self.named_by_issuer(raw, name):
+            out.append("official")
         return out
 
     def held(self, raw, name):
@@ -222,22 +317,24 @@ class Check:
         out += [rid for rid, _ in why]
         if style.restyle_title(plain) != " ".join(plain.split()):
             out.append("level-word")
-        if len(self.twins[rules.twin_key(plain)] - {name}) and "cpl-type" not in out:
+        if len(self.twins[twin(name)] - {name}) and "cpl-type" not in out:
             out.append("twin")
+        sure = name in self.settled or self.named_by_issuer(raw, name)
         # An exam takes the name its board gives it: a name already settled for another MAP title is that name.
-        if rules.EXAM_BRAND.search(name) and name not in self.settled:
+        if rules.EXAM_BRAND.search(name) and not sure:
             out.append("exam-name")
         if rules.LANG_RE.fullmatch(plain):
             out.append("language")
         if not set(words(plain)) - GENERIC:
             out.append("generic")
-        if CERT.search(plain) and name not in self.settled and not ASE_FAMILY.match(name):
+        if CERT.search(plain) and not sure and not ASE_FAMILY.match(name):
             out.append("cert-name")
-        if SHORT.search(plain) or (not ASE_FAMILY.match(name) and any(
-                w.lower() not in self.known and len(self.used.get(w.lower(), ())) < 3 for w in re.findall(r"\b[A-Z]{2,5}\b", plain))):
+        if SHORT.search(plain) or (not ASE_FAMILY.match(name) and not self.named_by_issuer(raw, name) and any(
+                w.lower() not in self.known and len(self.used.get(w.lower(), ())) < 3
+                for w in set(re.findall(r"\b[A-Z]{2,5}\b", plain)) - explained(plain))):
             out.append("abbreviation")
         official = self.common_course(raw)
-        if official and words(plain) not in (words(official), words(style.restyle_title(rules.to_arabic(official)))):
+        if official and not self.named_by_issuer(raw, name) and words(plain) not in (words(official), words(style.restyle_title(rules.to_arabic(official)))):
             out.append("common-course")
         # A name that is only a course code says nothing to a student. One digit is a level (Pottery 1).
         if CODE_ONLY.match(plain):

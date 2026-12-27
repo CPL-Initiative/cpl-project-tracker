@@ -71,10 +71,14 @@ withhold kb/reference/outline_reads_on_branches.json
 withhold kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv
 withhold kb/reference/courses_rulings_2026-12-26_folds.csv
 withhold kb/reference/courses_rulings_2026-12-26_subjects.csv
+withhold kb/reference/courses_rulings_2026-12-27_cross_listed.csv
+withhold kb/reference/courses_rulings_2026-12-27_subjects.csv
 withhold kb/reference/top500_union_567_known_2026-12-10.json
 withhold kb/reference/top500_union_567_full_2026-12-11.json
 withhold kb/reference/college_collection_paths.json
 withhold kb/reference/count_labels.json
+# The picks of the slide deck's bridge from courses to credentials (S880): kb/_build_deck_bridge.py counts its figures at publish, and the page reads the built file.
+withhold kb/reference/deck_bridge_example.json
 # The picks of the slide deck's example pathway (S879): kb/_build_deck_example.py fills them in at publish, and the page reads the built file.
 withhold kb/reference/deck_pathway_example.json
 # The slide deck's target on record (S879): kb/_build_deck_numbers.py publishes its words, and the page reads the built file.

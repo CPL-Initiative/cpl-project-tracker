@@ -23,7 +23,8 @@
       ".deck-few h4{font-size:max(18px,calc(var(--u)*1.85));}.deck-few p{margin-top:.4em;font-size:max(16px,calc(var(--u)*1.5));}",
       ".deck-n,.deck-set .deck-n{margin:.1em 0 0;font-size:max(20px,calc(var(--u)*1.95));line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums;color:" + SUN + ";}",
       ".deck-set .deck-tools{margin-top:.6em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:max(13px,calc(var(--u)*1.02));line-height:1.55;color:" + SUN + ";overflow-wrap:anywhere;}",
-      ".deck-tables .deck-tools{margin:.15em 0 0;}",
+      ".deck-slide:has(.how-schema){max-width:calc(var(--u)*95);}.deck-slide:has(.how-schema) h3{font-size:max(24px,calc(var(--u)*2.5));margin-bottom:.15em;}.deck-slide .how-lead{margin:0 0 .5em;font-size:max(14px,calc(var(--u)*1.2));}",
+      ".deck-slide .how-key{font-size:max(12.5px,calc(var(--u)*1));}.deck-slide .how-says{margin-bottom:.5em;font-size:max(13px,calc(var(--u)*1.08));line-height:1.45;min-height:2.9em;}.deck-slide .how-says .how-code{font-size:.86em;}.deck-slide .how-db h4{font-size:max(14px,calc(var(--u)*1.2));}.deck-slide .how-t{font-size:max(11px,calc(var(--u)*.84));line-height:1.36;}@media screen and (max-width:1000px){.deck-slide .how-t{font-size:12.5px;line-height:1.55;}}.deck-slide .how-t .how-acc{margin-bottom:2px;font-size:1.06em;}.deck-slide .how-foot{margin:.3em 0 0;font-size:max(13px,calc(var(--u)*1));color:" + SUN + ";}",
       ".deck-pairs .deck-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .4em;font-size:max(26px,calc(var(--u)*2.9));line-height:1.15;}.deck-pairs .deck-n span{font-size:max(15px,calc(var(--u)*1.3));font-weight:600;}.deck-pairs .deck-goal{font-weight:600;color:var(--on-seal-blue);}",
       ".deck-tag{display:inline-block;margin-left:.5em;padding:0 .6em;border:1px solid " + MIX(58) + ";border-radius:.8em;font-size:max(12px,calc(var(--u)*.9));font-weight:600;line-height:1.5;vertical-align:.12em;white-space:nowrap;}",
       ".deck-roles{display:grid;gap:calc(var(--u)*1.7) calc(var(--u)*2.4);margin:max(14px,calc(var(--u)*1.6)) 0 0;}.deck-role>h4{margin:0 0 .5em;font-size:max(16px,calc(var(--u)*1.35));line-height:1.3;font-weight:700;color:" + SUN + ";}.deck-role>.deck-set{margin:0;}.deck-role h5{display:inline;margin:0;font-size:max(16px,calc(var(--u)*1.32));line-height:1.3;font-weight:600;color:var(--on-seal-blue);}",
@@ -41,6 +42,13 @@
       ".way-rest{margin-top:.5em !important;font-size:.9em;color:" + MIX(88) + ";}.way-pay{padding:.55em .75em;border-left:3px solid " + SUN + ";background:" + MIX(8) + ";}.way-pay b,.way-pay span{display:block;}.way-pay b{font-size:1.2em;line-height:1.2;}.way-pay span{font-size:.92em;color:" + MIX(90) + ";}",
       ".way-side{display:flex;flex-direction:column;gap:.75em;min-width:0;padding:1em 1.15em;background:" + MIX(13) + ";border:1px solid " + MIX(34) + ";border-radius:.9em;line-height:1.36;}.way-side ul{margin:0;padding-left:1.2em;}.way-side h4{font-size:1.45em;margin-top:-.4em;}",
       ".way-side h5{font-size:1em;font-weight:700;color:" + SUN + ";}.way-code{font-weight:700;color:" + MIX(90) + ";}.way-q{color:" + MIX(88) + ";}.way-links{display:flex;flex-wrap:wrap;gap:.2em 1.1em;margin-top:auto !important;}.way-links a{color:var(--on-seal-blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:24px;}",
+      /* one credential and one course: four steps down one line, and the state as it stands today beside the state once every college has adopted */
+      ".deck-slide:has(.bridge){max-width:calc(var(--u)*94);}.deck-slide:has(.bridge) h3{margin-bottom:calc(var(--u)*.9);font-size:max(28px,calc(var(--u)*3.5));}.bridge{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*47);gap:calc(var(--u)*3.2);align-items:center;margin-top:calc(var(--u)*1.1);}",
+      ".bridge-steps{position:relative;display:grid;gap:calc(var(--u)*1.2);margin:0;padding:0;list-style:none;}.bridge-steps li{position:relative;padding-left:34px;}.bridge-steps li::before{content:\"\";position:absolute;z-index:1;left:0;top:.3em;box-sizing:border-box;width:16px;height:16px;border:2px solid " + SUN + ";border-radius:50%;background:var(--seal-blue);}.bridge-steps li:last-child::before{background:" + SUN + ";}",
+      ".bridge-steps li:not(:last-child)::after{content:\"\";position:absolute;left:7px;top:1em;bottom:calc(var(--u)*-1.2 - .6em);width:2px;background:" + MIX(46) + ";}.bridge-steps b{display:block;font-size:max(18px,calc(var(--u)*1.7));line-height:1.25;font-weight:600;}.bridge-steps p{margin:.25em 0 0;text-wrap:pretty;font-size:max(15px,calc(var(--u)*1.24));line-height:1.42;color:" + MIX(90) + ";}.bridge a,.deck-more a{color:var(--on-seal-blue);font-weight:600;text-underline-offset:3px;}",
+      ".bridge-maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*.6) calc(var(--u)*2.2);}.bridge-maps figure{margin:0;}.bridge-maps svg{display:block;width:100%;height:auto;overflow:visible;}.bridge-maps figcaption{font-size:max(15px,calc(var(--u)*1.24));line-height:1.42;color:" + MIX(90) + ";}.bridge-maps figcaption span{display:block;}.bridge-maps .deck-n{margin:0;font-size:max(22px,calc(var(--u)*2.5));}",
+      ".bridge-state{fill:" + MIX(10) + ";stroke:" + MIX(44) + ";stroke-width:.9;stroke-linejoin:round;}.bridge-ready{fill:var(--seal-blue);stroke:" + MIX(72) + ";stroke-width:.9;}.bridge-lit{fill:" + SUN + ";}.bridge-end{margin:calc(var(--u)*1.1) 0 0;font-size:max(19px,calc(var(--u)*1.86));line-height:1.35;font-weight:600;text-wrap:balance;}",
+      "@media screen and (prefers-reduced-motion:no-preference){.bridge-wave{animation:bridge-light .6s ease-out both;}}@keyframes bridge-light{from{opacity:0;}}",
       ".deck-line{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 calc(var(--u)*1.5);margin:calc(var(--u)*2.6) 0 calc(var(--u)*2);padding:0;list-style:none;}.deck-line::before{content:\"\";position:absolute;left:0;right:0;top:7px;height:1px;background:linear-gradient(90deg," + SUN + "," + MIX(46) + " 12%," + MIX(46) + " 88%," + SUN + ");}",
       ".deck-line li{position:relative;padding-top:30px;}.deck-line li::before{content:\"\";position:absolute;left:0;top:0;box-sizing:border-box;width:15px;height:15px;border:1.5px solid " + SUN + ";border-radius:50%;background:var(--seal-blue);}.deck-line b{display:block;font-size:max(18px,calc(var(--u)*1.85));line-height:1.25;font-weight:600;}.deck-line span{display:block;margin-top:.4em;font-size:max(15px,calc(var(--u)*1.25));line-height:1.42;color:" + MIX(90) + ";}.deck-line .deck-who{margin:.2em 0 0;color:" + SUN + ";}",
       ".deck-figs h4{font-size:max(26px,calc(var(--u)*3.1));line-height:1.15;font-variant-numeric:tabular-nums;}.deck-foot{margin:calc(var(--u)*1.8) 0 0;font-size:max(14px,calc(var(--u)*1.1));line-height:1.5;color:" + MIX(86) + ";}",
@@ -49,7 +57,7 @@
       "@media screen and (max-width:620px){.deck-list{grid-template-columns:minmax(0,1fr);}}",
       "@media screen and (min-width:1001px) and (max-width:1160px){.deck-body:has(.way){padding-top:0;padding-bottom:6px;}.deck-slide:has(.way) h3{margin-bottom:0;}.deck-slide .way-sub{margin-bottom:.35em;}}",
       ".deck-gone{position:relative;height:2px;margin:0 clamp(20px,5vw,96px) 18px;background:" + MIX(24) + ";}.deck-gone i{display:block;height:2px;background:" + SUN + ";transition:width .25s ease;}.deck button:focus-visible,.deck a:focus-visible,.deck-body:focus-visible{outline:2px solid " + SUN + ";outline-offset:3px;}",
-      "@media screen and (max-width:1000px){.way,.deck-slide:has(.way){max-width:none;}.way{grid-template-columns:minmax(0,1fr);gap:20px;font-size:15px;}.way-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;}.way-board::before{display:none;}.way-col>h4,.way-place,.way-map,.way-story,.way-brings{min-height:0;}.deck-3,.deck-4,.deck-5{grid-template-columns:repeat(2,minmax(0,1fr));}.deck-set{gap:16px 28px;}.deck-slide{max-width:none;margin:0;}.deck-line{grid-template-columns:minmax(0,1fr);gap:16px;}.deck-line li{padding:0 0 0 30px;}.deck-line li::before{top:6px;}.deck-line::before{top:8px;bottom:8px;left:7px;right:auto;width:1px;height:auto;background:" + MIX(46) + ";}}",
+      "@media screen and (max-width:1000px){.way,.deck-slide:has(.way),.deck-slide:has(.bridge){max-width:none;}.bridge{grid-template-columns:minmax(0,1fr);gap:26px;}.bridge-steps{gap:18px;}.bridge-steps li:not(:last-child)::after{bottom:-24px;}.bridge-maps{gap:6px 20px;}.way{grid-template-columns:minmax(0,1fr);gap:20px;font-size:15px;}.way-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;}.way-board::before{display:none;}.way-col>h4,.way-place,.way-map,.way-story,.way-brings{min-height:0;}.deck-3,.deck-4,.deck-5{grid-template-columns:repeat(2,minmax(0,1fr));}.deck-set{gap:16px 28px;}.deck-slide{max-width:none;margin:0;}.deck-line{grid-template-columns:minmax(0,1fr);gap:16px;}.deck-line li{padding:0 0 0 30px;}.deck-line li::before{top:6px;}.deck-line::before{top:8px;bottom:8px;left:7px;right:auto;width:1px;height:auto;background:" + MIX(46) + ";}}",
       "@media screen and (max-width:620px){.way-board{grid-template-columns:minmax(0,1fr);}.deck-2,.deck-3,.deck-4,.deck-5{grid-template-columns:minmax(0,1fr);}.deck-bar{justify-content:flex-start;padding-top:14px;padding-bottom:12px;}}",
       "@media (prefers-reduced-motion:reduce){.deck-gone i{transition:none;}}",
       "#commons-deck-print{display:none;}",
@@ -76,6 +84,9 @@
   var STORY = {
     names: { crs: "Credit recommendations" },   /* a slide has the room the card's face lacks */
     credentials: "Each exhibit carries one or more recommendations of credit for prior learning (CPL), and each college decides the credit it awards.",
+    bridge: { title: "Courses connected to credentials for equal access",
+      lead: "We connect instructional data to credential data so that a student\u2019s credential earns the same credit at every college that teaches the course.",
+      law: "State law has colleges accept each other\u2019s transcribed credit for prior learning, and the shared ID shows the match.", end: "Students get equal access throughout the system." },
     results: "The work of college CPL teams, faculty and counselors across the system",
     close: { title: "Bringing Vision 2030 together", lead: "College Collections does the heavy lifting from records colleges already keep, so colleges save time and more students finish.",
       steps: [["Align our investments", "Connect CCCStart, COCI modernization, the Career Passport, the Credential Registry and eTranscript California to this one shared layer."],
@@ -92,6 +103,7 @@
     reach: "Beacon Economics made this estimate of the Californians who could benefit. For many of them, credit for what they already know is the reason to start.",
     people: "Name the people in the room who did this work. Every record here began with a faculty member, a curriculum committee or a CPL team.",
     programs: "Each card sets the raw total beside what it comes down to. The courses show the point: many local names, far fewer common courses, and no college loses its own title.",
+    bridge: "This is the reason for the whole collection. C-ID has no course in Linux, so the shared ID here is an M-ID. It asks only that courses be similar enough for credit for prior learning, so it promises no transfer and waits on no transfer approval. State law now has each community college accept the credit another has transcribed, and the shared ID shows which course it matches. This is one example; the same path is open to every credential.",
     credentials: "These lists hold what people bring with them. Each college still decides the credit it awards.",
     systems: "Each of these systems belongs to the agency that runs it. A tag marks one that is still on its way.",
     partners: "The path continues past the college, to transfer, to a career and to the apprentice who already did the learning.",
@@ -128,6 +140,7 @@
     return o.cards().filter(function (c) { return (TAUGHT.indexOf(c.key) >= 0) === taught; }).map(function (c) { return [STORY.names[c.key] || c.name, c.line, null, countOf(o, c)]; });
   }
   function comma(n) { return n.toLocaleString("en-US"); }
+  function month(v) { return new Date(v).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "America/Los_Angeles" }); }
   function dated(v) { return new Date(v).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }); }
   /* A card's count: the published one, the same for everyone, else the one a signed-in list counted. Never a part of a list (40+). */
   function countOf(o, c) { var n = ((o.deck || {}).cards || {})[c.key]; return typeof n === "number" ? comma(n) : /^[\d,]+$/.test(c.count || "") ? c.count : ""; }
@@ -222,6 +235,31 @@
     if (W.asked && !W.learned) W.asked.then(function () { if (W.learned && on) on.click(); });
     return [el("p", { class: "deck-more way-sub", text: W.sub }), wrap];
   }
+  /* One credential and one course, from the local courses to every college that teaches it (Sam, 2026-12-27: "in the end, all colleges with intro to
+     networking adopt the exhibit and now students get equal access throughout the system"). Every figure comes from the file counted at publish
+     (kb/_build_deck_bridge.py); a figure it could not count takes its sentence with it. */
+  function bridge(o, B) {
+    var M = B.map, NS = "http://www.w3.org/2000/svg", W = STORY.bridge;
+    function link(text, href) { return o.paper ? document.createTextNode(text) : el("a", { href: href, text: text }); }
+    function shape(tag, attrs) { var n = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { if (attrs[k] != null) n.setAttribute(k, attrs[k]); }); return n; }
+    function step(name, says) { says = says.filter(Boolean); return says.length ? el("li", {}, [el("b", { text: name }), el("p", {}, says.map(function (t, i) { return typeof t === "string" ? document.createTextNode((i && typeof says[i - 1] === "string" ? " " : "") + t) : t; }))]) : null; }
+    /* a ring is a college that teaches the course; a light is one that awards the credit */
+    function state(goal, says) {
+      var s = shape("svg", { viewBox: "-4 -4 " + (M.wide + 8) + " " + (M.high + 8), role: "img", "aria-label": says });
+      s.appendChild(shape("path", { "class": "bridge-state", d: M.outline }));
+      M.dots.forEach(function (p) { s.appendChild(shape("circle", { "class": "bridge-ready", cx: p[0], cy: p[1], r: 3.3 })); });
+      M.dots.forEach(function (p) { if (goal || !p[2]) s.appendChild(shape("circle", { "class": "bridge-lit" + (p[2] ? " bridge-wave" : ""), cx: p[0], cy: p[1], r: 3.7, style: p[2] ? "animation-delay:" + (700 + 45 * p[2]) + "ms" : null })); });
+      return s;
+    }
+    function side(when, goal, n, says) { return el("figure", {}, [state(goal, "Map of California. " + when + ": " + n + " " + says + "."), el("figcaption", {}, [el("span", { text: when }), el("span", { class: "deck-n", text: n }), el("span", { text: says })])]); }
+    return [lead(W.lead), el("p", { class: "deck-more" }, [document.createTextNode("One example of many: "), link(B.credential, "#commons/lists/credentials/" + encodeURIComponent(B.credential)), document.createTextNode(" and " + B.course + ".")]),
+      el("div", { class: "bridge" }, [el("ol", { class: "bridge-steps" }, [
+        step("One shared ID", [link(B.id_kind + " " + B.id, "#commons/lists/courses/" + encodeURIComponent(B.id)), " joins " + comma(B.courses) + " local courses at " + comma(B.colleges) + " colleges, under " + comma(B.titles) + " titles.", B.id_kind !== "M-ID" ? "An M-ID does this where no C-ID or common course number exists." : (B.no_cid ? "No C-ID or common course number covers this course, so it" : "It") + " has an M-ID, for credit for prior learning only.", W.law]),
+        step("One shared outline", [B.names_credential ? "Faculty wrote the statewide description, and it prepares students for this exam." : "", B.outcomes ? "Learning outcomes are collected from " + comma(B.outcomes) + " of the " + comma(B.courses) + " courses" + (B.names_credential ? ", and one shared set comes next." : ". One shared description and one shared set of outcomes come next.") : ""]),
+        step("Skills matched to outcomes", B.skills ? [B.issuer + " publishes " + B.skills.length + " skill areas for the exam. Each is matched to course outcomes with a confidence score, and faculty verify every match.", B.illustrative ? "The first scores are illustrative." : ""] : []),
+        step("Credit ready to adopt", ["Any college can adopt this credit.", B.programs ? "In " + month(B.programs_as_of) + " the course was part of " + comma(B.programs) + " programs at " + comma(B.program_colleges) + " colleges." : ""])]),
+        el("div", {}, [el("div", { class: "bridge-maps" }, [B.today ? side("Today", false, many(B.today, "college", "colleges"), (B.today === 1 ? "awards" : "award") + " this credit" + (B.colleges > B.today ? ", and " + comma(B.colleges - B.today) + " more can adopt it" : "")) : null, side("The goal", true, "All " + comma(B.colleges) + " colleges", "that teach the course award it")]), el("p", { class: "bridge-end", text: W.end })])])];
+  }
   function slides(o) {
     var H = o.how, V = o.vision, out = [];
     /* a word that leaves the slides for the drawing it names; paper has none */
@@ -243,6 +281,7 @@
     add("people", "The people building it", [more(V.before), set(V.work.map(function (w) { return [upper(w[0]), upper(w[1]) + "."]; }), 4)]);
     var P = ((o.deck || {}).pairs || []).filter(function (p) { return typeof p.n === "number"; }), R = results(o);
     add("programs", "Programs, courses and learning outcomes", [pairs(P), P.length ? el("p", { class: "deck-foot", text: "Counted " + dated(o.deck.counted_at) }) : null], P.length > 0);
+    if (o.bridge && o.bridge.map) add("bridge", STORY.bridge.title, function () { return bridge(o, o.bridge); });
     add("credentials", "Credentials, credit and partners", function () { return [set(cardsOf(o, false), 4), more(STORY.credentials)]; }, cardsOf(o, false).length > 0);
     if (PARTNERS.length) { add("systems", "Systems and partners across California", [roles(PARTNERS.slice(0, 2), "1fr 2fr")]); add("partners", "Partners in transfer and careers", [roles(PARTNERS.slice(2), "1fr 1fr")]); }
     if (o.example && (o.example.columns || []).length) add("pathway", o.example.title, function () { return pathway(o, o.example); });
@@ -257,7 +296,7 @@
     steps("Data governance", byId(H.BANDS, "governance"), 3);
     steps("Change procedures", byId(H.BANDS, "change"), 3);
     steps("Security and privacy checks", byId(H.BANDS, "checks"), 3);
-    add("schema", "Database schema", [set(H.GROUPS.map(function (g) { return [g.name, "", el("div", {}, g.tables.map(function (t) { return el("p", { class: "deck-tools", text: t.t }); }))]; }), 3, "deck-tables"), more(H.STORED), draw("database", "Interactive database schema")]);
+    add("schema", "Database schema", [el("p", { class: "deck-more how-lead", text: H.STORED + (o.paper ? "" : " Select a key for the tables it joins.") }), H.schema(o.paper), el("p", { class: "how-foot", text: H.CHATBOX })]);
     steps("Supporting services", byId(H.BANDS, "services"), 3);
     steps("Gaps to fill next", byId(H.BANDS, "gaps"), 3);
     var F = o.numbers && o.numbers.counted_at ? (o.numbers.rows || []).filter(function (r) { return typeof r.n === "number" && r.says && ["colleges", "outcomes", "links"].indexOf(r.id) < 0; }) : [];
@@ -296,11 +335,13 @@
       prev.disabled = at === 0; next.disabled = at === S.length - 1; body.scrollTop = 0;
       list.querySelectorAll("button").forEach(function (b) { if (b.getAttribute("data-to") === S[at].key) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
       note.textContent = NOTES[S[at].key] || "No notes for this slide.";
+      lines();
     }
+    function lines() { var v = part.querySelector(".how-schema"); if (v) v.redraw(); }   /* the schema's lines are measured on the slide, so they are drawn once it shows and again at a new size */
     function go(n) { var was = at; show(n); if (at === was) return; title.focus(); told(); }
     function done(left) {
       if (!d.parentNode) return;
-      window.removeEventListener("hashchange", other); document.removeEventListener("fullscreenchange", whole); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); d.parentNode.removeChild(d); live = null; if (o.closed) o.closed(left === true);
+      window.removeEventListener("hashchange", other); window.removeEventListener("resize", lines); document.removeEventListener("fullscreenchange", whole); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); d.parentNode.removeChild(d); live = null; if (o.closed) o.closed(left === true);
     }
     function other() { if (!/^#commons(\/|$)/.test(location.hash)) done(true); }   /* another tab puts it away */
     function shut() { if (typeof d.close === "function" && d.open) d.close(); else done(); }
@@ -315,12 +356,12 @@
     d.appendChild(el("div", { class: "deck-in" }, [el("div", { class: "deck-grid", "aria-hidden": "true" }),
       el("div", { class: "deck-bar" }, [count, el("div", { class: "deck-acts" }, [prev, next, all, says, full, word("Print or save as PDF", function () { print(o); }, "commons-deck-print-go"), word("Close", shut, "commons-deck-close")])]),
       list, body, note, el("div", { class: "deck-gone", "aria-hidden": "true" }, [gone])]));
-    inner = d.firstChild; if (o.light) inner.style.backgroundImage = o.light; document.addEventListener("fullscreenchange", whole);
+    inner = d.firstChild; if (o.light) inner.style.backgroundImage = o.light; document.addEventListener("fullscreenchange", whole); window.addEventListener("resize", lines);
     d.addEventListener("close", done);
     (o.host || document.body).appendChild(d);
     show(find(o.at)); told();
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
-    title.focus(); window.addEventListener("hashchange", other);
+    lines(); title.focus(); window.addEventListener("hashchange", other);
     live = { go: function (w) { show(find(w)); title.focus(); told(); }, away: done };
     return d;
   }

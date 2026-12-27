@@ -368,6 +368,10 @@ jobs:
       - name: The Courses rulings of 2026-12-26 reach the table as the page saves them
         if: matrix.shard == 1
         run: python3 tests/courses_dec26_filer_test.py
+
+      - name: The Courses rulings of Dec 27 as one add-only file (753 subjects and one second listing)
+        if: matrix.shard == 1
+        run: python3 tests/courses_dec27_filer_test.py
       # A migration file holds no BEGIN, COMMIT or ROLLBACK of its own: supabase-migrate applies each file in one
       # transaction, and a file that ends it early leaves the rest outside the rollback (#4925).
       - name: Migrations carry no transaction control of their own
@@ -653,6 +657,10 @@ jobs:
       - name: Commons hand-over, answered as filed, against Postgres (guarded, with before-values)
         if: matrix.shard == 3
         run: python3 tests/handover_mark_filed_sql_proof.py
+      # The daily limit on the public forms: the row past it is refused with 429, a changed rating still saves, the undo leaves no trace.
+      - name: Daily limit on the public forms against Postgres
+        if: matrix.shard == 1
+        run: python3 tests/form_day_limits_sql_proof.py
       # The reader's pickup for hand-overs (kb/_handover_pickup.py): a bot check is filed as one and the reader loads
       # nothing more from that host, and what it found is counts and heading words, never a page's text or a name.
       # pypdf reads the dropped PDFs the test builds.
@@ -3619,6 +3627,14 @@ jobs:
       - name: Figures of the slide deck (kb/_build_deck_numbers.py)
         if: matrix.shard == 4
         run: python3 tests/deck_numbers_test.py
+      # The slide deck's bridge from courses to credentials: every figure and dot counted from its source at each publish (Sam, 2026-12-27).
+      - name: Bridge slide of the slide deck (kb/_build_deck_bridge.py)
+        if: matrix.shard == 4
+        run: python3 tests/deck_bridge_test.py
+      # The published list of programs the CPL Pathways front page opens on (Sam, 2026-12-27).
+      - name: The published list of programs (kb/_build_pathways_index.py)
+        if: matrix.shard == 4
+        run: python3 tests/pathways_index_test.py
       # The blocked-catalog hunt: one to-do on the College Data Collection page and the Commons (S678, #3464 item 8).
       - name: Blocked-catalog to-do (kb/_blocked_catalogs.py)
         if: matrix.shard == 5

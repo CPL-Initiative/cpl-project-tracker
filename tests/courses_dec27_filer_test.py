@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""The rulings of 2026-12-27 on Disciplines to confirm (753 subjects, one second listing) reach the table in the page's own shape, and nothing else does."""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import _file_courses_dec26 as F  # noqa: E402
+import _file_courses_dec27 as G  # noqa: E402
+
+bad, n = 0, 0
+
+
+def check(name, ok, why=""):
+    global bad, n
+    n += 1
+    bad += 0 if ok else 1
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else "  [%s]" % (why,)))
+
+
+SQL, BACK = F.read(G.OUT + ".sql"), F.read(G.OUT + "_rollback.sql")
+ROWS = [tuple(x.replace("''", "'") for x in r) for r in
+        re.findall(r"^  \('((?:[^']|'')*)', '((?:[^']|'')*)', '((?:[^']|'')*)', '([^']*)'\)", SQL, re.M)]
+subjects = F.subject_rows(G.SUBJECTS)
+kinds = {}
+for cid, field, name, kind in subjects:
+    kinds.setdefault(kind, []).append((cid, field, name))
+check("(1) the committed files say what the two ruling files say", F.main(["--check"], G.files) == 0)
+check("(2) 754 rows, as declared, each key once", len(ROWS) == 754 and len({r[:2] for r in ROWS}) == 754 and "-- declared-rows: public.kb_curation 754\n" in SQL, len(ROWS))
+check("(3) 8 full, 88 single and 657 bulk", {k: len(v) for k, v in kinds.items()} == {"full": 8, "single": 88, "bulk": 657}, {k: len(v) for k, v in kinds.items()})
+check("(3) a full and a single ruling write the common subject itself; a bulk one writes the part-credit field",
+      {r[1] for k in ("full", "single") for r in kinds[k]} == {"discipline"} and {r[1] for r in kinds["bulk"]} == {"discipline_bulk_confirm"})
+names = set(json.loads(F.read("kb/reference/mq_disciplines.json"))["disciplines"])
+check("(4) every subject is spelled as the discipline list spells it", not [r for r in ROWS if r[2] not in names], [r for r in ROWS if r[2] not in names][:3])
+check("(5) POLS M1076 goes to Chicano Studies and is also listed under Ethnic Studies",
+      sorted(r[1:3] for r in ROWS if r[0] == "POLS M1076") == [("cross_listed_disciplines", "Ethnic Studies"), ("discipline", "Chicano Studies")])
+first = {cid for cid, _, _, _ in F.subject_rows()}
+check("(6) no course is in both files", first and not first & {r[0] for r in ROWS}, sorted(first & {r[0] for r in ROWS})[:5])
+RULED = ("PSYC M1119", "CHEM M1093", "HEIT M1053", "INTD M1034", "CHEM M1089", "RSPT M1064", "JOUR M1095")
+check("(7) the seven courses a split or a second listing already ruled are left out", not {r[0] for r in ROWS} & set(RULED))
+doc = json.loads(F.read("kb/reference/misfile_rulings.json"))
+ruled = {r["mid"]: r for r in (doc.get("rulings") or doc.get("rows")) if r.get("mid")}
+odd = [(cid, name, ruled[cid]["ruling"]) for cid, _, name, _ in subjects if cid in ruled
+       and not (ruled[cid]["ruling"] in ("keep", "crosslist") or (ruled[cid]["ruling"] == "split" and (ruled[cid].get("to") or [""])[0] == name))]
+check("(8) a course that carries a misfiled-course ruling is confirmed only where that ruling leaves it", len(ruled) > 100 and not odd, odd[:5])
+check("(9) one cohort, INSERT only, and the undo takes that cohort alone", {r[3] for r in ROWS} == {G.COHORT} and "on conflict do nothing" in SQL
+      and not re.search(r"^\s*(update|delete|truncate|drop|alter)\b", SQL, re.I | re.M) and ("reviewer_email in ('%s')" % G.COHORT) in BACK)
+check("(10) the header says the merge applies nothing, here and in the first file", all("-- Merging this file applies nothing" in F.read(o + ".sql") for o in (G.OUT, F.OUT)))
+codes = json.loads(F.read("kb/discipline_canonical_subj4.json"))["disciplines"]
+for out, rows, want in ((F.OUT, F.subject_rows(), 21), (G.OUT, subjects, 88)):
+    left = json.loads(F.read(out + "_receipt.json"))["remint_inputs"]["singles_under_another_code"]
+    check("(11) the receipt lists the %d single rulings whose number changes at the next re-mint" % want,
+          len(left) == want and all(e["to_code"] == codes[e["to_subject"]]["canonical_subj4"] and not e["mid"].startswith(e["to_code"] + " ") for e in left), len(left))
+print("%d/%d passed" % (n - bad, n))
+sys.exit(1 if bad else 0)

@@ -1,0 +1,754 @@
+course_id,kind,discipline
+CULN M1053,bulk,Culinary Arts/Food Technology
+CULN M1197,bulk,Culinary Arts/Food Technology
+CULN M1203,bulk,Culinary Arts/Food Technology
+CULN M1210,bulk,Culinary Arts/Food Technology
+CULN M1091,bulk,Culinary Arts/Food Technology
+CULN M1196,bulk,Culinary Arts/Food Technology
+CULN M1201,bulk,Culinary Arts/Food Technology
+CULN M9043,bulk,Culinary Arts/Food Technology
+CULN M9047,bulk,Culinary Arts/Food Technology
+CULN M9050,bulk,Culinary Arts/Food Technology
+CULN M1094,bulk,Culinary Arts/Food Technology
+CULN M1208,single,Travel Services
+CULN M9048,bulk,Culinary Arts/Food Technology
+CULN M9054,bulk,Culinary Arts/Food Technology
+CULN M9055,bulk,Culinary Arts/Food Technology
+CULN M1059,bulk,Culinary Arts/Food Technology
+CULN M9053,bulk,Culinary Arts/Food Technology
+PSYC M1089,bulk,Psychology
+PSYC M1135,bulk,Psychology
+PSYC M1112,bulk,Psychology
+PSYC M1040,bulk,Psychology
+PSYC M1042,bulk,Psychology
+PSYC M1073,bulk,Psychology
+PSYC M1091,bulk,Psychology
+PSYC M1130,bulk,Psychology
+PSYC M1113,bulk,Psychology
+PSYC M9002,bulk,Psychology
+PSYC M9003,bulk,Psychology
+PSYC M1022,bulk,Psychology
+PSYC M1016,bulk,Psychology
+PSYC M1061,bulk,Psychology
+PSYC M1021,bulk,Psychology
+PSYC M9001,bulk,Psychology
+PSYC M1142,bulk,Psychology
+INTD M1279,bulk,Interior Design
+INTD M1090,bulk,Interior Design
+INTD M1275,bulk,Interior Design
+INTD M1096,bulk,Interior Design
+INTD M1044,bulk,Interior Design
+INTD M1013,bulk,Interior Design
+INTD M1091,bulk,Interior Design
+INTD M1095,bulk,Interior Design
+INTD M1218,bulk,Interior Design
+INTD M1003,bulk,Interior Design
+INTD M1005,bulk,Interior Design
+INTD M1039,bulk,Interior Design
+INTD M1042,bulk,Interior Design
+INTD M1049,bulk,Interior Design
+INTD M1319,bulk,Interior Design
+INTD M9002,bulk,Interior Design
+HTEC M1069,full,Health Care Ancillaries
+HTEC M1075,full,Health Care Ancillaries
+HTEC M1108,bulk,Health Care Ancillaries
+HTEC M1091,bulk,Health Care Ancillaries
+HTEC M1030,bulk,Health Care Ancillaries
+HTEC M9021,bulk,Health Care Ancillaries
+HTEC M1107,bulk,Health Care Ancillaries
+HTEC M1110,bulk,Health Care Ancillaries
+HTEC M1071,bulk,Health Care Ancillaries
+HTEC M1035,bulk,Health Care Ancillaries
+HTEC M1044,bulk,Health Care Ancillaries
+HTEC M1014,bulk,Health Care Ancillaries
+HTEC M1012,bulk,Health Care Ancillaries
+HTEC M9003,single,Older Adults: Noncredit
+POLS M1068,bulk,Political Science
+POLS M1076,single,Chicano Studies
+POLS M1004,bulk,Political Science
+POLS M1013,bulk,Political Science
+POLS M1017,bulk,Political Science
+POLS M1019,bulk,Political Science
+POLS M1028,bulk,Political Science
+POLS M1033,bulk,Political Science
+POLS M1035,bulk,Political Science
+POLS M1054,bulk,Political Science
+POLS M1059,bulk,Political Science
+POLS M1070,bulk,Political Science
+POLS M1083,bulk,Political Science
+POLS M1079,bulk,Political Science
+POLS M1095,bulk,Political Science
+ENGL M1266,full,English
+ENGL M1338,full,English
+ENGL M1223,bulk,English
+ENGL M1100,bulk,English
+ENGL M1364,bulk,English
+ENGL M1274,bulk,English
+ENGL M1173,bulk,English
+ENGL M9020,bulk,English
+ENGL M9030,bulk,English
+ENGL M9042,bulk,English
+ENGL M1422,bulk,English
+ENGL M1396,bulk,English
+ENGL M1439,bulk,English
+ENGL M1218,bulk,English
+ENGL M1286,bulk,English
+ENGL M1292,single,Film and Media Studies
+ENGL M1151,bulk,English
+ENGL M1208,bulk,English
+ENGL M1370,bulk,English
+ENGL M1101,bulk,English
+ENGL M1175,bulk,English
+ENGL M1022,bulk,English
+ENGL M1209,bulk,English
+ENGL M9010,bulk,English
+ENGL M1385,bulk,English
+ENGL M1406,bulk,English
+ENGL M1410,bulk,English
+ENGL M1414,single,Communication Studies
+ENGL M1443,bulk,English
+ENGL M1049,bulk,English
+ENGL M1071,bulk,English
+ENGL M1120,bulk,English
+ENGL M1129,bulk,English
+ENGL M1130,bulk,English
+ENGL M1284,bulk,English
+ENGL M9039,bulk,English
+ENGL M1089,bulk,English
+ENGL M1325,single,Film and Media Studies
+ENGL M1031,bulk,English
+ENGL M1038,bulk,English
+ENGL M1205,bulk,English
+ENGL M1184,bulk,English
+ENGL M9052,bulk,English
+ENGL M1374,bulk,English
+ENGL M1064,bulk,English
+ENGL M1066,bulk,English
+ENGL M1081,bulk,English
+ENGL M1086,bulk,English
+ENGL M1139,bulk,English
+ENGL M1214,bulk,English
+ENGL M1058,bulk,English
+ENGL M1061,bulk,English
+ENGL M1094,bulk,English
+ENGL M1132,bulk,English
+ENGL M9008,bulk,English
+ENGL M9014,bulk,English
+ENGL M9031,single,Library Science
+ENGL M9034,bulk,English
+ENGL M9037,bulk,English
+ENGL M1069,bulk,English
+ENGL M1088,bulk,English
+ENGL M1096,bulk,English
+ENGL M1105,single,Film and Media Studies
+ENGL M1146,bulk,English
+ENGL M1156,bulk,English
+ENGL M1161,bulk,English
+ENGL M1176,bulk,English
+ENGL M1305,bulk,English
+ENGL M1381,single,Film and Media Studies
+ENGL M1386,bulk,English
+ENGL M1387,bulk,English
+ENGL M9040,bulk,English
+ENGL M9058,bulk,English
+ENGL M1148,bulk,English
+ENGL M1336,bulk,English
+COMP M9013,bulk,Computer Science
+COMP M9032,bulk,Computer Science
+COMP M9033,bulk,Computer Science
+COMP M9036,bulk,Computer Science
+COMP M9046,bulk,Computer Science
+COMP M9055,bulk,Computer Science
+COMP M9073,bulk,Computer Science
+COMP M9003,single,Graphic Arts
+COMP M9010,single,Graphic Arts
+COMP M9012,bulk,Computer Science
+COMP M9019,bulk,Computer Science
+COMP M9020,bulk,Computer Science
+COMP M9028,bulk,Computer Science
+COMP M9029,bulk,Computer Science
+COMP M9030,bulk,Computer Science
+COMP M9031,bulk,Computer Science
+COMP M9053,bulk,Computer Science
+COMP M9057,bulk,Computer Science
+COMP M9061,bulk,Computer Science
+COMP M9062,bulk,Computer Science
+COMP M9063,bulk,Computer Science
+COMP M9070,bulk,Computer Science
+COMP M9072,single,Graphic Arts
+COMP M1012,bulk,Computer Science
+COMP M1002,single,Graphic Arts
+COMP M1066,bulk,Computer Science
+COMP M1107,bulk,Computer Science
+COMP M1612,bulk,Computer Science
+COMP M9075,bulk,Computer Science
+COMP M1022,bulk,Computer Science
+COMP M1040,bulk,Computer Science
+COMP M9051,single,Graphic Arts
+COMP M1053,bulk,Computer Science
+COMP M1069,bulk,Computer Science
+COMP M1086,bulk,Computer Science
+COMP M9004,bulk,Computer Science
+COMP M9005,single,Graphic Arts
+COMP M9008,bulk,Computer Science
+COMP M9016,bulk,Computer Science
+COMP M9017,bulk,Computer Science
+COMP M9034,bulk,Computer Science
+COMP M9035,bulk,Computer Science
+COMP M9047,bulk,Computer Science
+COMP M9048,bulk,Computer Science
+COMP M9049,bulk,Computer Science
+COMP M9050,single,Photography
+COMP M9052,bulk,Computer Science
+COMP M9064,bulk,Computer Science
+COMP M9066,bulk,Computer Science
+COMP M1007,bulk,Computer Science
+COMP M1044,bulk,Computer Science
+COMP M1050,bulk,Computer Science
+COMP M9071,bulk,Computer Science
+COMP M1009,bulk,Computer Science
+COMP M1020,single,Graphic Arts
+COMP M1092,bulk,Computer Science
+COMP M1105,bulk,Computer Science
+COMP M1108,bulk,Computer Science
+COMP M1109,bulk,Computer Science
+COMP M1110,bulk,Computer Science
+COMP M1111,bulk,Computer Science
+COMP M1113,bulk,Computer Science
+COMP M1209,bulk,Computer Science
+COMP M1490,bulk,Computer Science
+COMP M1491,bulk,Computer Science
+COMP M1499,bulk,Computer Science
+COMP M1510,bulk,Computer Science
+COMP M1515,bulk,Computer Science
+COMP M1542,bulk,Computer Science
+COMP M1543,bulk,Computer Science
+COMP M1551,bulk,Computer Science
+COMP M1554,bulk,Computer Science
+COMP M1568,bulk,Computer Science
+COMP M1583,bulk,Computer Science
+COMP M1597,bulk,Computer Science
+COMP M1620,bulk,Computer Science
+COMP M1625,bulk,Computer Science
+COMP M1626,bulk,Computer Science
+COMP M1633,bulk,Computer Science
+COMP M9076,bulk,Computer Science
+COMP M1018,bulk,Computer Science
+COMP M1047,bulk,Computer Science
+COMP M1057,bulk,Computer Science
+COMP M1102,bulk,Computer Science
+COMP M1023,bulk,Computer Science
+COMP M1062,bulk,Computer Science
+COMP M1068,bulk,Computer Science
+COMP M1080,bulk,Computer Science
+COMP M1088,bulk,Computer Science
+COMP M1094,bulk,Computer Science
+COMP M1073,single,Multimedia
+COMP M1106,bulk,Computer Science
+COMP M1112,bulk,Computer Science
+COMP M1114,bulk,Computer Science
+COMP M1516,bulk,Computer Science
+COMP M1518,bulk,Computer Science
+COMP M1532,bulk,Computer Science
+COMP M1537,bulk,Computer Science
+COMP M1545,bulk,Computer Science
+COMP M1556,bulk,Computer Science
+COMP M1611,bulk,Computer Science
+COMP M1070,bulk,Computer Science
+COMP M9037,bulk,Computer Science
+COMP M9001,bulk,Computer Science
+COMP M9002,bulk,Computer Science
+COMP M9009,bulk,Computer Science
+COMP M9015,bulk,Computer Science
+COMP M9021,bulk,Computer Science
+COMP M9022,bulk,Computer Science
+COMP M9024,bulk,Computer Science
+COMP M9027,bulk,Computer Science
+COMP M9039,bulk,Computer Science
+COMP M9044,bulk,Computer Science
+COMP M9045,bulk,Computer Science
+COMP M9054,bulk,Computer Science
+COMP M9056,bulk,Computer Science
+COMP M9060,bulk,Computer Science
+COMP M9065,bulk,Computer Science
+COMP M9067,bulk,Computer Science
+COMP M9069,bulk,Computer Science
+COMP M1017,bulk,Computer Science
+COMP M1030,bulk,Computer Science
+COMP M1033,bulk,Computer Science
+COMP M1034,bulk,Computer Science
+COMP M1051,bulk,Computer Science
+COMP M1054,bulk,Computer Science
+COMP M1055,bulk,Computer Science
+COMP M1063,bulk,Computer Science
+COMP M1072,bulk,Computer Science
+COMP M1078,bulk,Computer Science
+COMP M1100,bulk,Computer Science
+COMP M1101,bulk,Computer Science
+COMP M1097,bulk,Computer Science
+COMP M1014,bulk,Computer Science
+COMP M1015,bulk,Computer Science
+COMP M1025,bulk,Computer Science
+COMP M1026,bulk,Computer Science
+COMP M1079,bulk,Computer Science
+COMP M1082,bulk,Computer Science
+COMP M1083,bulk,Computer Science
+COMP M9014,single,Photography
+COMP M9018,bulk,Computer Science
+COMP M9023,bulk,Computer Science
+COMP M9041,bulk,Computer Science
+COMP M1005,bulk,Computer Science
+COMP M1006,bulk,Computer Science
+COMP M1024,bulk,Computer Science
+COMP M1065,bulk,Computer Science
+COMP M1081,bulk,Computer Science
+COMP M1089,bulk,Computer Science
+COMP M1090,bulk,Computer Science
+COMP M1103,bulk,Computer Science
+COMP M1104,bulk,Computer Science
+COMP M1219,bulk,Computer Science
+COMP M9038,bulk,Computer Science
+COMP M9040,bulk,Computer Science
+COMP M9042,bulk,Computer Science
+COMP M9043,bulk,Computer Science
+COMP M1003,bulk,Computer Science
+COMP M1087,single,Multimedia
+COMP M1099,bulk,Computer Science
+COMP M9006,bulk,Computer Science
+COMP M9011,single,Graphic Arts
+COMP M9058,bulk,Computer Science
+COMP M9068,bulk,Computer Science
+HEIT M1042,bulk,Health Information Technology
+HEIT M1045,bulk,Health Information Technology
+HEIT M1048,bulk,Health Information Technology
+HEIT M1088,bulk,Health Information Technology
+HEIT M1089,bulk,Health Information Technology
+HEIT M1471,bulk,Health Information Technology
+HLTH M1222,bulk,Health Information Technology
+HEIT M1051,bulk,Health Information Technology
+HEIT M1027,bulk,Health Information Technology
+HEIT M1039,bulk,Health Information Technology
+HEIT M1049,bulk,Health Information Technology
+CHEM M1033,bulk,Chemistry
+CHEM M1042,bulk,Chemistry
+CHEM M9004,bulk,Chemistry
+CHEM M1011,bulk,Chemistry
+CHEM M9003,bulk,Chemistry
+CHEM M1082,bulk,Chemistry
+CHEM M1087,bulk,Chemistry
+CHEM M1043,bulk,Chemistry
+ELEC M1088,full,Electricity
+ELEC M9025,bulk,Electricity
+ELEC M9028,bulk,Electricity
+ELEC M9044,bulk,Electricity
+ELEC M9051,bulk,Electricity
+ELEC M1047,bulk,Electricity
+ELEC M1018,bulk,Electricity
+ELEC M9049,bulk,Electricity
+ELEC M9043,bulk,Electricity
+ELEC M9023,bulk,Electricity
+ELEC M9026,bulk,Electricity
+ELEC M9032,bulk,Electricity
+ELEC M9041,bulk,Electricity
+ELEC M9053,bulk,Electricity
+ELEC M1051,bulk,Electricity
+ELEC M9012,bulk,Electricity
+ELEC M9042,bulk,Electricity
+ELEC M1049,bulk,Electricity
+ELEC M1050,bulk,Electricity
+ELEC M1052,bulk,Electricity
+ELEC M1053,bulk,Electricity
+ELEC M1054,bulk,Electricity
+ELEC M1058,bulk,Electricity
+ELEC M1118,bulk,Electricity
+ELEC M1119,bulk,Electricity
+ELEC M1120,bulk,Electricity
+ELEC M1121,bulk,Electricity
+ELEC M1122,bulk,Electricity
+ELEC M1123,bulk,Electricity
+ELEC M1124,bulk,Electricity
+ELEC M1125,bulk,Electricity
+ELEC M1126,bulk,Electricity
+ELEC M1127,bulk,Electricity
+ELEC M9055,bulk,Electricity
+ELEC M9013,bulk,Electricity
+ELEC M9052,bulk,Electricity
+ELEC M1046,bulk,Electricity
+ELEC M1048,bulk,Electricity
+ELEC M1056,bulk,Electricity
+ELEC M9019,single,Business
+ELEC M9020,single,Chemistry
+ELEC M9048,bulk,Electricity
+ELEC M9056,bulk,Electricity
+ELEC M9063,single,Construction Technology
+AGEH M1074,single,Ornamental Horticulture
+AGAS M1011,bulk,Agriculture
+AGAS M1054,bulk,Agriculture
+AGAS M1005,bulk,Agriculture
+AGMA M1035,single,Forestry/Natural Resources
+AGPS M1023,bulk,Agriculture
+AGPS M1022,bulk,Agriculture
+AGPS M1028,bulk,Agriculture
+AGRI M1002,single,Forestry/Natural Resources
+AGAS M1010,bulk,Agriculture
+AGAS M1018,bulk,Agriculture
+AGEH M1003,single,Ornamental Horticulture
+AGMA M1002,bulk,Agriculture
+AGRI M1023,single,Ornamental Horticulture
+AGAS M1001,bulk,Agriculture
+AGAS M1034,bulk,Agriculture
+AGAS M1049,bulk,Agriculture
+AGAS M1050,bulk,Agriculture
+AGAS M1056,bulk,Agriculture
+AGAS M1057,bulk,Agriculture
+AGAS M1060,bulk,Agriculture
+AGAS M1092,bulk,Agriculture
+AGAS M1122,bulk,Agriculture
+AGAS M1125,bulk,Agriculture
+AGAS M1006,bulk,Agriculture
+AGAS M1008,bulk,Agriculture
+AGAS M1009,bulk,Agriculture
+AGAS M1017,bulk,Agriculture
+AGAS M1039,bulk,Agriculture
+AGAS M1111,bulk,Agriculture
+AGPS M1008,bulk,Agriculture
+AGRI M1034,single,Forestry/Natural Resources
+AGAS M1132,bulk,Agriculture
+AGPS M1070,bulk,Agriculture
+AGAS M1118,bulk,Agriculture
+AGAS M1129,bulk,Agriculture
+AGRI M1071,bulk,Agriculture
+AGRI M9003,bulk,Agriculture
+AGAS M1004,bulk,Agriculture
+AGAS M1012,bulk,Agriculture
+AGAS M1013,bulk,Agriculture
+AGAS M1014,bulk,Agriculture
+AGAS M1021,bulk,Agriculture
+AGRI M1031,bulk,Agriculture
+AGPS M1063,bulk,Agriculture
+AGRI M1058,bulk,Agriculture
+AGAS M1002,bulk,Agriculture
+AGAS M1052,bulk,Agriculture
+AGAS M1139,bulk,Agriculture
+AGRI M1025,bulk,Agriculture
+AGAB M1001,bulk,Agriculture
+AGAS M1065,bulk,Agriculture
+AGAS M1089,bulk,Agriculture
+AGAS M1090,bulk,Agriculture
+AGPS M1115,bulk,Agriculture
+AGAB M1002,bulk,Agriculture
+AGAS M1036,bulk,Agriculture
+AGEH M1002,single,Ornamental Horticulture
+AGEH M1004,single,Ornamental Horticulture
+AGMA M1061,bulk,Agriculture
+AGMA M9001,bulk,Agriculture
+AGMA M9005,bulk,Agriculture
+AGPS M1032,bulk,Agriculture
+AGPS M1142,bulk,Agriculture
+AGRI M1003,bulk,Agriculture
+AGRI M1005,single,Forestry/Natural Resources
+AGRI M1024,bulk,Agriculture
+AGRI M1026,bulk,Agriculture
+AGRI M1032,bulk,Agriculture
+AGRI M1068,bulk,Agriculture
+AGRI M9009,bulk,Agriculture
+AGPS M1031,bulk,Agriculture
+PHSC M1054,bulk,Physical Sciences
+PHSC M1049,bulk,Physical Sciences
+PHSC M1050,bulk,Physical Sciences
+PHSC M1048,bulk,Physical Sciences
+PHSC M1052,bulk,Physical Sciences
+PHSC M1047,single,Art
+PHSC M1053,bulk,Physical Sciences
+NRSR M1289,single,Psychiatric Technician
+NRSR M1225,bulk,Nursing
+NRSR M1028,bulk,Nursing
+NRSR M9001,single,Licensed Vocational Nursing
+NRSR M1201,bulk,Nursing
+NRSR M1206,bulk,Nursing
+NRSR M1211,bulk,Nursing
+NRSR M1241,bulk,Nursing
+NRSR M1026,bulk,Nursing
+NRSR M1171,bulk,Nursing
+NRSR M1034,bulk,Nursing
+NRSR M1003,bulk,Nursing
+NRSR M1007,bulk,Nursing
+SLNA M1099,bulk,"Sign Language, American"
+SLNA M1100,bulk,"Sign Language, American"
+SLNA M1012,bulk,"Sign Language, American"
+SLNA M1065,bulk,"Sign Language, American"
+SLNA M1080,bulk,"Sign Language, American"
+BUSI M1283,full,Business
+BUSI M1418,full,Business
+BUSI M1434,single,Accounting
+BUSI M1396,full,Business
+BUSI M1390,single,Office Technologies
+BUSI M1212,bulk,Business
+BUSI M9028,bulk,Business
+BUSI M1365,single,Counseling
+BUSI M9091,bulk,Business
+BUSI M1243,bulk,Business
+BUSI M1304,bulk,Business
+BUSI M9001,bulk,Business
+BUSI M9008,bulk,Business
+BUSI M9020,bulk,Business
+BUSI M9022,bulk,Business
+BUSI M9025,bulk,Business
+BUSI M9037,bulk,Business
+BUSI M9046,bulk,Business
+BUSI M9049,bulk,Business
+BUSI M9051,bulk,Business
+BUSI M9052,bulk,Business
+BUSI M9053,bulk,Business
+BUSI M9066,bulk,Business
+BUSI M9072,bulk,Business
+BUSI M9074,bulk,Business
+BUSI M9092,bulk,Business
+BUSI M9094,bulk,Business
+BUSI M9095,bulk,Business
+BUSI M9099,bulk,Business
+BUSI M9100,bulk,Business
+BUSI M9105,bulk,Business
+BUSI M9106,bulk,Business
+BUSI M9107,bulk,Business
+BUSI M9108,bulk,Business
+BUSI M9109,bulk,Business
+BUSI M9110,bulk,Business
+BUSI M9111,bulk,Business
+BUSI M9113,bulk,Business
+BUSI M9136,bulk,Business
+BUSI M9138,single,Furniture Making
+BUSI M9145,bulk,Business
+BUSI M9152,bulk,Business
+BUSI M9156,bulk,Business
+BUSI M9160,bulk,Business
+BUSI M1222,bulk,Business
+BUSI M1324,bulk,Business
+BUSI M1423,single,Office Technologies
+BUSI M1517,bulk,Business
+BUSI M1261,bulk,Business
+BUSI M1295,single,Office Technologies
+BUSI M1269,single,Office Technologies
+BUSI M1273,bulk,Business
+BUSI M1339,bulk,Business
+BUSI M1424,single,Office Technologies
+BUSI M1463,bulk,Business
+BUSI M9166,bulk,Business
+BUSI M1093,single,Office Technologies
+BUSI M1184,bulk,Business
+BUSI M1335,single,Office Technologies
+BUSI M1338,bulk,Business
+BUSI M1341,single,Office Technologies
+BUSI M1381,bulk,Business
+BUSI M1407,bulk,Business
+BUSI M9102,bulk,Business
+BUSI M9135,bulk,Business
+BUSI M1009,single,Accounting
+BUSI M1439,single,Accounting
+BUSI M9124,bulk,Business
+BUSI M1076,single,Accounting
+BUSI M1156,bulk,Business
+BUSI M1351,bulk,Business
+BUSI M9120,bulk,Business
+BUSI M1096,bulk,Business
+BUSI M1291,bulk,Business
+BUSI M1453,single,Accounting
+BUSI M1455,single,Accounting
+BUSI M1502,bulk,Business
+BUSI M1511,bulk,Business
+BUSI M1522,bulk,Business
+BUSI M9163,bulk,Business
+BUSI M1012,single,Accounting
+BUSI M1103,bulk,Business
+BUSI M1119,bulk,Business
+BUSI M1165,bulk,Business
+BUSI M1224,single,Office Technologies
+BUSI M1254,bulk,Business
+BUSI M1278,bulk,Business
+BUSI M1380,bulk,Business
+BUSI M1392,bulk,Business
+BUSI M1410,bulk,Business
+BUSI M1097,single,Office Technologies
+BUSI M1106,bulk,Business
+BUSI M1151,bulk,Business
+BUSI M1188,bulk,Business
+BUSI M1193,bulk,Business
+BUSI M1198,bulk,Business
+BUSI M1336,single,Office Technologies
+BUSI M9024,bulk,Business
+BUSI M1312,bulk,Business
+BUSI M1507,bulk,Business
+BUSI M1515,bulk,Business
+BUSI M9164,bulk,Business
+BUSI M9165,single,Accounting
+BUSI M9176,single,Office Technologies
+BUSI M1117,bulk,Business
+BUSI M1179,bulk,Business
+BUSI M1214,bulk,Business
+BUSI M9011,single,Accounting
+BUSI M9017,single,Accounting
+BUSI M9034,bulk,Business
+BUSI M9035,bulk,Business
+BUSI M9073,bulk,Business
+BUSI M9075,bulk,Business
+BUSI M9081,bulk,Business
+BUSI M9084,bulk,Business
+BUSI M9085,bulk,Business
+BUSI M9086,bulk,Business
+BUSI M9143,bulk,Business
+BUSI M9146,bulk,Business
+BUSI M1090,single,Office Technologies
+BUSI M1035,single,Accounting
+BUSI M1095,bulk,Business
+BUSI M1182,bulk,Business
+BUSI M1241,bulk,Business
+BUSI M1250,bulk,Business
+BUSI M1364,bulk,Business
+BUSI M1400,bulk,Business
+BUSI M9050,bulk,Business
+BUSI M9076,bulk,Business
+BUSI M1054,single,Accounting
+BUSI M1122,bulk,Business
+BUSI M1124,bulk,Business
+BUSI M1172,bulk,Business
+BUSI M1200,bulk,Business
+BUSI M1317,bulk,Business
+BUSI M1436,bulk,Business
+BUSI M1442,bulk,Business
+BUSI M9014,bulk,Business
+BUSI M9048,bulk,Business
+BUSI M9062,bulk,Business
+BUSI M9064,bulk,Business
+BUSI M9065,bulk,Business
+BUSI M9077,bulk,Business
+BUSI M9123,bulk,Business
+BUSI M9157,bulk,Business
+BUSI M1100,bulk,Business
+BUSI M1160,bulk,Business
+BUSI M1187,bulk,Business
+BUSI M1202,bulk,Business
+BUSI M1252,bulk,Business
+BUSI M1315,bulk,Business
+BUSI M1325,bulk,Business
+BUSI M1441,bulk,Business
+BUSI M1468,bulk,Business
+BUSI M9117,bulk,Business
+BUSI M9118,bulk,Business
+BUSI M9167,bulk,Business
+BUSI M9168,bulk,Business
+BUSI M9172,bulk,Business
+BUSI M1355,bulk,Business
+BUSI M9047,bulk,Business
+BUSI M1092,single,Political Science
+BUSI M1127,bulk,Business
+BUSI M1137,single,Office Technologies
+BUSI M1240,bulk,Business
+BUSI M1438,bulk,Business
+DENT M1110,single,Office Technologies
+DENT M1125,single,Nursing
+DENT M1045,bulk,Dental Technology
+DENT M1047,bulk,Dental Technology
+DENT M1109,bulk,Dental Technology
+DENT M1115,single,Nursing
+DENT M1119,bulk,Dental Technology
+DENT M1121,bulk,Dental Technology
+DENT M1128,bulk,Dental Technology
+DENT M1048,bulk,Dental Technology
+DENT M1116,bulk,Dental Technology
+DENT M1117,bulk,Dental Technology
+DENT M1134,bulk,Dental Technology
+DENT M1051,bulk,Dental Technology
+DENT M1099,bulk,Dental Technology
+DENT M1007,bulk,Dental Technology
+RSPT M1050,bulk,Respiratory Technologies
+RSPT M1057,bulk,Respiratory Technologies
+RSPT M1051,bulk,Respiratory Technologies
+RSPT M1065,bulk,Respiratory Technologies
+EDUC M1050,bulk,Education
+EDUC M1031,bulk,Education
+EDUC M1065,bulk,Education
+EDUC M1003,bulk,Education
+EDUC M1005,bulk,Education
+EDUC M1023,bulk,Education
+EDUC M1041,bulk,Education
+EDUC M9011,bulk,Education
+EDUC M1624,bulk,Education
+EDUC M9053,bulk,Education
+EDUC M1021,bulk,Education
+EDUC M1055,bulk,Education
+EDUC M1066,bulk,Education
+EDUC M9041,bulk,Education
+EDUC M9044,bulk,Education
+EDUC M1017,bulk,Education
+EDUC M1029,bulk,Education
+EDUC M1070,bulk,Education
+EDUC M1032,bulk,Education
+EDUC M9032,bulk,Education
+EDUC M9038,single,Recreation Administration
+EDUC M9039,bulk,Education
+EDUC M9042,bulk,Education
+EDUC M9045,bulk,Education
+EDUC M9046,single,Recreation Administration
+EDUC M9047,single,Recreation Administration
+EDUC M9048,bulk,Education
+EDUC M9050,bulk,Education
+EDUC M9051,bulk,Education
+EDUC M9052,single,Recreation Administration
+EDUC M9054,single,Recreation Administration
+EDUC M9029,bulk,Education
+EDUC M1038,bulk,Education
+JOUR M1022,bulk,Journalism
+JOUR M1354,bulk,Journalism
+JOUR M1042,bulk,Journalism
+PUBS M1017,bulk,Public Safety
+PUBS M1019,bulk,Public Safety
+PUBS M1020,bulk,Public Safety
+PUBS M1022,bulk,Public Safety
+PUBS M1023,bulk,Public Safety
+PUBS M1026,bulk,Public Safety
+PUBS M1029,bulk,Public Safety
+PUBS M1032,bulk,Public Safety
+PUBS M1035,bulk,Public Safety
+PUBS M1036,bulk,Public Safety
+PUBS M1030,single,Construction Management
+PUBS M1031,bulk,Public Safety
+PUBS M1024,bulk,Public Safety
+PUBS M1025,bulk,Public Safety
+PUBS M1028,bulk,Public Safety
+PUBS M1033,bulk,Public Safety
+FDNT M1028,single,Culinary Arts/Food Technology
+FDNT M1067,bulk,Nutritional Science/Dietetics
+FDNT M9029,single,Culinary Arts/Food Technology
+FDNT M9030,single,Culinary Arts/Food Technology
+FDNT M9031,single,Culinary Arts/Food Technology
+FDNT M9032,single,Culinary Arts/Food Technology
+FDNT M1047,bulk,Nutritional Science/Dietetics
+FDNT M1051,single,Culinary Arts/Food Technology
+FDNT M1227,bulk,Nutritional Science/Dietetics
+FDNT M1029,bulk,Nutritional Science/Dietetics
+FDNT M1038,bulk,Nutritional Science/Dietetics
+FDNT M1057,bulk,Nutritional Science/Dietetics
+FDNT M1044,bulk,Nutritional Science/Dietetics
+FDNT M1041,bulk,Nutritional Science/Dietetics
+FDNT M1026,single,Culinary Arts/Food Technology
+FDNT M1031,bulk,Nutritional Science/Dietetics
+FDNT M1035,bulk,Nutritional Science/Dietetics
+FDNT M1063,bulk,Nutritional Science/Dietetics
+FDNT M1049,bulk,Nutritional Science/Dietetics
+FDNT M1021,bulk,Nutritional Science/Dietetics
+FDNT M1048,bulk,Nutritional Science/Dietetics
+FDNT M1058,single,Culinary Arts/Food Technology
+FDNT M9036,single,Culinary Arts/Food Technology
+FDNT M1023,bulk,Nutritional Science/Dietetics
+FDNT M1037,bulk,Nutritional Science/Dietetics
+FDNT M1056,bulk,Nutritional Science/Dietetics
+FDNT M1020,bulk,Nutritional Science/Dietetics
+FDNT M1043,bulk,Nutritional Science/Dietetics
+FDNT M1045,bulk,Nutritional Science/Dietetics
+FDNT M1065,bulk,Nutritional Science/Dietetics
+FDNT M9035,single,Culinary Arts/Food Technology
+FDNT M9037,single,Culinary Arts/Food Technology
+FDNT M9039,single,Culinary Arts/Food Technology
+FDNT M9040,single,Culinary Arts/Food Technology
+FDNT M9041,single,Culinary Arts/Food Technology
+FDNT M1062,bulk,Nutritional Science/Dietetics

@@ -31,8 +31,8 @@
         "frees": 1291
       },
       "outline_source_found": {
-        "rows": 5,
-        "frees": 3514
+        "rows": 6,
+        "frees": 3865
       },
       "outline_gap_split": {
         "rows": 2,
@@ -49,10 +49,6 @@
       "credentials_review": {
         "rows": 9,
         "frees": 1347
-      },
-      "outline_verdict": {
-        "rows": 1,
-        "frees": 351
       },
       "programs_lookup_held": {
         "rows": 1,
@@ -1305,20 +1301,24 @@
       "key": "outline_source|Barstow Community College"
     },
     {
-      "kind": "outline_verdict",
+      "kind": "outline_source_found",
       "college": "Palo Verde College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "its 2026-27 catalog moved to Acalog, where the read has no course page parser; its 2025-26 eLumen pages printed SLOs (S451, 2026-10-23)",
-      "found_on": "2026-10-23",
+      "source": "Course outlines, https://www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes); intended: https://pvc.elumenapp.com/public/?orgEntityId=13 (the CPL curator found Dec 8, 3:11 PM PT)",
+      "reason": "a source was found (html reader) and is not loaded yet",
+      "found_on": "2026-12-20",
+      "evidence": [
+        "kb/course_outcomes/queue.json"
+      ],
+      "found_on_basis": "census",
       "frees": {
         "n": 351,
         "what": "courses"
       },
-      "from": "kb/course_outcomes/queue.json",
-      "recheck_on": "2026-12-09",
-      "recheck_was": "2026-10-30",
-      "recheck_cause": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the verdict was recorded on 2026-10-23",
-      "owner": "COBI (the source hunt)",
+      "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
+      "recheck_on": "2027-01-03",
+      "recheck_was": "2026-12-27",
+      "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-20) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
+      "owner": "COBI (load PR)",
       "pillar": "Collect",
       "examples": [
         "ABE 040",
@@ -1331,7 +1331,7 @@
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_verdict|Palo Verde College",
+      "key": "outline_source_found|Palo Verde College",
       "also": [
         {
           "key": "hunt-courses-acalog-parser",

@@ -1459,7 +1459,7 @@
     ".cplpw-cside-body .cvc { display:grid; gap:2px; justify-items:start; }",
     ".cplpw-cside-body .cvc .note { font-size:13px; color: var(--text-muted); }",
     ".cplpw-rcode:focus-visible, .cplpw-rcadopt:focus-visible, .cplpw-rcpl:focus-visible, .cplpw-rgo:focus-visible, .cplpw-cside-close:focus-visible, .cplpw-gbar-close:focus-visible, .cplpw-cside-grip:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-rtip { position:absolute; z-index:4; top:2.6rem; left:12px; right:12px; background: var(--seal-blue); color: var(--on-seal-blue); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 6px 18px color-mix(in srgb, var(--seal-blue) 25%, transparent); display:flex; flex-direction:column; gap:4px; white-space:normal; }",
+    ".cplpw-rtip { pointer-events:none; position:absolute; z-index:4; top:2.6rem; left:12px; right:12px; background: var(--seal-blue); color: var(--on-seal-blue); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 6px 18px color-mix(in srgb, var(--seal-blue) 25%, transparent); display:flex; flex-direction:column; gap:4px; white-space:normal; }",
     ".cplpw-rtip[hidden] { display:none; }",
     ".cplpw-rtip ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }",
     ".cplpw-rtip .h, .cplpw-rtip .h2 { font-size:11px; letter-spacing:.06em; text-transform:uppercase; }",
@@ -1493,7 +1493,10 @@
     ".cplpw-cside-body .grp { color: var(--text-muted); }",
     "@media (max-width: 899px) { .cplpw-cside { position:fixed; z-index:9001; top:0; right:0; bottom:0; max-height:none; max-width:100vw; width:min(100vw, var(--cplpw-side-w, 400px)); border-radius:0; } .cplpw-cside-grip { left:0; } }",
     /* The bottom bar: the college's landing page in a frame, below the view (Sam, 2026-11-24 and 11-27). */
-    ".cplpw-gbar { position:sticky; bottom:0; z-index:5; margin-top:16px; background: var(--surface-opaque); color: var(--text-body); border-top:2px solid var(--seal-blue-text); box-shadow:0 -6px 18px color-mix(in srgb, var(--seal-blue) 12%, transparent); display:flex; flex-direction:column; }",
+    /* The host sticks, so the bar stays at the bottom of the window; a bar stuck inside its own host sat at the end of
+       the page, and opening it took the reader away from the course (2026-12-27). */
+    ".cplpw-gbar-host { position:sticky; bottom:0; z-index:5; align-self:end; min-width:0; }",
+    ".cplpw-gbar { margin-top:16px; background: var(--surface-opaque); color: var(--text-body); border-top:2px solid var(--seal-blue-text); box-shadow:0 -6px 18px color-mix(in srgb, var(--seal-blue) 12%, transparent); display:flex; flex-direction:column; }",
     ".cplpw-gbar-top { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); }",
     ".cplpw-gbar-top .w { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; min-width:0; }",
     ".cplpw-gbar-top h3 { margin:0; font-size:16px; font-weight:700; color: var(--seal-blue-text); }",
@@ -1698,6 +1701,41 @@
       return { pages: pages.length, failed: failed };
     });
   }
+  /* The published list (2026-12-27): kb/_build_pathways_index.py reads every program with its counts once an hour, with
+     this page's own public key, so the front page opens on one file in place of 82 reads of the database, about 25
+     seconds. What changed since the file was written is asked of the table right after (readRoepChanges), so the list
+     stays live. With no file the table is read as before. */
+  var ROEP_FILE = "kb/status/pathways_index.json";
+  function readRoepFile() {
+    return Promise.resolve().then(function () { return window.fetch(ROEP_FILE + "?h=" + Math.floor(Date.now() / 3600000)); })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (f) {
+        if (!f || !f.at || !Array.isArray(f.rows) || !f.rows.length) return null;
+        return { at: f.at, platforms: f.platforms || {}, index: f.rows.map(function (r) {
+          var row = { college: f.colleges[r[0]], control_number: r[1], program_title: r[2], award: f.awards[r[3]] || null, checked: !!r[4] };
+          if (r.length > 5) row.counts = { here: r[5], adopt: r[6], consider: r[7], courses: r[8] };
+          return row;
+        }) };
+      }).catch(function () { return null; });
+  }
+  // The rows loaded or confirmed since the file was written, put in their places. Says whether anything changed.
+  function readRoepChanges(index, at) {
+    var since = encodeURIComponent('"' + at + '"');
+    return roepGet("/program_requirement_records?select=" + ROEP_INDEX_SELECT + ",counts:display->counts&or=(loaded_at.gte." + since +
+      ",and(checked.is.true,checked_at.gte." + since + "))&order=college,control_number").then(function (rows) {
+      var place = {}, changed = 0, added = 0;
+      function says(r) { var c = r.counts || {}; return JSON.stringify([r.program_title, r.award || null, !!r.checked, !!r.counts, c.here || 0, c.adopt || 0, c.consider || 0, c.courses || 0]); }
+      index.forEach(function (r, i) { place[roepId(r.college, r.control_number)] = i; });
+      (rows || []).forEach(function (r) {
+        if (!r || !r.college || !r.control_number) return;
+        var i = place[roepId(r.college, r.control_number)];
+        if (i === undefined) { index.push(r); added++; }
+        else if (says(index[i]) !== says(r)) { index[i] = r; changed++; }
+      });
+      if (added) index.sort(function (a, b) { return a.college < b.college ? -1 : a.college > b.college ? 1 : a.control_number < b.control_number ? -1 : 1; });
+      return changed + added > 0;
+    }).catch(function () { return false; });
+  }
   // The list of programs, and each college's catalog platform for the record's
   // provenance line. Resolves when the list is in, or failed; a failure leaves the index null.
   // The list shows as soon as its pages are in: the counts (CPL here, Could adopt, For consideration) are read after
@@ -1710,8 +1748,21 @@
     var S = window.CPL_SESSION;
     var ready = roepSession() && S && typeof S.ensureFresh === "function"
       ? Promise.resolve(S.ensureFresh()).catch(function () { return null; }) : Promise.resolve(null);
-    return ready.then(function () {
+    return ready.then(readRoepFile).then(function (file) {
+      if (token !== roepReads) return;
       var reviewer = !!roepSession();
+      if (file) {
+        roepTable.index = file.index;
+        roepTable.platforms = file.platforms;
+        roepTable.reviewer = reviewer;
+        roepTable.error = null;
+        roepTable.reading = false;
+        roepTable.counted = true;
+        roepTable.counting = readRoepChanges(file.index, file.at).then(function (changed) {
+          if (changed && token === roepReads && roepTable.index === file.index) roepIndexLanded();
+        });
+        return;
+      }
       return Promise.all([
         roepGetAll("/program_requirement_records?select=" + ROEP_INDEX_SELECT + "&order=college,control_number"),
         roepGet("/program_source_registry?select=college,catalog_platform").catch(function () { return []; })
@@ -2099,7 +2150,14 @@
      record view, stays at the bottom of the window while the view scrolls, and its top row (Get credit at the college,
      the course, Close) stays put. MAP's landing page sends no X-Frame-Options or CSP, so it frames. Beside the frame,
      the exhibits that give the credit. No landing page on file: the bar says so, with no frame and no other link. */
-  var getBar = { host: null, opener: null };
+  var getBar = { host: null, opener: null, quiet: null };
+  // The course that opened the bar stays in sight above it: scroll by what the bar covers, and no more.
+  function keepInSight(opener, bar) {
+    if (!opener || !bar || typeof bar.getBoundingClientRect !== "function" || typeof window.scrollBy !== "function") return;
+    var card = (opener.closest && opener.closest(".cplpw-rtile")) || opener;
+    var over = card.getBoundingClientRect().bottom + 8 - bar.getBoundingClientRect().top;
+    if (over > 0 && card.getBoundingClientRect().top - over >= 0) window.scrollBy(0, over);
+  }
   function closeGetCreditBar() {
     var host = getBar.host;
     if (!host) return;
@@ -2108,7 +2166,11 @@
     var back = getBar.opener;
     getBar.opener = null;
     if (back && back.hasAttribute && back.hasAttribute("aria-expanded")) back.setAttribute("aria-expanded", "false");
-    if (back && document.contains(back)) { try { back.focus(); } catch (e) { /* best effort */ } }
+    if (back && document.contains(back)) {
+      getBar.quiet = back;
+      try { back.focus({ preventScroll: true }); } catch (e) { /* best effort */ }
+      getBar.quiet = null;
+    }
   }
   /* o: { college, what, exhibits, opener, via, listHead } — the bar opens on o.exhibits' passing codes; via says how
      the page opened when no code passes, listHead (or listTitle) heads the exhibit list. With o.url the bar frames that
@@ -2160,7 +2222,8 @@
     bar.appendChild(body);
     bar.addEventListener("keydown", function (e) { if (e.key === "Escape") closeGetCreditBar(); });
     host.appendChild(bar);
-    try { h.focus(); } catch (e) { /* best effort */ }
+    try { h.focus({ preventScroll: true }); } catch (e) { /* best effort */ }
+    keepInSight(o.opener, bar);
     if (o.url) {
       clearNode(frameBox);
       var own = document.createElement("iframe");
@@ -2685,7 +2748,8 @@
     function hide() { tip.hidden = true; }
     btn.addEventListener("mouseenter", show);
     btn.addEventListener("mouseleave", hide);
-    btn.addEventListener("focus", show);
+    // Focus handed back by the bar's Close shows no note: it stood over the card below (closeGetCreditBar).
+    btn.addEventListener("focus", function () { if (getBar.quiet !== btn) show(); });
     btn.addEventListener("blur", hide);
     btn.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tip.hidden) { hide(); e.stopPropagation(); } });
   }
@@ -5069,7 +5133,7 @@
      its control number (at the named college when one is). none: No pathway chosen. term and public: a catalog
      record's By term and Student or public. curate: the CCR and membership views' college side. mine: the My College
      section open. The bare #cpl-pathways, what the side menu and every other tab's link write, opens as before. */
-  if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("cpl-pathways", function () {
+  function addressOf() {
     var L = lastRender;
     if (!L) return "cpl-pathways";
     var p = [];
@@ -5086,7 +5150,35 @@
     if (ccrWho === "college" && L.root && L.root.querySelector && L.root.querySelector(".cplccr")) p.push("curate");
     if (mineOpen && pickedCollege) p.push("mine");
     return ["cpl-pathways"].concat(p.map(function (x) { return encodeURIComponent(String(x)); })).join("/");
+  }
+  if (window.CPL_SESSION && CPL_SESSION.viewAddress) CPL_SESSION.viewAddress("cpl-pathways", addressOf);
+  /* The address bar names the view on screen, so a student or a counselor can copy a link to a pathway (2026-12-27).
+     A college or a pathway opened is a step, so the browser's Back returns to the List; a change of layout, viewer or
+     fold rewrites the step in hand. A pathway still waited for keeps the address it came by. */
+  function writeAddress() {
+    var now = String(location.hash || ""), next = "#" + addressOf();
+    if (!/^#cpl-pathways(\/|$)/.test(now) || now === next || wantPath || !lastRender || !window.history || !history.replaceState) return;
+    var place = function (h) { return h.replace(/\/(none|term|public|curate|mine)(?=\/|$)/g, ""); };
+    try {
+      if (place(now) === place(next)) history.replaceState(history.state, "", next);
+      else {
+        if (now === "#cpl-pathways") history.replaceState({ cplpw: "front" }, "", now);
+        history.pushState(null, "", next);
+      }
+    } catch (e) { return; }
+    seenHash = next;
+  }
+  // Back to the step marked above is the front page: every college, nothing open. The side menu writes the same bare
+  // address with no mark, and it leaves the view as it is.
+  window.addEventListener("popstate", function (e) {
+    var L = lastRender;
+    if (!e.state || e.state.cplpw !== "front" || !L || String(location.hash || "") !== "#cpl-pathways") return;
+    pickedCollege = ""; shownIdent = null; shownItem = null; wantPath = null; seenHash = "#cpl-pathways";
+    render(L.root, L.data, L.live, L.dir, L.liveNote);
   });
+  // On the way down: the page redraws on a press, and a word already taken off the page cannot say where it stood.
+  document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#" + ROOT_ID)) setTimeout(writeAddress, 0); }, true);
+  document.addEventListener("change", function (e) { if (e.target && e.target.closest && e.target.closest("#" + ROOT_ID)) setTimeout(writeAddress, 0); }, true);
   /* The pathway an address names, held until a render lists it: a catalog record can arrive with the table's list,
      after the first render. Any pick of the reader's drops it. */
   var wantPath = null, arrivedCollege = false;
@@ -5618,16 +5710,29 @@
         // The List keeps its Confirmed filter as provenance.
       }
       paintList();
-      if (!adoptState.data && !adoptState.error) loadAdopt().then(function () { if (host.isConnected) paintList(); });
+      // A press is never pulled out from under a finger (S880: at Cerritos the records arrived between the press and its
+      // release, the row was drawn again, and the first press did nothing): a redraw waits for the release.
+      var held = false, waitingDraw = null;
+      host.addEventListener("pointerdown", function () {
+        held = true;
+        function free() {
+          window.removeEventListener("pointerup", free, true); window.removeEventListener("pointercancel", free, true);
+          setTimeout(function () { held = false; var d = waitingDraw; waitingDraw = null; if (d && host.isConnected && pickedCollege === college) d(); }, 0);
+        }
+        window.addEventListener("pointerup", free, true); window.addEventListener("pointercancel", free, true);
+      }, true);
+      function onRelease(draw) { if (held) waitingDraw = draw; else draw(); }
+      // The adoption file changes the credentials, never a row of the List, so the List stands as drawn.
+      function paintAround() { if (L.lens === "creds") { paintList(); return; } paintLens(); paintRecs(recsHost, college, credSet(college)); paintCards(); }
+      if (!adoptState.data && !adoptState.error) loadAdopt().then(function () { if (host.isConnected) onRelease(waitingDraw ? paintList : paintAround); });
       if (state) stat.hidden = true;
       else if (typeof window.fetch === "function") {
         stat.textContent = "Reading " + college + "'s program data…";
         readCollegeRecords(college).then(function (got) {
           if (pickedCollege !== college || !host.isConnected) return;
-          recs = got.records; rowsMemo = null;
           stat.textContent = "";
           paintCollegeStatus(stat, college, collegeStatus(got));
-          paintList();
+          onRelease(function () { recs = got.records; rowsMemo = null; paintList(); });
         }, function (e) {
           if (pickedCollege !== college || !host.isConnected) return;
           recsErr = (e && e.message) || "the read failed";

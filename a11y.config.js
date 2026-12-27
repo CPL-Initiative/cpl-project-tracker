@@ -1013,12 +1013,12 @@ async function seedCommonsWords(page, theme, vision) {
   await page.waitForTimeout(900);
 }
 
-// The two drawings behind the header word Procedures (Sam, 2026-12-26), each with a lower panel open.
-async function seedCommonsHow(page, theme, database) {
+// The drawing behind the header word Procedures (Sam, 2026-12-26), with a lower panel open.
+async function seedCommonsHow(page, theme) {
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.evaluate((v) => { const to = "commons/lists/procedures" + v; if (location.hash.replace(/^#/, "") !== to) location.hash = to; }, database ? "/database" : "");
+  await page.evaluate(() => { const to = "commons/lists/procedures"; if (location.hash.replace(/^#/, "") !== to) location.hash = to; });
   await page.waitForSelector("#commons-how[open]", { timeout: 60000 });
-  await page.evaluate((id) => document.getElementById(id).click(), database ? "how-b-change" : "how-b-security");
+  await page.evaluate(() => document.getElementById("how-b-security").click());
   await page.waitForTimeout(900);
 }
 
@@ -1029,6 +1029,11 @@ async function seedCommonsSlides(page, theme, word, title) {
     require("child_process").execFileSync("python3", ["kb/_build_deck_example.py", "--out", out], { cwd: __dirname });
     await page.route("**/kb/status/deck_example.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
   }
+  if (word === "bridge") {
+    const out = require("path").join(require("os").tmpdir(), "deck_bridge_" + process.pid + ".json");
+    require("child_process").execFileSync("python3", ["kb/_build_deck_bridge.py", "--out", out], { cwd: __dirname });
+    await page.route("**/kb/status/deck_bridge.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
+  }
   /* the counts are built at publish too: the ones the deck's own test reads stand in for them */
   await page.route("**/kb/status/deck_numbers.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(require("path").join(__dirname, "tests", "fixtures", "deck_numbers.json"), "utf8") }));
   /* the address opened the deck before those files were in place: leave it, and come back to it */
@@ -1038,6 +1043,13 @@ async function seedCommonsSlides(page, theme, word, title) {
   /* the title is waited for, so a slide that moved or changed fails out loud */
   await page.waitForFunction((t) => { const h = document.querySelector("#commons-deck[open] h3"); return !!h && h.textContent === t; }, title, { timeout: 60000 });
   await page.waitForTimeout(900);
+}
+
+// The database schema is a slide a reader presses (Sam, 2026-12-27): a key is pressed, so its lit tables are measured too.
+async function seedCommonsSchema(page, theme) {
+  await seedCommonsSlides(page, theme, "schema", "Database schema");
+  await page.evaluate(() => document.querySelector('#commons-deck .how-key[data-k="credential"]').click());
+  await page.waitForTimeout(300);
 }
 
 // The Collect bar open at its Outlines tab (Sam, 2026-12-02, 3:30 PM PT), reached by its address as a reload lands.
@@ -4335,7 +4347,7 @@ module.exports = {
     title: "College Collections: the procedures open",
     routes: [{ hash: "commons/lists/procedures", name: "commons-how" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsHow(page, "light", false),
+    seed: (page) => seedCommonsHow(page, "light"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-how-dark": {
@@ -4343,23 +4355,7 @@ module.exports = {
     title: "College Collections: the procedures open, dark",
     routes: [{ hash: "commons/lists/procedures", name: "commons-how-dark" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsHow(page, "dark", false),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "commons-how-database": {
-    file: "index.html",
-    title: "College Collections: the database schema open",
-    routes: [{ hash: "commons/lists/procedures/database", name: "commons-how-database" }],
-    widths: [390, 1280],
-    seed: (page) => seedCommonsHow(page, "light", true),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "commons-how-database-dark": {
-    file: "index.html",
-    title: "College Collections: the database schema open, dark",
-    routes: [{ hash: "commons/lists/procedures/database", name: "commons-how-database-dark" }],
-    widths: [390, 1280],
-    seed: (page) => seedCommonsHow(page, "dark", true),
+    seed: (page) => seedCommonsHow(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-cover": {
@@ -4412,10 +4408,18 @@ module.exports = {
   },
   "commons-slides-schema": {
     file: "index.html",
-    title: "College Collections: the slide of the database",
+    title: "College Collections: the slide of the database schema, a key pressed",
     routes: [{ hash: "commons/lists/slides/schema", name: "commons-slides-schema" }],
     widths: [390, 1280],
-    seed: (page) => seedCommonsSlides(page, "light", "schema", "Database schema"),
+    seed: (page) => seedCommonsSchema(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-schema-dark": {
+    file: "index.html",
+    title: "College Collections: the slide of the database schema, a key pressed, dark",
+    routes: [{ hash: "commons/lists/slides/schema", name: "commons-slides-schema-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSchema(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-figures": {
@@ -4424,6 +4428,14 @@ module.exports = {
     routes: [{ hash: "commons/lists/slides/figures", name: "commons-slides-figures" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsSlides(page, "light", "figures", "Results for students and colleges"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-slides-bridge": {
+    file: "index.html",
+    title: "College Collections: the slide that joins courses to credentials",
+    routes: [{ hash: "commons/lists/slides/bridge", name: "commons-slides-bridge" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "bridge", "Courses connected to credentials for equal access"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-slides-systems": {

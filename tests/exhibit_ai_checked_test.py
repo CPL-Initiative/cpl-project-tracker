@@ -226,9 +226,13 @@ real = json.load(open(os.path.join(ROOT, A.UT_REL), encoding="utf-8"))
 left = set((json.load(open(os.path.join(ROOT, A.LEFT_REL), encoding="utf-8")).get("titles") or {}))
 persons = A.person_saves(json.load(open(os.path.join(ROOT, A.OVERLAY_REL), encoding="utf-8")))
 todo, _hand = A.plan(real, left, persons)
-check("on the tree, every title the nightly would stamp is an unstamped May title at 0.9+ still in MAP with no person's save",
+check("on the tree, every title the D13 route would stamp is an unstamped May title at 0.9+ still in MAP with no person's save",
       all(str(real[r]["classified_at"]).startswith("2026-05") and real[r]["confidence_title"] >= 0.9
           and not real[r].get("reviewed_at") and r not in left and r.strip() not in persons for r in todo), len(todo))
+night = quiet(A.apply, ROOT, NOW, write=False)
+odd = [r["raw"] for r in night.get("rows", []) if not r.get("handed_to_person") and r["raw"] not in set(todo) and not r.get("evidence")]
+check("⭐ on the tree, every title the nightly would stamp comes by the D13 route or carries its evidence", night["held"] or (len(night["rows"]) == night["stamped"] + night["handed"] and not odd), odd[:3])
+check("the dry run counts what holds each name left for a look", night["held"] or sum(night["names_left"].values()) > 0, night.get("names_left"))
 check("on the tree, no person's stamp is ever AI-checked",
       not any(A.is_ai_checked(e) and A.is_person(e.get("reviewed_by")) for e in real.values()))
 
