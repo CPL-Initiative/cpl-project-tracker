@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2026-12-27 (S879, close):** the plan for the missing pieces run (catalogs, course outlines, written descriptions) and the closing handoff for Sky 880.
 - **2026-12-27 (Sky 879, a light saving checkpoint):** one SLOs card and one PLOs card, the Credit Recs share, the nightly database check, the Exhibits tab without its Queue and Progress pages, the December 26 Courses rulings as a file that waits for approval, and `main` mended after a missed test count ([handoff](session_880_handoff.md)).
 - **2026-12-26, S879 (Sky 879), sixth checkpoint, light:** the slide deck and its Cerritos ironworker pathway, the seal, the CPL type chips, 62 clearer labels and students per credential saved nightly are live; a nightly database check is in review. Handoff: `session_880_handoff.md`.
 - **2026-12-26, S879 (Sky 879), fifth checkpoint, light:** the student rows stay and the daily counts already exist (Sam); item 12, parts 1 to 3; the Vision Statement and the two linked drawings are live. Handoff: `session_880_handoff.md`.

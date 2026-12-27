@@ -10,8 +10,8 @@
     "other": 150000
   },
   "summary": {
-    "files": 1801,
-    "bytes": 21910820,
+    "files": 1802,
+    "bytes": 21922130,
     "over_budget": 9,
     "handoff_max": 880,
     "always_loaded_files": 1,
@@ -25,13 +25,13 @@
         "over": 0
       },
       "other": {
-        "files": 199,
-        "bytes": 8104672,
+        "files": 200,
+        "bytes": 8114009,
         "over": 4
       },
       "index": {
         "files": 1,
-        "bytes": 10917,
+        "bytes": 11072,
         "over": 0
       },
       "lessons": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 536824,
+        "bytes": 536931,
         "over": 3
       },
       "handoff": {
         "files": 829,
-        "bytes": 7118528,
+        "bytes": 7120239,
         "over": 1
       }
     },
@@ -59,12 +59,11 @@
       "oversized_doc": 9,
       "citation_drift": 1,
       "house_voice": 1,
-      "vault_heavy_path": 120,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 120
     },
     "vault": {
-      "files": 35693,
-      "bytes": 1789907473,
+      "files": 35694,
+      "bytes": 1789918783,
       "heavy_bytes": 1196848155,
       "heavy_share": 0.669,
       "ignore_filters": [
@@ -246,13 +245,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20801,
+        "bytes": 20909,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 801,
-        "ratio": 1.04
+        "over_by": 909,
+        "ratio": 1.05
       },
-      "message": "20,801 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "20,909 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
@@ -272,13 +271,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 278012,
+        "bytes": 278681,
         "limit": 150000,
         "lane": "other",
-        "over_by": 128012,
-        "ratio": 1.85
+        "over_by": 128681,
+        "ratio": 1.86
       },
-      "message": "278,012 B is 1.9× the other budget (150,000 B) — candidate for compaction",
+      "message": "278,681 B is 1.9× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
@@ -1531,17 +1530,6 @@
         "kind": "file"
       },
       "message": "2,010,481 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_880_handoff.md",
-      "detail": {
-        "commits_since": 12,
-        "budget": 6,
-        "handoff": "session_880_handoff.md"
-      },
-      "message": "12 commit(s) have landed since `docs/session_880_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }

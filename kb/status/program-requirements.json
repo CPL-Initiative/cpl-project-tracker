@@ -8,8 +8,8 @@
   "decider": "Sam",
   "handoff": "docs/session_880_handoff.md",
   "next_step": {
-    "title": "The next outline runs",
-    "text": "The next night run starts at 10:12 PM Pacific on Dec 26 and takes the course outline queue in order."
+    "title": "The missing pieces run",
+    "text": "Catalog records, course outlines and written descriptions that are still missing, starting with thirteen colleges that have a lead on file."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
