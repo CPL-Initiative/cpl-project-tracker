@@ -14,10 +14,10 @@
   "confident_from": 0.9,
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-27.json.gz",
-  "outcomes_compare_rows": 151647,
-  "outcomes_reads_rows": 152386,
-  "outcomes_current": true,
-  "outcomes_stale_mids": 0
+  "outcomes_compare_rows": 153245,
+  "outcomes_reads_rows": 162594,
+  "outcomes_current": false,
+  "outcomes_stale_mids": 4
  },
  "folds_not_applied": {
   "n": 0,
@@ -624,12 +624,10 @@
       "BSKL": 5
      },
      "shape": "one code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -2444,15 +2442,13 @@
       "PHOT": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "19 college not read",
       "11 call below Confident",
       "2 category has no common code",
-      "110 no noncredit category"
+      "110 no noncredit category",
+      "the outcomes comparison has not run on the current reads (25 members read since)"
      ],
      "held": [
       [
@@ -2673,13 +2669,11 @@
       "BSKL": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "14 college not read",
-      "54 no noncredit category"
+      "54 no noncredit category",
+      "the outcomes comparison has not run on the current reads (17 members read since)"
      ],
      "held": [
       [
@@ -2966,13 +2960,11 @@
       "ESLN": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "2 college not read",
-      "7 no noncredit category"
+      "7 no noncredit category",
+      "the outcomes comparison has not run on the current reads (2 members read since)"
      ],
      "held": [
       [

@@ -10,14 +10,14 @@
  "totals": {
   "listed": 50,
   "mids": 46,
-  "candidate_mids": 49,
+  "candidate_mids": 48,
   "skipped": {
    "not an M-ID": 562,
    "not CTE": 40419,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5972,
-   "already comparable": 1106
+   "already comparable": 1107
   }
  },
  "courses": [
@@ -247,6 +247,22 @@
   },
   {
    "rank": 15,
+   "college": "Cerritos College",
+   "college_read": true,
+   "code": "PTA 245",
+   "course_title": "Advanced Modalities",
+   "units": 3,
+   "mid": "PTAS M1006",
+   "mid_title": "Advanced Modalities",
+   "discipline": "Physical Therapy Assisting",
+   "districts": 6,
+   "members": 6,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 16,
    "college": "Rio Hondo College",
    "college_read": true,
    "code": "RDIO 104",
@@ -262,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
+   "rank": 17,
    "college": "College of Marin",
    "college_read": true,
    "code": "BOS 114",
@@ -275,22 +291,6 @@
    "members": 7,
    "districts_with_text": 1,
    "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 17,
-   "college": "Cerritos College",
-   "college_read": true,
-   "code": "BCOT 81",
-   "course_title": "Legal Office Procedures",
-   "units": 4,
-   "mid": "BSOT M1204",
-   "mid_title": "Legal Office Procedures",
-   "discipline": "Office Technologies",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
@@ -711,38 +711,6 @@
   },
   {
    "rank": 44,
-   "college": "Cerritos College",
-   "college_read": true,
-   "code": "PTA 245",
-   "course_title": "Advanced Modalities",
-   "units": 3,
-   "mid": "PTAS M1006",
-   "mid_title": "Advanced Modalities",
-   "discipline": "Physical Therapy Assisting",
-   "districts": 6,
-   "members": 6,
-   "districts_with_text": 0,
-   "class_now": "Not enough text",
-   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
-  },
-  {
-   "rank": 45,
-   "college": "Yuba College",
-   "college_read": true,
-   "code": "RADT 9",
-   "course_title": "Advanced Modalities",
-   "units": 3,
-   "mid": "PTAS M1006",
-   "mid_title": "Advanced Modalities",
-   "discipline": "Physical Therapy Assisting",
-   "districts": 6,
-   "members": 6,
-   "districts_with_text": 0,
-   "class_now": "Not enough text",
-   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
-  },
-  {
-   "rank": 46,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 205",
@@ -758,7 +726,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 47,
+   "rank": 45,
    "college": "Hartnell College",
    "college_read": true,
    "code": "JFS 700",
@@ -774,7 +742,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 48,
+   "rank": 46,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -790,7 +758,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 49,
+   "rank": 47,
    "college": "Riverside City College",
    "college_read": true,
    "code": "AUT 53A",
@@ -806,7 +774,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 50,
+   "rank": 48,
    "college": "Lassen College",
    "college_read": true,
    "code": "AJ 65",
@@ -817,6 +785,38 @@
    "discipline": "Administration of Justice",
    "districts": 5,
    "members": 5,
+   "districts_with_text": 0,
+   "class_now": "Not enough text",
+   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
+  },
+  {
+   "rank": 49,
+   "college": "Moreno Valley College",
+   "college_read": true,
+   "code": "ADJ C2A",
+   "course_title": "Adult Correctional Officer Supplemental Core Course",
+   "units": 3,
+   "mid": "CRIM M1049",
+   "mid_title": "Adult Corrections Officer Supplemental Core Course",
+   "discipline": "Administration of Justice",
+   "districts": 5,
+   "members": 5,
+   "districts_with_text": 0,
+   "class_now": "Not enough text",
+   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
+  },
+  {
+   "rank": 50,
+   "college": "Chabot College",
+   "college_read": true,
+   "code": "ADMJ 9954",
+   "course_title": "Defensive Tactics Instructor",
+   "units": 2.5,
+   "mid": "CRIM M1197",
+   "mid_title": "Defensive Tactics Instructor",
+   "discipline": "Administration of Justice",
+   "districts": 5,
+   "members": 6,
    "districts_with_text": 0,
    "class_now": "Not enough text",
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
