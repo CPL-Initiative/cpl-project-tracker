@@ -876,3 +876,23 @@ the trial. #5592: a press on a program always counts. What stands and what is ne
 - **Parts that work can still fail to join.** 35 of 38 parts did their job. In order, the views showed one table for every
   reader, a Student or College choice only inside a program, one journey in three entries, a record that opens on its
   checks, and nothing to take along at the end. A mock of every view, start to end, showed that; the walk could not.
+
+## S880, the afternoon (December 27, 2026): the header on 26 pages, the mock and two claims
+
+- **A list match does not prove that credit carries in.** The live page said *Every course carries in* wherever a degree
+  lists every course of a certificate. A degree can list four and take two. Of 4,854 such pairs, 460 have no place for
+  them all. The mend says *every* only where both records prove it, and prints the count elsewhere
+  (`kb/_program_course_count.py`, on `claude/pathway-rule-s880`).
+- **A program code alone is a weak sign of the same field.** It led Foothill's Sports Medicine to Respiratory Care. A
+  shared title word is now needed too, and 22 of 45 links leave.
+- **An accessibility check reads the letters, not the line they stand on.** On a drawn ground `scripts/a11y.js` measured
+  the whole line box, so it held a chip's white against the sentence around it and counted words hidden behind an open
+  panel. It now measures the letters where they show, and `tests/a11y_ink_boxes.test.js` holds that (#5609).
+- **A picture of a page that reads live data is taken with the data in it.** The first picture of the funding page's new
+  header lacked its six figure boxes, because a browser here cannot reach the database, and Sam read them as gone. The
+  page is now drawn with a copy of the day's figures before a picture leaves.
+- **One drawing, many pages.** The header's builder takes its numbers from the College Collections code and writes one
+  file. A page links it and never copies it, a test fails when the two differ, and page heights were measured before and
+  after (#5595, #5609).
+- **A fact on a mock has its source opened before the live build.** Cerritos's general education areas came from search
+  summaries at first. Its own 2026-27 catalog confirmed both (run 52141797449).
