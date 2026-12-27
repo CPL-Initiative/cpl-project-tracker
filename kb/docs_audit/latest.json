@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1802,
-    "bytes": 21949554,
+    "bytes": 21953046,
     "over_budget": 10,
     "handoff_max": 880,
     "always_loaded_files": 1,
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 539678,
+        "bytes": 539987,
         "over": 4
       },
       "handoff": {
         "files": 829,
-        "bytes": 7135299,
+        "bytes": 7138482,
         "over": 1
       }
     },
@@ -64,7 +64,7 @@
     },
     "vault": {
       "files": 35747,
-      "bytes": 1791129237,
+      "bytes": 1791146076,
       "heavy_bytes": 1197285657,
       "heavy_share": 0.668,
       "ignore_filters": [
@@ -259,13 +259,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 21826,
+        "bytes": 22135,
         "limit": 20000,
         "lane": "roadmap_lane",
-        "over_by": 1826,
-        "ratio": 1.09
+        "over_by": 2135,
+        "ratio": 1.11
       },
-      "message": "21,826 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "message": "22,135 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
       "path": "docs/reference/lanes/program-requirements-harvest.md"
     },
     {
