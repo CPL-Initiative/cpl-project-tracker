@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 326,
-    "frees": 26581,
+    "frees": 24175,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 26581,
+      "courses": 24175,
       "credentials": 847,
       "other": 4649,
       "programs": 2530
@@ -23,16 +23,16 @@
         "frees": 1836
       },
       "outline_source": {
-        "rows": 18,
-        "frees": 12611
+        "rows": 14,
+        "frees": 10973
       },
       "programs_tool_gap": {
         "rows": 6,
         "frees": 1291
       },
       "outline_source_found": {
-        "rows": 6,
-        "frees": 3865
+        "rows": 4,
+        "frees": 2956
       },
       "outline_gap_split": {
         "rows": 2,
@@ -43,8 +43,8 @@
         "frees": 942
       },
       "outline_reread": {
-        "rows": 54,
-        "frees": 6347
+        "rows": 60,
+        "frees": 6488
       },
       "credentials_review": {
         "rows": 9,
@@ -927,40 +927,6 @@
     },
     {
       "kind": "outline_source_found",
-      "college": "Imperial Valley College",
-      "source": "Course outlines, https://imperial.simplesyllabus.com (tenant probe, Courses Dec 8) ; https://imperial.curriqunet.com/ (census)",
-      "reason": "a source was found (syllabus) and is not loaded yet",
-      "found_on": "2026-12-21",
-      "evidence": [
-        "kb/reference/college_collection_paths/gaps.md",
-        "kb/reference/college_collection_paths/no-source-22-vs-collect-hunts-48-2026-12-09.md"
-      ],
-      "found_on_basis": "census",
-      "frees": {
-        "n": 558,
-        "what": "courses"
-      },
-      "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-      "recheck_on": "2027-01-03",
-      "recheck_was": "2026-12-28",
-      "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-21) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-      "owner": "COBI (load PR)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 100",
-        "ACCT 210",
-        "ACCT 220"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source_found|Imperial Valley College"
-    },
-    {
-      "kind": "outline_source_found",
       "college": "Compton College",
       "source": "Course outlines, the CPL curator spec C 2026-11-29: eLumen trial shell; address not recorded in the registry",
       "reason": "a source was found (sign in) and is not loaded yet",
@@ -1039,34 +1005,6 @@
       "reworded_by": "hunt-courses-mtsac-slo-fetch"
     },
     {
-      "kind": "outline_source",
-      "college": "Mendocino College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census found no course outline system",
-      "found_on": "2026-12-20",
-      "path_state": "unknown",
-      "frees": {
-        "n": 540,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ADJ 104",
-        "ADJ 106",
-        "ADJ 108"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Mendocino College"
-    },
-    {
       "area": "credentials",
       "id": "hunt-credentials-links-unverified",
       "key": "hunt-credentials-links-unverified",
@@ -1122,34 +1060,6 @@
         "No source"
       ],
       "key": "outline_source|Yuba College"
-    },
-    {
-      "kind": "outline_source",
-      "college": "Madera College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census's madera.curriqunet.com outline printed no SLO heading",
-      "found_on": "2026-12-21",
-      "path_state": "unknown",
-      "frees": {
-        "n": 478,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-28",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCTG 31",
-        "ACCTG 40",
-        "ACCTG 4A"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Madera College"
     },
     {
       "kind": "outline_reread",
@@ -1269,76 +1179,6 @@
           "reason": "The COR wave w2b reads did not read 68 outline pages. At El Camino College 65 pages answered HTTP 404 and 1 answered HTTP 0; at Grossmont College 2 answered HTTP 0. Nothing was read from them, so those courses hold no outcomes from this wave. A 404 may be a course the college retired or an address the reader built wrong: outcome not recorded. It leaves when each page is asked for again and loads, or carries a recorded reason.",
           "owner": "The CPL queue (nightly)",
           "recheck_on": "2026-12-13"
-        }
-      ]
-    },
-    {
-      "kind": "outline_source",
-      "college": "Barstow Community College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census found no course outline system",
-      "found_on": "2026-12-20",
-      "path_state": "unknown",
-      "frees": {
-        "n": 361,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 1",
-        "ACCT 4",
-        "ACCT 5"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Barstow Community College"
-    },
-    {
-      "kind": "outline_source_found",
-      "college": "Palo Verde College",
-      "source": "Course outlines, https://www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes); intended: https://pvc.elumenapp.com/public/?orgEntityId=13 (the CPL curator found Dec 8, 3:11 PM PT)",
-      "reason": "a source was found (html reader) and is not loaded yet",
-      "found_on": "2026-12-20",
-      "evidence": [
-        "kb/course_outcomes/queue.json"
-      ],
-      "found_on_basis": "census",
-      "frees": {
-        "n": 351,
-        "what": "courses"
-      },
-      "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-      "recheck_on": "2027-01-03",
-      "recheck_was": "2026-12-27",
-      "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-20) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-      "owner": "COBI (load PR)",
-      "pillar": "Collect",
-      "examples": [
-        "ABE 040",
-        "ABE 051",
-        "ABE 052"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source_found|Palo Verde College",
-      "also": [
-        {
-          "key": "hunt-courses-acalog-parser",
-          "source": "Palo Verde's 2026-27 Acalog catalog course pages",
-          "reason": "no Acalog course-page parser yet; until one exists Palo Verde is read from its public 2025-26 eLumen catalog (the CPL curator's named exception, 2026-12-02 6:58-6:59 AM PT)",
-          "owner": "COBI",
-          "recheck_on": "2027-01-03"
         }
       ]
     },
@@ -1614,34 +1454,6 @@
       "rank": 2,
       "what_is_unreachable": "Sam's adoption of the re-mint readiness bar",
       "note": "A Curate ruling for the CPL curator, not a source hunt; the 49 C-ID/CCN candidates stay review-only"
-    },
-    {
-      "kind": "outline_source",
-      "college": "Woodland Community College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "its eLumen catalog is not the catalog its harvest capture names",
-      "found_on": "2026-12-20",
-      "path_state": "unknown",
-      "frees": {
-        "n": 259,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-27",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 1",
-        "ACCT 2",
-        "ACCT 3"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Woodland Community College"
     },
     {
       "area": "programs",
@@ -2968,6 +2780,33 @@
       "key": "outline_reread|De Anza College"
     },
     {
+      "kind": "outline_reread",
+      "college": "Imperial Valley College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census's imperial.curriqunet.com outline printed no SLO heading",
+      "found_on": "2026-12-21",
+      "frees": {
+        "n": 60,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-28",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCT 100",
+        "ACCT 210",
+        "ACCT 220"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Imperial Valley College"
+    },
+    {
       "area": "credentials",
       "id": "hunt-credentials-recs-ghosts",
       "key": "hunt-credentials-recs-ghosts",
@@ -3627,6 +3466,33 @@
         "No source"
       ],
       "key": "outline_reread|West Los Angeles College"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Madera College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census's madera.curriqunet.com outline printed no SLO heading",
+      "found_on": "2026-12-21",
+      "frees": {
+        "n": 35,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-28",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCTG 31",
+        "ACCTG 40",
+        "ACCTG 4A"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Madera College"
     },
     {
       "area": "programs",
@@ -4343,6 +4209,33 @@
       "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 21 hold a live record (Golden West 15, Orange Coast 3, Coastline 2, Moorpark 1). No page of the right college was found for any since Dec 2."
     },
     {
+      "kind": "outline_reread",
+      "college": "Barstow Community College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 20,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCT 1",
+        "ACCT 4",
+        "ACCT 5"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Barstow Community College"
+    },
+    {
       "area": "exhibits",
       "id": "hunt-exhibits-subject-held-dec4-filing",
       "key": "exhibit_subject_held_dec4_filing|hunt-exhibits-subject-held-dec4-filing",
@@ -4670,6 +4563,33 @@
       ],
       "leaves_when": "The index keeps Chabot's lettered numbers under their subject, with a test on these codes and a second reader, and the 16 courses' live rows carry the full code through a reread or a guarded update whose receipt holds the before-values.",
       "recheck_note": "S866n 13:12Z, 2026-12-23: #5344 is live. It merged at 12:50Z on COBIx's read of its head; supabase-migrate run 51336476676 applied the guarded update (68 updated; backup table course_outcomes_backup_m20261223125233 holds 68). Live SELECT 13:13Z: all 68 ids sit under an ATHL, DANC or PEAC lettered code (34 codes) and 0 under a cut code. The plan file kb/course_outcomes/chabot/code_rekey_plan_s866n.json keeps a later load and a new-only reread on the full code (FT 1 only for outline 7150). Left on this row: the outline index's own fix (a lettered number stays under its subject), with a second reader. It waits for a row a runner's preparation run prints, since no filed index or read keeps the host's subject and number fields and the sandbox cannot reach chabot.curriqunet.com (the session's network settings refuse the host). It matters only for a lettered course the records add later."
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Mendocino College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 16,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ADJ 104",
+        "ADJ 106",
+        "ADJ 108"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Mendocino College"
     },
     {
       "area": "programs",
@@ -6066,6 +5986,33 @@
       "pillar": "Collect",
       "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
       "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Re-measured from kb/reference/industry_cer_join_check.json on main 8c35339c: 8 of its 32 checks still read verdict person (16 in_map, 8 related); its _checked_on is still 2026-12-02. Nothing moved."
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Woodland Community College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 8,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCT 1",
+        "ACCT 2",
+        "ACCT 3"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Woodland Community College"
     },
     {
       "kind": "outline_by_hand",
@@ -7932,6 +7879,42 @@
         "No source"
       ],
       "key": "outline_by_hand|Napa Valley College"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Palo Verde College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-20",
+      "frees": {
+        "n": 2,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-27",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ABE 040",
+        "ABE 051",
+        "ABE 052"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Palo Verde College",
+      "also": [
+        {
+          "key": "hunt-courses-acalog-parser",
+          "source": "Palo Verde's 2026-27 Acalog catalog course pages",
+          "reason": "no Acalog course-page parser yet; until one exists Palo Verde is read from its public 2025-26 eLumen catalog (the CPL curator's named exception, 2026-12-02 6:58-6:59 AM PT)",
+          "owner": "COBI",
+          "recheck_on": "2027-01-03"
+        }
+      ]
     },
     {
       "area": "subjects",

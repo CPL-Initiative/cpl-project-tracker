@@ -48,6 +48,15 @@
    "slugs": "moorpark"
   },
   {
+   "path": "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json",
+   "at": "2026-12-27T17:08:11Z",
+   "wanted": null,
+   "slice": 640,
+   "trial": false,
+   "branch": "claude/slo-vcccd-s880",
+   "slugs": "oxnard"
+  },
+  {
    "path": "kb/course_outcomes/vcccd_ventura/read_52112888985_p1of1.json",
    "at": "2026-12-27T14:08:34Z",
    "wanted": null,
