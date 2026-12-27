@@ -42,7 +42,8 @@ STOP = set("""a an and are as at be been being by can each for from has have how
 that the their them these this those through to toward under upon use used uses using via was well when where which while who will with within without
 course courses student students class introduction introductory study studies survey emphasis emphasize emphasizes topic topics cover covers covered
 some also college colleges learn learns learning develop develops development explore explores examine examines provide provides overview basic
-fundamental fundamentals concept concepts principle principles general various focus focuses both between about more most over across not only any all""".split())
+fundamental fundamentals concept concepts principle principles general various focus focuses both between about more most over across not only any all
+along among together they studied studying developed developing explored exploring examined examining introduces introduced introducing making""".split())
 
 
 def stem(w):
@@ -51,12 +52,14 @@ def stem(w):
                 "ed", "es", "ly", "al", "ic", "s", "e", "y"):
         if w.endswith(end) and len(w) - len(end) >= 4:
             return w[:-len(end)]
+    if len(w) == 4 and w[-1] == "s" and w[-2] not in "sui":   # "maps" is "map"; "class", "focus" and "axis" keep their s
+        return w[:-1]
     return w
 
 
 def content(text):
     """The content words of a text, by stem."""
-    return {stem(w) for w in re.findall(r"[A-Za-z][A-Za-z'-]+", text or "") if w.lower() not in STOP and len(w) > 2}
+    return {stem(w) for w in re.findall(r"[A-Za-z][A-Za-z'-]+", re.sub(r"['’]s\b", "", text or "")) if w.lower() not in STOP and len(w) > 2}
 
 
 def course_sentences(text):

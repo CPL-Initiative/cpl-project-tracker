@@ -55,6 +55,8 @@ check("the closing sentence keeps to the sources and to its opening", "no source
 check("a unit, an hour or a brand is caught", "limit or transfer word" in broken(description=GOOD["description"] + " 3 units.") and "brand" in broken(description=GOOD["description"] + " PhotoShop."))
 check("a description too short or too long is caught", "words, outside" in broken(description="Watercolor brushwork and composition."))
 check("⭐ eight words in a row from one college are caught", "eight words in a row from source 3" in broken(description=GOOD["description"] + " Color mixing, composition and watercolor brushwork, with paper preparation."))
+check("a simple plural is its singular, and a word that ends in s keeps it", D.stem("maps") == D.stem("map") and D.stem("bass") == "bass" and D.stem("axis") == "axis")
+check("a possessive is its noun, and a connecting word is no topic", D.content("children's health") == D.content("children health") and not D.content("studied along together"))
 
 print("synth_descriptions_test.py: %d/%d checks passed" % (ok, ok + bad))
 sys.exit(1 if bad else 0)
