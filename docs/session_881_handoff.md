@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 83 (written Dec 27, about 20:58Z)
+
+- **[#5617](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5617), the second saving checkpoint** (draft, documents only, low risk, head `44f4df698`, worktree `.claude/worktrees/agent-ab2628573c86e6a22` of the tracker's checkout): its handoff read and one line brought up to date. Mark it ready once #5615 is in and its `test` is green.
+- **Order from here:** #5615 merges, then: #5614 (freshened by the workflow), #5616 (first the neutral Library receipt), #5617 ready, the exhibit names pull request.
+- One friction issue is left for this session (#5599 is the first): `checkpoint-docs.md` still asks for the retired settings block and a moniker.
+
 ## NEWEST STATE, 82 (written Dec 27, about 20:53Z)
 
 - **EIGHT MEMORY ROWS FILED** at 20:51:48Z (`cpl_memory`, author Sky 880, each logged): the six drafted, `r-m-id-life-ends-in-a-c-idx-application-sam-2026-12-27` and `p-a-test-gives-its-own-state-s880`.
