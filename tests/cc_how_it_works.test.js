@@ -80,6 +80,10 @@ const txt = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
   await M.go(P, "#commons/lists/procedures/database"); await until(deck, 8000); const there = !!deck() && !dlg() && txt(d.getElementById("commons-deck-h")) === "Database schema" && w.location.hash === "#commons/lists/slides/schema";
   await M.go(P, "#commons/lists/procedures"); await until(dlg, 8000);
   check("(8) ⭐ the schema's first address, already sent to readers, opens its slide, and Back returns", there && !!dlg() && !deck() && d.querySelectorAll("#commons-how").length === 1, [there, w.location.hash]);
+  /* Check (13) reads the bands' lists; this one opens a band's slide and counts what is drawn, so a slide that draws none of its lines fails here. */
+  await M.go(P, "#commons/lists/slides/governance"); await until(() => deck() && txt(d.getElementById("commons-deck-h")) === "Data governance", 8000);
+  const lines = deck() ? [].map.call(deck().querySelectorAll(".deck-set h4"), txt) : [];
+  check("(13) ⭐ the Data governance slide draws its six lines, in the list's order", lines.length === 6 && lines.join("|") === H.BANDS.filter((b) => b.id === "governance")[0].steps.map((x) => x[0]).join("|"), lines);
   await M.go(P, "#activities"); await until(() => !dlg(), 3000);
   check("(8) ⭐ another tab puts the drawing away, and its own address stands", !dlg() && w.location.hash.indexOf("#activities") === 0, [!!dlg(), w.location.hash]);
   const held = [], add = w.addEventListener, drop = w.removeEventListener, ours = (t) => t === "resize" || t === "hashchange";
