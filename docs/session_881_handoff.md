@@ -31,6 +31,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 - **CPL Pathways front page: PR 5628 c79cb2c74 files=16 opened as a draft, 22:27Z.** Mark it ready when its fast tests are green; the picture went to Sam at 22:25Z.
 
+## NEWEST STATE, 116 (Dec 27, 22:39Z by the clock)
+
+- **#5627 merged 22:37Z and round 2 is live, read back at 22:40Z:** 100 records, 322 outcomes. Both rounds: 788 records, 2,451 outcomes. **Left:** fill `LIVE_RESULT` in `kb/_program_outcomes_add.py` for rounds 1 and 2 (rides on the next round's branch).
+- **#5628 (CPL Pathways front page)** is a draft in tests.
+
 ## NEWEST STATE, 115 (Dec 27, 22:25Z by the clock)
 
 - **Round 1 is live and read back at 22:24Z:** 688 records, 2,129 outcomes, as declared. **Round 2:** PR 5627 ee323707a295dd0df879b85d461f148969e528f8 (100 records, marker only, worktree `plo`). COBIx reviews it by path; post the Ready line when `test` is green. After it: read back, fill `LIVE_RESULT` for both rounds.
