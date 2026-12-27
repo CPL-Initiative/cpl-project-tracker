@@ -1029,7 +1029,7 @@ async function seedCommonsSlides(page, theme, word, title) {
     require("child_process").execFileSync("python3", ["kb/_build_deck_example.py", "--out", out], { cwd: __dirname });
     await page.route("**/kb/status/deck_example.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));
   }
-  if (word === "bridge" || word === "review") {   /* both slides read the one file */
+  if (word === "bridge" || word === "lifecycle" || word === "review") {   /* the three slides read the one file */
     const out = require("path").join(require("os").tmpdir(), "deck_bridge_" + process.pid + ".json");
     require("child_process").execFileSync("python3", ["kb/_build_deck_bridge.py", "--out", out], { cwd: __dirname });
     await page.route("**/kb/status/deck_bridge.json*", (r) => r.fulfill({ contentType: "application/json", body: require("fs").readFileSync(out, "utf8") }));

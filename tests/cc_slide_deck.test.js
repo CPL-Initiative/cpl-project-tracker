@@ -83,7 +83,7 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   await M.go(P, "#commons/lists/slides/999"); await wait(60); check("(9) an address past the end stops at the last slide", at() === "Slide " + N + " of " + N, at());
   const L = WAY.columns.reduce((a, c) => a.concat(c.courses || []), []), side = () => deck().querySelector(".way-side"), tiles = () => [...deck().querySelectorAll("button.way-card")];
   const bridgeText = (S) => { const s = S.filter((x) => x.key === "bridge")[0]; return s ? (typeof s.kids === "function" ? s.kids() : s.kids).filter(Boolean).map((k) => k.textContent).join(" ") : ""; };
-  const STORY = ["cover", "vision", "reach", "people", "programs", "bridge", "review", "doors", "credentials", "systems", "partners", "pathway", "steps", "figures", "close"], TECH = ["appendix", "collection", "curation", "security", "privacy", "accessibility", "governance", "change", "checks", "schema", "services", "gaps", "process"];
+  const STORY = ["cover", "vision", "reach", "people", "programs", "bridge", "lifecycle", "review", "doors", "credentials", "systems", "partners", "pathway", "steps", "figures", "close"], TECH = ["appendix", "collection", "curation", "security", "privacy", "accessibility", "governance", "change", "checks", "schema", "services", "gaps", "process"];
   check("(15) ⭐ a main story first, then its appendix, each slide in its place", words.join(" ") === STORY.concat(TECH).join(" "), words);
   const told = STORY.map((k) => texts[words.indexOf(k)] || "").join(" "), team = /.{0,30}(chatbox_|\breceipts?\b|Claude|Grok|\bCOBI\b|\bAPIs?\b).{0,12}/i.exec(told);
   check("(15) ⭐ no working name of the team's tools reaches the story", !team, team && team[0]);
@@ -201,7 +201,7 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   check("(12) ⭐ another tab puts the slides away, and its own address stands", !deck() && w.location.hash.indexOf("#activities") === 0, w.location.hash);
   answer({ ok: false, status: 404 }, false);   /* the file is built at publish: a page served without it leaves the slide out */
   await M.go(P, "#commons/lists/slides"); await until(deck, 8000);
-  check("(6) ⭐ with none of the files their six slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 6), at());
+  check("(6) ⭐ with none of the files their seven slides are left out, never shown empty", !!deck() && at() === "Slide 1 of " + (N - 7), at());
   await M.go(P, "#commons/lists/subjects"); await wait(60); check("(12) Back, or another address, puts it away", !deck());
   /* a reader leaves while the counts are still out: the answer that comes then opens nothing. One who comes back finds the deck, and the older
      answer, landing last, neither closes nor moves it. */
