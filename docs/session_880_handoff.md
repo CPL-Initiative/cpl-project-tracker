@@ -90,4 +90,4 @@ Friction issues: [#5484](https://github.com/CPL-Initiative/cpl-project-tracker/i
 - **Open pull requests:** #5570 (COBIx's 13 rulings rows, docs only, green) is the merge workflow's to merge now that `main` reads green; this firing merged nothing by hand.
 - **Let go:** this firing held no pull request subscription, check-in or artifact watch.
 
-Mode: single (3 programs ready, 76 outline pages due, 0 open requests). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$6 + $0 paid reads; 06:12-06:19 UTC. Collected: 0/0 rows; outline rows 0 (the read is in flight). Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
+Mode: single (3 programs ready, 76 outline pages due, 0 open requests). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: model cost not measured + $0 paid reads; 06:12-06:19 UTC. Collected: 0/0 rows; outline rows 0 (the read is in flight). Substantive PRs merged: 0. Waiting on COBIx: none. Hunt rows added: 0.
