@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 98 (written Dec 27, 21:37Z)
+
+- **SIERRA'S BLUE HEADER IS BUILT:** [#5623](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5623), a DRAFT held for Sam's yes (`claude/sierra-header-s880`, `871669bf5` on today's `main`, worktree `$S/links`; `sierra_blue_header` 29/29, `public_band` 53/53, `sierra_redesign` 54/54). Picture `$S/walk_mock/20261227_Sierra_header_built.png` sent to Sam at 21:35Z with the question *Shall Sierra's page go live with the blue header?* **Never mark it ready before a typed yes.** After it goes live: one line in `docs/reference/lanes/sierra-page-redesign.md`. The helper `a74865bd88e02bcd2` is done. Dark picture: `$S/bp/sh/20261227_Sierra_header_built_dark.png`.
+- **#5621's second failure, `suite (3)`, is the same test** as `lints (6)` (`pages_allowlist`), already mended in `$S/plo` (not pushed; waiting for its last six jobs).
+- **Working copies removed** (merged, clean): both checkpoint copies, `apply26`, `apply27`, `bandpages`, `rev`, `swap`, `vcccd`. `verify` and `official` are free for the next jobs.
+- The site rebuild was still running at 21:35Z; the life slide is not live yet.
+
 ## NEWEST STATE, 97 (written Dec 27, 21:35Z, after the twenty-seventh compact)
 
 - **Merged at 21:31Z:** #5619 (links), #5618 (exhibit names), #5617 (second checkpoint), #5616 (receipts), #5614 (the M-ID life slide). COBIx left no blocker on any. Sam has been told they merged and that the two Rio Hondo facts were wrong.
