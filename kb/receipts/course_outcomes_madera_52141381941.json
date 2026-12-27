@@ -1,0 +1,5361 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "madera",
+ "load_run": "52141381941",
+ "reads": [
+  "kb/course_outcomes/madera/read_52119799261_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 889,
+ "inserted": 889,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 180953,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ACCTG 31"
+  },
+  {
+   "id": 180954,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ACCTG 31"
+  },
+  {
+   "id": 180955,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ACCTG 40"
+  },
+  {
+   "id": 180956,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ACCTG 40"
+  },
+  {
+   "id": 180957,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ACCTG 4A"
+  },
+  {
+   "id": 180958,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ACCTG 4A"
+  },
+  {
+   "id": 180959,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ACCTG 4B"
+  },
+  {
+   "id": 180960,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ACCTG 4B"
+  },
+  {
+   "id": 180961,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AG 4"
+  },
+  {
+   "id": 180962,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AG 4"
+  },
+  {
+   "id": 180963,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGBS 1"
+  },
+  {
+   "id": 180964,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGBS 1"
+  },
+  {
+   "id": 180965,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGBS 19"
+  },
+  {
+   "id": 180966,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGBS 19"
+  },
+  {
+   "id": 180967,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGBS 2"
+  },
+  {
+   "id": 180968,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGBS 2"
+  },
+  {
+   "id": 180969,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGBS 3"
+  },
+  {
+   "id": 180970,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGBS 3"
+  },
+  {
+   "id": 180971,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGBS 4"
+  },
+  {
+   "id": 180972,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGBS 4"
+  },
+  {
+   "id": 180973,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGBS 5"
+  },
+  {
+   "id": 180974,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGBS 5"
+  },
+  {
+   "id": 180975,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGBS 6"
+  },
+  {
+   "id": 180976,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGBS 6"
+  },
+  {
+   "id": 180977,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGBS 7"
+  },
+  {
+   "id": 180978,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGBS 7"
+  },
+  {
+   "id": 180979,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGBS 8"
+  },
+  {
+   "id": 180980,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGBS 8"
+  },
+  {
+   "id": 180981,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AGED 50"
+  },
+  {
+   "id": 180982,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AGED 50"
+  },
+  {
+   "id": 180983,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 13"
+  },
+  {
+   "id": 180984,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 13"
+  },
+  {
+   "id": 180985,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 17"
+  },
+  {
+   "id": 180986,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 17"
+  },
+  {
+   "id": 180987,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 19"
+  },
+  {
+   "id": 180988,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 19"
+  },
+  {
+   "id": 180989,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 23"
+  },
+  {
+   "id": 180990,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 23"
+  },
+  {
+   "id": 180991,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 3"
+  },
+  {
+   "id": 180992,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 3"
+  },
+  {
+   "id": 180993,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 30A"
+  },
+  {
+   "id": 180994,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 30A"
+  },
+  {
+   "id": 180995,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 30B"
+  },
+  {
+   "id": 180996,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 30B"
+  },
+  {
+   "id": 180997,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 33"
+  },
+  {
+   "id": 180998,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 33"
+  },
+  {
+   "id": 180999,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 37A"
+  },
+  {
+   "id": 181000,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 37A"
+  },
+  {
+   "id": 181001,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 37B"
+  },
+  {
+   "id": 181002,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 37B"
+  },
+  {
+   "id": 181003,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 38"
+  },
+  {
+   "id": 181004,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 38"
+  },
+  {
+   "id": 181005,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 4"
+  },
+  {
+   "id": 181006,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 4"
+  },
+  {
+   "id": 181007,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 40"
+  },
+  {
+   "id": 181008,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 40"
+  },
+  {
+   "id": 181009,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 7"
+  },
+  {
+   "id": 181010,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 7"
+  },
+  {
+   "id": 181011,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ART 9"
+  },
+  {
+   "id": 181012,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ART 9"
+  },
+  {
+   "id": 181013,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ARTH 2"
+  },
+  {
+   "id": 181014,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ARTH 2"
+  },
+  {
+   "id": 181015,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ARTH 26"
+  },
+  {
+   "id": 181016,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ARTH 26"
+  },
+  {
+   "id": 181017,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ARTH 70"
+  },
+  {
+   "id": 181018,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ARTH 70"
+  },
+  {
+   "id": 181019,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 181020,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 181021,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 181022,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 181023,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 181024,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 181025,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AS 1"
+  },
+  {
+   "id": 181026,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AS 1"
+  },
+  {
+   "id": 181027,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AS 2"
+  },
+  {
+   "id": 181028,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AS 2"
+  },
+  {
+   "id": 181029,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AS 3"
+  },
+  {
+   "id": 181030,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AS 3"
+  },
+  {
+   "id": 181031,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AS 4"
+  },
+  {
+   "id": 181032,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AS 4"
+  },
+  {
+   "id": 181033,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AS 40"
+  },
+  {
+   "id": 181034,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AS 40"
+  },
+  {
+   "id": 181035,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AS 5"
+  },
+  {
+   "id": 181036,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AS 5"
+  },
+  {
+   "id": 181037,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "AS 6"
+  },
+  {
+   "id": 181038,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "AS 6"
+  },
+  {
+   "id": 181039,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ASL 1"
+  },
+  {
+   "id": 181040,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ASL 1"
+  },
+  {
+   "id": 181041,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 181042,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 181043,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 181044,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 181045,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 181046,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 181047,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 181048,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 181049,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ASL 6"
+  },
+  {
+   "id": 181050,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ASL 6"
+  },
+  {
+   "id": 181051,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 181052,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 181053,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 10"
+  },
+  {
+   "id": 181054,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 10"
+  },
+  {
+   "id": 181055,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 12"
+  },
+  {
+   "id": 181056,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 12"
+  },
+  {
+   "id": 181057,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 15"
+  },
+  {
+   "id": 181058,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 15"
+  },
+  {
+   "id": 181059,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 18"
+  },
+  {
+   "id": 181060,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 18"
+  },
+  {
+   "id": 181061,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 19"
+  },
+  {
+   "id": 181062,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 19"
+  },
+  {
+   "id": 181063,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 19V"
+  },
+  {
+   "id": 181064,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 23"
+  },
+  {
+   "id": 181065,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 23"
+  },
+  {
+   "id": 181066,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 27"
+  },
+  {
+   "id": 181067,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 33"
+  },
+  {
+   "id": 181068,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 33"
+  },
+  {
+   "id": 181069,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 34"
+  },
+  {
+   "id": 181070,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 34"
+  },
+  {
+   "id": 181071,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 38"
+  },
+  {
+   "id": 181072,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 38"
+  },
+  {
+   "id": 181073,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 39"
+  },
+  {
+   "id": 181074,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 39"
+  },
+  {
+   "id": 181075,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 47"
+  },
+  {
+   "id": 181076,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 47"
+  },
+  {
+   "id": 181077,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 5"
+  },
+  {
+   "id": 181078,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 5"
+  },
+  {
+   "id": 181079,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 52"
+  },
+  {
+   "id": 181080,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 52"
+  },
+  {
+   "id": 181081,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BA 61"
+  },
+  {
+   "id": 181082,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BA 61"
+  },
+  {
+   "id": 181083,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL 11A"
+  },
+  {
+   "id": 181084,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL 11A"
+  },
+  {
+   "id": 181085,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL 11B"
+  },
+  {
+   "id": 181086,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL 11B"
+  },
+  {
+   "id": 181087,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL 16"
+  },
+  {
+   "id": 181088,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL 16"
+  },
+  {
+   "id": 181089,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 181090,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 181091,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL 20"
+  },
+  {
+   "id": 181092,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL 20"
+  },
+  {
+   "id": 181093,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL 22"
+  },
+  {
+   "id": 181094,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL 22"
+  },
+  {
+   "id": 181095,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL 31"
+  },
+  {
+   "id": 181096,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL 31"
+  },
+  {
+   "id": 181097,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 181098,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 181099,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 181100,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 181101,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 181102,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 181103,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 105"
+  },
+  {
+   "id": 181104,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 105"
+  },
+  {
+   "id": 181105,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 106"
+  },
+  {
+   "id": 181106,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 106"
+  },
+  {
+   "id": 181107,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 107"
+  },
+  {
+   "id": 181108,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 107"
+  },
+  {
+   "id": 181109,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 108"
+  },
+  {
+   "id": 181110,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 108"
+  },
+  {
+   "id": 181111,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 11"
+  },
+  {
+   "id": 181112,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 11"
+  },
+  {
+   "id": 181113,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 119"
+  },
+  {
+   "id": 181114,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 119"
+  },
+  {
+   "id": 181115,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 12"
+  },
+  {
+   "id": 181116,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 12"
+  },
+  {
+   "id": 181117,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 120"
+  },
+  {
+   "id": 181118,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 120"
+  },
+  {
+   "id": 181119,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 131"
+  },
+  {
+   "id": 181120,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 131"
+  },
+  {
+   "id": 181121,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 147"
+  },
+  {
+   "id": 181122,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 147"
+  },
+  {
+   "id": 181123,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 15"
+  },
+  {
+   "id": 181124,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 15"
+  },
+  {
+   "id": 181125,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 18"
+  },
+  {
+   "id": 181126,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 18"
+  },
+  {
+   "id": 181127,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 24"
+  },
+  {
+   "id": 181128,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 24"
+  },
+  {
+   "id": 181129,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 26"
+  },
+  {
+   "id": 181130,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 26"
+  },
+  {
+   "id": 181131,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 28"
+  },
+  {
+   "id": 181132,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 28"
+  },
+  {
+   "id": 181133,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 29"
+  },
+  {
+   "id": 181134,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 29"
+  },
+  {
+   "id": 181135,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 3"
+  },
+  {
+   "id": 181136,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 3"
+  },
+  {
+   "id": 181137,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 34"
+  },
+  {
+   "id": 181138,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 34"
+  },
+  {
+   "id": 181139,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 5"
+  },
+  {
+   "id": 181140,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 5"
+  },
+  {
+   "id": 181141,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "BT 6"
+  },
+  {
+   "id": 181142,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "BT 6"
+  },
+  {
+   "id": 181143,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 1"
+  },
+  {
+   "id": 181144,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 1"
+  },
+  {
+   "id": 181145,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 11"
+  },
+  {
+   "id": 181146,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 11"
+  },
+  {
+   "id": 181147,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 12"
+  },
+  {
+   "id": 181148,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 12"
+  },
+  {
+   "id": 181149,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 15"
+  },
+  {
+   "id": 181150,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 15"
+  },
+  {
+   "id": 181151,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 151"
+  },
+  {
+   "id": 181152,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 151"
+  },
+  {
+   "id": 181153,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 152"
+  },
+  {
+   "id": 181154,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 152"
+  },
+  {
+   "id": 181155,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 16"
+  },
+  {
+   "id": 181156,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 16"
+  },
+  {
+   "id": 181157,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 20"
+  },
+  {
+   "id": 181158,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 20"
+  },
+  {
+   "id": 181159,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 21"
+  },
+  {
+   "id": 181160,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 21"
+  },
+  {
+   "id": 181161,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 22"
+  },
+  {
+   "id": 181162,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 22"
+  },
+  {
+   "id": 181163,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 3"
+  },
+  {
+   "id": 181164,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 3"
+  },
+  {
+   "id": 181165,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 30"
+  },
+  {
+   "id": 181166,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 30"
+  },
+  {
+   "id": 181167,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 37A"
+  },
+  {
+   "id": 181168,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 37A"
+  },
+  {
+   "id": 181169,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 37B"
+  },
+  {
+   "id": 181170,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 37B"
+  },
+  {
+   "id": 181171,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 38"
+  },
+  {
+   "id": 181172,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 38"
+  },
+  {
+   "id": 181173,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 40A"
+  },
+  {
+   "id": 181174,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 40A"
+  },
+  {
+   "id": 181175,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 40B"
+  },
+  {
+   "id": 181176,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 40B"
+  },
+  {
+   "id": 181177,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 45"
+  },
+  {
+   "id": 181178,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 45"
+  },
+  {
+   "id": 181179,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 47"
+  },
+  {
+   "id": 181180,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 47"
+  },
+  {
+   "id": 181181,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 49"
+  },
+  {
+   "id": 181182,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 49"
+  },
+  {
+   "id": 181183,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 5"
+  },
+  {
+   "id": 181184,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 5"
+  },
+  {
+   "id": 181185,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV 6"
+  },
+  {
+   "id": 181186,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV 6"
+  },
+  {
+   "id": 181187,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 181188,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 181189,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 181190,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 181191,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 181192,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 181193,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 181194,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 181195,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 28A"
+  },
+  {
+   "id": 181196,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 28A"
+  },
+  {
+   "id": 181197,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 28B"
+  },
+  {
+   "id": 181198,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 28B"
+  },
+  {
+   "id": 181199,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 29A"
+  },
+  {
+   "id": 181200,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 29A"
+  },
+  {
+   "id": 181201,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 29B"
+  },
+  {
+   "id": 181202,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 29B"
+  },
+  {
+   "id": 181203,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 3A"
+  },
+  {
+   "id": 181204,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 3A"
+  },
+  {
+   "id": 181205,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 3B"
+  },
+  {
+   "id": 181206,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 3B"
+  },
+  {
+   "id": 181207,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 8"
+  },
+  {
+   "id": 181208,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 8"
+  },
+  {
+   "id": 181209,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CHEM 9"
+  },
+  {
+   "id": 181210,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CHEM 9"
+  },
+  {
+   "id": 181211,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "COMM 10"
+  },
+  {
+   "id": 181212,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "COMM 10"
+  },
+  {
+   "id": 181213,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "COMM 12"
+  },
+  {
+   "id": 181214,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "COMM 12"
+  },
+  {
+   "id": 181215,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "COMM 15"
+  },
+  {
+   "id": 181216,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "COMM 15"
+  },
+  {
+   "id": 181217,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "COMM 25"
+  },
+  {
+   "id": 181218,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "COMM 25"
+  },
+  {
+   "id": 181219,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "COMM 4"
+  },
+  {
+   "id": 181220,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "COMM 4"
+  },
+  {
+   "id": 181221,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "COMM 8"
+  },
+  {
+   "id": 181222,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "COMM 8"
+  },
+  {
+   "id": 181223,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 181224,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 181225,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 181226,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 181227,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 1"
+  },
+  {
+   "id": 181228,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 1"
+  },
+  {
+   "id": 181229,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 10"
+  },
+  {
+   "id": 181230,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 10"
+  },
+  {
+   "id": 181231,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 11"
+  },
+  {
+   "id": 181232,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 11"
+  },
+  {
+   "id": 181233,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 12"
+  },
+  {
+   "id": 181234,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 12"
+  },
+  {
+   "id": 181235,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 13"
+  },
+  {
+   "id": 181236,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 13"
+  },
+  {
+   "id": 181237,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 14"
+  },
+  {
+   "id": 181238,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 14"
+  },
+  {
+   "id": 181239,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 15"
+  },
+  {
+   "id": 181240,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 15"
+  },
+  {
+   "id": 181241,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 17"
+  },
+  {
+   "id": 181242,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 17"
+  },
+  {
+   "id": 181243,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 19"
+  },
+  {
+   "id": 181244,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 19"
+  },
+  {
+   "id": 181245,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 19V"
+  },
+  {
+   "id": 181246,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 20"
+  },
+  {
+   "id": 181247,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 20"
+  },
+  {
+   "id": 181248,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 23"
+  },
+  {
+   "id": 181249,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 23"
+  },
+  {
+   "id": 181250,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 24"
+  },
+  {
+   "id": 181251,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 24"
+  },
+  {
+   "id": 181252,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 28"
+  },
+  {
+   "id": 181253,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 28"
+  },
+  {
+   "id": 181254,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 3"
+  },
+  {
+   "id": 181255,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 3"
+  },
+  {
+   "id": 181256,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 4"
+  },
+  {
+   "id": 181257,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 4"
+  },
+  {
+   "id": 181258,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 5"
+  },
+  {
+   "id": 181259,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 5"
+  },
+  {
+   "id": 181260,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 6"
+  },
+  {
+   "id": 181261,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 6"
+  },
+  {
+   "id": 181262,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 7"
+  },
+  {
+   "id": 181263,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 7"
+  },
+  {
+   "id": 181264,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 8"
+  },
+  {
+   "id": 181265,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 8"
+  },
+  {
+   "id": 181266,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 8A"
+  },
+  {
+   "id": 181267,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 8A"
+  },
+  {
+   "id": 181268,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CRIM 9A"
+  },
+  {
+   "id": 181269,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CRIM 9A"
+  },
+  {
+   "id": 181270,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CSCI 26"
+  },
+  {
+   "id": 181271,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CSCI 26"
+  },
+  {
+   "id": 181272,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CSCI 40"
+  },
+  {
+   "id": 181273,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CSCI 40"
+  },
+  {
+   "id": 181274,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CSCI 41"
+  },
+  {
+   "id": 181275,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CSCI 41"
+  },
+  {
+   "id": 181276,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CSCI 45"
+  },
+  {
+   "id": 181277,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CSCI 45"
+  },
+  {
+   "id": 181278,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "CSCI 5"
+  },
+  {
+   "id": 181279,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "CSCI 5"
+  },
+  {
+   "id": 181280,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 181281,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 181282,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 181283,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "EDUC 10"
+  },
+  {
+   "id": 181284,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "EDUC 10"
+  },
+  {
+   "id": 181285,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "EH 30"
+  },
+  {
+   "id": 181286,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "EH 30"
+  },
+  {
+   "id": 181287,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "EH 37"
+  },
+  {
+   "id": 181288,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "EH 37"
+  },
+  {
+   "id": 181289,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "EH 43"
+  },
+  {
+   "id": 181290,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "EH 43"
+  },
+  {
+   "id": 181291,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "EH 48"
+  },
+  {
+   "id": 181292,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "EH 48"
+  },
+  {
+   "id": 181293,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 150"
+  },
+  {
+   "id": 181294,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 150"
+  },
+  {
+   "id": 181295,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 15A"
+  },
+  {
+   "id": 181296,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 15A"
+  },
+  {
+   "id": 181297,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 15B"
+  },
+  {
+   "id": 181298,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 15B"
+  },
+  {
+   "id": 181299,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 15E"
+  },
+  {
+   "id": 181300,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 15E"
+  },
+  {
+   "id": 181301,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 15F"
+  },
+  {
+   "id": 181302,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 15F"
+  },
+  {
+   "id": 181303,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 17"
+  },
+  {
+   "id": 181304,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 17"
+  },
+  {
+   "id": 181305,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 2"
+  },
+  {
+   "id": 181306,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 2"
+  },
+  {
+   "id": 181307,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 2H"
+  },
+  {
+   "id": 181308,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 2H"
+  },
+  {
+   "id": 181309,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 36"
+  },
+  {
+   "id": 181310,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 36"
+  },
+  {
+   "id": 181311,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 41"
+  },
+  {
+   "id": 181312,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 41"
+  },
+  {
+   "id": 181313,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 43A"
+  },
+  {
+   "id": 181314,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 43A"
+  },
+  {
+   "id": 181315,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 43B"
+  },
+  {
+   "id": 181316,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 43B"
+  },
+  {
+   "id": 181317,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 44A"
+  },
+  {
+   "id": 181318,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 44A"
+  },
+  {
+   "id": 181319,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 44B"
+  },
+  {
+   "id": 181320,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 44B"
+  },
+  {
+   "id": 181321,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 46A"
+  },
+  {
+   "id": 181322,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 46A"
+  },
+  {
+   "id": 181323,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 46B"
+  },
+  {
+   "id": 181324,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 46B"
+  },
+  {
+   "id": 181325,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 47"
+  },
+  {
+   "id": 181326,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 47"
+  },
+  {
+   "id": 181327,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 49"
+  },
+  {
+   "id": 181328,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 49"
+  },
+  {
+   "id": 181329,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 72"
+  },
+  {
+   "id": 181330,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 72"
+  },
+  {
+   "id": 181331,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL 72A"
+  },
+  {
+   "id": 181332,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL 72A"
+  },
+  {
+   "id": 181333,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 181334,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 181335,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 181336,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 181337,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 181338,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 181339,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 181340,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 181341,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 181342,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 181343,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 181344,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 181345,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 181346,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 181347,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 181348,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 181349,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 181350,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGR 40"
+  },
+  {
+   "id": 181351,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGR 40"
+  },
+  {
+   "id": 181352,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGR 4L"
+  },
+  {
+   "id": 181353,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGR 4L"
+  },
+  {
+   "id": 181354,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGR 6"
+  },
+  {
+   "id": 181355,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGR 6"
+  },
+  {
+   "id": 181356,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ENGR 8"
+  },
+  {
+   "id": 181357,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ENGR 8"
+  },
+  {
+   "id": 181358,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ESL 310"
+  },
+  {
+   "id": 181359,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 310"
+  },
+  {
+   "id": 181360,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ESL 310LS"
+  },
+  {
+   "id": 181361,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 310LS"
+  },
+  {
+   "id": 181362,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ESL 311"
+  },
+  {
+   "id": 181363,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 311"
+  },
+  {
+   "id": 181364,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ESL 311LS"
+  },
+  {
+   "id": 181365,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 311LS"
+  },
+  {
+   "id": 181366,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ESL 312"
+  },
+  {
+   "id": 181367,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 312"
+  },
+  {
+   "id": 181368,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ESL 312LS"
+  },
+  {
+   "id": 181369,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 312LS"
+  },
+  {
+   "id": 181370,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ESL 313"
+  },
+  {
+   "id": 181371,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 313"
+  },
+  {
+   "id": 181372,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 313G"
+  },
+  {
+   "id": 181373,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 313LS"
+  },
+  {
+   "id": 181374,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ESL 314"
+  },
+  {
+   "id": 181375,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 314"
+  },
+  {
+   "id": 181376,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 314G"
+  },
+  {
+   "id": 181377,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 314LS"
+  },
+  {
+   "id": 181378,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ESL 315"
+  },
+  {
+   "id": 181379,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 315"
+  },
+  {
+   "id": 181380,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 315G"
+  },
+  {
+   "id": 181381,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ESL 315LS"
+  },
+  {
+   "id": 181382,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ETHNST 15"
+  },
+  {
+   "id": 181383,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ETHNST 15"
+  },
+  {
+   "id": 181384,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ETHNST 2"
+  },
+  {
+   "id": 181385,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ETHNST 2"
+  },
+  {
+   "id": 181386,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ETHNST 3"
+  },
+  {
+   "id": 181387,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ETHNST 3"
+  },
+  {
+   "id": 181388,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ETHNST 32"
+  },
+  {
+   "id": 181389,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ETHNST 5"
+  },
+  {
+   "id": 181390,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ETHNST 5"
+  },
+  {
+   "id": 181391,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "FILM 1"
+  },
+  {
+   "id": 181392,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "FILM 1"
+  },
+  {
+   "id": 181393,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "FILM 2A"
+  },
+  {
+   "id": 181394,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "FILM 2A"
+  },
+  {
+   "id": 181395,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "FILM 2B"
+  },
+  {
+   "id": 181396,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "FILM 2B"
+  },
+  {
+   "id": 181397,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "FSM 11"
+  },
+  {
+   "id": 181398,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "FSM 11"
+  },
+  {
+   "id": 181399,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "FSM 144"
+  },
+  {
+   "id": 181400,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "FSM 144"
+  },
+  {
+   "id": 181401,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "FSM 15"
+  },
+  {
+   "id": 181402,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "FSM 15"
+  },
+  {
+   "id": 181403,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "FSM 35"
+  },
+  {
+   "id": 181404,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "FSM 35"
+  },
+  {
+   "id": 181405,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "GEOG 5"
+  },
+  {
+   "id": 181406,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "GEOG 5"
+  },
+  {
+   "id": 181407,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "GEOG 6"
+  },
+  {
+   "id": 181408,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "GEOG 6"
+  },
+  {
+   "id": 181409,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "GEOG 9"
+  },
+  {
+   "id": 181410,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "GEOG 9"
+  },
+  {
+   "id": 181411,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "GEOL 1"
+  },
+  {
+   "id": 181412,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "GEOL 1"
+  },
+  {
+   "id": 181413,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "GEOL 10"
+  },
+  {
+   "id": 181414,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "GEOL 10"
+  },
+  {
+   "id": 181415,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "GEOL 2"
+  },
+  {
+   "id": 181416,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "GEOL 2"
+  },
+  {
+   "id": 181417,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "GEOL 9"
+  },
+  {
+   "id": 181418,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "GEOL 9"
+  },
+  {
+   "id": 181419,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HIST 1"
+  },
+  {
+   "id": 181420,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HIST 1"
+  },
+  {
+   "id": 181421,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HIST 2"
+  },
+  {
+   "id": 181422,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HIST 2"
+  },
+  {
+   "id": 181423,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HIST 20"
+  },
+  {
+   "id": 181424,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HIST 20"
+  },
+  {
+   "id": 181425,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HIST 22"
+  },
+  {
+   "id": 181426,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HIST 22"
+  },
+  {
+   "id": 181427,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HIST 32"
+  },
+  {
+   "id": 181428,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HIST 32"
+  },
+  {
+   "id": 181429,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 181430,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 181431,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 181432,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 181433,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 181434,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 181435,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 181436,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 181437,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 181438,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 181439,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HLTH 2"
+  },
+  {
+   "id": 181440,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HLTH 2"
+  },
+  {
+   "id": 181441,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HS 19F"
+  },
+  {
+   "id": 181442,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HS 19F"
+  },
+  {
+   "id": 181443,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HS 20"
+  },
+  {
+   "id": 181444,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HS 20"
+  },
+  {
+   "id": 181445,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HS 24"
+  },
+  {
+   "id": 181446,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HS 24"
+  },
+  {
+   "id": 181447,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HS 30"
+  },
+  {
+   "id": 181448,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HS 30"
+  },
+  {
+   "id": 181449,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HS 9"
+  },
+  {
+   "id": 181450,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HS 9"
+  },
+  {
+   "id": 181451,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HSP 20"
+  },
+  {
+   "id": 181452,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HSP 20"
+  },
+  {
+   "id": 181453,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HSP 30"
+  },
+  {
+   "id": 181454,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HSP 30"
+  },
+  {
+   "id": 181455,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HSP 45"
+  },
+  {
+   "id": 181456,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HSP 45"
+  },
+  {
+   "id": 181457,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "HSP 55"
+  },
+  {
+   "id": 181458,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "HSP 55"
+  },
+  {
+   "id": 181459,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "INTDS 100"
+  },
+  {
+   "id": 181460,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "INTDS 100"
+  },
+  {
+   "id": 181461,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "INTDS 101"
+  },
+  {
+   "id": 181462,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "INTDS 101"
+  },
+  {
+   "id": 181463,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "INTDS 102"
+  },
+  {
+   "id": 181464,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "INTDS 103"
+  },
+  {
+   "id": 181465,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "INTDS 103"
+  },
+  {
+   "id": 181466,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 15"
+  },
+  {
+   "id": 181467,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 15"
+  },
+  {
+   "id": 181468,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 18"
+  },
+  {
+   "id": 181469,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 18"
+  },
+  {
+   "id": 181470,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 26A"
+  },
+  {
+   "id": 181471,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 26A"
+  },
+  {
+   "id": 181472,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 31"
+  },
+  {
+   "id": 181473,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 31"
+  },
+  {
+   "id": 181474,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 33"
+  },
+  {
+   "id": 181475,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 33"
+  },
+  {
+   "id": 181476,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 40A"
+  },
+  {
+   "id": 181477,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 40A"
+  },
+  {
+   "id": 181478,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 40B"
+  },
+  {
+   "id": 181479,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 40B"
+  },
+  {
+   "id": 181480,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 47"
+  },
+  {
+   "id": 181481,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 47"
+  },
+  {
+   "id": 181482,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 50A"
+  },
+  {
+   "id": 181483,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 50A"
+  },
+  {
+   "id": 181484,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 60"
+  },
+  {
+   "id": 181485,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 60"
+  },
+  {
+   "id": 181486,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 61"
+  },
+  {
+   "id": 181487,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 61"
+  },
+  {
+   "id": 181488,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 62"
+  },
+  {
+   "id": 181489,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 62"
+  },
+  {
+   "id": 181490,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 63"
+  },
+  {
+   "id": 181491,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 63"
+  },
+  {
+   "id": 181492,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 64"
+  },
+  {
+   "id": 181493,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 64"
+  },
+  {
+   "id": 181494,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 70"
+  },
+  {
+   "id": 181495,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 70"
+  },
+  {
+   "id": 181496,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 71"
+  },
+  {
+   "id": 181497,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 71"
+  },
+  {
+   "id": 181498,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 80"
+  },
+  {
+   "id": 181499,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 80"
+  },
+  {
+   "id": 181500,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IS 81"
+  },
+  {
+   "id": 181501,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IS 81"
+  },
+  {
+   "id": 181502,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IT 10"
+  },
+  {
+   "id": 181503,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IT 10"
+  },
+  {
+   "id": 181504,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IT 11"
+  },
+  {
+   "id": 181505,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IT 11"
+  },
+  {
+   "id": 181506,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IT 19"
+  },
+  {
+   "id": 181507,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IT 19"
+  },
+  {
+   "id": 181508,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IT 22"
+  },
+  {
+   "id": 181509,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IT 22"
+  },
+  {
+   "id": 181510,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IT 30"
+  },
+  {
+   "id": 181511,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IT 30"
+  },
+  {
+   "id": 181512,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IT 31"
+  },
+  {
+   "id": 181513,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IT 31"
+  },
+  {
+   "id": 181514,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IT 32"
+  },
+  {
+   "id": 181515,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IT 32"
+  },
+  {
+   "id": 181516,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IT 60"
+  },
+  {
+   "id": 181517,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IT 60"
+  },
+  {
+   "id": 181518,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "IT 61"
+  },
+  {
+   "id": 181519,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "IT 61"
+  },
+  {
+   "id": 181520,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "KINES 22"
+  },
+  {
+   "id": 181521,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "KINES 22"
+  },
+  {
+   "id": 181522,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "LIBSKL 1"
+  },
+  {
+   "id": 181523,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LIBSKL 1"
+  },
+  {
+   "id": 181524,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "LIBSKL 2"
+  },
+  {
+   "id": 181525,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LIBSKL 2"
+  },
+  {
+   "id": 181526,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LING 10"
+  },
+  {
+   "id": 181527,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LING 11"
+  },
+  {
+   "id": 181528,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "LVN 100"
+  },
+  {
+   "id": 181529,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LVN 100"
+  },
+  {
+   "id": 181530,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "LVN 101"
+  },
+  {
+   "id": 181531,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LVN 101"
+  },
+  {
+   "id": 181532,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LVN 102"
+  },
+  {
+   "id": 181533,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "LVN 120"
+  },
+  {
+   "id": 181534,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LVN 120"
+  },
+  {
+   "id": 181535,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "LVN 121"
+  },
+  {
+   "id": 181536,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LVN 121"
+  },
+  {
+   "id": 181537,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LVN 122"
+  },
+  {
+   "id": 181538,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "LVN 140"
+  },
+  {
+   "id": 181539,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "LVN 140"
+  },
+  {
+   "id": 181540,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MAG 40"
+  },
+  {
+   "id": 181541,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MAG 40"
+  },
+  {
+   "id": 181542,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MAG 41"
+  },
+  {
+   "id": 181543,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MAG 41"
+  },
+  {
+   "id": 181544,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MAG 42"
+  },
+  {
+   "id": 181545,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MAG 42"
+  },
+  {
+   "id": 181546,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MAG 43"
+  },
+  {
+   "id": 181547,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MAG 43"
+  },
+  {
+   "id": 181548,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MAG 44"
+  },
+  {
+   "id": 181549,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MAG 44"
+  },
+  {
+   "id": 181550,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MATH 10A"
+  },
+  {
+   "id": 181551,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MATH 10A"
+  },
+  {
+   "id": 181552,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MATH 17"
+  },
+  {
+   "id": 181553,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MATH 17"
+  },
+  {
+   "id": 181554,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MATH 6"
+  },
+  {
+   "id": 181555,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MATH 6"
+  },
+  {
+   "id": 181556,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 181557,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 181558,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 181559,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 181560,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 19"
+  },
+  {
+   "id": 181561,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 19"
+  },
+  {
+   "id": 181562,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 19V"
+  },
+  {
+   "id": 181563,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 21"
+  },
+  {
+   "id": 181564,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 21"
+  },
+  {
+   "id": 181565,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 22"
+  },
+  {
+   "id": 181566,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 22"
+  },
+  {
+   "id": 181567,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 23"
+  },
+  {
+   "id": 181568,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 23"
+  },
+  {
+   "id": 181569,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 51"
+  },
+  {
+   "id": 181570,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 51"
+  },
+  {
+   "id": 181571,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 52"
+  },
+  {
+   "id": 181572,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 52"
+  },
+  {
+   "id": 181573,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 60"
+  },
+  {
+   "id": 181574,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 60"
+  },
+  {
+   "id": 181575,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 61"
+  },
+  {
+   "id": 181576,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 61"
+  },
+  {
+   "id": 181577,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 62"
+  },
+  {
+   "id": 181578,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 62"
+  },
+  {
+   "id": 181579,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 73"
+  },
+  {
+   "id": 181580,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 73"
+  },
+  {
+   "id": 181581,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 74"
+  },
+  {
+   "id": 181582,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 74"
+  },
+  {
+   "id": 181583,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 75"
+  },
+  {
+   "id": 181584,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 75"
+  },
+  {
+   "id": 181585,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 80"
+  },
+  {
+   "id": 181586,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 80"
+  },
+  {
+   "id": 181587,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 81"
+  },
+  {
+   "id": 181588,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 81"
+  },
+  {
+   "id": 181589,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MFGT 82"
+  },
+  {
+   "id": 181590,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MFGT 82"
+  },
+  {
+   "id": 181591,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MKTG 10"
+  },
+  {
+   "id": 181592,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MKTG 10"
+  },
+  {
+   "id": 181593,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MKTG 11"
+  },
+  {
+   "id": 181594,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MKTG 11"
+  },
+  {
+   "id": 181595,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MKTG 12"
+  },
+  {
+   "id": 181596,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MKTG 12"
+  },
+  {
+   "id": 181597,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 181598,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 181599,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 12H"
+  },
+  {
+   "id": 181600,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 12H"
+  },
+  {
+   "id": 181601,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 15"
+  },
+  {
+   "id": 181602,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 15"
+  },
+  {
+   "id": 181603,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 16"
+  },
+  {
+   "id": 181604,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 16"
+  },
+  {
+   "id": 181605,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 16B"
+  },
+  {
+   "id": 181606,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 16B"
+  },
+  {
+   "id": 181607,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 17"
+  },
+  {
+   "id": 181608,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 17"
+  },
+  {
+   "id": 181609,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 1A"
+  },
+  {
+   "id": 181610,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 1A"
+  },
+  {
+   "id": 181611,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 1B"
+  },
+  {
+   "id": 181612,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 1B"
+  },
+  {
+   "id": 181613,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 20"
+  },
+  {
+   "id": 181614,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 20"
+  },
+  {
+   "id": 181615,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 21"
+  },
+  {
+   "id": 181616,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 21"
+  },
+  {
+   "id": 181617,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 22"
+  },
+  {
+   "id": 181618,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 22"
+  },
+  {
+   "id": 181619,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 24"
+  },
+  {
+   "id": 181620,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 24"
+  },
+  {
+   "id": 181621,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 25"
+  },
+  {
+   "id": 181622,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 25"
+  },
+  {
+   "id": 181623,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 26"
+  },
+  {
+   "id": 181624,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 26"
+  },
+  {
+   "id": 181625,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 27"
+  },
+  {
+   "id": 181626,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 27"
+  },
+  {
+   "id": 181627,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 28"
+  },
+  {
+   "id": 181628,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 28"
+  },
+  {
+   "id": 181629,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 29"
+  },
+  {
+   "id": 181630,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 29"
+  },
+  {
+   "id": 181631,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 2A"
+  },
+  {
+   "id": 181632,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 2A"
+  },
+  {
+   "id": 181633,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 2B"
+  },
+  {
+   "id": 181634,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 2B"
+  },
+  {
+   "id": 181635,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 31"
+  },
+  {
+   "id": 181636,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 31"
+  },
+  {
+   "id": 181637,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 33"
+  },
+  {
+   "id": 181638,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 33"
+  },
+  {
+   "id": 181639,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 37"
+  },
+  {
+   "id": 181640,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 37"
+  },
+  {
+   "id": 181641,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 38"
+  },
+  {
+   "id": 181642,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 38"
+  },
+  {
+   "id": 181643,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 45"
+  },
+  {
+   "id": 181644,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 45"
+  },
+  {
+   "id": 181645,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 7A"
+  },
+  {
+   "id": 181646,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 7A"
+  },
+  {
+   "id": 181647,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 7B"
+  },
+  {
+   "id": 181648,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 7B"
+  },
+  {
+   "id": 181649,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 7C"
+  },
+  {
+   "id": 181650,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 7C"
+  },
+  {
+   "id": 181651,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 7D"
+  },
+  {
+   "id": 181652,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 7D"
+  },
+  {
+   "id": 181653,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "MUS 81"
+  },
+  {
+   "id": 181654,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "MUS 81"
+  },
+  {
+   "id": 181655,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "NR 1"
+  },
+  {
+   "id": 181656,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "NR 1"
+  },
+  {
+   "id": 181657,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "NR 12"
+  },
+  {
+   "id": 181658,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "NR 12"
+  },
+  {
+   "id": 181659,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "NR 14"
+  },
+  {
+   "id": 181660,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "NR 14"
+  },
+  {
+   "id": 181661,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "NR 20"
+  },
+  {
+   "id": 181662,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "NR 20"
+  },
+  {
+   "id": 181663,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "NR 4"
+  },
+  {
+   "id": 181664,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "NR 4"
+  },
+  {
+   "id": 181665,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "NR 6"
+  },
+  {
+   "id": 181666,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "NR 6"
+  },
+  {
+   "id": 181667,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "NR 7"
+  },
+  {
+   "id": 181668,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "NR 7"
+  },
+  {
+   "id": 181669,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PE 14"
+  },
+  {
+   "id": 181670,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 14"
+  },
+  {
+   "id": 181671,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PE 15"
+  },
+  {
+   "id": 181672,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 15"
+  },
+  {
+   "id": 181673,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PE 16"
+  },
+  {
+   "id": 181674,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 16"
+  },
+  {
+   "id": 181675,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PE 19"
+  },
+  {
+   "id": 181676,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 19"
+  },
+  {
+   "id": 181677,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PE 2"
+  },
+  {
+   "id": 181678,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 2"
+  },
+  {
+   "id": 181679,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 27"
+  },
+  {
+   "id": 181680,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PE 29"
+  },
+  {
+   "id": 181681,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 29"
+  },
+  {
+   "id": 181682,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PE 6"
+  },
+  {
+   "id": 181683,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 6"
+  },
+  {
+   "id": 181684,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PE 7"
+  },
+  {
+   "id": 181685,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 7"
+  },
+  {
+   "id": 181686,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PE 71"
+  },
+  {
+   "id": 181687,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PE 71"
+  },
+  {
+   "id": 181688,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 181689,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 181690,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHIL 1C"
+  },
+  {
+   "id": 181691,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHIL 1C"
+  },
+  {
+   "id": 181692,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHIL 1CH"
+  },
+  {
+   "id": 181693,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHIL 1CH"
+  },
+  {
+   "id": 181694,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHIL 1D"
+  },
+  {
+   "id": 181695,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHIL 1D"
+  },
+  {
+   "id": 181696,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 181697,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 181698,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHIL 3A"
+  },
+  {
+   "id": 181699,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHIL 3A"
+  },
+  {
+   "id": 181700,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHIL 3B"
+  },
+  {
+   "id": 181701,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHIL 3B"
+  },
+  {
+   "id": 181702,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 181703,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 181704,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 181705,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 181706,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 181707,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 181708,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 181709,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 181710,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 181711,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 181712,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 181713,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 181714,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 181715,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 1"
+  },
+  {
+   "id": 181716,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 1"
+  },
+  {
+   "id": 181717,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 11"
+  },
+  {
+   "id": 181718,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 11"
+  },
+  {
+   "id": 181719,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 14"
+  },
+  {
+   "id": 181720,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 14"
+  },
+  {
+   "id": 181721,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 16"
+  },
+  {
+   "id": 181722,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 16"
+  },
+  {
+   "id": 181723,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 17"
+  },
+  {
+   "id": 181724,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 17"
+  },
+  {
+   "id": 181725,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 18"
+  },
+  {
+   "id": 181726,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 18"
+  },
+  {
+   "id": 181727,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 1L"
+  },
+  {
+   "id": 181728,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 1L"
+  },
+  {
+   "id": 181729,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 2"
+  },
+  {
+   "id": 181730,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 2"
+  },
+  {
+   "id": 181731,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 2L"
+  },
+  {
+   "id": 181732,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 2L"
+  },
+  {
+   "id": 181733,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 3"
+  },
+  {
+   "id": 181734,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 3"
+  },
+  {
+   "id": 181735,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 4A"
+  },
+  {
+   "id": 181736,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 4A"
+  },
+  {
+   "id": 181737,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 5"
+  },
+  {
+   "id": 181738,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 5"
+  },
+  {
+   "id": 181739,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 6"
+  },
+  {
+   "id": 181740,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 6"
+  },
+  {
+   "id": 181741,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 7"
+  },
+  {
+   "id": 181742,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 7"
+  },
+  {
+   "id": 181743,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 8"
+  },
+  {
+   "id": 181744,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 8"
+  },
+  {
+   "id": 181745,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PLS 9"
+  },
+  {
+   "id": 181746,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PLS 9"
+  },
+  {
+   "id": 181747,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "POLS 110"
+  },
+  {
+   "id": 181748,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "POLS 24"
+  },
+  {
+   "id": 181749,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "POLS 5"
+  },
+  {
+   "id": 181750,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 181751,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 181752,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 181753,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PSYC 16"
+  },
+  {
+   "id": 181754,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PSYC 16"
+  },
+  {
+   "id": 181755,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PSYC 17"
+  },
+  {
+   "id": 181756,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PSYC 17"
+  },
+  {
+   "id": 181757,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PSYC 25"
+  },
+  {
+   "id": 181758,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PSYC 25"
+  },
+  {
+   "id": 181759,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PSYC 38"
+  },
+  {
+   "id": 181760,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PSYC 38"
+  },
+  {
+   "id": 181761,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PSYC 42"
+  },
+  {
+   "id": 181762,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PSYC 42"
+  },
+  {
+   "id": 181763,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PSYC 45"
+  },
+  {
+   "id": 181764,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PSYC 45"
+  },
+  {
+   "id": 181765,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PSYC 5"
+  },
+  {
+   "id": 181766,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PSYC 5"
+  },
+  {
+   "id": 181767,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 181768,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 181769,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 181770,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 160"
+  },
+  {
+   "id": 181771,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 160"
+  },
+  {
+   "id": 181772,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 74"
+  },
+  {
+   "id": 181773,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 74"
+  },
+  {
+   "id": 181774,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 75"
+  },
+  {
+   "id": 181775,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 75"
+  },
+  {
+   "id": 181776,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 77"
+  },
+  {
+   "id": 181777,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 77"
+  },
+  {
+   "id": 181778,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 78"
+  },
+  {
+   "id": 181779,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 78"
+  },
+  {
+   "id": 181780,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 79"
+  },
+  {
+   "id": 181781,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 79"
+  },
+  {
+   "id": 181782,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 85"
+  },
+  {
+   "id": 181783,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 85"
+  },
+  {
+   "id": 181784,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 87"
+  },
+  {
+   "id": 181785,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 87"
+  },
+  {
+   "id": 181786,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 88"
+  },
+  {
+   "id": 181787,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 88"
+  },
+  {
+   "id": 181788,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "RN 89"
+  },
+  {
+   "id": 181789,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "RN 89"
+  },
+  {
+   "id": 181790,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SCI 1A"
+  },
+  {
+   "id": 181791,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SCI 1A"
+  },
+  {
+   "id": 181792,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SLPA 1"
+  },
+  {
+   "id": 181793,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SLPA 1"
+  },
+  {
+   "id": 181794,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SLPA 2"
+  },
+  {
+   "id": 181795,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SLPA 2"
+  },
+  {
+   "id": 181796,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SLPA 3L"
+  },
+  {
+   "id": 181797,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SLPA 3L"
+  },
+  {
+   "id": 181798,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SLPA 4"
+  },
+  {
+   "id": 181799,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SLPA 4"
+  },
+  {
+   "id": 181800,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SLPA 5"
+  },
+  {
+   "id": 181801,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SLPA 5"
+  },
+  {
+   "id": 181802,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SLPA 6"
+  },
+  {
+   "id": 181803,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SLPA 6"
+  },
+  {
+   "id": 181804,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SOCI 11"
+  },
+  {
+   "id": 181805,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SOCI 11"
+  },
+  {
+   "id": 181806,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SOCI 17"
+  },
+  {
+   "id": 181807,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SOCI 17"
+  },
+  {
+   "id": 181808,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SOCI 1B"
+  },
+  {
+   "id": 181809,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SOCI 1B"
+  },
+  {
+   "id": 181810,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SOCI 2"
+  },
+  {
+   "id": 181811,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SOCI 2"
+  },
+  {
+   "id": 181812,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SOCI 3"
+  },
+  {
+   "id": 181813,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SOCI 3"
+  },
+  {
+   "id": 181814,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SOCI 32"
+  },
+  {
+   "id": 181815,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 181816,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 181817,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 181818,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 181819,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SPAN 15"
+  },
+  {
+   "id": 181820,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SPAN 15"
+  },
+  {
+   "id": 181821,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SPAN 16"
+  },
+  {
+   "id": 181822,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SPAN 16"
+  },
+  {
+   "id": 181823,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 181824,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 181825,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SPAN 3"
+  },
+  {
+   "id": 181826,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SPAN 3"
+  },
+  {
+   "id": 181827,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SPAN 3NS"
+  },
+  {
+   "id": 181828,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SPAN 3NS"
+  },
+  {
+   "id": 181829,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SPAN 4"
+  },
+  {
+   "id": 181830,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SPAN 4"
+  },
+  {
+   "id": 181831,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SPAN 4NS"
+  },
+  {
+   "id": 181832,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SPAN 4NS"
+  },
+  {
+   "id": 181833,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "SPAN 5"
+  },
+  {
+   "id": 181834,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "SPAN 5"
+  },
+  {
+   "id": 181835,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "STAT 7"
+  },
+  {
+   "id": 181836,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "STAT 7"
+  },
+  {
+   "id": 181837,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 181838,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "VESL 312V"
+  },
+  {
+   "id": 181839,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "VESL 312V"
+  },
+  {
+   "id": 181840,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "VESL 313V"
+  },
+  {
+   "id": 181841,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "VESL 313V"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (180953, 180954, 180955, 180956, 180957, 180958, 180959, 180960, 180961, 180962, 180963, 180964, 180965, 180966, 180967, 180968, 180969, 180970, 180971, 180972, 180973, 180974, 180975, 180976, 180977, 180978, 180979, 180980, 180981, 180982, 180983, 180984, 180985, 180986, 180987, 180988, 180989, 180990, 180991, 180992, 180993, 180994, 180995, 180996, 180997, 180998, 180999, 181000, 181001, 181002, 181003, 181004, 181005, 181006, 181007, 181008, 181009, 181010, 181011, 181012, 181013, 181014, 181015, 181016, 181017, 181018, 181019, 181020, 181021, 181022, 181023, 181024, 181025, 181026, 181027, 181028, 181029, 181030, 181031, 181032, 181033, 181034, 181035, 181036, 181037, 181038, 181039, 181040, 181041, 181042, 181043, 181044, 181045, 181046, 181047, 181048, 181049, 181050, 181051, 181052, 181053, 181054, 181055, 181056, 181057, 181058, 181059, 181060, 181061, 181062, 181063, 181064, 181065, 181066, 181067, 181068, 181069, 181070, 181071, 181072, 181073, 181074, 181075, 181076, 181077, 181078, 181079, 181080, 181081, 181082, 181083, 181084, 181085, 181086, 181087, 181088, 181089, 181090, 181091, 181092, 181093, 181094, 181095, 181096, 181097, 181098, 181099, 181100, 181101, 181102, 181103, 181104, 181105, 181106, 181107, 181108, 181109, 181110, 181111, 181112, 181113, 181114, 181115, 181116, 181117, 181118, 181119, 181120, 181121, 181122, 181123, 181124, 181125, 181126, 181127, 181128, 181129, 181130, 181131, 181132, 181133, 181134, 181135, 181136, 181137, 181138, 181139, 181140, 181141, 181142, 181143, 181144, 181145, 181146, 181147, 181148, 181149, 181150, 181151, 181152, 181153, 181154, 181155, 181156, 181157, 181158, 181159, 181160, 181161, 181162, 181163, 181164, 181165, 181166, 181167, 181168, 181169, 181170, 181171, 181172, 181173, 181174, 181175, 181176, 181177, 181178, 181179, 181180, 181181, 181182, 181183, 181184, 181185, 181186, 181187, 181188, 181189, 181190, 181191, 181192, 181193, 181194, 181195, 181196, 181197, 181198, 181199, 181200, 181201, 181202, 181203, 181204, 181205, 181206, 181207, 181208, 181209, 181210, 181211, 181212, 181213, 181214, 181215, 181216, 181217, 181218, 181219, 181220, 181221, 181222, 181223, 181224, 181225, 181226, 181227, 181228, 181229, 181230, 181231, 181232, 181233, 181234, 181235, 181236, 181237, 181238, 181239, 181240, 181241, 181242, 181243, 181244, 181245, 181246, 181247, 181248, 181249, 181250, 181251, 181252, 181253, 181254, 181255, 181256, 181257, 181258, 181259, 181260, 181261, 181262, 181263, 181264, 181265, 181266, 181267, 181268, 181269, 181270, 181271, 181272, 181273, 181274, 181275, 181276, 181277, 181278, 181279, 181280, 181281, 181282, 181283, 181284, 181285, 181286, 181287, 181288, 181289, 181290, 181291, 181292, 181293, 181294, 181295, 181296, 181297, 181298, 181299, 181300, 181301, 181302, 181303, 181304, 181305, 181306, 181307, 181308, 181309, 181310, 181311, 181312, 181313, 181314, 181315, 181316, 181317, 181318, 181319, 181320, 181321, 181322, 181323, 181324, 181325, 181326, 181327, 181328, 181329, 181330, 181331, 181332, 181333, 181334, 181335, 181336, 181337, 181338, 181339, 181340, 181341, 181342, 181343, 181344, 181345, 181346, 181347, 181348, 181349, 181350, 181351, 181352, 181353, 181354, 181355, 181356, 181357, 181358, 181359, 181360, 181361, 181362, 181363, 181364, 181365, 181366, 181367, 181368, 181369, 181370, 181371, 181372, 181373, 181374, 181375, 181376, 181377, 181378, 181379, 181380, 181381, 181382, 181383, 181384, 181385, 181386, 181387, 181388, 181389, 181390, 181391, 181392, 181393, 181394, 181395, 181396, 181397, 181398, 181399, 181400, 181401, 181402, 181403, 181404, 181405, 181406, 181407, 181408, 181409, 181410, 181411, 181412, 181413, 181414, 181415, 181416, 181417, 181418, 181419, 181420, 181421, 181422, 181423, 181424, 181425, 181426, 181427, 181428, 181429, 181430, 181431, 181432, 181433, 181434, 181435, 181436, 181437, 181438, 181439, 181440, 181441, 181442, 181443, 181444, 181445, 181446, 181447, 181448, 181449, 181450, 181451, 181452, 181453, 181454, 181455, 181456, 181457, 181458, 181459, 181460, 181461, 181462, 181463, 181464, 181465, 181466, 181467, 181468, 181469, 181470, 181471, 181472, 181473, 181474, 181475, 181476, 181477, 181478, 181479, 181480, 181481, 181482, 181483, 181484, 181485, 181486, 181487, 181488, 181489, 181490, 181491, 181492, 181493, 181494, 181495, 181496, 181497, 181498, 181499, 181500, 181501, 181502, 181503, 181504, 181505, 181506, 181507, 181508, 181509, 181510, 181511, 181512, 181513, 181514, 181515, 181516, 181517, 181518, 181519, 181520, 181521, 181522, 181523, 181524, 181525, 181526, 181527, 181528, 181529, 181530, 181531, 181532, 181533, 181534, 181535, 181536, 181537, 181538, 181539, 181540, 181541, 181542, 181543, 181544, 181545, 181546, 181547, 181548, 181549, 181550, 181551, 181552, 181553, 181554, 181555, 181556, 181557, 181558, 181559, 181560, 181561, 181562, 181563, 181564, 181565, 181566, 181567, 181568, 181569, 181570, 181571, 181572, 181573, 181574, 181575, 181576, 181577, 181578, 181579, 181580, 181581, 181582, 181583, 181584, 181585, 181586, 181587, 181588, 181589, 181590, 181591, 181592, 181593, 181594, 181595, 181596, 181597, 181598, 181599, 181600, 181601, 181602, 181603, 181604, 181605, 181606, 181607, 181608, 181609, 181610, 181611, 181612, 181613, 181614, 181615, 181616, 181617, 181618, 181619, 181620, 181621, 181622, 181623, 181624, 181625, 181626, 181627, 181628, 181629, 181630, 181631, 181632, 181633, 181634, 181635, 181636, 181637, 181638, 181639, 181640, 181641, 181642, 181643, 181644, 181645, 181646, 181647, 181648, 181649, 181650, 181651, 181652, 181653, 181654, 181655, 181656, 181657, 181658, 181659, 181660, 181661, 181662, 181663, 181664, 181665, 181666, 181667, 181668, 181669, 181670, 181671, 181672, 181673, 181674, 181675, 181676, 181677, 181678, 181679, 181680, 181681, 181682, 181683, 181684, 181685, 181686, 181687, 181688, 181689, 181690, 181691, 181692, 181693, 181694, 181695, 181696, 181697, 181698, 181699, 181700, 181701, 181702, 181703, 181704, 181705, 181706, 181707, 181708, 181709, 181710, 181711, 181712, 181713, 181714, 181715, 181716, 181717, 181718, 181719, 181720, 181721, 181722, 181723, 181724, 181725, 181726, 181727, 181728, 181729, 181730, 181731, 181732, 181733, 181734, 181735, 181736, 181737, 181738, 181739, 181740, 181741, 181742, 181743, 181744, 181745, 181746, 181747, 181748, 181749, 181750, 181751, 181752, 181753, 181754, 181755, 181756, 181757, 181758, 181759, 181760, 181761, 181762, 181763, 181764, 181765, 181766, 181767, 181768, 181769, 181770, 181771, 181772, 181773, 181774, 181775, 181776, 181777, 181778, 181779, 181780, 181781, 181782, 181783, 181784, 181785, 181786, 181787, 181788, 181789, 181790, 181791, 181792, 181793, 181794, 181795, 181796, 181797, 181798, 181799, 181800, 181801, 181802, 181803, 181804, 181805, 181806, 181807, 181808, 181809, 181810, 181811, 181812, 181813, 181814, 181815, 181816, 181817, 181818, 181819, 181820, 181821, 181822, 181823, 181824, 181825, 181826, 181827, 181828, 181829, 181830, 181831, 181832, 181833, 181834, 181835, 181836, 181837, 181838, 181839, 181840, 181841);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
