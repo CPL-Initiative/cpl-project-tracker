@@ -18,7 +18,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 1. Restart the COBIx watcher in the background: `bash scripts/cobix_watch.sh <state dir>`. Clone with `--filter=blob:none`, never whole, and make a small work copy (`--no-checkout`, then sparse).
 2. The COBIx merge workflow merges; sessions do not. A high-risk or `cobix-review` pull request takes *Ready for COBIx review on <head SHA>* once `test` passes. Merge `main` in only on a real conflict, once. Never push to a cleared one, never commit `commons_data.json`, `priority_items.json` or `collect_hunts.json`.
 3. Collection comes first (`r-collection-first-sam-2026-11-20`), ranked by the M-ID cards it unblocks (`r-collect-for-mids-work-order-sam-2026-11-20`).
-4. **Merge order now:** #5605 (official course text), cleared, waiting on its tests · the 40 course moves' own `.apply` pull request (`claude/apply-courses-moves-s880`) · #5610 (find and replace), after its mend.
+4. **Merge order now:** the 40 course moves' own `.apply` pull request (`claude/apply-courses-moves-s880`) · #5610 (find and replace), after its mend.
 
 ## Sam's words, December 27
 - **Newest, 11:36 AM PT:** *"all the mocks with new headers looks wonderful! … just one thing has me a bit confused--your slide on 131 or 132 CIDs with descriptions and the whole description of how faculty approve and comparisons are made. I don't understand what you are referring to with the faculty approvals of CID since they have already been through an approval process and don't need another one. i'm probs just unclear what you are referring to so clarify."* A course with a C-ID is approved and needs no second approval. Sky 880 reads the first sentence as his yes to Sierra's blue header and to the live CPL Pathways pages following the updated mock, and told him so.
@@ -26,7 +26,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 - **7:58 AM:** *"looks beautiful! yes, matching the mock is good. I think we can take off the underlines on the links and just rely on the blue to indicate clickable. will make things look cleaner"*. The morning's others are in [`sam_rulings`](reference/sam_rulings.md).
 
 ## What shipped
-- **Courses:** Sam's rulings are live, 2,685 rows (#5598) and 499 (#5606), after #5600 took out the 451 he had saved himself that morning. #5607 files the 40 moves; #5580 filed the last two batches.
+- **Courses:** Sam's rulings are live, 2,685 rows (#5598) and 499 (#5606), after #5600 took out the 451 he had saved himself that morning. #5607 files the 40 moves; #5580 filed the last two batches. **Official course text** (#5605): all 539 courses with a C-ID or a common course number show the official description word for word, in the course list from the next daily build.
 - **Course outlines live at seven colleges, 3,982 courses:** Mendocino, Barstow, Woodland and Palo Verde (#5587 read them, #5601 their receipts), Imperial Valley and Madera (#5591, #5602), Yuba (#5608). #5590 lets a course outside every program stand on its own state number. College of the Canyons (#5608) and the Ventura district's three (#5603) are read and load next.
 - **The College Collections header** is live on the funding page (#5595) and 25 more public pages (#5609); Sierra's ridgeline logo is on every *Ask Sierra* button (#5597).
 - **The slides:** courses joined to credentials (#5582), the interactive database schema (#5589), one shared course list and the three doors to it (#5604).
@@ -34,7 +34,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 - **Also:** more exhibit names pass on evidence (#5583), a daily limit on the rows the public forms add (#5584), the note on why M-IDs exist (#5581), `main` mended (#5593), the first saving checkpoint (#5596).
 
 ## Next, in order
-1. **The slide in new words** ([`commons`](reference/lanes/commons.md)): `review` in `commons_deck.js` says nothing that reads as a second approval of a C-ID. The 132 are local courses at 110 colleges that share one C-ID.
+1. **The slide in new words** (`claude/review-slide-approved-s880`; [`commons`](reference/lanes/commons.md)): the decision splits in two, *Already approved* (an approved C-ID or a common course number, no new review) and *No C-ID yet* (an evaluator decides). The 132 are local courses at 110 colleges that share one C-ID.
 2. **The 40 moves:** a read for anything saved since (0 expected), the one-line `.apply`, then 51,189 rows; close `hunt-courses-rulings-confirmed-since-s880` and refresh the fold list ([`common-subjects-reference`](reference/lanes/common-subjects-reference.md)).
 3. **#5610's mend:** *Undo this replace* takes back one title at a time. Then the old Exhibits list leaves the tab.
 4. **The four loads left,** one at a time from `claude/outline-loads-2-s880`: College of the Canyons, Ventura, Moorpark, Oxnard; then a live count on each of the five receipts and their one pull request ([`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md)).
@@ -59,6 +59,6 @@ The deck's two figures to square · 47 training modules known only by a number �
 - Open our own files, then one page, before a trial: that answered San Diego Continuing Education in a minute ([lessons](program_requirements_harvest_lessons.md)).
 - A live write needs a named ruling, Sam's typed yes and a receipt. A host that is listed or refuses is never routed around. Credit from another college is named on the public slides alone; its papers stay in the vault.
 
-**Held by Sky 880:** subscriptions on #5605 and #5610; a check-in about 20:13Z; no artifact watch. The COBIx watcher has ended.
+**Held by Sky 880:** a subscription on #5610; a check-in about 20:13Z; no artifact watch. The COBIx watcher has ended.
 
 *Greetings, you are Sky 881, see Sky 880's handoff — [`docs/session_881_handoff.md`](https://github.com/CPL-Initiative/cpl-project-tracker/blob/main/docs/session_881_handoff.md) — let's keep rolling with our queue.*

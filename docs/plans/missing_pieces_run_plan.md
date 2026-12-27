@@ -120,7 +120,7 @@ reader on another model upheld 130 of the 134 it read. Seven of the 20 are weake
 token, a course costs about 220,000, three quarters of them text read again from the cache
 (`kb/synth_descriptions/cost.json`). Sam saw all 20 beside the official text and ruled (8:51 AM PT, December 27): *"on the
 course descriptions, any time there is a CID or CCN, we just go with the official text. We only need to draft
-descriptions for MIDs and standalones."* #5605 puts the official text on all 539 of those courses. **Left to do:** the
+descriptions for MIDs and standalones."* #5605 put the official text on all 539 of those courses. **Left to do:** the
 writer skips a course that has one, then a cheaper way, because the 2,511 common courses with five or more college texts
 pass the standing cost limit, which is Sam's to lift. Two rulings govern a draft: it says what most colleges teach,
 always labeled as written (`sam-reverses-chosen-not-written-description-ruling-2026-09-10`), and outcomes complete it
