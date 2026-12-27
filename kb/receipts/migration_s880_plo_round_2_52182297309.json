@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-27_s880_plo_round_2.sql",
+ "name": "s880_plo_round_2",
+ "version": "20261227223844",
+ "sha256": "16f99b94404bbfe52bd411fd94de1b14e793024de8c5691fa0f1033d34ca5436",
+ "run": "52182297309",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.program_requirement_records": 100
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.program_requirement_records": "public.program_requirement_records_backup_m20261227223844"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"returned\":{\"San Diego College of Continuing Education\":100}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
