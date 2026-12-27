@@ -56,7 +56,8 @@ body{margin:0; background:var(--paper); color:var(--text-body);
 .bar{max-width:880px; margin:0 auto; padding:14px clamp(16px,4vw,28px) 0; display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center}
 .bar a, .bar button{font:inherit; font-size:.92rem; color:var(--cobalt); background:none; border:0; padding:0;
   min-height:24px; text-decoration:none; text-underline-offset:2px; cursor:pointer}
-:is(.bar a,.bar button,.memo a):is(:hover,:focus-visible){text-decoration:underline 2px}
+a{text-decoration:none; text-underline-offset:2px}
+:is(a,.bar button):is(:hover,:focus-visible){text-decoration:underline 2px}
 .bar .ver{color:var(--text-muted); font-size:.8rem}
 main{max-width:880px; margin:0 auto; padding:12px clamp(16px,4vw,28px) 40px}
 .memo{background:var(--surface-opaque); border:1px solid var(--border); border-radius:8px;
@@ -84,7 +85,7 @@ main{max-width:880px; margin:0 auto; padding:12px clamp(16px,4vw,28px) 40px}
 .memo ul, .memo ol{margin:8px 0; padding-left:22px}
 .memo li{margin:5px 0}
 .memo blockquote{margin:8px 0 8px 14px; padding-left:10px; border-left:2px solid var(--border-strong)}
-.memo a{color:var(--cobalt); text-decoration:none; font-weight:600; overflow-wrap:anywhere}
+.memo a{color:var(--cobalt); font-weight:600; overflow-wrap:anywhere}
 .memo .tbl{overflow-x:auto}
 .memo table{border-collapse:collapse; width:100%; font-size:.85rem; margin:8px 0; font-variant-numeric:tabular-nums}
 .memo th{background:var(--seal-blue); color:var(--on-accent); padding:4px 6px; text-align:right}
