@@ -1,7 +1,7 @@
 ---
 title: A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
 created: 2026-09-17
-updated: 2026-12-07
+updated: 2026-12-27
 tags: [methodology, testing, funding, daily-pipeline]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -19,6 +19,7 @@ artifacts:
   - tests/commons_front.test.js
   - tests/commons_phase1_widget.test.js
   - tests/commons_page_clarity.test.js
+  - tests/priority_row_acts.test.js
 ---
 
 # A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
@@ -183,3 +184,13 @@ expected each to hold something. #4326 (`fixes-main`) gives each its own fixture
 worklist goes red the day a load finishes the work the list tracks; the better the load, the surer the break.** Pin a
 fixture, and let the live list be read only by a test that accepts an empty list
 (`p-test-reads-live-committed-set-goes-red-s779`).
+
+## An eighth instance: a pattern wider than the line it planted (2026-12-27, S880)
+
+`tests/priority_row_acts.test.js` plants one ruling about Copper Mountain College, then looks for it by the college's
+name, in rows drawn from the live rulings files. #5625 filed 232 of Sam's Courses rulings in one of them
+(`kb/reference/foldlook_rulings.json`), and one is on that college's CS 86. A second line then matched the pattern, and
+the check failed on a correct filing. It now looks for the words of the line it plants, *Copper Mountain College for an
+export*. Two fold tests failed in the same pull request because they assumed no ruling was on file, and they now start
+from a kept copy of the file as it stood. **A test that plants a row beside live rows looks for that row's own words,
+never for a name another row may carry** (`p-test-on-live-rulings-matches-its-own-planted-line-s880`).

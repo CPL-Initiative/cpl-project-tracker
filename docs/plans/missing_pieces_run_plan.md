@@ -18,9 +18,10 @@ pieces of our college collections next. Maybe there are untried options to get t
 data needed as well as new procedures to write all the synthetic disrupters still needed."* (By voice: *synthetic
 disrupters* are the synthesized descriptions.)
 
-**State (S880, December 27, 12:21 PM PT): eleven colleges are loaded, 8,305 outlines,** College of the Canyons among them
-(out of Step 2). San Diego Continuing Education's outlines print no course outcomes. Step 3 has found where 22 colleges print their program outcomes. Step 4's test of 20
-courses is run, and Sam ruled on it. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
+**State (S880, December 27, 3:40 PM PT): eleven colleges are loaded, 8,305 outlines,** College of the Canyons among them
+(out of Step 2). San Diego Continuing Education's outlines print no course outcomes. Step 3 has put program outcomes on
+788 more records at four colleges, and thirteen more colleges are in work. Step 4's first test of 20 courses is run, Sam
+ruled on it, and a cheaper way is in test. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
 outlines and [`commons`](../reference/lanes/commons.md) for the descriptions.
 
 The figures were read live on 2026-12-27 between 01:23Z and 01:30Z, for COCI's active programs and their courses. Count
@@ -88,7 +89,8 @@ stay in the outline queue (`python3 scripts/next_slo_colleges.py --all`); 36 col
 3. For the 3,133 records with no outcomes, open two program pages at each college. Either the catalog prints none, or
    the reader misses the heading. A reader fix frees a whole college. **Found December 27** at 22 of the 25 colleges
    that lack the most, for 2,606 of 2,826 records: 15 print them on the record's own page, 7 on another page of theirs
-   (`kb/program_outcomes_leads.json` on `claude/program-outcomes-s880`). Nothing is loaded yet.
+   (`kb/program_outcomes_leads.json`). **Live the same day** (#5621, #5626, #5627): 788 records, 2,451 outcomes, at
+   De Anza, Rio Hondo, Santiago Canyon and San Diego Continuing Education, all but 85 of the 873 they lacked.
 4. Two records are ready once a listed host is settled: Monterey Peninsula's two chemistry programs (the lane's
    *Monterey Peninsula's catalog, corrected*).
 
@@ -132,15 +134,16 @@ where no description is reliable (`sam-cor-description-from-slos-2026-11-13`).
 ## The order, and what is next
 
 **Done on December 27 (S880):** the Ventura district read whole; Mendocino, Barstow, Woodland, Palo Verde, Imperial
-Valley, Madera, Yuba, College of the Canyons, Ventura, Moorpark and Oxnard live; San Diego Continuing Education answered; program outcomes
-found at 22 colleges; the test of 20 descriptions, with Sam's ruling on it.
+Valley, Madera, Yuba, College of the Canyons, Ventura, Moorpark and Oxnard live, with their receipts (#5616); San Diego
+Continuing Education answered; program outcomes found at 22 colleges and live at four; the test of 20 descriptions, with
+Sam's ruling on it.
 
 **Next, in order:**
 
-1. #5616, the receipts of the last five loads with their live counts.
-2. Program outcomes (Step 3, item 3): the first three colleges up to the load, a second reader, then the load; San Diego
-   Continuing Education's by department.
-3. Count again.
-4. The missing catalog records by reason (Step 3).
-5. The writer of descriptions skips the 539, then a cheaper way, with its cost to Sam.
-6. One card for Sam on the state copies, with the North Orange question.
+1. Program outcomes (Step 3, item 3) at thirteen more colleges, 1,148 records, in work on
+   `claude/program-outcomes-2-s880`; then the five that print a set for a whole department, 585.
+2. Count again.
+3. The missing catalog records by reason (Step 3).
+4. The cheaper writer of descriptions, for M-IDs and standalone courses only, in test on
+   `claude/lean-descriptions-s880`; then its results and its cost to Sam.
+5. One card for Sam on the state copies, with the North Orange question.
