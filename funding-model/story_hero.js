@@ -27,6 +27,13 @@
         "--fh-chip:rgba(18,35,61,.94);--fh-name:#E8F0FB;--fh-cap:#D5E3F7;--fh-head:#D5E3F7;--fh-mark:#F2B527;--fh-sigglow:rgba(11,22,40,.95);--fh-plate:#FFFFFF;--fh-plpad:3px 6px}",
       ".masthead.fh-hero{position:relative;z-index:1;background:radial-gradient(circle at 54% 55%,var(--fh-glow),var(--fh-glow0) 32%)," +
         "linear-gradient(90deg,var(--fh-wash) 0%,var(--fh-wash) 51%,var(--fh-page) 72%,var(--fh-end) 100%)}",
+      // The public header standard (Sam, 2026-12-27: "the same blue header with the downlight and seal ... I don't want anything else
+      // changed on the page"): the ground is library/public_band.css, and only the words' colors follow it. On paper the light ground stays.
+      "@media screen{:root .masthead.fh-hero.cpl-band{--fh-wash:var(--band);--fh-chip:color-mix(in srgb,var(--band) 90%,transparent);--fh-name:var(--on-band);--fh-cap:var(--on-band);--fh-head:var(--on-band);" +
+        "--fh-mark:var(--band-gold);--fh-sigglow:var(--band);--fh-plate:#FFFFFF;--fh-plpad:3px 6px}" +
+        ".cpl-band.fh-hero h1,.cpl-band.fh-hero .ver{color:var(--on-band)}}",
+      "@media screen and (max-width:760px){.cpl-band.fh-hero .fh-photo{background:none}.cpl-band.fh-hero .fh-slide::after{content:none}" +
+        ".cpl-band.fh-hero .fh-slide{-webkit-mask:linear-gradient(to right,#000 62%,transparent);mask:linear-gradient(to right,#000 62%,transparent)}}",
       ".fh-hero .head{display:grid;grid-template-columns:58% 42%;grid-template-areas:'text photo' 'sig photo';grid-template-rows:auto 1fr;" +
         "min-height:clamp(380px,30vw,520px);padding-block:0;max-width:none;padding-inline:0}",
       // S844 (Sam, 2026-12-19, the hero mock https://claude.ai/artifact/FM8PXBoPgefCU2GjaatQjM, "let's roll with that"):
