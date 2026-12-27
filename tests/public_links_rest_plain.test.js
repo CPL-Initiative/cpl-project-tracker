@@ -13,8 +13,7 @@
 //   (4) a Library page that is neither read here nor dressed by library/piece_header.js.
 // It reads rules, not pixels: `npm run a11y` measures the color of each word against its ground.
 //
-// Not read: funding-model/ (Sam, the same day: "I don't want anything else changed on the page") and CPL Pathways, each with its
-// own pass, and COBI, whose views convert one at a time.
+// Not read: funding-model/ and CPL Pathways, each of which has its own pass, and COBI, whose views convert one at a time.
 //
 // Run from repo root: `npm test` (or `node tests/public_links_rest_plain.test.js`).
 const fs = require("fs");
