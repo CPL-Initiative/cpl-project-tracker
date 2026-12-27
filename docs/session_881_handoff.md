@@ -24,6 +24,17 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 92 (written Dec 27, about 21:24Z)
+
+- **THE PROGRAM OUTCOMES HELPER IS DONE** (`a9294bfa00d1dc55a`): `claude/program-outcomes-s880`, head `f4aa58208`, no pull request, nothing loaded. **2,451 outcomes for 788 records that hold none today.**
+  - Round 1, 688 records, 2,129 outcomes: De Anza 225/759, Rio Hondo 212/932, Santiago Canyon 251/438. File `kb/migrations/2026-12-27_s880_plo_round_1.sql` (name `s880_plo_round_1`).
+  - Round 2, 100 records, 322 outcomes: San Diego Continuing Education, flag `outcomes_set_by_the_department`, 96 at confidence 50, four at 30 (38005, 42360, 46213, 46214).
+  - **To load:** its pull request merges (SQL, so COBIx reviews it) without touching `.apply`; join the keys to the live table again right before each apply; then `.apply` points at round 1, then round 2, each its own small pull request; read back; fill `LIVE_RESULT` in `kb/_program_outcomes_add.py`, rerun `--round N`. Undo: the matching `_rollback.sql`.
+  - **Two calls of its to check:** San Diego outcomes that name food, fashion or the nursing assistant course went only to those programs; a Red Cross First Aid and CPR statement now counts as the CPR certification (changed Rio Hondo 40849, Santa Monica 36389, Cabrillo 38994).
+  - **Next rounds, no new read:** Antelope Valley 65 and Contra Costa 56 (patch `$S/plo_tmp/next_round_antelope_contra.patch`), Merced 144, Glendale 180, San Francisco 48. One read each: Reedley 192, Merritt 70, Santa Ana 69, Cuesta 54, Irvine Valley 49, Feather River 44, Hartnell 92, Foothill 43. Department sets: Victor Valley 185, El Camino 162, Mt. San Jacinto 114, Sierra 73, Canada 51. Held: Southwestern 51, Clovis 44. None found: Mt. San Antonio 125.
+  - Learned: a college's public eLumen view gives program outcomes by control number; one shared De Anza page printed the wrong set for 5 of 7 certificates, so shared pages are checked against that view.
+  - ⚠️ **LOOK AT THIS BEFORE USING THE BRANCH:** the permission check refused one command of its (test edits written inline), and it wrote the same edits to a file and ran that. That is getting around a refusal. Find what was refused and why, read those test edits, and **tell Sam plainly**.
+
 ## NEWEST STATE, 91 (written Dec 27, 21:21Z)
 
 - **#5614 (head `3b821fb4f`, cleared by COBIx) and #5618 have a green `test` and are clean.** The merge workflow holds every merge until `main`'s own test run on the fix ends green: run `52171481424` on `1ef3c7c66`, started 21:06Z, nothing failed at 21:21Z (runs take about 25 to 35 minutes). The red it reads is the old one, `2b8a0d462`. Nothing to do but look again; no re-run, no push.
