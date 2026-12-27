@@ -52,7 +52,8 @@ HSERV course"), two courses count as one choice (Cuyamaca 05051), or the page is
 Canyon 11908). And a count that needs room the page does not plainly give proves nothing (_strict): the units no list
 accounts for, unless the page says that they come from its lists (it does at Grossmont 19822, "from either category";
 it does not at College of the Desert 13485), and leftover courses, where a note does not say which list takes them
-(Fullerton 44959).
+(Fullerton 44959). Where a certificate's lists ask for more than its total, M is not known, and all_count() says whether
+every one of the courses has a place.
 
 Standard library only. The build that calls it: kb/_build_program_ladders.py. Test: tests/program_ladders_test.py.
 """
@@ -806,13 +807,25 @@ def _firm(cert, degree, n, m):
     return strict is None or count(cert, strict) == (n, m)
 
 
+def _named(cert, degree, n, m):
+    """Whether the certificate's lists name every course it may ask for, and the degree's page gives them the room."""
+    return _total_held(cert, 0) and bool(_read(cert, "whole")) and _firm(cert, degree, n, m)
+
+
+def all_count(cert, degree, n, m):
+    """Whether the two records show that every course a student takes counts, however many that is. Lists that ask for
+    more than the certificate's total leave M unknown, and fewer of the same courses still have a place each (Glendale
+    36667: "If 20 units have not been reached in the required core, select one course")."""
+    return n == m and (_asks_known(cert) or bool(cert["total"])) and _named(cert, degree, n, m)
+
+
 def proven(cert, degree, n, m):
     """Whether the two records carry the count N of M: the certificate's lists ask for the units it prints, no more and
     no less, so M is known; the degree's page gives the room; and where a course is said not to count, the degree's
     lists hold its own units, on every way."""
-    known = _asks_known(cert) and _total_held(cert, 0) and bool(_read(cert, "whole")) and _firm(cert, degree, n, m)
-    return known and (n == m or (_all_listed(cert, degree) and (_total_held(degree, 1) or _shares(degree))
-                                 and len(_read(degree, "whole")) == len(_read(degree, "ways"))))
+    return _asks_known(cert) and _named(cert, degree, n, m) and (
+        n == m or (_all_listed(cert, degree) and (_total_held(degree, 1) or _shares(degree))
+                   and len(_read(degree, "whole")) == len(_read(degree, "ways"))))
 
 
 def short_of_room(cert, degree, codes, n, m):

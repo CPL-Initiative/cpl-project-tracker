@@ -379,12 +379,11 @@ class Counts:
     def short(self, ctl, degree):
         """What a link adds where "carries in" would claim too much. counts and asks: the degree's lists have no place
         for a course they name, or no more than half the courses count. listed: the records do not show how many do."""
-        n, m = self.of(ctl, degree)
-        proven = C.proven(self.plan(ctl), self.plan(degree), n, m)
-        if n < m and (C.short_of_room(self.plan(ctl), self.plan(degree), self.keys[degree], n, m)
-                      or (2 * n <= m and proven)):
+        (n, m), pair = self.of(ctl, degree), (self.plan(ctl), self.plan(degree))
+        proven = C.proven(*pair, n, m)
+        if n < m and (C.short_of_room(*pair, self.keys[degree], n, m) or (2 * n <= m and proven)):
             return {"counts": n, "asks": m}
-        return {} if proven else {"listed": True}
+        return {} if proven or C.all_count(*pair, n, m) else {"listed": True}
 
     def said(self, ctl, degree):
         """N of M as a pathway's stop carries it; {} where the records do not prove one."""

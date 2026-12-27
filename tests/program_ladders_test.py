@@ -325,6 +325,13 @@ LINKS = B.Counts({"1": law("certificate", CERT), "2": law("associate", SIX), "3"
                   "4": law("associate", SIX, "The list ends with 'or any AJ course'.")})
 check("a link prints N of M, or says nothing where every course counts, or says listed where the records do not show how many do",
       [LINKS.short("1", d) for d in "234"] == [{"counts": 2, "asks": 4}, {}, {"listed": True}])
+# 15 units of lists over a printed total of 12: M is 4 or 5.
+both = plan([lst("Core", "all", FOUR), lst("Electives", "choose_units", OTHERS, 3)])
+check("where a certificate's lists ask for more than its total and every course has a place, all count and no N of M is proven",
+      N.count(over, both) == (5, 5) and N.all_count(over, both, 5, 5) and not N.proven(over, both, 5, 5)
+      and not N.all_count(over, plan(CERT), 4, 5) and not N.all_count(torn, whole, 4, 4))
+check("nor do all count where a certificate prints no total and one of its choices no number",
+      not N.all_count(plan([CORE, FREE]), plan([CORE, lst("Law", "choose_units", FOUR, 6)]), 3, 3))
 hours = plan([lst("Core", "all", ["AJN 1", "AJN 2", "AJN 3"])], versions={"AJN1": {"AJ101"}, "AJN2": {"AJ102"}})
 check("a noncredit course counts as its credit version", N.count(hours, cert) == (2, 3))
 
@@ -426,13 +433,14 @@ COUNTS = {s: B.Counts(c["programs"], None, STATE.get(s)) for s, c in records.ite
 
 
 def carries_in(kind):
-    """The certificate's links that say its courses carry in: (N, M, whether the two records prove them)."""
+    """The certificate's links that say its courses carry in: (N, M, whether the two records show it)."""
     for s, d in real.items():
         for a, v in d["programs"].items():
             for e in v["leads_to"]:
                 if e["kind"] == kind and "asks" not in e and "listed" not in e:
                     b, c = e["control_number"], COUNTS[s]
-                    yield c.of(a, b) + (N.proven(c.plan(a), c.plan(b), *c.of(a, b)),)
+                    x = c.plan(a), c.plan(b), *c.of(a, b)
+                    yield c.of(a, b) + (N.proven(*x) or N.all_count(*x),)
 
 
 # Rio Hondo's certificate asks for AJ 101, 102, 104 and 105. Corrections takes "6 units selected from" its list;
@@ -486,6 +494,12 @@ QUIET = [pair(*x) or {} for x in (("cerritos", "43127", "31114"), ("cuyamaca", "
                                   ("college_of_the_desert", "18690", "13485"), ("foothill", "44253", "32281"))]
 check("live: where a page says more than its lists do, or less, the link says listed and gives no number",
       [(e.get("listed"), "asks" in e) for e in QUIET] == [(True, False)] * 6)
+# Glendale's Italian certificate and degree print one core of 20 units over a total of 18 to 20, and a course more "if 20
+# units have not been reached".
+ITALIAN = pair("glendale_community", "36667", "36712") or {}
+check("live: Glendale 36667 says every course carries in, and its stop gives no number",
+      (ITALIAN.get("kind"), "listed" in ITALIAN, "asks" in ITALIAN) == ("contains", False, False)
+      and ["asks" in w["36667"] for w in pathways("glendale_community", "36667")] == [False])
 every, most = list(carries_in("contains")), list(carries_in("mostly"))
 check("live: a card says every course carries in only where the records show that every one counts", every and all(p and n == m for n, m, p in every))
 check("live: and most courses only where they show that more than half do", most and all(p and 2 * n > m for n, m, p in most))
