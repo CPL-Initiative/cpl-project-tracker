@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 34 (17:16Z, compacted 17 times; re-read: rules, 8 memories, shared memory, my notes, rulings to Dec 27, COBIx's comments; lanes not yet)
+- **#5600: COBIx says No blockers on `a4017330a`** (17:11Z). It merges by the workflow once `test` is green on that head; push nothing to it. Live read 17:11Z: 47,966 rows, 0 saved since 13:38Z, 0 of the cohorts.
+- **The 40 moves are filed** on local branch `claude/courses-40-moves-s880` (small worktree `moves40`, commit `f99adf906`, not pushed: it stands on #5600's commits). Files: `kb/_file_courses_moves_dec27.py`, `kb/migrations/2026-12-27_s880_courses_moves{.sql,_rollback.sql,_receipt.json}`, 8 checks in `tests/courses_dec27_filer_test.py` (24 of 24), the rulings row, the tracked row's answer. Live check: 39 of 39 rows match, 0 already there, BUSI M1434 as read. **When #5600 is merged:** `git rebase --onto origin/main a4017330a`, push, draft pull request, label `cobix-review`, Ready line once `test` is green. Its apply comes third.
+- **After #5600 merges:** count new saves since 13:38:16Z again (0 expected), mark #5598 ready with its Ready line on `ddec8c1ad` (its `test` is green there), then the live SELECT by cohort on the receipt, then the second one-line pull request (499), then the third (40), then close the tracked row and run `kb/fold_rulings.py` and the pattern-fold refresh.
+- `cpl_memory`: his ruling on the 40 is filed, and the counts on the "write the courses rulings" row corrected.
+
 ## NEWEST STATE, 33 (about 17:16Z)
 - **The blocker's fix is pushed on #5600** (`aa353387af246becbb31c30360cdab84fd21f73b`): the 39 wait on `hunt-courses-rulings-confirmed-since-s880` in `kb/reference/area_hunt_seeds.json` (recheck December 29), both SQL headers and receipts name it, and a test guards it (18 of 18). **Check first:** `tests/hunt_rows_no_rewrite_test.py` read `frees` as an object; mended in `a4017330a`; 1 of its 61 checks still fails (look at which), and `hunt_owner_recheck_test.py` needs files the small worktree lacks, so read both in CI; then the Ready line on the final head once `test` is green.
 
