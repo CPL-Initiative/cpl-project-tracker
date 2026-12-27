@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 81 (written Dec 27, about 20:49Z)
+
+- **#5610, find and replace for exhibit titles, MERGED** (20:38Z). Follow-ups it opens: the old Exhibits list and its side panel leave the tab; one save call that checks and writes from one read (the Undo race); one read of every title before the loop; look at it live once Pages has built.
+- **#5616, the receipts: COBIx "No blockers" on `18d0885bc`** (no Ready line needed). It merges once `main` is green and its `test` passes.
+- **#5615** (`15e1daa31`) is in tests again; #5614 waits on it. A background wait (task `bedhfygvu`) reports when the 30 related tests and the generated-files check finish; then open the exhibit names pull request (`$S/posts/pr_names3.md`; EAC is *31 of 31*, GEN from the log).
+- Told Sam at about 20:47Z: the second part of the fix, and the six exhibit names that will wait for a person.
+
 ## NEWEST STATE, 80 (written Dec 27, about 20:52Z)
 
 - **DONE: the second test is mended and pushed** (`15e1daa31`, 40/40; text updated). All 30 tests that read the list or the readiness file are running in the background: `$S/mv/readers.log` (want `exit=0` on each and a last line `done`); any that fail for the same reason get the same mend.
