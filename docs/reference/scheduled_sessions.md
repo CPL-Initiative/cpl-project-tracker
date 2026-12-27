@@ -386,7 +386,8 @@ one batched fetch (#3543), so the size check needs nothing more.
 
 9. **Exhibit re-analysis requests** (Sam, 2026-11-01: *"a button that fired an re-analysis routine that you and JEV work
    together on, looking at any changes I make and thinking of how that affects the canonical exhibits"*; Fable advised
-   the scope). The Exhibits tab's List view writes one row a press, with Sam's comments:
+   the scope). The Exhibits tab's old List wrote one row a press, with Sam's comments. The List
+   and its button left on 2026-12-27 (S880), so no new row comes; one sent before then is still worked:
 
    ```sql
    select course_id, reviewer_email as sent_by, reviewed_at as sent_at, value from kb_curation
@@ -401,9 +402,9 @@ one batched fetch (#3543), so the size check needs nothing more.
    **Jev, on a runner, two questions only:** the same credential under two names (the checks'
    `shared_mid_same_issuer` pairs), and an issuer that is really a training site. No gate: 0.85 was measured on the
    CCRR's question (`kb/_jev_adjudicate.py` GATES), so each answer is Jev's probability for Sam's word. Never units, TOP, discipline or "is this a
-   good title". Write the findings to `kb/exhibits_reanalysis/<date>.json` and copy it to `latest.json` beside it (the List view's panel reads that one; `tests/exhibits_reanalysis_panel.test.js` fails a stale copy), answer each comment in it, put anything
+   good title". Write the findings to `kb/exhibits_reanalysis/<date>.json` and copy it to `latest.json` beside it (`tests/exhibit_reanalysis_jev_test.py` fails a stale copy), answer each comment in it, put anything
    that needs Sam on the standing sheet, and write the `exhibit_reanalysis_done` row (INSERT-only, cohort
-   `exhibit-reanalysis-s<N>@bot`, receipt in the PR). The findings panel in the List view is built (S628). **The Jev runner is built (S633):**
+   `exhibit-reanalysis-s<N>@bot`, receipt in the PR). **The Jev runner is built (S633):**
    once the dated findings file is pushed to `main`, dispatch `typesafe-smoke.yml` with `reanalysis=<that path>`
    (`kb/_exhibit_reanalysis_jev.py`, guard `tests/exhibit_reanalysis_jev_test.py`); the run's second job files the
    answers under `jev` in the findings file and `latest.json` and commits both to `main` (S841n, 2026-12-19: a

@@ -1,7 +1,7 @@
 ---
 title: A guard must fail closed when it cannot decide
 created: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-27
 tags: [methodology, guards, testing, exhibits, review]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -12,8 +12,8 @@ related:
   - docs/kb-notes/methodology-a-failed-read-is-not-an-empty-result.md
   - docs/kb-notes/methodology-a-single-decider-guard-is-only-as-wide-as-the-files-it-reads.md
 artifacts:
-  - exhibits.js
-  - tests/exhibits_list_left.test.js
+  - commons_jobs.js
+  - tests/cc_title_editor.test.js
 ---
 
 # A guard must fail closed when it cannot decide
@@ -24,8 +24,8 @@ artifacts:
 
 ## Context
 
-The Exhibits List's combine guard stops a fold that joins Sam's graded and cert-based CPL type groups unless a person
-presses a second time and the override is logged. In S679 (2026-11-18) a second reader found a surface that folded
+The Exhibits List's combine guard stopped a fold that joined Sam's graded and cert-based CPL type groups unless a person
+pressed a second time and the override was logged. In S679 (2026-11-18) a second reader found a surface that folded
 without the check, three rounds running. Each fix closed the surface named and left the next one open.
 
 ## The claim
@@ -50,6 +50,9 @@ empty, late or unparseable. Each of those answers is "hold", unless a person has
 fold behind one choke point. The second reader of #3482 (the shared `combine_guard.js` for the Common Exhibit Reference
 tab's five writers) then found the fail-open paths: the types-not-loaded path and the untyped titles. Lessons:
 `docs/engineering_practices_lessons.md`, *2026-11-18 — S679*.
+
+That List left on 2026-12-27. The title editor in College Collections (`commons_jobs.js`) keeps the rule in one place and
+takes no second press: a join across the two groups is not saved, and neither is one where either title has no type.
 
 ## When this applies (and when it doesn't)
 

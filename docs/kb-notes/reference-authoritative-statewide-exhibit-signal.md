@@ -1,7 +1,7 @@
 ---
 title: The authoritative statewide MAP exhibit is the raw row with Collaborative Type == "CCC"
 created: 2026-06-28
-updated: 2026-11-01
+updated: 2026-12-27
 tags: [reference, cpl, map, statewide-collaborative, exhibits, credit-recommendations, data-provenance]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -84,12 +84,14 @@ exhibit list names 152 credentials, all present in the reference; the flag marks
 among them the Child Development Associate (CDA) Credential, OSHA 10 Card and Paramedic License, hold a statewide exhibit
 that no college has articulated in the course data, so nothing sets the flag.
 
-For "is this credential based on a statewide exhibit", read the exhibit rows: the Exhibits List's Basis column does
-(Sam, 2026-11-01: *"count all canonical exhibit titles that include a statewide as based on a statewide, whether local
-or not"*). Checked the same day: no funding or ESS code reads the flag (the funding builder's `statewide` is a
-statewide total, a different thing). `kb/_sync_credential_catalog.py` already ORs the flag with the published statewide
-list, and `kb/_build_partner_crosswalk.py` sets its own from the exhibits. The export itself
-(`excel_to_dashboard.py`) is the fix that remains: read the CCC exhibit rows, so the flag and the list agree.
+For "is this credential based on a statewide exhibit", read the exhibit rows (Sam, 2026-11-01: *"count all canonical
+exhibit titles that include a statewide as based on a statewide, whether local or not"*). Checked the same day: no
+funding or ESS code reads the flag (the funding builder's `statewide` is a statewide total, a different thing). `kb/_sync_credential_catalog.py` already ORs the flag with the published statewide
+list, and `kb/_build_partner_crosswalk.py` sets its own from the exhibits.
+
+**Fixed at the source (#2667).** The export (`_statewide_basis_titles` in `excel_to_dashboard.py`) reads the exhibit rows
+too, so the flag and the list agree. Checked 2026-12-27: the flag marks 149 titles, and the list names 148 of them. College
+Collections' *Statewide credit recommendation* filter reads the flag.
 
 ## Caveats
 

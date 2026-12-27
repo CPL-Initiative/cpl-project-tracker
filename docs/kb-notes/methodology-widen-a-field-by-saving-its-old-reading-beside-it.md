@@ -1,7 +1,7 @@
 ---
 title: Widen a field by saving its old reading beside it
 created: 2026-10-31
-updated: 2026-10-31
+updated: 2026-12-27
 tags: [methodology, curation, kb-curation, cer, data-model]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -9,7 +9,7 @@ related:
   - "[[CLAUDE]]"
   - "[[cer_v2_redesign_lessons]]"
 artifacts:
-  - exhibits.js
+  - commons_jobs.js
   - kb/_apply_credential_review.py
   - tests/credential_review_sites_test.py
 ---
@@ -58,4 +58,4 @@ so the overlay, which the readers consult, has to stay the truth for the list.
 ## See also
 
 - `docs/kb-notes/methodology-paginate-postgrest-reads.md`: the live read of the two fields pages the same way.
-- `docs/reference/lanes/cer-procedures.md`: the credential panel.
+- `docs/reference/lanes/cer-procedures.md`: the credential panel's lane. College Collections' title editor saves the two fields now.
