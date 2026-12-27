@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 87 (written Dec 27, about 21:14Z)
+
+- **The links pull request is OPEN** (title *Public pages: a clickable word is blue, with no underline at rest*, head `claude/public-links-s880`, rebased on today's `main`, 748 checks pass, low risk, ready; its number is the newest open one). Sam was sent the before-and-after picture. When it is live, look at two pages, then tell Sam. The popup's two words change on the funding page too, because the popup opens from the header Sam asked for; **ask Sam, once: should the funding page's own links lose their underline too?**
+- Worktree `$S/links` can go once it merges.
+- **Left with it:** the vault's header copy (`04-projects/cpl-initiative/public-header/header.html`, lines 24, 25, 35) and three lines in `wiki/concepts/shared-memory.md`: one small vault pull request.
+- **Then give the same helper Sierra's page** (`a74865bd88e02bcd2`): the blue header behind her greeting on the arriving view, shown to Sam before it goes live.
+
 ## NEWEST STATE, 86 (written Dec 27, about 21:12Z; compacted 26 times, its line is on #3358)
 
 - **#5615 merged 21:06:07Z** (`1ef3c7c66`): `main` is mended. **#5616** pushed (`a1446b735`, neutral Library receipt), text updated, ready; when `test` is green post *Ready for COBIx review on <head>*. **#5617** (checkpoint) pushed with its line corrected, ready. **#5618** opened: the exhibit name check (`40c6bbfd3`, low risk, ready). **#5614** waits for the workflow to freshen it.
