@@ -67,6 +67,7 @@
  "ccr_subject_standing_note.test.js": 0.9,
  "ccrr_retired_redirect.test.js": 2.1,
  "cdc_plain_words.test.js": 1.3,
+ "check_counts_in_logs.test.js": 0.4,
  "check_ledger.test.js": 0.2,
  "cid_claim_holds.test.js": 0.1,
  "cid_pattern_folds.test.js": 2.3,

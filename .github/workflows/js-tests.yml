@@ -3839,6 +3839,8 @@ jobs:
             exit 1
           fi
           echo "$(grep -c . "$RUNNER_TEMP/js.txt" || true) jsdom file(s) passed"
+          # tests/run.js holds each test to its recorded count; these ran without it, so the same rule reads their logs.
+          node scripts/check_counts_in_logs.js "$RUNNER_TEMP" "$RUNNER_TEMP/js.txt"
       - name: The data checks (generated files current)
         if: ${{ !cancelled() }}
         # A fresh checkout holds nothing to stage, so the check reads the PR's tree as committed. The runner holds
