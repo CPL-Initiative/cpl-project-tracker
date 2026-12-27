@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 36 (17:24Z)
+- **#5600: two COBIx reviews crossed.** 17:11Z *No blockers* on the current head `a4017330a`; 17:12Z *Blockers* on the older `aa353387af`, for the shape that `a4017330a` already mends. Asked at 17:17Z (comment 8126000845) to restate on the current head, since the merge reads the newest comment. Push nothing.
+- Its third point (check 12 could not fail for a closed row) is mended on `claude/courses-40-moves-s880` (`3cbfab117`, 19 of 19, tried on an open and a closed row).
+- **#5602 merged** (17:16Z).
+
 ## NEWEST STATE, 35 (17:21Z)
 - **The Ventura district is read whole: 2,363 outlines** (Ventura 870, Moorpark 853, Oxnard 640), 2,349 with outcomes, 2,345 with objectives. Draft pull request **#5603** (branch `claude/slo-vcccd-s880`, worktree `vcccd`, head `316a393e0`, label `cobix-review`, subscribed): once `test` is green mark it ready with the Ready line on its head. After its merge, three loads one at a time (`host=vcccd_ventura`/`vcccd_moorpark`/`vcccd_oxnard`, `slugs=ventura`/`moorpark`/`oxnard`; 1,734, 1,697 and 1,263 rows rehearsed), then live counts on the receipts.
 - **#5602** marked ready (17:18Z, `test` green, low risk). **#5600** still in tests.
