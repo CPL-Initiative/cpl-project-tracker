@@ -29,6 +29,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 108 (Dec 27, 21:57Z by the clock)
+
+- **#5625, the Courses fold, is open as a draft** (branch `claude/courses-rulings-fold-s880`, head `ccfdf99b1`, worktree `fold`): all four tests mended and passing. `check_generated.sh` runs in the background to `$S/foldwork/gen2.log` (ends *exit N*); on exit 0 and green CI mark it ready (low risk, no COBIx review). Then close task 7: receipt read, hunt row closed if still open.
+- **#5624, the funding page's links:** draft, head `82bbcb15e`, no failure so far (13 of 15 checks done). When its CI is green and `$S/fltests/result.txt` ends *done* with no FAIL: mark ready, then *Ready for COBIx review on <full sha>*.
+- **#5621:** cleared by COBIx on `b9c8b4f09`; 16 of 19 checks done, none failed. After it merges: the two applies (NEWEST STATE 103).
+
 ## NEWEST STATE, 107 (Dec 27, about 22:05Z)
 
 - **Sam was answered** on the funding page (picture sent) and asked once whether his "yes" also covered Sierra's blue header. #5623 stays a draft until a plain yes.
