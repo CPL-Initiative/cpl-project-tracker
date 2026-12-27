@@ -179,6 +179,11 @@ check("courses of several sizes fill a range as far as they fit it", count([mixe
 cert = N.plan({"blocks": CERT}, B.code_key)
 check("a count is short of room only where a listed course has no place", N.short_of_room(cert, set(FOUR), 2, 4)
       and not N.short_of_room(cert, set(FOUR[:2]), 2, 4) and not N.short_of_room(cert, set(FOUR), 4, 4))
+whole, torn = [N.plan({"blocks": CERT, "program": {"total_units": {"min": t, "max": t}}}, B.code_key) for t in (12, 18)]
+check("a certificate that prints 18 units and lists 12 proves no count",
+      N.proven(whole, whole, 2, 4) and not N.proven(torn, whole, 2, 4) and not N.proven(torn, whole, 4, 4))
+check("a degree that prints 18 units and lists 12 proves no course left out, and still proves that every course counts",
+      not N.proven(whole, torn, 2, 4) and N.proven(whole, torn, 4, 4))
 hours = N.plan({"blocks": [lst("Core", "all", ["AJN 1", "AJN 2", "AJN 3"])]}, B.code_key,
                versions={"AJN 1": {"AJ 101"}, "AJN 2": {"AJ 102"}})
 check("a noncredit course counts as its credit version", N.count(hours, N.plan({"blocks": CERT}, B.code_key)) == (2, 3))
@@ -187,9 +192,11 @@ check("a noncredit course counts as its credit version", N.count(hours, N.plan({
 check("the leading word agrees past an ending, and in either title",
       B.leads_agree("Histotechnician Training", "Histotechnology") and B.leads_agree("Practical Nursing", "Nursing")
       and B.leads_agree("Occupational Therapy Assistant", "Occupational Studies"))
-check("technology, technician, management and the like never join two titles",
-      not B.leads_agree("Automotive Technology", "Dental Technology") and not B.leads_agree("Water Management", "Hotel Management")
-      and not B.leads_agree("Technician", "Technician") and not B.leads_agree("Sports Medicine", "Respiratory Care"))
+check("technology, technician, management and the like never join two titles, even where one leads with it",
+      not any(B.leads_agree(a, b) for a, b in (
+          ("Technology Fundamentals", "Dental Technology"), ("Technician Training", "Dental Technician"),
+          ("Management and Supervision", "Hotel Management"), ("Management", "Management"))))
+check("two titles with no word in common never agree", not B.leads_agree("Sports Medicine", "Respiratory Care"))
 check("a word of both titles that leads neither never joins them", not B.leads_agree("Theatre - Performance", "Building Performance"))
 check("CIP 99.9999 states no field", B.cip4("99.9999 Unknown") is None and B.cip4("43.0301 Homeland Security.") == "43.03" and B.cip4("") is None)
 
@@ -233,7 +240,7 @@ def into(control):
 
 check("the degrees one college gives one title are one pathway, named for the first of them",
       {k: w["title"] for k, w in W.items()} == {"10": "Culinary Arts", "41": "Retail"}
-      and [e["control_number"] for e in W["10"]["stops"] if e["level"] == "associate"] == ["10", "11"])
+      and [e["control_number"] for e in W.get("10", {}).get("stops", []) if e["level"] == "associate"] == ["10", "11"])
 check("80% of a certificate's courses and a title word join it to the closest degree, with its N of M and the other "
       "degree it fits", into("20") == ("11", 4, 5, ["10"]))
 check("80% and a CIP that agrees join it", into("22") == ("11", 4, 5, ["10"]))
@@ -241,11 +248,11 @@ check("80% and a CIP of 99.9999 on both sides never do: Unknown agrees with noth
 check("every course, a third of the degree's list, joins it by the courses alone", into("23") == ("11", 3, 3, []))
 check("a noncredit program joins by its courses' credit versions", into("30") == ("11", 2, 2, []))
 check("or by the same title, with no count where no credit version is on file", into("31") == ("10", None, None, []))
-check("the stops run from before college to the bachelor's", [e["level"] for e in W["10"]["stops"]]
+check("the stops run from before college to the bachelor's", [e["level"] for e in W.get("10", {}).get("stops", [])]
       == ["noncredit"] * 2 + ["certificate"] * 3 + ["associate"] * 2 + ["bachelor"])
 check("a bachelor's joins by the leading word where its CIP reads 99.9999, and shows no CIP",
-      S["60"]["kind"] == "same_field" and "cip" not in S["60"])
-check("or where the degree states no CIP", [e["control_number"] for e in W["41"]["stops"]] == ["41", "64"])
+      (S.get("60") or {}).get("kind") == "same_field" and "cip" not in S["60"])
+check("or where the degree states no CIP", [e["control_number"] for e in W.get("41", {}).get("stops", [])] == ["41", "64"])
 check("a CIP alone, an Unknown one and a CIP that disagrees never join it", not {"61", "62", "63"} & set(S))
 check("today's page still draws a bachelor's only where both CIP codes agree", not ways["gamma"]["programs"].get("60")
       and not ways["gamma"]["programs"].get("64"))
@@ -268,15 +275,33 @@ def pair(slug, a, b, side="leads_to"):
     return next((e for e in real[slug]["programs"].get(a, {}).get(side, []) if e["control_number"] == b), None)
 
 
+COUNTS = {s: B.Counts(c["programs"]) for s, c in records.items()}
+
+
+def halved(slug, a, b):
+    """Whether the two records prove that no more than half of the certificate's courses count in the degree."""
+    c = COUNTS[slug]
+    n, m = c.of(a, b)
+    return 2 * n <= m and N.proven(c.plan(a), c.plan(b), n, m)
+
+
 # Rio Hondo's certificate asks for AJ 101, 102, 104 and 105. Corrections takes "6 units selected from" its list;
 # Homeland Security "a minimum of 9 units"; the transfer degree has a core and two choices, and its second choice
 # also takes "Any course not used above".
-RIO = {d: pair("rio_hondo", "38641", d) for d in ("03239", "36957", "32591")}
+RIO = {d: pair("rio_hondo", "38641", d) or {"kind": None} for d in ("03239", "36957", "32591")}
 check("live: Rio Hondo 38641 counts 2 of its 4 courses in Corrections and 3 of 4 in Homeland Security",
       [(RIO[d]["kind"], RIO[d].get("counts"), RIO[d].get("asks")) for d in ("03239", "36957")] == [("contains", 2, 4), ("contains", 3, 4)])
 check("live: and all 4 in the Administration of Justice transfer degree, whose last choice takes what the first left over",
       RIO["32591"]["kind"] == "contains" and "asks" not in RIO["32591"])
 check("live: the degree's side says the same", (pair("rio_hondo", "03239", "38641", "comes_from") or {}).get("counts") == 2)
+# De Anza's Hindi certificate names 16 courses and asks for 4: three in Hindi and one from a list the Mandarin degree
+# shares, which holds the 13 they have in common.
+HINDI = pair("de_anza", "45187", "45128") or {}
+check("live: De Anza 45187 counts 1 of its 4 courses in the Mandarin degree, though it holds 13 of the 16 it names",
+      [HINDI.get(k) for k in ("kind", "shared", "of", "counts", "asks")] == ["mostly", 13, 16, 1, 4])
+check("live: no card says most where half or fewer count and the records prove it", not [
+    (s, a, e["control_number"]) for s, d in real.items() for a, v in d["programs"].items() for e in v["leads_to"]
+    if e["kind"] == "mostly" and "asks" not in e and halved(s, a, e["control_number"])])
 
 
 def pathways(slug, control):
@@ -307,14 +332,22 @@ HOLD = [("Cerritos ironworkers", "cerritos", "42158", ("36002", "36003", None)),
 for name, slug, degree, stops in HOLD:
     check("live: the pathway holds: " + name, [set(w) >= set(stops) for w in pathways(slug, degree)] == [True])
 check("live: Moreno Valley's B.S. joins by its title, with no CIP to show, and today's page draws no link for it",
-      "cip" not in pathways("moreno_valley", "41743")[0]["46215"] and "46215" not in real["moreno_valley"]["programs"])
+      any("46215" in w and "cip" not in w["46215"] for w in pathways("moreno_valley", "41743"))
+      and "46215" not in real["moreno_valley"]["programs"])
 check("live: only a hand entry says a bachelor's takes the credit in",
       [(d["slug"], e["pathway"]) for d in real.values() for w in d["pathways"] for e in w["stops"] if e.get("carries")]
       == [("cerritos", "cerritos-field-ironworker-bs")])
 stops = [(d["slug"], w, e) for d in real.values() for w in d["pathways"] for e in w["stops"]]
-check("live: every certificate stop says which degree it leads into and its N of M",
-      all(e["into"] in {x["control_number"] for x in w["stops"]} and 0 <= e["counts"] <= e["asks"]
-          for _, w, e in stops if e["level"] == "certificate"))
+certs = [(w, e) for _, w, e in stops if e["level"] == "certificate"]
+check("live: every certificate stop says which degree it leads into, and all but a few their N of M",
+      all(e.get("into") in {x["control_number"] for x in w["stops"]} and ("counts" in e) == ("asks" in e)
+          and 0 <= e.get("counts", 0) <= e.get("asks", 0) for w, e in certs)
+      and sum(1 for _, e in certs if "asks" not in e) * 50 < len(certs))
+# Pierce's 20-unit certificate is the tail of a list whose first page is not in the record; the degree Sacramento City's
+# certificate leads into opens "partial; table begins before page 275".
+check("live: a stop states no N of M where a record prints units that none of its lists accounts for", all(
+    [("into" in w[k], "asks" in w[k]) for w in pathways(s, k)] == [(True, False)]
+    for s, k in (("los_angeles_pierce", "10726"), ("sacramento_city", "23009"))))
 joined = collections.Counter((s, e["control_number"]) for s, _, e in stops if e["level"] != "bachelor")
 check("live: a program below the bachelor's stands in one pathway", max(joined.values()) == 1)
 search = B.search_doc(records, real)

@@ -28,6 +28,11 @@ NEVER A SHORTFALL THE RECORD CANNOT PROVE. Where the page leaves room no list ac
                      needs them (Cuesta 30452's General Business Concentration).
   units, not a count A list read as "choose 1" whose printed units one course cannot carry is read by its units,
                      unless its heading prints the count (MiraCosta 15546, "Select at least 9 elective units").
+proven() says whether the two records carry the count at all. A record can print a whole course more than all its
+lists hold: a list is missing from it (Sacramento City 12285 opens "partial; table begins before page 275"), or the
+page asks for units the lists do not place (City of San Francisco 38267, "a minimum of 16 units" with no minimum on
+its electives). A certificate's M is not known from such a record, and such a degree does not show that a course its
+lists do not name is left out.
 
 Standard library only. The build that calls it: kb/_build_program_ladders.py. Test: tests/program_ladders_test.py.
 """
@@ -233,16 +238,19 @@ def _carries(b, longest=False):
     return max(sum(units[:b["takes"][2]] if b["takes"] else units), b["hi"] or 0)
 
 
+def _held(p, longest=False):
+    """The most units the program's lists hold together, on any way through it."""
+    return max(sum(max(_carries(b, longest), b["hi"] or 0) for b in (p["lists"][i] for i in w)
+                   if b["rule"] != "recommended") for w in _read(p, "ways"))
+
+
 def _open_units(p):
     """For each way, the units the page prints that no list accounts for."""
     lists, total, ways, common = p["lists"], p["total"], _read(p, "ways"), 0.0
     if total:
-        def left(longest):
-            return total[1] - max(sum(max(_carries(lists[i], longest), lists[i]["hi"] or 0) for i in w
-                                      if lists[i]["rule"] != "recommended") for w in ways)
         # Under a whole course, the difference is a four-unit course in a three-unit list, not room.
-        if left(False) >= ONE_COURSE - 0.05 and left(True) > 0.05:
-            common = left(False)
+        if total[1] - _held(p) >= ONE_COURSE - 0.05 and total[1] - _held(p, True) > 0.05:
+            common = total[1] - _held(p)
     out = []
     for w in ways:
         cut = sum((b["hi"] or b["lo"]) - _carries(b) for b in (lists[i] for i in w)
@@ -497,6 +505,17 @@ def count(cert, degree):
             if n == m:
                 break
     return best
+
+
+def _short_of_its_total(p):
+    """Whether the record prints a whole course more than all its lists hold: units no list accounts for."""
+    return bool(p["total"]) and p["total"][0] - _held(p) >= ONE_COURSE - 0.05
+
+
+def proven(cert, degree, n, m):
+    """Whether the two records carry the count N of M: the certificate's lists account for its units, so M is known,
+    and so do the degree's wherever a course is said not to count."""
+    return not _short_of_its_total(cert) and (n == m or not _short_of_its_total(degree))
 
 
 def short_of_room(cert, codes, n, m):

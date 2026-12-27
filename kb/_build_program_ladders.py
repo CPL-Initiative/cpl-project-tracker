@@ -36,8 +36,10 @@ A link is written both ways: a certificate's leads_to names the degree, the degr
 N OF M COURSES COUNT (2026-12-27). A degree can list every course of a certificate and take only some of them: Rio
 Hondo's Corrections A.S. (03239) lists the four courses of certificate 38641 and asks for 6 units of them, two
 courses. kb/_program_course_count.py reads both records' lists and counts. Where the degree's lists have no place for
-a course they name, the link carries counts and asks (counts of the asks courses the certificate asks for count), and
-the page prints them in place of "Every course carries in" and "Most courses carry in".
+a course they name, or no more than half the courses count, the link carries counts and asks (counts of the asks
+courses the certificate asks for count), and the page prints them in place of "Every course carries in" and "Most
+courses carry in". A certificate can name 16 courses, 13 of them in the degree, and ask for four of which one counts
+(De Anza's Hindi certificate 45187 in the Mandarin degree 45128).
 
 THE LEADING WORD. Two titles agree when the first telling word of one is a word of the other. COMMON_WORDS
 (technology, technician, management and the like) tell nothing. Without it the page led Foothill's Sports Medicine to
@@ -54,9 +56,10 @@ one college gives one title, with what joins them:
                hand entry alone says that credit carries in (`carries`).
   by hand      CURATED.
 A pathway's id is its lowest associate control number, so it holds when a newer degree joins or a title is reworded. Each
-certificate and noncredit stop says which degree it leads `into` and its N of M (counts, asks); a noncredit stop
-joined by its title alone, with no credit version on file, has none. CIP 99.9999 is the export's "Unknown": it states
-no field, so it reads as blank and agrees with nothing.
+certificate and noncredit stop says which degree it leads `into` and its N of M (counts, asks). A stop has no N of M
+where the records do not prove one: a record prints units that no list of its accounts for (proven() in the counter),
+or a noncredit program joined by its title has no credit version on file. CIP 99.9999 is the export's "Unknown": it
+states no field, so it reads as blank and agrees with nothing.
 
 THE EXPORT'S COLLEGES. The export names a college in upper-case short form (CERRITOS, MIRA COSTA). It maps to a
 record college through kb/college_short_names.json (short_caps, then its canonical name), then through that file's
@@ -336,13 +339,22 @@ class Counts:
         return self.done[(ctl, degree)]
 
     def short(self, ctl, degree):
-        """{"counts": N, "asks": M} where the degree's lists have no place for a course they name; else {}."""
+        """{"counts": N, "asks": M} where the page's words would claim too much: the degree's lists have no place for
+        a course they name, or no more than half the courses count; else {}."""
         n, m = self.of(ctl, degree)
-        return {"counts": n, "asks": m} if C.short_of_room(self.plan(ctl), self.progs[degree]["codes"], n, m) else {}
+        if n < m and (C.short_of_room(self.plan(ctl), self.progs[degree]["codes"], n, m)
+                      or (2 * n <= m and C.proven(self.plan(ctl), self.plan(degree), n, m))):
+            return {"counts": n, "asks": m}
+        return {}
+
+    def said(self, ctl, degree):
+        """N of M as a pathway's stop carries it; {} where the records do not prove one."""
+        n, m = self.of(ctl, degree)
+        return {"counts": n, "asks": m} if m and C.proven(self.plan(ctl), self.plan(degree), n, m) else {}
 
 
 def closest(ctl, progs, degrees, field, counts, versions):
-    """[(degree, N, M)] a certificate or a noncredit program fits by the pathway rule, the closest first."""
+    """The degrees a certificate or a noncredit program fits by the pathway rule, the closest first."""
     p = progs[ctl]
     codes = p["codes"]
     if p["level"] == "noncredit":
@@ -363,14 +375,9 @@ def closest(ctl, progs, degrees, field, counts, versions):
         share = len(codes) / len(q["codes"])
         if word or cip or (inside == len(codes) and share >= THIRD):
             n, m = counts.of(ctl, d)
-            fits.append(((same, n / m if m else 0, word and cip, word, min(share, 1), -len(q["codes"])), d, n, m))
+            fits.append(((same, n / m if m else 0, word and cip, word, min(share, 1), -len(q["codes"])), d))
     fits.sort(key=lambda f: f[0], reverse=True)              # a tie keeps the lower control number first
-    return [f[1:] for f in fits]
-
-
-def said(n, m):
-    """N of M as a stop carries it; nothing where the program's lists ask for no course."""
-    return {"counts": n, "asks": m} if m else {}
+    return [d for _, d in fits]
 
 
 def stop(ctl, p, **extra):
@@ -399,13 +406,11 @@ def pathways(progs, field, counts, versions, bachelors, by_hand):
             continue
         fits = closest(ctl, progs, degrees, field, counts, versions)
         if fits:
-            d, n, m = fits[0]
-            also = [dict({"control_number": x, "title": progs[x]["title"]}, **said(a, b)) for x, a, b in fits[1:]]
-            joined[of[d]][p["level"]].append(stop(ctl, p, into=d, **said(n, m), also=also))
+            also = [dict({"control_number": d, "title": progs[d]["title"]}, **counts.said(ctl, d)) for d in fits[1:]]
+            joined[of[fits[0]]][p["level"]].append(stop(ctl, p, into=fits[0], **counts.said(ctl, fits[0]), also=also))
         elif p["level"] == "noncredit" and same_title(p["title"]) in group:
             d = group[same_title(p["title"])][0]
-            n, m = counts.of(ctl, d)
-            joined[d]["noncredit"].append(stop(ctl, p, into=d, **(said(n, m) if n else {})))
+            joined[d]["noncredit"].append(stop(ctl, p, into=d, **(counts.said(ctl, d) if counts.of(ctl, d)[0] else {})))
     for ctl, (b, extra) in sorted(bachelors.items()):
         for ds in group.values():
             on = [d for d in ds if leads_agree(b["title"], progs[d]["title"])
@@ -421,8 +426,9 @@ def pathways(progs, field, counts, versions, bachelors, by_hand):
     for ds in group.values():
         on = joined[ds[0]]
         if any(on.values()):
-            for lv in ("noncredit", "certificate"):
-                on[lv].sort(key=lambda e: (e.get("asks") or 0, e["title"].lower(), e["control_number"]))
+            for lv in ("noncredit", "certificate"):          # the shortest first, by its courses or else its units
+                on[lv].sort(key=lambda e: (e.get("asks") or (0 if e.get("measure") else (e.get("units") or [0])[0] / 3),
+                                           e["title"].lower(), e["control_number"]))
             title = min((progs[d]["title"] for d in ds), key=len)
             out.append({"id": ds[0], "title": title,
                         "stops": on["noncredit"] + on["certificate"] + [stop(d, progs[d]) for d in ds] + on["bachelor"]})

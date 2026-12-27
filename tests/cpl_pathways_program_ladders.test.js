@@ -138,6 +138,10 @@ function cards(root) {
   const zero = none.find((x) => x.href && x.href.endsWith("/record/09356"));
   check("(g) a degree that only recommends the courses says none has a place, in words", !!zero && zero.kind === "0 of 3 courses count"
     && /room for none of the 3 courses this certificate asks for\. They may still count as electives\.$/.test(press(zero)), zero && zero.kind);
+  const hindi = await show("De Anza College", "45187", "Hindi Language and Culture", CERT);
+  const mand = hindi.find((x) => x.href && x.href.endsWith("/record/45128"));
+  check("(g) a certificate that asks for four courses, one of them in the degree, never reads Most courses carry in", !!mand
+    && mand.kind === "1 of 4 courses count" && /room for 1 of the 4 courses this certificate asks for\. The others may still count as electives\.$/.test(press(mand)), mand && mand.kind);
   const said = Object.values(JSON.parse(fs.readFileSync(DIR + "rio_hondo.json", "utf8")).programs)
     .flatMap((v) => v.leads_to.concat(v.comes_from)).filter((e) => e.asks);
   check("(g) every count in the file is below what the certificate asks for", said.length > 0 && said.every((e) => e.counts < e.asks), said.length);

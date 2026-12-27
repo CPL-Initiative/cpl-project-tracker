@@ -1941,7 +1941,7 @@
   function stackUnits(u, unit) {
     return Array.isArray(u) && u.length ? roepAmt(u[0], u[1], unit) : "";
   }
-  // counts of asks: the degree's lists have no place for a course they name (kb/_program_course_count.py).
+  // counts of asks: where the words below would claim too much (N OF M in kb/_build_program_ladders.py).
   function stackChip(e) {
     if (e.asks) return e.counts + " of " + e.asks + " courses count";
     if (e.kind === "contains") return "Every course carries in";
