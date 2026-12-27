@@ -4,9 +4,9 @@
   "supabase_tables": 545,
   "rpcs": 75,
   "edge_functions": 16,
-  "file_datasets": 1845,
+  "file_datasets": 1847,
   "external_services": 216,
-  "consumers": 891,
+  "consumers": 892,
   "workflows": 87,
   "data_js_files": 73,
   "tabs": 38
@@ -19631,6 +19631,13 @@
      "line": 70
     },
     {
+     "id": "script:kb/_file_courses_dec26.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 30
+    },
+    {
      "id": "script:kb/_file_nc_subject_saves.py",
      "kind": "script",
      "direction": "read",
@@ -25506,6 +25513,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/reference/courses_rulings_<date>_cross_listed.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_file_courses_dec27.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 26
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/courses_rulings_<date>_folds.csv": {
    "consumers": [
     {
@@ -25527,6 +25547,13 @@
      "direction": "read",
      "how": "literal",
      "line": 29
+    },
+    {
+     "id": "script:kb/_file_courses_dec27.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 25
     }
    ],
    "served": false,
@@ -26347,6 +26374,13 @@
      "direction": "read",
      "how": "literal",
      "line": 234
+    },
+    {
+     "id": "script:kb/_file_courses_dec27.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 33
     },
     {
      "id": "script:kb/_infer_disciplines.py",
@@ -36679,6 +36713,19 @@
    "main_committers": []
   },
   "file:tests/courses_dec26_filer_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/courses_dec27_filer_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -101625,6 +101672,7 @@
     "tests/governance_docs_panel.test.js",
     "tests/migration_declared_rows_test.py",
     "tests/courses_dec26_filer_test.py",
+    "tests/courses_dec27_filer_test.py",
     "tests/migration_no_transaction_control_test.py",
     "tests/cpl_memory_insert_caps_test.py",
     "tests/subject_state_label_title_test.py",
@@ -103294,6 +103342,8 @@
   "kb/reference/count_labels.json",
   "kb/reference/courses_rulings_2026-12-26_folds.csv",
   "kb/reference/courses_rulings_2026-12-26_subjects.csv",
+  "kb/reference/courses_rulings_2026-12-27_cross_listed.csv",
+  "kb/reference/courses_rulings_2026-12-27_subjects.csv",
   "kb/reference/cr_review_accepted_d9.json",
   "kb/reference/credential_link_checks.json",
   "kb/reference/dash_aug8_baseline.json",
