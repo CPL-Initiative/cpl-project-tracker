@@ -36,6 +36,7 @@ Run from repo root:
   python3 kb/exhibit_ai_checked.py --undo     # take every AI-checked stamp back; hold the nightly
 """
 import argparse
+import collections
 import json
 import os
 import sys
@@ -119,13 +120,16 @@ def plan(ut, left, persons):
     return stamp, hand
 
 
-def name_checks(root, persons):
-    """raw -> the kinds of exact evidence, for each unstamped MAP title whose name passes kb/exhibit_name_check.py."""
+def name_checks(root, persons, left=None):
+    """raw -> the kinds of exact evidence, for each unstamped MAP title whose name passes kb/exhibit_name_check.py.
+    `left`, a Counter, takes what holds each name that does not pass: the queue for the next look."""
     sys.path.insert(0, HERE)
     import exhibit_name_check
     c, out = exhibit_name_check.Check(root), {}
     for name, raws in c.open_names().items():
-        conf, ev, _ = c.judge(name, raws)
+        conf, ev, held = c.judge(name, raws)
+        if not conf and left is not None:
+            left.update(held + ([] if all(ev.values()) else ["no evidence"]))
         if conf:
             out.update({r: ev[r] for r in raws if r.strip() not in persons and not c.ut[r].get("reviewed_by")})
     return out
@@ -156,7 +160,8 @@ def apply(root=ROOT, now=None, write=True, out=print, resolver=None, names=True)
     left = set(((_load(root, LEFT_REL, {}) or {}).get("titles") or {}))
     persons = person_saves(_load(root, OVERLAY_REL, {}), resolver or (lambda t: t))
     stamp, hand = plan(ut, left, persons)
-    checked = name_checks(root, persons) if names else {}
+    names_left = collections.Counter()
+    checked = name_checks(root, persons, names_left) if names else {}
     stamp = sorted(set(stamp) | set(checked))
     day = now.strftime("%Y-%m-%d")
     rows = []
@@ -174,10 +179,12 @@ def apply(root=ROOT, now=None, write=True, out=print, resolver=None, names=True)
                      "after": {"reviewed_at": p["at"], "reviewed_by": p["by"]}})
         e.pop("review_kind", None)
         e.update(reviewed_at=p["at"], reviewed_by=p["by"])
-    summary = {"held": False, "stamped": len(stamp), "handed": len(hand), "on_evidence": len(checked),
+    summary = {"held": False, "stamped": len(stamp), "handed": len(hand), "on_evidence": len(checked), "rows": rows, "names_left": dict(names_left),
                "ai_checked": sum(1 for e in ut.values() if is_ai_checked(e))}
     out("exhibit AI-checked stamp: %d stamped (%d on evidence for the name), %d handed to a person's save; %d titles carry the AI-checked stamp%s"
         % (len(stamp), len(checked), len(hand), summary["ai_checked"], "" if write else " (dry run: nothing written)"))
+    if names_left:
+        out("names left for a look, by what holds them (a name can have several): %s" % ", ".join("%s %d" % x for x in names_left.most_common()))
     if write and rows:
         _write(os.path.join(root, UT_REL), ut)
         summary["receipt"] = _receipt(root, "stamp", now, rows)
