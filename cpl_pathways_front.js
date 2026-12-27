@@ -153,11 +153,21 @@
       m.setAttribute(a, m.getAttribute("data-" + a)); m.removeAttribute("data-" + a);
     });
   }
+  // The shared header's own phone layout, measured on the header (cplpfb, the frame's band) where a panel beside the page has
+  // made it as narrow.
+  function narrow(css) {
+    var from = css.indexOf("@media (max-width:760px){"), at = css.indexOf("{", from), depth = 0;
+    for (var i = at; from >= 0 && i < css.length; i++) {
+      if (css[i] === "{") depth++;
+      if (css[i] === "}" && !--depth) return "@container cplpfb (max-width:640px)" + css.slice(at, i + 1).replace(/(\d)vw/g, "$1cqi");
+    }
+    return "";
+  }
   function build(H, S) {
     var F = window.CPL_PATHWAYS_FRAME, tray = document.createElement("div");
     if (!document.getElementById("cplpf-hero-css")) {
       var st = document.createElement("style");
-      st.id = "cplpf-hero-css"; st.textContent = H.headerCss();
+      st.id = "cplpf-hero-css"; st.textContent = H.headerCss() + narrow(H.headerCss());
       document.head.appendChild(st);
     }
     tray.innerHTML = H.header({ k: S[0].k, name: S[0].name, head: S[0].head, path: S[0].path, units: S[0].units, unitsLabel: S[0].unitsLabel, unitsNote: S[0].unitsNote, college: S[0].college }, { dir: STORIES, id: "cplpf-story" });

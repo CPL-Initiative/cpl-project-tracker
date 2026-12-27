@@ -26,11 +26,26 @@
   if (window.CPL_PATHWAYS_FRAME) return;
   var TAB = "#tab-cpl-pathways", BAND = TAB + " .cplpf-band", IN = TAB + " .cplpf";
   var SANS = "\"Source Sans 3\", system-ui, sans-serif", SERIF = "\"Playfair Display\", Georgia, serif";
+  /* The front page's header with the story's photo under the title: on a phone, and where a panel beside the page leaves
+     the header as narrow. The story's words then stand beside the photo, so the shared header's fit to its curve is set aside. */
+  var STACKED = [
+    BAND + ".is-tall .cplpf-bar { position:relative; padding-top:12px; }",
+    BAND + ".is-tall > .cplpf-head, " + BAND + " .shh { min-height:0; }",
+    BAND + " .shh-photo { background:none; }",
+    BAND + " .shh-slide::after { content:none; }",
+    BAND + " .shh-slide { -webkit-mask:linear-gradient(to right, black 62%, transparent); mask:linear-gradient(to right, black 62%, transparent); }",
+    BAND + ".is-tall .cplpf-head { grid-area:text; padding:14px 16px 18px; }",
+    BAND + " .shh-sig { padding-left:4px; }",
+    BAND + " .shh-sig.sh-hugging { width:42% !important; margin-right:0 !important; }",
+    BAND + " .sh-hugging > .sh-hugf { display:none; }",
+    BAND + " .sh-hugging > p + p { margin-top:0; }",
+    BAND + " .cplpf-pause { right:auto; left:10px; }"
+  ].join("\n");
   var CSS = [
     /* The header runs edge to edge under the tab's own gutter (cpl_pathways.js), and its words start where the page does. */
     TAB + " .main-container { --cplpf-side:clamp(16px, 2vw, 32px); min-height:calc(100vh - 5.5rem); }",
     TAB + " .main-container:has(.cplpw-list) { --cplpf-side:16px; padding-left:16px; padding-right:16px; }",   // the List's own gutter (commons_list.js), from the first paint
-    BAND + " { position:relative; margin:-2rem calc(-1 * var(--cplpf-side)) 0; color:var(--on-band, var(--white)); background-color:var(--band, var(--seal-blue)); font:16px/1.5 " + SANS + "; }",
+    BAND + " { position:relative; container:cplpfb / inline-size; margin:-2rem calc(-1 * var(--cplpf-side)) 0; color:var(--on-band, var(--white)); background-color:var(--band, var(--seal-blue)); font:16px/1.5 " + SANS + "; }",
     BAND + " .cplpf-bar { position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:6px 24px; align-items:baseline; justify-content:space-between; padding:14px var(--cplpf-side) 0; }",
     BAND + " .cplpf-head { position:relative; z-index:2; padding:10px var(--cplpf-side) 74px; }",
     BAND + " .cplpf-title { margin:0 0 6px; font:700 clamp(2rem, 4vw, 2.9rem)/1.1 " + SERIF + "; color:inherit; overflow-wrap:anywhere; }",
@@ -55,14 +70,13 @@
     BAND + ".is-tall + * { position:relative; z-index:3; margin-top:26px; }",
     BAND + ".is-flat + *, " + BAND + ".is-slim + * { margin-top:18px; }",
     /* The front page's header: the title and a story, in the shared story header (library/story_hero.js). */
-    BAND + ".is-tall { min-height:clamp(440px, 33vw, 540px); }",
+    BAND + ".is-tall > .cplpf-head { box-sizing:border-box; min-height:clamp(440px, 33vw, 540px); }",   // the story's own height, held while it is read
     BAND + ".is-tall .cplpf-bar { position:absolute; left:0; top:0; z-index:4; padding-top:20px; }",
     BAND + ".is-tall .cplpf-way { display:none; }",
     BAND + ".is-tall .cplpf-who { margin-left:0; transform:translateX(-12px); }",
     BAND + ".is-tall .cplpf-head { padding:clamp(56px, 5vw, 72px) 24px 0 var(--cplpf-side); }",
-    BAND + ".is-tall .cplpf-title { font-size:clamp(2.3rem, 1.2rem + 3vw, 3.9rem); line-height:1.02; }",
-    BAND + ".is-tall.no-story { min-height:0; }",
-    BAND + ".is-tall.no-story .cplpf-head { padding-bottom:44px; }",
+    BAND + ".is-tall .cplpf-title { font-size:clamp(2.3rem, min(1.2rem + 3vw, 1.2rem + 3.73cqi), 3.9rem); line-height:1.02; }",
+    BAND + ".is-tall.no-story .cplpf-head { min-height:0; padding-bottom:44px; }",
     BAND + " .shh { background:none; color:inherit; --title:var(--on-band, var(--white)); --heading:var(--on-band, var(--white)); --sig-mark:var(--band-gold, var(--mustard-on-dark)); --sig-glow:color-mix(in srgb, var(--band, var(--seal-blue)) 95%, transparent); --logo-plate:var(--on-band, var(--white)); --logo-pad:5px 9px; --photo-black:var(--lib-photo-fill-black); --photo-kevin:var(--lib-photo-fill-kevin); min-height:clamp(440px, 33vw, 540px); }",
     BAND + " .shh-sig { padding-left:var(--cplpf-side); }",
     BAND + " .shh .sh-name { color:inherit; }",
@@ -70,22 +84,14 @@
     BAND + " .shh-slide.on { opacity:1; }",
     BAND + " .cplpf-pause { position:absolute; z-index:4; right:16px; bottom:12px; min-height:26px; padding:2px 12px; border:0; border-radius:999px; font:400 .92rem/1.5 " + SANS + "; color:inherit; background:color-mix(in srgb, var(--band, var(--seal-blue)) 88%, transparent); text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
     BAND + " .cplpf-pause:hover, " + BAND + " .cplpf-pause:focus-visible { text-decoration:underline; }",
-    "@media (max-width:760px) {",
-    BAND + ".is-tall { min-height:0; }",
-    BAND + ".is-tall .cplpf-bar { position:relative; padding-top:12px; }",
-    BAND + " .shh { min-height:0; }",
-    BAND + " .shh-photo { background:none; }",
-    BAND + " .shh-slide::after { content:none; }",
-    BAND + " .shh-slide { -webkit-mask:linear-gradient(to right, black 62%, transparent); mask:linear-gradient(to right, black 62%, transparent); }",
-    BAND + ".is-tall .cplpf-head { grid-area:text; padding:14px 16px 18px; }",
-    BAND + " .shh-sig { padding-left:4px; }",
-    BAND + " .cplpf-pause { right:auto; left:10px; }",
-    "}",
+    "@media (max-width:760px) {" + STACKED + "}",
+    "@container cplpfb (max-width:640px) {" + STACKED + "}",
+    "@container cplpfb (max-width:340px) { " + BAND + " .shh-mark { width:84px; } }",   // the smallest phone: clear of the college's logo
     "@media (prefers-reduced-motion:reduce) { " + BAND + " .shh-slide { transition:none; } }",
     /* The full story opens over the page, outside the tab, in the page's own roles (Light and Dark). */
     ".shm { --surface:var(--surface-opaque); --ink:var(--text-body); --title:var(--text-strong); --heading:var(--text-strong); --link:var(--cobalt); --accent:var(--focus-ring); --line:var(--border); --sans:" + SANS + "; }",
     /* On paper the header is its words. */
-    "@media print { " + BAND + " { margin:0; min-height:0 !important; color:var(--text-strong); background:none; } " + BAND + " .cplpf-who, " + BAND + " .shh-photo, " + BAND + " .shh-sig, " + BAND + " .cplpf-pause { display:none !important; } }",
+    "@media print { " + BAND + " { margin:0; color:var(--text-strong); background:none; } " + BAND + " .cplpf-who, " + BAND + " .shh-photo, " + BAND + " .shh-sig, " + BAND + " .cplpf-pause { display:none !important; } " + BAND + " .cplpf-head, " + BAND + " .shh { min-height:0 !important; } }",
 
     /* The page's own parts. */
     IN + " { container:cplpf / inline-size; color:var(--text-body); font:16px/1.5 " + SANS + "; }",

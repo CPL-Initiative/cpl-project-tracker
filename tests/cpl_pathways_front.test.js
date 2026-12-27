@@ -17,7 +17,9 @@
 //   (i) Back, the side menu's press and another tab: nobody starts over;
 //   (j) late or missing files: the page stands on its own files, and without them the tab opens on its List;
 //   (k) the link rule, the shared header, tokens in place of raw hex, plain words, American headings;
-//   (l) a program that opens on the other side: the visit's side holds from a List, an address and a stackable program.
+//   (l) a program that opens on the other side: the visit's side holds from a List, an address and a stackable program;
+//   (m) a header squeezed by a panel beside the page (Ask Sierra): it takes the phone's layout from its own width, though
+//       the window is wide.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_front.test.js`).
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -236,6 +238,19 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   p = await arriveLate("#cpl-pathways/college/Cerritos%20College/record/42158/public");
   check("⭐ (l) a link to the student's side opens there", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158/public", "Student or public"]), ON(p));
   check("(l) none of them threw", !p.errors.length, p.errors);
+  p.w.close();
+
+  // ── (m) the header beside a panel ──
+  p = await V.open();
+  const heroCss = p.w.document.getElementById("cplpf-hero-css").textContent, frameCss = p.w.CPL_PATHWAYS_FRAME.CSS, BANDS = "#tab-cpl-pathways .cplpf-band";
+  // Every block of this at-rule, whole: from its first brace to the one that closes it.
+  const blocks = (css, rule) => { const out = []; for (let i = css.indexOf(rule); i >= 0; i = css.indexOf(rule, i + 1)) { let d = 0, j = css.indexOf("{", i); const from = j + 1; do { d += css[j] === "{" ? 1 : css[j] === "}" ? -1 : 0; j++; } while (d && j < css.length); out.push(css.slice(from, j - 1).trim()); } return out; };
+  const phone = blocks(heroCss, "@media (max-width:760px)")[0], squeezed = blocks(heroCss, "@container cplpfb (max-width:640px)");
+  check("⭐ (m) the shared header's phone layout is measured on the header too, sizes and all", /\.shh-sig\{grid-area:photo/.test(phone) && squeezed.length === 1 && squeezed[0] === phone.replace(/(\d)vw/g, "$1cqi") && !/\dvw/.test(squeezed[0]), squeezed);
+  check("(m) and so is this page's own part of it", blocks(frameCss, "@media (max-width:760px)")[0] === blocks(frameCss, "@container cplpfb (max-width:640px)")[0] && /container:cplpfb \/ inline-size/.test(frameCss.split("\n").find((l) => l.startsWith(BANDS + " {"))));
+  const inside = blocks(frameCss, "@container cplpfb").join("\n").match(/[^{}]+(?=\{)/g).join(",").split(",").map((x) => x.trim());
+  check("⭐ (m) every rule in it styles a part of the header, since a box cannot follow its own width", inside.length > 8 && inside.every((x) => x.startsWith(BANDS) && /^[.\w-]*\s+\S/.test(x.slice(BANDS.length))), inside.filter((x) => !/^[.\w-]*\s+\S/.test(x.slice(BANDS.length))));
+  check("(m) the story's words let go of the photo's curve there", /\.sh-hugging \{ width:42% !important; margin-right:0 !important; \}/.test(frameCss));
   p.w.close();
 
   // ── (k) the look ──
