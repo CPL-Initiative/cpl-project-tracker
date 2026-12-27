@@ -142,7 +142,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate an understanding of basic accounting principles and procedures, as well as the role of accounting and bookkeeping within various business organizations.",
+    "Students will apply critical thinking skills derived from knowledge of accounting theory to financial analysis and management decision-making.",
+    "Students will recognize and understand the importance of ethics and social responsibility in the accounting profession.",
+    "Students will analyze, process, and report financial information in accordance with generally accepted accounting principles within established normal and computerized protocols."
+   ],
    "careers": [
     "general bookkeeping",
     "accounts receivable/payable",
@@ -382,5 +387,56 @@
    "ACCT 290 printed as 1.0-4.0 units."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ACCOUNTING",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ACCOUNTING – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate an understanding of basic accounting principles and procedures, as well as the role of accounting and bookkeeping within various business organizations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will apply critical thinking skills derived from knowledge of accounting theory to financial analysis and management decision-making.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will recognize and understand the importance of ethics and social responsibility in the accounting profession.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will analyze, process, and report financial information in accordance with generally accepted accounting principles within established normal and computerized protocols.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -160,7 +160,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students will analyze the structure, history, and economic impact of the hospitality industry, including its major segments (lodging, food and beverage, travel, recreation, and events), and evaluate current trends and challenges affecting local and global markets.",
+    "Students will apply operational knowledge and decision-making skills in hotel and food and beverage management, including front office operations, housekeeping, menu planning, cost control, and service delivery to achieve organizational goals.",
+    "Students will demonstrate effective leadership, teamwork, and professional communication skills to manage diverse employees and deliver high-quality guest experiences that meet or exceed industry standards.",
+    "Students will apply industry-standard sanitation, safety, and risk management principles, including HACCP procedures and regulatory compliance, to ensure safe and efficient hospitality operations.",
+    "Students will evaluate legal principles, contracts, and regulatory requirements affecting hospitality operations and apply ethical decision-making and preventive strategies to minimize risk and ensure compliance."
+   ],
    "careers": [
     "local and global hotels",
     "restaurants",
@@ -329,5 +335,64 @@
    "words": "Cal-GETC Pattern (units will vary) (https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22170: SUMMED FROM THE AREAS, no total is printed: Rio Hondo AA-T and AS-T pages print 'Cal-GETC Pattern (units will vary)' (Sociology AA-T 30648; college page read 43137946308); section 8 prints 1A, 1B, 1C, Area 2 and Area 6 'One course of 3 semester/4 quarter units', Areas 3 and 4 '6 semester/8 quarter units' and Area 5 '(7 semester/9 quarter units.)'; 3 + 3 + 3 + 3 + 6 + 6 + 7 + 3 = 34, the pattern's least (college page read 43139467468; Sam's count, Open Asks Sheet 180 card 4, extended in S639))"
   }
  ],
- "read_run": "38843465712"
+ "read_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_printed_under_another_award",
+  "confidence": 60,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_other_award",
+  "why": "the record is the transfer degree, the only Hospitality Management degree",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "HOSPITALITY MANAGEMENT",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "HOSPITALITY MANAGEMENT – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will analyze the structure, history, and economic impact of the hospitality industry, including its major segments (lodging, food and beverage, travel, recreation, and events), and evaluate current trends and challenges affecting local and global markets.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will apply operational knowledge and decision-making skills in hotel and food and beverage management, including front office operations, housekeeping, menu planning, cost control, and service delivery to achieve organizational goals.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate effective leadership, teamwork, and professional communication skills to manage diverse employees and deliver high-quality guest experiences that meet or exceed industry standards.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will apply industry-standard sanitation, safety, and risk management principles, including HACCP procedures and regulatory compliance, to ensure safe and efficient hospitality operations.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will evaluate legal principles, contracts, and regulatory requirements affecting hospitality operations and apply ethical decision-making and preventive strategies to minimize risk and ensure compliance.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -2966,6 +2966,17 @@ def cq_text(html_text: str) -> str:
     return "\n".join(ln for ln in lines if ln)
 
 
+# A tag that stands inside a line. cq_text puts a space for every tag, and Rio Hondo's catalog sets the first letter of
+# some outcomes in a tag of its own (<li><span>S</span>tudents will think critically ...; page read 52159988192, 13 of
+# 1,027 items), so cq_text reads "S tudents". A browser adds no space for these, and cq_line adds none.
+CQ_INLINE = re.compile(r"</?(?:a|abbr|b|big|em|font|i|mark|o:p|s|small|span|strong|sub|sup|u)\b[^>]*>", re.I)
+
+
+def cq_line(html_text: str | None) -> str:
+    """One printed item on one line, as a browser reads it."""
+    return " ".join(cq_text(CQ_INLINE.sub("", html_text or "")).split())
+
+
 # Norco (S741; college-page-reads 45835049303 and 45840110369): a curriculum block's rows nest. A row that opens a
 # group ("Select one of the following:", "Choose one course"; data-is-group-with-condition="true") holds its
 # members in a child wrapper (data-child-type="block-entry-children"), and a row that follows the group sits
@@ -3288,6 +3299,50 @@ def cq_children(get, catalog: int, root: str, page: dict) -> tuple[list[dict], l
     return own, more
 
 
+# The outcomes a program entry prints (S880). 478 records at Reedley, Merritt, Santa Ana, Cuesta, Irvine Valley and
+# Feather River held none (live, 2026-12-27) though each entry prints them: the list closes the summary, and the text
+# the model reads starts 2,500 characters before the first listed course (or ends 1,500 after the last), with a style
+# sheet of several thousand characters printed as text between the two. The heading is a tag of its own
+# (<b class="program-outcomes-summary-header-wrapper">Learning Outcome(s):</b>; Merritt's <h5>Learning Outcome(s)</h5>)
+# and the list follows it with nothing but tags between (page read 52158277791). The block is handed over as an
+# outcomes tab, and P.with_outcome_tabs() adds it wherever the window does not already hold it; the page's text and
+# its codes are as before, so a filed record's page stays unchanged and nothing is read again for it.
+CQ_OUT_HEAD = re.compile(r">\s*((?:Program\s+)?(?:Student\s+)?Learning\s+Outcomes?(?:\(s\))?)\s*:?\s*</", re.I)
+CQ_OUT_LIST = re.compile(r"(?:\s|&nbsp;|<(?!(?:ol|ul|li|table|style|h[1-6])\b)[^>]*>)*<(?:ol|ul)\b[^>]*>", re.I)
+CQ_OUT_TAG = re.compile(r"<(/?)(ol|ul|li)\b[^>]*>", re.I)
+
+
+def cq_outcomes(page: dict | None) -> dict | None:
+    """The program outcomes one node's page prints: {"heading", "lines" (the heading, then one line an item),
+    "outcomes"}, or None when no heading of outcomes has a list right after it. An item's own line breaks and a list
+    inside it stay in its one line."""
+    for b in (page or {}).get("body") or []:
+        src = b.get("text") or ""
+        for head in CQ_OUT_HEAD.finditer(src):
+            lst = CQ_OUT_LIST.match(src, src.index(">", head.end()) + 1)
+            if not lst:
+                continue
+            items, depth, start = [], 1, None
+            for t in CQ_OUT_TAG.finditer(src, lst.end()):
+                closes, tag = bool(t.group(1)), t.group(2).lower()
+                if tag == "li":
+                    if depth == 1:
+                        if start is not None:
+                            items.append(src[start:t.start()])
+                        start = None if closes else t.end()
+                    continue
+                depth += -1 if closes else 1
+                if not depth:
+                    if start is not None:
+                        items.append(src[start:t.start()])
+                    break
+            outcomes = [o for o in map(cq_line, items) if o]
+            if outcomes:
+                heading = cq_line(head.group(1))
+                return {"heading": heading, "lines": [heading] + outcomes, "outcomes": outcomes}
+    return None
+
+
 def cq_page(entry: dict, page: dict | None, prefix: str, children: list | None = None) -> dict | None:
     """One program entry's page in the shape assign() reads, its own child
     pages (Chaffey's Requirements) read after it."""
@@ -3307,6 +3362,9 @@ def cq_page(entry: dict, page: dict | None, prefix: str, children: list | None =
            "status": 200, "access": "ok", "links": []}
     if len(parts) > 1:
         got[RC.OWN_PARTS] = parts
+    printed = [o for o in map(cq_outcomes, [page] + list(children or [])) if o]
+    if printed:
+        got["outcomeTabs"] = [{"id": "program-outcomes", "text": "\n".join(o["lines"])} for o in printed]
     out = {"url": url, "title": title, "h1": title, "body": text, "content": text, "got": got,
            "codes": page_codes(text), "node": entry.get("id"), "group": cq_group(entry.get("text") or title, url)}
     if entry.get("twin_ids"):
@@ -3653,6 +3711,43 @@ def el_text(html_text: str, packed: bool = False) -> str:
     return cq_text(EL_STRIP.sub(" ", el_fix_codes(html_text, packed)))
 
 
+# The outcomes block of eLumen's catalog template (S880). Each program page the read of 2026-12-27 opened marks it with
+# the same comment, <!-- Program PSLO Class -->: De Anza prints "Program Learning Outcomes" and a list above the
+# requirements (Automotive Chassis Technology, 10118), Antelope Valley "Program Outcomes" and a table below them
+# (Mathematics 2.0, 30661), Contra Costa the same heading and a list (Biotechnology, 07598). text_window() keeps 2,500
+# characters before the first listed course and 1,500 after the last, so the heading and its lines fell outside the
+# text the model read and 347 records hold no outcomes (225, 65 and 57, live 2026-12-27). The page hands the block
+# over as an outcomes tab, and P.with_outcome_tabs() adds it wherever the window does not already hold it. The codes
+# and the coverage are read before that, so no filed record is sent to the model again for it (unchanged()).
+EL_OUT_MARK = re.compile(r"<!--\s*Program PSLO Class\s*-->", re.I)
+EL_OUT_HEAD = re.compile(r"<h([2-5])\b[^>]*>\s*(Program\s+(?:Student\s+)?(?:Learning\s+)?Outcomes?)\s*</h\1\s*>", re.I)
+EL_OUT_END = re.compile(r"<!--\s*(?:End Program Outcomes|Third Party Standards|Program Requirements)\s*-->"
+                        r"|<h4\b[^>]*\baccordionheader-x-text\b|<div\b[^>]*\bclass=\"[^\"]*\b(?:l-buttons|catalog-actions)\b",
+                        re.I)
+EL_OUT_ITEM = re.compile(r"<li\b[^>]*>(.*?)</li\s*>|<th\b[^>]*\bscope=\"row\"[^>]*>(.*?)</th\s*>", re.I | re.S)
+EL_OUT_NUMBER = re.compile(r"^\(?\d{1,2}[.)]\s+")
+EL_OUT_REACH = 4000        # the heading stands this close above the comment
+
+
+def el_outcomes(html_text: str | None) -> dict | None:
+    """The program outcomes an eLumen program page prints: {"heading", "lines" (the block as a reader sees it, heading
+    first), "outcomes" (each item on one line, its list number off)}, or None where the page prints no such block."""
+    page = html_text or ""
+    mark = EL_OUT_MARK.search(page)
+    heads = list(EL_OUT_HEAD.finditer(page, max(0, mark.start() - EL_OUT_REACH), mark.start())) if mark else []
+    if not heads:
+        return None
+    end = EL_OUT_END.search(page, mark.end())
+    block = page[heads[-1].start():end.start() if end else len(page)]
+    items = [cq_line(a or b) for a, b in EL_OUT_ITEM.findall(block)]
+    items = [EL_OUT_NUMBER.sub("", t) for t in items]
+    items = [t for t in items if re.search(r"[^\W\d_]", t)]
+    if not items:
+        return None
+    return {"heading": cq_line(heads[-1].group(2)),
+            "lines": cq_text(CQ_INLINE.sub("", EL_STRIP.sub(" ", block))).split("\n"), "outcomes": items}
+
+
 def el_page(start: str, slug: str, html_text: str, sep: str = "/") -> dict | None:
     """One program's page in the shape assign() reads; sep is the separator its
     catalog writes before the slug ("/" or ",")."""
@@ -3666,6 +3761,9 @@ def el_page(start: str, slug: str, html_text: str, sep: str = "/") -> dict | Non
                                                "," if sep == "," else "/", slug)
     got = {"final_url": url, "title": title, "h1": title, "body": text, "content": text,
            "status": 200, "access": "ok", "links": []}
+    printed = el_outcomes(html_text)
+    if printed:
+        got["outcomeTabs"] = [{"id": "program-outcomes", "text": "\n".join(printed["lines"])}]
     return {"url": url, "title": title, "h1": title, "body": text, "content": text, "got": got,
             "codes": page_codes(text)}
 

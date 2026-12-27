@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be prepared to gain employment as a Licensed Vocational Nurse in California after successful completion of State licensure.",
+    "Students will have completed all the coursework in both theory and clinical to be eligible to take the National Council Licensure Examination for Practical Nursing (NCLEX-PN).",
+    "Students will possess all the skills and knowledge to care for patients practicing within the scope of practice of the Licensed Vocational Nurse.",
+    "Students will be prepared to care for patients utilizing the aspects of the nursing process and incorporating the medical model."
+   ],
    "careers": [
     "staff nurses",
     "licensed vocational nurse"
@@ -247,5 +252,57 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_spelled",
+  "why": "the page says NURSING/VOCATIONAL NURSING PROGRAM",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "NURSING/VOCATIONAL NURSING",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "NURSING/VOCATIONAL NURSING – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be prepared to gain employment as a Licensed Vocational Nurse in California after successful completion of State licensure.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will have completed all the coursework in both theory and clinical to be eligible to take the National Council Licensure Examination for Practical Nursing (NCLEX-PN).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will possess all the skills and knowledge to care for patients practicing within the scope of practice of the Licensed Vocational Nurse.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be prepared to care for patients utilizing the aspects of the nursing process and incorporating the medical model.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

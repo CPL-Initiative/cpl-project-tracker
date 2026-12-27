@@ -132,7 +132,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate critical thinking skills and formulate a thesis in a written and/or oral format.",
+    "Demonstrate a basic knowledge of political institutions and processes of American government.",
+    "Demonstrate how individuals by applying their political science skills can make a difference in their local communities."
+   ],
    "careers": [
     "law school",
     "teaching",
@@ -313,5 +317,52 @@
   "SOC100",
   "SOC100H"
  ],
- "source_coverage": 0.929
+ "source_coverage": 0.929,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=133",
+   "heading": "Learning Outcomes",
+   "printed_title": "Political Science, AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "31730",
+   "printed_sets": [
+    "Political Science, AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "b7016bad-00a6-11f0-9c01-af3883b27944"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate critical thinking skills and formulate a thesis in a written and/or oral format.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate a basic knowledge of political institutions and processes of American government.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate how individuals by applying their political science skills can make a difference in their local communities.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

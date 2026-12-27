@@ -1,0 +1,48 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 174 of 174 hold none (Engineering Technology A.S. 07718, Court Interpreter noncredit 24382). Question: does the page the program record was read from print the program's learning outcomes, and under what heading? A read of a few named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Merced College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b",
+  "[Uu]pon (?:successful )?completion"
+ ],
+ "outside_hosts": {
+  "coursedog.com": "Merced's catalog vendor: the catalog's own scripts on catalog.mccd.edu call app.coursedog.com for each program's requisites."
+ },
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mccd.edu/programs/09350.AS/requisites-ojrrt",
+   "links": "/programs/09350.AS",
+   "follow": "outcome",
+   "network": true,
+   "network_hosts": [
+    "app.coursedog.com"
+   ],
+   "network_find": [
+    "utcome"
+   ]
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mccd.edu/programs/21078.NC/requisites-ojrrt",
+   "links": "/programs/21078.NC",
+   "follow": "outcome",
+   "network": true,
+   "network_hosts": [
+    "app.coursedog.com"
+   ],
+   "network_find": [
+    "utcome"
+   ]
+  }
+ ]
+}

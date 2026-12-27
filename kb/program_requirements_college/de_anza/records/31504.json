@@ -212,7 +212,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop pre-production skills including screenwriting, location scouting, scheduling and budgeting",
+    "Utilize narrative techniques and visual storytelling to communicate a message",
+    "Operate a film/video camera, sound and lighting equipment on a remote or studio shoot",
+    "Use and apply principles of editing and post-production techniques",
+    "Identify film and television’s greater role in the current global media context"
+   ],
    "careers": []
   },
   "blocks": [
@@ -669,5 +675,66 @@
   ]
  },
  "extracted_run": "45781602148",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/public/?orgEntityId=30",
+   "heading": "Learning Outcomes",
+   "printed_title": "Film/TV: Production",
+   "printed_award": null,
+   "printed_control_number": "31504",
+   "printed_sets": [
+    "COA_Film/TV: Production"
+   ],
+   "filed_in": "kb/program_outcomes_printed/de_anza_public_view.json",
+   "key": "d125069c-3104-11f0-a264-e78977a0b416"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop pre-production skills including screenwriting, location scouting, scheduling and budgeting",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize narrative techniques and visual storytelling to communicate a message",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Operate a film/video camera, sound and lighting equipment on a remote or studio shoot",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use and apply principles of editing and post-production techniques",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify film and television’s greater role in the current global media context",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

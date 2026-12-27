@@ -23,6 +23,9 @@
      paints, so the row never flashes in. -->
 <script>if(/[?&]panel=1(&|$)/.test(location.search))document.documentElement.setAttribute("data-panel","")</script>
 <link rel="stylesheet" href="./sierra.css">
+<!-- The public header's blue, light and seal, one file for every public page
+     (scripts/build_public_band.js writes it). It paints class cpl-band alone. -->
+<link rel="stylesheet" href="../library/public_band.css">
 </head>
 <body data-view="arriving">
 
@@ -44,7 +47,17 @@
      can eliminate the whole header row, moving the links down to the footer"). The
      logo, About Sierra, Light and Dark live in the footer; the page opens on her
      greeting. -->
+<!-- The public header (Sam, 2026-12-27: "Let's make that a new standard for all of
+     our public views") stands behind the greeting and the question box while she
+     arrives on her own page, over the white landing of October. Class cpl-band is
+     the whole switch: without it .s-top draws no box and the page is as it was.
+     The script inside it takes it off in the side bar and wherever another page
+     frames her (the vendor frame on map.rccd.edu), before anything is drawn;
+     sierra.js takes it off when a conversation starts and puts it back with the
+     greeting. -->
 <main class="s-main" id="s-main" tabindex="-1">
+  <div class="s-top cpl-band cpl-band-words" id="s-top">
+  <script>if(document.documentElement.hasAttribute("data-panel")||window.self!==window.top)document.getElementById("s-top").classList.remove("cpl-band","cpl-band-words")</script>
   <section class="s-hello">
     <h1>Hello, I'm <span class="s-peak">Sierra<svg class="s-ridge" viewBox="0 0 120 34" aria-hidden="true" focusable="false"><path d="M2 30 L12 25 21 17 29 9 35 4 40 1 43 6 46 4 49 9 52 7 55 11 59 15 63 19 66 22 70 18 73 20 76 15 79 13 82 16 85 20 90 24 97 27 105 29 118 30" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 5.4 L37.4 10.6 38.9 9.6 40 11 41.1 9.5 42.6 10.7 40 5.4 Z" fill="currentColor" stroke="none"/></svg></span></h1>
     <p>Ask how your work, training and service can count as college credit.</p>
@@ -65,6 +78,7 @@
       <div id="s-status" class="s-status" role="status" aria-live="polite"></div>
     </form>
   </section>
+  </div>
   <!-- Where the paintings were: a few of her starter questions, as words. Each
        asks itself. -->
   <section class="s-try" id="s-try" aria-labelledby="s-try-label">

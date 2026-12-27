@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Given a research topic, students will effectively analyze scientific information.",
+    "While participating in class discussions and laboratory activities, students will demonstrate their skills in reading, writing, oral communication, and critical thinking.",
+    "Through written assignments and laboratory activities, students will demonstrate knowledge in three major subdisciplines of biology: Cellular and molecular biology, organismal biology, and ecology and evolution.",
+    "Through written assignments and laboratory activities, students will apply the processes of scientific inquiry and experimental design to the study of biological concepts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -262,5 +267,56 @@
    "No program learning outcomes or careers printed for this award; the description lists bachelor's fields (biology, biochemistry, etc.), not careers. PHY 212 appears only in course descriptions, not in the requirements."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "BIOLOGY",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "BIOLOGY – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Given a research topic, students will effectively analyze scientific information.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "While participating in class discussions and laboratory activities, students will demonstrate their skills in reading, writing, oral communication, and critical thinking.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Through written assignments and laboratory activities, students will demonstrate knowledge in three major subdisciplines of biology: Cellular and molecular biology, organismal biology, and ecology and evolution.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Through written assignments and laboratory activities, students will apply the processes of scientific inquiry and experimental design to the study of biological concepts.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

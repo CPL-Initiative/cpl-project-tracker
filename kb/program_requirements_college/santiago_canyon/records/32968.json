@@ -136,7 +136,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and explain the fundamental economic problem of allocating scarce resources and the role of positive economics in explaining choices.",
+    "Communicate using basic economic terminology, interpret relevant economic data, and follow and construct fundamental economic arguments."
+   ],
    "careers": [
     "economic research",
     "consulting",
@@ -356,5 +359,45 @@
   "STATC1000",
   "STATC1000H"
  ],
- "source_coverage": 0.929
+ "source_coverage": 0.929,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=142",
+   "heading": "Learning Outcomes",
+   "printed_title": "Economics, AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32968",
+   "printed_sets": [
+    "Economics, AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "7bf1eb63-009e-11f0-9c01-6db9b29ea459"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and explain the fundamental economic problem of allocating scarce resources and the role of positive economics in explaining choices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate using basic economic terminology, interpret relevant economic data, and follow and construct fundamental economic arguments.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

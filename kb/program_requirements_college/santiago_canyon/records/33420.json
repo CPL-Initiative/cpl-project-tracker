@@ -93,7 +93,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate level gains in reading."
+   ],
    "careers": []
   },
   "blocks": [
@@ -154,5 +156,38 @@
   },
   "staged_sha256": "8f8cbef7ef435aa308af6fa892603b1e2a87dc42432b90cc8a023df33df16239",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=206",
+   "heading": "Learning Outcomes",
+   "printed_title": "Adult Basic Education/Adult Secondary Education Reading, COM",
+   "printed_award": "Non-Credit award requiring from 144 to fewer than 192 hours",
+   "printed_control_number": "33420",
+   "printed_sets": [
+    "Adult Basic Education/Adult Secondary Education Reading, COM"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "88147d65-469b-11e9-82d5-0585d295363e"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate level gains in reading.",
+    "lines": [
+     2
+    ]
+   }
+  ]
  }
 }

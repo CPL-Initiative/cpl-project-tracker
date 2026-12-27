@@ -53,8 +53,10 @@ def read(path):
 def fold_rows():
     """Every fold ruling as (course_id, field, value). An id the review does not list, a second ruling or an unknown word stops the run."""
     folds = json.loads(read(FOLDS))
-    look = {"|".join((c["college"], c["course"], c["from_mid"], c["target"])): c for c in folds["flagged_for_review"]}
-    empty = {e["mid"]: e for e in folds["emptied_mids"]}
+    # A course or an M-ID leaves the open list once its ruling is filed (S880), so the lists it moves to are read too.
+    looked = folds["flagged_for_review"] + (folds.get("kept") or []) + [c for c in folds["folded"] if c.get("person_flags")]
+    look = {"|".join((c["college"], c["course"], c["from_mid"], c["target"])): c for c in looked}
+    empty = {e["mid"]: e for e in folds["emptied_mids"] + (folds.get("ruled_mids") or [])}
     out, seen = [], set()
     for r in csv.DictReader(read(CSV).splitlines()):
         job, cid, ruling = r["job"], r["course_id"], r["ruling"]

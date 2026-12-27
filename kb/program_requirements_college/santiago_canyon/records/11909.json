@@ -138,7 +138,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Be eligible for employment in high wage, high growth careers as demonstrated by the biennial review process in Construction Management."
+   ],
    "careers": [
     "project managers"
    ]
@@ -299,5 +301,38 @@
   "PBLC74",
   "PBLC80"
  ],
- "source_coverage": 0.889
+ "source_coverage": 0.889,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "heading": "Learning Outcomes",
+   "printed_title": "Construction Administration for Public Works, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11909",
+   "printed_sets": [
+    "Construction Management, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "286a47d5-c4af-11f0-9509-45b8e9e0ca5f"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Be eligible for employment in high wage, high growth careers as demonstrated by the biennial review process in Construction Management.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

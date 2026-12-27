@@ -1,0 +1,35 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth read of El Camino. The outcomes office's list names one PDF a department; the one for Accounting answers 404 (read 52160715749). A web search shows two other documents of the same office: one that says it holds every program's outcomes, and the Business division's page. This asks for both, and for one more statement from the list (Anthropology), to learn whether the outcomes are set by program or by department and how each is headed. Three pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "El Camino College",
+ "questions": {
+  "outcomes": "Whether this page prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "pdf_page_cap": 300,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf"
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.elcamino.edu/academics/slo/PLO_Statements_Alignment_Timelines/ANTH%20Program%20PLO%20Statements.pdf"
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.elcamino.edu/academics/divisions/business/student-learning-outcomes.aspx",
+   "capture_view": true
+  }
+ ]
+}

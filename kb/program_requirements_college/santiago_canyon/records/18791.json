@@ -123,7 +123,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recertify health and safety, first aid and legally manded electrical training required to maintain journeyworker status."
+   ],
    "careers": []
   },
   "blocks": [
@@ -249,5 +251,38 @@
   "staged_sha256": "c235de02aa3bf9d3f3da44093f68869781aa7c18dd0ea1511e7b98f78a3bbbb6",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
   "why_below_80": "the record places none of the courses on the state course list; the catalog label does not match the COCI title and award"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=103",
+   "heading": "Learning Outcomes",
+   "printed_title": "General Electrician, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "18791",
+   "printed_sets": [
+    "General Electrician, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "8957e19f-47a3-11e9-a36f-69a256232f7a"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recertify health and safety, first aid and legally manded electrical training required to maintain journeyworker status.",
+    "lines": [
+     2
+    ]
+   }
+  ]
  }
 }

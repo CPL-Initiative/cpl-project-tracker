@@ -1,0 +1,27 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second read. The program pages print no outcomes (02519, 37186), and each links the catalog's own page named Program Learning Outcomes (navoid 895, read 52156348010). This asks for that page and the links on it. A read of the named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "El Camino College",
+ "questions": {
+  "outcomes": "Whether this page prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "links_cap": 200,
+ "capture_lines": 6000,
+ "http_hosts": {
+  "catalog.elcamino.edu": "the registry's catalog address is http://catalog.elcamino.edu/, and the harvest's capture reads every program page at that address, so each filed source and record carries it; this read asks for the same pages as filed"
+ },
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=895",
+   "capture_view": true,
+   "links": "outcome|PLO|SLO|slo|academics"
+  }
+ ]
+}

@@ -126,7 +126,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate understanding of the cultural perspectives and mores of Spanish speakers in Latin America and Spain.",
+    "Demonstrate understanding of the Spanish language through the synthesis, analysis and evaluation of the target language to derive meaning of implicit and explicit written material and spoken messages in authentic cultural context."
+   ],
    "careers": [
     "healthcare",
     "law enforcement",
@@ -448,5 +451,45 @@
   "SPAN202",
   "SPAN213"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=128",
+   "heading": "Learning Outcomes",
+   "printed_title": "Spanish, AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32045",
+   "printed_sets": [
+    "Spanish, AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "ae8ad09d-84f8-11ea-9f45-df4771cec331"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate understanding of the cultural perspectives and mores of Spanish speakers in Latin America and Spain.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate understanding of the Spanish language through the synthesis, analysis and evaluation of the target language to derive meaning of implicit and explicit written material and spoken messages in authentic cultural context.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

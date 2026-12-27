@@ -1,0 +1,49 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 191 of 269 hold none, 182 of them under a printed outcomes heading (Restaurant Management A.S. 11194, Civil Engineering certificate 36416). The catalog's overview pages name a tab Program Learning Outcomes (capture run 43361595138, S645) that no read has opened. The host answers a bot check under load, so this read goes at 12 s a page. Question: does the page the program record was read from print the program's learning outcomes, and under what heading? A read of a few named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Glendale Community College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b",
+  "[Uu]pon (?:successful )?completion"
+ ],
+ "delay_ms": 12000,
+ "outside_hosts": {
+  "coursedog.com": "Glendale's catalog vendor: catalog.glendale.edu's own scripts fetch each program's data from app.coursedog.com (the harvest's Coursedog reader reads the same search)."
+ },
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.glendale.edu/programs/RM-AS/completion-requirements-zaZdl",
+   "links": "/programs/RM-AS",
+   "follow": "learning.outcomes",
+   "network": true,
+   "network_hosts": [
+    "app.coursedog.com"
+   ],
+   "network_find": [
+    "utcome"
+   ]
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.glendale.edu/programs/CE-C/completion-requirements-zaZdl",
+   "links": "/programs/CE-C",
+   "follow": "learning.outcomes",
+   "network": true,
+   "network_hosts": [
+    "app.coursedog.com"
+   ],
+   "network_find": [
+    "utcome"
+   ]
+  }
+ ]
+}

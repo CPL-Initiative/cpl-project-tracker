@@ -103,7 +103,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding that science is based on observations of the universe and how it is used to understand some basic phenomena of our world."
+   ],
    "careers": []
   },
   "blocks": [
@@ -230,5 +232,38 @@
   },
   "staged_sha256": "2d5bbe83aed379dcf765ec6067a6693d3012a914d7c1f936443f0dbde60ba820",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=173",
+   "heading": "Learning Outcomes",
+   "printed_title": "Astronomy, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "33223",
+   "printed_sets": [
+    "Astronomy, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "a9a7081d-46e2-11e9-82d5-f518052669ca"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding that science is based on observations of the universe and how it is used to understand some basic phenomena of our world.",
+    "lines": [
+     2
+    ]
+   }
+  ]
  }
 }

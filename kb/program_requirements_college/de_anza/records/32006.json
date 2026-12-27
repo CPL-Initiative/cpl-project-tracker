@@ -144,7 +144,15 @@
     "max": 58
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive and challenging for all children, from infancy through adolescence",
+    "Design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices",
+    "Incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their children’s development and learning",
+    "Assess children’s learning through observation, documentation and interpretation, using results to guide curriculum and teaching strategies",
+    "Recommend developmentally appropriate and culturally relevant approaches to teaching and learning that include respectful, supportive relationships with children and families, and curriculum that support foundational skills and concepts in language, math, art, and social relationships",
+    "Demonstrate practices that maintain standards of health, nutrition and safety in group care early childhood settings",
+    "Apply ethical standards of behavior accepted by the profession of early childhood education"
+   ],
    "careers": [
     "teaching",
     "child development specialist",
@@ -276,5 +284,77 @@
    "now": true,
    "words": "electives as needed to reach at least 90 units"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/early-childhood-education-for-transfer-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Early Childhood Education for Transfer",
+   "printed_award": "Associate in Science for Transfer (A.S.-T.) Degree",
+   "printed_control_number": "32006",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "early-childhood-education-for-transfer-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive and challenging for all children, from infancy through adolescence",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their children’s development and learning",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assess children’s learning through observation, documentation and interpretation, using results to guide curriculum and teaching strategies",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Recommend developmentally appropriate and culturally relevant approaches to teaching and learning that include respectful, supportive relationships with children and families, and curriculum that support foundational skills and concepts in language, math, art, and social relationships",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate practices that maintain standards of health, nutrition and safety in group care early childhood settings",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Apply ethical standards of behavior accepted by the profession of early childhood education",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

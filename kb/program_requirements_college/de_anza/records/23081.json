@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Diagnose basic electrical, engine performance and emissions systems",
+    "Identify basic electrical circuits and diagnose automotive electrical circuit systems",
+    "Apply the basic principles of physics as they work in the automotive industry"
+   ],
    "careers": [
     "automotive repair industry"
    ]
@@ -216,5 +220,49 @@
    "The career entry 'automotive repair industry' comes from the program description: 'prepares students for an entry-level position in the automotive repair industry.'"
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-engine-performance-fall-2026v2",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Automotive Engine Performance",
+   "printed_award": "Certificate of Achievement-Advanced (COA-A)",
+   "printed_control_number": "23081",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "automotive-engine-performance-fall-2026v2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Diagnose basic electrical, engine performance and emissions systems",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify basic electrical circuits and diagnose automotive electrical circuit systems",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply the basic principles of physics as they work in the automotive industry",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

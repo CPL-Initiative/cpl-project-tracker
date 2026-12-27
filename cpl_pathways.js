@@ -1599,7 +1599,7 @@
   // after the list, in pages bounded by the list's own keys, so no page skips a row (readRoepCounts).
   var ROEP_INDEX_SELECT = "college,control_number,program_title,award,checked";
   var ROEP_COUNTS_SELECT = "college,control_number,counts:display->counts";
-  var ROEP_RECORD_SELECT = "college,control_number,program_title,award,catalog_year,source_url,measure,record,checked,display";
+  var ROEP_RECORD_SELECT = "college,control_number,program_title,award,catalog_year,source_url,measure,record,checked,display,plo:checks->plo_handover";
   var ROEP_READ_MS = 10000;
   // counted: the counts read for this index has finished, landed or failed (S816). countsFailed: every counts page
   // failed, so no figure came from it; one failed page among several leaves countsFailed false and its rows uncounted.
@@ -1810,7 +1810,7 @@
       college: row.college, control_number: row.control_number,
       title: row.program_title, award: row.award, catalog_year: row.catalog_year,
       source_url: row.source_url, platform: roepTable.platforms[row.college] || null,
-      measure: row.measure, record: row.record, display: disp, checked: !!row.checked
+      measure: row.measure, record: row.record, display: disp, checked: !!row.checked, plo: row.plo || null
     };
   }
   function roepFileFor(prog) {
@@ -1941,17 +1941,23 @@
   function stackUnits(u, unit) {
     return Array.isArray(u) && u.length ? roepAmt(u[0], u[1], unit) : "";
   }
+  // counts of asks, and listed: where "carries in" would claim too much (N OF M in kb/_build_program_ladders.py).
   function stackChip(e) {
-    if (e.kind === "contains") return "Every course carries in";
-    if (e.kind === "mostly") return "Most courses carry in · " + e.shared + " of " + e.of;
-    if (e.kind === "same_field") return "Same field";
+    if (e.asks) return e.counts + " of " + e.asks + " courses count";
+    if (e.kind === "contains") return e.listed ? "Every course is listed" : "Every course carries in";
+    if (e.kind === "mostly") return "Most courses " + (e.listed ? "are listed" : "carry in") + " · " + e.shared + " of " + e.of;
+    if (e.kind === "same_field") return "In the same field";
     if (e.kind === "curated") return "Planned";
     return "";
   }
   function stackWhy(e, side) {
     var cert = side === "from" ? "the certificate" : "this certificate";
+    if (e.asks)
+      return "The degree’s course lists have room for " + (e.counts || "none") + " of the " + e.asks + " courses " + cert + " asks for. "
+        + (e.asks - e.counts === 1 ? "The other may still count as an elective." : (e.counts ? "The others" : "They") + " may still count as electives.");
     if (e.kind === "contains" || e.kind === "mostly")
-      return e.shared + " of " + cert + "’s " + e.of + " courses are among the degree’s courses at this college.";
+      return e.shared + " of " + cert + "’s " + e.of + " courses are among the degree’s courses at this college."
+        + (e.listed ? " The records on file do not show how many of them count." : "");
     if (e.kind === "same_field")
       return "Both programs carry the program CIP code " + e.cip + " in the state’s program file.";
     if (e.kind === "curated")
@@ -3944,13 +3950,19 @@
     return box;
   }
 
+  // Outcomes added later from another page than the program's own (checks.plo_handover, kb/_program_outcomes_add.py)
+  // name that page. A list the college sets for a department says so.
+  var PLO_PAGE = { public_view: "the college’s public curriculum view", department_set: "the college’s learning outcomes page" };
   function roepOutcomes(rec) {
+    var added = (rec.plo || {}).application;
+    var page = PLO_PAGE[added];
     var prog = rec.record.program || {};
     var outs = prog.outcomes || [];
     var byCourse = (rec.record.course_outcomes || []).filter(function (c) { return (c.outcomes || []).length; });
     if (!outs.length && !byCourse.length) return null;
     var d = el("details", "cplpw-routcomes");
-    d.appendChild(el("summary", null, "Program learning outcomes, as the catalog prints them (" + outs.length + ")"));
+    d.appendChild(el("summary", null, "Program learning outcomes, as the " + (page ? "college" : "catalog") + " prints them (" + outs.length + ")"));
+    if (added === "department_set") d.appendChild(el("p", null, "Set by the department for all its programs."));
     if (outs.length) {
       var ol = el("ol");
       outs.forEach(function (o) { ol.appendChild(el("li", null, o)); });
@@ -3959,7 +3971,7 @@
     byCourse.forEach(function (c) {
       d.appendChild(el("p", null, c.code + ": " + c.outcomes.join(" ")));
     });
-    d.appendChild(el("p", null, "Copied word for word from the " + (rec.catalog_year || "") + " catalog; the harvest checks each one against the page it read."));
+    d.appendChild(el("p", null, "Copied word for word from " + (page || "the " + (rec.catalog_year || "") + " catalog") + "; the harvest checks each one against the page it read."));
     return d;
   }
 

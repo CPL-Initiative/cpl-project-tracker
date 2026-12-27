@@ -28,6 +28,7 @@ MIG = os.path.join(ROOT, "kb", "migrations", "2026-11-25_s727p_prreq_piles_%s.sq
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s727_pooled as M  # noqa: E402
+import _program_requirements_college as C  # noqa: E402
 import _program_requirements_score as S  # noqa: E402
 
 checks, failures = [0], []
@@ -118,7 +119,7 @@ check(M.plan(write=False)["rows"] == [], "a second run plans none")
 images = NG._load_images({c for c, _ in rows})
 for r in rcpt["records"]:
     k = (r["college"], r["control_number"])
-    img = images[k]
+    img = C.before_plo_handover(k[0], images[k])   # less a hand-over's added program outcomes (S819, S880)
     check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s %s: the load posts the receipt's after-image" % k)
     check(img["record"] == r["before_image"]["record"] and img["source_url"] == rows[k]["page"],
           "%s %s: the record and its page are unchanged" % k)

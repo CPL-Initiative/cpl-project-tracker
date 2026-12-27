@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate understanding of general advanced automotive electrical/environmental concepts as they relate to automotive service, diagnosis and repair"
+   ],
    "careers": [
     "automotive repair industry"
    ]
@@ -185,5 +187,35 @@
    "Description also mentions students seeking to enter the 'automotive technician workforce'; reviewer may consider whether this counts as a named career."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/advanced-automotive-technology-fall-2022",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Advanced Automotive Technology",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "30952",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "advanced-automotive-technology-fall-2022"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate understanding of general advanced automotive electrical/environmental concepts as they relate to automotive service, diagnosis and repair",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 325,
-    "frees": 24205,
+    "rows": 324,
+    "frees": 20103,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 24205,
+      "courses": 20103,
       "credentials": 847,
       "other": 4649,
       "programs": 2530
@@ -23,16 +23,12 @@
         "frees": 1836
       },
       "outline_source": {
-        "rows": 14,
-        "frees": 10973
+        "rows": 12,
+        "frees": 9214
       },
       "programs_tool_gap": {
         "rows": 6,
         "frees": 1291
-      },
-      "outline_source_found": {
-        "rows": 4,
-        "frees": 2956
       },
       "outline_gap_split": {
         "rows": 2,
@@ -43,8 +39,12 @@
         "frees": 942
       },
       "outline_reread": {
-        "rows": 60,
-        "frees": 6488
+        "rows": 65,
+        "frees": 6599
+      },
+      "outline_source_found": {
+        "rows": 1,
+        "frees": 542
       },
       "credentials_review": {
         "rows": 9,
@@ -149,10 +149,6 @@
       "failed_read": {
         "rows": 1,
         "frees": 42
-      },
-      "ruling_confirmed_since": {
-        "rows": 1,
-        "frees": 40
       },
       "programs_item1_page_not_found": {
         "rows": 18,
@@ -535,35 +531,6 @@
       "key": "outline_source|Santa Monica College"
     },
     {
-      "kind": "outline_source",
-      "college": "College of the Canyons",
-      "source": "Course outlines (SLOs and objectives), asked of the college by email",
-      "reason": "Waiting on the college's reply: the CPL curator emailed the college for its course outlines around 2026-12-11 to 2026-12-12.",
-      "found_on": "2026-12-16",
-      "path_state": "sam_hunting",
-      "frees": {
-        "n": 1256,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2026-12-29",
-      "owner": "CPL curator (hunting a source)",
-      "pillar": "Collect",
-      "examples": [
-        "ADMJ 199A",
-        "ADMJ 199B",
-        "ADMJUS 101"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|College of the Canyons",
-      "reworded_by": "hunt-courses-canyons-outlines-emailed"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-datamart-gateway-403-s803n",
       "key": "hunt-programs-datamart-gateway-403-s803n",
@@ -620,72 +587,6 @@
         "No source"
       ],
       "key": "outline_source|Cypress College"
-    },
-    {
-      "kind": "outline_source_found",
-      "college": "Ventura College",
-      "source": "Course outlines, https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
-      "reason": "a source was found (api) and is not loaded yet",
-      "found_on": "2026-12-27",
-      "evidence": [
-        "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
-      ],
-      "found_on_basis": "census",
-      "frees": {
-        "n": 889,
-        "what": "courses"
-      },
-      "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-      "recheck_on": "2027-01-10",
-      "recheck_was": "2027-01-03",
-      "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-27) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-      "owner": "COBI (load PR)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT V01A",
-        "ACCT V01B",
-        "ACCT V02"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source_found|Ventura College"
-    },
-    {
-      "kind": "outline_source_found",
-      "college": "Moorpark College",
-      "source": "Course outlines, https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
-      "reason": "a source was found (api) and is not loaded yet",
-      "found_on": "2026-12-27",
-      "evidence": [
-        "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
-      ],
-      "found_on_basis": "census",
-      "frees": {
-        "n": 870,
-        "what": "courses"
-      },
-      "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-      "recheck_on": "2027-01-10",
-      "recheck_was": "2027-01-03",
-      "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-27) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-      "owner": "COBI (load PR)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT M01",
-        "ACCT M110",
-        "ACCT M120"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source_found|Moorpark College"
     },
     {
       "kind": "outline_source",
@@ -840,39 +741,6 @@
           "recheck_on": "2026-12-19"
         }
       ]
-    },
-    {
-      "kind": "outline_source_found",
-      "college": "Oxnard College",
-      "source": "Course outlines, https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
-      "reason": "a source was found (api) and is not loaded yet",
-      "found_on": "2026-12-27",
-      "evidence": [
-        "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4449"
-      ],
-      "found_on_basis": "census",
-      "frees": {
-        "n": 655,
-        "what": "courses"
-      },
-      "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-      "recheck_on": "2027-01-10",
-      "recheck_was": "2027-01-03",
-      "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-27) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-      "owner": "COBI (load PR)",
-      "pillar": "Collect",
-      "examples": [
-        "AB R001",
-        "AB R002",
-        "AB R003"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source_found|Oxnard College"
     },
     {
       "kind": "outline_reread",
@@ -1036,34 +904,6 @@
       "pillar": "Collect",
       "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
       "recheck_note": "S862n, 2026-12-22 (the 08:12Z firing). Recorded outcome: credential-link-check.yml ran on schedule on Dec 20 and 21 (runs 50603648922, 50773566687, each a success); the Dec 22 run had not started at 08:15Z. The file's _stats on Dec 21: 4,794 URLs, 4,114 ok, 163 broken, 451 unverified, 66 never checked; the Dec 21 run checked 1,478 (1,308 ok, 57 broken, 113 unverified; 91 answered 403). The count on this row is restated from it (527 to 451). The 66 never checked take one more night."
-    },
-    {
-      "kind": "outline_source",
-      "college": "Yuba College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "its eLumen catalog is not the catalog its harvest capture names",
-      "found_on": "2026-12-27",
-      "path_state": "unknown",
-      "frees": {
-        "n": 503,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 10",
-        "ACCT 10A",
-        "ACCT 11"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Yuba College"
     },
     {
       "kind": "outline_reread",
@@ -3360,233 +3200,31 @@
       "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line. S878n, 2026-12-25 (the 12:12Z firing): the count fix for a pair the college's own page prints is built and waits on COBIx (#5467). kb/course_key.py credits an Active-program course listed under an old code when kb/reference/elumen_renamed_course_pages.json pairs it with a new code that holds a row of that kind; the live counts and the harvest row's SQL both read it, and no key moves. A read-only live read at 12:18Z with the new SQL: 20 credited, all at Diablo Valley (885 of 987 Active-program courses with SLOs, 905 with the credit; statewide 63,987, 64,007 with it, of 88,735); none of the 20 new codes is on an Active program's list. Still open: the title rule for colleges whose pages print no Formerly line (the Dec 7 read's 40 courses at 15 colleges), not compared with these 20."
     },
     {
-      "area": "courses",
-      "id": "hunt-courses-rulings-confirmed-since-s880",
-      "kind": "ruling_confirmed_since",
-      "reason": "A person ruled each of these courses into another subject (December 26, or 4:58 AM PT on December 27), then confirmed it in its present subject with its whole group at about 5:34 AM PT. The later save stands and nothing is written over it until the person says which of the two is meant. Asked in session on December 27: move them as first ruled, or leave them as saved.",
+      "kind": "outline_reread",
+      "college": "College of the Canyons",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
       "found_on": "2026-12-27",
-      "recheck_on": "2026-12-28",
-      "recheck_note": "Answered December 27, 9:11 AM PT: \"Move the 40 courses\". The moves are filed in a pull request of their own after the two files of rulings are applied, and this row closes when they are live.",
-      "leaves_when": "The 40 moves are live in the Courses list.",
       "frees": {
-        "n": 40,
-        "what": "Courses rulings: 39 held for a person, and BUSI M1434, saved on its own as Business after being ruled Accounting"
+        "n": 39,
+        "what": "courses"
       },
-      "owner": "COBI (Courses)",
-      "rulings": [
-        {
-          "course": "HIST M1195",
-          "ruled": "Counseling",
-          "since_confirmed_as": "History"
-        },
-        {
-          "course": "FTVE M1096",
-          "ruled": "Commercial Music",
-          "since_confirmed_as": "Film and Media Studies"
-        },
-        {
-          "course": "FTVE M1103",
-          "ruled": "Commercial Music",
-          "since_confirmed_as": "Film and Media Studies"
-        },
-        {
-          "course": "CRIM M1063",
-          "ruled": "Health",
-          "since_confirmed_as": "Administration of Justice"
-        },
-        {
-          "course": "CRIM M1330",
-          "ruled": "Work Experience Instructors",
-          "since_confirmed_as": "Administration of Justice"
-        },
-        {
-          "course": "HTEC M9003",
-          "ruled": "Older Adults: Noncredit",
-          "since_confirmed_as": "Health Care Ancillaries"
-        },
-        {
-          "course": "ENGL M1292",
-          "ruled": "Film and Media Studies",
-          "since_confirmed_as": "English"
-        },
-        {
-          "course": "ENGL M1414",
-          "ruled": "Communication Studies",
-          "since_confirmed_as": "English"
-        },
-        {
-          "course": "ENGL M1325",
-          "ruled": "Film and Media Studies",
-          "since_confirmed_as": "English"
-        },
-        {
-          "course": "ENGL M9031",
-          "ruled": "Library Science",
-          "since_confirmed_as": "English"
-        },
-        {
-          "course": "ENGL M1105",
-          "ruled": "Film and Media Studies",
-          "since_confirmed_as": "English"
-        },
-        {
-          "course": "ENGL M1381",
-          "ruled": "Film and Media Studies",
-          "since_confirmed_as": "English"
-        },
-        {
-          "course": "BUSI M1390",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M9138",
-          "ruled": "Furniture Making",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1423",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1295",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1269",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1424",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1093",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1335",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1341",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1009",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1439",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1076",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1453",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1455",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1012",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1224",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1097",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1336",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M9165",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M9176",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M9011",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M9017",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1090",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1035",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1054",
-          "ruled": "Accounting",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1092",
-          "ruled": "Political Science",
-          "since_confirmed_as": "Business"
-        },
-        {
-          "course": "BUSI M1137",
-          "ruled": "Office Technologies",
-          "since_confirmed_as": "Business"
-        }
-      ],
-      "receipts": [
-        "kb/migrations/2026-12-26_s879_courses_rulings_receipt.json",
-        "kb/migrations/2026-12-27_s880_courses_rulings_receipt.json"
-      ],
-      "key": "hunt-courses-rulings-confirmed-since-s880",
-      "source": "Courses rulings of December 26 and 27, 2026",
-      "actions": [
-        "Open the moves pull request"
-      ],
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
       "examples": [
-        "BUSI M1076: ruled Accounting, confirmed as Business",
-        "CRIM M1063: ruled Health, confirmed as Administration of Justice",
-        "ENGL M1292: ruled Film and Media Studies, confirmed as English"
+        "ADMJ 199A",
+        "ADMJ 199B",
+        "ADMJUS 101"
       ],
-      "from": "kb/migrations/2026-12-27_s880_courses_rulings_receipt.json",
-      "pillar": "Curate",
-      "college": "Statewide"
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|College of the Canyons"
     },
     {
       "area": "courses",
@@ -3645,6 +3283,33 @@
         "No source"
       ],
       "key": "outline_reread|Clovis Community College"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Oxnard College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 38,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "AB R001",
+        "AB R002",
+        "AB R003"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Oxnard College"
     },
     {
       "kind": "outline_reread",
@@ -4735,6 +4400,33 @@
       "pillar": "Build",
       "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
       "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: Allan Hancock 05849 and 05863, the two named examples, each hold a live record, none checked by a person. The other 15 of the 17 are not named on the row: outcome not recorded. Not tested tonight: whether rule B still refuses those degree pages."
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Moorpark College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 17,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCT M01",
+        "ACCT M110",
+        "ACCT M120"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Moorpark College"
     },
     {
       "area": "programs",
@@ -6015,6 +5707,33 @@
     },
     {
       "kind": "outline_reread",
+      "college": "Ventura College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 9,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCT V01A",
+        "ACCT V01B",
+        "ACCT V02"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Ventura College"
+    },
+    {
+      "kind": "outline_reread",
       "college": "Antelope Valley College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_avc), which a catalog reread does not count, so it would ask for all 958 record courses; the catalog's recorded verdict is held (S680, 2026-11-18); the reread is a full guest read of tenant avc (course-outcomes-read.yml, road guest)",
@@ -6246,6 +5965,33 @@
         "No source"
       ],
       "key": "outline_reread|Woodland Community College"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Yuba College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 8,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCT 10",
+        "ACCT 10A",
+        "ACCT 11"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Yuba College"
     },
     {
       "area": "exhibits",

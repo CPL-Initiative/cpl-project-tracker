@@ -124,7 +124,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will accurately utilize industry-specific nomenclature of the craft in written or oral communication.",
+    "Students will safely operate and maintain tools and equipment of the trade.",
+    "Students will demonstrate the ability to interpret project plans, utilize software and technology, and determine appropriate construction methods and scaffolding techniques.",
+    "Students will assess appropriateness of scaffold type, size, accessories, component parts, and hardware; and determine materials lists and staging for a given application.",
+    "Students will apply the proper assembly/disassembly sequence and follow manufacturers’ load charts and safety code requirements for a given application.",
+    "Students will analyze potential design flaws and overloading to provide solutions and take corrective measures."
+   ],
    "careers": [
     "carpentry industry"
    ]
@@ -236,5 +243,70 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CARPENTRY: SCAFFOLD CONSTRUCTION",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CARPENTRY: SCAFFOLD CONSTRUCTION – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will accurately utilize industry-specific nomenclature of the craft in written or oral communication.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will safely operate and maintain tools and equipment of the trade.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate the ability to interpret project plans, utilize software and technology, and determine appropriate construction methods and scaffolding techniques.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will assess appropriateness of scaffold type, size, accessories, component parts, and hardware; and determine materials lists and staging for a given application.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will apply the proper assembly/disassembly sequence and follow manufacturers’ load charts and safety code requirements for a given application.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will analyze potential design flaws and overloading to provide solutions and take corrective measures.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

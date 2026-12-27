@@ -127,7 +127,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify the responsibilities of each component of the criminal justice system as they relate to laws, investigations, and rules of evidence",
+    "Obtain the knowledge to investigate crimes, traffic accidents, and other public safety hazards",
+    "Develop the skills to complete factual and concise investigations and investigative reports",
+    "Obtain the knowledge and capabilities to establish positive interactions and develop partnerships between law enforcement and the community"
+   ],
    "careers": [
     "Community Service Officers"
    ]
@@ -260,5 +265,56 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/community-service-officer-fall-2024",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Community Service Officer",
+   "printed_award": "Certificate of Achievement-Advanced (COA-A)",
+   "printed_control_number": "41326",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "community-service-officer-fall-2024"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify the responsibilities of each component of the criminal justice system as they relate to laws, investigations, and rules of evidence",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Obtain the knowledge to investigate crimes, traffic accidents, and other public safety hazards",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop the skills to complete factual and concise investigations and investigative reports",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Obtain the knowledge and capabilities to establish positive interactions and develop partnerships between law enforcement and the community",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

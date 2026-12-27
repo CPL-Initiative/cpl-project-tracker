@@ -5,7 +5,8 @@
      (T) each of the four addresses opens its own tab under the right card, with its own heading, Find and table names;
      (D) each tab's details suit it: a course or a program with its statements, or one statement and where it is used;
      (N) a card's number is the daily live count, and a count the file does not carry is never a zero;
-     (S) a layout somebody saved while the unique lists were cards still opens.
+     (S) a layout somebody saved while the unique lists were cards still opens;
+     (B) a list the college sets for a department says so beside the outcomes, in both PLO tabs, and no other program's does.
    Run: node tests/cc_outcome_cards.test.js (NODE_PATH at a jsdom install). */
 "use strict";
 const fs = require("fs"), path = require("path"), { JSDOM } = require("jsdom");
@@ -14,7 +15,8 @@ const results = [], check = (name, ok, seen) => results.push([name, !!ok, seen])
 const SAME = "1. Weld a fillet joint to code.";   /* a college numbers its statements, and the list never proposes the words without the number */
 const COURSES = [{ id: 1, college: "Alpha College", course_code: "WELD 10", course_title: "Welding One", outcomes: [SAME, "Read a blueprint."], source_kind: "outline" },
   { id: 2, college: "Beta College", course_code: "WLD 5", course_title: "Basic Welding", outcomes: [SAME], source_kind: "outline" }];
-const PROGRAMS = [{ college: "Alpha College", program_title: "Welding Technology", award: "A.S. Degree", control_number: "00001", plos: ["Work safely in a shop.", "Pass a welding test."] }];
+const PROGRAMS = [{ college: "Alpha College", program_title: "Welding Technology", award: "A.S. Degree", control_number: "00001", plos: ["Work safely in a shop.", "Pass a welding test."] },
+  { college: "Beta College", program_title: "Bread Baking", award: "Noncredit program", control_number: "00002", plos: ["Bake a loaf."], plo_flag: "outcomes_set_by_the_department" }];
 const PRIO = JSON.parse(read("kb/status/priority_items.json"));
 
 function mount(saved, onFile, counted) {   /* counted: the database says how many records a read has */
@@ -23,7 +25,7 @@ function mount(saved, onFile, counted) {   /* counted: the database says how man
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { store[k] = null; } }, configurable: true });
   w.fetch = (url) => {
     const p = String(url).replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0];
-    const live = /course_outcomes/.test(url) ? COURSES : /program_requirement_records/.test(url) ? PROGRAMS : /supabase/.test(url) ? [] : null;
+    const live = /course_outcomes/.test(url) ? COURSES : /program_requirement_records/.test(url) ? (counted ? PROGRAMS.slice(0, 1) : PROGRAMS) : /supabase/.test(url) ? [] : null;
     const t = live ? JSON.stringify(live) : p === "kb/status/priority_items.json" ? JSON.stringify(Object.assign({}, PRIO, { on_file: onFile })) : fs.existsSync(path.join(ROOT, p)) ? read(p) : null;
     return Promise.resolve({ ok: t != null, status: t == null ? 404 : 200, headers: { get: (h) => (counted && live && live.length && /content-range/i.test(h) ? "0-" + (live.length - 1) + "/" + live.length : null) }, text: () => Promise.resolve(t || ""),
       json: () => (t == null ? Promise.reject(new Error("404")) : Promise.resolve().then(() => JSON.parse(t))) });
@@ -67,6 +69,12 @@ const txt = (n) => ((n || {}).textContent || "").replace(/\s+/g, " ").trim();
     const first = m.$$(".ccol-table tbody tr").find((r) => txt(r).indexOf(NAMED[tab]) === 0 && (tab !== "slos" || /Alpha College/.test(txt(r))));
     (first.querySelector("button, a") || first.querySelector("td")).click(); await m.settle();
     seen[tab].details = txt(m.$("#ccol-side") || m.$(".ccol-side"));
+    const DEPT = { program_plos: "Bread Baking", plos: "Bake a loaf." };
+    if (DEPT[tab]) {
+      const other = m.$$(".ccol-table tbody tr").find((r) => txt(r).indexOf(DEPT[tab]) === 0);
+      (other.querySelector("button, a") || other.querySelector("td")).click(); await m.settle();
+      seen[tab].department = txt(m.$("#ccol-side") || m.$(".ccol-side"));
+    }
   }
   const tabs = Object.keys(WANT), said = JSON.stringify(seen).slice(0, 1200);
   check("(T) ⭐ each of the four addresses opens its own tab under the right card", tabs.every((t) => seen[t].card === WANT[t][0] && seen[t].on === WANT[t][1] && seen[t].off === WANT[t][2]), said);
@@ -78,6 +86,11 @@ const txt = (n) => ((n || {}).textContent || "").replace(/\s+/g, " ").trim();
   check("(D) ⭐ programs the same way",
     /Welding Technology/.test(seen.program_plos.rows.join()) && /Pass a welding test/.test(seen.program_plos.details)
     && seen.plos.rows.some((r) => /Work safely in a shop/.test(r)) && /Welding Technology/.test(seen.plos.details) && !/Pass a welding test/.test(seen.plos.details), [seen.program_plos, seen.plos]);
+
+  check("(B) ⭐ a list set for a department says so in both PLO tabs, and another program's does not",
+    ["program_plos", "plos"].every((t) => /Bake a loaf\./.test(seen[t].department) && /Bread Baking/.test(seen[t].department)
+      && seen[t].department.split("Set by the department for all its programs.").length === 2 && !/Set by the department/.test(seen[t].details)),
+    [seen.program_plos.department, seen.plos.department]);
 
   check("(D) ⭐ no tab prints what does not belong to it: another kind of outcome, skills, a proposed title or a missing description",
     tabs.every((t) => !/Proposed title|No synthesized description|No skill statements|No program learning outcomes|No student learning outcomes/.test(seen[t].details)), tabs.map((t) => seen[t].details));

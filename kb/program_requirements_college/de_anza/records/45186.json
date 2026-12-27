@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critically examine and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionalityx and anti-racism as studied in any one or more of the core four disciplines (Native American Studies, African American Studies, Asian American Studies, and Chicanx or Latinx Studies) or similar fields",
+    "Apply theory and knowledge produced by one or more of the core four disciplines (i.e., Native American Studies, Chicanx or Latinx Studies, African American Studies, Asian American Studies) or similar fields that describe an understanding of epistemologies, critical events, histories, cultures, cultural identity, cultural philosophies, intellectual traditions, contributions, lived experiences, generational trauma and all manner of struggles of those groups with a particular emphasis on systemic oppression, identity formation, agency and group affirmation",
+    "Critically analyze the intersection of race, racism and white supremacy as they relate to class, gender, sexuality, sexual orientation, social status, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language or age, in Native American, African American, Asian American, Chicanx or Latinx or similar communities in the United States",
+    "Critically examine, in historical and intersectional context, how struggle, resistance and the quest for justice (including racial, social, educational, political or economic justice), solidarity and liberation, as experienced and enacted by Native American Studies, Chicanx or Latinx Studies, African American Studies, Asian American Studies and similar fields, as people of color in the United States, are relevant to current and structural issues. Such issues may be communal, national, international and transnational politics, for example, in immigration, reparations, settler-colonialism, multiculturalism or language policies",
+    "Describe and actively engage with anti-racist, abolitionist, anti-colonial and anti-imperial thought, issues, practices and movements in Native American Studies, Chicanx or Latinx Studies, African American Studies, Asian American Studies and similar fields as people of color in the United States seeking to build a just and equitable society"
+   ],
    "careers": [
     "community organizing",
     "nonprofit organizations",
@@ -469,5 +475,63 @@
    "No program learning outcomes appear in the text; the program description is cut off mid-sentence."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/ethnic-studies-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Ethnic Studies",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "45186",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "ethnic-studies-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critically examine and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, antiblackness, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, exploitation colonialism, xenophobia, intersectionalityx and anti-racism as studied in any one or more of the core four disciplines (Native American Studies, African American Studies, Asian American Studies, and Chicanx or Latinx Studies) or similar fields",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply theory and knowledge produced by one or more of the core four disciplines (i.e., Native American Studies, Chicanx or Latinx Studies, African American Studies, Asian American Studies) or similar fields that describe an understanding of epistemologies, critical events, histories, cultures, cultural identity, cultural philosophies, intellectual traditions, contributions, lived experiences, generational trauma and all manner of struggles of those groups with a particular emphasis on systemic oppression, identity formation, agency and group affirmation",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critically analyze the intersection of race, racism and white supremacy as they relate to class, gender, sexuality, sexual orientation, social status, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language or age, in Native American, African American, Asian American, Chicanx or Latinx or similar communities in the United States",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Critically examine, in historical and intersectional context, how struggle, resistance and the quest for justice (including racial, social, educational, political or economic justice), solidarity and liberation, as experienced and enacted by Native American Studies, Chicanx or Latinx Studies, African American Studies, Asian American Studies and similar fields, as people of color in the United States, are relevant to current and structural issues. Such issues may be communal, national, international and transnational politics, for example, in immigration, reparations, settler-colonialism, multiculturalism or language policies",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Describe and actively engage with anti-racist, abolitionist, anti-colonial and anti-imperial thought, issues, practices and movements in Native American Studies, Chicanx or Latinx Studies, African American Studies, Asian American Studies and similar fields as people of color in the United States seeking to build a just and equitable society",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

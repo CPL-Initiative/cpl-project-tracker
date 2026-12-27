@@ -1,0 +1,22 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 253 of 254 hold none (Apprenticeship: Carpentry, Framing A.S. 13232 on page 317; Communications A.A. 11929 on page 97 holds four). Question: does the page the program record was read from print the program's learning outcomes, and under what heading? The catalog is one PDF, so one load prints every page that names an outcome, line for line; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Santiago Canyon College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "outcomes?",
+  "\\bPS?LOs?\\b",
+  "Carpentry, Framing"
+ ],
+ "pdf_page_cap": 900,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf"
+  }
+ ]
+}

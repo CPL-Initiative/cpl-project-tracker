@@ -135,7 +135,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Transfer to a four-year institution",
+    "Have a broad background in the fundamentals of business leading to a career in management, finance, teaching, or entrepreneurship"
+   ],
    "careers": [
     "business",
     "industry",
@@ -317,5 +320,45 @@
   "STATC1000E",
   "STATC1000H"
  ],
- "source_coverage": 0.917
+ "source_coverage": 0.917,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=94",
+   "heading": "Learning Outcomes",
+   "printed_title": "Business Administration 2.0, AS-T",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "42991",
+   "printed_sets": [
+    "Business Administration- AST 2.0"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "362e1afe-009a-11f0-9c01-295e73484400"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Transfer to a four-year institution",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a broad background in the fundamentals of business leading to a career in management, finance, teaching, or entrepreneurship",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

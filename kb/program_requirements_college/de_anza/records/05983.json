@@ -144,7 +144,12 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Design and relate messages clearly and confidently",
+    "Use a range of speaking, listening and collaboration skills",
+    "Think and engage critically in a wide range of discourse",
+    "Use communication for academic and career advancement"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -336,5 +341,56 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/communication-studies-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Communication Studies",
+   "printed_award": "Associate in Arts (A.A.) Degree",
+   "printed_control_number": "05983",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "communication-studies-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and relate messages clearly and confidently",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use a range of speaking, listening and collaboration skills",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Think and engage critically in a wide range of discourse",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use communication for academic and career advancement",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

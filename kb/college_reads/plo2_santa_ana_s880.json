@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second read. The page prints its outcomes after the course list or above it (read 52156348010) and the filed record holds none. This opens the same page once more as a browser draws it and prints the markup around the outcomes heading, so the reader can take each printed item whole. Commercial Art: Mural/Illustration 35672. A read of the named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Santa Ana College",
+ "questions": {
+  "outcomes": "Whether this page prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36408",
+   "network": true,
+   "network_find": [
+    "utcome(s)",
+    "utcomes",
+    "u003cli"
+   ]
+  }
+ ]
+}

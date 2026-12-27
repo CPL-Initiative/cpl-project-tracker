@@ -1,0 +1,31 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second read of Santiago Canyon's public eLumen view. The view opened with no department chosen and called no program (read 52159988192); its settings name a program outcomes step and a control number. The view opens a department from its own address (?orgEntityId=, as Palo Verde's does), so this asks for Accounting, 96, and prints the data the page's own scripts fetch, to learn which call lists programs and which answers their outcomes. One page, once; no model call and no table write.",
+ "college": "Santiago Canyon College",
+ "questions": {
+  "program_call": "Which of the public view's own calls lists a department's programs, and whether a program's answer carries its outcomes and its control number."
+ },
+ "keywords": [
+  "[Pp]rogram",
+  "[Oo]utcome"
+ ],
+ "outside_hosts": {
+  "elumenapp.com": "Santiago Canyon's outline system: the college's own public view is on this vendor's host (sccollege.elumenapp.com), and its scripts call api-prod.elumenapp.com."
+ },
+ "pages": [
+  {
+   "answers": [
+    "program_call"
+   ],
+   "url": "https://sccollege.elumenapp.com/public/?orgEntityId=96",
+   "network": true,
+   "network_hosts": [
+    "api-prod.elumenapp.com"
+   ],
+   "network_find": [
+    "utcome",
+    "ontrolNumber"
+   ],
+   "links": "program|public"
+  }
+ ]
+}

@@ -129,7 +129,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will analyze individual health and fitness levels and create individual exercise programs.",
+    "Students will apply and demonstrate exercise testing skills and techniques to real-world situations, such as individual client fitness assessments.",
+    "Students will adapt to diverse populations and fitness levels and have an awareness of special needs individuals.",
+    "Students will apply fitness concepts, definitions, and principles to personal training, group fitness instructions, or health and fitness settings.",
+    "Students will have a career in the personal training or fitness instructor field, or transfer to a 4-year institution, within 3 years."
+   ],
    "careers": [
     "fitness instructors",
     "health and fitness industry"
@@ -296,5 +302,63 @@
   ]
  },
  "extracted_run": 43154073220,
- "read_run": "38843465712"
+ "read_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/FITNESS SPECIALIST",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/FITNESS SPECIALIST – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will analyze individual health and fitness levels and create individual exercise programs.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will apply and demonstrate exercise testing skills and techniques to real-world situations, such as individual client fitness assessments.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will adapt to diverse populations and fitness levels and have an awareness of special needs individuals.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will apply fitness concepts, definitions, and principles to personal training, group fitness instructions, or health and fitness settings.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will have a career in the personal training or fitness instructor field, or transfer to a 4-year institution, within 3 years.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

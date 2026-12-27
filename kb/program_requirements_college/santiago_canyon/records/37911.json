@@ -130,7 +130,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the advanced skills necessary to work with students in an after school program setting that includes knowledge of academic support/enrichment and activity programming."
+   ],
    "careers": []
   },
   "blocks": [
@@ -252,5 +254,38 @@
   "EDUC113",
   "PSYC157"
  ],
- "source_coverage": 0.857
+ "source_coverage": 0.857,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=53",
+   "heading": "Learning Outcomes",
+   "printed_title": "After School Program Associate Teacher, CA",
+   "printed_award": "Certificate requiring 12 to fewer than 18 semester units (approved by Chancellor’s Office) (valid only through 2018-2019)",
+   "printed_control_number": "37911",
+   "printed_sets": [
+    "After School Program Associate Teacher, CERT"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "11662b5d-0099-11f0-9c01-158c1285ec07"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the advanced skills necessary to work with students in an after school program setting that includes knowledge of academic support/enrichment and activity programming.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

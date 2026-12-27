@@ -121,7 +121,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will apply the definitions, concepts, statutes, and constitutional principles covered in the POST Learning Domains to law enforcement work.",
+    "Given scripted scenarios, students will demonstrate proficiency in handling situations involving a variety of law enforcement-related incidents.",
+    "Students will analyze ethical dilemmas encountered in law enforcement and decide on the correct ethical choice.",
+    "Students will demonstrate self-defense skills in a safe and proficient manner.",
+    "Students will demonstrate firearms skills in a safe and proficient manner.",
+    "Students will demonstrate emergency vehicle operations in a safe and proficient manner.",
+    "Students will prepare an accurate and complete arrest report that meets the requirements of law enforcement agencies.",
+    "Students will use the certificate as a platform for a career as a peace officer."
+   ],
    "careers": [
     "entry-level police officers"
    ]
@@ -188,5 +197,85 @@
    "Row subtotals printed: 7.0-8.0, 8.5-9.0, 21.5-23.0."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 65,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_renamed",
+  "why": "the page says POLICE ACADEMY/BASIC POLICE ACADEMY; the section names no other certificate for the whole academy",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "BASIC POLICE TRAINING",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "BASIC POLICE TRAINING – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will apply the definitions, concepts, statutes, and constitutional principles covered in the POST Learning Domains to law enforcement work.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Given scripted scenarios, students will demonstrate proficiency in handling situations involving a variety of law enforcement-related incidents.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will analyze ethical dilemmas encountered in law enforcement and decide on the correct ethical choice.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate self-defense skills in a safe and proficient manner.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will demonstrate firearms skills in a safe and proficient manner.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will demonstrate emergency vehicle operations in a safe and proficient manner.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Students will prepare an accurate and complete arrest report that meets the requirements of law enforcement agencies.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Students will use the certificate as a platform for a career as a peace officer.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

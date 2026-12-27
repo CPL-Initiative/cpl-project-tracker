@@ -145,7 +145,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a general understanding of human anatomy, human physiology, and the mechanics of human movement.",
+    "Demonstrate practical application of fitness concepts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -622,5 +625,45 @@
   "STATC1000",
   "STATC1000H"
  ],
- "source_coverage": 0.882
+ "source_coverage": 0.882,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=167",
+   "heading": "Learning Outcomes",
+   "printed_title": "Kinesiology, AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32434",
+   "printed_sets": [
+    "Kinesiology, AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "5c0659ec-dffb-11ef-99df-ada05a965516"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a general understanding of human anatomy, human physiology, and the mechanics of human movement.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate practical application of fitness concepts.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

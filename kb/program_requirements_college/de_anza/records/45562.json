@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate awareness of digital tools as an effective and important aspect of user interface design",
+    "Demonstrate the ability to apply user-centered design principles and methodologies to create intuitive, accessible and engaging digital experiences that meet the needs and preferences of diverse user demographics",
+    "Demonstrate proficiency in heuristic methods, problem-solving and critical thinking, employing analytical and creative strategies to identify user pain points, anticipate user needs and propose innovative design solutions that address complex design challenges",
+    "Demonstrate strong visual communication skills, utilizing typography, color theory, layout design and visual hierarchy to craft visually compelling and cohesive user interfaces that enhance usability, readability and brand identity",
+    "Demonstrate a proficient application of prototyping techniques and iterative design processes, utilizing industry-standard tools to rapidly develop and refine interactive prototypes that effectively communicate design concepts and gather user feedback"
+   ],
    "careers": []
   },
   "blocks": [
@@ -305,5 +311,63 @@
    "The program description is cut off; no program learning outcomes or careers appear in the supplied text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/ui-ux-user-interface-user-experience-design-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "UI/UX: User Interface/User Experience Design",
+   "printed_award": "Certificate of Achievement-Advanced (COA-A)",
+   "printed_control_number": "45562",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "ui-ux-user-interface-user-experience-design-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate awareness of digital tools as an effective and important aspect of user interface design",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to apply user-centered design principles and methodologies to create intuitive, accessible and engaging digital experiences that meet the needs and preferences of diverse user demographics",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate proficiency in heuristic methods, problem-solving and critical thinking, employing analytical and creative strategies to identify user pain points, anticipate user needs and propose innovative design solutions that address complex design challenges",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate strong visual communication skills, utilizing typography, color theory, layout design and visual hierarchy to craft visually compelling and cohesive user interfaces that enhance usability, readability and brand identity",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate a proficient application of prototyping techniques and iterative design processes, utilizing industry-standard tools to rapidly develop and refine interactive prototypes that effectively communicate design concepts and gather user feedback",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

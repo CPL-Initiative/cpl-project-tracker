@@ -123,7 +123,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Work efficiently with Windows-based applications using common, cross-application keyboard shortcuts; e.g., save, open, print, copy, paste, etc.",
+    "Demonstrate competence in a variety of Windows-based applications."
+   ],
    "careers": [
     "high-level administrative support positions"
    ]
@@ -216,5 +219,45 @@
   "VBUS304",
   "WKPR500"
  ],
- "source_coverage": 0.875
+ "source_coverage": 0.875,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "heading": "Learning Outcomes",
+   "printed_title": "Executive Secretary/Administrative Assistant, CC",
+   "printed_award": "Non-Credit award requiring from 288 to fewer than 480 hours",
+   "printed_control_number": "24426",
+   "printed_sets": [
+    "Executive Secretary/Administrative Assistant, CC"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "f51ea7c7-4819-11e9-a36f-b9eb836f35ba"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Work efficiently with Windows-based applications using common, cross-application keyboard shortcuts; e.g., save, open, print, copy, paste, etc.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate competence in a variety of Windows-based applications.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

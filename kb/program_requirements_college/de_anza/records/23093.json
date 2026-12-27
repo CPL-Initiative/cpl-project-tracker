@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to work in a variety of settings with children and families with a commitment to uphold ethical standards",
+    "Recognize the importance of community engagement and their role as local, national and global advocates for children, families and the community",
+    "Integrate developmentally appropriate practices and apply them to curriculum design for teaching young children",
+    "Demonstrate skills in building culturally responsive partnerships with children and families"
+   ],
    "careers": [
     "early childhood workers",
     "educators"
@@ -345,5 +350,56 @@
   ]
  },
  "extracted_run": "47303461228",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/child-development-fall-2022",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Child Development",
+   "printed_award": "Certificate of Achievement-Advanced (COA-A)",
+   "printed_control_number": "23093",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "child-development-fall-2022"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to work in a variety of settings with children and families with a commitment to uphold ethical standards",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize the importance of community engagement and their role as local, national and global advocates for children, families and the community",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate developmentally appropriate practices and apply them to curriculum design for teaching young children",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate skills in building culturally responsive partnerships with children and families",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

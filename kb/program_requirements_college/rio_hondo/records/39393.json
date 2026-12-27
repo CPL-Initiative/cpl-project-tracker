@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to demonstrate an understanding of how the music business functions and the role of professionals in the industry.",
+    "Students will be able to demonstrate a second-year undergraduate level competency in music theory and musicianship through four-part chorale writing, analysis, audiation, and dictation of diatonic music examples.",
+    "Students will be able to utilize contemporary compositional styles and techniques for the purpose of training for work as composers in the music as well as scoring films, video games, and other media.",
+    "Students will be able to analyze complex musical compositions."
+   ],
    "careers": [
     "composers"
    ]
@@ -204,5 +209,56 @@
    "Careers taken from the description: 'training to work as composers in the music, television/film, video game, and other media industries'; only the job title 'composers' was recorded."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "MUSIC TECHNOLOGY/MUSIC COMPOSITION",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "MUSIC TECHNOLOGY/MUSIC COMPOSITION – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to demonstrate an understanding of how the music business functions and the role of professionals in the industry.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to demonstrate a second-year undergraduate level competency in music theory and musicianship through four-part chorale writing, analysis, audiation, and dictation of diatonic music examples.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to utilize contemporary compositional styles and techniques for the purpose of training for work as composers in the music as well as scoring films, video games, and other media.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to analyze complex musical compositions.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

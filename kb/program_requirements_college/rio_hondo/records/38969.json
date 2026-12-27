@@ -129,7 +129,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to analyze and organize fitness and sport management and operations; and to communicate effectively, both written and verbally, in professional fitness and sport settings.",
+    "Students will be able to demonstrate sensitivity to a multicultural community, including related social issues; and skills in leadership, communication, collaboration, and managing personnel.",
+    "Students will be able to demonstrate a professional understanding of the legal aspects of sport and ethics and apply those principles to managing fitness and sport businesses.",
+    "Students will be able to achieve academic and practical foundations with the ultimate goal of employment in the fitness and/or sport management industries."
+   ],
    "careers": []
   },
   "blocks": [
@@ -202,5 +207,56 @@
    "The catalog text is cut off mid-sentence at the end of the KIN 159 course description."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/FITNESS AND SPORT MANAGEMENT",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/FITNESS AND SPORT MANAGEMENT – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to analyze and organize fitness and sport management and operations; and to communicate effectively, both written and verbally, in professional fitness and sport settings.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to demonstrate sensitivity to a multicultural community, including related social issues; and skills in leadership, communication, collaboration, and managing personnel.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to demonstrate a professional understanding of the legal aspects of sport and ethics and apply those principles to managing fitness and sport businesses.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to achieve academic and practical foundations with the ultimate goal of employment in the fitness and/or sport management industries.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

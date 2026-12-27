@@ -107,7 +107,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Be prepared to pass the California Real Estate Sales Associate Exam.",
+    "Be prepared to obtain an entry-level job in a Real Estate field of their choice.",
+    "Transfer to a four-year institution."
+   ],
    "careers": []
   },
   "blocks": [
@@ -257,5 +261,52 @@
   },
   "staged_sha256": "987450bdf0fa0f538486e9365f348b455e56aa0cb43a6b1813a12c18f28a3cbb",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=107",
+   "heading": "Learning Outcomes",
+   "printed_title": "Real Estate, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11869",
+   "printed_sets": [
+    "Real Estate, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "8396142d-bd62-11ef-b57e-c725be1a9018"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Be prepared to pass the California Real Estate Sales Associate Exam.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Be prepared to obtain an entry-level job in a Real Estate field of their choice.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Transfer to a four-year institution.",
+    "lines": [
+     4
+    ]
+   }
+  ]
  }
 }

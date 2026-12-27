@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to write complex songs by incorporating contemporary harmony and form.",
+    "Students will be able to analyze complex songs in order to identify genre, form, structure, groove, and lyrical elements.",
+    "Students will be able to create a lead sheet, score, and parts for strings, horn section, and back-up harmonies.",
+    "Students will be able to compose melodies and their accompaniment using harmony or counterpoint.",
+    "Students will be able to demonstrate a second-year undergraduate level competency in music theory and musicianship through four-part chorale writing, analysis, audiation, and dictation of diatonic music examples.",
+    "Students will be able to collaborate effectively through group project-based learning."
+   ],
    "careers": []
   },
   "blocks": [
@@ -194,5 +201,70 @@
    "The page prints no program learning outcomes and no careers."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "MUSIC TECHNOLOGY/ADVANCED SONGWRITING AND ARRANGING",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "MUSIC TECHNOLOGY/ADVANCED SONGWRITING AND ARRANGING – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to write complex songs by incorporating contemporary harmony and form.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to analyze complex songs in order to identify genre, form, structure, groove, and lyrical elements.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to create a lead sheet, score, and parts for strings, horn section, and back-up harmonies.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to compose melodies and their accompaniment using harmony or counterpoint.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to demonstrate a second-year undergraduate level competency in music theory and musicianship through four-part chorale writing, analysis, audiation, and dictation of diatonic music examples.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will be able to collaborate effectively through group project-based learning.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

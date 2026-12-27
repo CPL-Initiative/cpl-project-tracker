@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will effectively communicate design concepts and technical information through sketches, technical illustrations, flowcharts, and digital portfolios using appropriate industry conventions and standards.",
+    "Students will demonstrate proficiency with current CAD and parametric modeling software to efficiently create, modify, and present engineering designs in both 2D and 3D environments.",
+    "Students will produce comprehensive sets of working drawings and documentation—including assemblies, details, bills of materials, and manufacturing information—suitable for fabrication, communication, and presentation of design intent.",
+    "Students will design mechanical and engineered products by applying design principles, parametric modeling, and problem-solving strategies to develop functional solutions that meet given specifications and constraints.",
+    "Students will create accurate 2D drawings and 3D models using hand drafting and CAD tools, applying appropriate geometry, dimensioning, tolerancing, and visualization techniques in accordance with ANSI/ASME/ISO standards."
+   ],
    "careers": [
     "technical",
     "mechanical",
@@ -303,5 +309,63 @@
    "Careers are taken from the program description ('technical, mechanical and manufacturing careers' and the industries listed for employment); job titles in course descriptions (e.g., designer, CADD drafter) were not included."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ENGINEERING DESIGN TECHNOLOGY",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ENGINEERING DESIGN TECHNOLOGY – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will effectively communicate design concepts and technical information through sketches, technical illustrations, flowcharts, and digital portfolios using appropriate industry conventions and standards.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate proficiency with current CAD and parametric modeling software to efficiently create, modify, and present engineering designs in both 2D and 3D environments.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will produce comprehensive sets of working drawings and documentation—including assemblies, details, bills of materials, and manufacturing information—suitable for fabrication, communication, and presentation of design intent.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will design mechanical and engineered products by applying design principles, parametric modeling, and problem-solving strategies to develop functional solutions that meet given specifications and constraints.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will create accurate 2D drawings and 3D models using hand drafting and CAD tools, applying appropriate geometry, dimensioning, tolerancing, and visualization techniques in accordance with ANSI/ASME/ISO standards.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

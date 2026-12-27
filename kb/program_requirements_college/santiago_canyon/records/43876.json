@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Operate a drone, in compliance with FAA regulations, and use it to take photographs"
+   ],
    "careers": []
   },
   "blocks": [
@@ -166,5 +168,38 @@
   "VFOTO100",
   "VFOTO101"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "heading": "Learning Outcomes",
+   "printed_title": "Drone Operation and Photography, CC",
+   "printed_award": "Non-Credit award requiring from 96 to fewer than 144 hours",
+   "printed_control_number": "43876",
+   "printed_sets": [
+    "Aerial Drone Photography"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "8e4ecfab-9591-11ee-a5a0-af59e86e1c42"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Operate a drone, in compliance with FAA regulations, and use it to take photographs",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

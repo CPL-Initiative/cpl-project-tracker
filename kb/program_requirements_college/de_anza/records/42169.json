@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Perform IT support tasks including computer assembly, setting up wireless networking, installing programs",
+    "Configure permissions and file systems, and provide for security on systems using Linux system, Windows system and Domain Name Systems",
+    "Interact with users to diagnose and debug and where needed develop appropriate documentation to support the user"
+   ],
    "careers": [
     "IT support"
    ]
@@ -185,5 +189,49 @@
    "Career taken from the description: 'prepared to fill entry-level positions in IT support'. The CompTIA A+ exams and the Google IT Support Professional Certificate are credentials, not careers."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/information-technology-technical-support-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Information Technology Technical Support",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "42169",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "information-technology-technical-support-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Perform IT support tasks including computer assembly, setting up wireless networking, installing programs",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Configure permissions and file systems, and provide for security on systems using Linux system, Windows system and Domain Name Systems",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Interact with users to diagnose and debug and where needed develop appropriate documentation to support the user",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

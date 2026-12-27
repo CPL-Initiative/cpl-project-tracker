@@ -123,7 +123,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate appropriate decision-making skills on-the-job.",
+    "Demonstrate basic touch-typing proficiency."
+   ],
    "careers": []
   },
   "blocks": [
@@ -180,5 +183,45 @@
   "WKPR14",
   "WKPR9"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "heading": "Learning Outcomes",
+   "printed_title": "Technical Skills for Higher Learning, CC",
+   "printed_award": "Non-Credit award requiring from 144 to fewer than 192 hours",
+   "printed_control_number": "36216",
+   "printed_sets": [
+    "Technical Skills for Higher Learning"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "7369b822-5ef5-11ed-8bb5-2f6bde5f2e29"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate appropriate decision-making skills on-the-job.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate basic touch-typing proficiency.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

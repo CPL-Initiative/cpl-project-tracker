@@ -130,7 +130,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will identify, analyze, and evaluate creative forms of writing with an emphasis on the novel and how it is distinguished as a literary genre in regards to narrative structure, point of view, character development, setting, theme, style, imagery, and symbolism.",
+    "Students will brainstorm, draft, revise, and produce their own pieces of nonfiction and fiction to final completion.",
+    "Students will employ critical thinking skills, research strategies, revision techniques, and correct grammar and usage in the development of their own writing."
+   ],
    "careers": []
   },
   "blocks": [
@@ -211,5 +215,49 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "CREATIVE WRITING/NOVEL WRITING",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "CREATIVE WRITING/NOVEL WRITING – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will identify, analyze, and evaluate creative forms of writing with an emphasis on the novel and how it is distinguished as a literary genre in regards to narrative structure, point of view, character development, setting, theme, style, imagery, and symbolism.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will brainstorm, draft, revise, and produce their own pieces of nonfiction and fiction to final completion.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will employ critical thinking skills, research strategies, revision techniques, and correct grammar and usage in the development of their own writing.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

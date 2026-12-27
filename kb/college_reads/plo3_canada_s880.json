@@ -1,0 +1,20 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), third read. The assessment office's page says that the program outcomes are on the department pages (read 52158277791). This asks for one department's page, Accounting, whose two programs hold no outcomes (05701, 20424). A read of the named page, once; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Cañada College",
+ "questions": {
+  "outcomes": "Whether this page prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.canadacollege.edu/accounting/index.php"
+  }
+ ]
+}

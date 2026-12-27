@@ -1,0 +1,22 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), third read. Section 11 of the catalog, Learning Outcomes - Program & Institutional Level Outcomes, answered 365,304 characters on one line, and the runner's log printed none of it (read 52158277791). The reader now prints such a line in parts, so this asks for the same section again. A read of the named page, once; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Rio Hondo College",
+ "questions": {
+  "outcomes": "Whether this page prints program learning outcomes, for which programs, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b"
+ ],
+ "capture_lines": 20000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22171",
+   "capture_view": true
+  }
+ ]
+}

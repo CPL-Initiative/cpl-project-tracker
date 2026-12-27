@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will access legal rules and regulations from a variety of resources (state and federal), providing the opportunity to acquire the knowledge and hand skills demanded of modern transportation specialists.",
+    "Students will be able to describe and demonstrate simulated on-the-job conditions regarding the nine congressional alternative fuel sources.",
+    "Students who complete the career path cartographically examine and assemble information for a target audience who might use the alternative fuel types.",
+    "Regardless of career path (private, government, or fleet), the Alternative Fuels AS degree or CoA student obtains transferable credit to a university and points towards qualifying as a certified CSA Fuel Tank Inspector.",
+    "Students will be able to pass the safety requirements with complete knowledge of NFPA, CSA, CGA 6.4, and OSHA standards."
+   ],
    "careers": [
     "technicians specializing in alternative fuels and advanced transportation technology"
    ]
@@ -207,5 +213,63 @@
    "The description notes CSU GE or IGETC may be used in some cases with counselor approval; recorded the named patterns RHC GE or Cal-GETC."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "AUTOMOTIVE/ALTERNATIVE FUELS AND ADVANCED TRANSPORTATION TECHNOLOGY",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "AUTOMOTIVE/ALTERNATIVE FUELS AND ADVANCED TRANSPORTATION TECHNOLOGY – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will access legal rules and regulations from a variety of resources (state and federal), providing the opportunity to acquire the knowledge and hand skills demanded of modern transportation specialists.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to describe and demonstrate simulated on-the-job conditions regarding the nine congressional alternative fuel sources.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students who complete the career path cartographically examine and assemble information for a target audience who might use the alternative fuel types.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Regardless of career path (private, government, or fleet), the Alternative Fuels AS degree or CoA student obtains transferable credit to a university and points towards qualifying as a certified CSA Fuel Tank Inspector.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to pass the safety requirements with complete knowledge of NFPA, CSA, CGA 6.4, and OSHA standards.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

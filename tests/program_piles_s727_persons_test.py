@@ -29,6 +29,7 @@ MIG = os.path.join(ROOT, "kb", "migrations", "2026-11-25_s727f_prreq_piles_%s.sq
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s727_persons as W  # noqa: E402
+import _program_requirements_college as C  # noqa: E402
 
 ROWS = {("De Anza College", "45499"): "unit_line_not_read", ("Santa Monica College", "10345"): "noted_no_total",
         ("Santa Monica College", "43765"): "lists_not_closed", ("Clovis Community College", "33501"): "lists_not_closed",
@@ -107,7 +108,7 @@ check(W.plan(write=False)["rows"] == [], "a second run plans none")
 images = NG._load_images(set(c for c, _ in ROWS))
 for r in rec["records"]:
     key = (r["college"], r["control_number"])
-    img = images[key]
+    img = C.before_plo_handover(key[0], images[key])   # less a hand-over's added program outcomes (S819, S880)
     check((img["checks"].get("gaps") or []) == [r["moves_to"]], "%s %s: the image carries its gap" % key)
     check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s %s: the load posts the after-image" % key)
     check(img["record"] == r["before_image"]["record"], "%s %s: the record is unchanged" % key)

@@ -9659,6 +9659,7 @@
      "created": "2026-11-27",
      "governs": [
       "kb/_build_program_ladders.py",
+      "kb/_program_course_count.py",
       "kb/status/program_ladders/index.json"
      ],
      "path": "docs/kb-notes/methodology-stackable-programs-by-course-containment.md",
@@ -9672,7 +9673,7 @@
      ],
      "title": "Stackable programs are found by course containment, not by CIP",
      "type": "methodology",
-     "updated": "2026-11-27"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-06-01",

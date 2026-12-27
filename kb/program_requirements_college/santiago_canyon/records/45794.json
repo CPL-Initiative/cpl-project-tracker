@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate and apply knowledge of the basics of association management, related laws and ethics."
+   ],
    "careers": []
   },
   "blocks": [
@@ -192,5 +194,38 @@
   "VRE57",
   "VRE58"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=285",
+   "heading": "Learning Outcomes",
+   "printed_title": "California-specific Certified Community Association Management (CCAM), CC",
+   "printed_award": "Non-Credit award requiring from 192 to fewer than 288 hours",
+   "printed_control_number": null,
+   "printed_sets": [
+    "California-specific Certified Community Association Management (CCAM) Cert of Proficiency"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "598d679f-05a4-11f0-8b89-5738ad04eb1d"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate and apply knowledge of the basics of association management, related laws and ethics.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

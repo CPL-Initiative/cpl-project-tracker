@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will apply legal definitions, concepts, and principles to law enforcement, courts, or correctional settings.",
+    "Students will communicate information in a clear and organized manner.",
+    "Students will analyze ethical dilemmas encountered in the law enforcement and/or corrections fields and decide on the correct ethical choice.",
+    "Students will apply constitutional, statutory, procedural, and case law to real-life criminal justice situations.",
+    "Students will adapt to the diverse and multicultural nature of American society in the criminal justice setting.",
+    "Students will use the degree or certificate as a platform for a career in the criminal justice field or further study at a 4-year institution."
+   ],
    "careers": [
     "corrections",
     "parole"
@@ -177,5 +184,70 @@
    "Careers taken from the description: 'entry-level positions in the fields of corrections and parole'."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ADMINISTRATION OF JUSTICE/PAROLE",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ADMINISTRATION OF JUSTICE/PAROLE – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will apply legal definitions, concepts, and principles to law enforcement, courts, or correctional settings.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will communicate information in a clear and organized manner.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will analyze ethical dilemmas encountered in the law enforcement and/or corrections fields and decide on the correct ethical choice.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will apply constitutional, statutory, procedural, and case law to real-life criminal justice situations.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will adapt to the diverse and multicultural nature of American society in the criminal justice setting.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will use the degree or certificate as a platform for a career in the criminal justice field or further study at a 4-year institution.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -153,7 +153,13 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply basic animation principles to 2D and 3D characters and objects",
+    "Apply principles of cinematic design to storyboards and environments",
+    "Apply screenwriting fundamentals and sound design skills for creative storytelling",
+    "Apply interdisciplinary skills to animation pre-production and production",
+    "Identify and examine the history of the development of animation and contemporary practices in animation"
+   ],
    "careers": [
     "2D and 3D animators",
     "illustrators",
@@ -575,5 +581,63 @@
    "now": true,
    "words": "electives as needed to reach at least 90 units"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/film-tv-animation-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Film/TV: Animation",
+   "printed_award": "Associate in Arts (A.A.) Degree",
+   "printed_control_number": "09226",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "film-tv-animation-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply basic animation principles to 2D and 3D characters and objects",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply principles of cinematic design to storyboards and environments",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply screenwriting fundamentals and sound design skills for creative storytelling",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply interdisciplinary skills to animation pre-production and production",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify and examine the history of the development of animation and contemporary practices in animation",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

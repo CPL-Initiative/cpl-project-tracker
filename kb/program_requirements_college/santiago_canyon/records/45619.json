@@ -278,7 +278,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demostrate an ability to create and organize an individualized Student Education Plan (SEP).",
+    "Demonstrate responsibility for one's learning and educational goal by fulfilling the Cal-GETC Certificate of Achievement."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1679,5 +1682,45 @@
   "STATC1000H",
   "THEA100"
  ],
- "source_coverage": 0.757
+ "source_coverage": 0.757,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "heading": "Learning Outcomes",
+   "printed_title": "Cal-GETC, CA",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "45619",
+   "printed_sets": [
+    "California General Education Transfer Curriculum (Cal-GETC), CA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "26c082ff-3b92-11f0-a3ce-a5663b088cfd"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demostrate an ability to create and organize an individualized Student Education Plan (SEP).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate responsibility for one's learning and educational goal by fulfilling the Cal-GETC Certificate of Achievement.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

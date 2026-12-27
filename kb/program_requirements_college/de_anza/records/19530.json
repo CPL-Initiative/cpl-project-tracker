@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize the importance of community engagement and their role as local, national and global advocates for children, families and the community",
+    "Integrate early childhood mental health practices to support the development of social and emotional skills in young children",
+    "Demonstrate skills in building relationships with children and families"
+   ],
    "careers": [
     "mental health professionals",
     "ECE educators",
@@ -202,5 +206,49 @@
   ]
  },
  "extracted_run": "47303461228",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/early-childhood-mental-health-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Early Childhood Mental Health",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "19530",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "early-childhood-mental-health-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize the importance of community engagement and their role as local, national and global advocates for children, families and the community",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Integrate early childhood mental health practices to support the development of social and emotional skills in young children",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate skills in building relationships with children and families",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }
