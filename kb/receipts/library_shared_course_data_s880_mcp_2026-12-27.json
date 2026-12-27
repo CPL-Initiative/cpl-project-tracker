@@ -1,0 +1,23 @@
+{
+ "_what": "One record added to the team's Library, by a direct insert, on Sam's typed ask of December 27, 2026: \"put it in the team library\". A team-only page on sharing course data for credit from another college.",
+ "table": "public.cpl_library",
+ "id": "46c1f3a7-8fcf-4fb2-8f26-c7b292187f4b",
+ "slug": "shared-course-data-credit-from-another-college",
+ "added_by": "library-s880@bot",
+ "at": "2026-12-27T20:24:54Z",
+ "rows": 1,
+ "fields_set": {
+  "title": "Shared course data for credit from another college",
+  "kind": "visual",
+  "status": "approved",
+  "home": "web",
+  "division": "cobi",
+  "seen_by": "team",
+  "version": "1",
+  "file_type": "html",
+  "made_on": "2026-12-27",
+  "public_allowed": false
+ },
+ "left_out_of_this_receipt": "The page's link and its audience. The page is private and this repository is public; both stand in the locked table.",
+ "rollback": "delete from public.cpl_library where id = '46c1f3a7-8fcf-4fb2-8f26-c7b292187f4b' and added_by = 'library-s880@bot';"
+}

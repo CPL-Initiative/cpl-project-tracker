@@ -1,0 +1,7665 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "vcccd_oxnard",
+ "load_run": "52165238617",
+ "reads": [
+  "kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1263,
+ "inserted": 1263,
+ "kept": 0,
+ "skipped": 7,
+ "skipped_rows": [
+  {
+   "course_code": "ANTH R107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ANTH R114",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ANTH R119",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "BRS R101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ETHS R107",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ETHS R114",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ETHS R119",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 190785,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AB R001"
+  },
+  {
+   "id": 190786,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AB R001"
+  },
+  {
+   "id": 190787,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AB R002"
+  },
+  {
+   "id": 190788,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AB R002"
+  },
+  {
+   "id": 190789,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AB R003"
+  },
+  {
+   "id": 190790,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AB R003"
+  },
+  {
+   "id": 190791,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AB R004"
+  },
+  {
+   "id": 190792,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AB R004"
+  },
+  {
+   "id": 190793,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AB R005A"
+  },
+  {
+   "id": 190794,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AB R005A"
+  },
+  {
+   "id": 190795,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AB R005B"
+  },
+  {
+   "id": 190796,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AB R005B"
+  },
+  {
+   "id": 190797,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AB R007A"
+  },
+  {
+   "id": 190798,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AB R007A"
+  },
+  {
+   "id": 190799,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AB R007B"
+  },
+  {
+   "id": 190800,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AB R007B"
+  },
+  {
+   "id": 190801,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AC R015"
+  },
+  {
+   "id": 190802,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AC R015"
+  },
+  {
+   "id": 190803,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AC R015L"
+  },
+  {
+   "id": 190804,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AC R015L"
+  },
+  {
+   "id": 190805,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AC R025"
+  },
+  {
+   "id": 190806,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AC R025"
+  },
+  {
+   "id": 190807,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AC R025L"
+  },
+  {
+   "id": 190808,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AC R025L"
+  },
+  {
+   "id": 190809,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AC R035"
+  },
+  {
+   "id": 190810,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AC R035"
+  },
+  {
+   "id": 190811,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AC R045"
+  },
+  {
+   "id": 190812,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AC R045"
+  },
+  {
+   "id": 190813,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AC R191"
+  },
+  {
+   "id": 190814,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AC R191"
+  },
+  {
+   "id": 190815,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ACCT R100"
+  },
+  {
+   "id": 190816,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ACCT R100"
+  },
+  {
+   "id": 190817,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ACCT R101"
+  },
+  {
+   "id": 190818,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ACCT R101"
+  },
+  {
+   "id": 190819,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ACCT R101H"
+  },
+  {
+   "id": 190820,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ACCT R101H"
+  },
+  {
+   "id": 190821,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ACCT R102"
+  },
+  {
+   "id": 190822,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ACCT R102"
+  },
+  {
+   "id": 190823,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ACCT R106"
+  },
+  {
+   "id": 190824,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ACCT R106"
+  },
+  {
+   "id": 190825,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R101"
+  },
+  {
+   "id": 190826,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R101"
+  },
+  {
+   "id": 190827,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R102"
+  },
+  {
+   "id": 190828,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R102"
+  },
+  {
+   "id": 190829,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R103"
+  },
+  {
+   "id": 190830,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R103"
+  },
+  {
+   "id": 190831,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R104"
+  },
+  {
+   "id": 190832,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R104"
+  },
+  {
+   "id": 190833,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R105A"
+  },
+  {
+   "id": 190834,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R105A"
+  },
+  {
+   "id": 190835,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R105B"
+  },
+  {
+   "id": 190836,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R105B"
+  },
+  {
+   "id": 190837,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R106"
+  },
+  {
+   "id": 190838,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R106"
+  },
+  {
+   "id": 190839,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R107"
+  },
+  {
+   "id": 190840,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R107"
+  },
+  {
+   "id": 190841,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R108"
+  },
+  {
+   "id": 190842,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R108"
+  },
+  {
+   "id": 190843,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R109"
+  },
+  {
+   "id": 190844,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R109"
+  },
+  {
+   "id": 190845,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R111"
+  },
+  {
+   "id": 190846,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R111"
+  },
+  {
+   "id": 190847,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R112"
+  },
+  {
+   "id": 190848,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R112"
+  },
+  {
+   "id": 190849,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R113A"
+  },
+  {
+   "id": 190850,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R113A"
+  },
+  {
+   "id": 190851,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R113B"
+  },
+  {
+   "id": 190852,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R113B"
+  },
+  {
+   "id": 190853,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R115"
+  },
+  {
+   "id": 190854,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R115"
+  },
+  {
+   "id": 190855,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R116"
+  },
+  {
+   "id": 190856,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R116"
+  },
+  {
+   "id": 190857,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R117"
+  },
+  {
+   "id": 190858,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R117"
+  },
+  {
+   "id": 190859,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R118"
+  },
+  {
+   "id": 190860,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R118"
+  },
+  {
+   "id": 190861,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R119"
+  },
+  {
+   "id": 190862,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R119"
+  },
+  {
+   "id": 190863,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R120"
+  },
+  {
+   "id": 190864,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R120"
+  },
+  {
+   "id": 190865,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R121"
+  },
+  {
+   "id": 190866,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R121"
+  },
+  {
+   "id": 190867,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R122"
+  },
+  {
+   "id": 190868,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R122"
+  },
+  {
+   "id": 190869,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R123"
+  },
+  {
+   "id": 190870,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R123"
+  },
+  {
+   "id": 190871,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R124"
+  },
+  {
+   "id": 190872,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R124"
+  },
+  {
+   "id": 190873,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R125"
+  },
+  {
+   "id": 190874,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R125"
+  },
+  {
+   "id": 190875,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R200A"
+  },
+  {
+   "id": 190876,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R200A"
+  },
+  {
+   "id": 190877,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R200B"
+  },
+  {
+   "id": 190878,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R200B"
+  },
+  {
+   "id": 190879,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R210A"
+  },
+  {
+   "id": 190880,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R210A"
+  },
+  {
+   "id": 190881,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ADS R210B"
+  },
+  {
+   "id": 190882,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ADS R210B"
+  },
+  {
+   "id": 190883,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANAT R101"
+  },
+  {
+   "id": 190884,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANAT R101"
+  },
+  {
+   "id": 190885,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 190886,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 190887,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 190888,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 190889,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 190890,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 190891,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R102"
+  },
+  {
+   "id": 190892,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R102"
+  },
+  {
+   "id": 190893,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R102H"
+  },
+  {
+   "id": 190894,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R102H"
+  },
+  {
+   "id": 190895,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R103"
+  },
+  {
+   "id": 190896,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R103"
+  },
+  {
+   "id": 190897,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R105"
+  },
+  {
+   "id": 190898,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R105"
+  },
+  {
+   "id": 190899,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R106"
+  },
+  {
+   "id": 190900,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R106"
+  },
+  {
+   "id": 190901,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R107H"
+  },
+  {
+   "id": 190902,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R107H"
+  },
+  {
+   "id": 190903,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R110"
+  },
+  {
+   "id": 190904,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R110"
+  },
+  {
+   "id": 190905,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R111"
+  },
+  {
+   "id": 190906,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R111"
+  },
+  {
+   "id": 190907,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R111H"
+  },
+  {
+   "id": 190908,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R111H"
+  },
+  {
+   "id": 190909,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R113"
+  },
+  {
+   "id": 190910,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R113"
+  },
+  {
+   "id": 190911,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R115"
+  },
+  {
+   "id": 190912,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R115"
+  },
+  {
+   "id": 190913,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R116"
+  },
+  {
+   "id": 190914,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R116"
+  },
+  {
+   "id": 190915,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ANTH R118"
+  },
+  {
+   "id": 190916,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ANTH R118"
+  },
+  {
+   "id": 190917,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R101"
+  },
+  {
+   "id": 190918,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R101"
+  },
+  {
+   "id": 190919,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R104A"
+  },
+  {
+   "id": 190920,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R104A"
+  },
+  {
+   "id": 190921,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R104B"
+  },
+  {
+   "id": 190922,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R104B"
+  },
+  {
+   "id": 190923,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R106A"
+  },
+  {
+   "id": 190924,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R106A"
+  },
+  {
+   "id": 190925,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R106B"
+  },
+  {
+   "id": 190926,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R106B"
+  },
+  {
+   "id": 190927,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R108A"
+  },
+  {
+   "id": 190928,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R108A"
+  },
+  {
+   "id": 190929,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R108B"
+  },
+  {
+   "id": 190930,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R108B"
+  },
+  {
+   "id": 190931,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R110A"
+  },
+  {
+   "id": 190932,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R110A"
+  },
+  {
+   "id": 190933,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R110B"
+  },
+  {
+   "id": 190934,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R110B"
+  },
+  {
+   "id": 190935,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R115"
+  },
+  {
+   "id": 190936,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R115"
+  },
+  {
+   "id": 190937,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R126A"
+  },
+  {
+   "id": 190938,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R126A"
+  },
+  {
+   "id": 190939,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R140"
+  },
+  {
+   "id": 190940,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R140"
+  },
+  {
+   "id": 190941,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R155"
+  },
+  {
+   "id": 190942,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R155"
+  },
+  {
+   "id": 190943,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R160"
+  },
+  {
+   "id": 190944,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R160"
+  },
+  {
+   "id": 190945,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R165"
+  },
+  {
+   "id": 190946,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R165"
+  },
+  {
+   "id": 190947,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R169"
+  },
+  {
+   "id": 190948,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R169"
+  },
+  {
+   "id": 190949,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R171"
+  },
+  {
+   "id": 190950,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R171"
+  },
+  {
+   "id": 190951,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R172"
+  },
+  {
+   "id": 190952,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R172"
+  },
+  {
+   "id": 190953,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R172H"
+  },
+  {
+   "id": 190954,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R172H"
+  },
+  {
+   "id": 190955,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R173"
+  },
+  {
+   "id": 190956,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R173"
+  },
+  {
+   "id": 190957,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R174"
+  },
+  {
+   "id": 190958,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R174"
+  },
+  {
+   "id": 190959,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R174H"
+  },
+  {
+   "id": 190960,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R174H"
+  },
+  {
+   "id": 190961,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R175"
+  },
+  {
+   "id": 190962,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R175"
+  },
+  {
+   "id": 190963,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R176"
+  },
+  {
+   "id": 190964,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R176"
+  },
+  {
+   "id": 190965,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R177A"
+  },
+  {
+   "id": 190966,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R177A"
+  },
+  {
+   "id": 190967,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R177B"
+  },
+  {
+   "id": 190968,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R177B"
+  },
+  {
+   "id": 190969,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R177C"
+  },
+  {
+   "id": 190970,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R177C"
+  },
+  {
+   "id": 190971,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R178"
+  },
+  {
+   "id": 190972,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R178"
+  },
+  {
+   "id": 190973,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R179A"
+  },
+  {
+   "id": 190974,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R179A"
+  },
+  {
+   "id": 190975,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R179B"
+  },
+  {
+   "id": 190976,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R179B"
+  },
+  {
+   "id": 190977,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R180"
+  },
+  {
+   "id": 190978,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R180"
+  },
+  {
+   "id": 190979,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R181"
+  },
+  {
+   "id": 190980,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R181"
+  },
+  {
+   "id": 190981,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R182"
+  },
+  {
+   "id": 190982,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R182"
+  },
+  {
+   "id": 190983,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R184"
+  },
+  {
+   "id": 190984,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R184"
+  },
+  {
+   "id": 190985,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R185"
+  },
+  {
+   "id": 190986,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R185"
+  },
+  {
+   "id": 190987,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R186"
+  },
+  {
+   "id": 190988,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R186"
+  },
+  {
+   "id": 190989,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R188"
+  },
+  {
+   "id": 190990,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R188"
+  },
+  {
+   "id": 190991,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R189"
+  },
+  {
+   "id": 190992,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R189"
+  },
+  {
+   "id": 190993,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ART R191"
+  },
+  {
+   "id": 190994,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ART R191"
+  },
+  {
+   "id": 190995,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 190996,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 190997,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 190998,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 190999,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 191000,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 191001,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 191002,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 191003,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ASL R101"
+  },
+  {
+   "id": 191004,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ASL R101"
+  },
+  {
+   "id": 191005,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ASL R102"
+  },
+  {
+   "id": 191006,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ASL R102"
+  },
+  {
+   "id": 191007,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ASL R103"
+  },
+  {
+   "id": 191008,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ASL R103"
+  },
+  {
+   "id": 191009,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ASL R104"
+  },
+  {
+   "id": 191010,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ASL R104"
+  },
+  {
+   "id": 191011,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ASL R110"
+  },
+  {
+   "id": 191012,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ASL R110"
+  },
+  {
+   "id": 191013,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 191014,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 191015,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 191016,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 191017,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R100"
+  },
+  {
+   "id": 191018,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R100"
+  },
+  {
+   "id": 191019,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R102"
+  },
+  {
+   "id": 191020,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R102"
+  },
+  {
+   "id": 191021,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R103"
+  },
+  {
+   "id": 191022,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R103"
+  },
+  {
+   "id": 191023,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R104"
+  },
+  {
+   "id": 191024,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R104"
+  },
+  {
+   "id": 191025,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R110"
+  },
+  {
+   "id": 191026,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R110"
+  },
+  {
+   "id": 191027,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R113"
+  },
+  {
+   "id": 191028,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R113"
+  },
+  {
+   "id": 191029,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R114"
+  },
+  {
+   "id": 191030,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R114"
+  },
+  {
+   "id": 191031,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R115"
+  },
+  {
+   "id": 191032,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R115"
+  },
+  {
+   "id": 191033,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R116"
+  },
+  {
+   "id": 191034,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R116"
+  },
+  {
+   "id": 191035,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R120"
+  },
+  {
+   "id": 191036,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R120"
+  },
+  {
+   "id": 191037,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R121"
+  },
+  {
+   "id": 191038,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R121"
+  },
+  {
+   "id": 191039,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R126"
+  },
+  {
+   "id": 191040,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R126"
+  },
+  {
+   "id": 191041,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R140"
+  },
+  {
+   "id": 191042,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R140"
+  },
+  {
+   "id": 191043,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R148"
+  },
+  {
+   "id": 191044,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R148"
+  },
+  {
+   "id": 191045,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R150"
+  },
+  {
+   "id": 191046,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R150"
+  },
+  {
+   "id": 191047,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R161"
+  },
+  {
+   "id": 191048,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R161"
+  },
+  {
+   "id": 191049,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R170"
+  },
+  {
+   "id": 191050,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R170"
+  },
+  {
+   "id": 191051,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "AT R191"
+  },
+  {
+   "id": 191052,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "AT R191"
+  },
+  {
+   "id": 191053,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 191054,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 191055,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL C1001H"
+  },
+  {
+   "id": 191056,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL C1001H"
+  },
+  {
+   "id": 191057,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 191058,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 191059,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL R100"
+  },
+  {
+   "id": 191060,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL R100"
+  },
+  {
+   "id": 191061,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL R100L"
+  },
+  {
+   "id": 191062,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL R100L"
+  },
+  {
+   "id": 191063,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL R120"
+  },
+  {
+   "id": 191064,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL R120"
+  },
+  {
+   "id": 191065,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL R120L"
+  },
+  {
+   "id": 191066,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL R120L"
+  },
+  {
+   "id": 191067,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL R122"
+  },
+  {
+   "id": 191068,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL R122"
+  },
+  {
+   "id": 191069,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL R122L"
+  },
+  {
+   "id": 191070,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL R122L"
+  },
+  {
+   "id": 191071,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL R155"
+  },
+  {
+   "id": 191072,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL R155"
+  },
+  {
+   "id": 191073,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL R155L"
+  },
+  {
+   "id": 191074,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL R155L"
+  },
+  {
+   "id": 191075,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIOL R170"
+  },
+  {
+   "id": 191076,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIOL R170"
+  },
+  {
+   "id": 191077,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIS R122"
+  },
+  {
+   "id": 191078,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIS R122"
+  },
+  {
+   "id": 191079,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BIS R123"
+  },
+  {
+   "id": 191080,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BIS R123"
+  },
+  {
+   "id": 191081,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R100"
+  },
+  {
+   "id": 191082,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R100"
+  },
+  {
+   "id": 191083,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R103"
+  },
+  {
+   "id": 191084,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R103"
+  },
+  {
+   "id": 191085,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R111"
+  },
+  {
+   "id": 191086,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R111"
+  },
+  {
+   "id": 191087,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R120"
+  },
+  {
+   "id": 191088,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R120"
+  },
+  {
+   "id": 191089,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R121"
+  },
+  {
+   "id": 191090,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R121"
+  },
+  {
+   "id": 191091,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R122"
+  },
+  {
+   "id": 191092,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R122"
+  },
+  {
+   "id": 191093,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R124"
+  },
+  {
+   "id": 191094,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R124"
+  },
+  {
+   "id": 191095,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R125"
+  },
+  {
+   "id": 191096,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R125"
+  },
+  {
+   "id": 191097,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R134"
+  },
+  {
+   "id": 191098,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R134"
+  },
+  {
+   "id": 191099,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R135"
+  },
+  {
+   "id": 191100,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R135"
+  },
+  {
+   "id": 191101,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "BUS R140"
+  },
+  {
+   "id": 191102,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "BUS R140"
+  },
+  {
+   "id": 191103,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CAOT R803"
+  },
+  {
+   "id": 191104,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CAOT R803"
+  },
+  {
+   "id": 191105,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CAOT R804"
+  },
+  {
+   "id": 191106,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CAOT R804"
+  },
+  {
+   "id": 191107,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CAOT R805"
+  },
+  {
+   "id": 191108,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CAOT R805"
+  },
+  {
+   "id": 191109,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CAOT R806"
+  },
+  {
+   "id": 191110,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CAOT R806"
+  },
+  {
+   "id": 191111,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CAOT R807"
+  },
+  {
+   "id": 191112,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CAOT R807"
+  },
+  {
+   "id": 191113,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 191114,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 191115,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHEM R104"
+  },
+  {
+   "id": 191116,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHEM R104"
+  },
+  {
+   "id": 191117,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHEM R110"
+  },
+  {
+   "id": 191118,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHEM R110"
+  },
+  {
+   "id": 191119,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHEM R112"
+  },
+  {
+   "id": 191120,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHEM R112"
+  },
+  {
+   "id": 191121,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHEM R120"
+  },
+  {
+   "id": 191122,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHEM R120"
+  },
+  {
+   "id": 191123,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHEM R122"
+  },
+  {
+   "id": 191124,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHEM R122"
+  },
+  {
+   "id": 191125,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHEM R130"
+  },
+  {
+   "id": 191126,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHEM R130"
+  },
+  {
+   "id": 191127,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHEM R132"
+  },
+  {
+   "id": 191128,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHEM R132"
+  },
+  {
+   "id": 191129,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHST R101"
+  },
+  {
+   "id": 191130,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHST R101"
+  },
+  {
+   "id": 191131,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHST R102"
+  },
+  {
+   "id": 191132,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHST R102"
+  },
+  {
+   "id": 191133,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHST R103"
+  },
+  {
+   "id": 191134,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHST R103"
+  },
+  {
+   "id": 191135,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHST R104"
+  },
+  {
+   "id": 191136,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHST R104"
+  },
+  {
+   "id": 191137,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHST R107"
+  },
+  {
+   "id": 191138,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHST R107"
+  },
+  {
+   "id": 191139,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CHST R108"
+  },
+  {
+   "id": 191140,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CHST R108"
+  },
+  {
+   "id": 191141,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CIS R100"
+  },
+  {
+   "id": 191142,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CIS R100"
+  },
+  {
+   "id": 191143,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R101"
+  },
+  {
+   "id": 191144,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R101"
+  },
+  {
+   "id": 191145,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R120"
+  },
+  {
+   "id": 191146,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R120"
+  },
+  {
+   "id": 191147,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R121"
+  },
+  {
+   "id": 191148,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R121"
+  },
+  {
+   "id": 191149,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R127"
+  },
+  {
+   "id": 191150,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R127"
+  },
+  {
+   "id": 191151,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R130"
+  },
+  {
+   "id": 191152,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R130"
+  },
+  {
+   "id": 191153,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R131"
+  },
+  {
+   "id": 191154,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R131"
+  },
+  {
+   "id": 191155,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R142"
+  },
+  {
+   "id": 191156,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R142"
+  },
+  {
+   "id": 191157,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R143"
+  },
+  {
+   "id": 191158,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R143"
+  },
+  {
+   "id": 191159,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R144"
+  },
+  {
+   "id": 191160,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R144"
+  },
+  {
+   "id": 191161,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R145"
+  },
+  {
+   "id": 191162,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R145"
+  },
+  {
+   "id": 191163,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R146"
+  },
+  {
+   "id": 191164,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R146"
+  },
+  {
+   "id": 191165,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R151"
+  },
+  {
+   "id": 191166,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R151"
+  },
+  {
+   "id": 191167,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R161"
+  },
+  {
+   "id": 191168,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R161"
+  },
+  {
+   "id": 191169,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R170"
+  },
+  {
+   "id": 191170,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R170"
+  },
+  {
+   "id": 191171,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R191A"
+  },
+  {
+   "id": 191172,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R191A"
+  },
+  {
+   "id": 191173,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R191B"
+  },
+  {
+   "id": 191174,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R191B"
+  },
+  {
+   "id": 191175,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CNIT R191C"
+  },
+  {
+   "id": 191176,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CNIT R191C"
+  },
+  {
+   "id": 191177,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 191178,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 191179,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 191180,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 191181,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "COMM R102"
+  },
+  {
+   "id": 191182,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "COMM R102"
+  },
+  {
+   "id": 191183,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "COMM R107"
+  },
+  {
+   "id": 191184,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "COMM R107"
+  },
+  {
+   "id": 191185,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "COMM R110"
+  },
+  {
+   "id": 191186,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "COMM R110"
+  },
+  {
+   "id": 191187,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "COMM R113"
+  },
+  {
+   "id": 191188,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "COMM R113"
+  },
+  {
+   "id": 191189,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "COMM R114"
+  },
+  {
+   "id": 191190,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "COMM R114"
+  },
+  {
+   "id": 191191,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "COUN R102"
+  },
+  {
+   "id": 191192,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "COUN R102"
+  },
+  {
+   "id": 191193,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R100"
+  },
+  {
+   "id": 191194,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R100"
+  },
+  {
+   "id": 191195,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R101"
+  },
+  {
+   "id": 191196,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R101"
+  },
+  {
+   "id": 191197,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R102A"
+  },
+  {
+   "id": 191198,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R102A"
+  },
+  {
+   "id": 191199,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R102B"
+  },
+  {
+   "id": 191200,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R102B"
+  },
+  {
+   "id": 191201,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R102C"
+  },
+  {
+   "id": 191202,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R102C"
+  },
+  {
+   "id": 191203,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R103A"
+  },
+  {
+   "id": 191204,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R103A"
+  },
+  {
+   "id": 191205,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R103B"
+  },
+  {
+   "id": 191206,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R103B"
+  },
+  {
+   "id": 191207,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R103C"
+  },
+  {
+   "id": 191208,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R103C"
+  },
+  {
+   "id": 191209,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R104"
+  },
+  {
+   "id": 191210,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R104"
+  },
+  {
+   "id": 191211,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R105"
+  },
+  {
+   "id": 191212,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R105"
+  },
+  {
+   "id": 191213,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R106"
+  },
+  {
+   "id": 191214,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R106"
+  },
+  {
+   "id": 191215,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R107"
+  },
+  {
+   "id": 191216,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R107"
+  },
+  {
+   "id": 191217,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R109"
+  },
+  {
+   "id": 191218,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R109"
+  },
+  {
+   "id": 191219,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R110"
+  },
+  {
+   "id": 191220,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R110"
+  },
+  {
+   "id": 191221,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R112"
+  },
+  {
+   "id": 191222,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R112"
+  },
+  {
+   "id": 191223,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R113"
+  },
+  {
+   "id": 191224,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R113"
+  },
+  {
+   "id": 191225,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R120"
+  },
+  {
+   "id": 191226,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R120"
+  },
+  {
+   "id": 191227,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R170"
+  },
+  {
+   "id": 191228,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R170"
+  },
+  {
+   "id": 191229,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R171"
+  },
+  {
+   "id": 191230,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R171"
+  },
+  {
+   "id": 191231,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R172"
+  },
+  {
+   "id": 191232,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R172"
+  },
+  {
+   "id": 191233,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R173"
+  },
+  {
+   "id": 191234,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R173"
+  },
+  {
+   "id": 191235,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R174"
+  },
+  {
+   "id": 191236,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R174"
+  },
+  {
+   "id": 191237,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CRM R191"
+  },
+  {
+   "id": 191238,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CRM R191"
+  },
+  {
+   "id": 191239,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CS R131"
+  },
+  {
+   "id": 191240,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CS R131"
+  },
+  {
+   "id": 191241,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CS R132"
+  },
+  {
+   "id": 191242,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CS R132"
+  },
+  {
+   "id": 191243,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CS R142"
+  },
+  {
+   "id": 191244,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CS R142"
+  },
+  {
+   "id": 191245,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "CS R152"
+  },
+  {
+   "id": 191246,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "CS R152"
+  },
+  {
+   "id": 191247,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R010"
+  },
+  {
+   "id": 191248,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R010"
+  },
+  {
+   "id": 191249,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R011"
+  },
+  {
+   "id": 191250,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R011"
+  },
+  {
+   "id": 191251,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R012"
+  },
+  {
+   "id": 191252,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R012"
+  },
+  {
+   "id": 191253,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R013"
+  },
+  {
+   "id": 191254,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R013"
+  },
+  {
+   "id": 191255,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R014"
+  },
+  {
+   "id": 191256,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R014"
+  },
+  {
+   "id": 191257,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R015"
+  },
+  {
+   "id": 191258,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R015"
+  },
+  {
+   "id": 191259,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R020"
+  },
+  {
+   "id": 191260,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R020"
+  },
+  {
+   "id": 191261,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R021"
+  },
+  {
+   "id": 191262,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R021"
+  },
+  {
+   "id": 191263,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R022"
+  },
+  {
+   "id": 191264,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R022"
+  },
+  {
+   "id": 191265,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R023"
+  },
+  {
+   "id": 191266,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R023"
+  },
+  {
+   "id": 191267,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R024"
+  },
+  {
+   "id": 191268,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R024"
+  },
+  {
+   "id": 191269,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DA R025"
+  },
+  {
+   "id": 191270,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DA R025"
+  },
+  {
+   "id": 191271,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DANC R100"
+  },
+  {
+   "id": 191272,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DANC R100"
+  },
+  {
+   "id": 191273,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DANC R102A"
+  },
+  {
+   "id": 191274,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DANC R102A"
+  },
+  {
+   "id": 191275,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DANC R102B"
+  },
+  {
+   "id": 191276,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DANC R102B"
+  },
+  {
+   "id": 191277,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DANC R104A"
+  },
+  {
+   "id": 191278,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DANC R104A"
+  },
+  {
+   "id": 191279,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DANC R104B"
+  },
+  {
+   "id": 191280,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DANC R104B"
+  },
+  {
+   "id": 191281,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DANC R110A"
+  },
+  {
+   "id": 191282,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DANC R110A"
+  },
+  {
+   "id": 191283,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DANC R110B"
+  },
+  {
+   "id": 191284,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DANC R110B"
+  },
+  {
+   "id": 191285,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DANC R112A"
+  },
+  {
+   "id": 191286,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DANC R112A"
+  },
+  {
+   "id": 191287,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DANC R112B"
+  },
+  {
+   "id": 191288,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DANC R112B"
+  },
+  {
+   "id": 191289,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R310"
+  },
+  {
+   "id": 191290,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R310"
+  },
+  {
+   "id": 191291,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R311"
+  },
+  {
+   "id": 191292,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R311"
+  },
+  {
+   "id": 191293,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R312"
+  },
+  {
+   "id": 191294,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R312"
+  },
+  {
+   "id": 191295,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R313"
+  },
+  {
+   "id": 191296,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R313"
+  },
+  {
+   "id": 191297,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R314"
+  },
+  {
+   "id": 191298,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R314"
+  },
+  {
+   "id": 191299,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R315"
+  },
+  {
+   "id": 191300,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R315"
+  },
+  {
+   "id": 191301,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R320"
+  },
+  {
+   "id": 191302,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R320"
+  },
+  {
+   "id": 191303,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R321"
+  },
+  {
+   "id": 191304,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R321"
+  },
+  {
+   "id": 191305,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R322"
+  },
+  {
+   "id": 191306,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R322"
+  },
+  {
+   "id": 191307,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R323"
+  },
+  {
+   "id": 191308,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R323"
+  },
+  {
+   "id": 191309,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R324"
+  },
+  {
+   "id": 191310,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R324"
+  },
+  {
+   "id": 191311,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R325"
+  },
+  {
+   "id": 191312,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R325"
+  },
+  {
+   "id": 191313,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R430"
+  },
+  {
+   "id": 191314,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R430"
+  },
+  {
+   "id": 191315,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R431"
+  },
+  {
+   "id": 191316,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R431"
+  },
+  {
+   "id": 191317,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R432"
+  },
+  {
+   "id": 191318,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R432"
+  },
+  {
+   "id": 191319,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R433"
+  },
+  {
+   "id": 191320,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R433"
+  },
+  {
+   "id": 191321,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R434"
+  },
+  {
+   "id": 191322,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R434"
+  },
+  {
+   "id": 191323,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R435"
+  },
+  {
+   "id": 191324,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R435"
+  },
+  {
+   "id": 191325,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R436"
+  },
+  {
+   "id": 191326,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R436"
+  },
+  {
+   "id": 191327,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R440"
+  },
+  {
+   "id": 191328,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R440"
+  },
+  {
+   "id": 191329,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R441"
+  },
+  {
+   "id": 191330,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R441"
+  },
+  {
+   "id": 191331,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R442"
+  },
+  {
+   "id": 191332,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R442"
+  },
+  {
+   "id": 191333,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R443"
+  },
+  {
+   "id": 191334,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R443"
+  },
+  {
+   "id": 191335,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R444"
+  },
+  {
+   "id": 191336,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R444"
+  },
+  {
+   "id": 191337,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "DH R445"
+  },
+  {
+   "id": 191338,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "DH R445"
+  },
+  {
+   "id": 191339,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R100"
+  },
+  {
+   "id": 191340,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R100"
+  },
+  {
+   "id": 191341,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R103"
+  },
+  {
+   "id": 191342,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R103"
+  },
+  {
+   "id": 191343,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R106"
+  },
+  {
+   "id": 191344,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R106"
+  },
+  {
+   "id": 191345,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R107"
+  },
+  {
+   "id": 191346,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R107"
+  },
+  {
+   "id": 191347,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R108"
+  },
+  {
+   "id": 191348,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R108"
+  },
+  {
+   "id": 191349,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R111"
+  },
+  {
+   "id": 191350,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R111"
+  },
+  {
+   "id": 191351,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R112"
+  },
+  {
+   "id": 191352,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R112"
+  },
+  {
+   "id": 191353,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R115"
+  },
+  {
+   "id": 191354,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R115"
+  },
+  {
+   "id": 191355,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R116"
+  },
+  {
+   "id": 191356,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R116"
+  },
+  {
+   "id": 191357,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R117"
+  },
+  {
+   "id": 191358,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R117"
+  },
+  {
+   "id": 191359,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECE R129"
+  },
+  {
+   "id": 191360,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECE R129"
+  },
+  {
+   "id": 191361,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 191362,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 191363,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 191364,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 191365,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 191366,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 191367,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 191368,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 191369,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ECON R100"
+  },
+  {
+   "id": 191370,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ECON R100"
+  },
+  {
+   "id": 191371,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "EDU R122"
+  },
+  {
+   "id": 191372,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "EDU R122"
+  },
+  {
+   "id": 191373,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "EDU R124"
+  },
+  {
+   "id": 191374,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "EDU R124"
+  },
+  {
+   "id": 191375,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "EMT R109"
+  },
+  {
+   "id": 191376,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "EMT R109"
+  },
+  {
+   "id": 191377,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "EMT R169"
+  },
+  {
+   "id": 191378,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "EMT R169"
+  },
+  {
+   "id": 191379,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 191380,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 191381,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 191382,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 191383,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 191384,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 191385,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 191386,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 191387,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1003H"
+  },
+  {
+   "id": 191388,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL C1003H"
+  },
+  {
+   "id": 191389,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R103"
+  },
+  {
+   "id": 191390,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R103"
+  },
+  {
+   "id": 191391,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R104"
+  },
+  {
+   "id": 191392,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R104"
+  },
+  {
+   "id": 191393,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R105"
+  },
+  {
+   "id": 191394,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R105"
+  },
+  {
+   "id": 191395,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R107"
+  },
+  {
+   "id": 191396,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R107"
+  },
+  {
+   "id": 191397,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R108"
+  },
+  {
+   "id": 191398,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R108"
+  },
+  {
+   "id": 191399,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R111"
+  },
+  {
+   "id": 191400,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R111"
+  },
+  {
+   "id": 191401,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R112"
+  },
+  {
+   "id": 191402,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R112"
+  },
+  {
+   "id": 191403,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R124"
+  },
+  {
+   "id": 191404,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R124"
+  },
+  {
+   "id": 191405,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R125"
+  },
+  {
+   "id": 191406,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R125"
+  },
+  {
+   "id": 191407,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R126"
+  },
+  {
+   "id": 191408,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R126"
+  },
+  {
+   "id": 191409,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R127"
+  },
+  {
+   "id": 191410,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R127"
+  },
+  {
+   "id": 191411,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R129"
+  },
+  {
+   "id": 191412,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R129"
+  },
+  {
+   "id": 191413,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGL R134"
+  },
+  {
+   "id": 191414,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGL R134"
+  },
+  {
+   "id": 191415,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGR R101"
+  },
+  {
+   "id": 191416,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGR R101"
+  },
+  {
+   "id": 191417,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGR R130"
+  },
+  {
+   "id": 191418,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGR R130"
+  },
+  {
+   "id": 191419,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGR R135"
+  },
+  {
+   "id": 191420,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGR R135"
+  },
+  {
+   "id": 191421,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGR R140"
+  },
+  {
+   "id": 191422,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGR R140"
+  },
+  {
+   "id": 191423,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGR R140L"
+  },
+  {
+   "id": 191424,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGR R140L"
+  },
+  {
+   "id": 191425,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGR R148"
+  },
+  {
+   "id": 191426,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGR R148"
+  },
+  {
+   "id": 191427,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGR R150"
+  },
+  {
+   "id": 191428,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGR R150"
+  },
+  {
+   "id": 191429,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGR R160"
+  },
+  {
+   "id": 191430,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGR R160"
+  },
+  {
+   "id": 191431,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ENGR R160L"
+  },
+  {
+   "id": 191432,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ENGR R160L"
+  },
+  {
+   "id": 191433,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ESL R100"
+  },
+  {
+   "id": 191434,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ESL R100"
+  },
+  {
+   "id": 191435,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ESL R801A"
+  },
+  {
+   "id": 191436,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ESL R801A"
+  },
+  {
+   "id": 191437,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ESL R801B"
+  },
+  {
+   "id": 191438,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ESL R801B"
+  },
+  {
+   "id": 191439,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ESL R804A"
+  },
+  {
+   "id": 191440,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ESL R804A"
+  },
+  {
+   "id": 191441,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ESL R804C"
+  },
+  {
+   "id": 191442,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ESL R804C"
+  },
+  {
+   "id": 191443,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ESRM R100"
+  },
+  {
+   "id": 191444,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ESRM R100"
+  },
+  {
+   "id": 191445,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ESRM R100L"
+  },
+  {
+   "id": 191446,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ESRM R100L"
+  },
+  {
+   "id": 191447,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ETHS R107H"
+  },
+  {
+   "id": 191448,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ETHS R107H"
+  },
+  {
+   "id": 191449,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ETHS R110"
+  },
+  {
+   "id": 191450,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ETHS R110"
+  },
+  {
+   "id": 191451,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "ETHS R134"
+  },
+  {
+   "id": 191452,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "ETHS R134"
+  },
+  {
+   "id": 191453,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FILI R101"
+  },
+  {
+   "id": 191454,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FILI R101"
+  },
+  {
+   "id": 191455,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FILI R102"
+  },
+  {
+   "id": 191456,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FILI R102"
+  },
+  {
+   "id": 191457,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R090"
+  },
+  {
+   "id": 191458,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R090"
+  },
+  {
+   "id": 191459,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R151"
+  },
+  {
+   "id": 191460,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R151"
+  },
+  {
+   "id": 191461,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R152"
+  },
+  {
+   "id": 191462,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R152"
+  },
+  {
+   "id": 191463,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R154"
+  },
+  {
+   "id": 191464,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R154"
+  },
+  {
+   "id": 191465,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R155"
+  },
+  {
+   "id": 191466,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R155"
+  },
+  {
+   "id": 191467,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R157"
+  },
+  {
+   "id": 191468,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R157"
+  },
+  {
+   "id": 191469,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R158"
+  },
+  {
+   "id": 191470,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R158"
+  },
+  {
+   "id": 191471,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R160"
+  },
+  {
+   "id": 191472,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R160"
+  },
+  {
+   "id": 191473,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R161"
+  },
+  {
+   "id": 191474,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R161"
+  },
+  {
+   "id": 191475,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R167"
+  },
+  {
+   "id": 191476,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R167"
+  },
+  {
+   "id": 191477,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R170"
+  },
+  {
+   "id": 191478,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R170"
+  },
+  {
+   "id": 191479,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R173"
+  },
+  {
+   "id": 191480,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R173"
+  },
+  {
+   "id": 191481,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R180"
+  },
+  {
+   "id": 191482,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R180"
+  },
+  {
+   "id": 191483,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R200"
+  },
+  {
+   "id": 191484,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R200"
+  },
+  {
+   "id": 191485,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R210"
+  },
+  {
+   "id": 191486,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R210"
+  },
+  {
+   "id": 191487,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R220"
+  },
+  {
+   "id": 191488,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R220"
+  },
+  {
+   "id": 191489,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R230"
+  },
+  {
+   "id": 191490,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R230"
+  },
+  {
+   "id": 191491,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R231"
+  },
+  {
+   "id": 191492,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R231"
+  },
+  {
+   "id": 191493,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R232"
+  },
+  {
+   "id": 191494,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R232"
+  },
+  {
+   "id": 191495,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R240"
+  },
+  {
+   "id": 191496,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R240"
+  },
+  {
+   "id": 191497,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R241"
+  },
+  {
+   "id": 191498,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R241"
+  },
+  {
+   "id": 191499,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R250"
+  },
+  {
+   "id": 191500,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R250"
+  },
+  {
+   "id": 191501,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FT R251"
+  },
+  {
+   "id": 191502,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FT R251"
+  },
+  {
+   "id": 191503,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R100"
+  },
+  {
+   "id": 191504,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R100"
+  },
+  {
+   "id": 191505,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R101"
+  },
+  {
+   "id": 191506,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R101"
+  },
+  {
+   "id": 191507,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R102"
+  },
+  {
+   "id": 191508,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R102"
+  },
+  {
+   "id": 191509,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R103"
+  },
+  {
+   "id": 191510,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R103"
+  },
+  {
+   "id": 191511,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R104"
+  },
+  {
+   "id": 191512,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R104"
+  },
+  {
+   "id": 191513,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R106"
+  },
+  {
+   "id": 191514,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R106"
+  },
+  {
+   "id": 191515,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R107"
+  },
+  {
+   "id": 191516,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R107"
+  },
+  {
+   "id": 191517,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R110"
+  },
+  {
+   "id": 191518,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R110"
+  },
+  {
+   "id": 191519,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R111"
+  },
+  {
+   "id": 191520,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R111"
+  },
+  {
+   "id": 191521,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R113"
+  },
+  {
+   "id": 191522,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R113"
+  },
+  {
+   "id": 191523,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R115"
+  },
+  {
+   "id": 191524,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R115"
+  },
+  {
+   "id": 191525,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R120"
+  },
+  {
+   "id": 191526,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R120"
+  },
+  {
+   "id": 191527,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R130"
+  },
+  {
+   "id": 191528,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R130"
+  },
+  {
+   "id": 191529,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R135"
+  },
+  {
+   "id": 191530,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R135"
+  },
+  {
+   "id": 191531,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R150"
+  },
+  {
+   "id": 191532,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R150"
+  },
+  {
+   "id": 191533,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R155"
+  },
+  {
+   "id": 191534,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R155"
+  },
+  {
+   "id": 191535,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R160"
+  },
+  {
+   "id": 191536,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R160"
+  },
+  {
+   "id": 191537,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R190A"
+  },
+  {
+   "id": 191538,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R190A"
+  },
+  {
+   "id": 191539,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "FTVE R190B"
+  },
+  {
+   "id": 191540,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "FTVE R190B"
+  },
+  {
+   "id": 191541,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOG R101"
+  },
+  {
+   "id": 191542,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOG R101"
+  },
+  {
+   "id": 191543,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOG R101L"
+  },
+  {
+   "id": 191544,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOG R101L"
+  },
+  {
+   "id": 191545,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOG R102"
+  },
+  {
+   "id": 191546,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOG R102"
+  },
+  {
+   "id": 191547,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOG R103"
+  },
+  {
+   "id": 191548,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOG R103"
+  },
+  {
+   "id": 191549,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOG R104"
+  },
+  {
+   "id": 191550,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOG R104"
+  },
+  {
+   "id": 191551,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOG R105"
+  },
+  {
+   "id": 191552,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOG R105"
+  },
+  {
+   "id": 191553,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOG R106"
+  },
+  {
+   "id": 191554,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOG R106"
+  },
+  {
+   "id": 191555,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOL R101"
+  },
+  {
+   "id": 191556,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOL R101"
+  },
+  {
+   "id": 191557,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOL R101L"
+  },
+  {
+   "id": 191558,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOL R101L"
+  },
+  {
+   "id": 191559,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOL R103"
+  },
+  {
+   "id": 191560,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOL R103"
+  },
+  {
+   "id": 191561,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOL R103L"
+  },
+  {
+   "id": 191562,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOL R103L"
+  },
+  {
+   "id": 191563,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOL R114"
+  },
+  {
+   "id": 191564,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOL R114"
+  },
+  {
+   "id": 191565,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOL R114L"
+  },
+  {
+   "id": 191566,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOL R114L"
+  },
+  {
+   "id": 191567,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOL R121"
+  },
+  {
+   "id": 191568,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOL R121"
+  },
+  {
+   "id": 191569,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOL R130"
+  },
+  {
+   "id": 191570,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOL R130"
+  },
+  {
+   "id": 191571,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GEOL R178"
+  },
+  {
+   "id": 191572,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GEOL R178"
+  },
+  {
+   "id": 191573,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GIS R106"
+  },
+  {
+   "id": 191574,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GIS R106"
+  },
+  {
+   "id": 191575,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GLST R101"
+  },
+  {
+   "id": 191576,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GLST R101"
+  },
+  {
+   "id": 191577,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "GLST R102"
+  },
+  {
+   "id": 191578,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "GLST R102"
+  },
+  {
+   "id": 191579,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R101"
+  },
+  {
+   "id": 191580,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R101"
+  },
+  {
+   "id": 191581,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R102"
+  },
+  {
+   "id": 191582,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R102"
+  },
+  {
+   "id": 191583,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R103"
+  },
+  {
+   "id": 191584,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R103"
+  },
+  {
+   "id": 191585,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R104"
+  },
+  {
+   "id": 191586,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R104"
+  },
+  {
+   "id": 191587,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R113"
+  },
+  {
+   "id": 191588,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R113"
+  },
+  {
+   "id": 191589,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R114"
+  },
+  {
+   "id": 191590,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R114"
+  },
+  {
+   "id": 191591,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R115"
+  },
+  {
+   "id": 191592,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R115"
+  },
+  {
+   "id": 191593,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R116"
+  },
+  {
+   "id": 191594,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R116"
+  },
+  {
+   "id": 191595,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R117"
+  },
+  {
+   "id": 191596,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R117"
+  },
+  {
+   "id": 191597,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R120"
+  },
+  {
+   "id": 191598,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R120"
+  },
+  {
+   "id": 191599,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R121"
+  },
+  {
+   "id": 191600,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R121"
+  },
+  {
+   "id": 191601,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HED R122"
+  },
+  {
+   "id": 191602,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HED R122"
+  },
+  {
+   "id": 191603,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 191604,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 191605,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 191606,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 191607,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 191608,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 191609,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 191610,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 191611,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R104"
+  },
+  {
+   "id": 191612,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R104"
+  },
+  {
+   "id": 191613,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R107"
+  },
+  {
+   "id": 191614,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R107"
+  },
+  {
+   "id": 191615,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R108"
+  },
+  {
+   "id": 191616,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R108"
+  },
+  {
+   "id": 191617,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R109"
+  },
+  {
+   "id": 191618,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R109"
+  },
+  {
+   "id": 191619,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R110"
+  },
+  {
+   "id": 191620,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R110"
+  },
+  {
+   "id": 191621,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R117"
+  },
+  {
+   "id": 191622,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R117"
+  },
+  {
+   "id": 191623,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R124"
+  },
+  {
+   "id": 191624,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R124"
+  },
+  {
+   "id": 191625,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R125"
+  },
+  {
+   "id": 191626,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R125"
+  },
+  {
+   "id": 191627,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R125H"
+  },
+  {
+   "id": 191628,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R125H"
+  },
+  {
+   "id": 191629,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R126"
+  },
+  {
+   "id": 191630,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R126"
+  },
+  {
+   "id": 191631,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R150"
+  },
+  {
+   "id": 191632,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R150"
+  },
+  {
+   "id": 191633,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R150H"
+  },
+  {
+   "id": 191634,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R150H"
+  },
+  {
+   "id": 191635,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R160"
+  },
+  {
+   "id": 191636,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R160"
+  },
+  {
+   "id": 191637,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "HIST R160H"
+  },
+  {
+   "id": 191638,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "HIST R160H"
+  },
+  {
+   "id": 191639,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "IDS R102"
+  },
+  {
+   "id": 191640,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "IDS R102"
+  },
+  {
+   "id": 191641,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R100"
+  },
+  {
+   "id": 191642,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R100"
+  },
+  {
+   "id": 191643,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R101"
+  },
+  {
+   "id": 191644,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R101"
+  },
+  {
+   "id": 191645,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R110"
+  },
+  {
+   "id": 191646,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R110"
+  },
+  {
+   "id": 191647,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R120A"
+  },
+  {
+   "id": 191648,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R120A"
+  },
+  {
+   "id": 191649,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R120B"
+  },
+  {
+   "id": 191650,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R120B"
+  },
+  {
+   "id": 191651,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R121A"
+  },
+  {
+   "id": 191652,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R121A"
+  },
+  {
+   "id": 191653,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R121B"
+  },
+  {
+   "id": 191654,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R121B"
+  },
+  {
+   "id": 191655,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R122"
+  },
+  {
+   "id": 191656,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R122"
+  },
+  {
+   "id": 191657,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R123A"
+  },
+  {
+   "id": 191658,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R123A"
+  },
+  {
+   "id": 191659,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R124A"
+  },
+  {
+   "id": 191660,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R124A"
+  },
+  {
+   "id": 191661,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R124B"
+  },
+  {
+   "id": 191662,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R124B"
+  },
+  {
+   "id": 191663,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R140"
+  },
+  {
+   "id": 191664,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R140"
+  },
+  {
+   "id": 191665,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R141"
+  },
+  {
+   "id": 191666,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R141"
+  },
+  {
+   "id": 191667,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R142A"
+  },
+  {
+   "id": 191668,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R142A"
+  },
+  {
+   "id": 191669,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R142B"
+  },
+  {
+   "id": 191670,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R142B"
+  },
+  {
+   "id": 191671,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R143"
+  },
+  {
+   "id": 191672,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R143"
+  },
+  {
+   "id": 191673,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R144"
+  },
+  {
+   "id": 191674,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R144"
+  },
+  {
+   "id": 191675,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R145A"
+  },
+  {
+   "id": 191676,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R145A"
+  },
+  {
+   "id": 191677,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R145B"
+  },
+  {
+   "id": 191678,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R145B"
+  },
+  {
+   "id": 191679,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R146A"
+  },
+  {
+   "id": 191680,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R146A"
+  },
+  {
+   "id": 191681,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R146B"
+  },
+  {
+   "id": 191682,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R146B"
+  },
+  {
+   "id": 191683,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R147A"
+  },
+  {
+   "id": 191684,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R147A"
+  },
+  {
+   "id": 191685,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R147B"
+  },
+  {
+   "id": 191686,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R147B"
+  },
+  {
+   "id": 191687,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R148"
+  },
+  {
+   "id": 191688,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R148"
+  },
+  {
+   "id": 191689,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R149A"
+  },
+  {
+   "id": 191690,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R149A"
+  },
+  {
+   "id": 191691,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R162A"
+  },
+  {
+   "id": 191692,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R162A"
+  },
+  {
+   "id": 191693,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R162B"
+  },
+  {
+   "id": 191694,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R162B"
+  },
+  {
+   "id": 191695,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R163A"
+  },
+  {
+   "id": 191696,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R163A"
+  },
+  {
+   "id": 191697,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R163B"
+  },
+  {
+   "id": 191698,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R163B"
+  },
+  {
+   "id": 191699,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R164A"
+  },
+  {
+   "id": 191700,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R164A"
+  },
+  {
+   "id": 191701,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R164B"
+  },
+  {
+   "id": 191702,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R164B"
+  },
+  {
+   "id": 191703,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R165A"
+  },
+  {
+   "id": 191704,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R165A"
+  },
+  {
+   "id": 191705,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R165B"
+  },
+  {
+   "id": 191706,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R165B"
+  },
+  {
+   "id": 191707,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R170A"
+  },
+  {
+   "id": 191708,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R170A"
+  },
+  {
+   "id": 191709,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R170B"
+  },
+  {
+   "id": 191710,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R170B"
+  },
+  {
+   "id": 191711,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R199"
+  },
+  {
+   "id": 191712,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R199"
+  },
+  {
+   "id": 191713,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R200"
+  },
+  {
+   "id": 191714,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R200"
+  },
+  {
+   "id": 191715,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R201"
+  },
+  {
+   "id": 191716,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R201"
+  },
+  {
+   "id": 191717,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R202"
+  },
+  {
+   "id": 191718,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R202"
+  },
+  {
+   "id": 191719,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R203"
+  },
+  {
+   "id": 191720,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R203"
+  },
+  {
+   "id": 191721,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R204"
+  },
+  {
+   "id": 191722,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R204"
+  },
+  {
+   "id": 191723,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R205"
+  },
+  {
+   "id": 191724,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R205"
+  },
+  {
+   "id": 191725,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R206"
+  },
+  {
+   "id": 191726,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R206"
+  },
+  {
+   "id": 191727,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "KIN R207"
+  },
+  {
+   "id": 191728,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "KIN R207"
+  },
+  {
+   "id": 191729,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R101"
+  },
+  {
+   "id": 191730,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R101"
+  },
+  {
+   "id": 191731,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R102"
+  },
+  {
+   "id": 191732,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R102"
+  },
+  {
+   "id": 191733,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R103"
+  },
+  {
+   "id": 191734,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R103"
+  },
+  {
+   "id": 191735,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R104"
+  },
+  {
+   "id": 191736,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R104"
+  },
+  {
+   "id": 191737,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R105"
+  },
+  {
+   "id": 191738,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R105"
+  },
+  {
+   "id": 191739,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R110"
+  },
+  {
+   "id": 191740,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R110"
+  },
+  {
+   "id": 191741,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R112"
+  },
+  {
+   "id": 191742,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R112"
+  },
+  {
+   "id": 191743,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R113"
+  },
+  {
+   "id": 191744,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R113"
+  },
+  {
+   "id": 191745,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R114"
+  },
+  {
+   "id": 191746,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R114"
+  },
+  {
+   "id": 191747,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R115"
+  },
+  {
+   "id": 191748,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R115"
+  },
+  {
+   "id": 191749,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R120"
+  },
+  {
+   "id": 191750,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R120"
+  },
+  {
+   "id": 191751,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R121"
+  },
+  {
+   "id": 191752,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R121"
+  },
+  {
+   "id": 191753,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R122"
+  },
+  {
+   "id": 191754,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R122"
+  },
+  {
+   "id": 191755,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R123"
+  },
+  {
+   "id": 191756,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R123"
+  },
+  {
+   "id": 191757,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R124"
+  },
+  {
+   "id": 191758,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R124"
+  },
+  {
+   "id": 191759,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R130"
+  },
+  {
+   "id": 191760,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R130"
+  },
+  {
+   "id": 191761,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LAW R191"
+  },
+  {
+   "id": 191762,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LAW R191"
+  },
+  {
+   "id": 191763,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LOGI R100"
+  },
+  {
+   "id": 191764,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LOGI R100"
+  },
+  {
+   "id": 191765,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LOGI R101"
+  },
+  {
+   "id": 191766,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LOGI R101"
+  },
+  {
+   "id": 191767,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LOGI R102"
+  },
+  {
+   "id": 191768,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LOGI R102"
+  },
+  {
+   "id": 191769,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LOGI R103"
+  },
+  {
+   "id": 191770,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LOGI R103"
+  },
+  {
+   "id": 191771,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LOGI R104"
+  },
+  {
+   "id": 191772,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LOGI R104"
+  },
+  {
+   "id": 191773,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "LOGI R105"
+  },
+  {
+   "id": 191774,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "LOGI R105"
+  },
+  {
+   "id": 191775,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 191776,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 191777,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 191778,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 191779,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH R102"
+  },
+  {
+   "id": 191780,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH R102"
+  },
+  {
+   "id": 191781,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH R106"
+  },
+  {
+   "id": 191782,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH R106"
+  },
+  {
+   "id": 191783,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH R115"
+  },
+  {
+   "id": 191784,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH R115"
+  },
+  {
+   "id": 191785,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH R116"
+  },
+  {
+   "id": 191786,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH R116"
+  },
+  {
+   "id": 191787,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH R117"
+  },
+  {
+   "id": 191788,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH R117"
+  },
+  {
+   "id": 191789,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH R122"
+  },
+  {
+   "id": 191790,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH R122"
+  },
+  {
+   "id": 191791,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH R134"
+  },
+  {
+   "id": 191792,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH R134"
+  },
+  {
+   "id": 191793,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH R143"
+  },
+  {
+   "id": 191794,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH R143"
+  },
+  {
+   "id": 191795,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MICR R100"
+  },
+  {
+   "id": 191796,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MICR R100"
+  },
+  {
+   "id": 191797,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MICR R100L"
+  },
+  {
+   "id": 191798,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MICR R100L"
+  },
+  {
+   "id": 191799,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MST R100"
+  },
+  {
+   "id": 191800,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MST R100"
+  },
+  {
+   "id": 191801,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MST R100L"
+  },
+  {
+   "id": 191802,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MST R100L"
+  },
+  {
+   "id": 191803,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MST R103"
+  },
+  {
+   "id": 191804,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MST R103"
+  },
+  {
+   "id": 191805,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MST R103L"
+  },
+  {
+   "id": 191806,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MST R103L"
+  },
+  {
+   "id": 191807,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MST R170"
+  },
+  {
+   "id": 191808,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MST R170"
+  },
+  {
+   "id": 191809,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MST R178"
+  },
+  {
+   "id": 191810,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MST R178"
+  },
+  {
+   "id": 191811,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MST R199"
+  },
+  {
+   "id": 191812,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MST R199"
+  },
+  {
+   "id": 191813,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R100"
+  },
+  {
+   "id": 191814,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R100"
+  },
+  {
+   "id": 191815,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R101"
+  },
+  {
+   "id": 191816,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R101"
+  },
+  {
+   "id": 191817,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R103"
+  },
+  {
+   "id": 191818,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R103"
+  },
+  {
+   "id": 191819,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R106"
+  },
+  {
+   "id": 191820,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R106"
+  },
+  {
+   "id": 191821,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R107A"
+  },
+  {
+   "id": 191822,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R107A"
+  },
+  {
+   "id": 191823,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R107B"
+  },
+  {
+   "id": 191824,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R107B"
+  },
+  {
+   "id": 191825,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R107C"
+  },
+  {
+   "id": 191826,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R107C"
+  },
+  {
+   "id": 191827,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R109"
+  },
+  {
+   "id": 191828,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R109"
+  },
+  {
+   "id": 191829,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R116"
+  },
+  {
+   "id": 191830,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R116"
+  },
+  {
+   "id": 191831,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R118A"
+  },
+  {
+   "id": 191832,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R118A"
+  },
+  {
+   "id": 191833,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R118B"
+  },
+  {
+   "id": 191834,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R118B"
+  },
+  {
+   "id": 191835,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R120A"
+  },
+  {
+   "id": 191836,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R120A"
+  },
+  {
+   "id": 191837,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R120B"
+  },
+  {
+   "id": 191838,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R120B"
+  },
+  {
+   "id": 191839,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R120C"
+  },
+  {
+   "id": 191840,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R120C"
+  },
+  {
+   "id": 191841,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R125A"
+  },
+  {
+   "id": 191842,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R125A"
+  },
+  {
+   "id": 191843,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R125B"
+  },
+  {
+   "id": 191844,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R125B"
+  },
+  {
+   "id": 191845,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R125C"
+  },
+  {
+   "id": 191846,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R125C"
+  },
+  {
+   "id": 191847,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R126"
+  },
+  {
+   "id": 191848,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R126"
+  },
+  {
+   "id": 191849,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R130"
+  },
+  {
+   "id": 191850,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R130"
+  },
+  {
+   "id": 191851,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R160B"
+  },
+  {
+   "id": 191852,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R160B"
+  },
+  {
+   "id": 191853,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R160D"
+  },
+  {
+   "id": 191854,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R160D"
+  },
+  {
+   "id": 191855,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R160G"
+  },
+  {
+   "id": 191856,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R160G"
+  },
+  {
+   "id": 191857,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R160P"
+  },
+  {
+   "id": 191858,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R160P"
+  },
+  {
+   "id": 191859,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R160S"
+  },
+  {
+   "id": 191860,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R160S"
+  },
+  {
+   "id": 191861,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R160V"
+  },
+  {
+   "id": 191862,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R160V"
+  },
+  {
+   "id": 191863,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R160W"
+  },
+  {
+   "id": 191864,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R160W"
+  },
+  {
+   "id": 191865,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MUS R185"
+  },
+  {
+   "id": 191866,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MUS R185"
+  },
+  {
+   "id": 191867,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R101"
+  },
+  {
+   "id": 191868,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R101"
+  },
+  {
+   "id": 191869,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R101H"
+  },
+  {
+   "id": 191870,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R101H"
+  },
+  {
+   "id": 191871,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R102"
+  },
+  {
+   "id": 191872,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R102"
+  },
+  {
+   "id": 191873,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R102H"
+  },
+  {
+   "id": 191874,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R102H"
+  },
+  {
+   "id": 191875,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R105"
+  },
+  {
+   "id": 191876,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R105"
+  },
+  {
+   "id": 191877,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R106"
+  },
+  {
+   "id": 191878,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R106"
+  },
+  {
+   "id": 191879,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R107"
+  },
+  {
+   "id": 191880,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R107"
+  },
+  {
+   "id": 191881,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R108"
+  },
+  {
+   "id": 191882,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R108"
+  },
+  {
+   "id": 191883,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R110"
+  },
+  {
+   "id": 191884,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R110"
+  },
+  {
+   "id": 191885,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R111"
+  },
+  {
+   "id": 191886,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R111"
+  },
+  {
+   "id": 191887,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R112"
+  },
+  {
+   "id": 191888,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R112"
+  },
+  {
+   "id": 191889,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R114"
+  },
+  {
+   "id": 191890,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R114"
+  },
+  {
+   "id": 191891,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R115"
+  },
+  {
+   "id": 191892,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R115"
+  },
+  {
+   "id": 191893,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R115H"
+  },
+  {
+   "id": 191894,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R115H"
+  },
+  {
+   "id": 191895,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHIL R116"
+  },
+  {
+   "id": 191896,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHIL R116"
+  },
+  {
+   "id": 191897,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHSC R170"
+  },
+  {
+   "id": 191898,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHSC R170"
+  },
+  {
+   "id": 191899,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHSO R101"
+  },
+  {
+   "id": 191900,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHSO R101"
+  },
+  {
+   "id": 191901,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHYS R101"
+  },
+  {
+   "id": 191902,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHYS R101"
+  },
+  {
+   "id": 191903,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHYS R101L"
+  },
+  {
+   "id": 191904,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHYS R101L"
+  },
+  {
+   "id": 191905,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHYS R102"
+  },
+  {
+   "id": 191906,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHYS R102"
+  },
+  {
+   "id": 191907,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHYS R102L"
+  },
+  {
+   "id": 191908,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHYS R102L"
+  },
+  {
+   "id": 191909,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHYS R121"
+  },
+  {
+   "id": 191910,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHYS R121"
+  },
+  {
+   "id": 191911,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHYS R122"
+  },
+  {
+   "id": 191912,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHYS R122"
+  },
+  {
+   "id": 191913,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHYS R131"
+  },
+  {
+   "id": 191914,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHYS R131"
+  },
+  {
+   "id": 191915,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHYS R132"
+  },
+  {
+   "id": 191916,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHYS R132"
+  },
+  {
+   "id": 191917,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PHYS R133"
+  },
+  {
+   "id": 191918,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PHYS R133"
+  },
+  {
+   "id": 191919,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 191920,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 191921,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "POLS R100"
+  },
+  {
+   "id": 191922,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "POLS R100"
+  },
+  {
+   "id": 191923,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "POLS R102"
+  },
+  {
+   "id": 191924,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "POLS R102"
+  },
+  {
+   "id": 191925,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "POLS R104"
+  },
+  {
+   "id": 191926,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "POLS R104"
+  },
+  {
+   "id": 191927,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "POLS R108"
+  },
+  {
+   "id": 191928,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "POLS R108"
+  },
+  {
+   "id": 191929,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "POLS R120"
+  },
+  {
+   "id": 191930,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "POLS R120"
+  },
+  {
+   "id": 191931,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "POLS R125"
+  },
+  {
+   "id": 191932,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "POLS R125"
+  },
+  {
+   "id": 191933,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "POLS R125H"
+  },
+  {
+   "id": 191934,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "POLS R125H"
+  },
+  {
+   "id": 191935,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R102"
+  },
+  {
+   "id": 191936,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R102"
+  },
+  {
+   "id": 191937,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R103"
+  },
+  {
+   "id": 191938,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R103"
+  },
+  {
+   "id": 191939,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R104"
+  },
+  {
+   "id": 191940,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R104"
+  },
+  {
+   "id": 191941,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R105"
+  },
+  {
+   "id": 191942,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R105"
+  },
+  {
+   "id": 191943,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R108"
+  },
+  {
+   "id": 191944,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R108"
+  },
+  {
+   "id": 191945,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R108H"
+  },
+  {
+   "id": 191946,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R108H"
+  },
+  {
+   "id": 191947,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R110"
+  },
+  {
+   "id": 191948,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R110"
+  },
+  {
+   "id": 191949,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R115"
+  },
+  {
+   "id": 191950,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R115"
+  },
+  {
+   "id": 191951,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R122"
+  },
+  {
+   "id": 191952,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R122"
+  },
+  {
+   "id": 191953,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R125"
+  },
+  {
+   "id": 191954,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R125"
+  },
+  {
+   "id": 191955,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "PSY R131"
+  },
+  {
+   "id": 191956,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSY R131"
+  },
+  {
+   "id": 191957,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 191958,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 191959,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "READ R105"
+  },
+  {
+   "id": 191960,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "READ R105"
+  },
+  {
+   "id": 191961,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SJS R110"
+  },
+  {
+   "id": 191962,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SJS R110"
+  },
+  {
+   "id": 191963,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SJS R120"
+  },
+  {
+   "id": 191964,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SJS R120"
+  },
+  {
+   "id": 191965,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SJS R130"
+  },
+  {
+   "id": 191966,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SJS R130"
+  },
+  {
+   "id": 191967,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R102"
+  },
+  {
+   "id": 191968,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R102"
+  },
+  {
+   "id": 191969,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R103"
+  },
+  {
+   "id": 191970,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R103"
+  },
+  {
+   "id": 191971,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R106"
+  },
+  {
+   "id": 191972,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R106"
+  },
+  {
+   "id": 191973,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R108"
+  },
+  {
+   "id": 191974,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R108"
+  },
+  {
+   "id": 191975,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R111"
+  },
+  {
+   "id": 191976,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R111"
+  },
+  {
+   "id": 191977,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R114"
+  },
+  {
+   "id": 191978,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R114"
+  },
+  {
+   "id": 191979,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R116"
+  },
+  {
+   "id": 191980,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R116"
+  },
+  {
+   "id": 191981,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R119"
+  },
+  {
+   "id": 191982,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R119"
+  },
+  {
+   "id": 191983,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R120"
+  },
+  {
+   "id": 191984,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R120"
+  },
+  {
+   "id": 191985,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R125"
+  },
+  {
+   "id": 191986,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R125"
+  },
+  {
+   "id": 191987,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOC R140"
+  },
+  {
+   "id": 191988,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOC R140"
+  },
+  {
+   "id": 191989,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 191990,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 191991,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SOCI C1000H"
+  },
+  {
+   "id": 191992,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SOCI C1000H"
+  },
+  {
+   "id": 191993,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R100"
+  },
+  {
+   "id": 191994,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R100"
+  },
+  {
+   "id": 191995,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R110"
+  },
+  {
+   "id": 191996,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R110"
+  },
+  {
+   "id": 191997,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R200"
+  },
+  {
+   "id": 191998,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R200"
+  },
+  {
+   "id": 191999,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R210"
+  },
+  {
+   "id": 192000,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R210"
+  },
+  {
+   "id": 192001,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R220"
+  },
+  {
+   "id": 192002,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R220"
+  },
+  {
+   "id": 192003,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R220H"
+  },
+  {
+   "id": 192004,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R220H"
+  },
+  {
+   "id": 192005,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R230"
+  },
+  {
+   "id": 192006,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R230"
+  },
+  {
+   "id": 192007,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R230H"
+  },
+  {
+   "id": 192008,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R230H"
+  },
+  {
+   "id": 192009,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R232"
+  },
+  {
+   "id": 192010,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R232"
+  },
+  {
+   "id": 192011,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R232H"
+  },
+  {
+   "id": 192012,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R232H"
+  },
+  {
+   "id": 192013,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R234"
+  },
+  {
+   "id": 192014,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R234"
+  },
+  {
+   "id": 192015,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R236"
+  },
+  {
+   "id": 192016,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R236"
+  },
+  {
+   "id": 192017,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "SPAN R236H"
+  },
+  {
+   "id": 192018,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "SPAN R236H"
+  },
+  {
+   "id": 192019,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 192020,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 192021,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 192022,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R111"
+  },
+  {
+   "id": 192023,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R111"
+  },
+  {
+   "id": 192024,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R114"
+  },
+  {
+   "id": 192025,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R114"
+  },
+  {
+   "id": 192026,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R121A"
+  },
+  {
+   "id": 192027,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R121A"
+  },
+  {
+   "id": 192028,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R151A"
+  },
+  {
+   "id": 192029,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R151A"
+  },
+  {
+   "id": 192030,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R151B"
+  },
+  {
+   "id": 192031,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R151B"
+  },
+  {
+   "id": 192032,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R171"
+  },
+  {
+   "id": 192033,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R171"
+  },
+  {
+   "id": 192034,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R172A"
+  },
+  {
+   "id": 192035,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R172A"
+  },
+  {
+   "id": 192036,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R173A"
+  },
+  {
+   "id": 192037,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R173A"
+  },
+  {
+   "id": 192038,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R174A"
+  },
+  {
+   "id": 192039,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R174A"
+  },
+  {
+   "id": 192040,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R175A"
+  },
+  {
+   "id": 192041,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R175A"
+  },
+  {
+   "id": 192042,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R191A"
+  },
+  {
+   "id": 192043,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R191A"
+  },
+  {
+   "id": 192044,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "THTR R192A"
+  },
+  {
+   "id": 192045,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "THTR R192A"
+  },
+  {
+   "id": 192046,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "URBS R101"
+  },
+  {
+   "id": 192047,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "URBS R101"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (190785, 190786, 190787, 190788, 190789, 190790, 190791, 190792, 190793, 190794, 190795, 190796, 190797, 190798, 190799, 190800, 190801, 190802, 190803, 190804, 190805, 190806, 190807, 190808, 190809, 190810, 190811, 190812, 190813, 190814, 190815, 190816, 190817, 190818, 190819, 190820, 190821, 190822, 190823, 190824, 190825, 190826, 190827, 190828, 190829, 190830, 190831, 190832, 190833, 190834, 190835, 190836, 190837, 190838, 190839, 190840, 190841, 190842, 190843, 190844, 190845, 190846, 190847, 190848, 190849, 190850, 190851, 190852, 190853, 190854, 190855, 190856, 190857, 190858, 190859, 190860, 190861, 190862, 190863, 190864, 190865, 190866, 190867, 190868, 190869, 190870, 190871, 190872, 190873, 190874, 190875, 190876, 190877, 190878, 190879, 190880, 190881, 190882, 190883, 190884, 190885, 190886, 190887, 190888, 190889, 190890, 190891, 190892, 190893, 190894, 190895, 190896, 190897, 190898, 190899, 190900, 190901, 190902, 190903, 190904, 190905, 190906, 190907, 190908, 190909, 190910, 190911, 190912, 190913, 190914, 190915, 190916, 190917, 190918, 190919, 190920, 190921, 190922, 190923, 190924, 190925, 190926, 190927, 190928, 190929, 190930, 190931, 190932, 190933, 190934, 190935, 190936, 190937, 190938, 190939, 190940, 190941, 190942, 190943, 190944, 190945, 190946, 190947, 190948, 190949, 190950, 190951, 190952, 190953, 190954, 190955, 190956, 190957, 190958, 190959, 190960, 190961, 190962, 190963, 190964, 190965, 190966, 190967, 190968, 190969, 190970, 190971, 190972, 190973, 190974, 190975, 190976, 190977, 190978, 190979, 190980, 190981, 190982, 190983, 190984, 190985, 190986, 190987, 190988, 190989, 190990, 190991, 190992, 190993, 190994, 190995, 190996, 190997, 190998, 190999, 191000, 191001, 191002, 191003, 191004, 191005, 191006, 191007, 191008, 191009, 191010, 191011, 191012, 191013, 191014, 191015, 191016, 191017, 191018, 191019, 191020, 191021, 191022, 191023, 191024, 191025, 191026, 191027, 191028, 191029, 191030, 191031, 191032, 191033, 191034, 191035, 191036, 191037, 191038, 191039, 191040, 191041, 191042, 191043, 191044, 191045, 191046, 191047, 191048, 191049, 191050, 191051, 191052, 191053, 191054, 191055, 191056, 191057, 191058, 191059, 191060, 191061, 191062, 191063, 191064, 191065, 191066, 191067, 191068, 191069, 191070, 191071, 191072, 191073, 191074, 191075, 191076, 191077, 191078, 191079, 191080, 191081, 191082, 191083, 191084, 191085, 191086, 191087, 191088, 191089, 191090, 191091, 191092, 191093, 191094, 191095, 191096, 191097, 191098, 191099, 191100, 191101, 191102, 191103, 191104, 191105, 191106, 191107, 191108, 191109, 191110, 191111, 191112, 191113, 191114, 191115, 191116, 191117, 191118, 191119, 191120, 191121, 191122, 191123, 191124, 191125, 191126, 191127, 191128, 191129, 191130, 191131, 191132, 191133, 191134, 191135, 191136, 191137, 191138, 191139, 191140, 191141, 191142, 191143, 191144, 191145, 191146, 191147, 191148, 191149, 191150, 191151, 191152, 191153, 191154, 191155, 191156, 191157, 191158, 191159, 191160, 191161, 191162, 191163, 191164, 191165, 191166, 191167, 191168, 191169, 191170, 191171, 191172, 191173, 191174, 191175, 191176, 191177, 191178, 191179, 191180, 191181, 191182, 191183, 191184, 191185, 191186, 191187, 191188, 191189, 191190, 191191, 191192, 191193, 191194, 191195, 191196, 191197, 191198, 191199, 191200, 191201, 191202, 191203, 191204, 191205, 191206, 191207, 191208, 191209, 191210, 191211, 191212, 191213, 191214, 191215, 191216, 191217, 191218, 191219, 191220, 191221, 191222, 191223, 191224, 191225, 191226, 191227, 191228, 191229, 191230, 191231, 191232, 191233, 191234, 191235, 191236, 191237, 191238, 191239, 191240, 191241, 191242, 191243, 191244, 191245, 191246, 191247, 191248, 191249, 191250, 191251, 191252, 191253, 191254, 191255, 191256, 191257, 191258, 191259, 191260, 191261, 191262, 191263, 191264, 191265, 191266, 191267, 191268, 191269, 191270, 191271, 191272, 191273, 191274, 191275, 191276, 191277, 191278, 191279, 191280, 191281, 191282, 191283, 191284, 191285, 191286, 191287, 191288, 191289, 191290, 191291, 191292, 191293, 191294, 191295, 191296, 191297, 191298, 191299, 191300, 191301, 191302, 191303, 191304, 191305, 191306, 191307, 191308, 191309, 191310, 191311, 191312, 191313, 191314, 191315, 191316, 191317, 191318, 191319, 191320, 191321, 191322, 191323, 191324, 191325, 191326, 191327, 191328, 191329, 191330, 191331, 191332, 191333, 191334, 191335, 191336, 191337, 191338, 191339, 191340, 191341, 191342, 191343, 191344, 191345, 191346, 191347, 191348, 191349, 191350, 191351, 191352, 191353, 191354, 191355, 191356, 191357, 191358, 191359, 191360, 191361, 191362, 191363, 191364, 191365, 191366, 191367, 191368, 191369, 191370, 191371, 191372, 191373, 191374, 191375, 191376, 191377, 191378, 191379, 191380, 191381, 191382, 191383, 191384, 191385, 191386, 191387, 191388, 191389, 191390, 191391, 191392, 191393, 191394, 191395, 191396, 191397, 191398, 191399, 191400, 191401, 191402, 191403, 191404, 191405, 191406, 191407, 191408, 191409, 191410, 191411, 191412, 191413, 191414, 191415, 191416, 191417, 191418, 191419, 191420, 191421, 191422, 191423, 191424, 191425, 191426, 191427, 191428, 191429, 191430, 191431, 191432, 191433, 191434, 191435, 191436, 191437, 191438, 191439, 191440, 191441, 191442, 191443, 191444, 191445, 191446, 191447, 191448, 191449, 191450, 191451, 191452, 191453, 191454, 191455, 191456, 191457, 191458, 191459, 191460, 191461, 191462, 191463, 191464, 191465, 191466, 191467, 191468, 191469, 191470, 191471, 191472, 191473, 191474, 191475, 191476, 191477, 191478, 191479, 191480, 191481, 191482, 191483, 191484, 191485, 191486, 191487, 191488, 191489, 191490, 191491, 191492, 191493, 191494, 191495, 191496, 191497, 191498, 191499, 191500, 191501, 191502, 191503, 191504, 191505, 191506, 191507, 191508, 191509, 191510, 191511, 191512, 191513, 191514, 191515, 191516, 191517, 191518, 191519, 191520, 191521, 191522, 191523, 191524, 191525, 191526, 191527, 191528, 191529, 191530, 191531, 191532, 191533, 191534, 191535, 191536, 191537, 191538, 191539, 191540, 191541, 191542, 191543, 191544, 191545, 191546, 191547, 191548, 191549, 191550, 191551, 191552, 191553, 191554, 191555, 191556, 191557, 191558, 191559, 191560, 191561, 191562, 191563, 191564, 191565, 191566, 191567, 191568, 191569, 191570, 191571, 191572, 191573, 191574, 191575, 191576, 191577, 191578, 191579, 191580, 191581, 191582, 191583, 191584, 191585, 191586, 191587, 191588, 191589, 191590, 191591, 191592, 191593, 191594, 191595, 191596, 191597, 191598, 191599, 191600, 191601, 191602, 191603, 191604, 191605, 191606, 191607, 191608, 191609, 191610, 191611, 191612, 191613, 191614, 191615, 191616, 191617, 191618, 191619, 191620, 191621, 191622, 191623, 191624, 191625, 191626, 191627, 191628, 191629, 191630, 191631, 191632, 191633, 191634, 191635, 191636, 191637, 191638, 191639, 191640, 191641, 191642, 191643, 191644, 191645, 191646, 191647, 191648, 191649, 191650, 191651, 191652, 191653, 191654, 191655, 191656, 191657, 191658, 191659, 191660, 191661, 191662, 191663, 191664, 191665, 191666, 191667, 191668, 191669, 191670, 191671, 191672, 191673, 191674, 191675, 191676, 191677, 191678, 191679, 191680, 191681, 191682, 191683, 191684, 191685, 191686, 191687, 191688, 191689, 191690, 191691, 191692, 191693, 191694, 191695, 191696, 191697, 191698, 191699, 191700, 191701, 191702, 191703, 191704, 191705, 191706, 191707, 191708, 191709, 191710, 191711, 191712, 191713, 191714, 191715, 191716, 191717, 191718, 191719, 191720, 191721, 191722, 191723, 191724, 191725, 191726, 191727, 191728, 191729, 191730, 191731, 191732, 191733, 191734, 191735, 191736, 191737, 191738, 191739, 191740, 191741, 191742, 191743, 191744, 191745, 191746, 191747, 191748, 191749, 191750, 191751, 191752, 191753, 191754, 191755, 191756, 191757, 191758, 191759, 191760, 191761, 191762, 191763, 191764, 191765, 191766, 191767, 191768, 191769, 191770, 191771, 191772, 191773, 191774, 191775, 191776, 191777, 191778, 191779, 191780, 191781, 191782, 191783, 191784, 191785, 191786, 191787, 191788, 191789, 191790, 191791, 191792, 191793, 191794, 191795, 191796, 191797, 191798, 191799, 191800, 191801, 191802, 191803, 191804, 191805, 191806, 191807, 191808, 191809, 191810, 191811, 191812, 191813, 191814, 191815, 191816, 191817, 191818, 191819, 191820, 191821, 191822, 191823, 191824, 191825, 191826, 191827, 191828, 191829, 191830, 191831, 191832, 191833, 191834, 191835, 191836, 191837, 191838, 191839, 191840, 191841, 191842, 191843, 191844, 191845, 191846, 191847, 191848, 191849, 191850, 191851, 191852, 191853, 191854, 191855, 191856, 191857, 191858, 191859, 191860, 191861, 191862, 191863, 191864, 191865, 191866, 191867, 191868, 191869, 191870, 191871, 191872, 191873, 191874, 191875, 191876, 191877, 191878, 191879, 191880, 191881, 191882, 191883, 191884, 191885, 191886, 191887, 191888, 191889, 191890, 191891, 191892, 191893, 191894, 191895, 191896, 191897, 191898, 191899, 191900, 191901, 191902, 191903, 191904, 191905, 191906, 191907, 191908, 191909, 191910, 191911, 191912, 191913, 191914, 191915, 191916, 191917, 191918, 191919, 191920, 191921, 191922, 191923, 191924, 191925, 191926, 191927, 191928, 191929, 191930, 191931, 191932, 191933, 191934, 191935, 191936, 191937, 191938, 191939, 191940, 191941, 191942, 191943, 191944, 191945, 191946, 191947, 191948, 191949, 191950, 191951, 191952, 191953, 191954, 191955, 191956, 191957, 191958, 191959, 191960, 191961, 191962, 191963, 191964, 191965, 191966, 191967, 191968, 191969, 191970, 191971, 191972, 191973, 191974, 191975, 191976, 191977, 191978, 191979, 191980, 191981, 191982, 191983, 191984, 191985, 191986, 191987, 191988, 191989, 191990, 191991, 191992, 191993, 191994, 191995, 191996, 191997, 191998, 191999, 192000, 192001, 192002, 192003, 192004, 192005, 192006, 192007, 192008, 192009, 192010, 192011, 192012, 192013, 192014, 192015, 192016, 192017, 192018, 192019, 192020, 192021, 192022, 192023, 192024, 192025, 192026, 192027, 192028, 192029, 192030, 192031, 192032, 192033, 192034, 192035, 192036, 192037, 192038, 192039, 192040, 192041, 192042, 192043, 192044, 192045, 192046, 192047);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_read": {
+  "college": "Oxnard College",
+  "at": "2026-12-27T20:31Z",
+  "rows": 1263,
+  "courses": 633,
+  "outcome_rows": 633,
+  "objective_rows": 630,
+  "confidence": "85 on every row",
+  "table_rows": 162140
+ }
+}

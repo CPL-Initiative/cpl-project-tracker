@@ -428,5 +428,19 @@
       }
     ]
   },
-  "status": "built, not applied"
+  "status": "applied",
+  "applied": {
+    "pull_request": 5612,
+    "run": 52164246807,
+    "live_read": {
+      "at": "2026-12-27T20:16:52Z",
+      "query": "count of public.kb_curation, in all and by reviewer_email, and the BUSI M1434 row",
+      "rows_before": 51150,
+      "rows_after": 51189,
+      "by_cohort": {
+        "cc-subjects-s880b@bot": 40
+      },
+      "busi_m1434": "Accounting"
+    }
+  }
 }
