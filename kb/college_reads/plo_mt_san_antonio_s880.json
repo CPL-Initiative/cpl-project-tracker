@@ -1,0 +1,31 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 125 of 409 hold none, 119 of them under a printed outcomes heading (Hospitality Management A.S.-T 37603, Computer Networking Technology Fundamentals 41115). Question: does the page the program record was read from print the program's learning outcomes, and under what heading? A read of a few named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Mt. San Antonio College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b",
+  "[Uu]pon (?:successful )?completion"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/hospitality/hospitality-management/",
+   "links": "outcome|SLO",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/computer-networking-technology/computer-networking-technology-fundamentals/",
+   "links": "outcome|SLO",
+   "capture_view": true
+  }
+ ]
+}

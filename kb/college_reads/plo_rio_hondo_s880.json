@@ -1,0 +1,37 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 295 of 295 program records hold no outcomes (Environmental Science A.S. 30530, Cloud Computing Practitioner 37758). The capture's account lists a catalog section named 11 - Learning Outcomes - Program & Institutional Level Outcomes that no read has opened. Question: does the page the program record was read from print the program's learning outcomes, and under what heading? A read of a few named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Rio Hondo College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b",
+  "[Uu]pon (?:successful )?completion"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24244",
+   "cq_view": true,
+   "cq_catalog": 16
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24209",
+   "cq_view": true,
+   "cq_catalog": 16
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&navigationtypeId=1"
+  }
+ ]
+}

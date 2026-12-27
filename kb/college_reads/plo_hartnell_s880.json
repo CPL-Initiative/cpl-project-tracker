@@ -1,0 +1,48 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 92 of 95 hold none (Communication Studies A.A.-T 31146, Basic Computer Literacy noncredit 40261). Question: does the page the program record was read from print the program's learning outcomes, and under what heading? A read of a few named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Hartnell College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b",
+  "[Uu]pon (?:successful )?completion"
+ ],
+ "outside_hosts": {
+  "coursedog.com": "Hartnell's catalog vendor hosts the catalog itself (hartnell.catalog.prod.coursedog.com) and its data (app.coursedog.com); the registry's catalog address is on this host."
+ },
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/requirements-ipyf8",
+   "links": "/programs/AAT.COM2",
+   "follow": "outcome",
+   "network": true,
+   "network_hosts": [
+    "app.coursedog.com"
+   ],
+   "network_find": [
+    "utcome"
+   ]
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.BCL/requirements-ipyf8",
+   "links": "/programs/NCCT.BCL",
+   "follow": "outcome",
+   "network": true,
+   "network_hosts": [
+    "app.coursedog.com"
+   ],
+   "network_find": [
+    "utcome"
+   ]
+  }
+ ]
+}
