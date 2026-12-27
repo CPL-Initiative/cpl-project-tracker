@@ -29,6 +29,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 111 (Dec 27, 22:13Z by the clock, after the twenty-ninth compact)
+
+- **#5623 (Sierra's blue header):** ready, every check green, low risk, so it merges by itself. PR text carries Sam's words. `cpl_memory` row `r-sierra-page-takes-the-blue-header-sam-2026-12-27` is saved and logged. **Left, in one docs pull request after #5624 merges:** a row in `sam_rulings.md`; one line in `docs/reference/lanes/sierra-page-redesign.md` (it holds 19,954 of 20,000 bytes, so move a finished paragraph to its lessons doc first); then see the page live.
+- **#3358 line for the twenty-ninth compact is posted.** The next is due after the thirtieth.
+- **#5625:** ready since 22:11Z, `check_generated.sh` exits 0 on its head, 62 funding tests and 23 fold tests done.
+- **#5626:** COBIx cleared `e4b4a7d7b` at 22:06Z. Put the read-back counts (225/759, 212/932, 251/438) in the round 2 pull request's text.
+
 ## SAM, typed Dec 27 at 22:12Z (2:12 PM PT), whole message: *"Yes, Sierra's page too"*
 
 Answers: *Did your yes also cover the blue header on Sierra's page?* (asked with the picture of the built page). So #5623 goes live: Sierra's own page opens on the public blue header, her greeting and question box on the blue, the ridgeline in white, a gold *Ask*. This replaces Sam's October 24 and 27 rulings that kept her page white. To record: a row in `sam_rulings.md` and a line in `lanes/sierra-page-redesign.md` (after #5624 merges, since it adds a row at the same place), a `cpl_memory` row, and the vault's shared-memory page if a line there says otherwise.
