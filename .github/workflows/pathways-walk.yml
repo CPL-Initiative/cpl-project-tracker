@@ -32,7 +32,8 @@ jobs:
       # A line "branch: claude/<name>" in .run tries that branch before it merges: served here with the list its own builder writes.
       - name: Name the branch to try
         id: try
-        run: echo "branch=$(sed -nE 's#^branch: (claude/[A-Za-z0-9._-]+)$#\1#p' kb/pathways_walk/.run | head -1)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "branch=$(sed -nE 's#^branch: (claude/[A-Za-z0-9._-]+)$#\1#p' kb/pathways_walk/.run | head -1)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         if: steps.try.outputs.branch != ''
         with:
