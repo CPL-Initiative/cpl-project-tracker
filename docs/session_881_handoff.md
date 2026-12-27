@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 70 (written Dec 27, 20:12Z by the clock; 69 below was written about 20:06Z)
+
+- **The M-ID life slide is drawn** on `claude/m-id-life-slide-s880` (worktree `$S/rev`, branched from #5613's commit, so its pull request opens only after #5613 merges). `commons_deck.js`: `STORY.lifecycle`, `life(o, B)`, key `lifecycle`; picture `$S/walk_mock/20261227_Life_of_an_M-ID_slide.png` (not sent to Sam yet). Uncommitted: three files. Left: the order list of test (15) gains `lifecycle`; test (6) counts one more slide left out; `seedCommonsSlides` in `a11y.config.js` must route `deck_bridge.json` for `lifecycle` too.
+- **#5613 marked ready** (low risk; builder's test 28/28). **#5612 cleared by COBIx** at 20:06Z ("No blockers on 12b0d763"); the workflow merges it, then the 40 moves are written. COBIx's option: the rollback also sets `reviewer_email` and `reviewed_at` back.
+- **Private page updated** (version `1798401977-0bdc`), its vault source merged ([CPLBrain #1122](https://github.com/samueltlee/CPLBrain/pull/1122)).
+- **Ventura load finished** (run 52163877306, success). **Moorpark loading** (run 52164393383, commit `7b22bd849`). Next Oxnard.
+
 ## NEWEST STATE, 69 (written Dec 27, 20:12Z by the clock)
 
 **SAM, typed about 12:10 PM PT, verbatim:** *"can you add a slide to illustrate the lifecycle of a MID, bot how it takes shape currently and is used and how in the future it is envisioned as  the model curricula reference to submit a new CIDx application."*
