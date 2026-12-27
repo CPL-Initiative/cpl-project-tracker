@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 633,
+   "count": 634,
    "docs": [
     {
      "created": "2026-08-14",
@@ -11875,6 +11875,27 @@
      "updated": ""
     },
     {
+     "created": "2026-12-27",
+     "governs": [
+      "docs/reference/statute/ec_78093_2_initiative.txt",
+      "docs/reference/statute/t5_55050_clean_after_2026-08-12.txt"
+     ],
+     "path": "docs/kb-notes/mid-strategy-cpl-equivalency.md",
+     "status": "published",
+     "tags": [
+      "reference",
+      "m-id",
+      "c-id",
+      "ccn",
+      "cpl",
+      "strategy",
+      "transfer"
+     ],
+     "title": "M-ID strategy: one shared ID for equivalent courses, for credit for prior learning",
+     "type": "reference",
+     "updated": "2026-12-27"
+    },
+    {
      "created": "2026-11-27",
      "governs": [
       "chatbox/supabase/functions/library-revise-draft/reference_data.mjs",
@@ -18388,7 +18409,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-26"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-10-04",
@@ -31854,5 +31875,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1779
+ "total": 1780
 }
