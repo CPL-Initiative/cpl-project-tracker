@@ -1,14 +1,14 @@
 {
  "run": "52113989532",
- "at": "2026-12-27T13:58:27Z",
+ "at": "2026-12-27T14:09:03Z",
  "tenants": [
   {
-   "tenant": "barstow",
+   "tenant": "wcc",
    "signed_in": true,
-   "departments": 65,
-   "listed": 468,
+   "departments": 59,
+   "listed": 323,
    "deactivated": 0,
-   "read": 468,
+   "read": 323,
    "unread": 0,
    "stopped": null
   }
