@@ -16,6 +16,7 @@
 //   change(what) set by the tab: called when View as ("view") or Sierra ("guide") is pressed.
 //   word, next, box, card, strip, peak, face   the link, the filled next step, the white box, the card, Sierra's strip
 //                beside a view, her name under the ridge, and the ridge in a circle.
+//   seek(typed)  a search as a reader types it, read against a row's words.
 //
 // THE LINK RULE: CO blue with no underline at rest; weight 600 inside a sentence or on the header; the underline comes
 // back on hover and on keyboard focus. The header is the public header standard, class cpl-band (library/public_band.css).
@@ -27,7 +28,8 @@
   var SANS = "\"Source Sans 3\", system-ui, sans-serif", SERIF = "\"Playfair Display\", Georgia, serif";
   var CSS = [
     /* The header runs edge to edge under the tab's own gutter (cpl_pathways.js), and its words start where the page does. */
-    TAB + " .main-container { --cplpf-side:clamp(16px, 2vw, 32px); }",
+    TAB + " .main-container { --cplpf-side:clamp(16px, 2vw, 32px); min-height:calc(100vh - 6rem); }",
+    TAB + " .main-container:has(.cplpw-list) { --cplpf-side:16px; padding-left:16px; padding-right:16px; }",   // the List's own gutter (commons_list.js), from the first paint
     BAND + " { position:relative; margin:-2rem calc(-1 * var(--cplpf-side)) 0; color:var(--on-band, var(--white)); background-color:var(--band, var(--seal-blue)); font:16px/1.5 " + SANS + "; }",
     BAND + " .cplpf-bar { position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:6px 24px; align-items:baseline; justify-content:space-between; padding:14px var(--cplpf-side) 0; }",
     BAND + " .cplpf-head { position:relative; z-index:2; padding:10px var(--cplpf-side) 74px; }",
@@ -180,7 +182,7 @@
     P.trail = el("ol", "cplpf-trail");
     P.way = el("nav", "cplpf-way", [P.trail]);
     P.way.setAttribute("aria-label", "The way here");
-    P.ask = word(["Ask ", peak(), " to guide me"], function () { say.guided = true; changed("guide"); });
+    P.ask = word(["Ask ", peak(), " to guide me"], function () { guided(true); });
     P.student = word("Student", function () { view("student"); });
     P.college = word("College", function () { view("college"); });
     var lab = el("span", null, "View as");
@@ -196,6 +198,7 @@
     P.hero = null;
     return P;
   }
+  function guided(on) { say.guided = on; paint(); changed("guide"); }
   function view(v) {
     if (say.view === v) return;
     say.view = v;
@@ -252,21 +255,77 @@
     while (n) { var after = n.nextSibling; if (n !== page) root.removeChild(n); n = after; }
     if (page.parentNode !== root) root.appendChild(page);
   }
-  // Where a view just opened starts: at the top of the page, with its title in the keyboard's and a screen reader's hands.
-  function arriveAt(focusOn) {
-    if (typeof window.scrollTo === "function") { try { window.scrollTo(0, 0); } catch (e) { /* a page with no layout */ } }
+  // Where a view just opened starts: at the top of the page, with its title in the keyboard's and a screen reader's
+  // hands; or, with there, at the part of the page focusOn is.
+  function arriveAt(focusOn, there) {
     var at = focusOn || (P && !P.head.hidden ? P.title : null);
     if (at && at.focus) at.focus({ preventScroll: true });
+    if (typeof window.scrollTo !== "function") return;
+    try { window.scrollTo(0, there ? Math.max(0, at.getBoundingClientRect().top + window.pageYOffset - 16) : 0); } catch (e) { /* a page with no layout */ }
   }
-  // Sierra beside a view: one line, and Go on alone.
-  function strip(line) {
-    var s = el("section", "cplpf-guide", [face(), el("p", null, [el("b", null, "Sierra."), " " + line]),
-      word("Go on alone", function () { say.guided = false; changed("guide"); })]);
-    s.setAttribute("aria-label", "Sierra, your guide");
-    s.tabIndex = -1;
+  // Sierra beside a view: one line, and Go on alone. Given the strip already on the page, it changes that one's line.
+  function strip(line, s) {
+    if (!s) {
+      s = el("section", "cplpf-guide", [face(), el("p", null, [el("b", null, "Sierra."), " "]), word("Go on alone", function () { guided(false); })]);
+      s.setAttribute("aria-label", "Sierra, your guide");
+      s.tabIndex = -1;
+    }
+    var said = s.querySelector("p").lastChild;
+    if (said.nodeValue !== " " + line) said.nodeValue = " " + line;
     return s;
   }
 
+  /* ── A search, by the start of a word or by the work a word names ──
+     "iron" finds Ironworkers and never Environmental; "ironworker" finds Ironworking, "medical assistant" finds Medical
+     Assisting, "dental hygienist" finds Dental Hygiene. seek(typed) hands back finds(row) and kept(row), the typed words
+     a row carries. A row is { words: its title's words, whole: words that count only in full (its award, its college,
+     its control number) }. Every word typed must be in the row; a small word ("I want to be a welder") asks nothing. */
+  var SMALL = /^(a|an|and|at|be|become|becoming|for|how|i|in|my|of|or|programs?|s|the|to|want|with)$/;
+  var KIN = [[/^nurs(es?|ing)$/, "nurs"], [/^techn(icians?|ologists?|ology|ologies|ical)$/, "techn"],
+    [/^apprentice(s|ships?)?$/, "apprentic"], [/^theat(er|re)s?$/, "theat"]];
+  // The person who does the work, and the work: hygienist and hygiene, supervisor and supervision, florist and floral.
+  var PERSON = /^(.{3,}?)(ers?|ors?|ists?|ians?|ants?)$/;
+  var WORK = ["ings", "ing", "ions", "ion", "ements", "ement", "ism", "ics", "ity", "al", "e", "y", "s"];
+  var PLAIN = /^(careers?|engineers?|labor|officers?|physicians?|specialists?)$/;   // no work inside the word: engineer is not engine
+  var NOT_BY = { nurse: /^nurser/, labor: /^laborat/ };   // a start that names another thing: nurse, nursery
+  var known = {}, pairs = {};
+  function fold(t) {
+    t = String(t == null ? "" : t);
+    return (t.normalize ? t.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : t).toLowerCase().replace(/['\u2019]/g, "");
+  }
+  function wordsOf(t) { return fold(t).match(/[a-z0-9+#]+/g) || []; }
+  function roots(w) {
+    if (known[w]) return known[w];
+    var r = { kin: "", who: "", all: {} };
+    KIN.forEach(function (k) { if (k[0].test(w)) r.kin = k[1]; });
+    var m = !PLAIN.test(w) && PERSON.exec(w);
+    if (m) r.who = m[1];
+    [w, r.who].forEach(function (x) { if (x) r.all[x] = true; });
+    WORK.forEach(function (e) { if (w.length - e.length > 2 && w.slice(-e.length) === e) r.all[w.slice(0, -e.length)] = true; });
+    if (/try$/.test(w)) r.all[w.slice(0, -2)] = true;   // carpentry, dentistry
+    return (known[w] = r);
+  }
+  function named(typed, word) {
+    var k = typed + "|" + word;
+    if (pairs[k] === undefined) {
+      var a = roots(typed), b = roots(word);
+      pairs[k] = (word.indexOf(typed) === 0 && !(NOT_BY[typed] && NOT_BY[typed].test(word))) ||
+        !!a.kin && a.kin === b.kin || !!a.who && b.all[a.who] === true || !!b.who && a.all[b.who] === true;
+    }
+    return pairs[k];
+  }
+  function seek(typed) {
+    var said = String(typed || "").split(/\s+/).filter(Boolean);
+    var asks = said.map(function (t) { return wordsOf(t).filter(function (w) { return !SMALL.test(w); }); });
+    var any = asks.some(function (a) { return a.length; });
+    function has(w, row) { return row.whole.indexOf(w) >= 0 || row.words.some(function (x) { return named(w, x); }); }
+    function kept(row) {
+      return any ? said.filter(function (t, i) { return asks[i].every(function (w) { return has(w, row); }); }) : [];
+    }
+    return { any: any, kept: kept, finds: function (row) { return any && kept(row).length === said.length; } };
+  }
+
+  F.seek = seek; F.wordsOf = wordsOf; F.sameWork = named;
   F.set = set; F.seat = seat; F.arriveAt = arriveAt; F.strip = strip; F.parts = parts; F.ensureCss = ensureCss;
   F.el = el; F.clear = clear; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
   F.onScreen = function (page) { return !!(P && P.band.isConnected && page && page.parentNode === P.band.parentNode); };
