@@ -24,6 +24,15 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 71 (written Dec 27, about 20:22Z)
+
+**SAM, typed about 12:15 PM PT, on the slide's picture, verbatim:** *"lifecycle looks great!"*
+
+- **[#5614](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5614)**, the slide *The life of an M-ID* (`claude/m-id-life-slide-s880`, `$S/rev`), marked ready, low risk: merges when `test` is green. It carries the strategy note's new section and a paragraph in `mid_lifecycle.md`. **The handbook's terms:** for one course the Academic Senate says *course descriptor*; *model curriculum* is its word for a whole certificate or degree. Only community college faculty develop and review a career education descriptor. Each college then submits its own course.
+- **#5613 MERGED** (approved CPL beside an M-ID). **#5611's slide is live** (seen in the deployed `commons_deck.js`, 20:20Z); #5613's words were not deployed yet.
+- **THE 40 MOVES ARE LIVE** (#5612, run 52164246807): live read 20:16:52Z, `kb_curation` 51,189 rows, 40 under `cc-subjects-s880b@bot`, BUSI M1434 reads Accounting. Left: put that read on `kb/migrations/2026-12-27_s880_courses_moves_receipt.json`, close `hunt-courses-rulings-confirmed-since-s880`, `python3 kb/fold_rulings.py`, `kb/_build_cid_pattern_folds.py --refresh`.
+- **Ventura (1,734) and Moorpark (1,697) are live; Oxnard's load finished** (run 52165238617, success; live count still to read). All three receipts are on `claude/outline-loads-2-s880`. Left: live counts on the receipts, a receipts pull request, close `hunt-courses-canyons-outlines-emailed` (Taft waits, recheck Dec 29), clear `kb/course_outcomes/vcccd_course_search.run`'s two `--full` lines.
+
 ## NEWEST STATE, 70 (written Dec 27, 20:12Z by the clock; 69 below was written about 20:06Z)
 
 - **The M-ID life slide is drawn** on `claude/m-id-life-slide-s880` (worktree `$S/rev`, branched from #5613's commit, so its pull request opens only after #5613 merges). `commons_deck.js`: `STORY.lifecycle`, `life(o, B)`, key `lifecycle`; picture `$S/walk_mock/20261227_Life_of_an_M-ID_slide.png` (not sent to Sam yet). Uncommitted: three files. Left: the order list of test (15) gains `lifecycle`; test (6) counts one more slide left out; `seedCommonsSlides` in `a11y.config.js` must route `deck_bridge.json` for `lifecycle` too.
