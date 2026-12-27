@@ -1,5 +1,5 @@
 {
- "_about": "MAP exhibit titles whose May 2026 name (kb/unified_titles.json at commit 437ab88eba) a person or an approved batch has since changed: [MAP title, May name, what stops it]: \"guard\" where a naming rule holds the name, \"evidence\" where only the missing evidence does (recorded 2026-12-27). Read by tests/exhibit_name_check_test.py.",
+ "_about": "MAP exhibit titles whose May 2026 name (kb/unified_titles.json at commit 437ab88eba) a person or an approved batch has since changed: [MAP title, May name, what stops it]: \"guard\" where a naming rule holds the name, \"evidence\" where only the missing evidence does (recorded 2026-12-27). A row moves from evidence to guard only when a person or an accepted batch changes the name again, never by rerunning the check. Read by tests/exhibit_name_check_test.py.",
  "rows": [
   ["AGM 214\tEquipment Service and Safety - Industry Certification", "Agricultural Equipment Service and Safety", "evidence"],
   ["AP - Calculus BC/AB subscore", "AP Calculus BC (AB Subscore)", "guard"],

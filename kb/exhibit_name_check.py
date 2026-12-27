@@ -25,6 +25,13 @@ A name passes at 95 when both halves hold for every MAP title under it.
      kb/_sweep_exhibit_titles.py (a course code or a CPL type in the title, Roman numerals, world languages,
      ASE names, a twin already in the reference) and kb/_preseed_null_issuers.py
      (the level word last). A name that only a CPL type in parentheses holds back is counted apart.
+     Three guards stand beside them, because the words agree and the sense may not (COBIx on #5583):
+       reordered  the level word led the first of two things a slash joins, and the name puts it behind both
+                  ("Beginning Nursing Skills/Clinical Simulation Laboratory"). The rule's plain case passes:
+                  "Advanced Floral Design" is "Floral Design Advanced" (Rule 5g, Sam, 2026-07-08)
+       colon-and  the MAP title's colon became "and": "Proofreading: Text-Editing Skills" is one thing, not two
+       generic    also a bare program name of one or two words, known only because a school's name came off the title
+                  ("Medical Core - Canyon High School")
 
 Exact evidence alone is not enough: of the May names it holds for that people have since looked at, most were
 changed, for the naming rules. `recall()` runs that test on every build: each May name a person or an approved
@@ -72,6 +79,9 @@ GENERIC = {"work", "experience", "safety", "certification", "training", "learnin
 CERT = re.compile(r"\b(?:certifications?|certificates?|certified|licen[sc]e|osha|giac|832)\b", re.I)
 ASE_FAMILY = re.compile(r"^ASE Certificate Bundles: ")
 SHORT = re.compile(r"\b(?:Mach|Tech|Mgmt|Equip|Maint|Elect|Adv|Beg|Intermed|Prin|Fund)\b")
+SCHOOL = re.compile(r"\b(?:high|adult|continuation|secondary) school\b|\bschool district\b|\bregional occupational\b")
+LEVEL_FIRST = re.compile(r"^(Beginning|Intermediate|Advanced)\s+[^\s/]+\s+[^/]*[^\s/]\s*/\s*\S", re.I)
+AND = re.compile(r"\s(?:and|&)\s", re.I)
 HOURS = re.compile(r"^[\d.\-–or ]+(?:semester |quarter )?(?:hours?|units?)\s+in\s+", re.I)
 
 # A numbered apprenticeship module, the college that runs the apprenticeship, and the trade's own codes there.
@@ -120,6 +130,12 @@ def without(ws, phrases):
             else:
                 i += 1
     return ws
+
+
+def seams(t, mark):
+    """The word on each side of every such mark in a title: a colon in "Proofreading: Text-Editing" joins proofreading to text."""
+    bits = [words(b) for b in re.split(mark, t)]
+    return {(a[-1], b[0]) for a, b in zip(bits, bits[1:]) if a and b}
 
 
 def explained(name):
@@ -260,6 +276,16 @@ class Check:
                     out.append(sorted((p for p in own if p), key=len, reverse=True))
         return out
 
+    def agency_off(self, raw, name):
+        """(the agencies whose names came off the MAP title, the words left), when what is left is the name; else ([], [])."""
+        want = spelled(TYPE_PAREN.sub("", name))
+        for t in (spelled(TYPE_TAIL.sub("", raw.strip())), spelled(bare(raw))):
+            here = [p for own in self.agencies(name) if without(t, own) != t for p in own]
+            left = without(t, here)
+            if here and left and left == without(want, here):
+                return here, left
+        return [], []
+
     def named_by_issuer(self, raw, name):
         """The name is the issuer's own, and this MAP title names that same credential."""
         m = ASE_NAME.match(name)
@@ -294,12 +320,8 @@ class Check:
         said = [spelled(t) for t in (TYPE_TAIL.sub("", raw.strip()), bare(raw))]
         if spelled(TYPE_PAREN.sub("", name)) in said and "words" not in out:
             out.append("spelled-out")
-        for t in said:
-            here = [p for own in self.agencies(name) if without(t, own) != t for p in own]
-            left = without(t, here)
-            if here and left and left == without(spelled(TYPE_PAREN.sub("", name)), here):
-                out.append("agency")
-                break
+        if self.agency_off(raw, name)[0]:
+            out.append("agency")
         if self.named_by_issuer(raw, name):
             out.append("official")
         return out
@@ -325,8 +347,15 @@ class Check:
             out.append("exam-name")
         if rules.LANG_RE.fullmatch(plain):
             out.append("language")
-        if not set(words(plain)) - GENERIC:
+        off, left = self.agency_off(raw, name)
+        if not set(words(plain)) - GENERIC or (len(left) <= 2 and any(SCHOOL.search(" ".join(p)) for p in off)
+                                               and self.evidence(raw, name) == ["agency"]):
             out.append("generic")
+        level = LEVEL_FIRST.match(bare(raw))
+        if level and words(plain)[-1:] == words(level.group(1)):
+            out.append("reordered")
+        if seams(bare(raw), ":") & seams(plain, AND):
+            out.append("colon-and")
         if CERT.search(plain) and not sure and not ASE_FAMILY.match(name):
             out.append("cert-name")
         if SHORT.search(plain) or (not ASE_FAMILY.match(name) and not self.named_by_issuer(raw, name) and any(
@@ -381,6 +410,18 @@ def recall(check, may):
     return {"changed_and_stopped": stopped, "changed_and_passed": bad, "settled": right, "settled_and_passed": passed}
 
 
+def by_kind(rows):
+    """The passing names under the evidence each rests on, each with its MAP titles: what a reviewer reads."""
+    kinds = collections.defaultdict(list)
+    for r in rows:
+        kinds[" + ".join(sorted({k for v in r["titles"].values() for k in v}))].append(r)
+    out = []
+    for kind, got in sorted(kinds.items(), key=lambda x: (-len(x[1]), x[0])):
+        out.append("passing on %s: %d" % (kind, len(got)))
+        out += ["  %s  <-  %s" % (r["name"], " | ".join(" ".join(t.split()) for t in sorted(r["titles"]))) for r in got]
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
@@ -409,6 +450,8 @@ def main(argv=None):
     print("%d names with a MAP title nobody has looked at" % len(c.open_names()))
     for k, n in sorted(tally.items(), key=lambda x: -x[1]):
         print("  %5d  %s" % (n, k))
+    for line in by_kind(rows):
+        print(line)
     if a.write:
         with open(os.path.join(ROOT, OUT), "w", encoding="utf-8") as f:
             json.dump({"schema": 1, "_about": __doc__.split("\n\n")[0], "pass": PASS, "names": rows}, f, indent=1, ensure_ascii=False)
