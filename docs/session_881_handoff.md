@@ -24,8 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 59 (19:10Z)
+- **[#5610](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5610)**, draft, label `cobix-review`, head `3707ead27`: find and replace across exhibit titles (branch `claude/find-and-replace-s880`, worktree `swap`; the old branch `claude/cc-find-and-replace` is superseded). 81 test files and both accessibility views pass here. When `test` is green: tick *CI* in `scratchpad/posts/pr_swap.md`, patch, mark ready, Ready line. After it merges, the next step of that order: the old Exhibits list and its side panel leave the tab.
+- Told Sam: the header live (seven pages seen), the 26 colleges, the five waiting on COBIx.
+
 ## NEWEST STATE, 58 (18:53Z)
-- **Program outcomes, a helper is on it:** `a9294bfa00d1dc55a`, brief `scratchpad/brief_plo.md`, branch `claude/program-outcomes-s880`, worktree `plo`. Live count today: 3,133 records with none, about 2,900 at 26 colleges (Rio Hondo 295, Santiago Canyon 253, De Anza 225, Reedley 192, Glendale 191, Victor Valley 185, Merced 174, El Camino 162, Mt. San Antonio 125, Mt. San Jacinto 114, San Diego Continuing Education 100, Hartnell 92 and on). It reports twice: where each college prints them, then the first three colleges mended up to the point before a load. San Diego's go under the flag `outcomes_set_by_the_department`, confidence 50. North Orange stays Sam's.
+- **Program outcomes, a helper is on it:** `a9294bfa00d1dc55a`, brief `scratchpad/brief_plo.md`, branch `claude/program-outcomes-s880`, worktree `plo`. Live count today: 2,907 records with none at the 26 colleges that lack 40 or more (3,133 is the plan's figure of December 26 for every college) (Rio Hondo 295, Santiago Canyon 253, De Anza 225, Reedley 192, Glendale 191, Victor Valley 185, Merced 174, El Camino 162, Mt. San Antonio 125, Mt. San Jacinto 114, San Diego Continuing Education 100, Hartnell 92 and on). It reports twice: where each college prints them, then the first three colleges mended up to the point before a load. San Diego's go under the flag `outcomes_set_by_the_department`, confidence 50. North Orange stays Sam's.
 - Asked COBIx for the five waiting reviews on #3358 (comment 8127841273); none has a comment yet.
 - **Six human commits since the handoff on `main`:** the next merge makes seven, so run a saving `/checkpoint` then.
 
