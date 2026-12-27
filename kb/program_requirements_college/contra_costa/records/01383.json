@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Read, analyze, and create financial statements.",
+    "Produce reports and other written correspondence.",
+    "Understand business policies and procedures."
+   ],
    "careers": []
   },
   "blocks": [
@@ -273,5 +277,49 @@
    "Catalog text is cut off mid-sentence at the end (Development Criteria section); requirements section appears complete."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/accounting-technician-fall-2022",
+   "heading": "Program Outcomes",
+   "printed_title": "Accounting Technician",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "accounting-technician-fall-2022"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Read, analyze, and create financial statements.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Produce reports and other written correspondence.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand business policies and procedures.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -124,7 +124,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the fundamentals of computer hardware and software and the advanced concepts of computer security, networking, and the responsibilities of a Systems Administrator professional.",
+    "Demonstrate competency in client computing and user support including the ability to configure, install, diagnose, and support hardware and software issues.",
+    "Demonstrate competency in networking and convergence including the ability to design, analyze, and support computer networks.",
+    "Demonstrate competency in working with servers, storage, and virtualization including implementing and evaluating network security solutions.",
+    "Demonstrate competency in utilizing Math skills to assist in the solving of complex business, security, and networking problems.",
+    "Demonstrate an ability to read and interpret technical information, as well as communicate with and write clearly for a wide ranges of audiences."
+   ],
    "careers": []
   },
   "blocks": [
@@ -475,5 +482,73 @@
    "The page prints no program learning outcomes, careers, general education pattern, or degree total (only the major's total of 23-25 credits)."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "heading": "Learning Outcomes",
+   "printed_title": "Computer Technology and Information Systems",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": null,
+   "printed_sets": [
+    "Computer Technology and Information Systems"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "80bd3b7c-d140-11ec-9ff5-c9596d135f19"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the fundamentals of computer hardware and software and the advanced concepts of computer security, networking, and the responsibilities of a Systems Administrator professional.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate competency in client computing and user support including the ability to configure, install, diagnose, and support hardware and software issues.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate competency in networking and convergence including the ability to design, analyze, and support computer networks.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate competency in working with servers, storage, and virtualization including implementing and evaluating network security solutions.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate competency in utilizing Math skills to assist in the solving of complex business, security, and networking problems.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate an ability to read and interpret technical information, as well as communicate with and write clearly for a wide ranges of audiences.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -140,7 +140,14 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate foundational knowledge related to body systems.",
+    "Be able to apply content knowledge to critique and evaluate within disciplinary practice.",
+    "Demonstrate professional disposition and commitment to social justice for all groups within the public health arena.",
+    "Be able to articulate the importance of a commitment to public health.",
+    "Demonstrate critical thinking, writing, reading, oral communication, and information management skills to public health related questions.",
+    "Integrate perspectives from biological, psychological, health, social, economic, and life sciences into public health considerations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -298,5 +305,73 @@
    "Text is cut off at the end of the Development Criteria section."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=97",
+   "heading": "Learning Outcomes",
+   "printed_title": "Public Health",
+   "printed_award": "Associate of Science (A.S.) for Transfer",
+   "printed_control_number": "46301",
+   "printed_sets": [
+    "AS-T Public Health"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "77d4c81c-31d3-11f1-b53e-3ff3d5aa2b60"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate foundational knowledge related to body systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Be able to apply content knowledge to critique and evaluate within disciplinary practice.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate professional disposition and commitment to social justice for all groups within the public health arena.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Be able to articulate the importance of a commitment to public health.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate critical thinking, writing, reading, oral communication, and information management skills to public health related questions.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Integrate perspectives from biological, psychological, health, social, economic, and life sciences into public health considerations.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop an efficient and profitable livestock operation based on necessary skills in genetics, reproduction, nutrition and housing.",
+    "Identify proper production practices, good animal health, proper animal nutrition, and good reproduction and management practices.",
+    "Perform calculations needed in the field, use good communication skills, and apply good computer skills in the animal industry.",
+    "Assemble the skills necessary to deal with potential changes in animal science and other related industries.",
+    "Evaluate the importance of ethical practices and diversity by applying standards recognized by the livestock industry."
+   ],
    "careers": []
   },
   "blocks": [
@@ -286,5 +292,66 @@
    "The Requisites tab prints no program learning outcomes or careers; the Program Overview tab was not included in the text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=14",
+   "heading": "Learning Outcomes",
+   "printed_title": "Animal Science (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "3468",
+   "printed_sets": [
+    "Animal Science (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "5f2aa761-788f-11ec-862d-85c78c7233cc"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop an efficient and profitable livestock operation based on necessary skills in genetics, reproduction, nutrition and housing.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify proper production practices, good animal health, proper animal nutrition, and good reproduction and management practices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform calculations needed in the field, use good communication skills, and apply good computer skills in the animal industry.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assemble the skills necessary to deal with potential changes in animal science and other related industries.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate the importance of ethical practices and diversity by applying standards recognized by the livestock industry.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

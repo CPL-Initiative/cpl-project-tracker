@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Perform a variety of routine clerical, secretarial, and administrative work in support of law enforcement activities.",
+    "Assist in the preparation of a variety of reports and records including accident reports, tow-in reports, citation reports, offense reports, arrest/booking reports, reports of investigation, field interrogation reports, alcohol reports, influence reports, vehicle impoundment form, traffic hazard report, and other reports of a similar nature.",
+    "Provide a variety of police related information to the public and governmental agencies. Receive incoming calls, determines nature and urgency of calls, and coordinates appropriate response.",
+    "Serve as a personal assistant to command staff and provides a variety of administrative assistance as needed.",
+    "Compose a variety of correspondence, reports and other materials requiring independent judgment as to content, accuracy and completeness."
+   ],
    "careers": [
     "support staff in Police Service Division"
    ]
@@ -191,5 +197,70 @@
    "Career entry taken from the description ('utilized by support staff in Police Service Division'); the text also mentions work 'in the services side of criminal justice agencies' — reviewer may check whether that should count as a career field."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-police-records-and-services-technician-fall-2020",
+   "heading": "Program Outcomes",
+   "printed_title": "Administration of Justice: Police Records and Services Technician",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "administration-of-justice-police-records-and-services-technician-fall-2020"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Perform a variety of routine clerical, secretarial, and administrative work in support of law enforcement activities.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Assist in the preparation of a variety of reports and records including accident reports, tow-in reports, citation reports, offense reports, arrest/booking reports, reports of investigation, field interrogation reports, alcohol reports, influence reports, vehicle impoundment form, traffic hazard report, and other reports of a similar nature.",
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Provide a variety of police related information to the public and governmental agencies. Receive incoming calls, determines nature and urgency of calls, and coordinates appropriate response.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Serve as a personal assistant to command staff and provides a variety of administrative assistance as needed.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Compose a variety of correspondence, reports and other materials requiring independent judgment as to content, accuracy and completeness.",
+    "lines": [
+     13,
+     14
+    ]
+   }
+  ]
+ }
 }

@@ -158,7 +158,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students who complete the program will be eligible to take the National Council Licensure Examination Registered Nurse (NCLEX-RN) and, having passed, earn the title of Registered Nurse and be qualified for an entry level position in health care facilities."
+   ],
    "careers": [
     "Registered Nurse"
    ]
@@ -270,5 +272,35 @@
    "No program learning outcomes are printed in the provided text, which is cut off mid-sentence at the end."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/registered-nursing-fall-2020",
+   "heading": "Program Outcomes",
+   "printed_title": "Registered Nursing",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "registered-nursing-fall-2020"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students who complete the program will be eligible to take the National Council Licensure Examination Registered Nurse (NCLEX-RN) and, having passed, earn the title of Registered Nurse and be qualified for an entry level position in health care facilities.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

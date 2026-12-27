@@ -144,7 +144,20 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Meet requirements for the National Licensure Examination an a Vocational Nurse.",
+    "Implement skilled nursing care in meeting the basic human needs of people of all ages, and evaluate the need for corrective measures within the constraints of his/her role.",
+    "From a base of knowledge, recognize deviations health states and set proprieties for care.",
+    "Recognize and provide for care and comfort for individuals in loss of life, limb, body function or image.",
+    "Recognize the influence of cultural and economic differences in the management and delivery of health care.",
+    "Identify and use available resources in the delivery of safe nursing care to meet the basic human needs of individuals in this community.",
+    "Demonstrate purposeful communication with patients, family and health team members.",
+    "Recognize the responsibilities and limitations of the Vocational Nurse role, and recognize the role of other health team members in establishing and maintaining a cooperative relationship.",
+    "Utilize the knowledge and skills obtained at the first level of nursing as preparation for upward mobility for continued professional growth.",
+    "Demonstrate integrity as a Vocational Nurse in professional and community activities.",
+    "Assume responsibility for continuing personal and professional growth to meet the needs of a changing profession in a changing society.",
+    "Have developed an awareness of her/his own individual code of ethnics consistent with nursing profession standards."
+   ],
    "careers": []
   },
   "blocks": [
@@ -244,5 +257,115 @@
   ]
  },
  "extracted_run": "46256358412",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=13",
+   "heading": "Learning Outcomes",
+   "printed_title": "Nursing, Vocational (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "3502",
+   "printed_sets": [
+    "Nursing, Vocational (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "0676a75a-941a-11e8-8647-95e8b987e17d"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Meet requirements for the National Licensure Examination an a Vocational Nurse.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Implement skilled nursing care in meeting the basic human needs of people of all ages, and evaluate the need for corrective measures within the constraints of his/her role.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "From a base of knowledge, recognize deviations health states and set proprieties for care.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Recognize and provide for care and comfort for individuals in loss of life, limb, body function or image.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Recognize the influence of cultural and economic differences in the management and delivery of health care.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Identify and use available resources in the delivery of safe nursing care to meet the basic human needs of individuals in this community.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Demonstrate purposeful communication with patients, family and health team members.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Recognize the responsibilities and limitations of the Vocational Nurse role, and recognize the role of other health team members in establishing and maintaining a cooperative relationship.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Utilize the knowledge and skills obtained at the first level of nursing as preparation for upward mobility for continued professional growth.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Demonstrate integrity as a Vocational Nurse in professional and community activities.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Assume responsibility for continuing personal and professional growth to meet the needs of a changing profession in a changing society.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "Have developed an awareness of her/his own individual code of ethnics consistent with nursing profession standards.",
+    "lines": [
+     13
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify a limited range of simple spoken words from learned material.",
+    "Relate personal information and basic survival needs in limited social conversation.",
+    "Identify letters, numbers, and basic words.",
+    "Write simple words, phrases, and high-frequency expressions from learned material."
+   ],
    "careers": []
   },
   "blocks": [
@@ -195,5 +200,56 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=170",
+   "heading": "Learning Outcomes",
+   "printed_title": "ESL Literacy",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.170 ESL Literacy – Certificate of Competency"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify a limited range of simple spoken words from learned material.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Relate personal information and basic survival needs in limited social conversation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify letters, numbers, and basic words.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write simple words, phrases, and high-frequency expressions from learned material.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

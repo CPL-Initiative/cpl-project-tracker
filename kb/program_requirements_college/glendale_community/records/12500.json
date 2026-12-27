@@ -158,7 +158,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Learn and apply key 3-D art concepts in a variety of mediums, materials and techniques, while prioritizing proper handling and safety precautions.",
+    "Describe, interpret, and critique artworks by exploring their meaning, history, and connections to Contemporary Art.",
+    "Develop artist statements, resumes, portfolios, and exhibition skills to professionally present your work in Contemporary Art contexts.",
+    "Make original art that demonstrates strong craftsmanship, creative material use, and thoughtful ideas."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -325,5 +330,59 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=9",
+   "heading": "Learning Outcomes",
+   "printed_title": "Three-Dimensional Art (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "12500",
+   "printed_sets": [
+    "Three-Dimensional Art (A.A. Degree)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "2c6ce0c1-7d4a-11f0-a8d2-431f52eeaf5d"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Learn and apply key 3-D art concepts in a variety of mediums, materials and techniques, while prioritizing proper handling and safety precautions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe, interpret, and critique artworks by exploring their meaning, history, and connections to Contemporary Art.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop artist statements, resumes, portfolios, and exhibition skills to professionally present your work in Contemporary Art contexts.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Make original art that demonstrates strong craftsmanship, creative material use, and thoughtful ideas.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

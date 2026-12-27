@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Produce engineering drawings and basic design of mechanical and civil engineering components and systems.",
+    "Create drawings using two-dimensional and three-dimensional computer aided design (CAD) software.",
+    "Incorporate and document industry codes, specifications and standards in the design process."
+   ],
    "careers": []
   },
   "blocks": [
@@ -201,5 +205,52 @@
    "The 21-unit total comes from 'Minimum/Maximum Required Units/Hours for Major 21' and 'TOTAL UNITS REQUIRED 21'. The award type label (16-30 units) is consistent with this."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=32",
+   "heading": "Learning Outcomes",
+   "printed_title": "Engineering Technology-CAD (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "19569",
+   "printed_sets": [
+    "Engineering Technology-CAD Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "e92acae1-aa1b-11f0-bf2a-ebe9a66a06f0"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Produce engineering drawings and basic design of mechanical and civil engineering components and systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create drawings using two-dimensional and three-dimensional computer aided design (CAD) software.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Incorporate and document industry codes, specifications and standards in the design process.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

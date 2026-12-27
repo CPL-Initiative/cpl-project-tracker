@@ -126,7 +126,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Solve problems, including computational, real world, and/or proof, independently.",
+    "Effectively communicate solutions to problems using words and/or mathematical symbols."
+   ],
    "careers": []
   },
   "blocks": [
@@ -482,5 +485,42 @@
    "No program learning outcomes and no careers are printed. The Program Goals and Objectives section repeats the description only."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/math-and-science-option-i-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Math and Science - Option I AA",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "math-and-science-option-i-aa-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Solve problems, including computational, real world, and/or proof, independently.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Effectively communicate solutions to problems using words and/or mathematical symbols.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

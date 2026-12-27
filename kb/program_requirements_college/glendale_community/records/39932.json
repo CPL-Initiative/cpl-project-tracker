@@ -133,7 +133,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Compare the various pathways in health careers.",
+    "Demonstrate proficiency in personal care tasks."
+   ],
    "careers": []
   },
   "blocks": [
@@ -180,5 +183,45 @@
   ]
  },
  "extracted_run": "46591171456",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=190",
+   "heading": "Learning Outcomes",
+   "printed_title": "Home Caregiver",
+   "printed_award": "Non-Credit award requiring from 192 to fewer than 288 hours",
+   "printed_control_number": "39932",
+   "printed_sets": [
+    "Home Caregiver Certificate of Completion"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "bfc59fd5-286a-11f1-a98b-87ed9e8d1cd9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Compare the various pathways in health careers.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in personal care tasks.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

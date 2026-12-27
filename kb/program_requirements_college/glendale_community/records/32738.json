@@ -141,7 +141,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Promote Child Development by developing an understanding of young children and their needs, as well as, the multiple interacting influences on children’s development and learning in order to create healthy, respectful supportive and challenging environments for all children.",
+    "Build family and community relationships.",
+    "Observe, document and assess child development and learning to support young children and families.",
+    "Plan, implement and evaluate developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all children.",
+    "Identify and conduct themselves as members of the early childhood profession, using ethical guidelines and other professional standards related to early childhood best practices."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -252,5 +258,66 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=23",
+   "heading": "Learning Outcomes",
+   "printed_title": "Early Childhood Education (AS-T)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "32738",
+   "printed_sets": [
+    "Early Childhood Education AS-T Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "b7adf18b-4242-11f0-a6da-5f0dfead1e0e"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Promote Child Development by developing an understanding of young children and their needs, as well as, the multiple interacting influences on children’s development and learning in order to create healthy, respectful supportive and challenging environments for all children.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Build family and community relationships.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Observe, document and assess child development and learning to support young children and families.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Plan, implement and evaluate developmentally appropriate, culturally and linguistically relevant experiences that promote and/or support development and learning for all children.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify and conduct themselves as members of the early childhood profession, using ethical guidelines and other professional standards related to early childhood best practices.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -147,7 +147,12 @@
     "max": 18
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Manage and communicate information related to core biological concepts of biotechnology including; molecular biology/genetic engineering, applications of biotechnology, central dogma, recombinant DNA, transgenic organisms, what is a protein, including continuous improvement and presentations.",
+    "Perform measurements, tests, and assays, and use mathematical manipulations for analysis and preparation.",
+    "Provide routine facility support, including preparation of solutions and media",
+    "Students will maintain a safe and productive work environment, including recognition of hazards and interpretation of technical documents"
+   ],
    "careers": [],
    "ge_overlap": true
   },
@@ -334,5 +339,56 @@
    "words": "the major sums to 27-27.5, the major total the catalog prints; the major and general education sum to 65.5-66.5 against the degree's 60 (Sam, 2026-11-17, \"Let major courses count toward general education for local degrees too\" (#3461, ruling 1))",
    "statewide": "local_degree_ge_overlap"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Biotechnology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "biotechnology-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Manage and communicate information related to core biological concepts of biotechnology including; molecular biology/genetic engineering, applications of biotechnology, central dogma, recombinant DNA, transgenic organisms, what is a protein, including continuous improvement and presentations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform measurements, tests, and assays, and use mathematical manipulations for analysis and preparation.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Provide routine facility support, including preparation of solutions and media",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will maintain a safe and productive work environment, including recognition of hazards and interpretation of technical documents",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

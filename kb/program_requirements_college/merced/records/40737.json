@@ -127,7 +127,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate essential skills to enter the workforce or advance their current skillset."
+   ],
    "careers": []
   },
   "blocks": [
@@ -173,5 +175,39 @@
    "The text prints no program learning outcomes and no careers."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_spelled",
+  "why": "the view says Essentials Skills",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=68",
+   "heading": "Learning Outcomes",
+   "printed_title": "Essentials Skills for Employment and Job Retention",
+   "printed_award": "Non-Credit award requiring from 48 to fewer than 96 hours",
+   "printed_control_number": null,
+   "printed_sets": [
+    "PLOs"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "534654cb-8381-11eb-80e8-7b95fa4afb16"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate essential skills to enter the workforce or advance their current skillset.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

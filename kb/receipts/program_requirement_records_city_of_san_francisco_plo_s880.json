@@ -1,0 +1,4103 @@
+{
+ "session": "S880",
+ "college": "City College of San Francisco",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 3,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_3.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_3_rollback.sql",
+ "batch": "plo_city_of_san_francisco_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_city_of_san_francisco_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/city_of_san_francisco.json"
+ ],
+ "counts": {
+  "records": 323,
+  "programs_filled": 45,
+  "outcomes_added": 203,
+  "by_rule": {
+   "own_page": {
+    "programs": 35,
+    "outcomes": 161,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_set_of_the_program": {
+    "programs": 10,
+    "outcomes": 42,
+    "flag": "outcomes_shared_by_the_programs_options",
+    "confidence": 75,
+    "rule": "the record's own catalog page prints one set for a program, and the record is one of the program's options"
+   }
+  },
+  "kept_as_they_are": 275,
+  "left_with_none": 3,
+  "left_with_none_by_reason": {
+   "the catalog section its record was read from is another program's (Liberal Arts and Sciences: Emphasis in Science and Mathematics, 17954), and the pages read print no outcomes under its own title": 1,
+   "its list stands on page 352 of the 2025-26 catalog, which was not read": 1,
+   "the catalog section its record was read from is another program's (the A.A.-T in Economics, 32869), and the pages read print no outcomes under its own title": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "05428",
+   "title": "Landscape Gardening and Contracting",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05429",
+   "title": "Architecture",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05430",
+   "title": "Interior Design",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05441",
+   "title": "Hospitality Management",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05443",
+   "title": "Marketing",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05449",
+   "title": "Journalism",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05450",
+   "title": "Cinema Production",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05453",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05454",
+   "title": "Computer Technical Support",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05455",
+   "title": "Computer Programming: C++",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05459",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05462",
+   "title": "Electronic Engineering Technology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05474",
+   "title": "Construction Management",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05481",
+   "title": "Photography",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05482",
+   "title": "Graphic Design",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05492",
+   "title": "Medical Assisting",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05493",
+   "title": "Dental Assisting",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05495",
+   "title": "Health Information Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05499",
+   "title": "Floristry",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05511",
+   "title": "Library Information Technology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05520",
+   "title": "Administration of Justice",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05521",
+   "title": "Child Development and Family Studies",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05523",
+   "title": "Fire Science Technology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09172",
+   "title": "Nursery and Garden-Center Operation",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09174",
+   "title": "Commercial Cut-Flower and Greenhouse Production",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09179",
+   "title": "Editorial Management and Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09183",
+   "title": "Mechanical Engineering Technology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09191",
+   "title": "Medical Administrative Assisting",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09193",
+   "title": "Health Information Clerk II",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09194",
+   "title": "Health Information Coding Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09195",
+   "title": "Health Information Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09197",
+   "title": "Pharmacy Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09203",
+   "title": "Diagnostic Cardiac Sonography",
+   "award": "Certificate of Achievement requiring 60+S/90+Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11355",
+   "title": "Advanced Digital Skills",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11384",
+   "title": "Automotive Technician",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11515",
+   "title": "Medical Biller",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11818",
+   "title": "Web Application Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12355",
+   "title": "Child Development: Infant/Toddler Care",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12356",
+   "title": "Child Development: School-Age Care",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12357",
+   "title": "Child Development: Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12360",
+   "title": "Food Service Management",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12361",
+   "title": "Culinary Arts Management",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12363",
+   "title": "Computer Programming: Java",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12364",
+   "title": "Routing and Switching (Cisco)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12777",
+   "title": "Addiction and Recovery Counseling",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14245",
+   "title": "Fashion Merchandising",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15488",
+   "title": "Landscape Construction",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15489",
+   "title": "Landscape Maintenance",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15490",
+   "title": "Landscape Design",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16818",
+   "title": "Paramedic",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16916",
+   "title": "General Business",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16989",
+   "title": "Chinese",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16990",
+   "title": "French",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16991",
+   "title": "Italian",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16992",
+   "title": "Japanese",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16993",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17043",
+   "title": "Motorcycle Technician",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17951",
+   "title": "Biotechnology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17953",
+   "title": "Liberal Arts and Sciences Emphasis in Communication",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17954",
+   "title": "Liberal Arts and Sciences Emphasis in Science and Mathematics",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17955",
+   "title": "Liberal Arts and Sciences Emphasis in Social and Behavioral Sciences",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19037",
+   "title": "Biological Sciences",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "the catalog section its record was read from is another program's (Liberal Arts and Sciences: Emphasis in Science and Mathematics, 17954), and the pages read print no outcomes under its own title"
+  },
+  {
+   "control_number": "19038",
+   "title": "Foundations in Biological Sciences",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19445",
+   "title": "Databases for Developers",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19583",
+   "title": "Motorcycle Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19585",
+   "title": "Dental Assisting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19621",
+   "title": "Latin American & Latino/a Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19622",
+   "title": "Latin American & Latino/a Studies",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19664",
+   "title": "Women's and Gender Studies",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19800",
+   "title": "Construction Management: Advanced Skills",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19806",
+   "title": "Firefighter 1 Academy",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21324",
+   "title": "Fashion Design",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21325",
+   "title": "Fashion Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21413",
+   "title": "Medical Receptionist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21414",
+   "title": "Medical Evaluation Assistant",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22719",
+   "title": "Commercial Cut-Flower Greenhouse Production",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22720",
+   "title": "Nursery and Garden-Center Operation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22722",
+   "title": "Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22723",
+   "title": "California Real Estate Broker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22724",
+   "title": "Child Development: Practitioner",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22727",
+   "title": "Medical Assisting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22728",
+   "title": "Medical Administrative Assisting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22729",
+   "title": "Paramedic",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22730",
+   "title": "Fashion Merchandising",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22731",
+   "title": "Child Development",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24084",
+   "title": "Baking and Pastry",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24202",
+   "title": "ESL Intermediate Low Oral Communication Skills",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24203",
+   "title": "ESL Intermediate Low",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24254",
+   "title": "ESL Beginning Low",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24289",
+   "title": "Construction",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24291",
+   "title": "ESL Intermediate High Focus Skills",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24318",
+   "title": "ESL Vocational Training",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24323",
+   "title": "ESL Intermediate High",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30298",
+   "title": "Inclusive Education",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30419",
+   "title": "Dance - Performance Art",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30513",
+   "title": "Community and Public Health",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30665",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30870",
+   "title": "Trauma Prevention and Recovery",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30871",
+   "title": "Sexual Health Educator",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30897",
+   "title": "LGBTQ Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31395",
+   "title": "Automotive Hybrid and EV Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31611",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31625",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31726",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31727",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32079",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32080",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32129",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32401",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32615",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32682",
+   "title": "Community Health Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32837",
+   "title": "Advanced Visual Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32840",
+   "title": "Digital Illustration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32868",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32869",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33208",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33298",
+   "title": "Film, Television, and Electronic Media",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33299",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33623",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33652",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35205",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35455",
+   "title": "Environmental Studies",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35545",
+   "title": "Foundations in Broadcast Electronic Media Arts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35690",
+   "title": "Social Justice Studies: Ethnic Studies",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35708",
+   "title": "Sound Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35711",
+   "title": "Television Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35712",
+   "title": "Audio Production and Post-Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35713",
+   "title": "Video Editing and Post-Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35714",
+   "title": "Sound Recording Arts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35978",
+   "title": "Medical Clinic Assisting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36297",
+   "title": "Social Justice Studies: Gender Studies",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36368",
+   "title": "ESL Advanced Low",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36398",
+   "title": "ESL Beginning Low Focus Skills",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36399",
+   "title": "ESL Intermediate Low 5",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36404",
+   "title": "ESL Beginning High Focus Skills",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36405",
+   "title": "ESL Intermediate Low Focus Skills",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36409",
+   "title": "ESL Beginning High",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36451",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36452",
+   "title": "Child and Adolescent Development",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36464",
+   "title": "ESL for Digital Learning",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36558",
+   "title": "Custodial Training",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36715",
+   "title": "Multimedia Broadcast Journalism",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36730",
+   "title": "Chemistry",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36742",
+   "title": "Pre-Production/Producing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36827",
+   "title": "ESL Beginning Low Oral Communication Skills",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36849",
+   "title": "Digital Art Foundation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36963",
+   "title": "Custodian for Health Care Industry",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36979",
+   "title": "ESL Pre-Academic",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37037",
+   "title": "Environmental Science",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37038",
+   "title": "Construction Management: Core Skills",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37060",
+   "title": "ECE Practitioner",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37116",
+   "title": "Critical South West Asia and North Africa (Middle East) Studies",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37167",
+   "title": "Critical Pacific Islands & Oceania Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37231",
+   "title": "Homeland Security",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37479",
+   "title": "Critical Middle East /South West Asia and North Africa Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37480",
+   "title": "Data Analytics Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37499",
+   "title": "Black and White Darkroom Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37513",
+   "title": "Social Justice Studies: General",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37597",
+   "title": "Photography Studio Practice",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37600",
+   "title": "Android App Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37602",
+   "title": "Game and Simulation Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37607",
+   "title": "Crime Scene Investigation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37731",
+   "title": "Fire Protection",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37732",
+   "title": "Studio Lighting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37733",
+   "title": "Community Mental Health Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37734",
+   "title": "Criminal and Constitutional Law",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37735",
+   "title": "Architectural Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37738",
+   "title": "Advanced Web Development Techniques",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37739",
+   "title": "Fashion Styling and Personal Styling",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37777",
+   "title": "Portrait Lighting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37778",
+   "title": "Reportage Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37779",
+   "title": "Digital Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37780",
+   "title": "Multimedia Content Creation for the Internet",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37782",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37845",
+   "title": "Mobile Web App Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37900",
+   "title": "Film Studies",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38072",
+   "title": "Library Information Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38223",
+   "title": "Construction",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38227",
+   "title": "Science Core for Nursing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38238",
+   "title": "Automotive Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38266",
+   "title": "Film Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38267",
+   "title": "French",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38443",
+   "title": "General Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38444",
+   "title": "Supervision and Management Program",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38445",
+   "title": "Supervision and Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38446",
+   "title": "Photography Digital Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38447",
+   "title": "Basic Police Officer",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38449",
+   "title": "Cinematography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38450",
+   "title": "Directing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38451",
+   "title": "Screenwriting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38905",
+   "title": "Acting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38908",
+   "title": "Spanish for Heritage Speakers",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38909",
+   "title": "Music",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38940",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39072",
+   "title": "Biological Sciences (Emphasis Health Science)",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39100",
+   "title": "Creative Writing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39153",
+   "title": "Auto Body Repair and Refinishing",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39154",
+   "title": "Auto Body Repair and Refinishing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39221",
+   "title": "Fashion Illustration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39223",
+   "title": "Motion Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39231",
+   "title": "Company Officer",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39335",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39727",
+   "title": "Chinese (Mandarin)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39728",
+   "title": "Japanese",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39959",
+   "title": "Patternmaking",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39960",
+   "title": "Peer Health Educator",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40025",
+   "title": "ESL and Child Development Milestone",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40074",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40075",
+   "title": "Social Work and Human Services",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40151",
+   "title": "Entrepreneurship and Innovation in Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40157",
+   "title": "Biotechnology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40167",
+   "title": "Network Security",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40168",
+   "title": "Entrepreneurship and Innovation in Broadcast Media",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40169",
+   "title": "Entrepreneurship and Innovation in Hospitality Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40170",
+   "title": "Entrepreneurship and Innovation in Fashion Design and Merchandising",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40174",
+   "title": "Biotechnology Lab Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40205",
+   "title": "Pharmacy Technician",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40207",
+   "title": "Culinary Arts and Hospitality",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40262",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40305",
+   "title": "Labor and Community Organizing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40408",
+   "title": "Core Skills Interior Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40432",
+   "title": "Microsoft Office Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40434",
+   "title": "Floral and Special Events Coordinator",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40460",
+   "title": "Microsoft Windows Networking",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40695",
+   "title": "Public Safety LGBTQ+ Awareness",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40704",
+   "title": "Internet of Things",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40750",
+   "title": "ESL and Business Milestone",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40751",
+   "title": "ESL and Math Milestone",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40774",
+   "title": "Humanities: Ideas, Religions, and the Arts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40778",
+   "title": "NextGen Automotive and IT Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40800",
+   "title": "Dance--African Heritage Dance Performance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40801",
+   "title": "Dance--Classical Dance Performance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40802",
+   "title": "Dance Group Fitness and Conditioning",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40804",
+   "title": "Dance--Social Dance Forms",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40817",
+   "title": "Yoga",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40876",
+   "title": "JavaScript Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41047",
+   "title": "Philippine Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41048",
+   "title": "Philippine Studies",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41049",
+   "title": "Hospitality Management",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41249",
+   "title": "ECG Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41310",
+   "title": "Black/African American Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41353",
+   "title": "Entrepreneurship and Innovation in Journalism",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "its list stands on page 352 of the 2025-26 catalog, which was not read"
+  },
+  {
+   "control_number": "41354",
+   "title": "Emergency Medical Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41361",
+   "title": "Athletic Coaching",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41439",
+   "title": "ESL Intermediate Workplace Skills",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41638",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42024",
+   "title": "Asian Art and Culture",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42025",
+   "title": "Asian American Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42228",
+   "title": "Data Science",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42499",
+   "title": "Nurse Assistant/Home Health Aide",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42693",
+   "title": "Conversational Cantonese",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42742",
+   "title": "Creative Writing",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42908",
+   "title": "Emergency Department Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43116",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43525",
+   "title": "E-Business Entrepreneurial Apps and Tools",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43536",
+   "title": "Addiction Studies",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43576",
+   "title": "Law Enforcement Career Preparation",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43578",
+   "title": "Photojournalism",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43860",
+   "title": "Office Skills for Construction Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44108",
+   "title": "Physics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44501",
+   "title": "Security for Web App Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44502",
+   "title": "Gardener Trainee",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44633",
+   "title": "California Real Estate Salesperson",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44751",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44944",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45270",
+   "title": "Climate Change and Response",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45543",
+   "title": "Modern Policing",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45920",
+   "title": "Italian",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45925",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46300",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46308",
+   "title": "Asian American Studies",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46320",
+   "title": "Social Work and Human Services",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46321",
+   "title": "Physics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46322",
+   "title": "Social Justice Studies: General",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46323",
+   "title": "Chicana/o Studies, Latina/o Studies",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46324",
+   "title": "Social Justice Studies: LGBTQ Studies",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46326",
+   "title": "Educator Careers II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46360",
+   "title": "Economics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "the catalog section its record was read from is another program's (the A.A.-T in Economics, 32869), and the pages read print no outcomes under its own title"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "05445",
+   "title": "California Real Estate",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.132 California Real Estate – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=132",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Implement the principles and practice of real estate in California.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply critical thinking and analytical skills of California real estate concepts.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain California real estate contracts, disclosures and procedures.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply real estate ethics as outlined in business and professional code of conduct.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze and evaluate financial loan options and suitability of real estate opportunities.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "05491",
+   "title": "Registered Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.285 Registered Nursing – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=285",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Qualify to take the National Licensure Examination for Registered Nurses (NCLEX-RN).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Qualify for entry level positions of R.N. in health facilities and agencies",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify as a member of the health team in rendering holistic care to patients and provide support to patients' families",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Utilize the nursing process to formulate a plan of care and provide problem-oriented, individualized patient care",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Prioritize nursing care by application of Maslow's hierarchy of needs theory",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Apply the principles of effective communication in the delivery of health care to the patient and with other health care professionals",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Apply physical or technical skills that promote patients' health or welfare;",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Provide health education to individual patients, families, and the community at large",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Demonstrate competencies in basic health care informatics necessary to deliver safe and effective nursing care",
+     "lines": [
+      13,
+      14
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Exercise critical thinking skills when applying the nursing process to patient care",
+     "lines": [
+      15
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "Deliver effective nursing care to the patient by utilizing their acquired skills in problem solving and leadership",
+     "lines": [
+      16
+     ]
+    },
+    {
+     "seq": 12,
+     "text": "Apply principles of health care ethics to guide professional conduct in the provision of care to patients, families, and community;",
+     "lines": [
+      17,
+      18
+     ]
+    },
+    {
+     "seq": 13,
+     "text": "Identify the cultural or ethnic influences on patients and formulate nursing care according to the patients' values",
+     "lines": [
+      19,
+      20
+     ]
+    },
+    {
+     "seq": 14,
+     "text": "Identify as a health advocate and participate in activities to benefit patients, families and the community at large",
+     "lines": [
+      21,
+      22
+     ]
+    },
+    {
+     "seq": 15,
+     "text": "Supervise and delegate patient care based on the skill level of the care provider",
+     "lines": [
+      23
+     ]
+    },
+    {
+     "seq": 16,
+     "text": "Assume responsibility and accountability for one's nursing actions, self-evaluation, continuing education, and personal growth",
+     "lines": [
+      24,
+      25
+     ]
+    },
+    {
+     "seq": 17,
+     "text": "Utilize the principles of leadership in the health care setting, community, professional organizations, and legislative & regulatory areas",
+     "lines": [
+      26,
+      27
+     ]
+    },
+    {
+     "seq": 18,
+     "text": "Utilize the nursing process and evidenced based practice to facilitate optimal client outcomes for diverse cultures across the lifespan and in a variety of settings.",
+     "lines": [
+      28,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "05496",
+   "title": "Diagnostic Medical Imaging",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.245 Diagnostic Medical Imaging – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=245",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Practice clinical competence, including patient care skills and radiation protection measures, to ensure optimal diagnostic images during radiologic procedures.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Employ critical thinking and problem-solving methods during diagnostic medical imaging procedures.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Exhibit professionalism in their practice of diagnostic medical imaging.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Communicate appropriately during diagnostic medical imaging procedures.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09189",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.294 Vocational Nursing – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=294",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide safe, competent, and compassionate nursing care across diverse healthcare settings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate safe and competent nursing care based on scientific principles to patients of any age and cultural background in a variety of work settings under the direction of the registered nurse or physician.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assist the RN in developing the nursing care plan in any health care setting.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate professionalism in the practice of Vocational Nursing.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17614",
+   "title": "CNIT: Computer Technical Support",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one list for the A.S. in Computer Networking and Information Technology, and this is one of its six options",
+   "printed": "2026-27 p.311 Computer Networking and Information Technology – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=311",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of network devices, network operating systems, and networking models and their related protocols.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop and maintain a basic web site using web development industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate computer hardware components and design a functional computer system.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the basics of network security systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply networking competency in analyzing problems and resolving system faults",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17615",
+   "title": "CNIT: Front End Web Development",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one list for the A.S. in Computer Networking and Information Technology, and this is one of its six options",
+   "printed": "2026-27 p.311 Computer Networking and Information Technology – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=311",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of network devices, network operating systems, and networking models and their related protocols.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop and maintain a basic web site using web development industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate computer hardware components and design a functional computer system.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the basics of network security systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply networking competency in analyzing problems and resolving system faults",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17616",
+   "title": "CNIT: Cybersecurity",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one list for the A.S. in Computer Networking and Information Technology, and this is one of its six options",
+   "printed": "2026-27 p.311 Computer Networking and Information Technology – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=311",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of network devices, network operating systems, and networking models and their related protocols.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop and maintain a basic web site using web development industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate computer hardware components and design a functional computer system.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the basics of network security systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply networking competency in analyzing problems and resolving system faults",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17617",
+   "title": "CNIT: Wireless Networks",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one list for the A.S. in Computer Networking and Information Technology, and this is one of its six options",
+   "printed": "2026-27 p.311 Computer Networking and Information Technology – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=311",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of network devices, network operating systems, and networking models and their related protocols.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop and maintain a basic web site using web development industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate computer hardware components and design a functional computer system.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the basics of network security systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply networking competency in analyzing problems and resolving system faults",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17618",
+   "title": "CNIT: Cisco Networking",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one list for the A.S. in Computer Networking and Information Technology, and this is one of its six options",
+   "printed": "2026-27 p.311 Computer Networking and Information Technology – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=311",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of network devices, network operating systems, and networking models and their related protocols.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop and maintain a basic web site using web development industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate computer hardware components and design a functional computer system.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the basics of network security systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply networking competency in analyzing problems and resolving system faults",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17619",
+   "title": "CNIT: Microsoft Windows",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one list for the A.S. in Computer Networking and Information Technology, and this is one of its six options",
+   "printed": "2026-27 p.311 Computer Networking and Information Technology – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=311",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of network devices, network operating systems, and networking models and their related protocols.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop and maintain a basic web site using web development industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate computer hardware components and design a functional computer system.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the basics of network security systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply networking competency in analyzing problems and resolving system faults",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19040",
+   "title": "Community Health Worker, Youth Advocate Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one Community Health Worker certificate, and the state lists its specialties apart",
+   "printed": "2026-27 p.236 Community Health Worker – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=236",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate public health concepts and information for health promotion.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess and integrate professional skills necessary for employment in the CHW field.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and implement entry-level proficiency in CHW core competencies for working effectively with diverse individuals, groups, and communities.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19855",
+   "title": "Community Health Worker, Re-Entry Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one Community Health Worker certificate, and the state lists its specialties apart",
+   "printed": "2026-27 p.236 Community Health Worker – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=236",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate public health concepts and information for health promotion.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess and integrate professional skills necessary for employment in the CHW field.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and implement entry-level proficiency in CHW core competencies for working effectively with diverse individuals, groups, and communities.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30517",
+   "title": "Oceanography",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.345 Oceanography – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=345",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the methods of scientific inquiry to investigate oceanographic phenomena.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Synthesize ideas from physics, chemistry, biology, and geology to solve complex ocean-related problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and discuss scientific topics with rigor, including a skeptical evaluation of evidence.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate the impacts of society on the ocean ecosystem.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32286",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.383 Political Science – AA-T Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=383",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and explain American political principles.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze and critique current political topics and issues.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assess the forms and processes of political participation at the local, state, national, and/or international levels.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate and compare the structure and function of different political systems in the world, as well as the international system itself.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze different political theories, especially liberalism and conservatism.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze the historical and philosophical foundations of the United States and California constitutions.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Examine complex political issues by selecting and using appropriate social science methodologies and approaches, including the analysis of primary sources and the development, evaluation, and testing of hypotheses using the scientific method.",
+     "lines": [
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32793",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.333 Geology – AS-T Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=333",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply tools, practices, and quantitative reasoning to collect, analyze, and interpret geologically relevant data in laboratory and field settings.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply concepts, models, and quantitative techniques from mathematics, physics, chemistry, and biology to solve complex geologic problems.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply scientific inquiry and investigation of evidence to formulate and critically evaluate scientific arguments, especially as relates to geologic phenomena.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate quantitative and qualitative evidence for how humans impact earth processes and how earth processes impact humans.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32838",
+   "title": "Visual Design Foundation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.130 Visual Design Foundation – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=130",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Employ an iterative process to develop design solutions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply the elements and principles of visual design.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Select and use type effectively in design work.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Select and use appropriate digital tools for visual design projects.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate design work in verbal and written critiques.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35115",
+   "title": "Diagnostic Cardiac Sonography",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.243 Diagnostic Cardiac Sonography – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=243",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the clinical knowledge to fulfill the role of an entry-level cardiac sonographer.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform the technical skills necessary to fulfill the role of cardiac sonographer.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate effectively with patients and members of the healthcare team according to employer expectations and standards for an entry-level position in cardiac ultrasound.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply the knowledge and skills required of various national registry examinations for certification.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36081",
+   "title": "Critical Pacific Islands & Oceania",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.364 Critical Pacific Islands & Oceania Studies – AA Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=364",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compare indigenous and western research methodologies in the study of Pacific Islander communities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand the diversity of Pacific Islander and Oceania communities in the U.S. and beyond.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate Pacific Islander expressions of the ocean through indigenous cultural and artistic practices.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Assess the work of cultural practitioners and professionals that address Pacific Islander social, economic, and health inequities.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Examine the impact and histories of immigration, migration, colonization, and diaspora in the shaping of Pacific Islander & Oceania ethnic and racial formations in the United States.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze the relationships between human environments and scientific aspects of physical and natural environments.",
+     "lines": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36402",
+   "title": "ESL Beginning Workplace Skills",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.164 ESL Beginning Workplace Skills – Certificate of Competency",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=164",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate in the workplace, using high-beginning level English and basic cultural strategies",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply high-beginning level English language skills in demonstrating appropriate health and safety practices in the workplace",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify basic workers' rights in the U.S.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36407",
+   "title": "ESL Literacy",
+   "award": "Noncredit program",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.170 ESL Literacy – Certificate of Competency",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=170",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify a limited range of simple spoken words from learned material.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Relate personal information and basic survival needs in limited social conversation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify letters, numbers, and basic words.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Write simple words, phrases, and high-frequency expressions from learned material.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36958",
+   "title": "Community Health Worker, HIV and Hepatitis Navigation Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one Community Health Worker certificate, and the state lists its specialties apart",
+   "printed": "2026-27 p.236 Community Health Worker – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=236",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate public health concepts and information for health promotion.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess and integrate professional skills necessary for employment in the CHW field.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and implement entry-level proficiency in CHW core competencies for working effectively with diverse individuals, groups, and communities.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36959",
+   "title": "Community Health Worker, Elder Advocate Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one Community Health Worker certificate, and the state lists its specialties apart",
+   "printed": "2026-27 p.236 Community Health Worker – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=236",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate public health concepts and information for health promotion.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess and integrate professional skills necessary for employment in the CHW field.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and implement entry-level proficiency in CHW core competencies for working effectively with diverse individuals, groups, and communities.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37601",
+   "title": "iPhone App Programming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2025-2026 p.229 iPhone App Programming – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=229",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze a problem and interpret technical specifications to create and program appropriate algorithmic solutions.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop and test Swift classes and protocols, interfacing with web application programming interfaces (APIs).",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Extend User Interface Kit (UIKit) classes to create custom view controllers.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create working iPhone applications that utilize the distinctive capabilities of iOS.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Compare algorithms for efficiency.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Design and implement complex algorithms and data structures.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Operate effectively within a team, gaining work experience",
+     "lines": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37737",
+   "title": "Healthcare Interpreting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.258 Healthcare Interpreting – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=258",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Interpret consecutively and simultaneously in English and language of service (LOS) with accuracy, appropriate pace, and completeness, conveying the tone, spirit, and meaning of the message.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply appropriate interpreting skills when navigating social, cultural, and linguistic challenges in health-related encounters.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply healthcare interpreting standards, protocols, and ethical decision-making.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Exhibit the professionalism and job readiness needed in various health settings.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37781",
+   "title": "Health Information Clerk I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.252 Health Information Clerk I – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=252",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply record management skills and knowledge necessary for HIM entry-level employment as a health information professional in various health care settings.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform computer applications necessary for HIM entry-level employment as a health information professional.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply the behavioral, communication, ethical, and professional skills necessary for HIM employment as a health information professional in various health care settings.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38225",
+   "title": "Basic Fire Academy (Accredited Local Academy)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.233 Basic Fire Academy (Accredited Local Academy) – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=233",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Execute job knowledge and performance specific to the firefighter profession.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize and execute decisions related to wildland fire incidents, including use of personal protective equipment, wildland fire tools and apparatus, wildland fire safety, and fire suppression operations",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and define hazardous materials and associated risks present in a hazardous materials emergency,",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Assess patient status and apply the correct basic life support interventions to patients with a variety of emergency medical and traumatic conditions, in accordance with local and national EMT protocols.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38448",
+   "title": "Cinema Foundations",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.74 Cinema Foundations – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=74",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Operate camera, lighting, and sound equipment in accordance with industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Utilize post-production techniques to produce narrative films with picture, sound, and editing.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply pre-production, production, and post-production skills to film production workflow.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38907",
+   "title": "Spanish",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.185 Spanish – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=185",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate in spoken Spanish using a range of vocabulary, language functions, and sentence structures at an intermediate level.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate analytical reading and comprehension skills at the intermediate level.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate in writing using a range of intermediate Spanish vocabulary, grammar, and sentence structures.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze elements of history and culture of various countries in the Spanish-speaking world.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39099",
+   "title": "Sustainability",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.350 Sustainability – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=350",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate evidence regarding the causes and consequences of human impacts on the environment and societal welfare.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply scientific, economic, and sociopolitical concepts and models to both critically evaluate and propose sustainable solutions to environmental degradation and resource depletion.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply methods of scientific inquiry to collect, analyze, and interpret environmentally relevant data in laboratory or field settings.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Assess future career or educational goals in the field of sustainability.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39219",
+   "title": "Retail Floristry",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.124 Retail Floristry – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=124",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Arrange floral projects proficiently and artistically.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify, select, and purchase plants and flowers appropriate for floral design products and retail business.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply management practices necessary to operate a floral business.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39647",
+   "title": "Oriental Floral Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.116 Oriental Floral Design – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=116",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Arrange Oriental style floral projects proficiently and artistically.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify, select, and purchase plants and flowers appropriate for oriental floral design projects.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and execute oriental arrangement styles and communicate the interpretive meanings and applications.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39685",
+   "title": "Apparel Construction",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.68 Apparel Construction – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=68",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Interpret and apply a fashion production pattern.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Construct multiple types of garments from a wide variety of fabrics.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and apply the appropriate order of construction, techniques, and equipment to complete a variety of garments.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ appropriate hand and machine techniques for a variety of apparel.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Achieve proper fit for multiple garments.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39913",
+   "title": "Cannabis Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.360 Cannabis Studies – AA Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=360",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critique and analyze the diverse perspectives underlying the foundations of social and behavioral science methods of investigation and research design.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate evolving notions of deviance surrounding cannabis compared to other drugs and the resulting social policy impacts on various communities",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply the biopsychosocial model to understanding diverse human experiences of different cannabis and hemp cultures.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain how cannabis laws, policies, and dominant social values impact power dynamics and perpetuate social inequalities",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate representations of cannabis in contemporary and historical popular cultures.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40175",
+   "title": "Biotechnology Work Experience",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.307 Biotechnology Work Experience – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=307",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate accurate records of laboratory work including objectives, procedures, and analysis of the results.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design and perform basic procedures and techniques used in the biotechnology industry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Research and communicate scientific concepts and principles to describe different fields of biotechnology industry and applications, as well as impacts on society.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Practice professional skills, workplace etiquette and integrity in a biotechnology industry setting.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40177",
+   "title": "Entrepreneurship in Visual Media Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2025-2026 p.468 Entrepreneurship in Visual Media Design – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=468",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply an entrepreneurial mindset that breeds creativity and innovation in the field of visual media design.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use terms and concepts related to functional areas of entrepreneurship necessary for startups.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the marketing environment to identify entrepreneurial opportunities and areas for growth and development.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop an agile and lean business plan for startup project/ enterprise that is ready for pitching.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Compare different entrepreneurship pathways in relation to a project or business idea.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40206",
+   "title": "Electrocardiography Technician",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.247 Electrocardiography Technician – AS Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=247",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply clinical knowledge necessary to fulfill the role of an entry-level ECG Technician and Phlebotomy Technician.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform clinical tasks on ECG machines, Holter monitor systems, and exercise stress test equipment.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate and interact with patients and members of the healthcare team according to employer expectations and standards of the healthcare profession.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Compare the various national registry examinations for Electrocardiography and Phlebotomy Technician.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40433",
+   "title": "Architectural Drafting Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.298 Architectural Drafting Technology – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=298",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create and modify architectural design documents.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply various relevant software technology to architectural design.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate architectural design documents.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40705",
+   "title": "Build Automation for DevOps & QA",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2025-2026 p.226 Build Automation for DevOps & QA – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Write Unix/Linux commands to manipulate the contents and permissions of files and directories.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze common text processing and system tasks and interpret technical specifications to create object-oriented algorithmic solutions that use common control and data structures.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Implement and test software thoroughly and methodically in a team environment.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Implement and run continuous integration tests and regression tests to verify specific functionalities in a repository.",
+     "lines": [
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Manage version tags and branches to build specific software versions.",
+     "lines": [
+      12,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40706",
+   "title": "Database Administration",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2025-2026 p.228 Database Administration – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=228",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and create queries in SQL for accessing and updating data.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop and test procedural and transactional MySQL routines.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Manage SQL database user accounts, network access, performance, and backup.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Write shell scripts to accept command-line arguments and capture program output.",
+     "lines": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40913",
+   "title": "Personal Training",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.278 Personal Training – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=278",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain basic exercise science and various techniques and modes of fitness training.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design personal health and wellness programs that address body fitness and lifestyle modifications.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate technology in personal training plans for a diverse client population.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Determine health and safety concerns and apply appropriate procedures.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41314",
+   "title": "Black/African American Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.358 Black/African American Studies – AA Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=358",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the diverse historical experiences of Black and African Americans in the United States.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze social, political, cultural, and economic issues and conditions related to the diversity of Black and African American communities in the United States.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the intersections of race, gender, class, ethnicity, and sexuality within the Black and African American experience.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply appropriate research methodologies in examining the Black/African American experience.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41315",
+   "title": "Asian American Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.354 Asian American Studies – AA Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=354",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the diverse experiences of Asian Pacific Americans in the United States.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine the social, political, cultural and economic conditions of Asian Pacific Americans in the United States.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the intersections of race, gender, class, ethnicity, and sexuality within the Asian Pacific American experience.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply appropriate theories and methodologies to understanding the Asian Pacific American experience.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41637",
+   "title": "Social Justice Studies: African American Studies",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.385 Social Justice Studies: African American Studies – AA-T Degree",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=385",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the diverse historical experiences of Black and African Americans in the United States.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze social, political, cultural, and economic issues and conditions related to diversity of Black and African American communities in the United States.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the intersections of race, gender, class, ethnicity, and sexuality within the Black and African American experience.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply appropriate research methodologies in examining the Black/African American Experience.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43577",
+   "title": "Cloud Computing Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.310 Cloud Computing Administration – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=310",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate different models of Cloud computing.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design and build cloud systems based on IT business needs, costs, and workloads.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Deploy and configure cloud services on a variety of platforms, including Microsoft Azure and AWS.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Implement security and compliance measures on commonly used cloud platforms.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Troubleshoot cloud services and provide support in an IT setting.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45951",
+   "title": "Educator Careers I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2026-27 p.195 Educator Careers I – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=195",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compare the developmental needs of diverse children and youth when planning curriculum for inclusive classrooms, elementary/middle/high school classrooms or youth programs in the community.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine the role of communities and families in the lives of diverse children and youth.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_3_rollback.sql through kb/migrations/.apply: its City College of San Francisco statement empties the 45 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_city_of_san_francisco_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-27T22:02Z",
+  "rows_with_no_outcome": 48,
+  "same_records_as_committed": true,
+  "trial": "the statement's own expression as a SELECT on five rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_city_of_san_francisco_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 45,
+  "with_outcomes": 45,
+  "outcomes": 203
+ },
+ "live_select_result": null
+}

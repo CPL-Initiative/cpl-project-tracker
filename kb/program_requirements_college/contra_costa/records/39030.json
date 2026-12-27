@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate paragraph writing skills",
+    "Demonstrate intermediate level reading skills",
+    "Demonstrate intermediate level oral communication skills",
+    "Demonstrate critical thinking skills and readiness for college level courses"
+   ],
    "careers": []
   },
   "blocks": [
@@ -183,5 +188,56 @@
    "The catalog text is cut off at the end, in the Development Criteria section, after the requirements."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/intermediate-esl-fall-2020",
+   "heading": "Program Outcomes",
+   "printed_title": "Intermediate ESL",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "intermediate-esl-fall-2020"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate paragraph writing skills",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate intermediate level reading skills",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate intermediate level oral communication skills",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate critical thinking skills and readiness for college level courses",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Arrange Oriental style floral projects proficiently and artistically.",
+    "Identify, select, and purchase plants and flowers appropriate for oriental floral design projects.",
+    "Identify and execute oriental arrangement styles and communicate the interpretive meanings and applications."
+   ],
    "careers": []
   },
   "blocks": [
@@ -210,5 +214,50 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=116",
+   "heading": "Learning Outcomes",
+   "printed_title": "Oriental Floral Design",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.116 Oriental Floral Design – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Arrange Oriental style floral projects proficiently and artistically.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify, select, and purchase plants and flowers appropriate for oriental floral design projects.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and execute oriental arrangement styles and communicate the interpretive meanings and applications.",
+    "lines": [
+     4,
+     5
+    ]
+   }
+  ]
+ }
 }

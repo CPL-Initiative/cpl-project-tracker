@@ -100,7 +100,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Examines the complex, dynamic relationship between communities and the justice system in addressing crime and conflict with an emphasis on the challenges and prospects of administering justice within a diverse multicultural population.",
+    "Classifications for drugs, criminal codes, how drug cases are handled in the judicial system, drug use detection, and drug testing systems, and the effects on individuals and community.",
+    "History and current functions of crime analysis, along with its changing roles and future applications of technology in crime prevention.",
+    "Identifies ethics and leadership within the criminal justice system and its various public service organizations.",
+    "Select and apply strategies for health and wellness as they apply to preparation for Public Safety careers.",
+    "Students will be able to demonstrate the basic physical fitness requirements for law enforcement officers."
+   ],
    "careers": []
   },
   "blocks": [
@@ -172,5 +179,71 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "aedd0a4ddce446ba1047009eb458036a5f2cf893926a619b1032dbe7dc95cb45"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_printed_by_course",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_by_course",
+  "why": "the outcomes stand under AJ 901, AJ 903, AJ 909, AJ 920",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/community-modern-policing-cert-noncredit-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Community Modern Policing Cert (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "community-modern-policing-cert-noncredit-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Examines the complex, dynamic relationship between communities and the justice system in addressing crime and conflict with an emphasis on the challenges and prospects of administering justice within a diverse multicultural population.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Classifications for drugs, criminal codes, how drug cases are handled in the judicial system, drug use detection, and drug testing systems, and the effects on individuals and community.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "History and current functions of crime analysis, along with its changing roles and future applications of technology in crime prevention.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identifies ethics and leadership within the criminal justice system and its various public service organizations.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Select and apply strategies for health and wellness as they apply to preparation for Public Safety careers.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will be able to demonstrate the basic physical fitness requirements for law enforcement officers.",
+    "lines": [
+     12
+    ]
+   }
+  ]
  }
 }

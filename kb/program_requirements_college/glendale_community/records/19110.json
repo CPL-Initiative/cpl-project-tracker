@@ -127,7 +127,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Teach technical dance skills using correct body alignment and muscle coordination.",
+    "Design dance lesson plans for children, adults, and seniors.",
+    "Create dance programs for private studios, fitness centers, and community centers."
+   ],
    "careers": []
   },
   "blocks": [
@@ -433,5 +437,52 @@
    "No careers named in the extracted text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=26",
+   "heading": "Learning Outcomes",
+   "printed_title": "Dance Teaching (Cert)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "19110",
+   "printed_sets": [
+    "Dance Teaching Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "0871b27d-15ef-11ee-9a1c-c977fa195e59"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Teach technical dance skills using correct body alignment and muscle coordination.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design dance lesson plans for children, adults, and seniors.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create dance programs for private studios, fitness centers, and community centers.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

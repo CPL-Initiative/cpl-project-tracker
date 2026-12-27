@@ -129,7 +129,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Record, post, and interpret financial transactions for a merchandising business, incorporating inventory, payroll, and corporate-specific transactions.",
+    "Utilize entry-level accounting software tools, including QuickBooks and Sage, to manage daily corporate and accounting tasks and generate standard financial reports.",
+    "Apply customer service principles in written and digital formats to support business functions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -211,5 +215,52 @@
    "Page title says 'Noncredit Certificate' and award type 'CER-CN - Certificate of Completion'; section heading reads 'General Account Clerk II Certificate of Completion'."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=190",
+   "heading": "Learning Outcomes",
+   "printed_title": "Account Clerk II",
+   "printed_award": "Non-Credit award requiring from 288 to fewer than 480 hours",
+   "printed_control_number": "24161",
+   "printed_sets": [
+    "Account Clerk II"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "168536c3-1262-11f1-b706-21e5c4d324cb"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Record, post, and interpret financial transactions for a merchandising business, incorporating inventory, payroll, and corporate-specific transactions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize entry-level accounting software tools, including QuickBooks and Sage, to manage daily corporate and accounting tasks and generate standard financial reports.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply customer service principles in written and digital formats to support business functions.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

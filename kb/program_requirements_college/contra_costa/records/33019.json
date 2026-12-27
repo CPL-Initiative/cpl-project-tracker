@@ -140,7 +140,13 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Be able to demonstrate the ability to read music by playing the written notation of their major instrument.",
+    "Be able to demonstrate a basic familiarity with music theory.",
+    "Possess the ability to express personal responses to aural listening, verbally, intellectually, and intuitively.",
+    "Possess the ability to make valid assessments of quality of expression in music.",
+    "Possess the ability to understand and evaluate contemporary thinking about music."
+   ],
    "careers": [
     "music field"
    ]
@@ -236,5 +242,65 @@
    "Career entry 'music field' is taken from 'subsequent careers in the music field' in the program description."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/music-fall-2020",
+   "heading": "Program Outcomes",
+   "printed_title": "Music",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "music-fall-2020"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Be able to demonstrate the ability to read music by playing the written notation of their major instrument.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Be able to demonstrate a basic familiarity with music theory.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Possess the ability to express personal responses to aural listening, verbally, intellectually, and intuitively.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Possess the ability to make valid assessments of quality of expression in music.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Possess the ability to understand and evaluate contemporary thinking about music.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

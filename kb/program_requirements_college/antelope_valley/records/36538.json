@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will plan, script, budget, light, shoot, provide sound recording/design and edit a short film production.",
+    "Students will develop an understanding of screenplay format and will write a short film script.",
+    "Students will demonstrate an understanding of the different phases of film production as well as film theories, criticism, history, aesthetics & vocabulary."
+   ],
    "careers": []
   },
   "blocks": [
@@ -321,5 +325,49 @@
    "Catalog text is cut off at the end ('Checklist Associ')."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/film-television-and-electronic-media-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Film, Television, and Electronic Media AS-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "film-television-and-electronic-media-as-t-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will plan, script, budget, light, shoot, provide sound recording/design and edit a short film production.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will develop an understanding of screenplay format and will write a short film script.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate an understanding of the different phases of film production as well as film theories, criticism, history, aesthetics & vocabulary.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

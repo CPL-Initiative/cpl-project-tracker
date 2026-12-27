@@ -189,7 +189,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understanding of the differences and similarities between general aviation and commercial aviation",
+    "Demonstrate the skills required to establish and manage airport operations",
+    "Identify effective techniques of flight training and flight school management"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -385,5 +389,52 @@
    "now": true,
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=12",
+   "heading": "Learning Outcomes",
+   "printed_title": "Aviation Administration (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "02565",
+   "printed_sets": [
+    "Aviation Administration A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "35d8b95f-15df-11ee-afc6-fd864b95f4dc"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understanding of the differences and similarities between general aviation and commercial aviation",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the skills required to establish and manage airport operations",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify effective techniques of flight training and flight school management",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

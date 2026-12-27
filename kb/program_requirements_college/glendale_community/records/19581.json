@@ -123,7 +123,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify the aspects of fire behavior.",
+    "Describe the skills required for fire prevention techniques in assembly occupancies.",
+    "Choose fire-fighting tactics and strategy.",
+    "Discuss the skills required for the use of equipment used in fire protection."
+   ],
    "careers": []
   },
   "blocks": [
@@ -258,5 +263,59 @@
    "No careers are named in the provided text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=36",
+   "heading": "Learning Outcomes",
+   "printed_title": "Fire Technology (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "19581",
+   "printed_sets": [
+    "Fire Technology Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "b88295c1-aa1b-11f0-bf2a-95acd683a90a"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify the aspects of fire behavior.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe the skills required for fire prevention techniques in assembly occupancies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Choose fire-fighting tactics and strategy.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Discuss the skills required for the use of equipment used in fire protection.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

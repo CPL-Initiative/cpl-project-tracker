@@ -1,0 +1,6800 @@
+{
+ "session": "S880",
+ "college": "Merced College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 3,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_3.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_3_rollback.sql",
+ "batch": "plo_merced_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_merced_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/merced_public_view.json"
+ ],
+ "counts": {
+  "records": 175,
+  "programs_filled": 162,
+  "outcomes_added": 639,
+  "by_rule": {
+   "public_view_own_number": {
+    "programs": 117,
+    "outcomes": 466,
+    "flag": "outcomes_from_the_public_elumen_view",
+    "confidence": 95,
+    "rule": "the college's public eLumen view gives the set under the record's control number"
+   },
+   "public_view_set_named_for_another": {
+    "programs": 14,
+    "outcomes": 66,
+    "flag": "outcome_set_named_for_another_program",
+    "confidence": 75,
+    "rule": "the public view gives the set under the record's control number, and the set's own name is another award's or another program's"
+   },
+   "public_view_title_and_award": {
+    "programs": 20,
+    "outcomes": 76,
+    "flag": "outcomes_from_the_public_elumen_view",
+    "confidence": 85,
+    "rule": "the public view gives the program with no control number; its title and award are the record's"
+   },
+   "public_view_other_number": {
+    "programs": 3,
+    "outcomes": 9,
+    "flag": "outcomes_view_gives_another_control_number",
+    "confidence": 75,
+    "rule": "the public view gives the record's title and award another control number"
+   },
+   "public_view_name_of_the_set": {
+    "programs": 2,
+    "outcomes": 2,
+    "flag": "outcome_typed_as_the_name_of_its_set",
+    "confidence": 70,
+    "rule": "the public view holds an empty set whose name is the outcome itself"
+   },
+   "public_view_title_spelled": {
+    "programs": 3,
+    "outcomes": 5,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 80,
+    "rule": "the public view gives the program with no control number and spells its title differently; the award is the same"
+   },
+   "public_view_by_course": {
+    "programs": 1,
+    "outcomes": 4,
+    "flag": "outcomes_printed_by_course",
+    "confidence": 75,
+    "rule": "the public view gives the program's outcomes under the courses that teach them"
+   },
+   "public_view_two_lists": {
+    "programs": 2,
+    "outcomes": 11,
+    "flag": "outcomes_printed_twice_and_differ",
+    "confidence": 75,
+    "rule": "the public view gives the program two lists in one set, and they differ in words"
+   }
+  },
+  "kept_as_they_are": 0,
+  "left_with_none": 13,
+  "left_with_none_by_reason": {
+   "the college's public eLumen view lists no program under its control number, or under its title and award": 9,
+   "the college's public eLumen view gives the program no outcomes": 3,
+   "the live table holds no row for this record, so there is nothing to add to": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "07716",
+   "title": "Management Information Systems",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "the college's public eLumen view gives the program no outcomes"
+  },
+  {
+   "control_number": "19373",
+   "title": "Nursing, Vocational",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "the college's public eLumen view gives the program no outcomes"
+  },
+  {
+   "control_number": "37390",
+   "title": "Mathematics College Preparatory Basic Skills II",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "the college's public eLumen view gives the program no outcomes"
+  },
+  {
+   "control_number": "40858",
+   "title": "UCTP: Physics",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "the live table holds no row for this record, so there is nothing to add to"
+  },
+  {
+   "control_number": "40896",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  },
+  {
+   "control_number": "45001",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  },
+  {
+   "control_number": "45669",
+   "title": "Multi-Language Learner Specialization",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  },
+  {
+   "control_number": "45766",
+   "title": "Agricultural Leadership",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  },
+  {
+   "control_number": "45852",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  },
+  {
+   "control_number": "45853",
+   "title": "Dental Assisting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  },
+  {
+   "control_number": "46060",
+   "title": "Automotive Electric & Hybrid Systems Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  },
+  {
+   "control_number": "46489",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  },
+  {
+   "control_number": "46490",
+   "title": "Physics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "03465",
+   "title": "Crop Science",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "177dd994-7890-11ec-862d-cb17789ca209",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=76",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate how to properly plant different varieties of plants and analyze soil conditions and type for testing.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to properly read and apply industry labeled instructions for chemical and fertilizer application.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and select the most appropriate plants and soils with the decision based on the environment conditions, plant characteristics and soil conditions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Appraise a hypothetical or actual problem dealing with plantings and soil conditions and the appropriate references to determine a solution to the problem.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03466",
+   "title": "Environmental Horticulture",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "ee343928-7896-11ec-862d-43ec5dd06f91",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=53",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Given an area to be landscaped and customer parameters, plan a workable landscape design including the bid and customer presentation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to perform the hands on skills and abilities to build / construct various projects related to the Landscape industry. These will include, but not be limited to, carpentry, electrical, plumbing and irrigation, concrete, site preparation, and bid and job estimation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Select the most appropriate plants and trees with the decision based on the environment conditions, plant characteristics and customer preferences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Faced with either a hypothetical or actual problem dealing with plantings or sprinkler/irrigation systems and the appropriate references, formulate a solution to the problem.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03468",
+   "title": "Animal Science",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5f2aa761-788f-11ec-862d-85c78c7233cc",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop an efficient and profitable livestock operation based on necessary skills in genetics, reproduction, nutrition and housing.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify proper production practices, good animal health, proper animal nutrition, and good reproduction and management practices.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform calculations needed in the field, use good communication skills, and apply good computer skills in the animal industry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Assemble the skills necessary to deal with potential changes in animal science and other related industries.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate the importance of ethical practices and diversity by applying standards recognized by the livestock industry.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03470",
+   "title": "General Business",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4cc1925a-01a4-11ea-9967-11fda2102446",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Deliver business presentations utilizing at least one form of supporting media.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply discipline-related knowledge to analyze an ethical business predicament.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Utilize a variety of computer programs to manipulate business data.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an understanding of making a plan to achieve financial goals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use collaborative team building skills to complete a project successfully.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03471",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "97dbc9d8-911e-11e8-ac84-ef244ba9b602",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Read, analyze, evaluate, and communicate, both orally and in written form, an appropriate financial interpretation of accounting documents, including proper maintenance of accounting records using the basics of bookkeeping.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze an accounting problem and/or scenario and apply appropriate mathematical and accounting concepts to develop and verify a solution.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and apply critical/creative thinking to an accounting problem or scenario in order to formulate a set of alternatives, then recommend the best course of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03473",
+   "title": "Small Business Entrepreneurship",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Small Business Entrepreneurship (AA)",
+   "printed": "68375a91-3fc4-11eb-8dde-53c18aafed16",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=59",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Perform an analysis to assess a new business' potential in the external environment in order to distinguish between a business idea and a business opportunity;",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess a new business' potential in the external environment in order to distinguish between a business idea and a business opportunity.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare and analyze financial information associated with starting up a new business and maintaining an existing business;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze financial information associated with starting up a new business and maintaining an existing business.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Write a business plan suitable for presentation to potential investors and/or financial lending institutions and present it to an audience;",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Present a business plan suitable for potential investors and/or financial lending institutions.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Learn techniques to manage, promote, and finance a new business venture using pertinent and current methods.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Demonstrate techniques to promote a new business venture using current methods.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03474",
+   "title": "Management/Supervisory Training",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "40ac06de-9d42-11eb-aa85-154e45f76996",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=59",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the fundamental theories of management and leadership in the workplace.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify various management styles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop managerial/supervisory skills.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03476",
+   "title": "Administrative Office Professional",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "0407ee63-d08c-11ec-98a2-316b7cae4fed",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=97",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce effective administrative documents by using computer applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Utilize appropriate social media for a business environment ethically and effectively.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand the role of the administrative office professional.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03478",
+   "title": "Administrative Medical Office Professional",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "03c150f1-911d-11e8-ac84-4df27ed137c5",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=97",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce effective administrative documents by using computer applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply correct medical billing and coding procedures.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand the role of an administrative office professional.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03483",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5503535d-e5b4-11ef-97f8-8bcd16249308",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=37",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the physical, mechanical, and electrical principles required in engineering analyses.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to make engineering problem decisions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify candidate materials based on composition and structure.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate proficiency in analytical problem solving skills.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03485",
+   "title": "Diesel Equipment Technology",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "03a48b6a-795c-11ec-862d-a18ed2c94b61",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=58",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting a system malfunction and prepare a solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the correct tools/supplies required to diagnose/repair a malfunction.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate the path of repair by testing and/or completing a work order/report.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03493",
+   "title": "Welding Technology",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "13d13c9a-e7f8-11ef-a79e-3159652205fa",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate workplace hazards in order to mitigate safety concerns.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create sketches or working drawings that include welding symbols used in the fabrication process.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Set up welding equipment in order to achieve the correct welding outcome.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Produce the appropriate welds to pass industry based employment test.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03494",
+   "title": "ART",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "ffce7eac-6805-11eb-8748-e56eb4c00d46",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=17",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a knowledge of the techniques and processes involved in a variety of two and three dimensional art forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create works of art integrating aesthetics with the elements and principles of design theory as applied to studio art and digital art works.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Distinguish individual styles as applied to various contemporary media and historic art periods.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop an appreciation and understanding of cultural diversity in the visual arts.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03496",
+   "title": "Theatre Arts",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "bd54b7ba-f303-11ec-b5d5-a5e0764736e3",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=32",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of theatre as a collaborative art form by performing or participating in productions from diverse theatrical genres at a level equal to junior-level peers at four-year institutions and pre-professional conservatory or certificate programs.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate high artistic standards, professional responsibility, and safety with regard to performance and theatre in production.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop the skills to understand, critically assess, and interpret dramatic literature and performance practices from around the world.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate diverse artistic styles, different genres, varied cultural performance histories and their origins.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop an understanding of all theatre occupations and a working knowledge of how to produce a theatrical production.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03497",
+   "title": "French",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "ac63d86d-9427-11e8-8647-ebb799a2aeb3",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=40",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Speaking: Initiate, minimally sustain, and close in a simple way basic communicative tasks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Listening: Distill information from such discourse and demonstrate understanding.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Writing: Compose a simple narrative and meet practical needs.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Culture: Recognize pervasive values of the culture.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Reading: Understand main ideas.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03498",
+   "title": "German",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c40af7f5-69ee-11ee-b58f-d700b624d749",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=43",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Interpret written and oral texts at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create culturally appropriate language in response to personal interaction at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Present information at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Compare Cultural Products and Practices at the Intermediate-Mid - Intermediate - High level, as described by the American Council on the Teaching of Foreign Languages (ACTFL).",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03501",
+   "title": "Nursing, Registered",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5c32689a-b649-11ef-b428-a1823157ebba",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=13",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Administer quality, safe, patient-centered nursing care through evidence-based practice.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Collaborate with members of the interdisciplinary team to provide and improve patient care.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Connect critical thinking skills, strategies, and clinical reasoning necessary to provide quality patient care.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate leadership in a variety of healthcare settings for diverse patient populations.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use information technology to communicate, manage knowledge, mitigate error, and support decision-making.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Practice as a competent nurse, assimilating all professional, ethical, and legal principles.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03502",
+   "title": "Nursing, Vocational",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "0676a75a-941a-11e8-8647-95e8b987e17d",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=13",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Meet requirements for the National Licensure Examination an a Vocational Nurse.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Implement skilled nursing care in meeting the basic human needs of people of all ages, and evaluate the need for corrective measures within the constraints of his/her role.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "From a base of knowledge, recognize deviations health states and set proprieties for care.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Recognize and provide for care and comfort for individuals in loss of life, limb, body function or image.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Recognize the influence of cultural and economic differences in the management and delivery of health care.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Identify and use available resources in the delivery of safe nursing care to meet the basic human needs of individuals in this community.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate purposeful communication with patients, family and health team members.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Recognize the responsibilities and limitations of the Vocational Nurse role, and recognize the role of other health team members in establishing and maintaining a cooperative relationship.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Utilize the knowledge and skills obtained at the first level of nursing as preparation for upward mobility for continued professional growth.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Demonstrate integrity as a Vocational Nurse in professional and community activities.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "Assume responsibility for continuing personal and professional growth to meet the needs of a changing profession in a changing society.",
+     "lines": [
+      12
+     ]
+    },
+    {
+     "seq": 12,
+     "text": "Have developed an awareness of her/his own individual code of ethnics consistent with nursing profession standards.",
+     "lines": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03505",
+   "title": "Diagnostic Radiologic Technology",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "94844799-e7f7-11ef-a79e-d50a27c26c2e",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=79",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply clinical reasoning skills in their daily practice",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform successfully as entry level radiographers",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03507",
+   "title": "Nutrition and Foods",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Nutrition and Foods (AA)",
+   "printed": "4d0b7c96-ef6e-11e9-8bd2-390cc3c6fe69",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=69",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compare cultural food practices to evaluate the prevention of nutrition related diseases.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine supervisory skills in a food service setting including the ability to train in food safety, participate in quantity meal production and implement management principles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Formulate effective communication in nutrition and food experiences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate proper use of materials used in elective coursework.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03514",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "ae9d3c38-184d-11ea-a226-ab85fbab3ec2",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=78",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the major theoretical explanations of behavior in the field of psychology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Appraise the applications of psychology.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate the credibility of a claim based on empirical evidence.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03515",
+   "title": "Child Development",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "76c4aec0-9417-11e8-8647-adeb8a786b0a",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Distinguish and display professional behavior as a teacher of young children.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create appropriate classroom Early Childhood Education.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Distinguish appropriate health, safety and nutrition practices in the field of child development.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Relate effectively with families and communities in the role of an Early Childhood Educator.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Examine the basics of administration and be able to apply management skills needed for a teacher in child development.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03516",
+   "title": "Criminal Justice",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3a5bf478-941c-11e8-8647-456f0952b182",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=28",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate at the entry level an understanding of the fundamental principles, laws, and processes related to the American judicial system and individual constitutional rights.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize at the entry level the social, political, economic, and cultural context within the criminal justice system and responsibilities to the community.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate at the entry level effective written, verbal and nonverbal communication skills.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate at the entry level critical thinking skills, the ability to analyze and solve problems using logical and creative methods.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03519",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9b8c7760-943d-11e8-8647-75f7e0c11662",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the principles of fire behavior, prevention, and emergency response.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate emergency response information in order to relate it to appropriate tasks.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe the proper medical, legal, and ethical treatment of patients and victims.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "03530",
+   "title": "Human Services",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "398dff62-9428-11e8-8647-9b103ab99c64",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=48",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze contemporary policies, social problems, and services available to meet the needs of various disadvantaged populations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify the values and ethics of the profession.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Appraise the roles of a human services professional, emphasizing the Helping Process, basic helping skills, identifying behaviors of challenging clients, and the application of crisis intervention strategies.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07708",
+   "title": "Equine Science and Management",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "f1138e42-789a-11ec-862d-0f9d3d6c72e0",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate the scientific principles of Horse Management.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop skills to deal with potential changes and diversity in Horse Management and related industries.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Appraise diverse ethical practices within the equine industry.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07710",
+   "title": "Mechanized Agriculture Technology",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "324be700-795c-11ec-862d-f527faffa26d",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=58",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting a system malfunction in order to prepare a solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the correct tools/supplies required to diagnose/repair a malfunction.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate the path of repair by testing and/or completing a work order/report.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07713",
+   "title": "Marketing",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8736b86a-184d-11ea-a226-e30e5fb18a88",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=60",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize the major benefits of segmenting a market.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of the marketing mix.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the psychological factors affecting the consumer buying process.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Recommend distribution systems for various products or services as it relates to their respective target markets.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze effective forms of communication with a target market.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07718",
+   "title": "Engineering Technology",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d36268fc-9426-11e8-8647-dbed1a7a0104",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=37",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the physical, mechanical, and electrical principles required in engineering analyses.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to make engineering problem decisions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify candidate materials based on composition and structure.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate proficiency in analytical problem solving skills.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use appropriate technology in a variety of engineering problems.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07720",
+   "title": "Instrumentation and Process Control Technology",
+   "award": "A.S. Degree",
+   "rule": "public_view_two_lists",
+   "flag": "outcomes_printed_twice_and_differ",
+   "confidence": 75,
+   "why": "one set holds a lettered list and a plain one that say much the same in other words; both are kept",
+   "printed": "6bd65557-9d01-11ed-b1cd-f7b04364f8d8",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to communicate effectively in accomplishing job related tasks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Exhibit the ability to communicate effectively in accomplishing job related tasks.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze electrical circuits for required electrical operation and required electrical codes",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate field related entry level theoretical and practical skills.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop safe electrical working practices in accordance with electrical codes and OSHA requirements",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Employ the principles of job related safety requirements.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07723",
+   "title": "Industrial Maintenance Technology",
+   "award": "A.S. Degree",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "8f09a949-78a3-11ec-862d-91d13f2152bc",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=51",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or industrial system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an industrial equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting an industrial system malfunction and prepare an effective repair solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze component failures to determine the root cause of the component failure.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Verify if the path of repair was correct by testing and/or completing a work order/report.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate the correct usage of tools/supplies required to diagnose/repair a malfunction.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07724",
+   "title": "Industrial Electrical Technician",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Industrial Electrical Technician (AA)",
+   "printed": "189024f9-e5ac-11ef-a758-3fcba6ad64cd",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Implement the ability to communicate effectively in accomplishing job related tasks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Implement field related entry level theoretical and practical skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Execute the principles of job-related safety requirements.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Diagnose Industrial Automated Systems",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07728",
+   "title": "Photography",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1e2a984e-9437-11e8-8647-658d6274c91e",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=73",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a knowledge of the techniques and processes involved in a variety of photographic art forms including traditional black and white photography, digital image captures and emerging photographic mediums.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create photographic works of art integrating visuals with the elements and principles of design theory and composition.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Compare and contrast individual photographic styles as contextualized through their aesthetic and cultural significance.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop personal awareness and understanding of the various multicultural and philosophical patterns of traditional and contemporary photography as the medium relates to the development of art throughout history.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07729",
+   "title": "Health Sciences",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d8ded1b9-943c-11e8-8647-1f8a0a406830",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=98",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Understand and describe the basic fundamental principles of body structure and function in health and disease and communicate this knowledge in both written and oral form.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand and implement the scientific method.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Research, comprehend and analyze etiologic factors; and then communicate the evaluation supported by a documented review of relevant literature.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use critical thinking skills based on a chemical, structural, and functional foundation to gather and critically analyze, describe, and disseminate quantitative and qualitative information.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10438",
+   "title": "Automotive Technology Level 2",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b020ea7b-e5ab-11ef-a758-97d13c566524",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=20",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop safe work habits with the use of automotive service tools and equipment extending to intermediate level systems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Inspect automotive components and systems for proper operation extending to the intermediate level.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Collect automotive service and diagnostic information with the use of computerized tools and resources extending to intermediate level systems.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10439",
+   "title": "Automotive Technology Level 1",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9f587f5d-e5ab-11ef-a758-a59da4886d6c",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=20",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop safe work habits with the use of automotive service tools and equipment related to entry level systems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Inspect automotive components and systems for proper operation at the entry level.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Collect automotive service and diagnostic information with the use of computerized tools and resources related to entry level automotive systems.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "12308",
+   "title": "Biotechnology-Industry",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a194ddc1-9412-11e8-8647-83dcae0f234f",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=21",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate the use and maintenance of equipment found in a standard biotechnology lab.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate the application and comprehension of laboratory math skills where appropriate.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate an understanding of the underlying theory of laboratory skills and work ethic through application, problem-solving skills and teamwork.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will demonstrate the preparation, comprehension, evaluation, and maintenance of standard documents associated with the biotechnology workplace.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will demonstrate the comprehension and interpretation and application of federal, state, and local safety regulations within the biotechnology workplace with regards to the quality control of products generated in the laboratory.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16242",
+   "title": "Electronics Technician",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Electronics Technician (AA)",
+   "printed": "e1a4f8b2-9cfc-11ed-b1cd-579aeb1d2cf1",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop the lifelong learning skills necessary to think and to act competently in a complex, diverse, and constantly changing technologies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply industry standard equipment to test basic electronic circuits",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Differentiate between \"Active\" and \"Passive\" electronics components and analyze a basic electronic circuit with DC and/or AC voltage source.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate between components in an basic electronic circuit",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate autonomous thinking, problem-solving strategies to facilitate working effectively both, in teams and individually, to accomplish an assigned project.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate autonomous thinking, problem-solving strategies to accomplish an assigned project.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Develop practical skills in working with electronics test equipment to be able to trouble shoot electronic circuits.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16243",
+   "title": "Networking Technology",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Computer and Networking Technology (AA)",
+   "printed": "a477f2da-e7f6-11ef-a79e-e32ef0bfa314",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to communicate effectively in accomplishing job related tasks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate field related entry level theoretical and practical skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ the principles of job related safety requirements.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16244",
+   "title": "HVAC Technician",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e3e00d50-789e-11ec-862d-eb295a0f4c91",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=51",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or HVAC/R system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an HVAC/R equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting a HVAC/R system malfunction and prepare an effective repair solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze component failures to determine the root cause of the component failure.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Verify if the path of repair was correct by testing and/or completing a work order/report.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate the correct usage of tools/supplies required to diagnose/repair a malfunction.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16245",
+   "title": "Commercial Refrigeration Technician",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "bbdde355-788f-11ec-862d-5b09b9926405",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=51",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or HVAC/R system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an HVAC/R equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting a HVAC/R system malfunction and prepare an effective repair solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze component failures to determine the root cause of the component failure.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16653",
+   "title": "Compact Power Equipment",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e7ece6c8-795b-11ec-862d-c1d73639af25",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=58",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting a system malfunction and prepare a solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the correct tools/supplies required to diagnose/repair a malfunction.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate if the path of repair was correct by testing and/or completing a work order/report.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16654",
+   "title": "Pest Control Advisor",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d0ed05ca-cbbb-11ec-890d-156c63650b3e",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=76",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Given the proper criteria for selection and application, students will identify and select the most appropriate plants and trees with their decision based on the environment conditions, plant characteristics and customer preferences.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the skills and knowledge of pest and nutrient management through the use of professional recommendations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Provide written recommendations required by producers for production agriculture use.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Uphold the California Environmental Quality Act (CEQA) requirement to ensure the use of pesticides is the best alternative based on site specifics.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17928",
+   "title": "Social and Behavioral Science",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "f545c980-943c-11e8-8647-3b474507ad74",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=99",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate various aspects of human nature and behavior in order to understand the impact on social behavior and relationships.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop a broader understanding of diverse cultures and historical perspectives to better understand human behavior in contemporary society.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Appraise individual motivation and behaviors within various social constructs (e.g., cultural, economic, political, psychological, and sociological).",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17936",
+   "title": "Dietetic Services Supervisor/Dietary Manager",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d69db206-9cf6-11ed-b1cd-1bbbd2113c7b",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=69",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrates ability to provide safe, satisfying, and nutritionally adequate food for patients/customers with attention to available resources.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply supervisory skills in a food service setting including the ability to train in food safety, participate in quantity meal production and implement management principles.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19368",
+   "title": "Nutrition and Foods",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6eec6d2f-ef6e-11e9-8bd2-33da91f66052",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=69",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compare cultural food practices to recommend healthful lifestyle habits to prevent nutrition related diseases.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine supervisory skills in a food service setting including the ability to train in food safety, participate in quantity meal production and implement management principles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Formulate effective communication in nutrition and foods experiences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate proper use of materials used in elective coursework.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19370",
+   "title": "Human Services",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "66f33f09-9428-11e8-8647-231fe0fc10f3",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=48",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze contemporary policies, social problems, and services available to meet the needs of various disadvantaged populations",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify the values and ethics of the profession.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Examine models of service delivery, including community resources, with specific emphasis on the human services model.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Appraise the roles of a human services professional, emphasizing the helping process, basic helping skills, identifying behaviors of challenging clients, and the application of crisis intervention strategies.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19491",
+   "title": "General Agriculture",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "411c34a1-c25c-11ec-87eb-a5f8ce966a43",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=12",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Examine the role of livestock and crop production.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Differentiate the basic understanding of related tools and equipment.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assess the role of agriculture among different economies.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19492",
+   "title": "Animal Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7e1a4593-788f-11ec-862d-5dce152f8ca4",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate basic understanding in genetic, reproduction, nutrition and housing of livestock",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to learn animal science reproduction practices.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Appraise diverse ethical practices within livestock industry.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19493",
+   "title": "Equine Science and Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6737b26c-789b-11ec-862d-eba4478c5e9b",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate the scientific principles of Horse Management.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop skills to deal with potential changes and diversity in Horse Management and related industries.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Appraise diverse ethical practices within the equine industry.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19494",
+   "title": "Agriculture Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c4cb7cf8-794f-11ec-862d-d7acc6cb64e4",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the core concepts of various agriculture business disciplines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze local, state, and national agricultural issues and trends.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Examine economic principles with respect to the production and distribution of agricultural products and services.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop communication and problem solving skills to work effectively, respectfully, ethically, and professionally with people of diverse age, gender, ethnicity and culture in agribusiness.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Combine team building skills and collaborative behaviors in the accomplishment of group goals and objectives.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19495",
+   "title": "Diesel Equipment Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "18443d3c-795c-11ec-862d-35077427be6a",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=58",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting a system malfunction and prepare a solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the correct tools/supplies required to diagnose/repair a malfunction.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate the path of repair by testing and/or completing a work order/report.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19496",
+   "title": "Mechanized Agriculture Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4a6a1145-795c-11ec-862d-8dae9614bf35",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=58",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting a system malfunction in order to prepare a solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the correct tools/supplies required to diagnose/repair a malfunction.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate the path of repair by testing and/or completing a work order/report.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19497",
+   "title": "General Business",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5db0bf33-01a4-11ea-9967-4b7b71148762",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Deliver business presentations utilizing at least one form of supporting media.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply discipline-related knowledge to analyze an ethical business predicament.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Utilize a variety of computer programs to manipulate business data.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an understanding of making a plan to achieve financial goals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use collaborative team building skills to complete a project successfully.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19498",
+   "title": "Small Business Entrepreneurship",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "f54b44ea-3fc5-11eb-8dde-8d26c3c27fcf",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=59",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assess a new business' potential in the external environment in order to distinguish between a business idea and a business opportunity.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze financial information associated with starting up a new business and maintaining an existing business.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Present a business plan suitable for potential investors and/or financial lending institutions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate techniques to promote a new business venture using current methods.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19499",
+   "title": "Administrative Office Professional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "617d5ec0-911f-11e8-ac84-9d4ef39b18c8",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=97",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce effective administrative documents by using computer applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Utilize appropriate social media for a business environment ethically and effectively.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand the role of an administrative office professional.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19501",
+   "title": "Administrative Medical Office Professional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "fd314e21-940e-11e8-8647-e9e089fac212",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=97",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce effective administrative documents by using computer applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply correct medical billing and coding procedures.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand the role of an administrative office professional.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19502",
+   "title": "Basic Electronics",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "fa265f5e-9cf6-11ed-b1cd-25764612316d",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply industry standard equipment to test basic electronic circuits",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Differentiate components in a basic electronic circuit",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate strategies to build an assigned electronic circuit.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop practical skills in working with electronics testing equipment for troubleshooting electronic circuits.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19503",
+   "title": "Networking Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b05d2554-e7f6-11ef-a79e-8ff3a833ed06",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of network devices, network operating systems, and networking models and their related protocols.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate computer hardware components.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design a functional computer system.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the basics of network security systems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate networking problems and resolving system faults",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19505",
+   "title": "HVAC Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "04bcad90-789f-11ec-862d-75ee25ee3a71",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=51",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or HVAC/R system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an HVAC/R equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting a HVAC/R system malfunction and prepare an effective repair solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze component failures to determine the root cause of the component failure.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Verify if the path of repair was correct by testing and/or completing a work order/report.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate the correct usage of tools/supplies required to diagnose/repair a malfunction.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19506",
+   "title": "Industrial Electrical Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b6843309-e7f7-11ef-a79e-c37b2b1700b0",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Implement the ability to communicate effectively in accomplishing job related tasks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Implement field related entry level theoretical and practical skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Execute the principles of job related safety requirements.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Diagnose Industrial/Advanced Manufacturing Equipment Systems",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19507",
+   "title": "Diagnostic Radiologic Technology",
+   "award": "Certificate of Achievement requiring 60+S/90+Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "cd1c31ba-e5ab-11ef-a758-ad201283acba",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=79",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply clinical reasoning skills in their daily practice",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform successfully as entry level radiographers",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19508",
+   "title": "Diagnostic Medical Sonography",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e3988554-8383-11eb-80e8-6357454ce86e",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=84",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop the writing skills to prepare medical manuscripts for clinical case study presentation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze the theory of ultrasound physics, anatomy, pathophysiology to differentiate normal sonographic appearances.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop an understanding of medical ethical standards and cultural diversity.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop scanning competencies in the various modalities of sonography.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze the theory of ultrasound physics, anatomy, pathophysiology in sonographic disease differential diagnoses.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19654",
+   "title": "Biotechnology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "0a6c9e7f-9413-11e8-8647-f7279ded9052",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=21",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to use equipment found in a standard biotechnology lab.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the application and comprehension of laboratory math skills where appropriate.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the preparation, comprehension, evaluation, and maintenance of standard documents associated with the biotechnology workplace.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will demonstrate problem-solving skills in the biotechnology laboratory.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will demonstrate an appropriate work ethic and demonstrate teamwork skills.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19668",
+   "title": "MUSIC",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6f9274bb-7aaa-11eb-849f-554e4e745428",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=61",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Perform selected exercises and compositions that reflect the standard repertoire of lower division instrumental performance courses at four-year institutions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply standard theoretical concepts in the understanding of existing compositions, the organization of musical sounds, and in the creation of original compositions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of performance ensemble skills including blend, balance, intonation and interpretation as a part of either vocal or instrumental performance groups using a variety of musical styles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate piano proficiency.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19758",
+   "title": "General Agriculture",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named General Agriculture: Advanced (AS)",
+   "printed": "0cc661e8-cd78-11ec-9efd-4b4931f3d4c0",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=12",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Examine the role of livestock and crop production.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Differentiate the basic understanding of related tools and equipment.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assess the role of agriculture among different economies.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19759",
+   "title": "Agriculture Business",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6af36300-788d-11ec-862d-9f6dd6ddfa77",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the core concepts of various agriculture business disciplines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze local, state, and national agricultural issues and trends.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Examine economic principles with respect to the production and distribution of agricultural products and services.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop communication and problem solving skills to work effectively, respectfully, ethically, and professionally with people of diverse age, gender, ethnicity and culture in agribusiness.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Combine team building skills and collaborative behaviors in the accomplishment of group goals and objectives.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20801",
+   "title": "Crop Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5d579cb3-7950-11ec-862d-c158eba5ef98",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=76",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate how to properly plant different varieties of plants and analyze soil conditions and type for testing.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to properly read and apply industry labeled instructions for chemical and fertilizer application.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and select the most appropriate plants and soils with the decision based on the environment conditions, plant characteristics and soil conditions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Appraise a hypothetical or actual problem dealing with plantings and soil conditions and the appropriate references to determine a solution to the problem.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20802",
+   "title": "Landscape Horticulture",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "62490f50-7898-11ec-862d-3b4c828da8af",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=53",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Given an area to be landscaped and customer parameters, plan a workable landscape design including the bid and customer presentation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to perform the hands on skills and abilities to build / construct various projects related to the Landscape industry. These will include, but not be limited to, carpentry, electrical, plumbing and irrigation, concrete, site preparation, and bid and job estimation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Select the most appropriate plants and trees with the decision based on the environment conditions, plant characteristics and customer preferences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Faced with either a hypothetical or actual problem dealing with plantings or sprinkler/irrigation systems and the appropriate references, formulate a solution to the problem.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20804",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "df8be3ea-940e-11e8-8647-357f902358e8",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Read, analyze, evaluate, and communicate, both orally and in written form, an appropriate financial interpretation of the material, including proper maintenance of accounting records using the basics of bookkeeping.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze, make computations and solve a variety of complex accounting problems and scenarios.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "lApply analytical and critical thinking skills to contemplate a given accounting scenario and propose a solution after contemplating a variety of courses of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20805",
+   "title": "Management/Supervisory Training",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e51add35-9d41-11eb-aa85-e5ada1aab891",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=59",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the fundamental theories of management and leadership in the workplace.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify various management styles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop managerial/supervisory skills.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20806",
+   "title": "Marketing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9f9b8873-184d-11ea-a226-a5ce5a30f6fd",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=60",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize the major benefits of segmenting a market.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of the marketing mix.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the psychological factors affecting the consumer buying process.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Recommend distribution systems for different products or services and their respective target markets.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze effective communication methods for a target market.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20808",
+   "title": "Instrumentation and Process Control Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_two_lists",
+   "flag": "outcomes_printed_twice_and_differ",
+   "confidence": 75,
+   "why": "one set holds a lettered list and a plain one that say much the same in other words; both are kept",
+   "printed": "713cee2c-9d01-11ed-b1cd-198c92f00636",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to communicate effectively in accomplishing job related tasks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze electrical circuits for required electrical operation and required electrical codes",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate field related entry level theoretical and practical skills.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop safe electrical working practices in accordance with electrical codes and OSHA requirements",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Employ the principles of job related safety requirements.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20809",
+   "title": "Industrial Maintenance Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "0d37d493-7950-11ec-862d-df2c8648ff92",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=51",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or industrial system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an industrial equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting an industrial system malfunction and prepare an effective repair solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze component failures to determine the root cause of the component failure.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Verify if the path of repair was correct by testing and/or completing a work order/report.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate the correct usage of tools/supplies required to diagnose/repair a malfunction.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20811",
+   "title": "Commercial Refrigeration Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d48030b8-788f-11ec-862d-437a030c2c04",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=51",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the basic theory of the subject matter or HVAC/R system for the course of instruction based on industry standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze a scenario based upon an HVAC/R equipment system failure/problem/complaint.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Employ a systematic approach to troubleshooting a HVAC/R system malfunction and prepare an effective repair solution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze component failures to determine the root cause of the component failure.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20812",
+   "title": "Automotive Master Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7e7f399a-e5ab-11ef-a758-f39a46183252",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=20",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Collect automotive service and diagnostic information with the use of computerized tools and resources extending to advanced level systems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop safe work habits with the use of automotive service tools and equipment extending to the advanced level.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Inspect automotive components and systems for proper operation extending to the advanced level.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20813",
+   "title": "Welding Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "99ef68d1-2cfc-11f0-85ac-fda7725ce0f3",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate workplace hazards in order to mitigate safety concerns.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create sketches or working drawings that include welding symbols used in the fabrication process.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Set up welding equipment in order to achieve the correct welding outcome.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Produce the appropriate welds to pass industry based employment test.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20814",
+   "title": "Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "72370929-943f-11e8-8647-7b8ec1be3cf7",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=73",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a knowledge of the techniques and processes involved in a variety of photographic art forms including traditional black and white photography, digital image captures and emerging photographic mediums.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create photographic works of art integrating visuals with the elements and principles of design theory and composition.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Compare and contrast individual photographic styles as contextualized through their aesthetic and cultural significance.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop personal awareness and understanding of the various multicultural and philosophical patterns of traditional and contemporary photography as the medium relates to the development of art throughout history.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20815",
+   "title": "Criminal Justice",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "33312aa3-941e-11e8-8647-81bfe0188247",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=28",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate at the entry level an understanding of the fundamental principles, laws, and processes related to the American judicial system and individual constitutional rights.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize at the entry level the social, political, economic, and cultural context within the criminal justice system and responsibilities to the community.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate at the entry level critical thinking skills, the ability to analyze and solve problems using logical and creative methods.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate at the entry level effective written, verbal and nonverbal communication skills.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "20817",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "2edc3a16-9427-11e8-8647-3fef43ed91fa",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate effective written communication skills.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective verbal and nonverbal communication skills.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "At a basic level apply the principles of fire technology.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an appreciation of lifelong learning.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the ability to evaluate and adhere to ethics and compassionate treatment of patients and victims.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "At a basic level demonstrate the ability to evaluate information and incorporate it into appropriate tasks.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22926",
+   "title": "Infant/Toddler Care",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4442f88b-9b72-11ed-98b6-69525e8cc900",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Distinguish and apply infant/toddler caregiving principles and infant/ toddler education practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design environments and curriculum for infant/toddler caregiving settings (including inclusive care) that support learning and building strong, positive and respectful relationships with children and families.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Distinguish the professional practices of adults and staff in infant/ toddler caregiving settings.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22928",
+   "title": "School-Age Care Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "dbdcdecc-9b69-11ed-98b6-2b407acd44ff",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and analyze theme based activities for children in grades K-8, recognize the curriculum implications for behavior management, including the indoor and outdoor environment, and apply guidance techniques for school-age children.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Distinguish characteristics of the school-age care profession and professional.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Self-assess strengths and weaknesses of a school-age care provider, and understand the role in partnerships with the community and families of school-age children.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Determine current issues facing school-age children and apply school-age theories to school-age development, including physical, cognitive, and psychosocial development, and observe children in three age groups, 5-7, 8-10, and 11-13 years old.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22930",
+   "title": "Families in Crisis Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "61c6445a-9b6c-11ed-98b6-e1519a3a9abf",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assess family strengths, needs and risk factors related to child and family health, mental health and development.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate procedures for referrals to community resources with consideration for the diverse linguistic and cultural experiences of families.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Advocate in the family and in the community for awareness of risk, resiliency and preventive factors.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22932",
+   "title": "Early Intervention Assistant Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "69eb3cfc-9b70-11ed-98b6-e7920e4bd187",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assess programs that support full participation and inclusive practices of children with disabilities, or other special needs, and their families.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate legal requirements related to the care, education and program policies of young children with disabilities or other special needs that meet IDEA, ADA, and state law requirements including parent’s rights and confidentiality matters.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and construct safe and effective use of adaptive equipment based on the recommendations set by specialist service providers, families, and/or the IFSP/IEP team.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24014",
+   "title": "Technical Office Occupations",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3d047780-9177-11ea-b412-c72141739f3d",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=62",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of the Technical Office Occupations program the student will prepared to seek employment directly related to the Technical Office Occupations career pathway.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24015",
+   "title": "Medical Assistant",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "82533f0d-47e2-11f0-b980-7164840b9d7c",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=62",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of the Medical Assistant program the student will be prepared to seek employment directly related to the Medical Assisting career pathway.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24382",
+   "title": "Court Interpreter",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7557eebe-9433-11e8-8647-3f31ed0c3441",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=62",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of the Court Interpreter program students will be better prepared to pass state and federal examinations for certification as Spanish to English interpreters.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24412",
+   "title": "Basic Skills for Adults with Disabilities",
+   "award": "Noncredit program",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Basic Skills (NC)",
+   "printed": "c12bbd81-6149-11ee-b8db-418283f48ae8",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=62",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of this basic skills program, the student will be able to show proficiency levels of living skills and entry level vocational skills.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30631",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c9790c2a-9439-11e8-8647-67391f5b8390",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=78",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the major theoretical explanations of behavior in the field of psychology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Appraise the applications of psychology.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Critically evaluate statistical analyses, and the claims supported by them.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Display effective writing skills using APA format.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31120",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "21fa5851-941c-11e8-8647-b5e23a76362b",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=28",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the fundamental principles, laws, processes, and individual constitutional rights related to the judicial system in the United States and potential conflict between diverse communities that are created.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compare and evaluate diverse and competing arguments currently and historically in the justice system and interfacing components.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and communicate criminal justice concepts and principals effectively verbally and in writing.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze critically the social, political, economic, and cultural context within the criminal justice system functions and the responsibilities of the agencies and individual practitioners with multicultural communities.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31181",
+   "title": "Computer-Aided Design and 3D Modeling",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8ece5971-c8ac-11eb-b99f-2bc8326bf8bb",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=33",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Plan and Implement changes to the AutoCAD Interface instrumental performance courses at four-year institutions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create 3D models effectively using AutoCAD, and SketchUp.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use of Computers effectively for industrial applications.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31644",
+   "title": "ESL Beginning Skills Program",
+   "award": "Noncredit program",
+   "rule": "public_view_name_of_the_set",
+   "flag": "outcome_typed_as_the_name_of_its_set",
+   "confidence": 70,
+   "why": "the set holds no outcome of its own",
+   "printed": "3c578838-0d47-11ea-b1de-4f092c3d5e34",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=62",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of ESL basic skills, the student will improve English language skills.",
+     "lines": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31645",
+   "title": "ESL Intermediate Skills Program",
+   "award": "Noncredit program",
+   "rule": "public_view_name_of_the_set",
+   "flag": "outcome_typed_as_the_name_of_its_set",
+   "confidence": 70,
+   "why": "the set holds no outcome of its own",
+   "printed": "4bbabde1-0d47-11ea-b1de-8d87c99c0895",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=62",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of intermediate level ESL, the student will be prepared to take college credit courses.",
+     "lines": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31816",
+   "title": "COMPUTER SCIENCE",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "31f94aa1-c3da-11eb-ad1d-771a7b68b66c",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=27",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to understand the ethical, mathematical, and physical concepts that under lie computer science.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to understand the different levels of abstraction that comprise computer science.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Create efficient, working computer programs that use fundamental programming constructs to solve real-life problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Prepare students to transfer to a four year school and an internship, REU or job in Computer Science.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31861",
+   "title": "GEOLOGY",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4be71926-be66-11eb-b6b4-315a8a295664",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=42",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Construct a geologic cross section of Merced and Mariposa counties in a report format that conforms to Geological Society of America conventions and standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Classify common geologic materials.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Solve quantitative questions in geology.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Compile evidence for Geologic principles.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Assemble geologic data in to a geologic history.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Summarize the events within geologic periods.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31867",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1d7402a9-e536-11ed-b1c6-d712fb2074b7",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop knowledge of high quality developmentally appropriate practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze the various theoretical frameworks and domains associated with typical and atypical development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Formulate effective strategies that empower families and community.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Construct personal philosophy regarding professionalism and best practices in child development.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32191",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "363cbe11-8800-11eb-9886-b5b77f99a176",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=19",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop an integrated kinesiological approach to encourage the adoption of healthy and physically active lifestyles, across diverse populations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Relate personal development, such as positive self-esteem, self-responsibility, leadership, decision-making, cooperation, self-reflection, and empowerment, during physical activity.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and analyze the fundamental concepts and scientific foundations of kinesiology.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32207",
+   "title": "SPANISH",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "94fcf5cc-943a-11e8-8647-67b4a3e1ac91",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=85",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to initiate, sustain and close basic communicative tasks. (Speaking)",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop an understanding of connected discourse over longer stretches on a number of topics pertaining to different times and places. (Listening Comprehension)",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Produce writing focusing on most practical writing needs and limited social demands with an emerging ability to describe and narrate in paragraphs. (Writing)",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Distinguish consistently pervasive values of the Spanish-Speaking cultures. (Cultural Awareness)",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Evaluate consistently and with full understanding simple connected texts with an emerging ability to comprehend advanced reading. (Reading Comprehension)",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32211",
+   "title": "ENGLISH",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "734ffcee-9426-11e8-8647-835efd82122c",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to compose a thesis-based essay that clearly communicates a logical, evidence-supported argument with documentation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate, in writing, comprehension and critical analysis of college-level texts.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32312",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6b0f0964-c25c-11ec-87eb-910a139c8d65",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=72",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a basic knowledge of the fundamental concepts of the major figures in the history of Western philosophy, as well as some figures outside the traditional Western canon.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze primary philosophical texts and the philosophical arguments contained in them.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Defend positions on important philosophical issues, questions, and/or problems in written form.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32614",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b53bde2c-7d62-11ed-a20e-331837773649",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=32",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of theatre as a collaborative art form by performing or participating in a variety of theatrical genres from both contemporary and classical theatre at a level equal to junior-level peers within the CSU system.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate high artistic standards, professional responsibility, and safety with regard to acting or technical proficiency, rehearsal preparation and live performance.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop foundational skills in stagecraft that include a basic understanding of technical terminology, tools, properties construction, costume construction and light and sound board operation.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze culturally diverse theatrical performances, genres, and histories.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate an understanding and working knowledge of how to produce a play on the stage, including an appreciation of all theatre occupations - playwriting, directing, acting, design and technical production.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32642",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c3c72184-6803-11eb-8748-c3e93697ce12",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=45",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate primary and secondary sources by composing an argument which uses them for support.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze major political trends, attitudes, conflicts, events, etc. and their historical significance.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assess the major social and cultural developments, their causes and effect and their historical significance.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32886",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d22892c9-9432-11e8-8647-ed348a96fc2e",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=61",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Perform selected exercises and compositions that reflect the standard repertoire of lower division instrumental or vocal performance courses at four-year institutions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply standard theoretical concepts in the understanding of existing compositions, the organization of musical sounds, and in the creation of original compositions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of performance ensemble skills including blend, balance, intonation and interpretation as a part of either vocal or instrumental performance groups using a variety of musical styles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate piano proficiency.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32944",
+   "title": "Reading and Writing College Preparatory Basic Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "fe8492e4-a36b-11e9-8ff8-21085fd473e9",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=62",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate comprehension of textbooks at a reading Lexile score of 690 or above.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compose several sentences in response to level-appropriate critical thinking questions.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32987",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c950f5fa-8384-11eb-80e8-6d9b3f36fd7e",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=17",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of techniques and processes involved in a variety of two and three dimensional art forms.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create works of art integrating aesthetics with the elements and principles of design theory as applies to areas of interest in drawing, painting, design, printmaking, digital art, sculpture, ceramics, or mixed media.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Distinguish individual styles as applied to various media, historic art periods and/or cultural diversity.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop an appreciation and understanding of a wide range of historical content through the visual arts both traditional and contemporary.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33174",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9e9b8711-f30a-11ef-8a72-87ff6cfdc3bd",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=54",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Formulate explicit connections between California K-8 Content Standards and subject matter knowledge in Elementary Education coursework.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate integrative thinking through the development of projects that connect and integrate discipline knowledge across subject matter areas, including effective oral, written, and interpersonal communication skills in a variety of communication contexts.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop sensitivity to the diverse cultural, linguistic, and learning abilities of elementary-age students.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Formulate an understanding of a variety of teaching strategies to teach all learners effectively.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33207",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c1adecd6-6808-11eb-8748-8b0bcc10d68d",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=15",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Examine the goals of the discipline of anthropology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate the methods used in the discipline of anthropology.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of cultural diversity.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33622",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "423f7449-c25b-11ec-87eb-9512da03b577",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=23",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of various chemical representations of elements, compounds, and chemical reactions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Solve problems utilizing chemical concepts and equations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Collect and analyze laboratory data.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop scientific literacy.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33625",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1fbe78d1-be66-11eb-b6b4-336a393ef626",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=82",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compare and contrast the functionalist, conflict, and symbolic interactionist models of sociological thought.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe the essence of “culture” and the myriad forms this essence may take in terms of the institutions of family, education, medicine, religion, government, and economic systems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the dynamics of a social problem or issue in terms of such social factors as race, gender, sociopolitical status, and ethnicity.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33880",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d56d83a0-943d-11e8-8647-0f640b06395c",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=41",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze core geographic principles, concepts, models, and phenomena.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate understanding of the global natural and cultural environments and the geographic methods by which they are studied.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Interpret maps and mapped data utilizing basic map elements.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine the diversity of people, places, and events globally as well as within specific geographic regions.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33885",
+   "title": "Agriculture Business",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3e3f3fa0-7edc-11ec-bb05-51401ebbec35",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assemble the core concepts of various agriculture business disciplines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze local, state, national and global agricultural issues and trends.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Examine economic principles with respect to the production and distribution of agricultural products and services.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Compile oral and written communication and problem solving skills that are effective with diverse audiences (employers, employees, industry, and government).",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Value professionalism, high ethical standards, and respect for diversity and sustainability in agriculture business.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35038",
+   "title": "Biotechnology Pre-Professional",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "aa93d325-19aa-11e9-bc6c-efbf78f0d082",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=21",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the comprehension and application of laboratory math skills where appropriate.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a comprehension of biotechnology theory through the application of basic biotechnology laboratory skills, problem solving skills, work ethic and teamwork.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the ability to prepare, comprehend, evaluate, and maintain standard documents associated with the biotechnology workplace.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an understanding of federal, state, and local safety regulations and through their application in the biotechnology workplace.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate an understanding of federal, state and local regulations as they relate to quality control of products produced in the laboratory.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35530",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a6d742e0-d140-11ec-9ff5-c3ddc139df16",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=34",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Correlate the relationship of microeconomic models to macroeconomic models.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze how monetary and fiscal policy impact various aspects of the economy including output and inflation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze decision making of firms in the four market structures and the impact of government policies on firms output based on cost curves.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe the four market structures and their relationship to allocative efficiency in the economy.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35569",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "2173eb55-c25b-11ec-87eb-f953c97af60a",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=21",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the natural world.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe interactions within the natural world.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe mechanisms of evolution.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate scientific literacy.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35572",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "424b6e8c-9434-11e8-8647-d589d6883321",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=69",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the fundamental principles of chemistry by solving problems utilizing concepts and equations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze Nutrition with a focus on the scientific processes of nutrients including digestion and absorption.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Compare properties of food composition in preparation including phytochemicals.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate critical components, and prevention of food born illness for food safety and sanitation.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36258",
+   "title": "Automotive Master Technician",
+   "award": "A.S. Degree",
+   "rule": "public_view_other_number",
+   "flag": "outcomes_view_gives_another_control_number",
+   "confidence": 75,
+   "why": "the view gives it the number 7722, which the state's list holds for no program of the college",
+   "printed": "9309d7e2-bf1c-11ef-a6e9-6fcb7126a382",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=20",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop safe work habits with the use of automotive service tools and equipment extending to the advanced level.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Collect automotive service and diagnostic information with the use of computerized tools and resources extending to advanced level systems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Inspect automotive components and systems for proper operation extending to the advanced level.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36388",
+   "title": "Mathematics College Preparatory Basic Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "25ce2d6d-bac6-11e8-960d-2bd9c71c3253",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=63",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate arithmetic expressions involving whole numbers without the use of a calculator.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Solve problems including geometry concepts without the use of a calculator.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Solve application problems whole numbers and geometry concepts without the use of a calculator.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37204",
+   "title": "Digital Arts",
+   "award": "A.A. Degree",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "82ebb7f3-01a1-11ea-9967-9fb4ecdd5cc7",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=161",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze historical, technical and current cultural approaches while utilizing computers, peripherals, screen-based media, the Internet and digital media tools to create digital art.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate visual thinking ability in still and time-based digital art forms.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Appraise digital art industry trends through various multimedia formats.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38831",
+   "title": "Drone Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "34b622a1-7cc0-11ed-aa31-ef3d33657894",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=204",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Ability to build, control, repair, and fly a drone safely and effectively and within the bounds of federal regulations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Acquire knowledge to pass the FAA's Aeronautical Knowledge Test and acquire a Remote Pilot Certificate.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Collect different types of data using drones and analyze this data to make intelligent conclusions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Construct programs using different programming languages and tools that effectively analyze the data collected by the drones.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38916",
+   "title": "Administration in Early Childhood Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Early Childhood Education (AST)",
+   "printed": "e2d87e6a-9b6e-11ed-98b6-1336254c0e05",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop knowledge of high quality developmentally appropriate practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze the various theoretical frameworks and domains associated with typical and atypical development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Formulate effective strategies that empower families and community.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Construct personal philosophy regarding professionalism and best practices in child development.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate knowledge of high quality developmentally appropriate practices.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Identify the various theoretical frameworks and domains associated with typical and atypical development.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Construct personal philosophy regarding professionalism and best practices in Early Childhood Education.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39148",
+   "title": "Fitness Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_by_course",
+   "flag": "outcomes_printed_by_course",
+   "confidence": 75,
+   "why": "the outcomes stand under KINE 04 and KINE 05",
+   "printed": "cf178654-6806-11eb-a499-e9e966ef789b",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=46",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design fitness programs for a diverse population.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge and skills necessary to pass national certification exams in personal training and group fitness instructor.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the necessary skills for being successful within the field of personal training.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the core components of personal training including understanding nutrition, business, fitness, and strength training.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40072",
+   "title": "Agriculture Animal Science",
+   "award": "A.S. T Degree",
+   "rule": "public_view_other_number",
+   "flag": "outcomes_view_gives_another_control_number",
+   "confidence": 75,
+   "why": "the view gives it the number 40215, the college's Agriculture Plant Science",
+   "printed": "d9f4ebc9-7959-11ec-862d-391a0cddcfed",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate basic understanding in genetic, reproduction, nutrition and housing of livestock.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to learn animal science reproduction practices.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Appraise diverse ethical practices within livestock industry.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40176",
+   "title": "Adult Literacy",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8f3bcf29-d370-11e9-86ef-f55bd7339f69",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=63",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Read and analyze written communication leading to the comprehension of texts at a 1100 Lexile level.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compose coherent written communication using different modalities appropriate for introductory academic and workforce audiences.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40213",
+   "title": "Professional Truck Driver Class A CDL Training",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c99d5501-d370-11e9-86ef-f358d3cc2544",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=68",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Employ skills necessary to achieve a Class A CDL Permit.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to achieve a Class A CDL.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Establish safe driving practices in commercial truck driving.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40215",
+   "title": "Agriculture Plant Science",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "81dc03a6-7d62-11ed-a20e-79ff096a3e9d",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=76",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate managerial and leadership abilities in plant science classes for employment that will enhance opportunities and success in the plant science industry.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate academic proficiency and specific skills within plant science disciplines needed for employment within the industry.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40228",
+   "title": "ESL Advanced Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the view adds the word Program",
+   "printed": "acee593d-d370-11e9-86ef-014c3151c553",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=65",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce discourse that conforms to the linguistic conventions of the English language at the advanced ESL level.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use the reading process, at the advanced ESL level, to access a variety of texts.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Compose, at the advanced ESL level, a range of academic writing assignments, including essays.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40266",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6a6525a0-b19d-11ef-b5ef-e518498b2bba",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=77",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop and demonstrate an understanding of the principles, institutions and problems of politics in the United States and globally.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of the basic systems, theories, ideologies, and models of political analysis, and be able to evaluate their strengths and weaknesses.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explore specialized fields of study, including international relations, comparative politics, research methods, and political philosophy and theory.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand and analyze the roles of individuals, groups and institutions in political processes.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate an understanding of historical foundations, political institutions, and processes involved in the distribution and use of power in politics.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40737",
+   "title": "Essential Skills for Employment and Job Retention",
+   "award": "Noncredit program",
+   "rule": "public_view_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the view says Essentials Skills",
+   "printed": "534654cb-8381-11eb-80e8-7b95fa4afb16",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=68",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate essential skills to enter the workforce or advance their current skillset.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40738",
+   "title": "ESL Workforce Training",
+   "award": "Noncredit program",
+   "rule": "public_view_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the view adds the word Program",
+   "printed": "3288d4fa-8381-11eb-80e8-810e5f82c90c",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=65",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate readiness for entry level employment and/or a workforce training program.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40854",
+   "title": "UCTP: Chemistry",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a5c5b56c-c25c-11ec-87eb-07de8c180caf",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=23",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of various chemical representations of elements, compounds, and chemical reactions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Solve problems utilizing chemical concepts and equations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze student collected experimental laboratory data.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop scientific literacy.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40932",
+   "title": "Computer Technology Essentials",
+   "award": "Noncredit program",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "d06291ed-8382-11eb-80e8-9d5aac35c9d0",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=68",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate entry level computer technology skills for employment.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41050",
+   "title": "Drone Media",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "d44a9231-82aa-11eb-9242-510a645d7335",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=27",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe Federal Aviation Administration (FAA) rules and regulations of small Unmanned Aircraft Systems (sUAS).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop drone technology skills to solve real world problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Produce data with the use of drone technology in making better decisions in the utilization of resources.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41384",
+   "title": "Culinary Management",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "5bbfe4dd-c329-11eb-ad1d-a147e9c8f947",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=69",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce safe, satisfying and nutritionally adequate food for customers with attention to available resources.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop management skills in a professional kitchen setting including the ability to train employees and oversee meal production and service.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and practice safety standards for the culinary industry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Collaborate effectively using good communication skills in a commercial kitchen setting with diverse cultures, emphasizing teamwork in a professional environment.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41385",
+   "title": "IT Security Foundations",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Security Professional",
+   "printed": "352a858d-1563-11f0-9428-91829872860b",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate competency in providing network security solutions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an ability to read and interpret technical information, as well as communicate with and write clearly for a wide ranges of audiences.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41411",
+   "title": "Applied Computer Al Systems Professional",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Computer Systems Professional",
+   "printed": "9113fdd5-1562-11f0-9428-15daab2b6476",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate competency in client computing and user support including the ability to configure, install, diagnose, and support hardware and software issues.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an ability to read and interpret technical information, as well as communicate with and write clearly for a wide ranges of audiences.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate ability to communicate Design and Business impact of AI Solutions",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41427",
+   "title": "System Administrator",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c0d6acff-e7f6-11ef-a79e-99011441f1cb",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate competency in utilizing Math skills to assist in the solving of complex business, security, and networking problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate competency in working with servers as a system administrator.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41428",
+   "title": "IT Support Professional",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Networking Professional",
+   "printed": "95abcd10-e7f6-11ef-a79e-99b166686692",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the fundamentals of computer hardware and software and the advanced concepts of networking.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate competency in working with servers, storage, and virtualization including implementing and evaluating network security solutions.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41472",
+   "title": "Computer Technology and Information Systems",
+   "award": "A.S. Degree",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "80bd3b7c-d140-11ec-9ff5-c9596d135f19",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the fundamentals of computer hardware and software and the advanced concepts of computer security, networking, and the responsibilities of a Systems Administrator professional.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate competency in client computing and user support including the ability to configure, install, diagnose, and support hardware and software issues.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate competency in networking and convergence including the ability to design, analyze, and support computer networks.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate competency in working with servers, storage, and virtualization including implementing and evaluating network security solutions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate competency in utilizing Math skills to assist in the solving of complex business, security, and networking problems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate an ability to read and interpret technical information, as well as communicate with and write clearly for a wide ranges of audiences.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41857",
+   "title": "Social Justice Studies, Ethnic Studies",
+   "award": "A.A- T Degree",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "c5a850c3-c25a-11ec-87eb-a5424573ebaa",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=193",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply theory and knowledge produced by historically marginalized U.S. racial and ethnic groups to understand their histories, contributions, and struggles.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Critically analyze the intersection of ethnic and racial oppression with class, gender, sexuality, and other forms of oppression.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assess the impacts of structural oppression on the lived experiences of marginalized groups.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate the goals and impacts of contemporary movements to build a more just and equitable society, with an emphasis on social justice, solidarity, and liberation.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42460",
+   "title": "Crop Science Advanced",
+   "award": "A.S. Degree",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "14e12090-557b-11ed-8fd9-5b7a8eb5e5d9",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=76",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate how to properly plant different varieties of plants and analyze soil conditions and type for testing",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to properly read and apply industry labeled instructions for chemical and fertilizer application.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Provide written recommendations required by producers for production agriculture use.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Appraise a hypothetical or actual problem dealing with plantings and soil conditions and the appropriate references to determine a solution to the problem.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42503",
+   "title": "Paramedicine: Pre-Professional",
+   "award": "A.S. Degree",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "352042c0-b239-11ed-8337-6dbee1bbb546",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=201",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate pathophysiological principles and assessment findings to formulate a field impression.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Using a patient's field impression, implement the treatment plan for the patient with medical and traumatic emergencies.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42504",
+   "title": "Paramedicine: Pre-Professional",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "3a21fffd-b239-11ed-8337-cd7223720420",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=201",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate pathophysiological principles and assessment findings to formulate a field impression.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Using a patient's field impression, implement the treatment plan for the patient with medical and traumatic emergencies.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42572",
+   "title": "Athletic Training",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "50c8b632-f335-11ec-9ec5-9be16b6021bd",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=55",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the management and care of athletes and the prevention, recognition, assessment and rehabilitation of injuries.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop an understanding of the field of athletic training through hands on exposure at practices, games and in the athletic training room.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare students for transfer to California State University athletic training programs through experience, knowledge, and hands on application.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42573",
+   "title": "Pipe Welding Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "b452eaa5-78b1-11ec-862d-5b2136776a55",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to weld stainless steel pipe and tube.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to weld carbon pipe uphill and downhill.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Layout and fit up stainless and carbon tube and pipe.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand and implement good manufacturing practices inside food processing facilities.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand pipe/tube fittings and valves and where and how they are used.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42642",
+   "title": "Registered Nursing LVN to RN Option",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "af49e4eb-b79c-11ed-8055-f3fc561e32d1",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=13",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide quality, safe, patient-centered nursing care through evidence-based practice.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Participate in collaborative relationships with members of the interdisciplinary team to provide and improve patient care.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Engage in critical thinking skills and strategies and clinical reasoning necessary to provide quality patient care.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Provide leadership in a variety of healthcare settings for diverse patient populations.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use information technology to communicate, manage knowledge, mitigate error, and support decision-making.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Function as a competent nurse assimilating all professional, ethical, and legal principles.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42691",
+   "title": "Cybersecurity",
+   "award": "A.S. Degree",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "9551178d-7d62-11ed-a20e-493a92322ea0",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the fundamentals of cyber security and the advanced concepts of computer security, networking, and the responsibilities of a Cybersecurity professional.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an ability to communicate effectively with a range of audiences about technical information.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate competency in an ability to make informed judgements in computing practice based on legal and ethical principles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate competency in networking and cloud security including the ability to design, secure, analyze, and support computer infrastructure.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate competency in working with servers, networks, storage, cloud, and virtualization solutions including implementing and evaluating threat and risk assessment.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate ability to apply security principles and practices to the environment, hardware, software, and human aspects of a system.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate competency in utilizing Math skills to assist in the solving of complex business, security, and networking problems",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42692",
+   "title": "Applied Al and Cloud Computing",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Cloud Computing",
+   "printed": "cfa51193-e7f5-11ef-a79e-47566e568bbc",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the fundamentals of AI-driven solutions across hardware, software, cloud computing, networking, and the responsibilities of a cloud and AI professional.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate competency in cloud computing and user support including the ability to configure, install, diagnose, cloud configuration issues.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze performance metrics of a cloud architecture to respond dynamically to information and computing technology workloads and optimize service costs.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Design Infrastructure as a Service (IaaS) solutions by provisioning computing instances, establishing virtual private networks, managing databases and storage within a secure cloud environment.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate competency in integrating AI-driven solutions with cloud architectures and general IT system",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate an ability to read and interpret technical information, as well as communicate with and write clearly for a wide range of audiences.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Collaborate in a team environment designing business solutions in an industry aligned project.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42801",
+   "title": "Computer Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "c092096f-a33a-11ed-a113-dd765d64b932",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=27",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Synthesize a solution to a problem using Computer Science skills.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe the different layers of hardware and software that constitute a computer information system.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Create digital artifacts that include information technology, communication concepts, servers and clients, user interfaces, software systems, applications, utilities, web technology, IoT devices, and programming languages.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Collaborate in teams consisting of individuals with diverse backgrounds.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze the impact and application of computers in business, government, and social organizations.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze basic industry standards pertaining to Computer Programming.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Appraise career and research pathways as a Computer Programmer and best practices in habits-of-mind to reach these goals.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43044",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "d38d0185-eb5e-11ed-8755-1b1997fd8ca0",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the fundamentals of cyber security and the advanced concepts of computer security, networking, and the responsibilities of a Cybersecurity professional.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an ability to communicate effectively with a range of audiences about technical information.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate competency in an ability to make informed judgements in computing practice based on legal and ethical principles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate competency in networking and cloud security including the ability to design, secure, analyze, and support computer infrastructure.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate competency in working with servers, networks, storage, cloud, and virtualization solutions including implementing and evaluating threat and risk assessment.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate ability to apply security principles and practices to the environment, hardware, software, and human aspects of a system.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate competency in utilizing Math skills to assist in the solving of complex business, security, and networking problems.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43058",
+   "title": "Applied Al and Cloud Computing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Cloud Computing",
+   "printed": "909b7b4c-14b5-11f0-8c50-6facc957cca1",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=197",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will learn the fundamentals of AI-driven solutions across hardware, software, cloud computing, networking, and the responsibilities of a cloud and AI professional.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate competency in cloud computing and user support including the ability to configure, install, diagnose, cloud configuration issues.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze performance metrics of a cloud architecture to respond dynamically to information and computing technology workloads and optimize service costs.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate competency in integrating AI-driven solutions with cloud architectures and general IT systems",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate competency in working with servers, storage, and virtualization including implementing and evaluating network security solutions.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate an ability to read and interpret technical information, as well as communicate with and write clearly for a wide range of audiences.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Collaborate in a team environment designing business solutions in an industry aligned project.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43197",
+   "title": "Agriculture Education",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3219ede0-0969-11ee-b0ee-a73687df38b9",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=12",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will prioritize units of instruction for topics in agriculture.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to adapt teaching lessons towards agriculture topics for diverse student populations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will select a philosophy utilizing pedagogical skills used in agricultural education settings.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will distinguish between a variety of teaching techniques in the classroom in order to positively influence student learning",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will analyze the current events/issues that are occurring in agriculture",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43347",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "rule": "public_view_other_number",
+   "flag": "outcomes_view_gives_another_control_number",
+   "confidence": 75,
+   "why": "the view gives it the number 30638, the college's earlier degree in Communication Studies",
+   "printed": "da33d1fe-6149-11ee-b8db-01cb8ee704ad",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=25",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Appraise core concepts, skills, and/or theories in various communication contexts (public, interpersonal, small group, or intercultural).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Construct written, oral, and visual communication appropriate for the purpose, audience, and context.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate success of written, oral, and/or visual communication through critical thinking.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43465",
+   "title": "College Success",
+   "award": "Noncredit program",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "d410c6fa-6149-11ee-b8db-0930c7dfaad1",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=63",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of this program the student will be able to identify resources needed to complete their academic goals and prepare them for the workforce.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43466",
+   "title": "College Preparation Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "c85255ef-6149-11ee-b8db-69723ab674ba",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=63",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of the College Preparation Skills Program the adult learner will meet proficiency levels in problem solving skills to assist in completion of their academic and vocational goals.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44165",
+   "title": "Agriculture Systems – Agriculture Foundation",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1555bb01-84e2-11ef-821c-1137bec5741c",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=12",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Justify foundational agricultural concepts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Select, effectively utilize, and identify faults with technologies for agricultural processes.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Connect employability skills, quantitative reasoning, and effective communication within an agricultural context.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44416",
+   "title": "Geospatial Technology and Applications: Environmental and Earth Sciences",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "caa11568-bc98-11ef-8126-15045c76bf33",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=41",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create geosptial data through GIS remote sensing, and drone technologies",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand the variety of geospatial technologies including Geographic Information Systems (GIS) software and remotely sensed data--including data sensed at close, medium, and long ranges.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze geospatial data as applied to real-world projects and solutions",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply geospatial technologies to Earth Science and Environmental Science questions",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44429",
+   "title": "Geospatial Technology and Applications: Agriculture",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e7122de0-be1a-11ef-a88d-850e60596f02",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=41",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create geosptial data through GIS remote sensing, and drone technologies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand the variety of geospatial technologies including Geographic Information Systems (GIS) software and remotely sensed data--including data sensed at close, medium, and long ranges.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze geospatial data as applied to real-world projects and solutions.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply geospatial technologies to Agricultural questions and issues.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44431",
+   "title": "GeoSpatial Applications: Social Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "29b000a2-bd9d-11ef-85c3-cdd2189410f5",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=41",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Understand the variety of geospatial technologies including Geographic Information Systems (GIS) software and remotely sensed data--including data sensed at close, medium, and long ranges.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze geospatial data as applied to real-world projects and solutions",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply geospatial technologies to social science questions",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Create geosptial data through GIS remote sensing, and drone technologies",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44678",
+   "title": "Engineering",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "64618af9-e5b5-11ef-97f8-d1d1614495f3",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=37",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of mathematics, science, and engineering fundamentals to solve engineering problems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conduct laboratory experiments. Analyze and interpret the data resulting from these experiments.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze basic design decisions concerning engineering problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Communicate solutions to engineering problems using effective oral, written, and graphical methods.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate knowledge of the impact of engineering solutions in a global and societal context.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44715",
+   "title": "Teaching Online Education",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "bdba203a-e7ea-11ef-a9f9-bf04ce6b3a4f",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=237",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of course design to align with educational standards.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate research-based techniques and apply fundamental design decisions grounded in current regulations and pedagogical best practices.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate effective use of a Learning Management System.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to develop courses that integrate an understanding of diversity, equity, and inclusion (DEI) in a global and societal context.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45131",
+   "title": "Early Childhood Educator II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "2f4ca0a9-88e3-11f0-bf7a-19a2fda5b083",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and maintain developmentally appropriate early learning environments that are healthy, safe, and nutrition for young children ages 0-8. (CLDV-05)",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Observe and assess typical and a-typical children ages 0-8 on developmental milestones in the areas of physical, psychosocial/emotional, cognitive, and language development. (CLDV-04L)",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply multi-cultural, anti-biases practices in an Early Learning Child Development Programs when working with colleagues, community, children, and families. (CLDV-06)",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply reflective practices, and data informed decision making when planning and implementing early care and education curriculum (CLDV-07L)",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Formulate practices for supervising, coaching, and mentoring up and coming early childhood educators both in and outside of the classroom (CLDV-37)",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45388",
+   "title": "Early Childhood Educator I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Early Childhood Education (AST)",
+   "printed": "1d7de976-88e3-11f0-bf7a-d73f6681f571",
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop knowledge of high quality developmentally appropriate practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze the various theoretical frameworks and domains associated with typical and atypical development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Formulate effective strategies that empower families and community.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Construct personal philosophy regarding professionalism and best practices in child development.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Identify developmental milestones for typical and a-typical children in the areas of physical, psychosocial/emotional, cognitive, and language development for children ages 0-8. (CLDV-01)",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Examine teaching and care practices that provide a developmentally appropriate program to support children and families (CLDV-07)",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Identify the profession’s and one's own values, experiences, and philosophies and how they guide and inform practices. (CLDV-03)",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Apply environmental, cultural, familial, economic, political, and historical contexts to children's development influences and outcomes. (CLDV-02)",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_3_rollback.sql through kb/migrations/.apply: its Merced College statement empties the 162 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_merced_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-27T22:02Z",
+  "rows_with_no_outcome": 174,
+  "same_records_as_committed": false,
+  "committed_with_no_live_row": [
+   "40858"
+  ],
+  "trial": "the statement's own expression as a SELECT on five rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_merced_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 162,
+  "with_outcomes": 162,
+  "outcomes": 639
+ },
+ "live_select_result": null
+}

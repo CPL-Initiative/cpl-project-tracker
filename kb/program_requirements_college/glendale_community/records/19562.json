@@ -131,7 +131,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "The student will acquire the necessary knowledge and skills of accounting and bookkeeping to be able to use journals and ledgers to prepare balance sheets and income statements and be able to translate accounting records into a basis for sound decision making in a variety of businesses.",
+    "The student will be able initiate and respond to correspondence effectively while using the latest automated technology, system software (Windows OS), and application software—Word, Excel, and Outlook—to perform more advanced skills; become familiar with Global information systems to be able to sign on to an account and use common utilities, including e-mail, Gopher, and Web browsers to search a variety of databases for information.",
+    "The student will be able to type by touch at a minimum of thirty (30) words a minute and to create, edit, and format advanced features for any business document including forms, medical and legal forms, resumes, job applications, bibliographies, footnotes/endnotes, newsletters.",
+    "The student will be able to use a variety of office procedures to perform such tasks as sorting mail, filing and processing documents; develop interpersonal skills to conduct and participate in job interviews, practice effective human relation skills in business, handle telephone conversations with ease, and develop skills to communicate more effectively with customers and other employees verbally."
+   ],
    "careers": []
   },
   "blocks": [
@@ -273,5 +278,59 @@
    "The award title in the request mentions an 18+ unit Certificate of Achievement; the catalog total is 30-31 units."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=18",
+   "heading": "Learning Outcomes",
+   "printed_title": "Administrative Assistant (Cert)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "19562",
+   "printed_sets": [
+    "Administrative Assistant Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "81673f09-1509-11ee-b284-f741d7c6c420"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "The student will acquire the necessary knowledge and skills of accounting and bookkeeping to be able to use journals and ledgers to prepare balance sheets and income statements and be able to translate accounting records into a basis for sound decision making in a variety of businesses.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "The student will be able initiate and respond to correspondence effectively while using the latest automated technology, system software (Windows OS), and application software—Word, Excel, and Outlook—to perform more advanced skills; become familiar with Global information systems to be able to sign on to an account and use common utilities, including e-mail, Gopher, and Web browsers to search a variety of databases for information.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "The student will be able to type by touch at a minimum of thirty (30) words a minute and to create, edit, and format advanced features for any business document including forms, medical and legal forms, resumes, job applications, bibliographies, footnotes/endnotes, newsletters.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "The student will be able to use a variety of office procedures to perform such tasks as sorting mail, filing and processing documents; develop interpersonal skills to conduct and participate in job interviews, practice effective human relation skills in business, handle telephone conversations with ease, and develop skills to communicate more effectively with customers and other employees verbally.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

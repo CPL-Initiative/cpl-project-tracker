@@ -163,7 +163,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the skills required to successfully pass the FAA knowledge exam appropriate to the rating sought.",
+    "Demonstrate an understanding of Federal Aviation Regulations and proficiency in cross country flight planning.",
+    "Demonstrate practical skills required to pass FAA practical testing for the rating sought."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -258,5 +262,52 @@
    "now": true,
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=12",
+   "heading": "Learning Outcomes",
+   "printed_title": "Pilot Training (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "02566",
+   "printed_sets": [
+    "Pilot Training A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "60108011-42b2-11ee-afdb-fd2e19203e84"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the skills required to successfully pass the FAA knowledge exam appropriate to the rating sought.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of Federal Aviation Regulations and proficiency in cross country flight planning.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate practical skills required to pass FAA practical testing for the rating sought.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

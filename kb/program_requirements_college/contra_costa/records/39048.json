@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate confidence and skills in English pronunciation",
+    "Demonstrate confidence and skills in listening to and understanding English",
+    "Demonstrate skills in English conversations and professional presentations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -160,5 +164,49 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/esl-pronunciation-fall-2020v2",
+   "heading": "Program Outcomes",
+   "printed_title": "ESL Pronunciation",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "esl-pronunciation-fall-2020v2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate confidence and skills in English pronunciation",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate confidence and skills in listening to and understanding English",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate skills in English conversations and professional presentations.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop knowledge of high quality developmentally appropriate practices.",
+    "Analyze the various theoretical frameworks and domains associated with typical and atypical development.",
+    "Formulate effective strategies that empower families and community.",
+    "Construct personal philosophy regarding professionalism and best practices in child development.",
+    "Demonstrate knowledge of high quality developmentally appropriate practices.",
+    "Identify the various theoretical frameworks and domains associated with typical and atypical development.",
+    "Construct personal philosophy regarding professionalism and best practices in Early Childhood Education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -223,5 +231,82 @@
    "The text shown is the Requisites tab only; no program learning outcomes or careers appear in it (they may be on the Program Overview tab, which was not provided)."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Early Childhood Education (AST)",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Administration in Early Childhood Education (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "38916",
+   "printed_sets": [
+    "Early Childhood Education (AST)",
+    "Child Development: Administration in ECE"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "e2d87e6a-9b6e-11ed-98b6-1336254c0e05"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop knowledge of high quality developmentally appropriate practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze the various theoretical frameworks and domains associated with typical and atypical development.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Formulate effective strategies that empower families and community.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Construct personal philosophy regarding professionalism and best practices in child development.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate knowledge of high quality developmentally appropriate practices.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Identify the various theoretical frameworks and domains associated with typical and atypical development.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Construct personal philosophy regarding professionalism and best practices in Early Childhood Education.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

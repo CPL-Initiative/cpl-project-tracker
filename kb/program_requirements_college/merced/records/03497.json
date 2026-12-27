@@ -136,7 +136,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Speaking: Initiate, minimally sustain, and close in a simple way basic communicative tasks.",
+    "Listening: Distill information from such discourse and demonstrate understanding.",
+    "Writing: Compose a simple narrative and meet practical needs.",
+    "Culture: Recognize pervasive values of the culture.",
+    "Reading: Understand main ideas."
+   ],
    "careers": []
   },
   "blocks": [
@@ -203,5 +209,66 @@
    "Block heading 'The following number of Credits' prints no number; all six courses are read as required, summing to the stated 26 credits."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=40",
+   "heading": "Learning Outcomes",
+   "printed_title": "French (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "3497",
+   "printed_sets": [
+    "French (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "ac63d86d-9427-11e8-8647-ebb799a2aeb3"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Speaking: Initiate, minimally sustain, and close in a simple way basic communicative tasks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Listening: Distill information from such discourse and demonstrate understanding.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Writing: Compose a simple narrative and meet practical needs.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Culture: Recognize pervasive values of the culture.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Reading: Understand main ideas.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

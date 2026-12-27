@@ -146,7 +146,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply concepts of composition, film language, sound design and lighting techniques to support the creative vision of the director.",
+    "Collaborate effectively as a member of a team to achieve the challenges of technical and conceptual goals of a project from origination to the completion of the high quality final deliverable media production.",
+    "Utilize conceptual editing techniques to support storytelling and solve story problems through the use of editing dialogue, sound design, music, and sound effects to complete the creation of the master for final deliverables."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -449,5 +453,52 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=201",
+   "heading": "Learning Outcomes",
+   "printed_title": "Film, Television, and Electronic Media (AS-T)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "36270",
+   "printed_sets": [
+    "Film, Television, and Electronic Media AS-T Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "955dac27-4256-11f0-8a68-4d395e67f16e"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply concepts of composition, film language, sound design and lighting techniques to support the creative vision of the director.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Collaborate effectively as a member of a team to achieve the challenges of technical and conceptual goals of a project from origination to the completion of the high quality final deliverable media production.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize conceptual editing techniques to support storytelling and solve story problems through the use of editing dialogue, sound design, music, and sound effects to complete the creation of the master for final deliverables.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

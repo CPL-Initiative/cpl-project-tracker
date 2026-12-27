@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Be prepared for a career in the healthcare industry.",
+    "Describe the value of personal and professional development, health and community service, and life-long learning in healthcare management.",
+    "Analyze the impact of healthcare administration on healthcare delivery within the community."
+   ],
    "careers": []
   },
   "blocks": [
@@ -201,5 +205,52 @@
    "The 'TOTAL UNITS REQUIRED 25' printed at the end of the required course table is recorded as the block's stated total and as the certificate total (major minimum and maximum are 25)."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=62",
+   "heading": "Learning Outcomes",
+   "printed_title": "Healthcare Administration (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "41730",
+   "printed_sets": [
+    "Healthcare Administration Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "c4fa8247-aa07-11f0-bf2a-ffeb73045c18"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Be prepared for a career in the healthcare industry.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Describe the value of personal and professional development, health and community service, and life-long learning in healthcare management.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze the impact of healthcare administration on healthcare delivery within the community.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

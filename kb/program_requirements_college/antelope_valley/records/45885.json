@@ -122,7 +122,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will apply fundamental research methodologies, including literature review, data collection, analysis and interpretation.",
+    "Students will contextualize and communicate how their research adds to the existing literature in the field.",
+    "Students will demonstrate principles of ethical conduct in research.",
+    "Students will critically evaluate scholarly literature, databases, and primary sources."
+   ],
    "careers": [
     "field or laboratory assistant",
     "technician"
@@ -200,5 +205,56 @@
    "Page includes catalog-administration text (workflow agreement, checklist) not related to requirements."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/research-fundamentals-skills-certificate-noncredit-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Research Fundamentals Skills Certificate (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "research-fundamentals-skills-certificate-noncredit-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will apply fundamental research methodologies, including literature review, data collection, analysis and interpretation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will contextualize and communicate how their research adds to the existing literature in the field.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate principles of ethical conduct in research.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will critically evaluate scholarly literature, databases, and primary sources.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

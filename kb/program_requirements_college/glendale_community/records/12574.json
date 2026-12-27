@@ -141,7 +141,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge, skills and abilities required for the ACE Personal Trainer and Group Fitness Instructor exams.",
+    "Apply fundamental science of kinesiology to assess, design, implement and lead fitness programs for individuals and groups in a diverse population.",
+    "Utilize universal risk management strategies."
+   ],
    "careers": []
   },
   "blocks": [
@@ -395,5 +399,52 @@
    "No careers are named in the text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=49",
+   "heading": "Learning Outcomes",
+   "printed_title": "Fitness Specialist (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "12574",
+   "printed_sets": [
+    "Fitness Specialist Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "f3834e50-5f17-11ef-b259-b1ccb8a1d602"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge, skills and abilities required for the ACE Personal Trainer and Group Fitness Instructor exams.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply fundamental science of kinesiology to assess, design, implement and lead fitness programs for individuals and groups in a diverse population.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize universal risk management strategies.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

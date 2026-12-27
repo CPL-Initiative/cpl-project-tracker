@@ -138,7 +138,13 @@
     "max": 20
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Distinguish key theoretical concepts critical to the analysis of the experiences of racial & ethnic groups in the U.S.",
+    "Evaluate social constructions of race in a domestic and/or international context.",
+    "Discuss historical racial-ethnic conflicts and the strategies used by members of diverse racial, ethnic, or national groups to secure justice.",
+    "Analyze representations and cultural practices as means to construct or sustain cultural identities.",
+    "Evaluate the production of and responses to social inequities and forms of discrimination experienced by racial and ethnic groups."
+   ],
    "careers": [
     "education",
     "public health",
@@ -335,5 +341,63 @@
    "The page header also reads '18 Credits'. The text is cut off in the Development Criteria section."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/ethnic-studies-summer-2022",
+   "heading": "Program Outcomes",
+   "printed_title": "Ethnic Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "ethnic-studies-summer-2022"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Distinguish key theoretical concepts critical to the analysis of the experiences of racial & ethnic groups in the U.S.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate social constructions of race in a domestic and/or international context.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Discuss historical racial-ethnic conflicts and the strategies used by members of diverse racial, ethnic, or national groups to secure justice.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze representations and cultural practices as means to construct or sustain cultural identities.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate the production of and responses to social inequities and forms of discrimination experienced by racial and ethnic groups.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

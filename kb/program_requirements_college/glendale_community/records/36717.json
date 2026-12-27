@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficiency in reading and listening comprehension of the target languages.",
+    "Utilize oral and written communicative skills to produce the target languages.",
+    "Demonstrate an understanding of the target language's cultures through analysis and application."
+   ],
    "careers": []
   },
   "blocks": [
@@ -226,5 +230,52 @@
    "The 'CHOOSE ONE OF THE FOLLOWING' list appears inside the required-courses table; recorded as its own choose_courses block (1 course, 3 units)."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=8",
+   "heading": "Learning Outcomes",
+   "printed_title": "Armenian Language (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "36717",
+   "printed_sets": [
+    "Armenian Language Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "24b18c0d-7d4b-11f0-a8d2-01959af365ba"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency in reading and listening comprehension of the target languages.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize oral and written communicative skills to produce the target languages.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of the target language's cultures through analysis and application.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -130,7 +130,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply clinical knowledge necessary to fulfill the role of an entry-level ECG Technician and Phlebotomy Technician.",
+    "Perform clinical tasks on ECG machines, Holter monitor systems, and exercise stress test equipment.",
+    "Communicate and interact with patients and members of the healthcare team according to employer expectations and standards of the healthcare profession.",
+    "Compare the various national registry examinations for Electrocardiography and Phlebotomy Technician."
+   ],
    "careers": []
   },
   "blocks": [
@@ -307,5 +312,58 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=247",
+   "heading": "Learning Outcomes",
+   "printed_title": "Electrocardiography Technician",
+   "printed_award": "AS Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.247 Electrocardiography Technician – AS Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply clinical knowledge necessary to fulfill the role of an entry-level ECG Technician and Phlebotomy Technician.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform clinical tasks on ECG machines, Holter monitor systems, and exercise stress test equipment.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate and interact with patients and members of the healthcare team according to employer expectations and standards of the healthcare profession.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Compare the various national registry examinations for Electrocardiography and Phlebotomy Technician.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

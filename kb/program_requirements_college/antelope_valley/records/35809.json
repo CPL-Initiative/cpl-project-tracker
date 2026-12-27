@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a practical working knowledge of the scientific method, and the ability to collect, evaluate, and analyze scientific data.",
+    "Demonstrate an understanding of the cell structure, function, and chemistry at the molecular, cellular, tissue, and organismal levels.",
+    "Develop an understanding of the interactive role of living organisms in ecosystems and the environment.",
+    "Examine and evaluate the role of evolution and natural selection at the cellular and organismal levels.",
+    "Demonstrate the ability to use laboratory equipment and methods safely and proficiently as an individual or as a group."
+   ],
    "careers": []
   },
   "blocks": [
@@ -289,5 +295,63 @@
    "Closed list stores PHYS110 without units; catalog prints 4 units."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/biology-as-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Biology AS-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "biology-as-t-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a practical working knowledge of the scientific method, and the ability to collect, evaluate, and analyze scientific data.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of the cell structure, function, and chemistry at the molecular, cellular, tissue, and organismal levels.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop an understanding of the interactive role of living organisms in ecosystems and the environment.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Examine and evaluate the role of evolution and natural selection at the cellular and organismal levels.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate the ability to use laboratory equipment and methods safely and proficiently as an individual or as a group.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -132,7 +132,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will prioritize units of instruction for topics in agriculture.",
+    "Students will be able to adapt teaching lessons towards agriculture topics for diverse student populations.",
+    "Students will select a philosophy utilizing pedagogical skills used in agricultural education settings.",
+    "Students will distinguish between a variety of teaching techniques in the classroom in order to positively influence student learning",
+    "Students will analyze the current events/issues that are occurring in agriculture"
+   ],
    "careers": []
   },
   "blocks": [
@@ -533,5 +539,68 @@
    "Block names keep the catalog's spellings ('Specilaization', 'Enviromental')."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=12",
+   "heading": "Learning Outcomes",
+   "printed_title": "Agriculture Education",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "43197",
+   "printed_sets": [
+    "Curriculum",
+    "Philosophy",
+    "Agriculture Awareness"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "3219ede0-0969-11ee-b0ee-a73687df38b9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will prioritize units of instruction for topics in agriculture.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to adapt teaching lessons towards agriculture topics for diverse student populations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will select a philosophy utilizing pedagogical skills used in agricultural education settings.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will distinguish between a variety of teaching techniques in the classroom in order to positively influence student learning",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will analyze the current events/issues that are occurring in agriculture",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

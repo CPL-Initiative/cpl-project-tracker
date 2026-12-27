@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficiency in designing, programming, and implementing microcontroller-based systems, acquired through hands-on experience with microcontroller components and project-based learning activities.",
+    "Develop problem-solving and critical thinking abilities necessary to analyze, troubleshoot, and optimize microcontroller applications, enabling them to address real-world challenges in embedded systems and automation effectively."
+   ],
    "careers": [
     "industries and disciplines requiring embedded systems expertise"
    ]
@@ -164,5 +167,42 @@
    "The catalog text is cut off at the end ('CTE Pr')."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/practical-microcontrollers-cert-noncredit-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Practical Microcontrollers Cert (Noncredit)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "practical-microcontrollers-cert-noncredit-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency in designing, programming, and implementing microcontroller-based systems, acquired through hands-on experience with microcontroller components and project-based learning activities.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop problem-solving and critical thinking abilities necessary to analyze, troubleshoot, and optimize microcontroller applications, enabling them to address real-world challenges in embedded systems and automation effectively.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -148,7 +148,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze the major theoretical explanations of behavior in the field of psychology.",
+    "Appraise the applications of psychology.",
+    "Evaluate the credibility of a claim based on empirical evidence."
+   ],
    "careers": []
   },
   "blocks": [
@@ -334,5 +338,52 @@
    "No program learning outcomes, careers, general education pattern or degree total printed on this requisites page."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=78",
+   "heading": "Learning Outcomes",
+   "printed_title": "Psychology (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "3514",
+   "printed_sets": [
+    "Psychology (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "ae9d3c38-184d-11ea-a226-ab85fbab3ec2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze the major theoretical explanations of behavior in the field of psychology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Appraise the applications of psychology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate the credibility of a claim based on empirical evidence.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

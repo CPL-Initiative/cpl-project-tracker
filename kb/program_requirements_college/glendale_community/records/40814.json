@@ -141,7 +141,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop foundational knowledge to be able to use evidence-based approaches to explore and evaluate global issues such as natural disaster preparation, energy, resources, and climate",
+    "Apply reasoning to evaluate hypotheses and theories; analyze, interpret, and present research evidence"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -233,5 +236,45 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=39",
+   "heading": "Learning Outcomes",
+   "printed_title": "Geology (AS-T)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "40814",
+   "printed_sets": [
+    "Geology AS-T Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "4571b754-dda4-11ef-a096-f7f937e400b1"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop foundational knowledge to be able to use evidence-based approaches to explore and evaluate global issues such as natural disaster preparation, energy, resources, and climate",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply reasoning to evaluate hypotheses and theories; analyze, interpret, and present research evidence",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

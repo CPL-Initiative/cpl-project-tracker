@@ -135,7 +135,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use English reading, writing, listening, and speaking skills at an advanced level of academic proficiency.",
+    "Apply content knowledge of chosen electives in order to select a degree and/or career pathway."
+   ],
    "careers": []
   },
   "blocks": [
@@ -291,5 +294,45 @@
    "Required courses (11 units) plus 5 elective units equal the printed total of 16 units."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=34",
+   "heading": "Learning Outcomes",
+   "printed_title": "Advanced ESL: Business, Entrepreneurship & Management Pathway (Cert.)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "44360",
+   "printed_sets": [
+    "Upon completion of this program students will:"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "33edb750-7b7d-11ef-bb76-f5d05c647d0f"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use English reading, writing, listening, and speaking skills at an advanced level of academic proficiency.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply content knowledge of chosen electives in order to select a degree and/or career pathway.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

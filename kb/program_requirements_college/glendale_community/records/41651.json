@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop and implement a structured network utilizing routers, switches, access points, and intrusion detection services.",
+    "Develop and analyze procedures and policy in an organizational setting.",
+    "Prepare students to work in a lower level security position for an IT department and transfer to a bachelor’s degree program in Cybersecurity.",
+    "Evaluate and explain ethical hacking tools in cybersecurity."
+   ],
    "careers": []
   },
   "blocks": [
@@ -228,5 +233,59 @@
    "Catalog prints CS/IS 172 title as 'Unix/Linus Operating System' (typo); matched to closed-list CS/IS 172."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Cybersecurity Specialist (Cert)",
+   "printed_award": "Certificate requiring 18 or more semester units",
+   "printed_control_number": "41651",
+   "printed_sets": [
+    "Cybersecurity Specialist Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "91c72de9-3028-11f0-b450-0139581bf5ae"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop and implement a structured network utilizing routers, switches, access points, and intrusion detection services.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop and analyze procedures and policy in an organizational setting.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Prepare students to work in a lower level security position for an IT department and transfer to a bachelor’s degree program in Cybersecurity.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate and explain ethical hacking tools in cybersecurity.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -126,7 +126,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate increased reading and listening comprehension of the target languages",
+    "Utilize oral and written communicative skills to produce the target languages",
+    "Demonstrate increased knowledge of the target language’s cultures"
+   ],
    "careers": []
   },
   "blocks": [
@@ -262,5 +266,52 @@
    "No careers are named in the provided text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=82",
+   "heading": "Learning Outcomes",
+   "printed_title": "Spanish Language (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "36727",
+   "printed_sets": [
+    "Spanish Language Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "b463c2b3-37bc-11ee-aace-bd2ea7f584dc"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate increased reading and listening comprehension of the target languages",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize oral and written communicative skills to produce the target languages",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate increased knowledge of the target language’s cultures",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

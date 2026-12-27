@@ -153,7 +153,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Possess the fundamental tools needed for additional study towards a 4-year degree in the real estate field",
+    "Be prepared to take the California Department of Real Estate Salesperson Examination"
+   ],
    "careers": []
   },
   "blocks": [
@@ -230,5 +233,43 @@
    "No program learning outcomes or careers are printed in the text; the text is cut off in the Development Criteria section."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/real-estate-fall-2020",
+   "heading": "Program Outcomes",
+   "printed_title": "Real Estate",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "real-estate-fall-2020"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Possess the fundamental tools needed for additional study towards a 4-year degree in the real estate field",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Be prepared to take the California Department of Real Estate Salesperson Examination",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

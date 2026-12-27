@@ -128,7 +128,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze historical, technical and current cultural approaches while utilizing computers, peripherals, screen-based media, the Internet and digital media tools to create digital art.",
+    "Demonstrate visual thinking ability in still and time-based digital art forms.",
+    "Appraise digital art industry trends through various multimedia formats."
+   ],
    "careers": []
   },
   "blocks": [
@@ -397,5 +401,52 @@
    "Only the Requisites tab text was provided. No program learning outcomes or careers appear in the text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=161",
+   "heading": "Learning Outcomes",
+   "printed_title": "Digital Arts (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": null,
+   "printed_sets": [
+    "Digital Arts (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "82ebb7f3-01a1-11ea-9967-9fb4ecdd5cc7"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze historical, technical and current cultural approaches while utilizing computers, peripherals, screen-based media, the Internet and digital media tools to create digital art.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate visual thinking ability in still and time-based digital art forms.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Appraise digital art industry trends through various multimedia formats.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

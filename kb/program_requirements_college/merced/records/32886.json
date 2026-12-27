@@ -126,7 +126,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Perform selected exercises and compositions that reflect the standard repertoire of lower division instrumental or vocal performance courses at four-year institutions.",
+    "Apply standard theoretical concepts in the understanding of existing compositions, the organization of musical sounds, and in the creation of original compositions.",
+    "Demonstrate an understanding of performance ensemble skills including blend, balance, intonation and interpretation as a part of either vocal or instrumental performance groups using a variety of musical styles.",
+    "Demonstrate piano proficiency."
+   ],
    "careers": []
   },
   "blocks": [
@@ -271,5 +276,59 @@
    "No GE pattern, degree total, program learning outcomes or careers appear on this Requisites page; the Program Overview tab was not included in the text."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=61",
+   "heading": "Learning Outcomes",
+   "printed_title": "Music (AAT)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32886",
+   "printed_sets": [
+    "Music (AAT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "d22892c9-9432-11e8-8647-ed348a96fc2e"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Perform selected exercises and compositions that reflect the standard repertoire of lower division instrumental or vocal performance courses at four-year institutions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply standard theoretical concepts in the understanding of existing compositions, the organization of musical sounds, and in the creation of original compositions.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of performance ensemble skills including blend, balance, intonation and interpretation as a part of either vocal or instrumental performance groups using a variety of musical styles.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate piano proficiency.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

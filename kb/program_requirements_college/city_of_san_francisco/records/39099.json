@@ -127,7 +127,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate evidence regarding the causes and consequences of human impacts on the environment and societal welfare.",
+    "Apply scientific, economic, and sociopolitical concepts and models to both critically evaluate and propose sustainable solutions to environmental degradation and resource depletion.",
+    "Apply methods of scientific inquiry to collect, analyze, and interpret environmentally relevant data in laboratory or field settings.",
+    "Assess future career or educational goals in the field of sustainability."
+   ],
    "careers": []
   },
   "blocks": [
@@ -361,5 +366,59 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=350",
+   "heading": "Learning Outcomes",
+   "printed_title": "Sustainability",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.350 Sustainability – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate evidence regarding the causes and consequences of human impacts on the environment and societal welfare.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply scientific, economic, and sociopolitical concepts and models to both critically evaluate and propose sustainable solutions to environmental degradation and resource depletion.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply methods of scientific inquiry to collect, analyze, and interpret environmentally relevant data in laboratory or field settings.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assess future career or educational goals in the field of sustainability.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

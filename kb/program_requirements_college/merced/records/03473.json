@@ -154,7 +154,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Perform an analysis to assess a new business' potential in the external environment in order to distinguish between a business idea and a business opportunity;",
+    "Assess a new business' potential in the external environment in order to distinguish between a business idea and a business opportunity.",
+    "Prepare and analyze financial information associated with starting up a new business and maintaining an existing business;",
+    "Analyze financial information associated with starting up a new business and maintaining an existing business.",
+    "Write a business plan suitable for presentation to potential investors and/or financial lending institutions and present it to an audience;",
+    "Present a business plan suitable for potential investors and/or financial lending institutions.",
+    "Learn techniques to manage, promote, and finance a new business venture using pertinent and current methods.",
+    "Demonstrate techniques to promote a new business venture using current methods."
+   ],
    "careers": []
   },
   "blocks": [
@@ -352,5 +361,88 @@
   ]
  },
  "extracted_run": "46256358412",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Small Business Entrepreneurship (AA)",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=59",
+   "heading": "Learning Outcomes",
+   "printed_title": "Small Business Entrepreneurship (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "3473",
+   "printed_sets": [
+    "Small Business Entrepreneurship (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "68375a91-3fc4-11eb-8dde-53c18aafed16"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Perform an analysis to assess a new business' potential in the external environment in order to distinguish between a business idea and a business opportunity;",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Assess a new business' potential in the external environment in order to distinguish between a business idea and a business opportunity.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Prepare and analyze financial information associated with starting up a new business and maintaining an existing business;",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze financial information associated with starting up a new business and maintaining an existing business.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Write a business plan suitable for presentation to potential investors and/or financial lending institutions and present it to an audience;",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Present a business plan suitable for potential investors and/or financial lending institutions.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Learn techniques to manage, promote, and finance a new business venture using pertinent and current methods.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Demonstrate techniques to promote a new business venture using current methods.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

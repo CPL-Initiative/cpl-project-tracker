@@ -129,7 +129,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Write a computer program using either C/C++, Java, or Visual Basic",
+    "Demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology"
+   ],
    "careers": []
   },
   "blocks": [
@@ -235,5 +238,45 @@
    "Required core totals 11 units plus a minimum of 13 elective units, consistent with the printed total of 24."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Computer Software Technician (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "21307",
+   "printed_sets": [
+    "Computer Software Technician Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "ac34f2be-3308-11ee-80f1-bd28b0a953ce"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Write a computer program using either C/C++, Java, or Visual Basic",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to independently create, save, modify and print a document using a word processing program and appropriate assistive technology",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

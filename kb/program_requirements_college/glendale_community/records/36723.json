@@ -141,7 +141,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply scientific method of thinking to analyze and critically evaluate relevant literature and information.",
+    "Communicate effectively in a variety of ways, such as scientific writing, visualization of data and ideas, or through oral communication.",
+    "Analyze results from data and measurements, form and test hypotheses, and solve quantitative problems.",
+    "Apply interdisciplinary concepts to solve real-world problems while demonstrating enthusiasm for continuous learning in scientific inquiry."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -264,5 +269,59 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=39",
+   "heading": "Learning Outcomes",
+   "printed_title": "Physical Science: Earth Science (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "36723",
+   "printed_sets": [
+    "Physical Science: Earth Science A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "cfba1b70-aa19-11f0-bf2a-b1e75981b1e9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply scientific method of thinking to analyze and critically evaluate relevant literature and information.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate effectively in a variety of ways, such as scientific writing, visualization of data and ideas, or through oral communication.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze results from data and measurements, form and test hypotheses, and solve quantitative problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply interdisciplinary concepts to solve real-world problems while demonstrating enthusiasm for continuous learning in scientific inquiry.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

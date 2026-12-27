@@ -124,7 +124,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify anatomical structures and describe the function of important systems in the human body.",
+    "Demonstrate readiness for advanced health science coursework."
+   ],
    "careers": []
   },
   "blocks": [
@@ -287,5 +290,45 @@
    "No general education pattern or whole-degree total is printed on this page; 20 units is the major total."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=15",
+   "heading": "Learning Outcomes",
+   "printed_title": "Health Science (A.S.)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "15584",
+   "printed_sets": [
+    "Health Science AS Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "bce49dc6-a9fb-11f0-bf2a-d9c7b3f51a24"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify anatomical structures and describe the function of important systems in the human body.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate readiness for advanced health science coursework.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

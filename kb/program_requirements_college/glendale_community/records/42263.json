@@ -125,7 +125,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Complete common workplace activities using cloud-based tools to create and share documents, spreadsheets, presentations, and files.",
+    "Prepare for entry level employment in office technology through proficiency in Google Workspace cloud computing."
+   ],
    "careers": []
   },
   "blocks": [
@@ -174,5 +177,45 @@
   ]
  },
  "extracted_run": "43497305929",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=190",
+   "heading": "Learning Outcomes",
+   "printed_title": "Google Workspace Certificate",
+   "printed_award": "Non-Credit award requiring from 48 to fewer than 96 hours",
+   "printed_control_number": "42263",
+   "printed_sets": [
+    "Google Workspace Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "ac872b9c-286a-11f1-a98b-9d5f7a06a9a1"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Complete common workplace activities using cloud-based tools to create and share documents, spreadsheets, presentations, and files.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Prepare for entry level employment in office technology through proficiency in Google Workspace cloud computing.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

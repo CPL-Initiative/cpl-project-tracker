@@ -188,7 +188,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Developed a broad and critical understanding of the complex interconnections between the human and environmental forces in their world"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -988,5 +990,38 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43497305929"
+ "read_run": "43497305929",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=80",
+   "heading": "Learning Outcomes",
+   "printed_title": "Social Science (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "02603",
+   "printed_sets": [
+    "Social Science A.A. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "0234d53f-37b1-11ee-aace-839ea778d181"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Developed a broad and critical understanding of the complex interconnections between the human and environmental forces in their world",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

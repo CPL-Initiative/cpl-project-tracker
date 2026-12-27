@@ -153,7 +153,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze humanities texts and artifacts through interdisciplinary theoretical frameworks.",
+    "Evaluate research on creativity across disciplines and synthesize concepts through writing and presentations."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -501,5 +504,45 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=45",
+   "heading": "Learning Outcomes",
+   "printed_title": "Interdisciplinary Humanities: Creativity (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "12503",
+   "printed_sets": [
+    "Interdisciplinary Humanities: Creativity A.A. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "131052cf-2869-11f1-a98b-39474694b13b"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze humanities texts and artifacts through interdisciplinary theoretical frameworks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate research on creativity across disciplines and synthesize concepts through writing and presentations.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

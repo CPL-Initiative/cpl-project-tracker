@@ -125,7 +125,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Prepare a software project to implement a single scientific, mathematical, business, or technical function"
+   ],
    "careers": []
   },
   "blocks": [
@@ -290,5 +292,38 @@
    "Required courses total 17 units plus a minimum of 20 elective units, consistent with the printed total of 37."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Computer Science (Cert)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "21306",
+   "printed_sets": [
+    "Computer Science Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "63f2c5a9-32e8-11ee-9ad5-f3c109e03155"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Prepare a software project to implement a single scientific, mathematical, business, or technical function",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

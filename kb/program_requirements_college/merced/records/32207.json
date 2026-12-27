@@ -139,7 +139,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to initiate, sustain and close basic communicative tasks. (Speaking)",
+    "Develop an understanding of connected discourse over longer stretches on a number of topics pertaining to different times and places. (Listening Comprehension)",
+    "Produce writing focusing on most practical writing needs and limited social demands with an emerging ability to describe and narrate in paragraphs. (Writing)",
+    "Distinguish consistently pervasive values of the Spanish-Speaking cultures. (Cultural Awareness)",
+    "Evaluate consistently and with full understanding simple connected texts with an emerging ability to comprehend advanced reading. (Reading Comprehension)"
+   ],
    "careers": []
   },
   "blocks": [
@@ -383,5 +389,66 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=85",
+   "heading": "Learning Outcomes",
+   "printed_title": "Spanish (AAT)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32207",
+   "printed_sets": [
+    "Spanish (AAT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "94fcf5cc-943a-11e8-8647-67b4a3e1ac91"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to initiate, sustain and close basic communicative tasks. (Speaking)",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop an understanding of connected discourse over longer stretches on a number of topics pertaining to different times and places. (Listening Comprehension)",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Produce writing focusing on most practical writing needs and limited social demands with an emerging ability to describe and narrate in paragraphs. (Writing)",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Distinguish consistently pervasive values of the Spanish-Speaking cultures. (Cultural Awareness)",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate consistently and with full understanding simple connected texts with an emerging ability to comprehend advanced reading. (Reading Comprehension)",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify major individuals and cultural, economic, political, social, and religious events from American History, 1607-present.",
+    "Recognize significant problems arising in American History, 1607-present.",
+    "Evaluate the repetitive cycle of history relevant to American History, 1607-present."
+   ],
    "careers": []
   },
   "blocks": [
@@ -309,5 +313,49 @@
    "No specific careers named; the goals text mentions only 'employment or transfer degree completion in the Social Sciences and Humanities'."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/history-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "History AA-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "history-aa-t-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify major individuals and cultural, economic, political, social, and religious events from American History, 1607-present.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize significant problems arising in American History, 1607-present.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate the repetitive cycle of history relevant to American History, 1607-present.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

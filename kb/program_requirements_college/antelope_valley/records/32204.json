@@ -140,7 +140,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop an understanding of the theoretical, cultural, and historical contexts of art from pre-history to the contemporary.",
+    "Develop an appreciation for diverse perspectives dealing with art and culture and become ethically involved in both individual and collaborative art experiences.",
+    "Create an original portfolio of art projects that demonstrate competent use of tools, materials, and technologies; proficient art skills and techniques; effectively communicate concepts and ideas.",
+    "Apply critical thinking skills by analyzing and interpreting art concepts and methodologies; demonstrate effective verbal, written, and visual communication."
+   ],
    "careers": []
   },
   "blocks": [
@@ -387,5 +392,56 @@
   ]
  },
  "extracted_run": 45133183717,
- "read_run": "38979725726"
+ "read_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/studio-arts-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Studio Arts AA-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "studio-arts-aa-t-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop an understanding of the theoretical, cultural, and historical contexts of art from pre-history to the contemporary.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop an appreciation for diverse perspectives dealing with art and culture and become ethically involved in both individual and collaborative art experiences.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create an original portfolio of art projects that demonstrate competent use of tools, materials, and technologies; proficient art skills and techniques; effectively communicate concepts and ideas.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply critical thinking skills by analyzing and interpreting art concepts and methodologies; demonstrate effective verbal, written, and visual communication.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

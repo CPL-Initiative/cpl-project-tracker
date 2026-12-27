@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate basic paragraph writing skills",
+    "Demonstrate high-beginning level reading skills",
+    "Demonstrate high-beginning level oral communication skills;",
+    "Demonstrate readiness for intermediate level ESL"
+   ],
    "careers": []
   },
   "blocks": [
@@ -174,5 +179,56 @@
    "The catalog text is cut off at the end ('Why is thi'). No program learning outcomes or careers appear in the supplied text; any printed after the cut would be missing."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/high-beginning-esl-fall-2020v2",
+   "heading": "Program Outcomes",
+   "printed_title": "High-Beginning ESL",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "high-beginning-esl-fall-2020v2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate basic paragraph writing skills",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate high-beginning level reading skills",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate high-beginning level oral communication skills;",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate readiness for intermediate level ESL",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

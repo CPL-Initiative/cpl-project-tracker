@@ -142,7 +142,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Deliver business presentations utilizing at least one form of supporting media.",
+    "Apply discipline-related knowledge to analyze an ethical business predicament.",
+    "Utilize a variety of computer programs to manipulate business data.",
+    "Demonstrate an understanding of making a plan to achieve financial goals.",
+    "Use collaborative team building skills to complete a project successfully."
+   ],
    "careers": []
   },
   "blocks": [
@@ -275,5 +281,66 @@
    "Codes recorded as printed, with inconsistent hyphenation (e.g., 'ACTG-51' vs 'MKTG30')."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=22",
+   "heading": "Learning Outcomes",
+   "printed_title": "General Business (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "3470",
+   "printed_sets": [
+    "General Business (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "4cc1925a-01a4-11ea-9967-11fda2102446"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Deliver business presentations utilizing at least one form of supporting media.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply discipline-related knowledge to analyze an ethical business predicament.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize a variety of computer programs to manipulate business data.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate an understanding of making a plan to achieve financial goals.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Use collaborative team building skills to complete a project successfully.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

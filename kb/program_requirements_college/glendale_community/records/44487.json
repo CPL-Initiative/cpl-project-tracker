@@ -137,7 +137,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use English reading, writing, listening, and speaking skills at an advanced level of academic proficiency.",
+    "Apply content knowledge of chosen electives in order to select a degree and/or career pathway."
+   ],
    "careers": []
   },
   "blocks": [
@@ -340,5 +343,45 @@
    "HIST C1001/C1002 appear to be Cal-GETC common course numbers replacing HIST 117/118/118H in the closed list."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=34",
+   "heading": "Learning Outcomes",
+   "printed_title": "Advanced ESL: People, Power & Perspective Pathway (Cert.)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "44487",
+   "printed_sets": [
+    "Upon completion of this program students will:"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "edfaa6d8-7b7d-11ef-bb76-019e90d26409"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use English reading, writing, listening, and speaking skills at an advanced level of academic proficiency.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply content knowledge of chosen electives in order to select a degree and/or career pathway.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

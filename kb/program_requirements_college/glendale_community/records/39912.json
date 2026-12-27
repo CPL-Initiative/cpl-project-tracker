@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate coaching philosophies, leadership styles, skill development tools, and practice organization strategies to enhance the growth of athletes.",
+    "Develop and examine the value of effective communication with administration, parents, officials and student athletes to facilitate positive social growth.",
+    "Recognize ethical and social responsibilities in the area of coaching and how to work through ethical dilemmas in sport."
+   ],
    "careers": []
   },
   "blocks": [
@@ -371,5 +375,52 @@
    "No careers are named in the extracted text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=49",
+   "heading": "Learning Outcomes",
+   "printed_title": "Sports Coaching (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "39912",
+   "printed_sets": [
+    "Sports Coaching Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "87118f56-302a-11f0-b450-1dbeb9e5c479"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate coaching philosophies, leadership styles, skill development tools, and practice organization strategies to enhance the growth of athletes.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop and examine the value of effective communication with administration, parents, officials and student athletes to facilitate positive social growth.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize ethical and social responsibilities in the area of coaching and how to work through ethical dilemmas in sport.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

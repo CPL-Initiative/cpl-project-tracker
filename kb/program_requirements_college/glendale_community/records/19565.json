@@ -127,7 +127,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop a clear action plan to launch a successful real estate career after graduation",
+    "Meet the requirements necessary to take and pass the California Department of Real Estate Brokers licensing exam"
+   ],
    "careers": []
   },
   "blocks": [
@@ -276,5 +279,45 @@
    "The text names no careers for this program."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=79",
+   "heading": "Learning Outcomes",
+   "printed_title": "Real Estate Broker (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "19565",
+   "printed_sets": [
+    "Real Estate Broker Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "8fdf5d7d-3791-11ee-aace-97f21cd66904"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop a clear action plan to launch a successful real estate career after graduation",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Meet the requirements necessary to take and pass the California Department of Real Estate Brokers licensing exam",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

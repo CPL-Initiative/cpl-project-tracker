@@ -136,7 +136,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Formulate explicit connections between California K-8 Content Standards and subject matter knowledge in Elementary Education coursework.",
+    "Demonstrate integrative thinking through the development of projects that connect and integrate discipline knowledge across subject matter areas, including effective oral, written, and interpersonal communication skills in a variety of communication contexts.",
+    "Develop sensitivity to the diverse cultural, linguistic, and learning abilities of elementary-age students.",
+    "Formulate an understanding of a variety of teaching strategies to teach all learners effectively."
+   ],
    "careers": []
   },
   "blocks": [
@@ -437,5 +442,59 @@
    "Catalog prints ARTH-C1100/ARTH-C1200; closed list stores ARTHC1100/ARTHC1200 (treated as the same courses). Catalog prints 'Introduction to Theatre' for THTR-01."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=54",
+   "heading": "Learning Outcomes",
+   "printed_title": "Elementary Teacher Education (AA-T)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "33174",
+   "printed_sets": [
+    "Elementary Teacher Education (AAT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "9e9b8711-f30a-11ef-8a72-87ff6cfdc3bd"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Formulate explicit connections between California K-8 Content Standards and subject matter knowledge in Elementary Education coursework.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate integrative thinking through the development of projects that connect and integrate discipline knowledge across subject matter areas, including effective oral, written, and interpersonal communication skills in a variety of communication contexts.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop sensitivity to the diverse cultural, linguistic, and learning abilities of elementary-age students.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Formulate an understanding of a variety of teaching strategies to teach all learners effectively.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

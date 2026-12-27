@@ -124,7 +124,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the basic theory of the subject matter or HVAC/R system for the course of instruction based on industry standards.",
+    "Analyze a scenario based upon an HVAC/R equipment system failure/problem/complaint.",
+    "Employ a systematic approach to troubleshooting a HVAC/R system malfunction and prepare an effective repair solution.",
+    "Analyze component failures to determine the root cause of the component failure.",
+    "Verify if the path of repair was correct by testing and/or completing a work order/report.",
+    "Demonstrate the correct usage of tools/supplies required to diagnose/repair a malfunction."
+   ],
    "careers": []
   },
   "blocks": [
@@ -185,5 +192,73 @@
    "Catalog titles INDT51 as 'HVAC-Ventilation and Air Conditioning Systems', slightly differing from the closed list title."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=51",
+   "heading": "Learning Outcomes",
+   "printed_title": "HVAC Technician (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "16244",
+   "printed_sets": [
+    "HVAC Technician (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "e3e00d50-789e-11ec-862d-eb295a0f4c91"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the basic theory of the subject matter or HVAC/R system for the course of instruction based on industry standards.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze a scenario based upon an HVAC/R equipment system failure/problem/complaint.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Employ a systematic approach to troubleshooting a HVAC/R system malfunction and prepare an effective repair solution.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze component failures to determine the root cause of the component failure.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Verify if the path of repair was correct by testing and/or completing a work order/report.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate the correct usage of tools/supplies required to diagnose/repair a malfunction.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to compose and edit business documents utilizing proper grammar and punctuation.",
+    "Compare and contrast employment-related discrimination laws."
+   ],
    "careers": [
     "human resources",
     "human resource professional"
@@ -219,5 +222,43 @@
    "The page includes internal eLumen proposal content (Program Goals, Checklist, Workflow Agreement, 'Proposed Sequence for CSU Transfer'), which was not treated as requirements beyond confirming the 12-unit total."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_printed_by_course",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_by_course",
+  "why": "the outcomes stand under BUS111, MGT121",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/human-resources-professional-i-cert-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Human Resources Professional I Cert",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "human-resources-professional-i-cert-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to compose and edit business documents utilizing proper grammar and punctuation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Compare and contrast employment-related discrimination laws.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

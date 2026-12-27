@@ -39,6 +39,9 @@ import _laccd_elumen_read as L  # noqa: E402
 
 PRINTED = os.path.join(HERE, "program_outcomes_printed")
 PROGRAMS = "/curriculum/api/programs"
+# The course reader's guest tenants, and the colleges read here for their programs only. A name added here starts no
+# course read. Contra Costa's catalog is on ccc.elumenapp.com.
+TENANTS = {**L.GUEST_TENANTS, "ccc": "contra_costa"}
 KEPT = ("key", "title", "control_number", "award", "award_type", "department", "start_term", "end_term", "status",
         "units_min", "units_max", "published", "address", "page")
 HEADING = "Learning Outcomes"
@@ -183,14 +186,14 @@ def document(rows: list[dict], meta: dict, slug: str, college: str, when: str) -
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--tenant", required=True, choices=sorted(L.GUEST_TENANTS))
+    ap.add_argument("--tenant", required=True, choices=sorted(TENANTS))
     ap.add_argument("--out", help="the file to write (default kb/program_outcomes_printed/<slug>_public_view.json)")
     ap.add_argument("--limit", type=int, help="read this many programs only; the file says it is not complete")
     ap.add_argument("--title", metavar="REGEX", help="read only the programs listed under a name this finds")
     ap.add_argument("--delay", type=int, default=L.GUEST_DELAY_MS, help="milliseconds between calls, never under 1000")
     a = ap.parse_args(argv)
-    slug = L.GUEST_TENANTS[a.tenant]
-    college = L.guest_colleges([a.tenant])[a.tenant]["college"]
+    slug = TENANTS[a.tenant]
+    college = L.record_college(slug)
     out = a.out or os.path.join(PRINTED, slug + "_public_view.json")
     when = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     os.makedirs(os.path.dirname(out), exist_ok=True)

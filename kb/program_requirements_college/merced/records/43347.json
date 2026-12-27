@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Appraise core concepts, skills, and/or theories in various communication contexts (public, interpersonal, small group, or intercultural).",
+    "Construct written, oral, and visual communication appropriate for the purpose, audience, and context.",
+    "Evaluate success of written, oral, and/or visual communication through critical thinking."
+   ],
    "careers": []
   },
   "blocks": [
@@ -229,5 +233,53 @@
    "The requisites page names no general education pattern, degree total, outcomes, or careers; the Program Overview tab text was not provided."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_view_gives_another_control_number",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_other_number",
+  "why": "the view gives it the number 30638, the college's earlier degree in Communication Studies",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=25",
+   "heading": "Learning Outcomes",
+   "printed_title": "Communication Studies 2.0 (AA-T)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "30638",
+   "printed_sets": [
+    "Communication Studies (AAT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "da33d1fe-6149-11ee-b8db-01cb8ee704ad"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Appraise core concepts, skills, and/or theories in various communication contexts (public, interpersonal, small group, or intercultural).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Construct written, oral, and visual communication appropriate for the purpose, audience, and context.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate success of written, oral, and/or visual communication through critical thinking.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

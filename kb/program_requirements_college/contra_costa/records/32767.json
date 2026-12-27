@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Make lab notebook entries correctly according to a Standard Operating Procedure (SOP).",
+    "Demonstrate ability to maintain a safe and productive work environment.",
+    "Perform mathematical manipulations such as: Determine the equation (in y=mx+b form) of a linear function from its graphs or construct, use, and interpret mathematical models, specifically linear functions of x, y, log x, log y, to represent and understand relationships in quantitative data.",
+    "Manage and communicate information by writing body paragraphs that are well organized and cohesive, and communicate effectively in writing.",
+    "Be able to communicate the alignment between their interests and abilities and employment in the biotechnology workforce."
+   ],
    "careers": []
   },
   "blocks": [
@@ -253,5 +259,63 @@
    "No specific career titles are named; the description refers only generally to entry-level employment and work in research laboratories and industrial situations, so careers is left empty."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-assistant-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Biotechnology Assistant",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "biotechnology-assistant-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Make lab notebook entries correctly according to a Standard Operating Procedure (SOP).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate ability to maintain a safe and productive work environment.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform mathematical manipulations such as: Determine the equation (in y=mx+b form) of a linear function from its graphs or construct, use, and interpret mathematical models, specifically linear functions of x, y, log x, log y, to represent and understand relationships in quantitative data.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Manage and communicate information by writing body paragraphs that are well organized and cohesive, and communicate effectively in writing.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Be able to communicate the alignment between their interests and abilities and employment in the biotechnology workforce.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

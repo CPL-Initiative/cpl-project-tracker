@@ -125,7 +125,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to communicate effectively in accomplishing job related tasks.",
+    "Analyze electrical circuits for required electrical operation and required electrical codes",
+    "Demonstrate field related entry level theoretical and practical skills.",
+    "Develop safe electrical working practices in accordance with electrical codes and OSHA requirements",
+    "Employ the principles of job related safety requirements."
+   ],
    "careers": []
   },
   "blocks": [
@@ -228,5 +234,67 @@
    "Only the Requisites tab was provided; the Program Overview tab (which may contain outcomes and careers) was not in the text, so outcomes and careers are empty."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_printed_twice_and_differ",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_two_lists",
+  "why": "one set holds a lettered list and a plain one that say much the same in other words; both are kept",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "heading": "Learning Outcomes",
+   "printed_title": "Instrumentation and Process Control Technology (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "20808",
+   "printed_sets": [
+    "Instrumentation and Process Control Technology (CT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "713cee2c-9d01-11ed-b1cd-198c92f00636"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to communicate effectively in accomplishing job related tasks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze electrical circuits for required electrical operation and required electrical codes",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate field related entry level theoretical and practical skills.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop safe electrical working practices in accordance with electrical codes and OSHA requirements",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Employ the principles of job related safety requirements.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -133,7 +133,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop and demonstrate an understanding of the principles, institutions and problems of politics in the United States and globally.",
+    "Demonstrate an understanding of the basic systems, theories, ideologies, and models of political analysis, and be able to evaluate their strengths and weaknesses.",
+    "Explore specialized fields of study, including international relations, comparative politics, research methods, and political philosophy and theory.",
+    "Understand and analyze the roles of individuals, groups and institutions in political processes.",
+    "Demonstrate an understanding of historical foundations, political institutions, and processes involved in the distribution and use of power in politics."
+   ],
    "careers": []
   },
   "blocks": [
@@ -284,5 +290,66 @@
   ]
  },
  "extracted_run": "46256358412",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=77",
+   "heading": "Learning Outcomes",
+   "printed_title": "Political Science (AAT)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "40266",
+   "printed_sets": [
+    "Political Science"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "6a6525a0-b19d-11ef-b5ef-e518498b2bba"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop and demonstrate an understanding of the principles, institutions and problems of politics in the United States and globally.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of the basic systems, theories, ideologies, and models of political analysis, and be able to evaluate their strengths and weaknesses.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explore specialized fields of study, including international relations, comparative politics, research methods, and political philosophy and theory.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Understand and analyze the roles of individuals, groups and institutions in political processes.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate an understanding of historical foundations, political institutions, and processes involved in the distribution and use of power in politics.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

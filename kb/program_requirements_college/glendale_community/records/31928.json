@@ -146,7 +146,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Discover career and educational opportunities in kinesiology and formulate a plan to peruse these options.",
+    "Demonstrate oral and written communication skills that meet the professional and scientific standards in kinesiology.",
+    "Perform motor skills that use concepts, theories, and methods in kinesiology to bridge the gap between theory and practice.",
+    "Apply and assess universal risk management tools used to promote safe practices in physical activity."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -681,5 +686,59 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=49",
+   "heading": "Learning Outcomes",
+   "printed_title": "Kinesiology (AA-T)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "31928",
+   "printed_sets": [
+    "Kinesiology AA-T Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "4a40cecf-8a85-11f0-a994-15a541ea69b1"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Discover career and educational opportunities in kinesiology and formulate a plan to peruse these options.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate oral and written communication skills that meet the professional and scientific standards in kinesiology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform motor skills that use concepts, theories, and methods in kinesiology to bridge the gap between theory and practice.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply and assess universal risk management tools used to promote safe practices in physical activity.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

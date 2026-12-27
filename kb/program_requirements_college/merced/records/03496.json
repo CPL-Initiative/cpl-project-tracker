@@ -133,7 +133,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of theatre as a collaborative art form by performing or participating in productions from diverse theatrical genres at a level equal to junior-level peers at four-year institutions and pre-professional conservatory or certificate programs.",
+    "Demonstrate high artistic standards, professional responsibility, and safety with regard to performance and theatre in production.",
+    "Develop the skills to understand, critically assess, and interpret dramatic literature and performance practices from around the world.",
+    "Differentiate diverse artistic styles, different genres, varied cultural performance histories and their origins.",
+    "Develop an understanding of all theatre occupations and a working knowledge of how to produce a theatrical production."
+   ],
    "careers": []
   },
   "blocks": [
@@ -284,5 +290,66 @@
    "No degree total or general education pattern is printed on this page."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=32",
+   "heading": "Learning Outcomes",
+   "printed_title": "Theatre Arts (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "3496",
+   "printed_sets": [
+    "Theatre Arts (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "bd54b7ba-f303-11ec-b5d5-a5e0764736e3"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of theatre as a collaborative art form by performing or participating in productions from diverse theatrical genres at a level equal to junior-level peers at four-year institutions and pre-professional conservatory or certificate programs.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate high artistic standards, professional responsibility, and safety with regard to performance and theatre in production.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop the skills to understand, critically assess, and interpret dramatic literature and performance practices from around the world.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Differentiate diverse artistic styles, different genres, varied cultural performance histories and their origins.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop an understanding of all theatre occupations and a working knowledge of how to produce a theatrical production.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

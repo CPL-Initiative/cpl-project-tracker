@@ -130,7 +130,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to communicate effectively in accomplishing job related tasks.",
+    "Exhibit the ability to communicate effectively in accomplishing job related tasks.",
+    "Analyze electrical circuits for required electrical operation and required electrical codes",
+    "Demonstrate field related entry level theoretical and practical skills.",
+    "Develop safe electrical working practices in accordance with electrical codes and OSHA requirements",
+    "Employ the principles of job related safety requirements."
+   ],
    "careers": []
   },
   "blocks": [
@@ -238,5 +245,74 @@
    "Course codes recorded as printed (some without hyphen, e.g. ELCT31; some with, e.g. ELCT-47)."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_printed_twice_and_differ",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_two_lists",
+  "why": "one set holds a lettered list and a plain one that say much the same in other words; both are kept",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "heading": "Learning Outcomes",
+   "printed_title": "Instrumentation and Process Control Technology (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "7720",
+   "printed_sets": [
+    "Instrumentation and Process Control Technology (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "6bd65557-9d01-11ed-b1cd-f7b04364f8d8"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to communicate effectively in accomplishing job related tasks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Exhibit the ability to communicate effectively in accomplishing job related tasks.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze electrical circuits for required electrical operation and required electrical codes",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate field related entry level theoretical and practical skills.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop safe electrical working practices in accordance with electrical codes and OSHA requirements",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Employ the principles of job related safety requirements.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

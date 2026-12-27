@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Define sociology, social structure, social stratification, race, ethnicity, gender, globalization, socialization, ethnocentrism, relativism, racism, sexism, and ageism.",
+    "Discuss and identify the social maintenance functions and dysfunctions of social inequality, global stratification, boundary maintenance systems, and the social construction of identify and group solidarity.",
+    "Compare and contrast the major theoretical perspectives of sociology, and identify the unique features of sociological analysis.",
+    "Interpret sociological research of both qualitative and quantitative empirical studies and demonstrate familiarity with the variety of sociological research methods and designs."
+   ],
    "careers": []
   },
   "blocks": [
@@ -285,5 +290,56 @@
    "Page includes curriculum-workflow/checklist content (CTE, Checklist, Workflow Agreement) that appears to be internal authoring material."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/sociology-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Sociology AA-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "sociology-aa-t-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Define sociology, social structure, social stratification, race, ethnicity, gender, globalization, socialization, ethnocentrism, relativism, racism, sexism, and ageism.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Discuss and identify the social maintenance functions and dysfunctions of social inequality, global stratification, boundary maintenance systems, and the social construction of identify and group solidarity.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Compare and contrast the major theoretical perspectives of sociology, and identify the unique features of sociological analysis.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Interpret sociological research of both qualitative and quantitative empirical studies and demonstrate familiarity with the variety of sociological research methods and designs.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

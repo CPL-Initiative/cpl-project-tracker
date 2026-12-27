@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Examine the key functions of business including finance, management, human resources, and marketing from respective courses.",
+    "Integrate knowledge from various business disciplines to develop strategic solutions for complex business problems and scenarios.",
+    "Develop interpersonal, teamwork, and leadership skills necessary for effective collaboration in diverse business settings."
+   ],
    "careers": []
   },
   "blocks": [
@@ -233,5 +237,52 @@
    "No careers are named in the text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=16",
+   "heading": "Learning Outcomes",
+   "printed_title": "General Business (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "19555",
+   "printed_sets": [
+    "General Business Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "8b900fe9-1eea-11f0-9b59-1bb11584b384"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Examine the key functions of business including finance, management, human resources, and marketing from respective courses.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Integrate knowledge from various business disciplines to develop strategic solutions for complex business problems and scenarios.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop interpersonal, teamwork, and leadership skills necessary for effective collaboration in diverse business settings.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

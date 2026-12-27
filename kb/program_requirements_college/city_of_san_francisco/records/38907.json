@@ -143,7 +143,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate in spoken Spanish using a range of vocabulary, language functions, and sentence structures at an intermediate level.",
+    "Demonstrate analytical reading and comprehension skills at the intermediate level.",
+    "Communicate in writing using a range of intermediate Spanish vocabulary, grammar, and sentence structures.",
+    "Analyze elements of history and culture of various countries in the Spanish-speaking world."
+   ],
    "careers": []
   },
   "blocks": [
@@ -334,5 +339,57 @@
    "No learning outcomes or careers for this Spanish certificate appear in the supplied text."
   ]
  },
- "extracted_run": "39047128472"
+ "extracted_run": "39047128472",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=185",
+   "heading": "Learning Outcomes",
+   "printed_title": "Spanish",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.185 Spanish – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate in spoken Spanish using a range of vocabulary, language functions, and sentence structures at an intermediate level.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate analytical reading and comprehension skills at the intermediate level.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate in writing using a range of intermediate Spanish vocabulary, grammar, and sentence structures.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze elements of history and culture of various countries in the Spanish-speaking world.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

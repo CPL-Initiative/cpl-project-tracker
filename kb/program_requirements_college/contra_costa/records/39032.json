@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate college-level essay writing skills.",
+    "Demonstrate college-level critical reading skills.",
+    "Demonstrate college-level oral communication skills.",
+    "Demonstrate critical thinking skills and readiness for more advanced college-level courses."
+   ],
    "careers": []
   },
   "blocks": [
@@ -177,5 +182,56 @@
    "No program learning outcomes or careers are printed in the text; the text is cut off mid-sentence in the development criteria section."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/high-intermediate-esl-fall-2020",
+   "heading": "Program Outcomes",
+   "printed_title": "High-Intermediate ESL",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "high-intermediate-esl-fall-2020"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate college-level essay writing skills.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate college-level critical reading skills.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate college-level oral communication skills.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate critical thinking skills and readiness for more advanced college-level courses.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

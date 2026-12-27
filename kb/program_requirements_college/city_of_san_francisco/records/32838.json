@@ -129,7 +129,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Employ an iterative process to develop design solutions.",
+    "Apply the elements and principles of visual design.",
+    "Select and use type effectively in design work.",
+    "Select and use appropriate digital tools for visual design projects.",
+    "Evaluate design work in verbal and written critiques."
+   ],
    "careers": []
   },
   "blocks": [
@@ -245,5 +251,63 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=130",
+   "heading": "Learning Outcomes",
+   "printed_title": "Visual Design Foundation",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.130 Visual Design Foundation – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Employ an iterative process to develop design solutions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply the elements and principles of visual design.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Select and use type effectively in design work.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Select and use appropriate digital tools for visual design projects.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate design work in verbal and written critiques.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

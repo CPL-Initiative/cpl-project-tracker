@@ -128,7 +128,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Implement the ability to communicate effectively in accomplishing job related tasks.",
+    "Implement field related entry level theoretical and practical skills.",
+    "Execute the principles of job-related safety requirements.",
+    "Diagnose Industrial Automated Systems"
+   ],
    "careers": []
   },
   "blocks": [
@@ -244,5 +249,60 @@
    "The required courses sum to 34 units, which matches the printed total of 34.0."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Industrial Electrical Technician (AA)",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "heading": "Learning Outcomes",
+   "printed_title": "Industrial Electrical Technician (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "7724",
+   "printed_sets": [
+    "Industrial Electrical Technician (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "189024f9-e5ac-11ef-a758-3fcba6ad64cd"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Implement the ability to communicate effectively in accomplishing job related tasks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Implement field related entry level theoretical and practical skills.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Execute the principles of job-related safety requirements.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Diagnose Industrial Automated Systems",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

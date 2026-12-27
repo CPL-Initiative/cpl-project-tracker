@@ -130,7 +130,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate basic understanding in genetic, reproduction, nutrition and housing of livestock.",
+    "Demonstrate the ability to learn animal science reproduction practices.",
+    "Appraise diverse ethical practices within livestock industry."
+   ],
    "careers": []
   },
   "blocks": [
@@ -339,5 +343,53 @@
    "No general education pattern, degree total, outcomes or careers are printed on this requisites page."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_view_gives_another_control_number",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_other_number",
+  "why": "the view gives it the number 40215, the college's Agriculture Plant Science",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=14",
+   "heading": "Learning Outcomes",
+   "printed_title": "Agriculture Animal Science (AS-T)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "40215",
+   "printed_sets": [
+    "Agriculture Animal Science AS-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "d9f4ebc9-7959-11ec-862d-391a0cddcfed"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate basic understanding in genetic, reproduction, nutrition and housing of livestock.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to learn animal science reproduction practices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Appraise diverse ethical practices within livestock industry.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create a cohesive photographic project that is conceptually and technically well developed.",
+    "Create, use, develop, and integrate digital photography techniques and workflows into their photographic practice."
+   ],
    "careers": []
   },
   "blocks": [
@@ -167,5 +170,45 @@
    "The 9-unit total sits below the 12-unit floor in the award type stated in the program metadata (8S/12Q to fewer than 16S/24Q). A reviewer should check this."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=74",
+   "heading": "Learning Outcomes",
+   "printed_title": "Digital Photography Technician (Cert)",
+   "printed_award": "Certificate requiring 8 to fewer than 16 semester units (approved by Chancellor’s Office)",
+   "printed_control_number": "41826",
+   "printed_sets": [
+    "Digital Photography Technician Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "f37efe37-4bc2-11f0-8601-efb091199504"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create a cohesive photographic project that is conceptually and technically well developed.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create, use, develop, and integrate digital photography techniques and workflows into their photographic practice.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

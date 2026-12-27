@@ -145,7 +145,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand and describe the basic fundamental principles of body structure and function in health and disease and communicate this knowledge in both written and oral form.",
+    "Understand and implement the scientific method.",
+    "Research, comprehend and analyze etiologic factors; and then communicate the evaluation supported by a documented review of relevant literature.",
+    "Use critical thinking skills based on a chemical, structural, and functional foundation to gather and critically analyze, describe, and disseminate quantitative and qualitative information."
+   ],
    "careers": []
   },
   "blocks": [
@@ -244,5 +249,59 @@
   ]
  },
  "extracted_run": "46256358412",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=98",
+   "heading": "Learning Outcomes",
+   "printed_title": "Health Sciences (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "7729",
+   "printed_sets": [
+    "Health Sciences (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "d8ded1b9-943c-11e8-8647-1f8a0a406830"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand and describe the basic fundamental principles of body structure and function in health and disease and communicate this knowledge in both written and oral form.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Understand and implement the scientific method.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Research, comprehend and analyze etiologic factors; and then communicate the evaluation supported by a documented review of relevant literature.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use critical thinking skills based on a chemical, structural, and functional foundation to gather and critically analyze, describe, and disseminate quantitative and qualitative information.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

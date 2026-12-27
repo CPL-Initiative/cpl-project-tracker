@@ -137,7 +137,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate ability to read and understand the contents of a corporation’s annual report.",
+    "Create, edit, and print worksheets using formulas and statistical, date and time, financial and logical functions to solve business information.",
+    "Compose entry-level correspondence and respond to correspondence initiated be others."
+   ],
    "careers": []
   },
   "blocks": [
@@ -199,5 +203,52 @@
   ]
  },
  "extracted_run": "46591171456",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=3",
+   "heading": "Learning Outcomes",
+   "printed_title": "Accounting (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "19557",
+   "printed_sets": [
+    "Accounting Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "d32f70d6-2867-11f1-a98b-55cf98e34c43"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate ability to read and understand the contents of a corporation’s annual report.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create, edit, and print worksheets using formulas and statistical, date and time, financial and logical functions to solve business information.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Compose entry-level correspondence and respond to correspondence initiated be others.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

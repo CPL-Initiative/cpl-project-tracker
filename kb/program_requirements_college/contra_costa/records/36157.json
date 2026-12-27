@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate competency in the paramedic medical cognitive domain sufficient to successfully complete the National Registry written exam.",
+    "Demonstrate competency in the paramedic psychomotor skills domain to satisfy the requirements of the national registry exam.",
+    "Demonstrate professional behavior consistent for employment as a licensed paramedic."
+   ],
    "careers": [
     "paramedic"
    ]
@@ -193,5 +197,51 @@
    "The career 'paramedic' is taken from the program description ('gain licensure as a paramedic')."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/emed-paramedic-studies-spring-2021",
+   "heading": "Program Outcomes",
+   "printed_title": "EMED: Paramedic Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/contra_costa.json",
+   "key": "emed-paramedic-studies-spring-2021"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate competency in the paramedic medical cognitive domain sufficient to successfully complete the National Registry written exam.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate competency in the paramedic psychomotor skills domain to satisfy the requirements of the national registry exam.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate professional behavior consistent for employment as a licensed paramedic.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

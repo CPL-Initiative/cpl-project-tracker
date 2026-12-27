@@ -125,7 +125,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use a variety of office procedures to perform such tasks as sorting mail and answering telephones, filing and processing documents, edit and revise memos, e-mails, letters and reports",
+    "Identify the personal traits that lead to effective human relation skills in business and develop skills to work more effectively with customers and other employees, including communicating with clients verbally face-to-face and over the telephone",
+    "Perform basic operations in Word, Excel, Access, and PowerPoint; compose entry-level correspondence using appropriate business language and cohesive, grammatically correct sentences",
+    "Become familiar with Global information systems and be able to sign on to an account and use common utilities including e-mail and Web browsers to search a variety of databases for information",
+    "Utilize the Windows operating system and to understand basic computer terminologies",
+    "Type by touch at a minimum of thirty (30) words a minute and to create, edit, and format advanced features for any business document including forms, medical and legal forms, resumes, job applications, bibliographies, footnotes/endnotes, newsletters"
+   ],
    "careers": []
   },
   "blocks": [
@@ -220,5 +227,73 @@
    "CABOT 208 (Windows Basics, 1 unit) is required by the catalog but is not on the closed list. It is recorded as a catalog addition."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=18",
+   "heading": "Learning Outcomes",
+   "printed_title": "General Office (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "19567",
+   "printed_sets": [
+    "General Office Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "1d120a0f-353e-11ee-bfd3-813f4cbdbcd8"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use a variety of office procedures to perform such tasks as sorting mail and answering telephones, filing and processing documents, edit and revise memos, e-mails, letters and reports",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify the personal traits that lead to effective human relation skills in business and develop skills to work more effectively with customers and other employees, including communicating with clients verbally face-to-face and over the telephone",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform basic operations in Word, Excel, Access, and PowerPoint; compose entry-level correspondence using appropriate business language and cohesive, grammatically correct sentences",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Become familiar with Global information systems and be able to sign on to an account and use common utilities including e-mail and Web browsers to search a variety of databases for information",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Utilize the Windows operating system and to understand basic computer terminologies",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Type by touch at a minimum of thirty (30) words a minute and to create, edit, and format advanced features for any business document including forms, medical and legal forms, resumes, job applications, bibliographies, footnotes/endnotes, newsletters",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

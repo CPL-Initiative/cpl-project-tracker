@@ -132,7 +132,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents.",
+    "Type at 35 words per minute with no more than four errors.",
+    "Access information using the internet; prepare an oral presentation using appropriate media and technology.",
+    "Interpret proofreading marks and identify appropriate business vocabulary."
+   ],
    "careers": [
     "office support personnel",
     "entry-level office and administrative support"
@@ -224,5 +229,59 @@
    "The text prints no program learning outcomes; the text is cut off at the end (Development Criteria section)."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_contra_costa_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=80",
+   "heading": "Learning Outcomes",
+   "printed_title": "Business Office Technology: Administrative Assistant",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "07603",
+   "printed_sets": [
+    "BOT: Administrative Assistant"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "d3b8ac37-1c87-11eb-8243-ad88a5c4cdad"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Type at 35 words per minute with no more than four errors.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Access information using the internet; prepare an oral presentation using appropriate media and technology.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Interpret proofreading marks and identify appropriate business vocabulary.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

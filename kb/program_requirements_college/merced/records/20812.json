@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Collect automotive service and diagnostic information with the use of computerized tools and resources extending to advanced level systems.",
+    "Develop safe work habits with the use of automotive service tools and equipment extending to the advanced level.",
+    "Inspect automotive components and systems for proper operation extending to the advanced level."
+   ],
    "careers": []
   },
   "blocks": [
@@ -230,5 +234,52 @@
    "The text shown is the Requisites tab only; no program learning outcomes or careers are printed in it (the Program Overview tab was not included)."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=20",
+   "heading": "Learning Outcomes",
+   "printed_title": "Automotive Master Technician (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "20812",
+   "printed_sets": [
+    "Master Auto Technician (CT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "7e7f399a-e5ab-11ef-a758-f39a46183252"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Collect automotive service and diagnostic information with the use of computerized tools and resources extending to advanced level systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop safe work habits with the use of automotive service tools and equipment extending to the advanced level.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Inspect automotive components and systems for proper operation extending to the advanced level.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

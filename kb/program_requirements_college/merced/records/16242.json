@@ -124,7 +124,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop the lifelong learning skills necessary to think and to act competently in a complex, diverse, and constantly changing technologies.",
+    "Apply industry standard equipment to test basic electronic circuits",
+    "Differentiate between \"Active\" and \"Passive\" electronics components and analyze a basic electronic circuit with DC and/or AC voltage source.",
+    "Differentiate between components in an basic electronic circuit",
+    "Demonstrate autonomous thinking, problem-solving strategies to facilitate working effectively both, in teams and individually, to accomplish an assigned project.",
+    "Demonstrate autonomous thinking, problem-solving strategies to accomplish an assigned project.",
+    "Develop practical skills in working with electronics test equipment to be able to trouble shoot electronic circuits."
+   ],
    "careers": []
   },
   "blocks": [
@@ -206,5 +214,81 @@
    "Codes were recorded as printed, with inconsistent hyphenation (e.g. CPSC-01 = CPSC 1). They were matched to the closed list."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcome_set_named_for_another_program",
+  "confidence": 75,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_set_named_for_another",
+  "why": "a set it holds is named Electronics Technician (AA)",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=35",
+   "heading": "Learning Outcomes",
+   "printed_title": "Electronics Technician (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "16242",
+   "printed_sets": [
+    "Electronics Technician (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "e1a4f8b2-9cfc-11ed-b1cd-579aeb1d2cf1"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop the lifelong learning skills necessary to think and to act competently in a complex, diverse, and constantly changing technologies.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply industry standard equipment to test basic electronic circuits",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Differentiate between \"Active\" and \"Passive\" electronics components and analyze a basic electronic circuit with DC and/or AC voltage source.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Differentiate between components in an basic electronic circuit",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate autonomous thinking, problem-solving strategies to facilitate working effectively both, in teams and individually, to accomplish an assigned project.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate autonomous thinking, problem-solving strategies to accomplish an assigned project.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Develop practical skills in working with electronics test equipment to be able to trouble shoot electronic circuits.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

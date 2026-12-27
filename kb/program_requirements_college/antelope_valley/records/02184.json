@@ -124,7 +124,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will differentiate the multiple influences on the historical and philosophical development of regular and special education at the state and federal levels.",
+    "Students will describe, identify, and evaluate education theory, practice, and licensure necessary for employment in education.",
+    "Students will analyze and assess education programs, curricula, laws governance and funding associated with careers in education and in meeting the learning needs for all students (regular and special education) in a public school setting.",
+    "Students will compare and contrast the defining characteristics, educational and social implications as well as the effects of exceptionalities (within special education) on children and their families by conducting research in a minimum of five (5) areas.",
+    "Students will discuss and analyze the educator's role in meeting the educational, ethical and legal responsibilities needs of learning disabled students in a public or private education setting.",
+    "Students will discuss and analyze the educator's role in meeting the social and emotional needs of learning disabled students in public or private educational settings."
+   ],
    "careers": [
     "para-professional teacher’s aide",
     "teacher assistants",
@@ -361,5 +368,70 @@
   ]
  },
  "extracted_run": "45612549421",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/instructional-aide-aa-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Instructional Aide AA",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "instructional-aide-aa-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will differentiate the multiple influences on the historical and philosophical development of regular and special education at the state and federal levels.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will describe, identify, and evaluate education theory, practice, and licensure necessary for employment in education.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will analyze and assess education programs, curricula, laws governance and funding associated with careers in education and in meeting the learning needs for all students (regular and special education) in a public school setting.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will compare and contrast the defining characteristics, educational and social implications as well as the effects of exceptionalities (within special education) on children and their families by conducting research in a minimum of five (5) areas.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will discuss and analyze the educator's role in meeting the educational, ethical and legal responsibilities needs of learning disabled students in a public or private education setting.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will discuss and analyze the educator's role in meeting the social and emotional needs of learning disabled students in public or private educational settings.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

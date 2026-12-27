@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use advanced-level reading and writing to communicate for practical everyday, academic, and workplace needs.",
+    "Communicate in advanced-level conversations to meet needs in community, school and workplace settings.",
+    "Use advanced-level vocabulary and grammar to clearly and accurately communicate in community, school, and workplace settings."
+   ],
    "careers": []
   },
   "blocks": [
@@ -195,5 +199,52 @@
    "No careers named in the extracted text."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=66",
+   "heading": "Learning Outcomes",
+   "printed_title": "Advanced ESL (Cert)",
+   "printed_award": "Non-Credit award requiring from 192 to fewer than 288 hours",
+   "printed_control_number": "36102",
+   "printed_sets": [
+    "Advanced English as a Second Language Certificate of Completion"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "061c6f79-cacc-11ee-a39c-9b4acdcfad3e"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use advanced-level reading and writing to communicate for practical everyday, academic, and workplace needs.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate in advanced-level conversations to meet needs in community, school and workplace settings.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use advanced-level vocabulary and grammar to clearly and accurately communicate in community, school, and workplace settings.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

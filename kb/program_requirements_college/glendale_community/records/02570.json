@@ -141,7 +141,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to utilize their counseling and cognitive abilities necessary to integrate the counselor skills and ethical standards learned in the preceding Alcohol/Drug Studies Counseling program courses",
+    "Demonstrate the cognitive and counseling abilities necessary to integrate the counselor competencies and standards learned in a two year Alcohol/Drug Studies Counseling program, including evidence-based theory and competencies inherent in entry level alcohol/drug counselor positions",
+    "Demonstrate appropriate evaluation and assessment, application of case management skills",
+    "Apply group and individual counseling methodologies",
+    "Create and adhere to treatment planning standards of care"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -332,5 +338,66 @@
    "words": "AD ST 50\n\n\t\n\nAlcohol and Drug Studies Internship\n\n\t\n\n2 x 1"
   }
  ],
- "read_run": 44763682085
+ "read_run": 44763682085,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=4",
+   "heading": "Learning Outcomes",
+   "printed_title": "Addiction Studies Counseling (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "02570",
+   "printed_sets": [
+    "Addiction Studies Counseling A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "8e70f7cb-2fdd-11ee-9353-89057e4b3596"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to utilize their counseling and cognitive abilities necessary to integrate the counselor skills and ethical standards learned in the preceding Alcohol/Drug Studies Counseling program courses",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the cognitive and counseling abilities necessary to integrate the counselor competencies and standards learned in a two year Alcohol/Drug Studies Counseling program, including evidence-based theory and competencies inherent in entry level alcohol/drug counselor positions",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate appropriate evaluation and assessment, application of case management skills",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply group and individual counseling methodologies",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Create and adhere to treatment planning standards of care",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

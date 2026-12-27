@@ -148,7 +148,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of the physical, mechanical, and electrical principles required in engineering analyses.",
+    "Analyze data to make engineering problem decisions.",
+    "Identify candidate materials based on composition and structure.",
+    "Demonstrate proficiency in analytical problem solving skills.",
+    "Use appropriate technology in a variety of engineering problems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -321,5 +327,66 @@
   ]
  },
  "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "read_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=37",
+   "heading": "Learning Outcomes",
+   "printed_title": "Engineering Technology (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "7718",
+   "printed_sets": [
+    "Engineering Technology (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "d36268fc-9426-11e8-8647-dbed1a7a0104"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of the physical, mechanical, and electrical principles required in engineering analyses.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze data to make engineering problem decisions.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify candidate materials based on composition and structure.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate proficiency in analytical problem solving skills.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Use appropriate technology in a variety of engineering problems.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

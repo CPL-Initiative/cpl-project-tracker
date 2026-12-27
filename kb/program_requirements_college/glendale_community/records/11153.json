@@ -125,7 +125,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use a variety of office procedures to perform such tasks as sorting mail, answering telephones, and filing and processing documents using the latest computer technologies",
+    "Identify the personal traits that lead to effective human relation skills in business and develop skills to work more effectively with customers and other employees in a business environment",
+    "Type by touch at a minimum of twenty-five (25) words a minute to produce cohesive, grammatically correct sentences, to create, edit, and format basic business letters, business reports, academic reports, memorandum, envelopes and labels",
+    "Identify the standard elements on the Windows 7 desktop and demonstrate basic mouse operations",
+    "Understand basic computer terminologies",
+    "Become familiar with Global information systems to be able to sign on to an account and use common utilities, including e-mail and Web browsers, and searching a variety of databases for information"
+   ],
    "careers": []
   },
   "blocks": [
@@ -200,5 +207,73 @@
    "Block stated total taken from 'TOTAL UNITS REQUIRED 18'."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=18",
+   "heading": "Learning Outcomes",
+   "printed_title": "Receptionist/Office Clerk (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "11153",
+   "printed_sets": [
+    "Receptionist/Office Clerk Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "c4d20d41-3550-11ee-bfd3-f922906286cd"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use a variety of office procedures to perform such tasks as sorting mail, answering telephones, and filing and processing documents using the latest computer technologies",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify the personal traits that lead to effective human relation skills in business and develop skills to work more effectively with customers and other employees in a business environment",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Type by touch at a minimum of twenty-five (25) words a minute to produce cohesive, grammatically correct sentences, to create, edit, and format basic business letters, business reports, academic reports, memorandum, envelopes and labels",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify the standard elements on the Windows 7 desktop and demonstrate basic mouse operations",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Understand basic computer terminologies",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Become familiar with Global information systems to be able to sign on to an account and use common utilities, including e-mail and Web browsers, and searching a variety of databases for information",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

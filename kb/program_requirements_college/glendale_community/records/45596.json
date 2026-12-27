@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create design solutions relevant to the needs of clients, environmental sustainability, safety, cultural and societal needs.",
+    "Present final design project through verbal and visual media to a range of audiences and clients.",
+    "Prepare working drawings and specifications for non-load bearing interior construction with adherence to applicable industry standards."
+   ],
    "careers": []
   },
   "blocks": [
@@ -188,5 +192,52 @@
    "The block's stated total of 18 is taken from the 'TOTAL UNITS REQUIRED 18' line. That line matches the 18-unit minimum and maximum printed for the major."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=7",
+   "heading": "Learning Outcomes",
+   "printed_title": "Interior Architecture & Design",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "45596",
+   "printed_sets": [
+    "Interior Architecture and Design"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "58c849bd-bb3f-11f0-b868-b3011ebabc9a"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create design solutions relevant to the needs of clients, environmental sustainability, safety, cultural and societal needs.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Present final design project through verbal and visual media to a range of audiences and clients.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Prepare working drawings and specifications for non-load bearing interior construction with adherence to applicable industry standards.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

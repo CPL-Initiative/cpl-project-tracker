@@ -132,7 +132,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Distinguish and display professional behavior as a teacher of young children.",
+    "Create appropriate classroom Early Childhood Education.",
+    "Distinguish appropriate health, safety and nutrition practices in the field of child development.",
+    "Relate effectively with families and communities in the role of an Early Childhood Educator.",
+    "Examine the basics of administration and be able to apply management skills needed for a teacher in child development."
+   ],
    "careers": []
   },
   "blocks": [],
@@ -177,5 +183,66 @@
   ]
  },
  "extracted_run": "46256358412",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Child Development (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "3515",
+   "printed_sets": [
+    "Child Development (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "76c4aec0-9417-11e8-8647-adeb8a786b0a"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Distinguish and display professional behavior as a teacher of young children.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create appropriate classroom Early Childhood Education.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Distinguish appropriate health, safety and nutrition practices in the field of child development.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Relate effectively with families and communities in the role of an Early Childhood Educator.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Examine the basics of administration and be able to apply management skills needed for a teacher in child development.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

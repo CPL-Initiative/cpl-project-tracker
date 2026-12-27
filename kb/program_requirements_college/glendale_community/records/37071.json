@@ -147,7 +147,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the proper server operation procedures, maintenance procedures and managing risks associated with real world networks",
+    "Demonstrate installing, configuring, and maintaining computer and mobile devices, including diagnosing, resolving, and documenting common hardware and software",
+    "Demonstrate an understanding of ethical concern associated with information technology including access, reliability, legal, ethical, and accuracy",
+    "Identify types of computer crime",
+    "Select, access, and use appropriate sources"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -273,5 +279,66 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Information Technology (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "37071",
+   "printed_sets": [
+    "Information Technology A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "2d376cdb-3540-11ee-bfd3-11d8661fd8c9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the proper server operation procedures, maintenance procedures and managing risks associated with real world networks",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate installing, configuring, and maintaining computer and mobile devices, including diagnosing, resolving, and documenting common hardware and software",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of ethical concern associated with information technology including access, reliability, legal, ethical, and accuracy",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify types of computer crime",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Select, access, and use appropriate sources",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

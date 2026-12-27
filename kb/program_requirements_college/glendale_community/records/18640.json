@@ -192,7 +192,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe the principles, perspectives, and methods of inquiry used by the social and behavioral sciences.",
+    "Analyze how people act and have acted in response to their societies.",
+    "Apply social science research methodology and effectively communicate research results and conclusions."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -1069,5 +1073,52 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43497305929"
+ "read_run": "43497305929",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=85",
+   "heading": "Learning Outcomes",
+   "printed_title": "Liberal Arts: Social and Behavioral Sciences Emphasis (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "18640",
+   "printed_sets": [
+    "Liberal Arts: Social and Behavioral Sciences Emphasis A.A. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "4a013182-699d-11f1-81af-0da3fe13f9c9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe the principles, perspectives, and methods of inquiry used by the social and behavioral sciences.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze how people act and have acted in response to their societies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply social science research methodology and effectively communicate research results and conclusions.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

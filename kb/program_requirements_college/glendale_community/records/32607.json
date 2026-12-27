@@ -157,7 +157,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop a broad and critical understanding of the complex interconnections between the human and environmental forces in their world.",
+    "Analyze and describe how culture acts as our primary adaptive response."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -460,5 +463,45 @@
    "words": "Minimum Required Units for Degree (with GE)\n60"
   }
  ],
- "read_run": "43415972509"
+ "read_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=6",
+   "heading": "Learning Outcomes",
+   "printed_title": "Anthropology (AA-T)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32607",
+   "printed_sets": [
+    "Anthropology AA-T Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "95876b13-4242-11f0-a6da-db997b560205"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop a broad and critical understanding of the complex interconnections between the human and environmental forces in their world.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze and describe how culture acts as our primary adaptive response.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

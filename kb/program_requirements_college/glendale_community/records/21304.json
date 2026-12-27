@@ -125,7 +125,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create 2-D and 3-D character designs, storyboards, or animations.",
+    "Create video game play levels or assets."
+   ],
    "careers": []
   },
   "blocks": [
@@ -286,5 +289,45 @@
    "No program learning outcomes or careers appear in the provided text (only the Completion Requirements tab was captured)."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=9",
+   "heading": "Learning Outcomes",
+   "printed_title": "Animation, Visual Effects, and Game Design (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "21304",
+   "printed_sets": [
+    "Digital Character Design Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "8ae55b3b-3027-11f0-b450-d54dbd27fb27"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create 2-D and 3-D character designs, storyboards, or animations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create video game play levels or assets.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

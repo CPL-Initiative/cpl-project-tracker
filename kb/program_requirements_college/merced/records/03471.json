@@ -158,7 +158,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Read, analyze, evaluate, and communicate, both orally and in written form, an appropriate financial interpretation of accounting documents, including proper maintenance of accounting records using the basics of bookkeeping.",
+    "Analyze an accounting problem and/or scenario and apply appropriate mathematical and accounting concepts to develop and verify a solution.",
+    "Analyze and apply critical/creative thinking to an accounting problem or scenario in order to formulate a set of alternatives, then recommend the best course of action."
+   ],
    "careers": []
   },
   "blocks": [
@@ -308,5 +312,52 @@
   ]
  },
  "extracted_run": "46256358412",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=10",
+   "heading": "Learning Outcomes",
+   "printed_title": "Accounting (AA)",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "3471",
+   "printed_sets": [
+    "Accounting (AA)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "97dbc9d8-911e-11e8-ac84-ef244ba9b602"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Read, analyze, evaluate, and communicate, both orally and in written form, an appropriate financial interpretation of accounting documents, including proper maintenance of accounting records using the basics of bookkeeping.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze an accounting problem and/or scenario and apply appropriate mathematical and accounting concepts to develop and verify a solution.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and apply critical/creative thinking to an accounting problem or scenario in order to formulate a set of alternatives, then recommend the best course of action.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

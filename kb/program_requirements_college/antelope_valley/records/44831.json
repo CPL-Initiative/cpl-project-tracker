@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "Demonstrate industry-appropriate competency in the use of technology.",
+    "Understand applicable industry legal terminology and processes.",
+    "Analyze, critically evaluate, and produce live musical performances."
+   ],
    "careers": [
     "sound technician",
     "music"
@@ -233,5 +238,56 @@
    "Required Core total (20) plus Applied Music Performance (1) matches the printed total of 21."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/music-technology-production-management-cert-fall-2025",
+   "heading": "Program Outcomes",
+   "printed_title": "Music Technology, Production, & Management Cert",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "music-technology-production-management-cert-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of keyboard theory through piano proficiency.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate industry-appropriate competency in the use of technology.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand applicable industry legal terminology and processes.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze, critically evaluate, and produce live musical performances.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

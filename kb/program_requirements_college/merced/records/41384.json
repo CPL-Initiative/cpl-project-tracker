@@ -125,7 +125,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Produce safe, satisfying and nutritionally adequate food for customers with attention to available resources.",
+    "Develop management skills in a professional kitchen setting including the ability to train employees and oversee meal production and service.",
+    "Evaluate and practice safety standards for the culinary industry.",
+    "Collaborate effectively using good communication skills in a commercial kitchen setting with diverse cultures, emphasizing teamwork in a professional environment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -261,5 +266,59 @@
    "Only the Requisites tab was provided; the Program Overview tab (which may contain outcomes or careers) is not in the text, so outcomes and careers are empty."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=69",
+   "heading": "Learning Outcomes",
+   "printed_title": "Culinary Management",
+   "printed_award": "Certificate requiring 18 or more semester units",
+   "printed_control_number": null,
+   "printed_sets": [
+    "Culinary Management"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "5bbfe4dd-c329-11eb-ad1d-a147e9c8f947"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Produce safe, satisfying and nutritionally adequate food for customers with attention to available resources.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop management skills in a professional kitchen setting including the ability to train employees and oversee meal production and service.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate and practice safety standards for the culinary industry.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Collaborate effectively using good communication skills in a commercial kitchen setting with diverse cultures, emphasizing teamwork in a professional environment.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

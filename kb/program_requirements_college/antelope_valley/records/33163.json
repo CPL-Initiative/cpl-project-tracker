@@ -126,7 +126,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will develop an understanding and analysis of theatre concepts, elements, application, and terminology.",
+    "Students will collaborate with others in the performance and/or production(s) of theatrical works.",
+    "Students will apply critical thinking skills by researching, analyzing, and interpreting theatrical texts and demonstrating fundamental knowledge in specific theatrical areas."
+   ],
    "careers": [
     "live theatrical presentations and performances",
     "recorded mediums",
@@ -594,5 +598,49 @@
    "The career entries come from the career opportunities paragraph, which names career fields and sectors rather than job titles."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/theatre-arts-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Theatre Arts AA-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "theatre-arts-aa-t-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will develop an understanding and analysis of theatre concepts, elements, application, and terminology.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will collaborate with others in the performance and/or production(s) of theatrical works.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will apply critical thinking skills by researching, analyzing, and interpreting theatrical texts and demonstrating fundamental knowledge in specific theatrical areas.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -127,7 +127,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and analyze theme based activities for children in grades K-8, recognize the curriculum implications for behavior management, including the indoor and outdoor environment, and apply guidance techniques for school-age children.",
+    "Distinguish characteristics of the school-age care profession and professional.",
+    "Self-assess strengths and weaknesses of a school-age care provider, and understand the role in partnerships with the community and families of school-age children.",
+    "Determine current issues facing school-age children and apply school-age theories to school-age development, including physical, cognitive, and psychosocial development, and observe children in three age groups, 5-7, 8-10, and 11-13 years old."
+   ],
    "careers": []
   },
   "blocks": [
@@ -236,5 +241,59 @@
    "The courses listed sum to 32 units, which matches the printed total of 32.0."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "School-Age Care Specialization (CT)",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "22928",
+   "printed_sets": [
+    "Child Development: School Age Care Special (CT)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "dbdcdecc-9b69-11ed-98b6-2b407acd44ff"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and analyze theme based activities for children in grades K-8, recognize the curriculum implications for behavior management, including the indoor and outdoor environment, and apply guidance techniques for school-age children.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Distinguish characteristics of the school-age care profession and professional.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Self-assess strengths and weaknesses of a school-age care provider, and understand the role in partnerships with the community and families of school-age children.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Determine current issues facing school-age children and apply school-age theories to school-age development, including physical, cognitive, and psychosocial development, and observe children in three age groups, 5-7, 8-10, and 11-13 years old.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

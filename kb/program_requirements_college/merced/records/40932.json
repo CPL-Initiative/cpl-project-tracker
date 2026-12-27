@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate entry level computer technology skills for employment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -168,5 +170,38 @@
    "Only the Requisites tab text was provided. No program outcomes or careers appear in it; the Program Overview tab may hold them."
   ]
  },
- "extracted_run": "39117489616"
+ "extracted_run": "39117489616",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 85,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_title_and_award",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=68",
+   "heading": "Learning Outcomes",
+   "printed_title": "Computer Technology Essentials Certificate of Completion",
+   "printed_award": "Non-Credit award requiring from 192 to fewer than 288 hours",
+   "printed_control_number": null,
+   "printed_sets": [
+    "PLOs"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "d06291ed-8382-11eb-80e8-9d5aac35c9d0"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate entry level computer technology skills for employment.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

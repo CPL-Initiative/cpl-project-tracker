@@ -139,7 +139,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of film aesthetics composition, film language, lighting and sound design to support the creative vision of the director.",
+    "Recognize, articulate, and judge the visual, verbal, and audio conventions through which images, words, and sounds make meaning in film and media texts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -326,5 +329,45 @@
    "The block units sum to 6 + 3 + 9 + 6 = 24, matching the printed total of 24."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=201",
+   "heading": "Learning Outcomes",
+   "printed_title": "Film Studies (Certificate)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "44571",
+   "printed_sets": [
+    "Film Studies (Certificate)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "0982b756-96d0-11ef-a91f-298ff6dae68b"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of film aesthetics composition, film language, lighting and sound design to support the creative vision of the director.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize, articulate, and judge the visual, verbal, and audio conventions through which images, words, and sounds make meaning in film and media texts.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -1,5 +1,5 @@
 {
- "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt.",
+ "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt. rechecks holds one row a record that is still empty after its college's batch, written by kb/_program_outcomes_add.py from the receipts: reason says whether the college prints no outcomes for it (college_prints_none) or only another program's (only_another_programs_set_is_printed), and look_again names the catalog year to read next.",
  "read_date": "2026-12-27",
  "colleges": 25,
  "records_with_no_outcomes": 2826,
@@ -665,7 +665,8 @@
     }
    ],
    "outcomes_read_to": [
-    "kb/program_outcomes_printed/antelope_valley.json"
+    "kb/program_outcomes_printed/antelope_valley.json",
+    "kb/program_outcomes_printed/antelope_valley_public_view.json"
    ]
   },
   {
@@ -706,7 +707,8 @@
     }
    ],
    "outcomes_read_to": [
-    "kb/program_outcomes_printed/contra_costa.json"
+    "kb/program_outcomes_printed/contra_costa.json",
+    "kb/program_outcomes_printed/contra_costa_public_view.json"
    ]
   },
   {
@@ -859,7 +861,7 @@
    "sample_line": "Evaluate evidence regarding the causes and consequences of human impacts on the environment and societal welfare.",
    "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=351",
    "outcomes_set_by": "program",
-   "note": "Each program prints its outcomes above its courses. For 39099 the reader missed the lines on the same page (350); for 17617 they stand on the page before the one the record names (311, not 312).",
+   "note": "Each program prints its outcomes above its courses. For 39099 the reader missed the lines on the same page (350); for 17617 they stand on the page before the one the record names (311, not 312). Two lists run on to the next page, and five programs stand in the 2025-26 catalog only; both were read next.",
    "pages_opened": [
     {
      "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf",
@@ -867,7 +869,24 @@
      "access": "ok",
      "read": "college-page-read run 52156407648",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52177131289",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52177131289",
+     "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/city_of_san_francisco.json"
    ]
   },
   {
@@ -953,6 +972,1179 @@
      "date": "2026-12-27"
     }
    ]
+  }
+ ],
+ "rechecks_by_reason": {
+  "college_prints_none": 103,
+  "only_another_programs_set_is_printed": 2,
+  "outcomes_page_not_read": 1
+ },
+ "rechecks": [
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "19274",
+   "title": "General Studies in Arts and Human Expression",
+   "award": "A.A. Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "19811",
+   "title": "General Automotive Service",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "30864",
+   "title": "Advanced Engine Performance-Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "30865",
+   "title": "Advanced Engine Performance",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "30960",
+   "title": "Advanced Engine Performance",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "31400",
+   "title": "Brake and Suspension Service",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "32256",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "32258",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "reason": "only_another_programs_set_is_printed",
+   "why": "the section prints outcomes for Physics 2.0 only, a program of its own (46471)",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "32618",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33242",
+   "title": "Honda/Acura Heating and Air Conditioning Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33243",
+   "title": "Honda/Acura Powertrain and Transmission Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33244",
+   "title": "Honda/Acura Brakes, Suspension, and Chassis Electrical Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33245",
+   "title": "Honda/Acura Engine Repair and Engine Electrical Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33394",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33628",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33700",
+   "title": "Parametric Modeling and CADD Technology for Mechanical Design",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33701",
+   "title": "B.I.M. (Building Information Modeling) and CADD",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33702",
+   "title": "Civil Drawing and Pressure Piping",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "33955",
+   "title": "Electric Vehicle and Fuel Cell Technology Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "35799",
+   "title": "Technical Drawing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36187",
+   "title": "Algebra I",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36358",
+   "title": "Heat and Frost Insulators",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36381",
+   "title": "Algebra II",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36382",
+   "title": "Geometry",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36383",
+   "title": "Integrated Math I",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36384",
+   "title": "Integrated Math II",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36385",
+   "title": "Integrated Math III",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36443",
+   "title": "Electric Vehicle and Fuel Cell Technology Technician",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36552",
+   "title": "Heat and Frost Insulators",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36673",
+   "title": "Career Exploration: Graphic Design",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36812",
+   "title": "Advanced English as a Second Language",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36815",
+   "title": "English as a Second Language for College Preparation",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36816",
+   "title": "Intermediate English as a Second Language",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36859",
+   "title": "Foundational English as a Second Language",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36860",
+   "title": "Real Estate Principles and Appraisal",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "36912",
+   "title": "Real Estate Practice and Finance",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "37019",
+   "title": "Pipe Welding and Fabrication",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "37066",
+   "title": "Elementary Teacher Education",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "37179",
+   "title": "Child Development: Language and Literacy Specialization",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "37180",
+   "title": "Child Development: Infant/Toddler Specialization",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "37181",
+   "title": "Child Development: Special Education Specialization",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "37351",
+   "title": "Tesla Student Automotive Technician (START) Program",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "39937",
+   "title": "Medical Office Assistant",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "39938",
+   "title": "Medical Billing Specialist",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "40133",
+   "title": "Architectural Theory and Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "40183",
+   "title": "Healthcare Career Preparation and CPR/Basic Life Support",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "40381",
+   "title": "Computer Fundamentals",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "40792",
+   "title": "Computer Skills for Business I",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "41109",
+   "title": "Computer Skills for Business II",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "41347",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "41592",
+   "title": "California Property Taxation and Appraisal",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "41974",
+   "title": "Social Services Assistant",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "41983",
+   "title": "Social Services Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42007",
+   "title": "Public Safety I",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42008",
+   "title": "Public Safety II",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42028",
+   "title": "Secondary Education English Language Arts I",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42029",
+   "title": "Secondary Education Science",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42030",
+   "title": "Secondary Education English Language Arts II",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42031",
+   "title": "Secondary Education Social Science I",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42362",
+   "title": "Social Services Career Preparation",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42613",
+   "title": "Engineering Design Technology: CAD Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42614",
+   "title": "Engineering Design Technology: Standards for Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "42615",
+   "title": "Engineering Design Technology: Design & Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "43278",
+   "title": "Pre-Algebra",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "43334",
+   "title": "Precalculus I",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "43335",
+   "title": "Family Child Care Home License Preparation",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "43391",
+   "title": "Precalculus II",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "43575",
+   "title": "Automotive EV Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "43603",
+   "title": "Communications for Career and College Preparation",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "43612",
+   "title": "Public Safety Dispatcher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "44030",
+   "title": "Secondary Education Visual Arts",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "44103",
+   "title": "Ceramic Handbuilding",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "44106",
+   "title": "Ceramic Wheel Throwing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "44107",
+   "title": "Advanced Ceramics with Ceramic History",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "44109",
+   "title": "Ceramics with 3D Printing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "44112",
+   "title": "Advanced Mastery in Ceramics Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "44400",
+   "title": "LVN to RN",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "44482",
+   "title": "Information Technology Foundations",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "44858",
+   "title": "ESL Conversations",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "45274",
+   "title": "Drawing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "45383",
+   "title": "Modern Policing",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "45745",
+   "title": "Global Studies",
+   "award": "A.A- T Degree",
+   "reason": "college_prints_none",
+   "why": "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "control_number": "45795",
+   "title": "Electronic Digital Instrument",
+   "award": "A.S. Degree",
+   "reason": "only_another_programs_set_is_printed",
+   "why": "the section prints outcomes for the bachelor's degree in Electronic Digital Instrument only, not the A.S. degree",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Santiago Canyon College",
+   "slug": "santiago_canyon",
+   "control_number": "11857",
+   "title": "Business Administration",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Santiago Canyon College",
+   "slug": "santiago_canyon",
+   "control_number": "46367",
+   "title": "Real Estate Career Preparation",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "control_number": "33756",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "07716",
+   "title": "Management Information Systems",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view gives the program no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "19373",
+   "title": "Nursing, Vocational",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view gives the program no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "37390",
+   "title": "Mathematics College Preparatory Basic Skills II",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view gives the program no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "40896",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "45001",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "45669",
+   "title": "Multi-Language Learner Specialization",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "45766",
+   "title": "Agricultural Leadership",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "45852",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A- T Degree",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "45853",
+   "title": "Dental Assisting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "46060",
+   "title": "Automotive Electric & Hybrid Systems Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "46489",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "control_number": "46490",
+   "title": "Physics 2.0",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "control_number": "32267",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "control_number": "46051",
+   "title": "EnTech Audio",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "control_number": "46052",
+   "title": "EnTech Lighting",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "control_number": "46053",
+   "title": "Film and Television Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "control_number": "46054",
+   "title": "EnTech General",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "City College of San Francisco",
+   "slug": "city_of_san_francisco",
+   "control_number": "19037",
+   "title": "Biological Sciences",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "the catalog section its record was read from is another program's (Liberal Arts and Sciences: Emphasis in Science and Mathematics, 17954), and the pages read print no outcomes under its own title",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "City College of San Francisco",
+   "slug": "city_of_san_francisco",
+   "control_number": "41353",
+   "title": "Entrepreneurship and Innovation in Journalism",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "outcomes_page_not_read",
+   "why": "its list stands on page 352 of the 2025-26 catalog, which was not read",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "City College of San Francisco",
+   "slug": "city_of_san_francisco",
+   "control_number": "46360",
+   "title": "Economics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "the catalog section its record was read from is another program's (the A.A.-T in Economics, 32869), and the pages read print no outcomes under its own title",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
   }
  ]
 }

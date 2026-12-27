@@ -23,11 +23,15 @@ THE SOURCES, by --slug:
                                            saved text of the catalog's PDF (page reads 44968521109 and 44968975726), whose
                                            lists of certificate programs say which department a program is in. The file
                                            holds departments where the others hold programs, and the catalog's lists.
+  city_of_san_francisco                    the catalog's PDF, by the pages a page read printed. --page names each read's saved
+                                           text, in order. A list that runs on to a page no read printed keeps its row, with
+                                           cut_after_page, and is never loaded.
   a college with a public eLumen view      kb/_elumen_guest_programs.py writes that file itself.
 
     python3 kb/_program_outcomes_printed.py --slug de_anza --pages DIR --read
     python3 kb/_program_outcomes_printed.py --slug rio_hondo --page FILE
     python3 kb/_program_outcomes_printed.py --slug san_diego_of_continuing_education --page FILE --catalog FILE FILE
+    python3 kb/_program_outcomes_printed.py --slug city_of_san_francisco --page FILE FILE --run RUN RUN
 Guard: tests/program_outcomes_add_test.py.
 """
 from __future__ import annotations
@@ -51,7 +55,8 @@ import _program_requirements_college as C  # noqa: E402
 PRINTED = os.path.join(HERE, "program_outcomes_printed")
 COLLEGES = {"de_anza": "De Anza College", "antelope_valley": "Antelope Valley College",
             "contra_costa": "Contra Costa College", "rio_hondo": "Rio Hondo College",
-            "san_diego_of_continuing_education": "San Diego College of Continuing Education"}
+            "san_diego_of_continuing_education": "San Diego College of Continuing Education",
+            "city_of_san_francisco": "City College of San Francisco"}
 EL_API = "https://api-prod.elumenapp.com"
 EL_DELAY = 2.5
 UA = "CPL-Initiative/1.0"
@@ -295,6 +300,116 @@ def sd_areas(text: str) -> list[dict]:
     return out
 
 
+# ── City College of San Francisco: the catalog's PDF ─────────────────────────
+SF_HEAD = re.compile(r"^(.+?)\s+[–-]\s+(A[AS](?:-T)? Degree|Certificate of (?:Achievement|Accomplishment|Completion|Competency)|"
+                     r"High School Diploma)$")
+SF_FURNITURE = re.compile(r"(?:\(blank\)|CCSF Catalog - 20\d\d/\d\d|Page \d+|)$")
+SF_ITEM = re.compile(r"^(?:\d{1,2}\.|•)\s+")
+SF_END = re.compile(r"Program Requirements and Completion Time$|The minimum time for completion|Courses Required for the ")
+# The 2025-26 edition names a program and its award under the list, where the 2026-27 edition heads the section with both.
+SF_BELOW = re.compile(r"Courses Required for the (Certificate of (?:Achievement|Accomplishment)) in (.+?) Course \.")
+# Headings the PDF's text breaks, or sets above the total of the table before them: (page, the list's place on it).
+SF_PIECES = {(258, 1): ("Healthcare In", "terpreting – Certificate of Achievement"),
+             (247, 1): ("Electrocardio", "graphy Technician – AS Degree"), (350, 2): ("Sustainability – Certificate of Achievement",)}
+
+
+def sf_pages(text: str) -> dict[str, dict[int, list[str]]]:
+    """A page read's saved text: each PDF's address, and the lines of the pages printed from it."""
+    out, url, page = {}, None, None
+    for line in text.split("\n"):
+        line = C.cq_line(line)
+        m = re.match(r"^\[pdf page (\d+)\]$", line)
+        if line.startswith("##### PAGE"):
+            url = page = None
+        elif url is None and line.startswith("url: "):
+            url = line[5:]
+        elif m:
+            page = int(m.group(1))
+            out.setdefault(url, {})[page] = []
+        elif page and not SF_FURNITURE.match(line):
+            out[url][page] += [m.group(1), "Learning Outcomes:"] if (m := re.match(r"^(.*\S) ?Learning Outcomes:$", line)) else [line]
+    return out
+
+
+def joined(parts: list[str], words: set[str]) -> str:
+    """The lines of one item as one text. A word the line's end breaks loses the hyphen when the catalog prints it whole
+    elsewhere (perfor-/mance), and keeps it when it does not (health-/related)."""
+    text = parts[0]
+    for part in parts[1:]:
+        a, b = re.search(r"(\w+)-$", text), re.match(r"\w+", part)
+        if a and b:
+            text = (text[:-1] if (a.group(1) + b.group()).lower() in words else text) + part
+        else:
+            text += " " + part
+    return C.cq_line(text)
+
+
+def sf_rows(texts: list[str]) -> tuple[list[dict], list[str]]:
+    """(one row a list whose program and award are printed beside it, the place of each list that has neither)."""
+    books: dict = {}
+    for t in texts:
+        for url, pages in sf_pages(t).items():
+            books.setdefault(url, {}).update(pages)
+    words = {w.lower() for pages in books.values() for ls in pages.values() for x in ls for w in re.findall(r"\w+(?!-$)\b", x)}
+    rows, unnamed = [], []
+    for url, pages in books.items():
+        lines = [(n, x) for n in sorted(pages) for x in pages[n]]
+        edition = re.search(r"catalog-([\d-]+)\.pdf", url).group(1)
+        place: dict = {}
+        for i, (page, line) in enumerate(lines):
+            if line.rstrip(":") != "Learning Outcomes":
+                continue
+            place[page] = place.get(page, 0) + 1
+            taken, items, k, cut = [line], [], i + 1, None
+            while True:
+                if k == len(lines) or lines[k][0] - lines[k - 1][0] > 1:
+                    cut = lines[k - 1][0]
+                    break
+                text = lines[k][1]
+                if SF_END.match(text):
+                    break
+                taken.append(text)
+                if SF_ITEM.match(text):
+                    items.append([SF_ITEM.sub("", text)])
+                elif items:
+                    items[-1].append(text)
+                k += 1
+            name = sf_name(lines, i, k, SF_PIECES.get((page, place[page])) if edition == "2026-27" else None)
+            if not name:
+                unnamed.append("%s catalog, page %d, list %d" % (edition, page, place[page]))
+                continue
+            rows.append(row(key="%s p.%d %s – %s" % (edition, page, *name), title=name[0], award=name[1],
+                            address="%s#page=%d" % (url, page), heading="Learning Outcomes", lines=taken,
+                            outcomes=[joined(x, words) for x in items], edition=edition, page=page,
+                            **({"cut_after_page": cut} if cut else {})))
+    return rows, unnamed
+
+
+def sf_name(lines: list[tuple[int, str]], i: int, k: int, pieces: tuple | None) -> tuple[str, str] | None:
+    """The title and award of the list on line i, which ends before line k: its section's heading, over Program Summary;
+    or the line under the list that names the program its courses are for."""
+    if pieces:
+        near = [x for _n, x in lines[max(0, i - 60):i]]
+        if any(p not in near for p in pieces):
+            raise SystemExit("a heading is not printed as SF_PIECES has it: %s" % (pieces,))
+        return SF_HEAD.match("".join(pieces)).groups()
+    j = i - 1
+    while j > 0 and lines[j][1] not in ("Program Summary", "Learning Outcomes:") and lines[j + 1][0] - lines[j][0] <= 1:
+        j -= 1
+    if lines[j][1] == "Program Summary" and lines[j + 1][0] - lines[j][0] <= 1:
+        for n in range(1, 5):
+            m = SF_HEAD.match(" ".join(x for _p, x in lines[max(0, j - n):j]))
+            if m:
+                return m.groups()
+    below = []
+    for _n, x in lines[k:k + 12]:
+        if x.rstrip(":") == "Learning Outcomes":
+            break
+        below.append(x)
+    m = SF_BELOW.search(" ".join(below))
+    return (m.group(2), m.group(1)) if m else None
+
+
 # ── the file ─────────────────────────────────────────────────────────────────
 def rows_of(doc: dict) -> list[dict]:
     """The file's printed rows: programs, or departments where the college sets one list for each."""
@@ -323,32 +438,42 @@ def main(argv=None) -> int:
     ap.add_argument("--slug", required=True, choices=sorted(COLLEGES))
     ap.add_argument("--pages", help="eLumen colleges: the folder of saved answers")
     ap.add_argument("--read", action="store_true", help="eLumen colleges: ask for the pages the folder lacks")
-    ap.add_argument("--page", help="rio_hondo: the section's saved answer; San Diego: the outcomes page's saved text")
+    ap.add_argument("--page", nargs="+", help="rio_hondo: the section's saved answer; San Diego: the outcomes page's saved text; "
+                                              "San Francisco: the saved text of each page read, in order")
     ap.add_argument("--catalog", nargs="+", help="San Diego: the catalog's saved text, one file a page read, in order")
     ap.add_argument("--catalog-read", nargs="+", metavar="DATE RUN",
                     help="San Diego: the day the catalog was read, then the number of each page read")
     ap.add_argument("--date", required=True, help="the day the pages were read, YYYY-MM-DD")
-    ap.add_argument("--run", help="the page read's run number, where a runner read the page")
+    ap.add_argument("--run", nargs="+", help="the page read's run number, where a runner read the page; one a file of --page")
     a = ap.parse_args(argv)
+    run = a.run[0] if a.run else None
     if a.slug == "rio_hondo":
-        with open(a.page, encoding="utf-8") as fh:
+        with open(a.page[0], encoding="utf-8") as fh:
             page = json.load(fh)
         rows, unread = rh_rows(page)
-        source = {"road": "catalog_section", "source": RH_ADDRESS, "read_date": a.date, "read_run": a.run,
+        source = {"road": "catalog_section", "source": RH_ADDRESS, "read_date": a.date, "read_run": run,
                   "page_sha256": sha("".join(b.get("text") or "" for b in page.get("body") or [])),
                   "lines_no_rule_reads": unread}
     elif a.slug == "san_diego_of_continuing_education":
-        with open(a.page, encoding="utf-8") as fh:
+        with open(a.page[0], encoding="utf-8") as fh:
             page = fh.read()
         rows = sd_departments(page)
         text = ""
         for f in a.catalog:
             with open(f, encoding="utf-8") as fh:
                 text += fh.read() + "\n"
-        source = {"road": "department_page", "source": SD_ADDRESS, "read_date": a.date, "read_run": a.run,
+        source = {"road": "department_page", "source": SD_ADDRESS, "read_date": a.date, "read_run": run,
                   "page_sha256": sha(page),
                   "catalog": {"address": SD_CATALOG, "read_date": a.catalog_read[0], "read_runs": a.catalog_read[1:],
                               "areas": sd_areas(text)}}
+    elif a.slug == "city_of_san_francisco":
+        texts = []
+        for f in a.page:
+            with open(f, encoding="utf-8") as fh:
+                texts.append(fh.read())
+        rows, unnamed = sf_rows(texts)
+        source = {"road": "catalog_pdf", "source": sorted({r["address"].split("#")[0] for r in rows}, reverse=True), "read_date": a.date,
+                  "read_runs": a.run, "text_sha256": [sha(t) for t in texts], "lists_no_heading_names": unnamed}
     else:
         if a.read:
             el_read(el_addresses(a.slug, empty=True), a.pages)
@@ -360,7 +485,7 @@ def main(argv=None) -> int:
     with open(path_of(a.slug), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
     print("%s: %s" % (a.slug, json.dumps(doc["counts"])))
-    for k in ("pages_not_read", "lines_no_rule_reads"):
+    for k in ("pages_not_read", "lines_no_rule_reads", "lists_no_heading_names"):
         if source.get(k):
             print("  %s: %d, first: %s" % (k, len(source[k]), source[k][0][:120]))
     print("wrote %s" % os.path.relpath(path_of(a.slug), os.path.dirname(HERE)))

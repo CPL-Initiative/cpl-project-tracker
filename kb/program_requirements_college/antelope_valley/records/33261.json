@@ -126,7 +126,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Employ with increasing mastery the use of grammatical structures, in oral and written form, with an increasing ability to communicate at an Intermediate Mid-level to Intermediate-High level.",
+    "Compare and contrast, in Spanish, important socio-political, historical and cultural differences between the country/countries where Spanish is spoken and the United States.",
+    "Evaluate authentic texts at an Intermediate-Mid to an Intermediate-High level; analyze excerpts of Hispanic literary work using terminology such as authors' use of character, setting, description, and imagery."
+   ],
    "careers": []
   },
   "blocks": [
@@ -316,5 +320,49 @@
    "Codes are recorded as printed without a space (e.g. SPAN101); all match closed-list courses."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_antelope_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/spanish-aa-t-fall-2026",
+   "heading": "Program Outcomes",
+   "printed_title": "Spanish AA-T",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/antelope_valley.json",
+   "key": "spanish-aa-t-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Employ with increasing mastery the use of grammatical structures, in oral and written form, with an increasing ability to communicate at an Intermediate Mid-level to Intermediate-High level.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Compare and contrast, in Spanish, important socio-political, historical and cultural differences between the country/countries where Spanish is spoken and the United States.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate authentic texts at an Intermediate-Mid to an Intermediate-High level; analyze excerpts of Hispanic literary work using terminology such as authors' use of character, setting, description, and imagery.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

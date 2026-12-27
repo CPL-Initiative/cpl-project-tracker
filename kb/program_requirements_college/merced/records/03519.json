@@ -146,7 +146,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe the principles of fire behavior, prevention, and emergency response.",
+    "Evaluate emergency response information in order to relate it to appropriate tasks.",
+    "Describe the proper medical, legal, and ethical treatment of patients and victims."
+   ],
    "careers": []
   },
   "blocks": [
@@ -228,5 +232,52 @@
   ]
  },
  "extracted_run": "46256358412",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merced_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://mccd.elumenapp.com/public/?orgEntityId=39",
+   "heading": "Learning Outcomes",
+   "printed_title": "Fire Technology (AS)",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "3519",
+   "printed_sets": [
+    "Fire Technology (AS)"
+   ],
+   "filed_in": "kb/program_outcomes_printed/merced_public_view.json",
+   "key": "9b8c7760-943d-11e8-8647-75f7e0c11662"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe the principles of fire behavior, prevention, and emergency response.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate emergency response information in order to relate it to appropriate tasks.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe the proper medical, legal, and ethical treatment of patients and victims.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

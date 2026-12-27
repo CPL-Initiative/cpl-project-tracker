@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use industry-standard tools and techniques to develop websites and Web content.",
+    "Use industry-standard practices to publish and maintain websites."
+   ],
    "careers": []
   },
   "blocks": [
@@ -242,5 +245,45 @@
    "Catalog titles differ from the closed list: CS/IS 265 printed as 'Web Development and Project I:Construction' and CS/IS 266 as 'Web Development and Project I: Maintenance' (state file: Project II: Construction / Project III: Maintenance). Codes match, so recorded as closed-list courses."
   ]
  },
- "extracted_run": "43415972509"
+ "extracted_run": "43415972509",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_glendale_community_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=24",
+   "heading": "Learning Outcomes",
+   "printed_title": "Web Development (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "21308",
+   "printed_sets": [
+    "Web Development Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "c97a81f0-aa06-11f0-bf2a-63f3c5c38c03"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use industry-standard tools and techniques to develop websites and Web content.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use industry-standard practices to publish and maintain websites.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

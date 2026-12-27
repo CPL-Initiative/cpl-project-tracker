@@ -15,16 +15,21 @@ prints and the page's address. An outcome that does not stand on those lines sto
 THE RULES, by name (RULES). Each says which printed set belongs to a record, the bare flag its row carries and a 0-100
 confidence. A sure match is by control number, or by exact title and award. An unsure one is loaded too, under a flag
 of its own and a lower confidence, with its reason on the record: REVIEWED names those pairs one by one, so none is a
-score's guess. A record no rule reaches is a skip, counted and named with its reason.
+score's guess (kb/_program_outcomes_pairs.py holds those of rounds 3 and 4). A record no rule reaches is a skip,
+counted and named with its reason.
 
 THE COHORT KEY. Every row carries checks.plo_handover = {batch, flag, confidence, application}, the key Taft's load made:
 checks->'plo_handover'->>'batch' finds one college's batch, and one statement takes it back. load_rows carries the same
 block from the record file, so a later college load posts it again.
 
+THE RECHECKS. A record left with none keeps its reason in its college's receipt and a row in rechecks, in
+kb/program_outcomes_leads.json, so the college's next catalog year brings it back into view.
+
 WHAT A ROUND WRITES (ROUNDS: a few colleges, one migration)
   records   kb/program_requirements_college/<slug>/records/<cn>.json   the outcomes, and a plo_handover block
   receipt   kb/receipts/program_requirement_records_<slug>_plo_s880.json, one a college
   SQL       kb/migrations/2026-12-27_s880_plo_round_<n>.sql and its _rollback.sql, neither applied by this file
+  leads     rechecks in kb/program_outcomes_leads.json, from the receipts of every round
 
     python3 kb/_program_outcomes_add.py --round 1            # write the records, the receipts and the SQL
     python3 kb/_program_outcomes_add.py --round 1 --check    # fail when one of them no longer matches
@@ -45,6 +50,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import _program_outcomes_pairs as PAIRS  # noqa: E402
 import _program_outcomes_printed as P  # noqa: E402
 
 COLLEGE_DIR = os.path.join(HERE, "program_requirements_college")
@@ -69,6 +75,13 @@ RULES = {
                                  "the public view gives the record's title and award another control number"),
     "public_view_name_of_the_set": ("outcome_typed_as_the_name_of_its_set", 70, "public_view",
                                     "the public view holds an empty set whose name is the outcome itself"),
+    "public_view_title_spelled": ("outcomes_title_printed_differently", 80, "public_view",
+                                  "the public view gives the program with no control number and spells its title differently; "
+                                  "the award is the same"),
+    "public_view_by_course": ("outcomes_printed_by_course", 75, "public_view",
+                              "the public view gives the program's outcomes under the courses that teach them"),
+    "public_view_two_lists": ("outcomes_printed_twice_and_differ", 75, "public_view",
+                              "the public view gives the program two lists in one set, and they differ in words"),
     "section_title_and_award": ("outcomes_from_the_catalog_section", 90, "catalog_section",
                                 "the catalog's outcomes section prints the set under the record's own title and award"),
     "section_title_spelled": ("outcomes_title_printed_differently", 80, "catalog_section",
@@ -79,6 +92,14 @@ RULES = {
                               "the section prints the program twice with different sets"),
     "section_other_award": ("outcomes_printed_under_another_award", 60, "catalog_section",
                             "the section prints the title under another award only"),
+    "own_page_set_named_for_another": ("outcome_set_named_for_another_program", 75, "own_page",
+                                       "the record's own catalog page prints a set whose own name is another award's or "
+                                       "another program's"),
+    "own_page_by_course": ("outcomes_printed_by_course", 75, "own_page",
+                           "the record's own catalog page prints the program's outcomes under the courses that teach them"),
+    "own_page_set_of_the_program": ("outcomes_shared_by_the_programs_options", 75, "own_page",
+                                    "the record's own catalog page prints one set for a program, and the record is one of "
+                                    "the program's options"),
     "own_page_other_number": ("page_prints_another_control_number", 85, "own_page",
                               "the page prints the record's own title and award, with a control number the state gives to "
                               "another program"),
@@ -93,6 +114,7 @@ RULES = {
 FLAG = re.compile(r"^[a-z0-9_]+$")
 
 HOLDS = "the record already holds outcomes; it keeps them and takes nothing"
+NOT_LIVE = "the live table holds no row for this record, so there is nothing to add to"
 
 
 def _json(path: str):
@@ -114,8 +136,10 @@ def batch_of(slug: str) -> str:
 
 
 def records(slug: str) -> dict[str, dict]:
-    """The college's committed records by control number, each as it stood before this batch."""
-    out = {}
+    """The college's committed records by control number, each as it stood before this batch, and a stub for each live row
+    with no committed record (PAIRS.LIVE_ONLY): its outcomes go into the SQL and the receipt, and no record file."""
+    out = {cn: {"college": COLLEGES[slug]["college"], "control_number": cn, "title": title, "award": award, "live_only": True,
+                "record": {"program": {"outcomes": []}}} for cn, (title, award) in PAIRS.LIVE_ONLY.get(slug, {}).items()}
     for f in sorted(glob.glob(os.path.join(COLLEGE_DIR, slug, "records", "*.json"))):
         rec = _json(f)
         h = rec.get("plo_handover")
@@ -130,25 +154,48 @@ def held(rec: dict) -> list[str]:
     return list(((rec.get("record") or {}).get("program") or {}).get("outcomes") or [])
 
 
-NUMBER = re.compile(r"^\(?\d{1,2}[.)]\s+")
+# What a list sets before an item: a number, a letter or a bullet.
+MARK = re.compile(r"^(?:\(?(?:\d{1,2}|[A-Za-z])[.):]|[•·▪●])\s+")
+
+
+BREAK = "\u00ad"        # stands for a hyphen at a line's end, which the word keeps (health-related) or loses (performance)
+
+
+def run_at(want: str, lines: list[str], i: int) -> list[int]:
+    """The 1-based numbers of the lines an outcome takes when it starts on line i (0-based), or none. A line that ends
+    in a hyphen joins the next one, with the hyphen or without it."""
+    got = ""
+    for j in range(i, min(i + 12, len(lines))):
+        got = squash(got if got.endswith(BREAK) else got + " ") + ("" if got.endswith(BREAK) or not got else " ") + squash(lines[j])
+        for t in (got, MARK.sub("", got, count=1)):
+            if t == want or (BREAK in t and re.fullmatch(re.escape(t).replace(re.escape(BREAK), "-?"), want)):
+                return list(range(i + 1, j + 2))
+        got = re.sub(r"(?<=\w)-$", BREAK, got)
+    return []
 
 
 def proof(text: str, lines: list[str]) -> list[int]:
     """The 1-based numbers of the printed lines an outcome stands on: one line, or the run of lines a break inside the
     item made. Empty when the page does not print it."""
     want = squash(text)
-    flat = [squash(NUMBER.sub("", squash(l))) for l in lines]
-    for i, l in enumerate(flat):
-        if l == want:
-            return [i + 1]
-    for i in range(len(flat)):
-        got = squash(lines[i])
-        for j in range(i, min(i + 12, len(flat))):
-            if j > i:
-                got = squash(got + " " + lines[j])
-            if squash(NUMBER.sub("", got)) == want:
-                return list(range(i + 1, j + 2))
-    return []
+    runs = [r for r in (run_at(want, lines, i) for i in range(len(lines))) if r]
+    return min(runs, key=len) if runs else []
+
+
+def page_sets(r: dict) -> list[dict]:
+    """A printed row's outcome sets. A line no outcome starts on names the set below it; the first line is the heading."""
+    texts, sets, i = [squash(o) for o in r["outcomes"]], [], 1
+    while i < len(r["lines"]):
+        hit = next(((o, run) for o, run in ((o, run_at(o, r["lines"], i)) for o in texts) if run), None)
+        if hit:
+            if not sets:
+                sets.append({"name": None, "outcomes": []})
+            sets[-1]["outcomes"].append(hit[0])
+            i = hit[1][-1]
+        else:
+            sets.append({"name": squash(r["lines"][i]), "outcomes": []})
+            i += 1
+    return sets
 
 
 # ── which printed set belongs to which record ────────────────────────────────
@@ -242,18 +289,21 @@ def match_rio_hondo(recs: dict[str, dict]) -> tuple[dict, dict]:
 # A set carries a name of its own (Accounting, AS), typed by the college. Santiago Canyon's A.S. in Accounting holds the
 # set named "Accounting, COA" and its certificate the one named "Accounting, AS". The college attached each to that
 # program, so the row takes it, and says so when no set of its own name holds the outcome.
-SET_AWARDS = (("NONCREDIT", r"\(?\b(?:[Nn]on-?credit|CC|COM|COMP|Competency|Completion|DIPL)\b\)?"),
+# Merced ends a name with its own award codes: CN, CT, CL and the other C codes for a certificate, NC for noncredit.
+SET_AWARDS = (("NONCREDIT", r"\(?\b(?:[Nn]on-?credit|CC|COM|COMP|Competency|Completion|DIPL)\b\)?|\(NC\)"),
               ("AS-T", r"\bA\.?S\.?\s?-?\s?T\b"), ("AA-T", r"\bA\.?A\.?\s?-?\s?T\b"),
               ("AS", r"\bA\.S\.?(?!\w)|\bAS\b"), ("AA", r"\bA\.A\.?(?!\w)|\bAA\b"),
-              ("CERTIFICATE", r"\b(?:COA|CA|CERT|CP|Cert|Certificate|CERTIFICATE)\b|\bC\.A\."))
+              ("CERTIFICATE", r"\b(?:COA|CA|CERT|CP|Cert|Certificate|CERTIFICATE)\b|\bC\.A\.|\(?\bC[BEFLMNOT]\)?\s*$"))
 SET_WORDS = re.compile(r"\b(degree|of achievement|major|pslos?|plos?)\b", re.I)
-SET_GENERIC = re.compile(r"(program |student |learning )*outcomes?$")
+SET_GENERIC = re.compile(r"$|(program |student |learning )*outcomes?$|upon completion\b")
+SET_COURSE = re.compile(r"[A-Z]{2,6} ?\d{2,4}[A-Z]?$")
+SET_CERTIFICATE_OF = re.compile(r"\bcertificate of (?:achievement|competency|completion|proficiency)\b", re.I)
 # Names no rule pairs, read one by one (2026-12-27): each is the program's own set under another wording.
 SETS_OF_THE_PROGRAM = {
     ("37806", "Home Health Aide, CC"), ("41770", "Pre-Nursing Health Science A.S."), ("43876", "Aerial Drone Photography"),
     ("45619", "California General Education Transfer Curriculum (Cal-GETC), CA"),
     ("46027", "ASE Advanced Mathematical Concepts, COM"),
-}
+} | PAIRS.SETS_OF_THE_PROGRAM
 
 
 def set_kinds(name: str | None) -> set[str]:
@@ -265,7 +315,7 @@ def set_kinds(name: str | None) -> set[str]:
 
 
 def set_title(name: str | None) -> str:
-    t = (name or "").replace("_", " ")
+    t = SET_CERTIFICATE_OF.sub(" ", (name or "").replace("_", " "))
     for _k, rx in SET_AWARDS:
         t = re.sub(rx, " ", t)
     return re.sub(r"[^a-z0-9]+", " ", SET_WORDS.sub(" ", t).lower().replace("&", " and ")).strip()
@@ -275,16 +325,34 @@ def set_is_the_programs(cn: str, rec: dict, title: str, name: str | None) -> boo
     t, kinds, award = set_title(name), set_kinds(name), award_kind(rec.get("award"))
     if (cn, name) in SETS_OF_THE_PROGRAM:
         return True
+    if award == "NONCREDIT" and rec.get("college") in PAIRS.NONCREDIT_SAYS_CERTIFICATE:
+        kinds -= {"CERTIFICATE"}
     return bool((t in {set_title(title), set_title(rec.get("title"))} or SET_GENERIC.match(t))
                 and (not kinds or award in kinds or (not award and kinds == {"NONCREDIT"})))
 
 
+def unmarked(outcomes: list[str]) -> list[str]:
+    """A set's outcomes without what was typed before them: bullets, or numbers or letters that run in order from the
+    first (1. 2. 3., A. B. C., A: B: C:). A line of the set may have no mark; a mark out of order stays, as part of the words."""
+    marks = [re.match(r"\(?(\d{1,2}|[A-Za-z])[.):]\s+", t) for t in outcomes]
+    typed = [m.group(1).upper() for m in marks if m]
+    in_order = typed in ([str(i + 1) for i in range(len(typed))], [chr(65 + i) for i in range(len(typed))])
+    return [t[m.end():] if m and in_order and (len(typed) > 1 or len(outcomes) == 1) else re.sub(r"^[•·▪●]\s*", "", t)
+            for t, m in zip(outcomes, marks)]
+
+
+def program_sets(p: dict) -> list[dict]:
+    """The view's sets that are a program's own: not the college's general education set, nor another body's standards."""
+    return [{**s, "outcomes": unmarked(s["outcomes"])} for s in p["sets"] if not (s["general_education"] or s["outside_standard"])]
+
+
 def view_row(p: dict) -> dict:
-    """A program of the public view as one printed row: each set's name, then its outcomes."""
+    """A program of the public view as one printed row: each set's name, then its outcomes as the view types them."""
+    sets = program_sets(p)
     return {"key": p["key"], "title": p["title"], "award": p["award"], "control_number": p["control_number"],
             "address": p["page"], "heading": p["heading"] or "Learning Outcomes",
-            "lines": [x for s in p["sets"] for x in [s["name"] or ""] + s["outcomes"]], "outcomes": list(p["outcomes"]),
-            "sets": [s["name"] for s in p["sets"] if s["outcomes"]]}
+            "lines": [x for s in p["sets"] for x in [s["name"] or ""] + s["outcomes"]],
+            "outcomes": [o for s in sets for o in s["outcomes"]], "sets": [s["name"] for s in sets if s["outcomes"]]}
 
 
 # record: (rule, the view's title, why). Read one by one, 2026-12-27.
@@ -296,31 +364,87 @@ VIEW_REVIEWED = {
         "38281": ("public_view_other_number", "Food Handler, CC", "the view says 38181, which the state holds for another college's program"),
         "11859": ("public_view_name_of_the_set", "Business Management, AS", "the set holds no outcome of its own"),
     },
+    **PAIRS.VIEW,
 }
 VIEW_LACKS = "the college's public eLumen view lists no program under its control number, or under its title and award"
 VIEW_EMPTY = "the college's public eLumen view gives the program no outcomes"
 
 
-def view_by_number(name: str) -> dict[str, dict]:
-    rows = [r for r in printed(name)["programs"] if r["control_number"]]
-    out = {r["control_number"].lstrip("0"): r for r in rows}
-    if len(out) != len(rows):
-        raise SystemExit("%s: a control number stands twice in the view" % name)
-    return out
+TERM = {"W": 0, "S": 1, "U": 2, "F": 3}          # winter, spring, summer, fall: 2025F, Fall 2025
 
 
-def view_match(name: str, cn: str, rec: dict, p: dict) -> Match:
-    """The match of a record to the view's program of its own control number."""
-    own = {t for s in p["sets"] if set_is_the_programs(cn, rec, p["title"], s["name"]) for t in s["outcomes"]}
-    other = [s["name"] for s in p["sets"] if any(t not in own for t in s["outcomes"])]
+def term_key(p: dict) -> tuple:
+    """A program's start term as something to sort by, the newest last."""
+    t = p.get("start_term") or ""
+    year, season = re.search(r"\d{4}", t), re.sub(r"[\d\s]", "", t).upper()
+    return (int(year.group()) if year else 0, TERM.get("U" if season.startswith("SU") else season[:1], -1))
+
+
+def view_by_number(name: str) -> dict[str, list[dict]]:
+    """The view's programs by control number. A few numbers stand on two programs, and a few are not control numbers."""
+    out = collections.defaultdict(list)
+    for r in printed(name)["programs"]:
+        if re.fullmatch(r"\d{4,5}", r["control_number"] or ""):
+            out[r["control_number"].lstrip("0")].append(r)
+    return dict(out)
+
+
+def of_number(by_number: dict[str, list[dict]], cn: str, rec: dict) -> dict | None:
+    """The view's program for a record's number: of two, the one with the record's title, then the one that starts last."""
+    rows = by_number.get(cn.lstrip("0")) or []
+    same = [p for p in rows if set_title(p["title"]) == set_title(rec.get("title"))]
+    return max(same or rows, key=term_key) if rows else None
+
+
+def view_award(p: dict) -> str:
+    """The view's own words for a program's award, as one short kind."""
+    for t in (p.get("award_type"), p.get("award")):
+        kinds = set_kinds(t) if t else set()
+        if len(kinds) == 1:
+            kind = kinds.pop()
+            return kind + "-T" if kind in ("AA", "AS") and re.search(r"for transfer\b", t, re.I) else kind
+        if re.match(r"non-?credit", t or "", re.I):
+            return "NONCREDIT"
+    return ""
+
+
+def of_title_and_award(name: str) -> dict[tuple, dict]:
+    """The view's programs with no control number, by title and award, where only one answers to them."""
+    by = collections.defaultdict(list)
+    for p in printed(name)["programs"]:
+        if not re.fullmatch(r"\d{4,5}", p["control_number"] or ""):
+            by[(set_title(p["title"]), view_award(p))].append(p)
+    return {k: v[0] for k, v in by.items() if len(v) == 1 and k[1]}
+
+
+def same_text(t: str) -> str:
+    """An outcome without what two printings of it set differently: case, spaces and punctuation."""
+    return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
+
+def sets_of_others(cn: str, rec: dict, title: str, sets: list[dict]) -> list[str]:
+    """The names of the sets that bring an outcome no set of the program's own name holds."""
+    own = {same_text(t) for s in sets if set_is_the_programs(cn, rec, title, s["name"]) for t in s["outcomes"]}
+    return [s["name"] for s in sets if any(same_text(t) not in own for t in s["outcomes"])]
+
+
+def view_match(name: str, cn: str, rec: dict, p: dict, rule: str = "public_view_own_number") -> Match:
+    """The match of a record to its program in the view: by its own control number, unless the rule says otherwise."""
+    sets = program_sets(p)
+    by_course = [s["name"] for s in sets if s["outcomes"] and SET_COURSE.match(s["name"] or "")]
+    other = sets_of_others(cn, rec, p["title"], sets)
+    if by_course and set(other) <= set(by_course):
+        return ("public_view_by_course", name, view_row(p), "the outcomes stand under %s" % " and ".join(by_course))
     if other:
         return ("public_view_set_named_for_another", name, view_row(p), "a set it holds is named %s" % " and ".join(other))
-    return ("public_view_own_number", name, view_row(p), None)
+    if cn in PAIRS.TWO_LISTS:
+        return ("public_view_two_lists", name, view_row(p), PAIRS.TWO_LISTS[cn])
+    return (rule, name, view_row(p), None)
 
 
 def match_public_view(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
     name = slug + "_public_view"
-    by_number, by_title = view_by_number(name), {r["title"]: r for r in printed(name)["programs"]}
+    by_number, by_words, by_title = view_by_number(name), of_title_and_award(name), {r["title"]: r for r in printed(name)["programs"]}
     got, skips = {}, {}
     for cn, rec in recs.items():
         reviewed = VIEW_REVIEWED.get(slug, {}).get(cn)
@@ -331,13 +455,15 @@ def match_public_view(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
                 row["outcomes"] = [squash(x) for x in row["lines"] if x]
             got[cn] = (rule, name, row, why)
             continue
-        p = by_number.get(cn.lstrip("0"))
+        p, rule = of_number(by_number, cn, rec), "public_view_own_number"
+        if not p:
+            p, rule = by_words.get((set_title(rec.get("title")), award_kind(rec.get("award")))), "public_view_title_and_award"
         if not p:
             skips[cn] = VIEW_LACKS
-        elif not p["outcomes"]:
+        elif not view_row(p)["outcomes"]:
             skips[cn] = VIEW_EMPTY
         else:
-            got[cn] = view_match(name, cn, rec, p)
+            got[cn] = view_match(name, cn, rec, p, rule)
     return got, skips
 
 
@@ -355,33 +481,84 @@ PAGE_REVIEWED = {
         "30911": ("page_of_the_newer_version", "the page prints 46684, Mathematics 2.0, the transfer degree on the newer state "
                                                "model; the college's public view no longer lists 30911"),
     },
+    **PAIRS.PAGE,
 }
 PAGE_UNREAD, PAGE_EMPTY = "its catalog page was not read", "its catalog page prints no outcomes"
-PAGE_SHARED = ("it shares its catalog page with another award, the page prints the other's number, and nothing says which "
-               "outcomes are its own")
+PAGE_SHARED = "it shares its catalog page with another award, and nothing says which outcomes are its own"
 
 
 def match_own_page(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
+    """By the address the record was read from. A page that prints another number, or that two records share, settles
+    nothing alone: the college's public view does, by control number, or a pair read one by one. Where a page prints a set
+    named for another program and the view gives the record's own number a set of its own, the record takes the view's."""
     by_address = {r["address"]: r for r in printed(slug)["programs"]}
     view = slug + "_public_view"
     by_number = view_by_number(view) if os.path.isfile(os.path.join(PRINTED, view + ".json")) else {}
+    page_of = {cn: (rec.get("source_url") or "").split("#")[0] for cn, rec in recs.items()}
+    on_page = collections.Counter(page_of.values())
     got, skips = {}, {}
     for cn, rec in recs.items():
-        r = by_address.get((rec.get("source_url") or "").split("#")[0])
-        p = by_number.get(cn.lstrip("0"))
+        r = by_address.get(page_of[cn])
         if not r:
             skips[cn] = PAGE_UNREAD
-        elif not r["outcomes"]:
+            continue
+        shared = bool(r["control_number"]) or on_page[page_of[cn]] > 1
+        p = of_number(by_number, cn, rec) if shared else None
+        if not r["outcomes"]:
             skips[cn] = PAGE_EMPTY
         elif r["control_number"] == cn:
             got[cn] = ("own_page_own_number", slug, r, None)
-        elif p and p["outcomes"]:
+        elif p and view_row(p)["outcomes"]:
             got[cn] = view_match(view, cn, rec, p)
         elif cn in PAGE_REVIEWED.get(slug, {}):
             rule, why = PAGE_REVIEWED[slug][cn]
             got[cn] = (rule, slug, r, why)
-        else:
+        elif shared:
             skips[cn] = PAGE_SHARED
+        else:
+            sets = page_sets(r)
+            by_course = [s["name"] for s in sets if s["outcomes"] and SET_COURSE.match(s["name"] or "")]
+            other = [n or "no name" for n in sets_of_others(cn, rec, r["title"], sets)]
+            p = of_number(by_number, cn, rec) if other else None
+            seen = view_match(view, cn, rec, p) if p and view_row(p)["outcomes"] else None
+            if by_course:
+                got[cn] = ("own_page_by_course", slug, r, "the outcomes stand under %s" % ", ".join(by_course))
+            elif seen and seen[0] == "public_view_own_number":
+                got[cn] = seen
+            elif other:
+                got[cn] = ("own_page_set_named_for_another", slug, r, "a set it prints is named %s" % " and ".join(other))
+            else:
+                got[cn] = ("own_page", slug, r, None)
+    return got, skips
+
+
+# ── San Francisco: the catalog's PDF, by edition, page, title and award ──────
+SF = "city_of_san_francisco"
+SF_AWARDS = {"AS": "AS Degree", "AA": "AA Degree", "AS-T": "AS-T Degree", "AA-T": "AA-T Degree",
+             "CERTIFICATE": "Certificate of Achievement", "NONCREDIT": "Certificate of Competency"}
+SF_NEAR = 5              # a program's list stands on the record's page or up to this many pages before it
+SF_CUT = "its list runs on to a catalog page that was not read"
+SF_NONE = "the catalog pages read print no outcomes under its title and award"
+
+
+def match_catalog_pdf(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
+    """The record's address names an edition and a page; its list is the one of its own title and award just before that
+    page. A few records are options of a program the catalog heads with one list, read one by one."""
+    rows = collections.defaultdict(list)
+    for r in printed(slug)["programs"]:
+        rows[(r["edition"], set_title(r["title"]), r["award"])].append(r)
+    got, skips = {}, {}
+    for cn, rec in recs.items():
+        m = re.search(r"catalog-([\d-]+)\.pdf#page=(\d+)", rec.get("source_url") or "")
+        title, rule, why = PAIRS.CATALOG.get(slug, {}).get(cn) or (rec.get("title"), "own_page", None)
+        near = [r for r in rows.get((m.group(1), set_title(title), SF_AWARDS.get(award_kind(rec.get("award")))), [])
+                if 0 <= int(m.group(2)) - r["page"] <= SF_NEAR] if m else []
+        if len(near) != 1:
+            skips[cn] = PAIRS.CATALOG_LEFT.get(slug, {}).get(cn) or SF_NONE
+        elif near[0].get("cut_after_page"):
+            skips[cn] = SF_CUT
+        else:
+            got[cn] = (rule, slug, near[0], why)
     return got, skips
 
 
@@ -447,18 +624,31 @@ COLLEGES = {
     "rio_hondo": {"college": "Rio Hondo College", "match": match_rio_hondo},
     "santiago_canyon": {"college": "Santiago Canyon College", "match": lambda recs: match_public_view("santiago_canyon", recs)},
     SD: {"college": "San Diego College of Continuing Education", "match": lambda recs: match_department(SD, recs)},
+    "antelope_valley": {"college": "Antelope Valley College", "match": lambda recs: match_own_page("antelope_valley", recs)},
+    "contra_costa": {"college": "Contra Costa College", "match": lambda recs: match_own_page("contra_costa", recs)},
+    "merced": {"college": "Merced College", "match": lambda recs: match_public_view("merced", recs)},
+    "glendale_community": {"college": "Glendale Community College", "match": lambda recs: match_public_view("glendale_community", recs)},
+    SF: {"college": "City College of San Francisco", "match": lambda recs: match_catalog_pdf(SF, recs)},
 }
 # One migration a round, because kb/migrations/.apply names one file. Each college keeps its own batch key and its own
 # undo statement.
-ROUNDS = {1: ("de_anza", "rio_hondo", "santiago_canyon"), 2: (SD,)}
+ROUNDS = {1: ("de_anza", "rio_hondo", "santiago_canyon"), 2: (SD,), 
+          3: ("antelope_valley", "contra_costa", "merced", "glendale_community", SF)}
 # What a read-only SELECT said just before a round was handed over: the college's live rows with no outcome are the same
-# records as the committed ones (their control numbers, compared by md5), so every row of the batch is among them.
+# records as the committed ones (their control numbers, compared by md5), so every row of the batch is among them. Where
+# the two differ (PAIRS.LIVE_LACKS, PAIRS.LIVE_ONLY), the entry names the rows, and the md5 is of the committed records
+# with those rows taken out or put in.
 LIVE_CHECK = {
-    slug: {"read_at": "2026-12-27T%sZ" % at, "rows_with_no_outcome": n, "same_records_as_committed": True,
-           "trial": "the statement's own expression as a SELECT on four rows of the round: the list it leaves is the printed "
-                    "set, nothing else in the record or in checks changes, and the undo gives back the row as it was"}
-    for slug, n, at in (("de_anza", 225, "19:59"), ("rio_hondo", 295, "19:59"), ("santiago_canyon", 253, "19:59"),
-                        (SD, 100, "20:13"))}
+    slug: {"read_at": "2026-12-27T%sZ" % at, "rows_with_no_outcome": n,
+           "same_records_as_committed": not (slug in PAIRS.LIVE_LACKS or slug in PAIRS.LIVE_ONLY),
+           **({"committed_with_no_live_row": sorted(PAIRS.LIVE_LACKS[slug])} if slug in PAIRS.LIVE_LACKS else {}),
+           **({"live_with_no_committed_record": sorted(PAIRS.LIVE_ONLY[slug])} if slug in PAIRS.LIVE_ONLY else {}),
+           "trial": "the statement's own expression as a SELECT on %s rows of the round: the list it leaves is the printed "
+                    "set, nothing else in the record or in checks changes, and the undo gives back the row as it was" % rows}
+    for slug, n, at, rows in (("de_anza", 225, "19:59", "four"), ("rio_hondo", 295, "19:59", "four"),
+                              ("santiago_canyon", 253, "19:59", "four"), (SD, 100, "20:13", "four"),
+                              ("antelope_valley", 65, "22:02", "five"), ("contra_costa", 57, "22:02", "five"),
+                              ("merced", 174, "22:02", "five"), ("glendale_community", 191, "22:02", "five"), (SF, 48, "22:02", "five"))}
 # After the load: the read-back's own answer for a college (rows, with_outcomes, outcomes), with read_at and apply_run.
 LIVE_RESULT: dict[str, dict] = {}
 
@@ -475,6 +665,7 @@ def receipt_path(slug: str) -> str:
 def plan(slug: str) -> tuple[list[dict], list[dict]]:
     """(one entry a record to load, one a record left out)."""
     recs = records(slug)
+    not_live = PAIRS.LIVE_LACKS.get(slug, set())
     got, reasons = COLLEGES[slug]["match"](recs)
     load, skips = [], []
     for cn, rec in sorted(recs.items()):
@@ -482,13 +673,15 @@ def plan(slug: str) -> tuple[list[dict], list[dict]]:
         if held(rec):
             skips.append({**who, "holds": len(held(rec)), "why": HOLDS})
             continue
-        if cn not in got:
-            skips.append({**who, "holds": 0, "why": reasons[cn]})
+        if cn in not_live or cn not in got:
+            skips.append({**who, "holds": 0, "why": NOT_LIVE if cn in not_live else reasons[cn]})
             continue
         rule, source, r, why = got[cn]
         flag, confidence, application, _words = RULES[rule]
-        added = []
-        for text in dict.fromkeys(r["outcomes"]):      # a page that prints one outcome twice files it once
+        added, once = [], {}
+        for text in r["outcomes"]:
+            once.setdefault(same_text(text), text)     # a page that prints one outcome twice files it once
+        for text in once.values():
             at = proof(text, r["lines"])
             if not at:
                 raise SystemExit("%s %s: an outcome is not on its printed lines: %s" % (slug, cn, text[:120]))
@@ -624,7 +817,8 @@ select case when (select count(*) from r) = {k}
 def receipt(slug: str, rnd: int, load: list[dict], skips: list[dict]) -> dict:
     p = paths(rnd)
     rows = [{"control_number": x["cn"], "title": x["title"], "award": x["award"], "rule": x["rule"], "flag": x["flag"],
-             "confidence": x["confidence"], **({"why": x["why"]} if x["why"] else {}), "printed": x["printed"]["key"],
+             "confidence": x["confidence"], **({"why": x["why"]} if x["why"] else {}),
+             **({"record_file": None} if x["cn"] in PAIRS.LIVE_ONLY.get(slug, {}) else {}), "printed": x["printed"]["key"],
              "address": x["printed"]["address"], "outcomes_before": [], "added": x["added"]} for x in load]
     by_rule = collections.OrderedDict()
     for r in RULES:
@@ -655,6 +849,39 @@ def dump(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
 
 
+# ── the records still empty, for the next catalog year ───────────────────────
+LEADS = os.path.join(HERE, "program_outcomes_leads.json")
+NEXT_CATALOG = "2027-28"
+
+
+def recheck_reason(slug: str, cn: str, why: str) -> str | None:
+    """A bare name for why a record is left with none, or nothing for one a new catalog cannot fill (it has no live row)."""
+    if why == NOT_LIVE:
+        return None
+    if slug == "rio_hondo" and cn in RH_NOT_THIS_AWARD:
+        return "only_another_programs_set_is_printed"
+    return "outcomes_page_not_read" if why.endswith("was not read") else "college_prints_none"
+
+
+def rechecks() -> list[dict]:
+    """One row a record its college's batch left with none, from the receipts."""
+    out = []
+    for slug in (s for r in sorted(ROUNDS) for s in ROUNDS[r]):
+        for s in _json(receipt_path(slug))["skipped"]:
+            reason = None if s["holds"] else recheck_reason(slug, s["control_number"], s["why"])
+            if reason:
+                out.append({"college": COLLEGES[slug]["college"], "slug": slug, "control_number": s["control_number"], "title": s["title"],
+                            "award": s["award"], "reason": reason, "why": s["why"], "looked": DASHED, "look_again": NEXT_CATALOG})
+    return out
+
+
+def leads_text() -> str:
+    doc = _json(LEADS)
+    rows = rechecks()
+    return dump({**{k: v for k, v in doc.items() if k not in ("rechecks_by_reason", "rechecks")},
+                 "rechecks_by_reason": dict(collections.Counter(r["reason"] for r in rows).most_common()), "rechecks": rows})
+
+
 def files(rnd: int) -> tuple[dict[str, str], list[dict]]:
     """Every file of a round with its text, and the receipts."""
     built, want, receipts = {}, {}, []
@@ -662,7 +889,8 @@ def files(rnd: int) -> tuple[dict[str, str], list[dict]]:
         load, skips = plan(slug)
         recs = build_records(slug, load)
         built[slug] = (load, skips, recs)
-        want.update({os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"): dump(r) for cn, r in recs.items()})
+        want.update({os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"): dump(r) for cn, r in recs.items()
+                     if not r.get("live_only")})
         receipts.append(receipt(slug, rnd, load, skips))
         want[receipt_path(slug)] = dump(receipts[-1])
     want[paths(rnd)["migration"]], want[paths(rnd)["rollback"]] = migration_sql(rnd, built), rollback_sql(rnd, built)
@@ -699,6 +927,13 @@ def main(argv=None) -> int:
             with open(f, "w", encoding="utf-8") as fh:
                 fh.write(text)
         print("round %d: wrote %d files" % (rnd, len(want)))
+    if not a.check:
+        text = leads_text()
+        with open(LEADS, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    elif not a.round and not bad and leads_text() != open(LEADS, encoding="utf-8").read():
+        print("STALE: rechecks in %s; rerun kb/_program_outcomes_add.py for any round" % os.path.relpath(LEADS, ROOT))
+        bad += 1
     return 1 if bad else 0
 
 
