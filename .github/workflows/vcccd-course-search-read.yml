@@ -49,7 +49,7 @@ jobs:
           done
 
       - name: Commit the result to this branch
-        if: steps.gate.outputs.go == '1'
+        if: always() && steps.gate.outputs.go == '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

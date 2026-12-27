@@ -13,13 +13,22 @@ asks its own API for a list and then for one course at a time:
 Terms: robots.txt first (it closes /js/, /search/ and /pdf/, never /course-search/), one request at a time, 4 seconds
 between requests, the census's user agent, no sign-in. A 401, 403, 429 or a challenge stops the run and is printed.
 
+WHAT IT FILES. kb/course_outcomes/vcccd_<college>/read_<run>_p<k>of<n>.json, the shape kb/_course_outcomes_load.py
+reads: one row for each course the college's loaded program records name and the search lists, with its SLOs and
+objectives as printed, its catalog description, units, control number, C-ID and approval dates, confidence 85 and the
+flag source_vcccd_course_search. Struck-out text (CourseLeaf prints an edit's old words) is never read as current. The
+head names the record courses the search does not list (`gaps`) and counts the listed courses no record names, so
+nothing drops silently. A read that a refusal stopped files what it holds and says so (`complete` false).
+
 Usage (runner; a session cannot reach catalog.vcccd.edu):
-  python3 kb/_vcccd_course_search_read.py --probe      the page, one list and five outlines, saved as fixtures
+  python3 kb/_vcccd_course_search_read.py --sample 5                 five courses a college, from different subjects
+  python3 kb/_vcccd_course_search_read.py --full --college ventura   every record course the search lists
 """
 from __future__ import annotations
 
 import argparse
 import importlib.util
+import html as htmllib
 import json
 import os
 import re
@@ -28,6 +37,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOST = "catalog.vcccd.edu"
@@ -37,6 +47,13 @@ API = "/course-search/api/?page=fose"
 SRCDB = "202607"   # Fall 2026, the newest term the page offers
 DELAY_S = 4.0
 STOP_STATUS = (401, 403, 429)
+FLAG, CONFIDENCE = "source_vcccd_course_search", 85   # COBIx's terms on #4449, section 6
+RULING = "Sam, 2026-11-30 2:04 PM PT (keep hunting) and 2026-12-26 (the missing pieces run); terms: #4449 section 6"
+# college -> the search's college value, the program records' folder, the name the outline prints, the code's letter
+COLLEGES = {"moorpark": ("1", "Moorpark College", "M"), "oxnard": ("2", "Oxnard College", "R"),
+            "ventura": ("3", "Ventura College", "V")}
+NOTHING = re.compile(r"^(n/?a|none|tbd|not applicable|-+|\.+)\.?$", re.I)
+LEADING = re.compile(r"^\s*(?:\(?\d{1,2}[.)]|\(?[a-zA-Z][.)]|[\u2022\u25cf\u00b7\u2013*-])\s+")
 
 
 class Stopped(Exception):
@@ -112,69 +129,215 @@ class Reader:
         return {"status": status, "raw": raw}
 
 
-def probe(out: str) -> int:
-    """The page, its own script, two lists and five outlines, saved raw for the parser to be built on."""
-    os.makedirs(out, exist_ok=True)
-    r = Reader()
+# ── One outline ──────────────────────────────────────────────────────────────
+class Items(HTMLParser):
+    """The top-level list items of an outline field, each with its sub-items' words behind it; a field with no list is
+    split at its paragraphs and line breaks. Words an edit struck out are left out and noted."""
 
-    def keep(name, raw):
-        with open(os.path.join(out, name), "wb") as f:
-            f.write(raw)
+    VOID = ("br", "img", "hr", "input", "wbr", "col")
 
-    try:
-        status, raw = r.ask(PAGE)
-        keep("robots.txt", (r.robots or "").encode())
-        keep("page.html", raw)
-        html = raw.decode("utf-8", "replace")
-        srcs = re.findall(r'<script[^>]+src="([^"]+)"', html)
-        print("PAGE %s, %d bytes; scripts %s" % (status, len(raw), srcs))
-        for s in srcs:
-            path = urllib.parse.urlparse(urllib.parse.urljoin(BASE + PAGE, s))
-            if path.netloc == HOST and path.path.startswith(PAGE):
-                st, js = r.ask(path.path + ("?" + path.query if path.query else ""))
-                text = js.decode("utf-8", "replace")
-                hits = [text[max(0, m.start() - 300):m.end() + 300] for m in re.finditer(r"route=", text)][:12]
-                keep("script_routes.txt", ("\n=====\n".join(hits)).encode())
-                print("SCRIPT %s %s, %d bytes, %d route= hits" % (path.path, st, len(js), len(hits)))
-        first = r.search([{"field": "subject", "value": "ACCT"}])
-        keep("search_subject_ACCT.json", first["raw"])
-        print("SEARCH subject ACCT %s, %d bytes: %s" % (first["status"], len(first["raw"]), first["raw"][:400]))
-        by_college = r.search([{"field": "col", "value": "3"}])
-        keep("search_col_3.json", by_college["raw"])
-        print("SEARCH col 3 %s, %d bytes: %s" % (by_college["status"], len(by_college["raw"]), by_college["raw"][:300]))
-        rows = []
-        for got in (first, by_college):
-            try:
-                rows += json.loads(got["raw"].decode("utf-8")).get("results") or []
-            except ValueError:
-                pass
-        want, seen = ("ACCT V01A", "ACCT V01B", "ACCT V02", "ACCT M01", "ACCT R101"), set()
-        picks = [x for x in rows if x.get("code") in want] or rows[:3]
-        for x in picks:
-            if x.get("code") in seen:
-                continue
-            seen.add(x.get("code"))
-            key = "key:%s" % x.get("key")
-            got = r.details(key, key)
-            name = re.sub(r"\W+", "_", str(x.get("code")))
-            keep("detail_%s.json" % name, got["raw"])
-            print("DETAIL %s %s, %d bytes: %s" % (x.get("code"), got["status"], len(got["raw"]), got["raw"][:200]))
-    except Stopped as stop:
-        print("STOPPED: %s" % stop)
-        keep("stopped.txt", str(stop).encode())
-    print("calls: %d" % r.calls)
-    return 0
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.items, self.loose, self.struck, self.lists = [], [], [""], False, 0
+
+    def _cut(self) -> bool:
+        return any(s for _, s in self.stack)
+
+    def handle_starttag(self, tag, attrs):
+        words = " ".join(v or "" for k, v in attrs if k in ("class", "title", "style")).lower()
+        struck = tag in ("del", "s", "strike") or "diffdel" in words or "deleted content" in words \
+            or "line-through" in words
+        self.struck = self.struck or struck
+        if tag in ("ul", "ol"):
+            self.lists += 1
+        if tag == "li":
+            if self.lists <= 1:
+                self.items.append({"own": "", "subs": []})
+            elif self.items:
+                self.items[-1]["subs"].append("")
+        elif tag in ("br", "p", "div") and not self.lists:
+            self.loose.append("")
+        elif tag in ("br", "p", "div"):
+            self.handle_data(" ")
+        if tag not in self.VOID:
+            self.stack.append((tag, struck))
+
+    def handle_endtag(self, tag):
+        if tag in ("ul", "ol") and self.lists:
+            self.lists -= 1
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        if self._cut():
+            return
+        if self.lists and self.items:
+            it = self.items[-1]
+            if self.lists > 1 and it["subs"]:
+                it["subs"][-1] += data
+            else:
+                it["own"] += data
+        elif not self.lists:
+            self.loose[-1] += data
+
+
+def tidy(s: str) -> str:
+    s = " ".join(htmllib.unescape(s or "").replace("\u200b", "").split())
+    return LEADING.sub("", s).strip()
+
+
+def items_of(field: str | None) -> dict:
+    """{"items", "lead", "struck"}: a field's outcomes or objectives as printed."""
+    p = Items()
+    p.feed(str(field or ""))
+    p.close()
+    lead = None
+    if p.items:
+        tops = [(tidy(x["own"]), [y for y in (tidy(s) for s in x["subs"]) if y]) for x in p.items]
+        if len(tops) == 1 and len(tops[0][1]) > 1:
+            lead, out = tops[0][0] or None, tops[0][1]
+        else:
+            out = [(own + (" " if own else "") + "; ".join(subs)).strip() if subs else own for own, subs in tops]
+        before = tidy(" ".join(p.loose))
+        lead = lead or (before or None)
+    else:
+        out = [tidy(x) for x in p.loose]
+    return {"items": [x for x in out if x and not NOTHING.match(x)], "lead": lead, "struck": p.struck}
+
+
+def text_of(field: str | None) -> str | None:
+    p = Items()
+    p.feed(str(field or ""))
+    p.close()
+    words = p.loose + [w for it in p.items for w in [it["own"]] + it["subs"]]
+    return tidy(" ".join(words)) or None
+
+
+def row_of(listed: dict, status, d: dict | None, slug: str, code: str, key: str | None, S) -> dict:
+    d = d or {}
+    slo, obj = items_of(d.get("student_learning_outcomes")), items_of(d.get("course_objectives"))
+    units = [x for x in (d.get("cb07"), d.get("cb06")) if x]
+    college = COLLEGES[slug][1]
+    flags, note = [FLAG], None
+    if slo["struck"] or obj["struck"]:
+        flags.append("outline_prints_struck_text")
+    if status != 200 or not d:
+        note = "the outline answered HTTP %s" % status
+    elif not slo["items"]:
+        note = "the outline prints no student learning outcome"
+    subject = str(listed.get("code") or "").split(" ")[0]
+    return {"code": code, "code_printed": listed.get("code"), "course_key": key, "title": tidy(d.get("title") or listed.get("title")),
+            "report": "%s%s?srcdb=%s&subject=%s#%s" % (BASE, PAGE, SRCDB, urllib.parse.quote(subject),
+                                                      str(listed.get("code") or "").replace(" ", "-")),
+            "status": status, "source_kind": "course_outline", "heading": "Student Learning Outcomes", "lead": slo["lead"],
+            "outcomes": slo["items"], "shape": "list" if len(slo["items"]) > 1 else ("paragraph" if slo["items"] else "none"),
+            "fingerprint": S.fingerprint(slo["items"]) if slo["items"] else None, "maps_to": None,
+            "objectives": obj["items"], "objectives_heading": "Course Objectives", "objectives_lead": obj["lead"],
+            "objectives_fingerprint": S.fingerprint(obj["items"]) if obj["items"] else None,
+            "named_by": [slug], "college": college, "match": "code", "confidence": CONFIDENCE, "flags": flags,
+            "why_none": None if status == 200 and d.get("college") in (None, "", college) else
+            ("the outline names %s" % d.get("college") if status == 200 else note), "note": note,
+            "description": text_of(d.get("description")), "control_number": d.get("control_number") or None,
+            "start_term": d.get("start_term") or None, "credit_type": d.get("credit_type") or None,
+            "units": units, "cid_printed": tidy(d.get("c_id_cim") or "") or None,
+            "approved": {"curriculum_committee": d.get("curriculum_committee2") or None, "cccco": d.get("cccco") or None}}
+
+
+def spread(keys: list[str], n: int) -> list[str]:
+    """n courses from different subjects, evenly through the list."""
+    first = {}
+    for k in keys:
+        first.setdefault(k.split(" ")[0], k)
+    firsts = list(first.values())
+    return [firsts[int(i * len(firsts) / n)] for i in range(min(n, len(firsts)))]
+
+
+def read_college(reader: Reader, slug: str, run: str, sample: int | None, out_root: str) -> dict:
+    S = _load("simple_syllabus_read", "_simple_syllabus_read.py")
+    value, college, letter = COLLEGES[slug]
+    got = reader.search([{"field": "col", "value": value}])
+    listed = json.loads(got["raw"].decode("utf-8")).get("results") or [] if got["status"] == 200 else []
+    listed = [x for x in listed if re.match(r"^\S+ %s" % letter, str(x.get("code") or ""))]
+    record_raw = {}
+    for c in S.record_codes(slug):
+        r = S.course_key.raw_key(c.replace("&", ""))
+        if r:
+            record_raw.setdefault(r, c)
+    by_raw = {S.course_key.raw_key(x["code"].replace("&", "")): x for x in listed}
+    join = S.Join(record_raw, set(k for k in by_raw if k))
+    wanted = {x["code"]: (x, raw) for raw, x in sorted(by_raw.items(), key=lambda p: str(p[1]["code"])) if raw and join.record(raw)}
+    ask = spread(list(wanted), sample) if sample else list(wanted)
+    rows, stopped = [], None
+    for i, code in enumerate(ask, 1):
+        x, raw = wanted[code]
+        k = "key:%s" % x["key"]
+        try:
+            d = reader.details(k, k)
+        except Stopped as stop:
+            stopped = str(stop)
+            break
+        try:
+            body = json.loads(d["raw"].decode("utf-8")) if d["status"] == 200 else None
+        except ValueError:
+            body = None
+        rows.append(row_of(x, d["status"], body, slug, join.record(raw), join.key(raw), S))
+        if i % 100 == 0:
+            print("%s: read %d of %d" % (slug, i, len(ask)), flush=True)
+    gaps = S.gaps_of(record_raw, join, {raw: 1 for _, raw in wanted.values()})
+    head = {"run": run, "road": "vcccd_course_search", "host": BASE, "system": "courseleaf_course_search",
+            "source_kind": "course_outline", "slugs": slug, "collects": ["slo", "objective"], "ruling": RULING,
+            "confidence": CONFIDENCE, "flag": FLAG, "term": SRCDB, "listed": len(listed), "asked": len(ask),
+            "listed_not_in_records": len(listed) - len(wanted), "active_courses": len(record_raw),
+            "gaps": {"count": len(gaps), "why": "record courses the district's search does not list", "codes": gaps}}
+    if sample:
+        head["trial"] = sample
+    if stopped:
+        head["stopped"] = stopped
+    if rows:
+        folder = os.path.join(out_root, "vcccd_%s%s" % (slug, "_trial" if sample else ""))
+        for path in S.file_read(run, rows, head, folder):
+            if stopped:
+                obj = json.load(open(path))
+                obj["complete"] = False
+                with open(path, "w") as f:
+                    json.dump(obj, f, indent=1, ensure_ascii=False)
+                    f.write("\n")
+    s = {"college": slug, "listed": len(listed), "in_records": len(wanted), "asked": len(ask), "read": len(rows),
+         "with_slos": sum(1 for r in rows if r["outcomes"]), "with_objectives": sum(1 for r in rows if r["objectives"]),
+         "with_description": sum(1 for r in rows if r["description"]), "gaps": len(gaps), "stopped": stopped}
+    print("RESULT %s" % json.dumps(s), flush=True)
+    if sample:
+        for r in rows:
+            print("SAMPLE %s | %s | SLO %d | objectives %d | units %s | %s | approved %s | %s" % (
+                r["code_printed"], r["title"][:40], len(r["outcomes"]), len(r["objectives"]), "-".join(r["units"]),
+                r["start_term"], r["approved"]["curriculum_committee"], (r["outcomes"] or ["none"])[0][:70]), flush=True)
+    return s
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--probe", action="store_true")
+    g.add_argument("--sample", type=int, metavar="N")
+    g.add_argument("--full", action="store_true")
+    ap.add_argument("--college", choices=sorted(COLLEGES), help="one college; default all three, one after another")
     ap.add_argument("--run", default=os.environ.get("GITHUB_RUN_ID", ""))
     a = ap.parse_args(argv)
-    if a.probe:
-        return probe(os.path.join(HERE, "course_outcomes", "vcccd_probe"))
-    return 2
+    if not re.fullmatch(r"\d{6,}", a.run or ""):
+        raise SystemExit("a numeric run id of 6 or more digits is required (course_outcomes.read_run is bigint)")
+    reader, out_root = Reader(), os.path.join(HERE, "course_outcomes")
+    for slug in ([a.college] if a.college else sorted(COLLEGES)):
+        try:
+            s = read_college(reader, slug, a.run, a.sample, out_root)
+        except Stopped as stop:
+            print("STOPPED %s: %s" % (slug, stop), flush=True)
+            break
+        if s["stopped"]:
+            print("STOPPED %s: %s; no further college is asked" % (slug, s["stopped"]), flush=True)
+            break
+    print("requests: %d" % reader.calls)
+    return 0
 
 
 if __name__ == "__main__":

@@ -1,2 +1,2 @@
 # One line per run of kb/_vcccd_course_search_read.py (the workflow adds --run). Change a line to run it.
---probe
+--sample 5
