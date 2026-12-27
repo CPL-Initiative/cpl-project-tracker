@@ -27,7 +27,7 @@
   },
   "rows_md5": "d56a118e97894122bcbf04fad149a07d",
   "before_values": "none: INSERT only",
-  "status": "built, not applied",
+  "status": "applied",
   "rulings": 754,
   "left_out": {
     "read": "kb/reference/courses_rulings_saved_live_2026-12-27.csv",
@@ -481,5 +481,22 @@
         "to_code": "CULN"
       }
     ]
+  },
+  "applied": {
+    "pull_request": 5606,
+    "run": 52160237932,
+    "at": "2026-12-27T19:33:57Z",
+    "ledger_version": "20261227193357",
+    "backup_table": "public.kb_curation_backup_m20261227193357",
+    "live_read": {
+      "at": "2026-12-27T19:34:53Z",
+      "query": "count of public.kb_curation, in all and by reviewer_email",
+      "rows_before": 50651,
+      "rows_after": 51150,
+      "by_cohort": {
+        "cc-subjects-s880@bot": 499
+      },
+      "saved_by_anyone_else_since_the_check": 0
+    }
   }
 }
