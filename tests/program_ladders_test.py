@@ -348,6 +348,11 @@ OPTIONS = [lst("Core", "all", FOUR[:1]), lst("Option 1", "all", FOUR[1:2], state
 check("a certificate's option that is cut short is not read while another is whole, and the count is proven",
       count(OPTIONS, [lst("Choose two", "choose_courses", FOUR, 2)]) == (2, 4)
       and N.proven(plan(OPTIONS), whole, 2, 4))
+# Option 1 prints 9 units and names one course: the certificate's fourth may be among the ones it does not name.
+TRACKS = [[lst("Core", "all", FOUR[:1]), lst("Option 1", "all", named, stated=(9, 9), group="Options"),
+           lst("Option 2", "all", FOUR[1:3] + ["AJ 111"], stated=(9, 9), group="Options")] for named in (["AJ 110"], OTHERS)]
+check("a degree's option that is cut short may take the course the others leave out, so no shortfall is proven",
+      [(N.count(whole, d), N.proven(whole, d, 3, 4)) for d in map(plan, TRACKS)] == [((3, 4), False), ((3, 4), True)])
 check("where every option is cut short, the count reads them and proves nothing",
       count(OPTIONS[:2], [lst("Choose two", "choose_courses", FOUR, 2)]) == (2, 2)
       and not N.proven(plan(OPTIONS[:2]), whole, 2, 2))
