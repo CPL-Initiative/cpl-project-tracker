@@ -6,7 +6,9 @@
 //   (2) one small arrow on the sorted column, drawn by CSS from data-d so a header's text stays "<name>, A to Z";
 //   (3) a quiet List (the Library, Sam's mock of 2026-12-11) keeps its two-press header and no arrow;
 //   (4) the CSS: centered, --lib-head-bg, --seal-blue-text, weight 400, --border lines, scoped to a List that is not
-//       quiet.
+//       quiet;
+//   (5) on a touch screen a narrow column's words lie above its resize handle, so a press on Courses sorts, and a strip
+//       under the words stays the handle's (2026-12-27: 24 headings on CPL Pathways' lists dragged instead of sorting).
 // Run from repo root: `node tests/commons_list_headers.test.js`.
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -56,6 +58,17 @@ const btn = (d, i) => head(d, i).querySelector(".cl-sort");
     css.indexOf(".cl-table th.cl-hd{text-align:center;background:var(--lib-head-bg);color:var(--seal-blue-text);font-weight:400;border-left:1px solid var(--border);border-right:1px solid var(--border)}") >= 0);
   check("(4) the header word is plain", css.indexOf(".cl-table th.cl-hd .cl-sort{font-weight:400;color:inherit;text-align:center;text-decoration:none}") >= 0);
   check("(2) the arrow comes from data-d", css.indexOf(".cl-dir::after{content:attr(data-d)}") >= 0);
+
+  // (5) the browser's own layout decides where they meet, so this reads the two rules that settle it.
+  const touch = (css.match(/@media \(pointer:coarse\)\{((?:[^{}]*\{[^{}]*\})+)\}/) || [])[1] || "";
+  const rule = (sel) => (touch.split("}").find((r) => r.split("{")[0].trim() === sel) || "").split("{")[1] || "";
+  const depth = (t) => Number((/z-index:(\d+)/.exec(t) || [])[1] || 0);
+  const grip = (css.match(/\n?\.cl-grip\{([^}]*)\}/) || [])[1] || "";
+  check("(5) touch: the heading's words lie above the handle", /position:relative/.test(rule(".cl-table thead .cl-sort")) && depth(grip) > 0
+    && depth(rule(".cl-table thead .cl-sort")) > depth(grip), touch);
+  check("(5) touch: the handle keeps a finger's strip under them, with its mark in it",
+    Number((/padding-bottom:(\d+)px/.exec(rule(".cl-table thead th")) || [])[1]) >= 24 && /width:32px/.test(rule(".cl-grip"))
+    && /top:auto;bottom:\d+px/.test(rule(".cl-grip::after")), touch);
 
   const q = boot({ quiet: true });
   btn(q.d, 1).click(); btn(q.d, 1).click(); btn(q.d, 1).click();
