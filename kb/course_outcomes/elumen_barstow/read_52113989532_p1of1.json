@@ -348,12 +348,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to the Administration of Justice",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -1510,12 +1508,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "First Aid and Personal Safety",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -1614,11 +1610,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "EMT Basic Refresher-EMSA Cert.",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -1670,12 +1666,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Basic CPR",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -2529,11 +2523,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Basketball (Men) \"In-Season\"",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2641,11 +2635,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Volleyball (Women) Ã¢â‚¬Å“Out-of-Season\"",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2854,11 +2848,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Basketball (Men) \"Out-of-Season\"",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2910,11 +2904,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Basketball (Women) \"Out-of-season\"",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3021,11 +3015,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Softball \"Out-of-season\"",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3132,11 +3126,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Sports Conditioning For Intercollegiate Athletes",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3187,11 +3181,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Volleyball (Women's) \"In-Season\"",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3238,11 +3232,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Cross-Country (Men)",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3289,11 +3283,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Cross-Country (Women)",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4129,11 +4123,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Barbering",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4418,12 +4412,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Human Anatomy",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -4481,12 +4473,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Human Physiology",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -4591,12 +4581,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to Biology with Lab",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5307,12 +5295,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Child Health, Safety, and Nutrition",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5507,12 +5493,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Activities For School-Age Children",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5608,11 +5592,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Administration II: Personnel and Leadership in Early Childhood Education",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5659,12 +5643,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Adult Supervision and Mentoring in Early Childhood Education",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5861,12 +5843,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Early Childhood Literacy",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5961,12 +5941,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Children With Challenging Behaviors",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -6016,12 +5994,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Practicum - Field Experience",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7000,12 +6976,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to Public Speaking",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7052,12 +7026,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Interpersonal Communication",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7104,12 +7076,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Cosmetology Fundamentals",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7154,12 +7124,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Hair Cutting and Product Knowledge",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7211,12 +7179,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Cosmetology Science",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7267,12 +7233,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Nail Technology",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7329,12 +7293,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Esthetician Technology",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7391,12 +7353,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Business in Cosmetology and Skills Review",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7440,12 +7400,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "State Board Preparation",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -7494,11 +7452,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Nail and Skin Fundamentals",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8299,12 +8257,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Principles of Microeconomics",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -8352,12 +8308,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Principles of Macroeconomics",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -9013,11 +8967,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Bridge to College Success - English Level 4",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9214,12 +9168,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to Children's Literature",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -9362,12 +9314,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Academic Reading and Writing",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -9411,12 +9361,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Critical Thinking and Writing",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -9462,12 +9410,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to Literature",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -9773,11 +9719,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Fundamentals of ESL Grammar",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9827,11 +9773,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "ESL: The Language of Math",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9883,11 +9829,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Fundamentals of ESL Oral Communication",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9936,11 +9882,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Pronunciation of American English",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9992,11 +9938,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Fundamentals of ESL Reading and Writing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10046,11 +9992,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "American Culture and Film",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10101,11 +10047,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate ESL Grammar",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10155,11 +10101,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate ESL Oral Communication",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10211,11 +10157,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate ESL Reading and Writing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10265,11 +10211,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced ESL Grammar",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10320,11 +10266,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced ESL Oral Communication",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10376,11 +10322,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced ESL Reading and Writing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10429,11 +10375,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Bridge to Academic Success: Grammar for Editing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10485,11 +10431,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Bridge to Academic Oral Communication",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10541,11 +10487,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Bridge to College Reading and Writing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10647,11 +10593,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "U.S Citizenship",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10913,11 +10859,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "American Culture and Film",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -11127,11 +11073,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced ESL Grammar",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -11182,11 +11128,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced ESL Oral Communication",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -11238,11 +11184,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced ESL Reading and Writing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -11291,11 +11237,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "ESL Grammar for Academic Writing and Editing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -11347,11 +11293,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Bridge to Academic Oral Communication",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -11403,11 +11349,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Bridge to College Reading and Writing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -11711,12 +11657,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to the Latinx Experience",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -11765,12 +11709,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to African American Studies",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -12477,12 +12419,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "United States History to 1877",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -12531,12 +12471,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "United States History since 1865",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -12583,11 +12521,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Fundamentals of Hospitality",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13300,11 +13238,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Electrical and Instrumentation Hazardous Locations",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13355,11 +13293,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Electrical Components and Drawings",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13405,11 +13343,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Electrical and Instrumentation Motor Controls",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13464,11 +13402,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Electrical and Instrumentation Distribution Systems and Transformer Applications",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13515,11 +13453,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Electrical and Instrumentation Conductor Selection and Calculations",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13563,11 +13501,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Electrical and Instrumentation Temporary Grounding",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13613,11 +13551,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Layout and Installation of Tubing and Piping Systems",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13663,11 +13601,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Machine Bending of Conduit",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13720,11 +13658,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Hydraulic and Pneumatic Controls",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13769,11 +13707,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Motor Operated Valves",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14569,11 +14507,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Fitness and Wellness",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14623,11 +14561,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Fitness and Wellness Laboratory (Non-Credit)",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15054,11 +14992,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "General Activity",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15356,12 +15294,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Fitness - Walking, Jogging, Running",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -15405,11 +15341,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Tai Ji Quan",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15458,11 +15394,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Breathing, Meditation, Relaxation",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15512,11 +15448,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Fitness and Wellness",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15930,11 +15866,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Maintenance & Janitorial Services",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16150,12 +16086,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Trigonometry",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -16205,12 +16139,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to Linear Algebra",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -16258,12 +16190,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Innovative Pre-Calculus for STEM",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -16538,12 +16468,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Mathematical Concepts for Elementary Teachers-Number Systems",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -16599,11 +16527,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Contemporary Mathematics for Technical Fields",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -18838,11 +18766,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Nursing Assistant Theory",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -18901,11 +18829,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Nursing Assistant Lecture",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -18967,11 +18895,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Nursing Assistant Clinical Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -19025,11 +18953,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Nursing Assistant Skills Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -19091,11 +19019,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Nursing Assistant Clinical Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -19149,11 +19077,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Nursing Assistant Skills Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -20419,12 +20347,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "American Government and Politics",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -20786,12 +20712,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to Psychology",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -20833,11 +20757,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Basic Study Skills Laboratory",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -20887,11 +20811,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Supervised Tutoring",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -20982,12 +20906,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Basic Skills Instruction - Reading/Vocabulary/Grammar",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -21029,12 +20951,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Basic Skills Instruction - Mathematics",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -21612,12 +21532,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to Sociology",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -21783,12 +21701,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Introduction to Statistics",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -22036,11 +21952,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Classical Theatre Production I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -22088,11 +22004,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Classical Theatre Production II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -22237,12 +22153,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Advanced Musical Theatre Production I",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -22288,12 +22202,10 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Advanced Musical Theatre Production II",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -22439,11 +22351,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Technical Theatre in Production III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -22489,11 +22401,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Technical Theatre in Production IV",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -22836,11 +22748,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Jazz Dance",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -22887,11 +22799,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Jazz Dance I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -22938,11 +22850,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Jazz Dance II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23035,11 +22947,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Modern Dance",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23085,11 +22997,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Modern Dance I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23136,11 +23048,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Modern Dance II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -24490,11 +24402,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Basic Pipe Welding - Shielded Metal Arc Welding",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -24543,11 +24455,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Basic Pipe Welding - Gas Metal Arc Welding and Flux Cored Arc Weldin",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -24596,11 +24508,11 @@
    ],
    "college": "Barstow Community College",
    "college_id": 10,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Basic Pipe Welding - Gas Tungsten Arc Welding",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1

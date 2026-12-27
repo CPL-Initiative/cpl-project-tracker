@@ -431,11 +431,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ethical Reasoning in the Justice System",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -748,11 +748,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "PC 832 Arrest",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -794,11 +794,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Firearms: 832 PC",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -848,11 +848,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Adult Corrections Officer Core Course",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3076,11 +3076,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Art Portfolio and Professionalism",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3176,11 +3176,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Art Gallery Management and Exhibition",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3333,11 +3333,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3889,11 +3889,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ceramics Sculpture II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3938,11 +3938,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ceramic Sculpture III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3988,11 +3988,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ceramic Sculpture IV",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4452,11 +4452,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Figure Drawing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4557,11 +4557,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning Etching",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4612,11 +4612,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Etching",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4662,11 +4662,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Wheel Formed Pottery I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4712,11 +4712,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Wheel-Formed II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4761,11 +4761,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Wheel-Formed Pottery III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4810,11 +4810,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Wheel-Formed Pottery IV",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4863,11 +4863,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning Screen-printing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4914,11 +4914,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Screen-printing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4968,11 +4968,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning Relief Printmaking",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5018,11 +5018,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Art in Context: Ceramics",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5067,11 +5067,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Raku and Alternative Firing Processess",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5115,11 +5115,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ceramic Casting and Mold Making",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5164,11 +5164,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Hand-Built Ceramics II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5213,11 +5213,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Hand-Built Ceramics III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5262,11 +5262,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Hand-Built Ceramics IV",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5359,11 +5359,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ceramic Kiln Operation and Maintenance",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5407,11 +5407,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Ceramic Glazes",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5465,11 +5465,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Drawing for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5515,11 +5515,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Watercolor Painting for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5566,11 +5566,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ceramics for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5616,11 +5616,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Film Photography for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -6848,11 +6848,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Baseball",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -6897,11 +6897,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Baseball I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -6946,11 +6946,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Baseball II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -6998,11 +6998,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Basketball",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7046,11 +7046,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Basketball IA",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7094,11 +7094,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Basketball IB",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7142,11 +7142,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Basketball IIA",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7190,11 +7190,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Basketball IIB",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7241,11 +7241,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Cross-Country",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7293,11 +7293,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Cross-Country I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7344,11 +7344,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Cross-Country II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7396,11 +7396,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Softball",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7445,11 +7445,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Softball I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7494,11 +7494,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Softball II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7546,11 +7546,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Soccer",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7594,11 +7594,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Soccer I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7644,11 +7644,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Soccer II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7696,11 +7696,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Volleyball",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7747,11 +7747,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Volleyball I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7800,11 +7800,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Theory and Analysis of Volleyball II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7851,11 +7851,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Conditioning For Intercollegiate Sports",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8377,11 +8377,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Automotive Air Conditioning/Heating Syst",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8689,11 +8689,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8739,11 +8739,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Automotive Technology",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8799,11 +8799,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Automotive Engines",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9011,11 +9011,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Automotive Air Conditioning/Heating Systems",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9061,11 +9061,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Auto Technology",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9168,11 +9168,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Automotive Engine Performance",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9224,11 +9224,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Automotive Engine Performance",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9279,11 +9279,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Hybrid and Alternative Fueled Vehicles",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9334,11 +9334,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Hybrid Vehicles and Advanced Electric Vehicle Technology",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10217,11 +10217,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Concepts of Biology Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -12043,11 +12043,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Governmental Accounting",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13814,11 +13814,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Culinary Skills I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -13865,11 +13865,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Culinary Skills II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14020,11 +14020,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Pastry and Desserts",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14071,11 +14071,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Food Equipment Safety and Sanitation",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14561,11 +14561,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Career Planning Success",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14627,11 +14627,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Career and Life Planning",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14687,11 +14687,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Orientation to College",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14736,11 +14736,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Test Taking Success",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14787,11 +14787,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Becoming a Successful Online Student",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14844,11 +14844,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Becoming a Master Student",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15257,11 +15257,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15305,11 +15305,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ages and Stages of Development",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15351,11 +15351,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Language and Literacy Development with Young Children",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15400,11 +15400,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Guidance and Discipline for Young Children",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15448,11 +15448,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Math and Science for Young Children",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16750,11 +16750,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -17207,11 +17207,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -17619,12 +17619,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Writing for the Mass Media",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -19177,11 +19175,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -19572,11 +19570,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Computer Laboratory",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -21056,12 +21054,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Principles of Macroeconomics",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -21164,11 +21160,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Field Work in the Contemporary Classroom",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -21219,11 +21215,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Tutoring Methods",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -21330,11 +21326,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Bilingual Educational Field Work",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -21386,11 +21382,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Field Work in K-12 Education",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -21442,11 +21438,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Teaching the Older Adult Students",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -21545,11 +21541,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Supervised Tutoring",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -21645,11 +21641,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -21694,11 +21690,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Statics",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -21901,11 +21897,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "EMT-I Refresher",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -22578,11 +22574,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23127,11 +23123,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Creative Writing for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23175,11 +23171,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Basic Reading and Writing Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23228,11 +23224,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Academic Literacy",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23338,11 +23334,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Preparation for College Composition",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23484,11 +23480,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced English as a Second Language A",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23589,11 +23585,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Bridge to English",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23639,11 +23635,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "English as a Second Language: Communication Skills A",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23689,11 +23685,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "English as a Second Language: Communication Skills B",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23739,11 +23735,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "English as a Second Language: Communication Skills C",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23788,11 +23784,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "English as a Second Language: Support Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -23933,11 +23929,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "English as a Second Language: Support Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -24514,11 +24510,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning English as a Second Language B",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -24564,11 +24560,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate English as a Second Language A",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -25277,12 +25273,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Instructor I: Instructional Methodology",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -25389,12 +25383,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Incident Command System (ICS) 300",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -25452,12 +25444,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Company Officer 2A: Human Resources Management for Company Officers",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -25509,12 +25499,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Company Officer 2B: General Administrative Functions",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -25563,12 +25551,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Company Officer 2C: Fire Inspections and Investigation",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -25613,12 +25599,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Company Officer 2D: All-Risk Command Operations",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -25669,12 +25653,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Company Officer 2E: Wildland Incident Operations for Company Officers",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -25725,11 +25707,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Fire Apparatus Driver / Operator IA",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -25779,11 +25761,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Fire Apparatus Driver / Operator IB - Pumping Apparatus Operations",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -25828,12 +25810,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Low Angle Rope Rescue Operational",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -25878,12 +25858,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "Surf Rescue Operations",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -25984,11 +25962,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "1C Handcrew Firefighter",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -27009,11 +26987,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Local Native History",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -27058,11 +27036,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -27121,12 +27099,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "History of Western Civilization I",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -27179,12 +27155,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "History of Western Civilization II",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -27239,12 +27213,10 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "code_title",
+   "coci_title": "World History to 1500",
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -27288,11 +27260,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -27519,11 +27491,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Medical Terminology",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -27584,11 +27556,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Lifeguard Training",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -27892,11 +27864,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Event Planning and Hosting",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -27936,12 +27908,12 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Special Topics in History",
+   "confidence": 90,
    "flags": [
     "missing_slos",
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -29570,11 +29542,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Working in Tribal Communities",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -29834,11 +29806,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Conversational Italian: Level I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -29886,11 +29858,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Conversational Italian: Level II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30193,11 +30165,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Information and Research Competency",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30241,11 +30213,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Learning Skills Laboratory",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30291,11 +30263,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Academics for Adult Learners With Disabilities",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30339,11 +30311,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Basic Learning Skills Laboratory",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30390,11 +30362,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Cooking for Adult Learners with Disabilities",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30440,11 +30412,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Nutrution for Adult Learners with Disabilities",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30492,11 +30464,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Consumer Skills for Adult Learners with Disabilities",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30542,11 +30514,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Social Skills for Adult Learners with Disabilities",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30592,11 +30564,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Self-Advocacy for Adult Learners with Disabilities",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -30643,11 +30615,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Personal Relationships for Adult Learners with Disabilities",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -31764,11 +31736,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Mathematics for Technical Fields",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -31878,11 +31850,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Math for Liberal Arts",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -32320,11 +32292,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Math Success",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -32373,11 +32345,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Support for Trigonometry",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -32424,11 +32396,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Support for Precalculus",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -32476,11 +32448,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Support for Calculus",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -32715,11 +32687,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Math Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -32813,11 +32785,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Math Lab for Corequisite Support",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -32872,11 +32844,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning Algebra for STEM and Business Majors",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -32942,11 +32914,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Geometry",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -33054,11 +33026,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Algebra for STEM and Business Majors A",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -33104,11 +33076,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Algebra for STEM and Business Majors B",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -34180,11 +34152,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -34972,11 +34944,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Opera Theatre-Performance",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35074,11 +35046,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Guitar:  Beginning I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35124,11 +35096,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Guitar: Beginning II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35175,11 +35147,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Guitar: Beginning III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35226,11 +35198,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Guitar: Beginning IV",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35276,11 +35248,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning Voice",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35327,11 +35299,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Voice",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35378,11 +35350,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Singers' Repertoire I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35429,11 +35401,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Singers' Repertoire II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35528,11 +35500,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Mariachi Ensemble",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -35926,11 +35898,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Piano for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -36031,11 +36003,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Singing for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -36081,11 +36053,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Jazz Band for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -36132,11 +36104,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Symphonic Band for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -36183,11 +36155,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Symphony Orchestra for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -36234,11 +36206,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Masterworks Chorale for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -36285,11 +36257,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Vocal Jazz Ensemble for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -36394,11 +36366,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Elementary Northern Pomo: Level I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -36498,11 +36470,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -37436,11 +37408,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Nursing Mathematics Workshop",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -37837,11 +37809,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Adaptive Physical Fitness and Resistance Training",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -37985,11 +37957,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Sport Related Physical Fitness Training",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -38134,11 +38106,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Circuit Weight Training",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -38184,11 +38156,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Power Weight Lifting",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -38286,11 +38258,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Individual Exercise Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -38484,11 +38456,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning Aikido",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -39676,11 +39648,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -40317,11 +40289,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -43417,11 +43389,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Residential Remodel and Repair",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -44926,11 +44898,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -45355,11 +45327,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Conversational Spanish for Older Adults: Level I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -45408,11 +45380,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Conversational Spanish for Older Adults: Level II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -45460,11 +45432,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Conversational Spanish for Older Adults: Level III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -45518,11 +45490,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Elementary Spanish for Older Adults: Level I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -45576,11 +45548,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Elementary Spanish for Older Adults: Level II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -45735,11 +45707,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Just in Time Support for Statistics",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -45787,11 +45759,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Just in Time Support for Statistics",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -45889,11 +45861,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Narrative Theatre",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -45938,11 +45910,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Play Development I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -45988,11 +45960,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Play Development II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46037,11 +46009,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Play Development III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46092,11 +46064,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Audition Techniques",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46141,11 +46113,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46493,11 +46465,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Stagecraft II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46546,11 +46518,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Acting Improvisation",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46756,11 +46728,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "The Actor's Voice I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46808,11 +46780,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "The Actor's Voice II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46863,11 +46835,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "The Actor's Voice III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46917,11 +46889,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Physical Theatre I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -46972,11 +46944,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Physical Theatre II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47030,11 +47002,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Physical Theatre III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47129,11 +47101,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Stage Lighting II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47282,11 +47254,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Costume Construction III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47332,11 +47304,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Costume Design",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47486,11 +47458,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Acting Performance II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47538,11 +47510,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Acting Performance III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47590,11 +47562,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Acting Performance IV",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47646,11 +47618,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Salsa Rueda",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47697,11 +47669,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Playwriting",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -47886,11 +47858,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Production Crew IV",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47981,11 +47953,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Hip Hop Dance: Intermediate",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48079,11 +48051,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Conditioning For Dance: Pilates Mat II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48130,11 +48102,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Conditioning for Dance: Pilates Mat III",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48181,11 +48153,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Conditioning for Dance: Pilates Mat IV",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48293,11 +48265,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Contemporary Dance:  Advanced Beginning",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48348,11 +48320,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Contemporary Dance:  Intermediate",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48405,11 +48377,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Contemporary Dance:  Advanced Intermediate",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48508,11 +48480,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Musical Theatre Acting Workshop",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48557,11 +48529,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Tap Dance: Beginning",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48608,11 +48580,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Tap Styles and Performance",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48661,11 +48633,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Scenic Design",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48711,11 +48683,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Yoga: Beginning",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48761,11 +48733,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Yoga: Advanced Beginning",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48865,11 +48837,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Jazz Dance:  Advanced Beginning",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48918,11 +48890,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Jazz Dance:  Intermediate",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -48969,11 +48941,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Jazz Dance: Advanced Intermediate",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49078,11 +49050,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ballet:  Advanced Beginning",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49132,11 +49104,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ballet:  Intermediate",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49188,11 +49160,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ballet:  Advanced Intermediate",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49239,11 +49211,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Mexican Folkloric Dance: Beginning",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49289,11 +49261,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Mexican Folkloric Dance: Intermediate Technique and Performance",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49342,11 +49314,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Social Dance Forms: Beginning",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49394,11 +49366,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Choreography: Introduction",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49446,11 +49418,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Choreography: Solos",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49497,11 +49469,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Choreography: Groups",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49548,11 +49520,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Choreography: Site-Specific and Intermediate",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49600,11 +49572,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Dance Performance",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49650,11 +49622,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Dance for Musical Theatre",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49700,11 +49672,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Dance Repertory Apprentice I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49750,11 +49722,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Dance Repertory Apprentice II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49802,11 +49774,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Dance Repertory I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49854,11 +49826,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Dance Repertory II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -49906,11 +49878,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Dance Rehearsal",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -50066,11 +50038,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Pilates for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -50116,11 +50088,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Yoga for Older Adults",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -50553,11 +50525,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Independent Study",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -50610,11 +50582,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning Welding",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -50667,11 +50639,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Welding",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -50721,11 +50693,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning Gas Tungsten Arc Welding",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -50778,11 +50750,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Beginning Gas Metal Arc Welding",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -50832,11 +50804,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Gas Metal Arc Welding",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -50987,11 +50959,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Woodworking I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -51040,11 +51012,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Woodworking II",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -51345,11 +51317,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Special Topics in Woodworking: Introduction to Furniture Design",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -51391,11 +51363,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Special Topics in Woodworking: Introduction to Relief Carving",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -51444,11 +51416,11 @@
    ],
    "college": "Mendocino College",
    "college_id": 78,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Woodworking",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1

@@ -270,6 +270,24 @@ def record_names() -> dict[str, str]:
     return out
 
 
+class CollegeCourses(dict):
+    """slug -> {control number: title}: every active COCI course at a college, in an active program or not, read once
+    a college from kb/status/subject_courses/<slug>.json, the list the Subjects panel shows."""
+
+    def get(self, slug, default=None):
+        if slug not in self:
+            out, path = {}, os.path.join(HERE, "status", "subject_courses", "%s.json" % slug)
+            if os.path.exists(path):
+                doc = json.load(open(path))
+                at = {name: i for i, name in enumerate(doc["columns"])}
+                for rows in doc["codes"].values():
+                    for r in rows:
+                        if r[at["listed"]] == "COCI" and r[at["control"]] and r[at["title"]]:
+                            out[r[at["control"]].strip().upper()] = r[at["title"]]
+            self[slug] = out
+        return self[slug]
+
+
 def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_LIST,
                    crosswalk_path: str | None = None) -> dict:
     """What the join reads from COCI (the reviewer of #3979: the program course file, not MAP's May 20 course list,
@@ -296,7 +314,8 @@ def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_L
         if mis:
             mis_of_slug[slug] = mis
             slug_of_mis.setdefault(mis, slug)
-    ref = {"slugs": {}, "ctrl_college": {}, "slug_of_mis": slug_of_mis, "mis_of_slug": mis_of_slug, "info": info}
+    ref = {"slugs": {}, "ctrl_college": {}, "slug_of_mis": slug_of_mis, "mis_of_slug": mis_of_slug, "info": info,
+           "courses": CollegeCourses()}
 
     def put(slug, ctrl, key, title):
         s = ref["slugs"].setdefault(slug, {"titles": {}, "controls": {}})
@@ -357,6 +376,7 @@ def titles_agree(a: str | None, b: str | None) -> bool:
 
 # The confidence a row carries (Sam, 2026-11-28: no hard gates, a 0-100 bar; r-slo-gates-to-bars-restart-nightly).
 CONF_CONTROL = 95        # the outline's COCI control number is an active-program course at that college
+CONF_CONTROL_COCI = 90   # the control number is an active COCI course at that college that no active program lists
 CONF_CODE_TITLE = 90     # the code is an active-program course at that college, and the title agrees with COCI's
 CONF_CODE = 70           # the code matches; the title disagrees or could not be checked
 CONF_NORM_TITLE = 60     # only norm_code matches (one word of the subject), and the title agrees
@@ -382,11 +402,15 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
         return {"match": "control_number", "confidence": CONF_CONTROL, "flags": [], "record_code": act["by_key"][ck],
                 "coci_title": sref["titles"].get(ck)}
     flags = ["control_other_college"] if other else []
+    # The title of the active COCI course this number names at this college, in an active program or not (S880, COBIx on
+    # #5587). The list fills a college at a time, so an empty one is still the list: test for None.
+    courses = ref.get("courses")
+    theirs = courses.get(slug).get(ctrl) if courses is not None and not other else None
     if not ctrl:
         flags.append("control_number_absent")
-    elif not c_mis:
+    elif not c_mis and not theirs:
         flags.append("control_number_unknown")
-    no_control = not ctrl or not c_mis
+    no_control = not ctrl or not (c_mis or theirs)
     k, n, ck2 = join_key(code), norm_code(code or ""), campus_key(code, slug)
     if k and k in act["by_key"]:
         matched, how = act["by_key"][k], "code"
@@ -397,9 +421,12 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
         matched, how = act["by_norm"][n], "norm_code"
         flags.append("code_norm_only")
     else:
+        if theirs:   # an active course no active program lists: its number names it as surely as a program course's
+            return {"match": "control_number_coci", "confidence": CONF_CONTROL_COCI,
+                    "flags": ["outside_active_programs"], "record_code": None, "coci_title": theirs}
         return {"match": "none", "confidence": CONF_NONE, "flags": flags + ["no_code_match"], "record_code": None,
                 "coci_title": None}
-    coci_title = sref["titles"].get(join_key(matched) or "")
+    coci_title = sref["titles"].get(join_key(matched) or "") or theirs
     if not coci_title:
         flags.append("title_unchecked")
         agree = False
@@ -437,6 +464,11 @@ def scored(code, title, control, home: dict, active: dict, ref: dict) -> tuple[d
         # carry no B; COCI files that control number under SBCC).
         mine = confidence_of(code, title, control, home["slug"], active, ref)
         if mine["record_code"] is not None:
+            return home, mine, ["coci_control_elsewhere"]
+        if conf["coci_title"] and not titles_agree(title, conf["coci_title"]):
+            # The number names another course there, so the number is the outline's mistake and the college that filed
+            # it keeps it (S880: Woodland's PE 11MR, Soccer Skills, printed the number of Citrus's PMET 130, Product
+            # Design and Development).
             return home, mine, ["coci_control_elsewhere"]
     return col, conf, flags
 
@@ -1134,6 +1166,30 @@ def guest_rows(courses: list, tenant: str, college: dict, active: dict, coci: di
     return rows
 
 
+# The flags scoring sets, so a settle replaces them and keeps the outline's own (missing_slos and its kind).
+SCORING_FLAGS = {"tenant_college_differs", "coci_control_elsewhere", "control_other_college", "control_number_absent",
+                 "control_number_unknown", "campus_prefix_dropped", "code_norm_only", "no_code_match", "title_unchecked",
+                 "title_differs", "outside_active_programs"}
+
+
+def settle_guest(rows: list[dict], colleges: dict, active: dict, coci: dict) -> dict:
+    """Scores filed guest rows again by today's rules, in place, with no reread; an outline's own words never change.
+    Returns {(old match, old confidence, new match, new confidence): rows} for the rows that moved."""
+    moved: dict = {}
+    for row in rows:
+        college, m, routed = scored(row["code_printed"], row["title"], row["control_number"], colleges[row["tenant"]],
+                                    active, coci)
+        new = {"code": m["record_code"] or row["code_printed"], "named_by": [college["slug"]],
+               "college": college["college"], "college_id": college["college_id"], "match": m["match"],
+               "coci_title": m["coci_title"], "confidence": 0 if row.get("why_none") else m["confidence"],
+               "flags": [f for f in row["flags"] if f not in SCORING_FLAGS] + routed + m["flags"]}
+        if any(row.get(k) != v for k, v in new.items()):
+            key = (row["match"], row["confidence"], new["match"], new["confidence"])
+            moved[key] = moved.get(key, 0) + 1
+            row.update(new)
+    return moved
+
+
 def guest_head(run: str, tenant: str, slug: str, meta: dict) -> dict:
     return {"run": run, "road": "elumen_guest", "host": GUEST_API + " (tenant %s.elumenapp.com)" % tenant,
             "system": SYSTEM_GUEST, "source_kind": "course_outline", "slugs": slug, "wanted": meta.get("listed"),
@@ -1212,6 +1268,8 @@ def main(argv=None) -> int:
     ap.add_argument("--full", action="store_true", help="every outline (laccd) or every course of --tenants (guest)")
     ap.add_argument("--tenants", default="", help="guest: comma list of tenants (default all of GUEST_TENANTS)")
     ap.add_argument("--delay", type=int, default=0, help="ms between calls (laccd 2000, guest 1200; guest never <1000)")
+    ap.add_argument("--settle", nargs="+", default=[], metavar="READ",
+                    help="score filed guest reads again by today's rules, in place; reads no site")
     ap.add_argument("--matrix", action="store_true", help="print the workflow's job list (JSON) and stop")
     ap.add_argument("--new-only", action="store_true",
                     help="guest --full: read whole only the courses the loaded records name that no filed read holds SLOs for")
@@ -1225,6 +1283,19 @@ def main(argv=None) -> int:
         if unknown:
             raise SystemExit("unknown tenant(s): %s" % ", ".join(unknown))
         print(json.dumps(want))
+        return 0
+    if a.settle:
+        coci = coci_reference()
+        for path in a.settle:
+            doc = json.load(open(path))
+            colleges = guest_colleges(sorted({r["tenant"] for r in doc["rows"]}))
+            moved = settle_guest(doc["rows"], colleges, active_courses(), coci)
+            with open(path, "w") as fh:
+                json.dump(doc, fh, ensure_ascii=False, indent=1)
+                fh.write("\n")
+            print("%s: %d rows, %d moved" % (os.path.relpath(path, os.path.dirname(HERE)), len(doc["rows"]), sum(moved.values())))
+            for (m0, c0, m1, c1), n in sorted(moved.items(), key=lambda kv: -kv[1]):
+                print("  %4d  %s %s -> %s %s" % (n, m0, c0, m1, c1))
         return 0
     if not a.trial and not a.full:
         ap.error("--trial N or --full")

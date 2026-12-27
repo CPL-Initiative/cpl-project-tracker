@@ -642,6 +642,56 @@ def _():
     assert not re.search(r"open\([^)]*token|print\([^)]*_token", src), "the token reaches a file or a log"
 
 
+def _two_colleges():
+    """Two made-up colleges, one course on an active program at each, and the state's active course list for both."""
+    info = {s: {"slug": s, "college": n, "college_id": i} for s, n, i in (("here", "Here College", 1), ("there", "There College", 2))}
+    ref = {"slugs": {"here": {"titles": {}, "controls": {"CCC000000001": R.join_key("WELD 10")}}, "there": {"titles": {}, "controls": {}}},
+           "ctrl_college": {"CCC000000001": "111", "CCC000000009": "222"}, "slug_of_mis": {"111": "here", "222": "there"},
+           "mis_of_slug": {"here": "111", "there": "222"}, "info": info,
+           "courses": {"here": {"CCC000000002": "Ethics in Justice", "CCC000000003": "Pipe Welding"}, "there": {"CCC000000009": "Product Design"}}}
+    act = {s: {"by_key": {R.join_key(c): c for c in cs}, "by_norm": {}} for s, cs in (("here", ["WELD 10", "WELD 20"]), ("there", []))}
+    return info, ref, act
+
+
+@check("ACTIVE, IN NO PROGRAM: a number on the college's own active list ranks 90, flagged; one on no list stays at 30")
+def _():
+    info, ref, act = _two_colleges()
+    m = R.confidence_of("ADJ 160", "Ethics in Justice", "CCC000000002", "here", act, ref)
+    assert (m["match"], m["confidence"], m["flags"], m["record_code"]) == ("control_number_coci", 90, ["outside_active_programs"], None), m
+    assert R.confidence_of("ADJ 161", "Ethics", "CCC000000077", "here", act, ref)["confidence"] == 30
+    assert R.confidence_of("ADJ 160", "Product Design", "CCC000000009", "here", act, ref)["confidence"] == 30, "another college's number was lifted"
+    assert R.confidence_of("ADJ 160", "Ethics in Justice", "CCC000000002", "here", act, {k: v for k, v in ref.items() if k != "courses"})["confidence"] == 30
+
+
+@check("A CODE JOIN reads its title from the active list when the program file has none: 90 when they agree, 70 when they differ")
+def _():
+    info, ref, act = _two_colleges()
+    m = R.confidence_of("WELD 20", "Pipe Welding", "CCC000000003", "here", act, ref)
+    assert (m["confidence"], m["record_code"], m["flags"]) == (90, "WELD 20", []), m
+    m = R.confidence_of("WELD 20", "Floral Arrangement", "CCC000000003", "here", act, ref)
+    assert m["confidence"] == 70 and "title_differs" in m["flags"], m
+
+
+@check("A NUMBER THAT NAMES ANOTHER COURSE elsewhere is the outline's mistake: the college that filed it keeps it")
+def _():
+    info, ref, act = _two_colleges()
+    col, m, flags = R.scored("PE 11MR", "Soccer Skills", "CCC000000009", info["here"], act, ref)
+    assert col["slug"] == "here" and flags == ["coci_control_elsewhere"] and m["confidence"] == 30, (col, m, flags)
+    col, m, flags = R.scored("PD 1", "Product Design", "CCC000000009", info["here"], act, ref)
+    assert col["slug"] == "there" and flags == ["tenant_college_differs"] and m["confidence"] == 90, (col, m, flags)
+
+
+@check("SETTLE scores filed rows again in place: its words and its own flags stay, and a second pass moves nothing")
+def _():
+    info, ref, act = _two_colleges()
+    row = {"tenant": "t", "code_printed": "ADJ 160", "code": "ADJ 160", "title": "Ethics in Justice", "control_number": "CCC000000002", "why_none": None,
+           "outcomes": ["Explain ethics."], "match": "none", "confidence": 30, "flags": ["missing_objectives", "no_code_match"], "college": "Here College",
+           "college_id": 1, "named_by": ["here"], "coci_title": None}
+    assert R.settle_guest([row], {"t": info["here"]}, act, ref) == {("none", 30, "control_number_coci", 90): 1}
+    assert row["flags"] == ["missing_objectives", "outside_active_programs"] and row["outcomes"] == ["Explain ethics."], row
+    assert R.settle_guest([row], {"t": info["here"]}, act, ref) == {}
+
+
 def main():
     failed = 0
     for name, fn in checks:

@@ -391,11 +391,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Creative Stitchery",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2233,11 +2233,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Ceramics: Throwing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2808,11 +2808,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Pre-Season Conditioning for Intercollegiate Basketball",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2858,11 +2858,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Basketball for Women, Fall Semester",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2908,11 +2908,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Basketball for Women, Spring Semester",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2958,11 +2958,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Basketball for Men, Fall Semester",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3008,11 +3008,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Basketball for Men, Spring Semester",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3058,11 +3058,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Pre-Season Conditioning for Intercollegiate Women's Golf",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3108,11 +3108,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Pre-Season Conditioning for Intercollegiate Men's Golf",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3158,11 +3158,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Golf for Women",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3208,11 +3208,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Golf for Men",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3263,11 +3263,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Intercollegiate Cross Country",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3316,11 +3316,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Preseason Cross Country",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3878,11 +3878,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Hybrid, Electric Vehicle and Alternative Propulsion Technology",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4368,11 +4368,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Equipment Operations",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4465,11 +4465,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Masonry Construction",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5987,11 +5987,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Developing Capable Young People",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -6487,11 +6487,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Parenting Principles and Communications",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -6718,11 +6718,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Selected Studies in Child Development",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7773,11 +7773,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Law Enforcement Responder Skills",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -7825,11 +7825,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Police Explorer Academy I",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8216,11 +8216,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "PC 832 Firearms",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8280,11 +8280,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "PC 832 Arrest",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8332,11 +8332,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Laws of Arrest, Search & Seizure",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8387,11 +8387,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Arrest and Firearms",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8655,11 +8655,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "CPR/AED & First Aid",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -8708,11 +8708,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Emergency Medical Technician",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9640,11 +9640,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Ethical Leadership For Instructors",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9691,11 +9691,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Structural Collapse Specialist 1",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9742,11 +9742,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Structural Collapse Specialist 2",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9792,11 +9792,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Lithium Ion Battery Operations",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9844,11 +9844,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Explorer Academy",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9941,11 +9941,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Command and Control: Aircraft Rescue Fire Fighting (ARFF)",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -9989,11 +9989,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Big Rig Technician",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10564,11 +10564,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "First Receiver Operations & Decontamination for Healthcare",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -10788,11 +10788,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Open Water Rescue Boat Operator - Large Vessel",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -14238,11 +14238,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to College Life",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15243,11 +15243,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Investments",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15535,11 +15535,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Digital Photography",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15739,11 +15739,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "CPR & First Aid",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15791,11 +15791,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Citizenship for Immigrants",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15847,11 +15847,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "BLS-CPR",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -15952,11 +15952,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Certified Home Health Aide",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16296,11 +16296,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Emergency Medical Technician",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16344,11 +16344,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Equipment Operations",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16439,11 +16439,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Open Skills Nursing Lab",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16486,11 +16486,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Medical Terminology",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16536,11 +16536,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Phlebotomy Technician",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16581,11 +16581,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Phlebotomy Technician Practical Experience",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16630,11 +16630,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Certified Nursing Assistant-Lecture",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16745,11 +16745,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Anatomy and Physiology for Allied Health",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -16899,11 +16899,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Certified Nursing Assistant-Clinical",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -17217,11 +17217,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Identification of Cardiac Rhythm Strips",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -17270,11 +17270,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "IV Therapy Techniques for Nurses",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -18024,11 +18024,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "LVN-ADN Transition",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -18075,11 +18075,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Gerontological Nursing",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -18221,11 +18221,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Golf",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -18365,11 +18365,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Basketball 3",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -18514,11 +18514,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Advanced Golf",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -18565,11 +18565,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Competitive Golf",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -18615,11 +18615,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Sport Psychology",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -19488,11 +19488,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Selected Topics in Psychology",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -19534,11 +19534,11 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "none",
-   "coci_title": null,
-   "confidence": 30,
+   "match": "control_number_coci",
+   "coci_title": "Selected Studies in Psychology",
+   "confidence": 90,
    "flags": [
-    "no_code_match"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
