@@ -135,7 +135,7 @@ collected). Beside them, PROGRAMS_DIR/<slug>.outcomes.json for each harvested co
                   {"schema", "college", "slug", "basis": "committed files only",
                    "courses": {"slo_courses", "objective_courses", "read_at", "sources": [...],
                                "by_subject": [{"subject", "slo_courses", "objective_courses"}]},
-                   "programs": [{"cn", "title", "award", "outcomes": ["<the record's own words>", ...]}]}
+                   "programs": [{"cn", "title", "award", "outcomes": ["<the record's own words>", ...][, "set_by": "department"]}]}
 programs are the filed records' program learning outcomes (record.program.outcomes), text; courses are counts only,
 from the committed course-outline reads (kb/course_outcomes/<folder>/read_*.json, trial folders left out), a course
 counted once on its normalized key (d-course-key-normalized-s648) and attributed through each row's named_by. The
@@ -167,6 +167,7 @@ PROGRAMS_DIR = "kb/status/commons_data_programs"   # the per-college cause sidec
 CROSSWALK_DIR = "kb/college_identity"   # the newest dated baseline, asked of kb/_college_identity_latest.py
 COLLEGE_DIR = "kb/program_requirements_college"
 SLO_QUEUE = "kb/course_outcomes/queue.json"
+SET_BY_DEPARTMENT = "outcomes_set_by_the_department"   # a list the college sets for a department (kb/_program_outcomes_add.py)
 SCOUTS = "kb/harvest_scouting/scout-*.json"
 SPOT_CHECKS = "kb/spot_checks/*.check.json"
 SPOT_LATER = ".later.json"   # ours, beside <name>.check.json
@@ -620,7 +621,8 @@ def college_outcomes(root: str, harvested: dict) -> dict:
             o = [str(x).strip() for x in o if str(x or "").strip()]
             if o:
                 plos.append({"cn": G.norm_cn(r.get("control_number") or f[:-5]), "title": r.get("title"),
-                             "award": r.get("award"), "outcomes": o})
+                             "award": r.get("award"), "outcomes": o,
+                             **({"set_by": "department"} if (r.get("plo_handover") or {}).get("flag") == SET_BY_DEPARTMENT else {})})
         plos.sort(key=lambda x: ((x["title"] or "").lower(), x["cn"]))
         s = slo.get(slug)
         subjects = []

@@ -177,6 +177,18 @@ function click(w, root, value) {
   check("(g) outcomes show as printed, one per item",
     det && [...det.querySelectorAll("li")].map((li) => li.textContent).join("|") === withOut.record.program.outcomes.join("|"));
   check("(g) the summary counts them", det && /\(2\)/.test(det.querySelector("summary").textContent));
+  // Outcomes added from another page than the program's own (checks.plo_handover, S880) never say the catalog.
+  const said = (application) => {
+    T._renderRoepProgram(root, Object.assign({}, withOut, { plo: application ? { application } : null }));
+    return root.querySelector("details.cplpw-routcomes").textContent;
+  };
+  check("(g) the catalog's own outcomes say the catalog, and nothing about a department",
+    [null, "own_page", "catalog_section"].every((a) => /as the catalog prints them \(2\)/.test(said(a)) && /Copied word for word from the \S* ?catalog;/.test(said(a)) && !/department/.test(said(a))), said(null));
+  check("(g) a department's list says who set it, and names the college's outcomes page instead of the catalog",
+    /as the college prints them \(2\)/.test(said("department_set")) && /Set by the department for all its programs\./.test(said("department_set"))
+    && /from the college’s learning outcomes page;/.test(said("department_set")) && !/catalog/.test(said("department_set")), said("department_set"));
+  check("(g) outcomes from the public curriculum view name it instead of the catalog",
+    /from the college’s public curriculum view;/.test(said("public_view")) && !/catalog|department/.test(said("public_view")), said("public_view"));
 
   const broken = { key: "x", college: "X", title: "Y" };
   T._renderRoepProgram(root, broken);
