@@ -1,0 +1,54 @@
+{
+ "_readme": "Missing pieces run (Sam, 2026-12-26; docs/plans/missing_pieces_run_plan.md, step 1), second page read. CSU San Bernardino's list of outline sites (run 52114121551) gives a public search for MiraCosta, for Yuba College's older CurricUNET and for Pasadena City College that our path registry never tried, and Yuba's committee page links its eLumen page. One load each, robots.txt first, no sign-in: a page that asks for one, or that answers a challenge, is left there.",
+ "college": "Yuba College",
+ "questions": {
+  "outline_address": "Whether the page opens without a sign-in and lists the college's course outlines, and the address it reads them from."
+ },
+ "keywords": [
+  "elumen",
+  "outlines? of record",
+  "public",
+  "course"
+ ],
+ "pages": [
+  {
+   "url": "https://yc.yccd.edu/academics/curriculum-committee/elumen/",
+   "answers": [
+    "outline_address"
+   ],
+   "retry": true,
+   "links": "elumen|curric|outline|public",
+   "links_cap": 80
+  },
+  {
+   "url": "http://yc.curricunet.com/publicsearch/index",
+   "answers": [
+    "outline_address"
+   ],
+   "retry": true,
+   "links": "http",
+   "links_cap": 80,
+   "network": true
+  },
+  {
+   "url": "http://miracosta.curricunet.com/PublicSearch/Index/",
+   "answers": [
+    "outline_address"
+   ],
+   "retry": true,
+   "links": "http",
+   "links_cap": 80,
+   "network": true
+  },
+  {
+   "url": "https://webcms.pasadena.edu/webcms/PublicAccess.aspx",
+   "answers": [
+    "outline_address"
+   ],
+   "retry": true,
+   "links": "http",
+   "links_cap": 80,
+   "network": true
+  }
+ ]
+}
