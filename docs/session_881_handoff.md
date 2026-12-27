@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 100 (written Dec 27, 21:42Z)
+
+- **#5621: COBIx found no blockers on the FIRST head** (`f4aa58208`, comment 8131102844; live check about 21:50Z by its clock: all 788 keys match one row each, all still empty; the rollbacks undo exactly what the loads add). **The head is now `b9c8b4f09`** (two lines in `.github/pages_allowlist.txt`), so the verdict must name it: when `test` is green there, post *Ready for COBIx review on* and the full sha, say the only change is those two lines, and that its item 6 (recheck rows in `kb/program_outcomes_leads.json`) is carried by the next round's branch (the helper has it).
+- No tests to wait on by hand: events and the 22:15Z check-in cover #5621 and #5622.
+
 ## NEWEST STATE, 99 (written Dec 27, 21:40Z)
 
 - **THE M-ID LIFE SLIDE IS LIVE,** seen in a browser at 21:38Z: `#commons/lists/slides/lifecycle` (slide 7 of 29; the address word is `lifecycle`, not `life`). Told to Sam this turn, as promised.
