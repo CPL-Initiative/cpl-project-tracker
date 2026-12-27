@@ -29,6 +29,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 115 (Dec 27, 22:25Z by the clock)
+
+- **Round 1 is live and read back at 22:24Z:** 688 records, 2,129 outcomes, as declared. **Round 2:** PR 5627 ee323707a295dd0df879b85d461f148969e528f8 (100 records, marker only, worktree `plo`). COBIx reviews it by path; post the Ready line when `test` is green. After it: read back, fill `LIVE_RESULT` for both rounds.
+- **CPL Pathways front page:** I looked at the picture and it follows the mock. Sam gets the picture next (`$S/walk_mock/20261227_CPL_Pathways_live_front_page.png`); then open its pull request from worktree `front`. My default: it goes live once its tests pass, since Sam approved building it from the mock.
+
 ## NEWEST STATE, 114 (Dec 27, 22:24Z by the clock)
 
 - **#5626 merged 22:22Z,** so `supabase-migrate.yml` writes round 1 now. Next: read back (De Anza 225 records and 759 outcomes, Rio Hondo 212 and 932, Santiago Canyon 251 and 438), then round 2 in its own pull request from worktree `plo` (marker: `file=kb/migrations/2026-12-27_s880_plo_round_2.sql`, `name=s880_plo_round_2`), with those counts in its text.
