@@ -1277,11 +1277,13 @@ GAVILAN_RECALL = os.path.join(HERE, "course_outcomes", "gavilan_recall.json")
 # Citrus College's CourseLeaf outlines print Course Objectives and no SLOs (S778), and Citrus SLOs are on hold (Sam,
 # 2026-12-07, 8:20 AM PT, relayed by COBIx on #4307): its count opens an objectives load.
 CITRUS_RECALL = os.path.join(HERE, "course_outcomes", "citrus_recall.json")
+# Madera's outline names its author, so its trial files no page and its twelve were counted by eye (S880).
+MADERA_RECALL = os.path.join(HERE, "course_outcomes", "madera_recall.json")
 RECALL_BY_HOST = {"ccsf.curricunet.com": CCSF_RECALL, "riohondo.curriqunet.com": RIO_HONDO_RECALL,
                   "saddleback.curriqunet.com": {"saddleback": SADDLEBACK_RECALL,
                                                 "irvine_valley": IRVINE_VALLEY_RECALL},
                   "lan.curriqunet.com": PERALTA_RECALL, "www.gavilan.edu": GAVILAN_RECALL,
-                  "catalog.citruscollege.edu": CITRUS_RECALL}
+                  "catalog.citruscollege.edu": CITRUS_RECALL, "madera.curriqunet.com": MADERA_RECALL}
 # An objectives-only host: its outline prints objectives and no SLOs, so a trial of it is judged by the pages it parsed
 # objectives on, where every other host's is judged by its pages with outcomes (S782). The counts, the 12-page floor
 # and the 90% share stay as they are.
