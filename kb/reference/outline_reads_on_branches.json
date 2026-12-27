@@ -12,12 +12,30 @@
    "slugs": "college_of_the_canyons"
   },
   {
+   "path": "kb/course_outcomes/elumen_canyons/read_52124287558_p1of2.json",
+   "at": "2026-12-27T15:48:29Z",
+   "wanted": 1971,
+   "slice": 980,
+   "trial": false,
+   "branch": "claude/slo-yuba-canyons-s880",
+   "slugs": "college_of_the_canyons"
+  },
+  {
    "path": "kb/course_outcomes/elumen_canyons/read_52124287558_p2of2.json",
    "at": "2026-12-27T15:48:29Z",
    "wanted": 1971,
    "slice": 980,
    "trial": false,
    "branch": "claude/slo-elumen-yuba-s880",
+   "slugs": "college_of_the_canyons"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_canyons/read_52124287558_p2of2.json",
+   "at": "2026-12-27T15:48:29Z",
+   "wanted": 1971,
+   "slice": 980,
+   "trial": false,
+   "branch": "claude/slo-yuba-canyons-s880",
    "slugs": "college_of_the_canyons"
   },
   {
@@ -72,6 +90,15 @@
    "slice": 801,
    "trial": false,
    "branch": "claude/slo-elumen-yuba-s880",
+   "slugs": "yuba"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json",
+   "at": "2026-12-27T15:05:34Z",
+   "wanted": 805,
+   "slice": 801,
+   "trial": false,
+   "branch": "claude/slo-yuba-canyons-s880",
    "slugs": "yuba"
   }
  ],
