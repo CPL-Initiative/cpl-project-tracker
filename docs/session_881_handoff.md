@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 72 (written Dec 27, about 20:27Z)
+
+- **#5610's mend is committed, not pushed:** `$S/swap`, `07393c059` on `claude/find-and-replace-s880`. Undo goes one title at a time, a title someone saved since stays, two training sites are never joined. `tests/cc_find_and_replace.test.js` 29/29 (floor raised to 29); `scripts/a11y.js commons-lists-replace` passes; `commons_save` 50 passed. **Three related tests had been cut off by a time limit when run together** (`canonical_lists_exhibits`, `cc_combinations_waiting`, `cc_link_map`): rerun one at a time, results in `$S/mv/swap_rel.log` (want exit=0 for each). Then push, update the pull request's text (`$S/posts/pr_swap.md`), answer COBIx (options 1, 2 and 3 done; `commons_save.take` left as it is, because its own check (4b) needs it; note 5 on the undoer's name predates this pull request), and post *Ready for COBIx review on <head>* once `test` is green.
+- **Oxnard is live** (633 courses with outcomes, 630 with objectives). Live courses with outcomes: Ventura 867, Moorpark 849, Oxnard 633, Canyons 1,948, Yuba 798.
+- Notifications read at 20:19Z, 0 left. The 20:11Z check-in has fired: arm a new one while a pull request waits.
+
 ## NEWEST STATE, 71 (written Dec 27, about 20:22Z)
 
 **SAM, typed about 12:15 PM PT, on the slide's picture, verbatim:** *"lifecycle looks great!"*
