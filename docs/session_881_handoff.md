@@ -24,6 +24,12 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 45 (17:52Z, after the nineteenth compact)
+- **Re-read:** the ten memories, the shared page, Dec 25 to 27 rulings, and for the first time in many compacts the three lanes (commons, common-subjects-reference, my-college-action-page).
+- **The first write is running:** `supabase-migrate.yml` run 52147479041 (started 17:47:42Z). **Accessibility on #5604: all eight slide checks pass.** #5604 and #5605: `test` still running on their heads (the *cancelled* one is the run the label replaced).
+- **Lane lines to fix at the next lane change:** commons (*GOING IN: 3,674 rows* becomes 3,184 plus the 40; *UNDER WAY: the slides* becomes #5604; *TESTED, NOT ON A PAGE* gains Sam's Dec 27 ruling, on #5605), common-subjects-reference line 111 (3,674, 2,604 and 754 become 2,685 and 499), my-college-action-page (*creditforbeingyou* and his second addition are on the mock; #5592 is merged).
+- **C-ID pattern folds:** `kb/_build_cid_pattern_folds.py --refresh` and `kb/fold_rulings.py` after both groups are live.
+
 ## NEWEST STATE, 44 (17:49Z)
 - **#5598 merged 17:47:41Z:** the 2,685 rulings apply from `main` (`supabase-migrate.yml`). Read them live by cohort (316 + 2,369, total 50,651) before saying they are in; then the receipt, the 499-row `.apply` pull request (COBIx wants the same key join on its head), then `moves40`.
 
