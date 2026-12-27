@@ -1,0 +1,103 @@
+IMPERIAL COMMUNITY COLLEGE DISTRICT 
+ IMPERIAL VALLEY COLLEGE
+Course Outline of Record
+DIVISION: Industrial Technology	DATE: Sep 23, 2020
+COURSE: ELTR 120 - Electronic Devices	UNITS: 4.00
+LEC HRS: 54.00	ACTIVITY LAB HRS: 0.00	LAB HRS: 54.00
+OUT OF CLASS HRS: 108.00	TOTAL STUDENT LEARNING HRS: 216.00
+CLASS SIZE: 30	ONLINE CLASS SIZE: 30	LARGE QUOTA: No
+
+I. COURSE/CATALOG DESCRIPTION:
+This course covers a study of basic electronics laws and components in dc circuits. It emphasizes voltage, current, and resistance relationships. An introduction to magnetism is also included. (CSU)
+
+
+II. REQUISITES:
+None
+III. GRADING CRITERIA:
+Letter Grade Only
+IV. MEASURABLE COURSE OBJECTIVES:
+Upon satisfactory completion of the course, students will be able to:
+Demonstrate the correct safety practices and procedures used in the laboratory.
+Properly operate and accurately read conventional d.c. meters; utilize dc meters in testing various circuits.
+Demonstrate the function and purpose of potentiometers and rheostats.
+Construct resistive circuits utilizing the protoboard, resistors, and conventional handtools.
+Experimentally validate Ohm’s law expression.
+Recognize series of circuits and compare mathematical relationships and calculations to the measured values.
+Construct series aiding and opposing circuits and measure current and voltage, and anticipate correct polarity of connections.
+Accurately measure current in parallel circuits utilizing Ohm’s Law to verify measurements.
+Understand magnetism and magnetic units.
+Construct, test, and troubleshoot various series dc circuits.
+Construct, test, and troubleshoot various parallel dc circuits.
+Experimentally validate Kirchoff’s voltage and current laws.
+V. CORE CONTENT:
+Lecture Outline
+Safety practices and procedures
+Utilizing conventional dc meters in testing various circuits
+Potentiometers and rheostats
+Resistive circuits
+Ohm’s Law
+Mathematical relationships of circuits to measured value
+Current, voltage, and polarity
+Current in parallel circuits
+Magnetism and magnetic units
+Series dc circuits
+Parallel dc circuits
+Kirchoff’s voltage and current laws
+VI. METHODS OF EVALUATION:
+Class Activity
+Essay
+Mid-Term/Final Exam(s)
+Objective
+Oral Assignments
+Problem Solving Exercise
+Quizzes
+Skill Demonstration
+Written Assignments
+VII. INSTRUCTIONAL METHODOLOGY:
+Audio Visual
+Computer Assisted Instruction
+Demonstration
+Discussion
+Distance Learning:
+Hybrid Only
+Group Activity
+Individual Assistance
+Lab Activity
+Lecture
+Simulation/Case Study
+VIII. ASSIGNMENTS:
+Out-of-class:
+Students will read ten chapters from the textbook related to resistive circuits in different configurations. Students will complete two 6-10 pages research papers related to practical applications of dc resistive circuits.
+Reading and Writing:
+Students will write technical essays related to the principles of Ohm’s Law and Watt’s Law. Students will complete 25 in-class experiments related to dc basic circuits using resistors, batteries, dc power supplies and multimeters.
+IX. TEXTBOOK(S) AND SUPPLEMENT(S):
+Textbook
+Floyd, Thomas L. & Buchla, David M.. 2013. Electronic Fundamentals: A Sytmes Approach. 1st Ed. Pearson Education Limited. ISBN: 978-0133143638.
+Periodical
+Penton Media Electronic Design Magazine. monthly , 2017
+X. STUDENT LEARNING OUTCOMES:
+Upon course completion, the successful student will have acquired new skills, knowledge, and or attitudes as demonstrated by being able to:
+Familiarize with Resistive AC circuits and their basic formulas.
+Describe the function of Inductors in DC and AC circuits using their voltage and current equations.
+Analyze series RL circuits and obtain their respective behavior equations.
+Construct, test and troubleshoot various series circuits using Resistors, Inductors, and Capacitors.
+XI. ADDENDUM:
+
+Online Hybrid (51% or more of course is held on-campus)
+
+This course complies with the IVC Regular Effective and Substantive Contact Guidelines by providing the following contact types:
+
+Orientation at start of course - Once
+Announcements/Bulletin Boards - Weekly
+Chat Rooms - Weekly
+Feedback on Assessments - Weekly
+Inbox - Weekly
+Discussion Boards - Weekly or as needed
+Virtual Office Hours - Weekly
+Email Communication - As needed
+Teleconferencing - As needed
+Online Group Collaboration - As needed
+Scheduled Face-to-Face Meetings - As needed
+Other (describe) - As needed to meet course objectives
+
+This course complies with the American's with Disabilities Act Section 508 as described in the IVC Distance Education Handbook

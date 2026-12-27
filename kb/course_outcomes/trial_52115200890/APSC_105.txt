@@ -1,0 +1,69 @@
+IMPERIAL COMMUNITY COLLEGE DISTRICT 
+ IMPERIAL VALLEY COLLEGE
+Course Outline of Record
+DIVISION: Industrial Technology	DATE: Feb 15, 2018
+COURSE: APSC 105 - SCADA/Telecommunications Technician V	UNITS: 4.00
+LEC HRS: 72.00	ACTIVITY LAB HRS: 0.00	LAB HRS: 0.00
+OUT OF CLASS HRS: 144.00	TOTAL STUDENT LEARNING HRS: 216.00
+CLASS SIZE: 20	ONLINE CLASS SIZE:	LARGE QUOTA: No
+
+I. COURSE/CATALOG DESCRIPTION:
+Instruction in distribution line installation, maintenance, repair, and removal. Training in the use of hot sticks and gloves. An overview of pole top transformer, transmission and distribution line replacement, and working on de-energized transmission lines. Advanced review of high voltage AC systems, and advanced mathematical review. (Nontransferable, AA/AS degree only)
+
+
+II. REQUISITES:
+PREREQUISITES: ELTT 104
+III. GRADING CRITERIA:
+Letter Grade Only
+IV. MEASURABLE COURSE OBJECTIVES:
+Upon satisfactory completion of the course, students will be able to:
+Practice standard safety procedures appropriate to the power utility industry.
+Recognize and deal appropriately with hazardous materials in the power utility industry.
+Demonstrate an ability to install, remove, maintain, and repair distribution and transmission lines.
+Possess the ability to work on de-energized transmission lines.
+Demonstrate the proper methods to install fiber optic connections.
+Demonstrate the proper use of hot sticks and gloves while working on energized lines.
+V. CORE CONTENT:
+Lecture Outline
+Telecommunications safety procedures
+Recognition and management of hazardous materials.
+Distribution grids and lines
+Transmission lines and systems
+Fiber optic systems
+De-energized and energized lines
+VI. METHODS OF EVALUATION:
+Class Activity
+Essay
+Mid-Term/Final Exam(s)
+Objective
+Oral Assignments
+Problem Solving Exercise
+Quizzes
+Skill Demonstration
+Written Assignments
+VII. INSTRUCTIONAL METHODOLOGY:
+Audio Visual
+Computer Assisted Instruction
+Demonstration
+Discussion
+Group Activity
+Individual Assistance
+Lab Activity
+Lecture
+Simulation/Case Study
+VIII. ASSIGNMENTS:
+Out-of-class:
+Students are expected to spend a minimum of three hours per unit per week in class and on outside assignments, prorated for short-term classes. Outside class assignments will include reading assigned textbooks, handouts, completion of exercises, periodic research, critiquing and analyzing problems, and attending safety meetings.
+Reading and Writing:
+REQUIRED WRITING: Written homework assignments consisting of nine to ten pages in length, which involve problem-solving analyzation in construction measurements.
+IX. TEXTBOOK(S) AND SUPPLEMENT(S):
+Textbook
+Axelson, Jan. 2008. Serial Port Complete: COM Ports, USB Virtual COM Ports, and Ports for Embedded Systems (Complete Guides series). 2nd Lakeview Research. ISBN: 978-1931448062.
+Boyer, Stuart A. 2010. Scada: Supervisory Control And Data Acquisition . 4th ISA: The Instrumentation, Systems, and Automation Society. ISBN: 978-1936007097.
+Gordon Clarke CP Eng BEng MBA and Deon Reynders Pr Eng BSc MBA. 2004. Practical Modern SCADA Protocols. 1st Newnes . ISBN: 9780750657990.
+Joseph A. Pecar and David A. Garbin. 2000. Telecom Factbook. 2nd McGraw Hill . ISBN: 9780071351638.
+X. STUDENT LEARNING OUTCOMES:
+Upon course completion, the successful student will have acquired new skills, knowledge, and or attitudes as demonstrated by being able to:
+Identify the different supervisory and data acquisition (SCADA) equipment, protocols and diagnostic tools.
+XI. ADDENDUM:
+None

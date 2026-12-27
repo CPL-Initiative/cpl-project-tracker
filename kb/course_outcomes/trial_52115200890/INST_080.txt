@@ -1,0 +1,113 @@
+IMPERIAL COMMUNITY COLLEGE DISTRICT 
+ IMPERIAL VALLEY COLLEGE
+Course Outline of Record
+DIVISION: Industrial Technology	DATE: Mar 26, 2025
+COURSE: INST 080 - Instrumentation I	UNITS: 3.00
+LEC HRS: 36.00	ACTIVITY LAB HRS: 0.00	LAB HRS: 54.00
+OUT OF CLASS HRS: 72.00	TOTAL STUDENT LEARNING HRS: 162.00
+CLASS SIZE: 24	ONLINE CLASS SIZE:	LARGE QUOTA: No
+
+I. COURSE/CATALOG DESCRIPTION:
+This course provides students with the basic knowledge and understanding of instrumentation technology, including basic electrical, installation of instrumentation devices, tubing and fittings, device selection and an understanding of process control equipment. Students will gain understanding of industrial plant process equipment. (Nontransferable, AA/AS degree only)
+
+
+II. REQUISITES:
+None
+III. GRADING CRITERIA:
+Letter Grade Only
+IV. MEASURABLE COURSE OBJECTIVES:
+Upon satisfactory completion of the course, students will be able to:
+Understand the usage and application of various test equipment
+Understand electrical grounding/testing
+Understand circuit breakers
+Perform and demonstrate instrumentation installation
+Installation of tubing & fittings
+Understand usage and application of various transmitter configurations
+Understanding P&ID drawings
+Understand usage and applications of field communications i.e. Hart, modbus, etc.
+Understand calibration of field instruments
+Understand liquid level measuring and control instruments
+Understand temperature measuring and control instruments
+Interpret principles of automation process control instruments
+Understand control equipment
+Understand basic CMMS systems i.e. maximo,SAP
+Understand motor control and servo systems
+Understand plant water treatment
+Identify and measure analog circuit ranges
+Basic understanding of Electrical Single Line Diagram, process flow, and P&ID
+V. CORE CONTENT:
+Lecture Outline
+Test equipment 
+Electrical grounding/testing
+Circuit breakers
+Instrumentation installation
+Installation of tubing & fittings
+Transmitter configurations
+P&ID drawings
+Field communications i.e. Hart, modbus, etc.
+Calibration of field instruments
+Liquid level measuring and control instruments
+Temperature measuring and control instruments
+Automation process control instruments
+Control equipment
+CMMS systems i.e. maximo,SAP
+Motor control and servo systems
+Plant water treatment
+Analog circuit ranges
+Electrical Single Line Diagram, process flow, and P&ID
+Lab Outline
+Usage and application of various test equipment such as process meter and HART 475
+Analyze and troubleshoot/test electrical grounding
+Application and testing of circuit breakers
+Instrumentation installation
+Installation of tubing & fittings
+Transmitter configurations and applications
+P&ID drawings
+Measure and perform field communications i.e. Hart, modbus, etc.
+Calibration of field instruments
+Liquid level measuring and control instruments
+Temperature measuring and control instruments
+Demonstrate usage automation process control instruments
+Demonstrate usage of control equipment
+Preventative maintenance utilizing Computerized Maintenance Management Systems (CMMS) systems i.e. maximo, SAP
+Demonstrate usage of motor control and servo systems
+Perform power plant water treatment
+Demonstrate usage of analog circuit ranges
+Draw examples of Electrical Single Line Diagram, process flow, and P&ID
+VI. METHODS OF EVALUATION:
+Class Activity:
+Lab demonstrations, presentations.
+Mid-Term/Final Exam(s):
+Written and lab (skill performance demonstration) to determine proficiency in industrial instrumentation.
+Problem Solving Exercise
+Quizzes
+Skill Demonstration
+Written Assignments:
+2-3 reports that cover industrial instrumentation, summaries of procedures and policies, and safety documents.
+VII. INSTRUCTIONAL METHODOLOGY:
+Audio Visual
+Computer Assisted Instruction
+Demonstration
+Discussion
+Field Trips
+Group Activity
+Lab Activity
+Lecture
+Simulation/Case Study
+VIII. ASSIGNMENTS:
+Out-of-class:
+
+Students will review chapters in preparation for class meetings.  Discussion board postings regarding chapters.
+
+Reading and Writing:
+
+Students will be expected to read chapters prior to class meetings.  2-3 reports that cover instrumentation devices, summaries of procedures and policies, and safety documents.  Students will need to complete chapter reviews at the end of each chapter.
+
+IX. TEXTBOOK(S) AND SUPPLEMENT(S):
+Textbook
+Weedon Kirk. 2019. Instrumentation and Process Control. Seventh ATP. ISBN: 978-0-8269-3446-8.
+X. STUDENT LEARNING OUTCOMES:
+Upon course completion, the successful student will have acquired new skills, knowledge, and or attitudes as demonstrated by being able to:
+Students will be able to identify single line diagrams and troubleshoot various faults.
+XI. ADDENDUM:
+None

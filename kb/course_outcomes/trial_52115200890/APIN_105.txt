@@ -1,0 +1,97 @@
+IMPERIAL COMMUNITY COLLEGE DISTRICT 
+ IMPERIAL VALLEY COLLEGE
+Course Outline of Record
+DIVISION: Industrial Technology	DATE: Mar 27, 2024
+COURSE: APIN 105 - Instrument Technician V	UNITS: 4.00
+LEC HRS: 72.00	ACTIVITY LAB HRS: 0.00	LAB HRS: 0.00
+OUT OF CLASS HRS: 144.00	TOTAL STUDENT LEARNING HRS: 216.00
+CLASS SIZE: 20	ONLINE CLASS SIZE:	LARGE QUOTA: No
+
+I. COURSE/CATALOG DESCRIPTION:
+Instruction in inspecting, adjusting and repairing electrically and pneumatically operated instruments used to indicate and control operating conditions of turbines, furnaces, boilers and auxiliaries in steam, gas, and hydro generating plant. (Nontransferable, AA/AS degree only)
+
+
+II. REQUISITES:
+PREREQUISITES: ELTT 104
+III. GRADING CRITERIA:
+Letter Grade Only
+IV. MEASURABLE COURSE OBJECTIVES:
+Upon satisfactory completion of the course, students will be able to:
+A. Understand fire resistant clothing/PPE basic care and use for the instrument technician/establishing an electrical safe work condition (lock-out-block-out).
+B. Electrical Drawings and current circuits
+Electrical drawings and circuits
+Electronic drawings
+Alternating current
+Alternating current circuits
+Rectification and basic electronic devices
+Analog circuit measurements
+C. Troubleshooting electrical and electronic circuits
+Basic test equipment
+Electrical grounding
+Controlling industrial motors
+Troubleshooting industrial control systems and output devices
+Voltage and frequency controllers
+Electronic process control
+Digital electronics
+V. CORE CONTENT:
+Lecture Outline
+Electrical Safety when working on or near energized equipment
+Fire-resistant clothing 
+PPE basic care and use for instrument technicians
+Establishing electrical safe work conditions (lock-out-block-out)
+Electrical Drawings and current circuits
+Electrical drawings and circuits
+Electronic drawings
+Alternating current 
+Alternating current circuits
+Rectification and basic electronic devices
+Analog circuit measurements
+Troubleshooting electrical and electronic circuits
+Basic test equipment
+Electrical grounding
+Controlling industrial motors
+Troubleshooting industrial control systems and output devices
+Voltage and frequency controllers
+Electronic process control
+Digital electronics
+VI. METHODS OF EVALUATION:
+Class Activity
+Essay
+Mid-Term/Final Exam(s)
+Objective
+Oral Assignments
+Problem Solving Exercise
+Quizzes
+Skill Demonstration
+Written Assignments
+VII. INSTRUCTIONAL METHODOLOGY:
+Audio Visual
+Computer Assisted Instruction
+Demonstration
+Discussion
+Group Activity
+Individual Assistance
+Lab Activity
+Lecture
+Simulation/Case Study
+VIII. ASSIGNMENTS:
+Out-of-class:
+REQUIRED WRITING: Written homework assignments consisting of nine to ten pages in length, which involve problem-solving analyzation in construction measurements.
+Reading and Writing:
+Students are expected to spend a minimum of three hours per unit per week in class and on outside assignments, prorated for short-term classes. Outside class assignments will include reading assigned textbooks, handouts, completion of exercises, periodic research, critiquing and analyzing problems, and attending safety meetings.
+IX. TEXTBOOK(S) AND SUPPLEMENT(S):
+Textbook
+Walt Boyes . 2010. Instrumentation Reference Book. 4th Butterworth-Heinemann. ISBN: 978-0750683081.
+Kirk, Franklyn W., Weedon, Thomas A., and Kirk, Philip. 2011. Instrumentation. 5th American Technical Publishers, Inc. ISBN: 978-0826934307.
+Culbertson, Shannon; Mendez, Mario. 2018. IID Administration Training. Schweitzer Engineering Laboratories, Inc. . ISBN: .
+Adams, Tracy, P.E.. 2014. SCADA System Fundamentals. CEDengneering.com. ISBN: .
+Manual
+Culbertson, Shannon IID SCADA Replacement Training Manuel. , 01-01-2018
+Text Other
+U.S. Department of the Interior Bureau of Reclamation Power Resources Office
+Reclamation Managing Water in the West. Hydroelectric Power 2005
+X. STUDENT LEARNING OUTCOMES:
+Upon course completion, the successful student will have acquired new skills, knowledge, and or attitudes as demonstrated by being able to:
+Summarize basic substation and SOC roll and effects on power plants.
+XI. ADDENDUM:
+None

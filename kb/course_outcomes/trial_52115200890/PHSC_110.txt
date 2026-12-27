@@ -1,0 +1,229 @@
+IMPERIAL COMMUNITY COLLEGE DISTRICT 
+ IMPERIAL VALLEY COLLEGE
+Course Outline of Record
+DIVISION: Science	DATE: Aug 27, 2025
+COURSE: PHSC 110 - Physical Science	UNITS: 3.00
+LEC HRS: 54.00	ACTIVITY LAB HRS: 0.00	LAB HRS: 0.00
+OUT OF CLASS HRS: 108.00	TOTAL STUDENT LEARNING HRS: 162.00
+CLASS SIZE: 35	ONLINE CLASS SIZE:	LARGE QUOTA: Yes
+
+I. COURSE/CATALOG DESCRIPTION:
+This course is designed to give an understanding of the fundamental principles of physics and chemistry as they relate to the structure and properties of matter and the principles of motion and energy, for the liberal studies students. (CSU, UC credit limited. See a counselor.)
+
+
+II. REQUISITES:
+None
+III. GRADING CRITERIA:
+Letter Grade Only
+IV. MEASURABLE COURSE OBJECTIVES:
+Upon satisfactory completion of the course, students will be able to:
+Describe the motion of objects based on position, displacement, velocity, speed and acceleration.
+Recognize that forces (pushes and pulls) such as gravity, magnetism and , friction act on objects and may change their motion if these forces are not in balance.
+Recognize the differences between kinetic energy, potential energy, work, power, and their application to machines.
+Know the difference between weights and masses and weights of objects using the Universal Law of Gravitation.
+Know the difference between temperature and heat and know the law of thermodynamics.
+Describe the methods of heat transfer and know the phases of matter and how one phase is converted to another.
+Recognize the differences between electrical forces, voltages, currents, resistance, series circuits, and parallel circuits.
+Understand the origin of magnetic forces and their application in meters, motors, and generators.
+Describe wave motion including longitudinal and transverse waves and applications to sound waves.
+Understand the origin of light waves and the application of frequency to the electromagnetic spectrum and color.
+Know the difference between reflection and refraction of light.
+Understand the composition of the atom and the classification of atoms by the periodic table.
+Understand atomic structure and identification of atoms using a spectroscope.
+Understand properties of the nucleus including fission, fusion, and radioactive decay.
+Recognize physical and chemical properties of elements and compounds.
+Understand mixtures and determining means of classifying and separating them.
+Understand Ionic, polar, covelant, and metallic bonds.
+Describe chemical reactions.
+Understand the chemical properties of acids and bases.
+V. CORE CONTENT:
+Lecture Outline
+Patterns of Motion and Equilibrium
+Aristotle on Motion
+Galileo's Concept of Inertia
+Mass-A Measure of Inertia; One Kilogram Weights 9.8 Newtons
+Net Force
+The Equilibrium Rule
+Support Force
+Equilibrium of Moving Things
+The Force of Friction
+Speed and Velocity; Instantaneous, Average Speed, Velocity, Motion is Relative   
+Acceleration
+Newton's Law of Motion
+Newton's first Law of Motion - The Moving Earth
+Newton's Second Law of Motion - When Acceleration is g-Non-free Fall; When Acceleration of Fall is Less than g- Non-Free Fall
+Forces and Interactions
+Newton's Third Law of Motion; Simple Rule to Identify Action and Reaction; Action and Reaction on Different Masses; Defining Your System.
+Vectors; Force Vectors; Velocity Vectors; Components of Vectors
+Summary of Newton's Three Laws.
+Energy
+Energy, Work
+Power
+Potential Energy
+Kinetic Energy; Work-Energy Theorem; Comparison of Kinetic Energy and Momentum
+Conservation of Energy
+Machines; Efficiency
+Sources of Energy
+Newton's Law of Universal Gravitation
+Law of Universal Gravitation
+The Universal Gravitational Constant, G
+Gravity and Distance:The Inverse-Square Law
+Weight and Weightlessness - Simulated Weight in Space
+Tides
+Universal Gravitation   
+Thermal Energy and Thermodynamics
+Thermal Energy
+Temperature
+Asolute Zero
+Heat
+Quantity of Heat
+The Law of Thermodynamics
+Specific Heat Capacity
+Thermal Expansion; Expansion of Water
+Heat Transfer and Change of Phase
+Conduction
+Convection
+Radiation; Emission of Radiant Energy; Absorption of Radiant Energy; Reflection of Radiant Energy; Cooling at Night by Radiation.
+Newton's Law of Cooliing
+Heat Transfer and Change of Phase
+Evaporation
+Condensation
+Boiling
+Melting and Freezing
+Energy and change of Phase         
+Static and Current Electricity
+Electric Force and Charge; Conversation of Charge
+Coulomb's Law - Charge Polarization
+Electric Field
+Electric Potential   
+Voltage Sources
+Electric Current; Direct Current and Alternating Current
+Electrical Resistance
+Ohm's Law; Electric Shock
+Electric Circuits; Series Circuits; Parallel Circuits; Parallel Circuits and Overloading; Safety Fuses
+Electric Power
+Magnetism and Electromagnetic Induction
+Magnetic Poles
+Magnetic Fields
+Magnetic Domains
+Electric Currents and Magnetic Fields; Electromagnets; Superconducting Electromagnets
+Magnetic Forces on Moving Charges; Magnetic Forces on Current-Carrying Wires; Electric Meters; Electric Motors.
+Electromagnetic Induction; Faraday's Law
+Generators and Alternating Current
+Power Production
+The Transformer- Boosting or Lowering Voltage
+Field Induction
+Waves and Sound
+Vibration and Waves
+Wave Motion; Wave Speed
+Transverse and Longitudinal Waves
+Sound Waves; Speed of Sound
+Light Waves
+Electromagnetic Spectrum
+Transparent and Opaque Materials
+Color; Selective Reflection; Selective Transmission; Mixing Colored Lights; Complementary Colors; Mixing Color Pigments; Why the Sky is Blue; Why Sunsets are Red; Why Clouds are White.
+Properties of Light
+Reflection; Law of Reflection; Diffuse Reflection
+Refraction
+Dispersion; Rainbows
+Total Internal Reflection
+Atoms and the Periodic Table
+The Elements
+Atoms Are Ancient and Empty
+Protons and Neutrons
+Isotopes and Atomic Mass
+The Periodic Table
+Periods and Groups
+Atomic Models
+Physical and Conceptual Models
+Identifying Atoms using the Spectroscope
+The Quantum hypothesis
+Electron Waves
+Probability Clouds and Atomic Orbitals
+The Shell Model
+The Atomic Nucleus
+Radioactivity
+Alpha, Beta, and Gamma Rays
+Environmental Radiation; Units of Radiation; Doses of Radiation; Radioactive Tracers.
+The atomic Nucleus and the Strong Nuclear Force
+Half-Life
+Transmutation o fthe Elements; Natural Transmutation; Artificial Transmutation.
+Isotopic Dating
+Nuclear Fission; Nuclear Fission Reactors; The Breeder Reactor
+Mass-energy Relationship-E=mc2
+Nuclear Fusion; Controlling Fusion
+Elements of Chemistry
+Chemistry:The Central Science
+The Submicroscopic World
+Physical and Chemical Properties
+Determining Physical and Chemical Changes
+Elements to Compounds
+Naming compounds
+Chemical Equations; Balancing Unbalanced Equations
+Mixtures
+Most Materials are Mixtures; Mixtures Can Be separated By Physical Means
+The Chemist's Classification of Matter
+Solutions
+Purifying the Water We Drink
+Desalination
+Wastewater Treatment; Advanced Integrated Pond Systems
+How Atoms Bond
+Electron-dot Structures
+The Formation of Ions; Molecules Can Form Ions
+Ionic Bonds
+Covalent Bonds
+Polar Covalent Bonds
+Molecular Polarity
+Metallic Bonds; We Should conserve and Recycle Metals
+Chemical Reactions
+Reaction Rates
+Catalysts
+Energy and Chemical Reactions; An Exothermic Reaction Involves a Net Release of Energy; An Endothermic Reaction Involves a Net Absorption of Energy
+Relative Masses of Atoms and Molecules
+Molar Mass
+Acids and Bases
+Acids Donate Protons, Bases Accept Them; A Salt is the ionic Product of an Acid-Base Reaction
+Relative strenghts of Acids and Bases
+Acidic, Basic, and Neutral Solutions; The pH Scale is used to Describe Acidity
+Acidic Rainwater and Basic Ocean Water
+Buffer Solutions
+VI. METHODS OF EVALUATION:
+Class Activity
+Essay
+Mid-Term/Final Exam(s)
+Objective
+Oral Assignments
+Problem Solving Exercise
+Quizzes
+Skill Demonstration
+Written Assignments
+VII. INSTRUCTIONAL METHODOLOGY:
+Audio Visual
+Computer Assisted Instruction
+Demonstration
+Discussion
+Field Trips
+Group Activity
+Individual Assistance
+Lab Activity
+Lecture
+Other (describe)
+Simulation/Case Study
+VIII. ASSIGNMENTS:
+Out-of-class:
+1. Assigned reading in textbook (10 to 30 pages per week) along with additional supplemental handouts. 2. Problem sets (weekly or bi-weekly) involving relevant mathematical relations and conceptual explanations of material covered in the reading and in class meetings.
+Reading and Writing:
+1 Demonstrating knowledge of fundamental definitions (i.e. mass, velocity, thermal energy, electric potential) and physical laws (Newton’s Laws of Motion, Laws of Thermodynamics) on exams. 2. One written short essay (1-2 pages in length). 3. In-class peer learning activities (1-2 pages in length) completed by the students working together with only modest instructor involvement. 3. Conceptual questions from the assigned problems sets require answers to be in complete sentences.
+IX. TEXTBOOK(S) AND SUPPLEMENT(S):
+Textbook
+Hewitt, P.G., J. Suchocki,& L.A. Hewitt. 2017. Conceptual Physical Science. 6th Pearson-Addison Wesley. ISBN: 9780134060491.
+Paul G. Hewitt. 2021. Conceptual Physics. 13 Pearson. ISBN: 978-0135746264.
+OER Textbook
+Paul Peter Urone, Roger Hinrichs. 2022. College Physics . 2e OpenStax. ISBN: https://openstax.org/details/books/college-physics-2e.
+X. STUDENT LEARNING OUTCOMES:
+Upon course completion, the successful student will have acquired new skills, knowledge, and or attitudes as demonstrated by being able to:
+Conceptualize the fundamental differences between mass and weight and between speed and velocity, using illustrative examples.
+Comprehend and apply the principle of Conservation of Energy to simple machines, e.g. levers.
+Distinguish between series and parallel circuits, identifying their advantages and disadvantages.
+XI. ADDENDUM:
+None

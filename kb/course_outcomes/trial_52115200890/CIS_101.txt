@@ -1,0 +1,88 @@
+IMPERIAL COMMUNITY COLLEGE DISTRICT 
+ IMPERIAL VALLEY COLLEGE
+Course Outline of Record
+DIVISION: Information Technology & Agriculture	DATE: May 08, 2024
+COURSE: CIS 101 - Introduction to Information Systems	UNITS: 3.00
+LEC HRS: 54.00	ACTIVITY LAB HRS: 0.00	LAB HRS: 0.00
+OUT OF CLASS HRS: 108.00	TOTAL STUDENT LEARNING HRS: 162.00
+CLASS SIZE: 30	ONLINE CLASS SIZE: 30	LARGE QUOTA: Yes
+
+I. COURSE/CATALOG DESCRIPTION:
+An introductory course designed to teach the basic understanding of computer information systems, survey computer hardware and software, and give the student hands-on experience on common business applications. (C-ID: BUS 140, or C-ID: ITIS 120)) (CSU/UC)
+
+
+II. REQUISITES:
+None
+III. GRADING CRITERIA:
+Letter Grade Only
+IV. MEASURABLE COURSE OBJECTIVES:
+Upon satisfactory completion of the course, students will be able to:
+recognize the impact of computers on society.
+identify and use common types or input/output devices and discuss new technology devices.
+be able to explain the basic functions of the central processing unit.
+describe types and functions of operating systems and demonstrate operating system software commands.
+be able to explain the use of various computer storage media.
+be able to identify and describe activities involved in designing and developing computer programs.
+demonstrate knowledge of word processing, spreadsheet and database applications.
+explain the procedures for system analysis and the steps involved in system design.
+explain how users transmit data over networks.
+locate an evaluate resources available on the Internet and use E-Mail.
+V. CORE CONTENT:
+Lecture Outline
+Presentation of the impact of computers on society
+Input and output devices and identification of common problems
+Components and functions of the central processing unit.
+Computer operating system software.
+Computer storage media.
+Computer programming language and programming process.
+Word processing, spreadsheet and data base applications.
+System analysis and system design.
+Telecommunications.
+Internet and the World Wide Web.
+VI. METHODS OF EVALUATION:
+Class Activity
+Mid-Term/Final Exam(s)
+Objective
+Oral Assignments
+Problem Solving Exercise
+Quizzes
+Skill Demonstration
+Written Assignments
+VII. INSTRUCTIONAL METHODOLOGY:
+Audio Visual
+Computer Assisted Instruction
+Demonstration
+Discussion
+Distance Learning
+Individual Assistance
+Lab Activity
+Lecture
+Simulation/Case Study
+VIII. ASSIGNMENTS:
+Out-of-class:
+Using Excel, design and create a workbook and chart to analyze yearly sales for a company. Use multiple resources to provide a solution to real world tech problems and present solution to class in the form of a brief report, presentation, or discussion.
+Reading and Writing:
+Evaluate a web site using criteria to determine if the information is credible, reliable, and valuable. Write an evaluation report in Word demonstrating writing competencies at the college level. Research a recent newspaper/magazine/web article on topics related to technology issues/ethics and discuss.
+IX. TEXTBOOK(S) AND SUPPLEMENT(S):
+Textbook
+Campbell, Ciampa, Freund, Frydenberg, Sebok. 2022. Discovering Computers: Digital Technology, Data, and Devices. Cengage Learning. ISBN: 978-0357675366.
+X. STUDENT LEARNING OUTCOMES:
+Upon course completion, the successful student will have acquired new skills, knowledge, and or attitudes as demonstrated by being able to:
+Analyze web information sources for relevance and accuracy; and synthesize, evaluate and communicate the results, demonstrating writing competencies at the college level.
+Describe the general characteristics of a computer system and identify types of computer hardware and software and explain their functions.
+Demonstrate the use of a word processor, spreadsheet, and database application program by completing projects that require students to extend course content to real-world situations and manage and organize files and use data storage devices.
+XI. ADDENDUM:
+
+Online Hybrid (51% or more of course is held on-campus)
+
+Online/Web-based
+
+This course complies with the IVC Regular Effective and Substantive Contact Guidelines by providing the following contact types:
+
+Orientation at start of course - Start of course
+Discussion Boards - As needed
+Email Communication - As needed
+Scheduled Face-to-Face Meetings - As needed
+Other (describe) - Students will read lectures and tutorials, communicate electronically with the instructor and other students, submit course assignments and take quizzes through the course management system. They will receive multimedia instruction online and utilize Internet resources.
+
+This course complies with the American's with Disabilities Act Section 508 as described in the IVC Distance Education Handbook
