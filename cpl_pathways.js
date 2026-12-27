@@ -1970,7 +1970,8 @@
       return e.shared + " of " + cert + "’s " + e.of + " courses are among the degree’s courses at this college."
         + (e.listed ? " The records on file do not show how many of them count." : "");
     if (e.kind === "same_field")
-      return "Both programs carry the program CIP code " + e.cip + " in the state’s program file.";
+      return e.cip ? "Both programs carry the program CIP code " + e.cip + " in the state’s program file."
+        : "The two titles name the same field. The state’s program file does not give a CIP code for both.";
     if (e.kind === "curated")
       return (e.note ? e.note + ". " : "") + "The college’s planned degree; the state’s program file does not list it yet.";
     return "";
