@@ -24,6 +24,11 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 90 (written Dec 27, about 21:19Z)
+
+- **COBIx cleared #5616 on `a1446b735` and #5619 on `78a83e5f4`** (#5619 counts as high risk because `scripts/library_check.py` runs in a workflow). **Never push to either.** Each merges when its `test` is green; no Ready line is owed. #5614, #5617 and #5618 are low risk and merge the same way.
+- Notifications read to 0 at 21:14Z. One question stands with Sam: the funding page's own links.
+
 ## NEWEST STATE, 89 (written Dec 27, about 21:18Z)
 
 - **Told Sam (this turn):** the links picture and #5619; find and replace is on the live site (College Collections, the Exhibits list, the words *Find and replace*), not seen on screen from here because the list needs the database; the life slide goes live when its tests pass; Sierra's header is being built and will be shown first. **ASKED SAM, once: should the funding page's own links lose their underline too?** Until a yes, that page stays as it is.
