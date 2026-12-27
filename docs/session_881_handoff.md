@@ -18,7 +18,7 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## NEWEST STATE, 22 (about 16:36Z): THE PLAN FOR THE OTHER SEVEN CPL PATHWAYS VIEWS IS IN
 - `docs/plans/cpl_pathways_live_build.md` on `claude/pathways-build-plan-s880` (`7c6838c81`, 1,586 words; it goes up with pull request 1). **Order:** 1 pathway and any other program · 2 course, get credit, the student's list · 3 search and college · 4 Request Adopt. 1 first, 2 and 3 together, 4 last. The rule finds 3,278 pathways at 115 colleges, 35 reaching a bachelor's.
-- **Two untrue lines on today's live page** go first as a mend: *Every course carries in* (345 of 4,194 pairs) and *Same field* by CIP alone. Helper on `brief_ladders.md`, worktree `ladders`, branch `claude/pathway-rule-s880`; it also adds the pathway rule to `kb/_build_program_ladders.py`.
+- **Two untrue lines on today's live page** go first as a mend (helper id `a2fb45058b2614c55`): *Every course carries in* (345 of 4,194 pairs) and *Same field* by CIP alone. Helper on `brief_ladders.md`, worktree `ladders`, branch `claude/pathway-rule-s880`; it also adds the pathway rule to `kb/_build_program_ladders.py`.
 - **The front page builder** was told to pick its pathways as *reaches a bachelor's, most credit first, one per college*.
 - **After that:** a builder for pull request 1 (branch from `main` once the mend and the front page are in), then 2 and 3. **Nothing of the new views goes live until Sam has seen the mock with his two additions.**
 - **One question for Sam, not urgent:** may pay from the Centers of Excellence show on pathways beyond the ironworkers? Their reuse terms are marked *to confirm*; recommended: build the career stop now, show pay once they confirm.
