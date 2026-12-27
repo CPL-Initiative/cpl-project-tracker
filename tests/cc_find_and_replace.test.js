@@ -17,13 +17,15 @@ const J = require(path.join(ROOT, "commons_jobs.js")), SW = J.titles.swap, PRE =
 
 /* (A) the rule itself, on made-up titles */
 const rec = (ut, issuer, sites) => ({ ut, issuer: issuer || "", issuers: [], trainer: null, cpl_types: [], raw_variants: [{ r: ut, c: 1 }], sites });
-const REF = { by: {}, low: {} }, ONE = [rec("Welding Cert. Level 1", "AWS"), rec("welding cert. level 2", "AWS"), rec("Welding", "American Welding Society"), rec("Food Handler", "")];
+const REF = { by: {}, low: {} }, ONE = [rec("Welding Cert. Level 1", "AWS"), rec("welding cert. level 2", "AWS"), rec("Welding", "American Welding Society"), rec("Certs for Welders", ""), rec("C++ Basics", ""), rec("Food Handler", "")];
 ONE.forEach((r) => { REF.by[r.ut] = r; REF.low[r.ut.toLowerCase()] = r; });
 const items = ONE.map((r) => J.titles.item(r, r.ut === "Food Handler" ? { training_sites_override: JSON.stringify([{ site: "Cert. Hall", college: "Taft College" }, { site: "Main Hall" }]) } : {}, REF));
 const rows = (F) => SW.rows(items, Object.assign({ col: "name", find: "", rep: "", mcase: false, whole: false }, F));
 check("(A) ⭐ the words change wherever they stand, whatever their capitals, and a dot is a dot", rows({ find: "cert.", rep: "Certificate" }).map((r) => r.now).join("|") === "Welding Certificate Level 1|welding Certificate level 2", rows({ find: "cert.", rep: "Certificate" }).map((r) => r.now));
 check("(A) Match capitals leaves the other spelling alone", rows({ find: "Cert.", rep: "Certificate", mcase: true }).length === 1, rows({ find: "Cert.", rep: "Certificate", mcase: true }).map((r) => r.now));
 check("(A) ⭐ The whole value only changes the title that is those words and nothing more", rows({ find: "welding", rep: "Welding Basics", whole: true }).map((r) => r.was + ">" + r.now).join("|") === "Welding>Welding Basics", rows({ find: "welding", rep: "x", whole: true }).map((r) => r.now));
+check("(A) ⭐ The whole value only, with its capitals: a title in other capitals stays", rows({ find: "welding", rep: "Welding Basics", whole: true, mcase: true }).length === 0 && rows({ find: "Welding", rep: "Welding Basics", whole: true, mcase: true }).length === 1, rows({ find: "welding", rep: "x", whole: true, mcase: true }).map((r) => r.now));
+check("(A) ⭐ a mark in the words is only itself: C++ finds C++", rows({ find: "C++", rep: "C Plus Plus" }).map((r) => r.now).join() === "C Plus Plus Basics", rows({ find: "C++", rep: "C Plus Plus" }).map((r) => r.now));
 check("(A) a dollar sign in the new words stays a dollar sign", rows({ find: "Food", rep: "$& $1" })[0].now === "$& $1 Handler", rows({ find: "Food", rep: "$& $1" }).map((r) => r.now));
 check("(A) ⭐ words that would leave nothing are left out, and say so", /nothing would stand/.test(rows({ find: "welding", rep: "", whole: true })[0].lack), rows({ find: "welding", rep: "", whole: true }));
 check("(A) no words, no changes", rows({ find: "" }).length === 0, rows({ find: "" }).length);
@@ -83,6 +85,13 @@ const plain = REAL.map((r) => r.ut).filter((t) => /^[A-Z][A-Za-z ]{12,}$/.test(t
   $("#ccol-swap-undo").click(); await until(() => /^Undone/.test(txt($("#ccol-swap-said"))));
   check("(B) ⭐ a name a person saved is what the words are looked for in, and Undo gives that name back", again === "Named Again" && (DB[PRE + graded + "|unified_title_override"] || {}).value === "Named Once Before", [again, DB]);
   Object.keys(DB).forEach((k) => { delete DB[k]; });
+
+  put(PRE + graded, "training_sites_override", JSON.stringify([{ site: "Cert. Hall", college: "Taft College" }]));
+  const look = (v) => { $("#ccol-swap-in").value = v; $("#ccol-swap-in").dispatchEvent(new w.Event("change", { bubbles: true })); };
+  look("school"); type("#ccol-swap-find", "Cert. Hall"); type("#ccol-swap-rep", "Certificate Hall"); await show();
+  $("#ccol-swap-save").click(); await until(() => /^Saved/.test(txt($("#ccol-swap-said"))));
+  check("(B) ⭐ a training site is saved under its new name with its college beside it", (DB[PRE + graded + "|training_sites_override"] || {}).value === '[{"site":"Certificate Hall","college":"Taft College"}]', [txt($("#ccol-swap-said")), DB]);
+  look("name"); Object.keys(DB).forEach((k) => { delete DB[k]; });
 
   type("#ccol-swap-find", graded); type("#ccol-swap-rep", cert); await show();
   check("(C) a name that is a title already says it will join it", txt($(".ccol-swap-list")).indexOf("This will join it to " + cert) >= 0, txt($(".ccol-swap-list")));
