@@ -14,7 +14,12 @@
 //   (d) a card's link is the tab's own address for that program: a record by control number, the curated B.S. by its
 //       featured pathway id; and that address opens the program;
 //   (e) a missing ladder file, or no fetch at all, draws no section and throws nothing;
-//   (f) no raw hex in the section's CSS.
+//   (f) no raw hex in the section's CSS;
+//   (g) a degree that lists every course of a certificate and has room for some reads "2 of 4 courses count", never
+//       "Every course carries in", from both sides, and Why says what becomes of the others (2026-12-27: Rio Hondo
+//       38641 in Corrections 03239, "Plus 6 units selected from the following courses");
+//   (h) a bachelor's reads "In the same field", and a shared CIP alone draws none (Foothill's Sports Medicine never
+//       leads to Respiratory Care).
 //
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_program_ladders.test.js`).
 const fs = require("fs");
@@ -107,6 +112,43 @@ function cards(root) {
   check("(c) Why starts closed", !!b && b.getAttribute("aria-expanded") === "false" && k[1].li.querySelector(".sw").hidden);
   b && b.dispatchEvent(new w.Event("click", { bubbles: true }));
   check("(c) and gives the shared count", /16 of this certificate’s 16 courses/.test(k[1].li.querySelector(".sw").textContent));
+
+  // (g) and (h): any other program, by its college and control number
+  const show = async (college, control, title, award) => {
+    T._renderRoepProgram(root, Object.assign({}, A, { key: college + control, college, control_number: control, title, award }));
+    await settle();
+    return cards(root);
+  };
+  const press = (x) => { const y = x.li.querySelector("button"); y.dispatchEvent(new w.Event("click", { bubbles: true })); return x.li.querySelector(".sw").textContent; };
+  const CERT = "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units";
+  const rio = await show("Rio Hondo College", "38641", "Administration of Justice", CERT);
+  const to = (n) => rio.find((x) => x.href && x.href.endsWith("/record/" + n)) || { kind: "no card", li: null };
+  check("(g) Rio Hondo 38641: 2 of its 4 courses count in Corrections, 3 in Homeland Security, and every one carries in to the transfer degree",
+    to("03239").kind === "2 of 4 courses count" && to("36957").kind === "3 of 4 courses count" && to("32591").kind === "Every course carries in",
+    ["03239", "36957", "32591"].map((n) => to(n).kind));
+  check("(g) Why says how many the lists have room for, and that the others may count as electives",
+    to("03239").li && press(to("03239")) === "The degree’s course lists have room for 2 of the 4 courses this certificate asks for. The others may still count as electives.",
+    to("03239").li && to("03239").li.querySelector(".sw").textContent);
+  check("(g) one course left over reads in the singular", to("36957").li && /3 of the 4 courses this certificate asks for\. The other may still count as an elective\.$/.test(press(to("36957"))));
+  const corr = await show("Rio Hondo College", "03239", "Corrections", "A.S. Degree");
+  const back = corr.find((x) => x.href && x.href.endsWith("/record/38641"));
+  check("(g) the degree's own page says the same of the certificate", !!back && back.kind === "2 of 4 courses count"
+    && /2 of the 4 courses the certificate asks for/.test(press(back)), back && back.kind);
+  const none = await show("Pasadena City College", "41120", "Business Administration - Entrepreneurship", CERT);
+  const zero = none.find((x) => x.href && x.href.endsWith("/record/09356"));
+  check("(g) a degree that only recommends the courses says none has a place, in words", !!zero && zero.kind === "0 of 3 courses count"
+    && /room for none of the 3 courses this certificate asks for\. They may still count as electives\.$/.test(press(zero)), zero && zero.kind);
+  const said = Object.values(JSON.parse(fs.readFileSync(DIR + "rio_hondo.json", "utf8")).programs)
+    .flatMap((v) => v.leads_to.concat(v.comes_from)).filter((e) => e.asks);
+  check("(g) every count in the file is below what the certificate asks for", said.length > 0 && said.every((e) => e.counts < e.asks), said.length);
+  const care = await show("Crafton Hills College", "04837", "Respiratory Care", "A.S. Degree");
+  const bs = care.find((x) => x.href && x.href.endsWith("/record/43313"));
+  check("(h) the bachelor's stop reads In the same field", !!bs && bs.award.indexOf("B.S.") === 0 && bs.kind === "In the same field", bs && [bs.award, bs.kind]);
+  check("(h) and Why names the CIP both carry", !!bs && /^Both programs carry the program CIP code 51\.09 /.test(press(bs)));
+  const sport = await show("Foothill College", "09287", "Sports Medicine", "A.S. Degree");
+  const breath = await show("Foothill College", "44221", "Respiratory Care", "Baccalaureate of Science (B.S.) Degree.");
+  check("(h) Foothill's Sports Medicine and Respiratory Care never name each other",
+    !sport.some((x) => /Respiratory/.test(x.title)) && !breath.some((x) => /Sports/.test(x.title)), [sport.map((x) => x.title), breath.map((x) => x.title)]);
 
   // (e) a missing file, and no fetch
   for (const [label, opts] of [["a missing file", { missing: true }], ["no fetch", { noFetch: true }]]) {

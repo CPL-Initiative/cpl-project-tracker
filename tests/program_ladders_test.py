@@ -3,19 +3,26 @@
 
 Failure modes: a certificate linked to a degree that holds only some of its courses as if it held all; a certificate
 of one or two courses linked to every degree that lists them; a degree at another college counted; an alternative's
-code left out of a record's set; a bachelor's linked by TOP code (doctrine: TOP is a last-in-line signal) or by a
-CIP that agrees only on its first 2 digits; a link written one way only; the curated Cerritos B.S. lost; a rerun that
-writes other bytes; a committed file the build would rewrite.
+code left out of a record's set; a bachelor's linked by TOP code (doctrine: TOP is a last-in-line signal), by a
+CIP that agrees only on its first 2 digits, or by a CIP with no title word (Foothill's Sports Medicine led to
+Respiratory Care); a link written one way only; the curated Cerritos B.S. lost; a rerun that writes other bytes; a
+committed file the build would rewrite.
+
+And, since 2026-12-27: "Every course carries in" where the degree lists every course and takes only some (Rio Hondo
+38641 in 03239); a shortfall the record cannot prove (the same certificate in 32591, whose second choice takes "Any
+course not used above"); a pathway joined by a common word, or by CIP 99.9999, which the state's export labels
+Unknown; a program listed twice in search.json.
 
 Run from repo root: python3 tests/program_ladders_test.py
 """
+import collections
 import os
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _build_program_ladders as B  # noqa: E402
+import _program_course_count as N  # noqa: E402
 
 results = []
 
@@ -40,6 +47,7 @@ RECORDS = {
         "300": prog("Nursing", "A.S. Degree", "associate", ["NURS 1"]),
         "301": prog("Nursing Topics", "A.A. Degree", "associate", ["NURS 2"]),
         "302": prog("Health Science", "A.S. Degree", "associate", ["HLTH 1"]),
+        "303": prog("Practical Nursing", "A.S. Degree", "associate", ["NURS 3"]),
     }},
     "beta": {"college": "Beta College", "programs": {
         "900": prog("Welding Elsewhere", "Certificate of Achievement", "certificate", TEN[:5]),
@@ -55,6 +63,8 @@ EXPORT = [
      "AWARD": "A.A. Degree", "STATUS": "Active", "TITLE": "Nursing Topics"},
     {"COLLEGE": "ALPHA", "CONTROL NUMBER": "302", "TOP CODE": "1201.00 Health", "CIP CODE": "51.3899 Nursing, other.",
      "AWARD": "A.S. Degree", "STATUS": "Active", "TITLE": "Health Science"},
+    {"COLLEGE": "ALPHA", "CONTROL NUMBER": "303", "TOP CODE": "1201.00 Health", "CIP CODE": "51.3899 Nursing, other.",
+     "AWARD": "A.S. Degree", "STATUS": "Active", "TITLE": "Practical Nursing"},
     {"COLLEGE": "ALPHA", "CONTROL NUMBER": "500", "TOP CODE": "1230.10 Nursing", "CIP CODE": "51.3818 Nursing Practice.",
      "AWARD": "Baccalaureate of Science (B.S.) Degree.", "STATUS": "Active", "TITLE": "Nursing"},
     {"COLLEGE": "ALPHA", "CONTROL NUMBER": "501", "TOP CODE": "1230.10 Nursing", "CIP CODE": "51.3801 Nursing.",
@@ -80,9 +90,11 @@ check("a degree at another college is never counted", "900" not in docs["beta"][
 check("an associate links to an active bachelor's whose program CIP agrees on 4 digits",
       [(e["kind"], e["cip"], e.get("pathway")) for e in to("300", "500")] == [("same_field", "51.38", "1230-alpha-nursing")])
 check("TOP is never read: the same TOP with another CIP takes no link", not to("301", "500"))
-check("TOP is never read: another TOP with a CIP that agrees takes the link", [e["kind"] for e in to("302", "500")] == ["same_field"])
+check("TOP is never read: another TOP with a CIP and a title word that agree takes the link",
+      [e["kind"] for e in to("303", "500")] == ["same_field"])
+check("a CIP that agrees with no title word takes no link", not to("302", "500") and "302" not in A)
 check("an inactive bachelor's takes no link", not to("300", "501"))
-check("the bachelor's names its associates under comes_from", sorted(e["control_number"] for e in A["500"]["comes_from"]) == ["300", "302"])
+check("the bachelor's names its associates under comes_from", sorted(e["control_number"] for e in A["500"]["comes_from"]) == ["300", "303"])
 check("a bachelor's without a record says so (record false)", all(e["record"] is False for e in to("300", "500")))
 check("units come from the record", to("200", "100")[0]["units"] == [30, 32])
 C = docs["cerritos"]["programs"]["42158"]["leads_to"]
@@ -95,25 +107,224 @@ check("leads_to puts a degree before a bachelor's", [e["kind"] for e in A["200"]
 rec = {"blocks": [{"courses": [{"code": "iwap  40.07", "alternatives": [{"code": "IWAP 40.08"}]}, {"code": "Accounting (ACCTG) 101"}]}]}
 check("a record's set holds its alternatives' codes, upper case, spaces folded, through file_code",
       B.course_set(rec) == {"IWAP 40.07", "IWAP 40.08", "ACCTG 101"})
-check("a degree whose award reads Baccalaureate is a bachelor's; an ADT an associate; noncredit none",
+check("a degree whose award reads Baccalaureate is a bachelor's; an ADT an associate; noncredit its own; other none",
       B.level("degree", "Baccalaureate of Science") == "bachelor" and B.level("adt", "A.S. T Degree") == "associate"
-      and B.level("noncredit", "Noncredit program") is None)
+      and B.level("noncredit", "Noncredit program") == "noncredit" and B.level("other", "") is None)
 check("the build reads no TOP column", "TOP CODE" not in open(os.path.join(ROOT, "kb", "_build_program_ladders.py")).read()
       .split('"""', 2)[2].replace("TOP CODE is never read", ""))
 
 again = B.build(ROOT, records=RECORDS, export=EXPORT, bacc_ids={("ALPHA", "500"): "1230-alpha-nursing"})
 check("a rerun writes the same bytes", [B.dump(d) for d in again[0].values()] == [B.dump(d) for d in docs.values()])
 
-# The live build: Cerritos's A.S. starts from both ironworker certificates and leads to the curated B.S.
-real, _, _ = B.build(ROOT)
+
+# ---- N of M: the courses of a certificate that count in a degree, from the two records' lists ----
+def lst(name, rule, codes, least=None, stated=None, group=None, units=3):
+    """One list of a record. A code written "A 1/B 2" is one line with an alternative."""
+    courses = []
+    for c in codes:
+        first, *rest = c.split("/")
+        courses.append({"code": first, "units": units, "alternatives": [{"code": r, "units": None} for r in rest]})
+    lo, hi = stated or (None, None)
+    return {"name": name, "rule": rule, "minimum": least, "option_group": group, "courses": courses,
+            "stated": {"min": lo, "max": hi}}
+
+
+def count(cert, degree, total=None, notes=()):
+    c = N.plan({"blocks": cert}, B.code_key)
+    d = N.plan({"blocks": degree, "notes": list(notes),
+                "program": {"total_units": {"min": total, "max": total} if total else {}}}, B.code_key)
+    return N.count(c, d)
+
+
+FOUR = ["AJ 101", "AJ 102", "AJ 104", "AJ 105"]
+CERT = [lst("Required", "all", FOUR)]
+OTHERS = ["AJ 110", "AJ 111", "AJ 112"]
+check("a list that takes 6 units holds two 3-unit courses",
+      count(CERT, [lst("Plus 6 units selected from", "choose_units", FOUR + OTHERS, 6)]) == (2, 4))
+check("a list that takes a minimum of 9 units holds three",
+      count(CERT, [lst("a minimum of 9 units", "choose_units", FOUR + OTHERS, 9)]) == (3, 4))
+check("a list that takes two courses holds two",
+      count(CERT, [lst("Choose two", "choose_courses", FOUR + OTHERS, 2)]) == (2, 4))
+check("a required list holds every course it names", count(CERT, [lst("Core", "all", FOUR + OTHERS)]) == (4, 4))
+check("a recommended list asks for nothing", count(CERT, [lst("Recommended", "recommended", FOUR)]) == (0, 4))
+check("\"A or B\" on one line holds one of the two",
+      count(CERT, [lst("Core", "all", ["AJ 101/AJ 102", "AJ 104", "AJ 105"])]) == (3, 4))
+TWO_LISTS = [lst("Core", "all", ["AJ 101"]), lst("Choose two", "choose_courses", FOUR[1:] + OTHERS, 2)]
+check("a course the core takes leaves its place in the choice to another", count(CERT, [
+    lst("Core", "all", ["AJ 101"]), lst("Choose one", "choose_courses", ["AJ 101", "AJ 102"], 1),
+    lst("Choose one", "choose_courses", ["AJ 102", "AJ 104"], 1)]) == (3, 4))
+LAST = lst("Choose one course from the following list: (Any course not used above)", "choose_courses", ["AJ 110"], 1)
+check("\"Any course not used above\" opens the list to what the choices above left over", count(CERT, TWO_LISTS + [LAST]) == (4, 4)
+      and count(CERT, TWO_LISTS + [dict(LAST, name="Choose one")]) == (3, 4))
+check("a reader's note that says so opens it too", count(CERT, TWO_LISTS + [dict(LAST, name="Choose one")],
+      notes=["The second list also takes any course not used in the first."]) == (4, 4))
+check("and a list that refuses a used course stays closed", count(CERT, TWO_LISTS + [dict(LAST, name="Choose one")],
+      notes=["A course may not be used in two lists."]) == (3, 4))
+check("the degree's options are read one at a time, the one that takes the most", count(CERT, [
+    lst("Option 1", "all", FOUR[:2] + OTHERS, group="Options"), lst("Option 2", "all", FOUR[:3], group="Options")]) == (3, 4))
+check("M is what the certificate asks for, not what it lists", count(
+    [lst("Core", "all", FOUR[:2]), lst("Choose one", "choose_courses", FOUR[2:] + OTHERS, 1)],
+    [lst("Core", "all", FOUR)]) == (3, 3))
+check("a printed total a whole course above the lists is room in any of them", count(CERT, [
+    lst("3 units of history", "choose_units", FOUR[:2], 3), lst("3 units of law", "choose_units", FOUR[2:], 3)], total=12) == (4, 4))
+check("a \"choose 1\" list whose printed units one course cannot carry is read by its units", count(CERT, [
+    lst("Select at least 9 elective units", "choose_courses", FOUR + OTHERS, 1, (9, 9))]) == (3, 4))
+check("a degree's list that names a course twice for two needs is matched, never counted twice", count(CERT, [
+    lst("Choose one", "choose_courses", ["AJ 101"], 1), lst("Choose one", "choose_courses", ["AJ 101"], 1)]) == (1, 4))
+mixed = lst("Electives", "all", ["AJ 101", "AJ 102", "AJ 104"])
+mixed["courses"][0]["units"] = 5
+five = lst("6 to 8 units from", "choose_units", ["AJ 101", "AJ 102", "AJ 104"], 6, (6, 8))
+five["courses"][0]["units"] = 5
+check("courses of several sizes fill a range as far as they fit it", count([mixed], [five]) == (2, 3))
+cert = N.plan({"blocks": CERT}, B.code_key)
+check("a count is short of room only where a listed course has no place", N.short_of_room(cert, set(FOUR), 2, 4)
+      and not N.short_of_room(cert, set(FOUR[:2]), 2, 4) and not N.short_of_room(cert, set(FOUR), 4, 4))
+hours = N.plan({"blocks": [lst("Core", "all", ["AJN 1", "AJN 2", "AJN 3"])]}, B.code_key,
+               versions={"AJN 1": {"AJ 101"}, "AJN 2": {"AJ 102"}})
+check("a noncredit course counts as its credit version", N.count(hours, N.plan({"blocks": CERT}, B.code_key)) == (2, 3))
+
+# ---- the leading word ----
+check("the leading word agrees past an ending, and in either title",
+      B.leads_agree("Histotechnician Training", "Histotechnology") and B.leads_agree("Practical Nursing", "Nursing")
+      and B.leads_agree("Occupational Therapy Assistant", "Occupational Studies"))
+check("technology, technician, management and the like never join two titles",
+      not B.leads_agree("Automotive Technology", "Dental Technology") and not B.leads_agree("Water Management", "Hotel Management")
+      and not B.leads_agree("Technician", "Technician") and not B.leads_agree("Sports Medicine", "Respiratory Care"))
+check("a word of both titles that leads neither never joins them", not B.leads_agree("Theatre - Performance", "Building Performance"))
+check("CIP 99.9999 states no field", B.cip4("99.9999 Unknown") is None and B.cip4("43.0301 Homeland Security.") == "43.03" and B.cip4("") is None)
+
+# ---- the pathways ----
+CUL = ["CUL %d" % i for i in range(1, 11)]
+MOST = CUL[:4] + ["BUS 1"]                                  # 4 of 5 courses in each degree that lists CUL 1 to 4
+
+
+def noncredit(title, codes):
+    return dict(prog(title, "Noncredit program", "noncredit", codes), record={"blocks": [lst("Core", "all", codes)]})
+
+
+WAY = {"gamma": {"college": "Gamma College", "programs": {
+    "10": prog("Culinary Arts", "A.S. Degree", "associate", CUL),
+    "11": prog("Culinary Arts for Transfer", "A.S. T Degree", "associate", CUL[:6]),
+    "20": prog("Culinary Basics", "Certificate of Achievement", "certificate", MOST),
+    "21": prog("Bookkeeping", "Certificate of Achievement", "certificate", MOST),
+    "22": prog("Event Planning", "Certificate of Achievement", "certificate", MOST),
+    "23": prog("Food Handling", "Certificate of Achievement", "certificate", CUL[:3]),
+    "30": noncredit("Kitchen Helper", ["NCUL 1", "NCUL 2"]),
+    "31": noncredit("Culinary Arts", ["NCUL 8", "NCUL 9"]),
+    "40": prog("Paralegal", "A.A. Degree", "associate", CUL[:4] + ["LAW %d" % i for i in range(1, 10)]),
+    "41": prog("Retail", "A.A. Degree", "associate", ["RET 1"]),
+}}}
+UNKNOWN, FOOD = "99.9999 Unknown", "12.0503 Culinary Arts."
+CIP = {"10": FOOD, "11": FOOD, "20": UNKNOWN, "21": UNKNOWN, "22": FOOD, "40": UNKNOWN,
+       "60": UNKNOWN, "61": FOOD, "62": UNKNOWN, "63": "26.0101 Biology.", "64": "52.1803 Retailing."}
+BACH = {"60": "Culinary Management", "61": "Hospitality", "62": "Unrelated Studies", "63": "Culinary Science", "64": "Retail Operations"}
+ROWS = [{"COLLEGE": "GAMMA", "CONTROL NUMBER": k, "CIP CODE": v, "STATUS": "Active", "TITLE": BACH.get(k, ""),
+         "AWARD": "Baccalaureate of Science (B.S.) Degree." if k in BACH else ""} for k, v in CIP.items()]
+ways, _, _ = B.build(ROOT, records=WAY, export=ROWS, bacc_ids={},
+                     versions={"gamma": {"NCUL 1": {"CUL 1"}, "NCUL 2": {"CUL 2"}}})
+W = {w["id"]: w for w in ways["gamma"]["pathways"]}
+S = {e["control_number"]: e for w in W.values() for e in w["stops"]}
+
+
+def into(control):
+    e = S.get(control) or {}
+    return e.get("into"), e.get("counts"), e.get("asks"), [a["control_number"] for a in e.get("also", [])]
+
+
+check("the degrees one college gives one title are one pathway, named for the first of them",
+      {k: w["title"] for k, w in W.items()} == {"10": "Culinary Arts", "41": "Retail"}
+      and [e["control_number"] for e in W["10"]["stops"] if e["level"] == "associate"] == ["10", "11"])
+check("80% of a certificate's courses and a title word join it to the closest degree, with its N of M and the other "
+      "degree it fits", into("20") == ("11", 4, 5, ["10"]))
+check("80% and a CIP that agrees join it", into("22") == ("11", 4, 5, ["10"]))
+check("80% and a CIP of 99.9999 on both sides never do: Unknown agrees with nothing", "21" not in S)
+check("every course, a third of the degree's list, joins it by the courses alone", into("23") == ("11", 3, 3, []))
+check("a noncredit program joins by its courses' credit versions", into("30") == ("11", 2, 2, []))
+check("or by the same title, with no count where no credit version is on file", into("31") == ("10", None, None, []))
+check("the stops run from before college to the bachelor's", [e["level"] for e in W["10"]["stops"]]
+      == ["noncredit"] * 2 + ["certificate"] * 3 + ["associate"] * 2 + ["bachelor"])
+check("a bachelor's joins by the leading word where its CIP reads 99.9999, and shows no CIP",
+      S["60"]["kind"] == "same_field" and "cip" not in S["60"])
+check("or where the degree states no CIP", [e["control_number"] for e in W["41"]["stops"]] == ["41", "64"])
+check("a CIP alone, an Unknown one and a CIP that disagrees never join it", not {"61", "62", "63"} & set(S))
+check("today's page still draws a bachelor's only where both CIP codes agree", not ways["gamma"]["programs"].get("60")
+      and not ways["gamma"]["programs"].get("64"))
+find = B.search_doc(WAY, ways)["rows"]
+check("search.json lists each program once, in its pathway or alone",
+      sorted(e[1] for r in find for e in r[3]) == sorted(list(WAY["gamma"]["programs"]) + ["60", "64"])
+      and [len(r[3]) for r in find if r[1] in ("21", "40")] == [1, 1])
+
+# ---- the live build ----
+records = B.read_records(ROOT)
+real, real_index, _ = B.build(ROOT, records=records)
 cer = real["cerritos"]["programs"]
 check("live: Cerritos 42158 comes from 36002 and 36003, every course",
-      sorted((e["control_number"], e["kind"], e["shared"], e["of"]) for e in cer["42158"]["comes_from"])
-      == [("36002", "contains", 16, 16), ("36003", "contains", 16, 16)])
+      sorted((e["control_number"], e["kind"], e["shared"], e["of"], e.get("asks")) for e in cer["42158"]["comes_from"])
+      == [("36002", "contains", 16, 16, None), ("36003", "contains", 16, 16, None)])
 check("live: and leads to the curated B.S.", [e["kind"] for e in cer["42158"]["leads_to"]] == ["curated"])
-check("live: the committed files are current",
-      subprocess.run([sys.executable, os.path.join(ROOT, "kb", "_build_program_ladders.py"), "--check"],
-                     cwd=ROOT, capture_output=True).returncode == 0)
+
+
+def pair(slug, a, b, side="leads_to"):
+    return next((e for e in real[slug]["programs"].get(a, {}).get(side, []) if e["control_number"] == b), None)
+
+
+# Rio Hondo's certificate asks for AJ 101, 102, 104 and 105. Corrections takes "6 units selected from" its list;
+# Homeland Security "a minimum of 9 units"; the transfer degree has a core and two choices, and its second choice
+# also takes "Any course not used above".
+RIO = {d: pair("rio_hondo", "38641", d) for d in ("03239", "36957", "32591")}
+check("live: Rio Hondo 38641 counts 2 of its 4 courses in Corrections and 3 of 4 in Homeland Security",
+      [(RIO[d]["kind"], RIO[d].get("counts"), RIO[d].get("asks")) for d in ("03239", "36957")] == [("contains", 2, 4), ("contains", 3, 4)])
+check("live: and all 4 in the Administration of Justice transfer degree, whose last choice takes what the first left over",
+      RIO["32591"]["kind"] == "contains" and "asks" not in RIO["32591"])
+check("live: the degree's side says the same", (pair("rio_hondo", "03239", "38641", "comes_from") or {}).get("counts") == 2)
+
+
+def pathways(slug, control):
+    """The pathways a program stands in: each as {control number: stop}."""
+    ways = ({e["control_number"]: e for e in w["stops"]} for w in real[slug]["pathways"])
+    return [w for w in ways if control in w]
+
+
+FALSE = [("foothill", "09287", "44221", "Foothill Sports Medicine to Respiratory Care"),
+         ("college_of_the_canyons", "17748", "44260", "Canyons Theatre Performance to Building Performance"),
+         ("mt_san_antonio", "38095", "03057", "Mt. San Antonio Sports Medicine to Radiologic Technology"),
+         ("mt_san_antonio", "38096", "03057", "Mt. San Antonio Occupational Therapy Aide to Radiologic Technology")]
+for slug, a, b, name in FALSE:
+    progs = records[slug]["programs"]
+    check("live: no link joins " + name, a in progs and b in progs and not pair(slug, a, b)
+          and not pair(slug, b, a, "comes_from") and not any(b in w for w in pathways(slug, a)))
+HOLD = [("Cerritos ironworkers", "cerritos", "42158", ("36002", "36003", None)),
+        ("American River ironworkers", "american_river", "12154", ("40617", "40618", "40619", "20126")),
+        ("Santa Ana automotive", "santa_ana", "04209", ("40506", "39571", "46284")),
+        ("De Anza automotive", "de_anza", "10117", ("41153", "23078", "45499")),
+        ("Norco Construction Management", "norco", "38022", ("37676",)),
+        ("Foothill Respiratory Therapy", "foothill", "06068", ("44221",)),
+        ("Reedley Cybersecurity", "reedley", "45071", ("45164", "45165", "45408", "45409")),
+        ("West Los Angeles Aviation", "west_los_angeles", "03313", ("08603", "08604", "44669")),
+        ("Pasadena Gerontology", "pasadena_city", "33806", ("33744",)),
+        ("Sacramento City Film", "sacramento_city", "18467", ("18468", "18469")),
+        ("Moreno Valley Emergency Management", "moreno_valley", "41743", ("41738", "46215"))]
+for name, slug, degree, stops in HOLD:
+    check("live: the pathway holds: " + name, [set(w) >= set(stops) for w in pathways(slug, degree)] == [True])
+check("live: Moreno Valley's B.S. joins by its title, with no CIP to show, and today's page draws no link for it",
+      "cip" not in pathways("moreno_valley", "41743")[0]["46215"] and "46215" not in real["moreno_valley"]["programs"])
+check("live: only a hand entry says a bachelor's takes the credit in",
+      [(d["slug"], e["pathway"]) for d in real.values() for w in d["pathways"] for e in w["stops"] if e.get("carries")]
+      == [("cerritos", "cerritos-field-ironworker-bs")])
+stops = [(d["slug"], w, e) for d in real.values() for w in d["pathways"] for e in w["stops"]]
+check("live: every certificate stop says which degree it leads into and its N of M",
+      all(e["into"] in {x["control_number"] for x in w["stops"]} and 0 <= e["counts"] <= e["asks"]
+          for _, w, e in stops if e["level"] == "certificate"))
+joined = collections.Counter((s, e["control_number"]) for s, _, e in stops if e["level"] != "bachelor")
+check("live: a program below the bachelor's stands in one pathway", max(joined.values()) == 1)
+search = B.search_doc(records, real)
+once = collections.Counter((r[0], e[1]) for r in search["rows"] for e in r[3])
+check("live: search.json lists every program with a record, each once", max(once.values()) == 1
+      and {(search["colleges"][c], k) for c, k in once} >= {(c["college"], k) for c in records.values() for k in c["programs"]})
+files = B.folder(real, real_index, search)
+here = os.path.join(ROOT, B.OUT_DIR)
+check("live: the committed files are current", sorted(os.listdir(here)) == sorted(os.path.basename(p) for p in files)
+      and all(open(os.path.join(ROOT, p), encoding="utf-8").read() == t for p, t in files.items()))
 
 print("%d/%d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

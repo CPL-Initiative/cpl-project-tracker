@@ -43,8 +43,8 @@ THE LEADING WORD. Two titles agree when the first telling word of one is a word 
 (technology, technician, management and the like) tell nothing. Without it the page led Foothill's Sports Medicine to
 Respiratory Care, which share a CIP and no word.
 
-THE PATHWAYS (the plan in docs/plans/cpl_pathways_live_build.md; the new CPL Pathways views read them). A pathway is
-the associate degrees one college gives one title, with what joins them:
+THE PATHWAYS (the CPL Pathways mock approved 2026-12-27; its new views read these). A pathway is the associate degrees
+one college gives one title, with what joins them:
   certificate  80% or more of its courses are in the degree, and a title word or the 4-digit CIP agrees; or all of
                them are in it and make up a third of its list. The closest degree takes it: the same title first, then
                the most courses that count. `also` names the other degrees it fits.
@@ -53,7 +53,7 @@ the associate degrees one college gives one title, with what joins them:
   bachelor     The leading word agrees, and the CIP agrees or one side states none. It stands in the same field; a
                hand entry alone says that credit carries in (`carries`).
   by hand      CURATED.
-A pathway's id is its lowest associate control number, so it holds when a degree joins or a title is reworded. Each
+A pathway's id is its lowest associate control number, so it holds when a newer degree joins or a title is reworded. Each
 certificate and noncredit stop says which degree it leads `into` and its N of M (counts, asks); a noncredit stop
 joined by its title alone, with no credit version on file, has none. CIP 99.9999 is the export's "Unknown": it states
 no field, so it reads as blank and agrees with nothing.
@@ -69,9 +69,8 @@ Each file: {"college", "slug", "programs": {control_number: {"leads_to": [...], 
 directory's card), record (true when a catalog record for it is listed), note. A stop: level, control_number, title,
 award, units (with measure "hours" where the record counts hours), and where they apply into, counts, asks, also,
 kind, cip, status (a bachelor's the export does not call Active), carries, pathway, record, note.
-kb/status/program_ladders/index.json maps each college's name to its slug. search.json lists every program once, in
-its pathway or alone, with the careers its record names (search_doc() gives the rows). No clock is read, so the same
-inputs write the same bytes.
+index.json maps each college's name to its slug. search.json lists every program once, in its pathway or alone, with the
+careers its record names (search_doc() gives the rows). No clock is read, so the same inputs write the same bytes.
 
 Usage: python3 kb/_build_program_ladders.py            (write every file)
        python3 kb/_build_program_ladders.py --check    (fail if a committed file is stale or missing)
@@ -625,13 +624,19 @@ def dump(doc):
     return json.dumps(doc, ensure_ascii=False, separators=(",", ":"), sort_keys=False) + "\n"
 
 
+def folder(docs, index, search):
+    """{path: text} for every file the folder holds."""
+    files = {os.path.join(OUT_DIR, s + ".json"): dump(d) for s, d in docs.items()}
+    files[os.path.join(OUT_DIR, "index.json")] = dump(index)
+    files[os.path.join(OUT_DIR, "search.json")] = dump(search)
+    return files
+
+
 def main(argv):
     records = read_records(ROOT)
     docs, index, stats = build(records=records)
     search = search_doc(records, docs)
-    files = {os.path.join(OUT_DIR, s + ".json"): dump(d) for s, d in docs.items()}
-    files[os.path.join(OUT_DIR, "index.json")] = dump(index)
-    files[os.path.join(OUT_DIR, "search.json")] = dump(search)
+    files = folder(docs, index, search)
     out = os.path.join(ROOT, OUT_DIR)
     os.makedirs(out, exist_ok=True)
     stray = sorted(p for p in glob.glob(os.path.join(out, "*.json")) if os.path.relpath(p, ROOT) not in files)

@@ -5,9 +5,9 @@ WHY (Sam's CPL Pathways, 2026-12-27). kb/_build_program_ladders.py found every d
 certificate's courses, and the page said "Every course carries in". A list also says how many of its courses it takes.
 Rio Hondo's certificate 38641 asks for four administration of justice courses. Corrections (03239) lists all four in
 one place, "Plus 6 units selected from the following courses", so two of the four count there. Homeland Security
-(36957) takes "a minimum of 9 units" from one list that holds them all, so three count. General Law Enforcement
-(32591) lists them in a core and two choices, and its second choice also takes "Any course not used above", so all
-four count.
+(36957) takes "a minimum of 9 units" from one list that holds them all, so three count. The transfer degree in
+Administration of Justice (32591) lists them in a core and a choice of two, and its second choice also takes "Any
+course not used above", so all four count.
 
 N OF M. M is how many courses the certificate asks a student to take, which is fewer than it lists wherever it offers
 a choice. N is the most of those courses that fill what the degree's own lists ask for. Both come from the best way
