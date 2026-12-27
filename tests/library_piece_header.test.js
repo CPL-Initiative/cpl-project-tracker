@@ -75,10 +75,13 @@ async function open(html, team) {
   check("⭐ then it takes the blue, and the shade where its words cross the light", hero.classList.contains("cpl-band") && hero.classList.contains("cpl-band-words"), hero.className);
   check("no word of the piece changed", d.querySelector("main") && d.body.textContent === new JSDOM(PIECE).window.document.body.textContent);
   const css = d.querySelector("style[data-piece-header]").textContent, screen = css.slice(css.indexOf("@media screen"));
-  check("the words on it are white, the short line gold, on screen only", /\.cpl-band\.cpl-band :is\(h1,p,label,\.eyebrow,\.note\)\{color:var\(--on-band\)\}/.test(screen) && /:is\(\.title-accent,\.rule\)\{background:var\(--band-gold\)\}/.test(screen) &&
+  check("the words on it are white, the short line gold, on screen only", /\.cpl-band\[data-piece-band\] :is\(h1,p,label,\.eyebrow,\.note\)\{color:var\(--on-band\)\}/.test(screen) && /:is\(\.title-accent,\.rule\)\{background:var\(--band-gold\)\}/.test(screen) &&
     !/cpl-band/.test(css.slice(0, css.indexOf("@media screen"))));
   w.CPL_PIECE_HEADER = false; w.eval(SRC); await settle();
   check("a header that already carries the class is left alone", links().length === 1);
+  // The Credential Catalog and My CPL Story carry the class in their own markup and color their own words: "Counted for the filters below." sits on a white
+  // chip there, and read white on white while these rules reached every band.
+  check("⭐ the white words reach only a header this script dressed", hero.hasAttribute("data-piece-band") && !/\.cpl-band(?!\[data-piece-band\])/.test(css) && !/\.top\.cpl-band|\.hero\.cpl-band/.test(css), css.match(/[^{}]*cpl-band[^{}]*/g));
 }
 {
   const w = await open(PIECE.replace(/class="hero"/, 'class="opening"'), false);

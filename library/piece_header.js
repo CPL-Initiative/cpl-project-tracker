@@ -34,14 +34,15 @@
     '.cplh-back{display:inline-flex;align-items:center;min-height:25px;min-width:25px;padding:0 2px;font-weight:600;' +
     'color:var(--cplh-link);text-decoration:underline;text-underline-offset:3px}' +
     '.cplh-back:focus-visible{outline:2px solid var(--cplh-link);outline-offset:2px}' +
-    // The words on the band; a figure card or a field keeps its own ground and colors.
-    '@media screen{.cpl-band.cpl-band :is(h1,p,label,.eyebrow,.note){color:var(--on-band)}' +
-    '.cpl-band.cpl-band :is(.title-accent,.rule){background:var(--band-gold)}' +
+    // The words on the band; a figure card or a field keeps its own ground and colors. data-piece-band marks a header this script dressed: a page
+    // whose markup carries cpl-band (the Credential Catalog, My CPL Story) colors its own words, some of them on a white chip.
+    '@media screen{.cpl-band[data-piece-band] :is(h1,p,label,.eyebrow,.note){color:var(--on-band)}' +
+    '.cpl-band[data-piece-band] :is(.title-accent,.rule){background:var(--band-gold)}' +
     // A header with no ground of its own (header.top) reaches the page's edges and the logo row; its words do not move.
-    'main > header.top.cpl-band{--pad:clamp(1.5rem,4vw,3rem);margin:calc(-1*var(--pad)) calc(50% - 50vw) -1rem;padding:var(--pad) calc(50vw - 50%) 1rem}' +
-    'body:has(> main > header.top.cpl-band){overflow-x:clip}}' +
+    'main > header.top[data-piece-band]{--pad:clamp(1.5rem,4vw,3rem);margin:calc(-1*var(--pad)) calc(50% - 50vw) -1rem;padding:var(--pad) calc(50vw - 50%) 1rem}' +
+    'body:has(> main > header.top[data-piece-band]){overflow-x:clip}}' +
     // Where a piece's small first line stands in the light's brightest corner, a 38 percent shade of the band behind it.
-    '@media screen and (min-width:1181px){.hero.cpl-band .top > .eyebrow,header.hero.cpl-band > .eyebrow{--shade:color-mix(in srgb,var(--band) 38%,transparent);' +
+    '@media screen and (min-width:1181px){.hero[data-piece-band] .top > .eyebrow,header.hero[data-piece-band] > .eyebrow{--shade:color-mix(in srgb,var(--band) 38%,transparent);' +
     'justify-self:start;background:var(--shade);box-shadow:0 0 6px 5px var(--shade)}}';
 
   function isTeam() {
@@ -59,7 +60,7 @@
     var link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = BAND;
-    link.onload = function () { head.classList.add('cpl-band', 'cpl-band-words'); };
+    link.onload = function () { head.setAttribute('data-piece-band', ''); head.classList.add('cpl-band', 'cpl-band-words'); };
     document.head.appendChild(link);
   }
 
