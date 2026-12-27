@@ -26,7 +26,7 @@ ALL = [(a.replace("''", "'"), b, c.replace("''", "'"), d) for a, b, c, d in LIVE
 LIVE = [(a, b, json.loads(c), d) for a, b, c, d in ALL if d == F.COHORT]
 SUBJ = [r for r in ALL if r[3] == F.SUBJECT_COHORT]
 check("(1) the committed files say what the rulings file says", F.main(["--check"]) == 0)
-check("(2) 2,920 rows, as declared, each key once: 316 folds and 2,604 subjects", (len(ALL), len(LIVE), len(SUBJ)) == (2920, 316, 2604) and "-- declared-rows: public.kb_curation 2920\n" in SQL and len({(r[0], r[1]) for r in ALL}) == 2920, (len(ALL), len(LIVE), len(SUBJ)))
+check("(2) 2,685 rows, as declared, each key once: 316 folds and 2,369 subjects", (len(ALL), len(LIVE), len(SUBJ)) == (2685, 316, 2369) and "-- declared-rows: public.kb_curation 2685\n" in SQL and len({(r[0], r[1]) for r in ALL}) == 2685, (len(ALL), len(LIVE), len(SUBJ)))
 look = [r for r in LIVE if r[1] == "cid_pattern_fold_look"]
 empty = [r for r in LIVE if r[1] == "cid_pattern_fold_retire"]
 check("(3) 58 fold and 174 keep; 83 retire and MATH M1181 keeps its number", (sum(r[2]["ruling"] == "fold" for r in look), sum(r[2]["ruling"] == "keep" for r in look)) == (58, 174)
@@ -52,5 +52,20 @@ ruled = {r["mid"]: r for r in (doc.get("rulings") or doc.get("rows")) if r.get("
 both = [(cid, name, ruled[cid]) for cid, _, name, _ in F.subject_rows() if cid in ruled]
 odd = [(cid, name, r["ruling"]) for cid, name, r in both if not (r["ruling"] in ("keep", "crosslist") or (r["ruling"] == "split" and (r.get("to") or [""])[0] == name))]
 check("(9) a course that carries a misfiled-course ruling is confirmed only where that ruling leaves it", len(ruled) > 100 and both and not odd, odd[:5])
+# What a person saved in the Commons after these rulings (2026-12-27, 5:30 to 5:38 AM PT) stands: COBIx's blocker on #5598.
+saved, left = F.saved_live(), json.loads(F.read(F.OUT + "_receipt.json"))["left_out"]
+check("(10) no row repeats a key a person has already saved", len(saved) == 509 and not [r for r in ALL if (r[0], r[1]) in saved], [r[:3] for r in ALL if (r[0], r[1]) in saved][:3])
+check("(10) no row moves a course the person has since confirmed where it is", not [r for r in SUBJ if r[1] == "discipline" and saved.get((r[0], "discipline_bulk_confirm"), r[2]) != r[2]])
+check("(10) every ruling is accounted for: 2,685 to write, 230 already saved, 5 held for a person", (len(ALL), left["already_saved_by_a_person"], len(left["held_for_a_person"])) == (2685, 230, 5)
+      and json.loads(F.read(F.OUT + "_receipt.json"))["rulings"] == 2920 == 2685 + 230 + 5)
+check("(10) HIST M1195 is held, with both subjects named", {"course": "HIST M1195", "ruled": "Counseling", "since_confirmed_as": "History"} in left["held_for_a_person"])
+rows = [("AAAA M1", "discipline", "X", "c", "single"), ("AAAA M2", "discipline", "X", "c", "single"), ("AAAA M3", "discipline", "X", "c", "full"), ("AAAA M4", "discipline_bulk_confirm", "X", "c", "bulk"), ("_CID_FOLD_LOOK::a", "cid_pattern_fold_look", "{}", "c", "keep")]
+got = F.leave_out(rows, {("AAAA M1", "discipline"): "Y", ("AAAA M2", "discipline_bulk_confirm"): "Y", ("AAAA M3", "discipline_bulk_confirm"): "X"})
+check("(11) the same key is already saved, another subject is held, and the same subject under the other field is still written",
+      ([r[0] for r in got[0]], [r[0] for r in got[1]], [r[0] for r in got[2]]) == (["AAAA M3", "AAAA M4", "_CID_FOLD_LOOK::a"], ["AAAA M1"], ["AAAA M2"]), got)
+hunt = [r for r in json.loads(F.read("kb/reference/area_hunt_seeds.json"))["rows"] if r.get("id") == F.HUNT]
+both = [h for o in (F.OUT, "kb/migrations/2026-12-27_s880_courses_rulings") for h in json.loads(F.read(o + "_receipt.json"))["left_out"]["held_for_a_person"]]
+check("(12) every held ruling of both batches is on the tracked row, or the row is closed with its reason on record",
+      len(both) == 39 and ((len(hunt) == 1 and hunt[0]["rulings"] == both and hunt[0]["recheck_on"]) or F.HUNT in F.read("kb/reference/area_hunt_seeds.json")), len(hunt))
 print("%d/%d passed" % (n - bad, n))
 sys.exit(1 if bad else 0)

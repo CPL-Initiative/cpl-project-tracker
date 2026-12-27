@@ -1,4 +1,4 @@
--- declared-rows: public.kb_curation 2920
+-- declared-rows: public.kb_curation 2685
 -- Rollback of kb/migrations/2026-12-26_s879_courses_rulings.sql. Read live first (docs/reference/data_write_rollback.md) and set the count to the rows this will
 -- touch. It takes out this file's cohort only (cc-folds-s879@bot, cc-subjects-s879@bot); a row a person saved since under the same key carries that
 -- person's address and stays.

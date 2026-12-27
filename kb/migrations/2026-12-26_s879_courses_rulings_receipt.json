@@ -13,7 +13,7 @@
     "cc-subjects-s879@bot"
   ],
   "decided_at": "2026-12-26",
-  "rows": 2920,
+  "rows": 2685,
   "by_field": {
     "cid_pattern_fold_look": {
       "keep": 174,
@@ -24,16 +24,50 @@
       "keep": 1
     },
     "discipline": {
-      "full": 28,
-      "single": 22
+      "full": 17,
+      "single": 17
     },
     "discipline_bulk_confirm": {
-      "bulk": 2554
+      "bulk": 2335
     }
   },
-  "rows_md5": "b604400bdcfb2d99a97bc8806a5b2c30",
+  "rows_md5": "e7039c3481a527f54263f370f2e7dc4e",
   "before_values": "none: INSERT only",
   "status": "built, not applied",
+  "rulings": 2920,
+  "left_out": {
+    "read": "kb/reference/courses_rulings_saved_live_2026-12-27.csv",
+    "already_saved_by_a_person": 230,
+    "saved_under_another_subject": [],
+    "held_for_a_person": [
+      {
+        "course": "HIST M1195",
+        "ruled": "Counseling",
+        "since_confirmed_as": "History"
+      },
+      {
+        "course": "FTVE M1096",
+        "ruled": "Commercial Music",
+        "since_confirmed_as": "Film and Media Studies"
+      },
+      {
+        "course": "FTVE M1103",
+        "ruled": "Commercial Music",
+        "since_confirmed_as": "Film and Media Studies"
+      },
+      {
+        "course": "CRIM M1063",
+        "ruled": "Health",
+        "since_confirmed_as": "Administration of Justice"
+      },
+      {
+        "course": "CRIM M1330",
+        "ruled": "Work Experience Instructors",
+        "since_confirmed_as": "Administration of Justice"
+      }
+    ],
+    "held_on_hunt_row": "hunt-courses-rulings-confirmed-since-s880"
+  },
   "remint_inputs": {
     "retires": [
       "ADDS M1012",
@@ -127,24 +161,9 @@
         "to_code": "ETHS"
       },
       {
-        "mid": "HIST M1195",
-        "to_subject": "Counseling",
-        "to_code": "COUN"
-      },
-      {
         "mid": "INDT M1145",
         "to_subject": "Aviation",
         "to_code": "AVIA"
-      },
-      {
-        "mid": "FTVE M1096",
-        "to_subject": "Commercial Music",
-        "to_code": "MUSC"
-      },
-      {
-        "mid": "FTVE M1103",
-        "to_subject": "Commercial Music",
-        "to_code": "MUSC"
       },
       {
         "mid": "MUSI M1229",
@@ -185,16 +204,6 @@
         "mid": "BIOL M1158",
         "to_subject": "Counseling",
         "to_code": "COUN"
-      },
-      {
-        "mid": "CRIM M1063",
-        "to_subject": "Health",
-        "to_code": "HLTH"
-      },
-      {
-        "mid": "CRIM M1330",
-        "to_subject": "Work Experience Instructors",
-        "to_code": "WEXP"
       },
       {
         "mid": "IDST M9206",
