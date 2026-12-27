@@ -24,6 +24,13 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 ## SAM, typed Dec 27 at about 16:20Z (8:20 AM PT): the public College Collections slides may name the Digital Center: *"Yeah, go ahead and name them as a planned partner."* Its draft names, vendor, people and papers stay private (vault file). Both helpers told. **Only the public slides are covered by that yes**; access on GitHub or Supabase is still his to give.
 
+## NEWEST STATE, 96 (written Dec 27, 21:33Z)
+
+- **[#5622](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5622) is open:** the two untrue lines on CPL Pathways (head `c7ef5889b`, ready). Picture sent to Sam. **The correction of the Rio Hondo example and of the count (979 of 7,209, not 345 of 4,194) goes in this turn's reply.**
+- **`main`'s own run `52171481424` ended green at 21:31Z,** so the merge workflow takes #5614, #5616, #5617, #5618 in order. Then: see the life slide live; tell Sam.
+- A background wait (`bbwww96qa`) reports when #5621's first run ends; then push `$S/plo` once (`b9c8b4f09` holds the first mend).
+- After #5622 merges: tell the front page helper (`a9c67c18017ff2929`) to take it in, and fix the wrong Rio Hondo sentence in the plan on `claude/pathways-build-plan-s880`.
+
 ## NEWEST STATE, 95 (written Dec 27, about 21:31Z)
 
 - **THE TWO UNTRUE LINES ARE MENDED** (`a2fb45058b2614c55`, done): `claude/pathway-rule-s880`, head `c7ef5889b`, no pull request yet, merges cleanly with `main`. Tests: ladder 136/136, page 30/30, 56 tests that name a changed file, `check_generated.sh` exit 0. Picture `$S/walk_mock/20261227_Rio_Hondo_courses_count.png` (look, then show Sam).
