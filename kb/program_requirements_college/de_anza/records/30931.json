@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate awareness of the computer as an effective and important mode of visual communication used by artists and designers today",
+    "Demonstrate the creative potential of art and design software",
+    "Analyze and interpret the elements and principles of graphic design as applied to the practice of visual communication and current graphic production techniques",
+    "Demonstrate an understanding of the design process",
+    "Analyze styles in typographic design, type selection and type specification in relation to new computer technology and the internet",
+    "Demonstrate an understanding of the range of business practices currently used by artists and designers in the visual communications industry"
+   ],
    "careers": []
   },
   "blocks": [
@@ -190,5 +197,73 @@
    "The program description is cut off and names no careers; no program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/public/?orgEntityId=28",
+   "heading": "Learning Outcomes",
+   "printed_title": "Graphic Design",
+   "printed_award": null,
+   "printed_control_number": "30931",
+   "printed_sets": [
+    "COA_Graphic Design"
+   ],
+   "filed_in": "kb/program_outcomes_printed/de_anza_public_view.json",
+   "key": "d0298df8-2da6-11ef-aa07-7326fbb136e9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate awareness of the computer as an effective and important mode of visual communication used by artists and designers today",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the creative potential of art and design software",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and interpret the elements and principles of graphic design as applied to the practice of visual communication and current graphic production techniques",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate an understanding of the design process",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze styles in typographic design, type selection and type specification in relation to new computer technology and the internet",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate an understanding of the range of business practices currently used by artists and designers in the visual communications industry",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

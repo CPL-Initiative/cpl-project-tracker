@@ -124,7 +124,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will analyze architectural works across historical periods, identifying styles, materials, construction methods, and social contexts, while demonstrating professional practices such as collaboration, file management, and adherence to office standards.",
+    "Students will create two-dimensional and three-dimensional architectural representations using industry-standard software to generate BIM models, renderings, animations, schedules, and extracted data that support design visualization, coordination, and construction estimation.",
+    "Students will develop architectural projects by progressing from conceptual design and model-making through schematic layout, site planning, and the preparation of coordinated architectural and structural drawings suitable for construction documentation.",
+    "Students will interpret and apply planning codes, residential and commercial building codes, accessibility requirements, and zoning constraints to architectural designs, ensuring compliance with life-safety, structural, occupancy, height, area, and egress requirements.",
+    "Students will communicate architectural concepts clearly through freehand sketching, orthographic and pictorial drawings, rendered perspectives, physical models, and verbal presentations that effectively convey design intent to peers, instructors, and collaborators.",
+    "Students will produce accurate architectural drawings using hand drafting, CAD, and BIM tools that conform to industry standards for linework, dimensions, annotation, sheet organization, and graphical conventions appropriate for residential and commercial projects."
+   ],
    "careers": [
     "architectural firms",
     "architectural/engineering/construction (AEC) and design industries",
@@ -276,5 +283,70 @@
    "Careers taken from the program description's employment fields; course descriptions (e.g., drafter, CADD operator) not used."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ARCHITECTURE",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ARCHITECTURE – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will analyze architectural works across historical periods, identifying styles, materials, construction methods, and social contexts, while demonstrating professional practices such as collaboration, file management, and adherence to office standards.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will create two-dimensional and three-dimensional architectural representations using industry-standard software to generate BIM models, renderings, animations, schedules, and extracted data that support design visualization, coordination, and construction estimation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will develop architectural projects by progressing from conceptual design and model-making through schematic layout, site planning, and the preparation of coordinated architectural and structural drawings suitable for construction documentation.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will interpret and apply planning codes, residential and commercial building codes, accessibility requirements, and zoning constraints to architectural designs, ensuring compliance with life-safety, structural, occupancy, height, area, and egress requirements.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will communicate architectural concepts clearly through freehand sketching, orthographic and pictorial drawings, rendered perspectives, physical models, and verbal presentations that effectively convey design intent to peers, instructors, and collaborators.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will produce accurate architectural drawings using hand drafting, CAD, and BIM tools that conform to industry standards for linework, dimensions, annotation, sheet organization, and graphical conventions appropriate for residential and commercial projects.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

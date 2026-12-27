@@ -130,7 +130,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate knowledge of client and server operating systems.",
+    "Students will demonstrate basic knowledge of the cybersecurity principles of confidentiality, integrity, and availability (CIA).",
+    "Students will apply critical-thinking and problem-solving skills in a computer system environment.",
+    "Students will demonstrate knowledge of the architectural principles of on-premise, cloud, and hybrid computer networks in a business environment."
+   ],
    "careers": [
     "System Administrator"
    ]
@@ -304,5 +309,56 @@
    "GE: RHC GE or Cal-GETC; the text adds that CSU GE or IGETC may be used in some cases. No degree total or GE units are printed."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "COMPUTER INFORMATION TECHNOLOGY/SYSTEM ADMINISTRATOR",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "COMPUTER INFORMATION TECHNOLOGY/SYSTEM ADMINISTRATOR – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate knowledge of client and server operating systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate basic knowledge of the cybersecurity principles of confidentiality, integrity, and availability (CIA).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will apply critical-thinking and problem-solving skills in a computer system environment.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate knowledge of the architectural principles of on-premise, cloud, and hybrid computer networks in a business environment.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

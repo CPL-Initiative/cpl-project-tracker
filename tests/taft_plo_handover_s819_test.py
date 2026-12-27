@@ -188,6 +188,13 @@ if "s819_taft_plo_handover" in trig:
 check(receipt["live_select_result"] is None or isinstance(receipt["live_select_result"], dict),
       "the receipt carries the live SELECT and its result once a session has run it")
 
+# The outcomes other colleges print (S880) follow this load's rules; no workflow step names their two tests, so a red one
+# fails this file (tests/every_test_runs_test.py, "run by").
+import subprocess  # noqa: E402
+for name in ("program_outcomes_add_test.py", "elumen_guest_programs_test.py"):
+    ran = subprocess.run([sys.executable, os.path.join(ROOT, "tests", name)])
+    check(ran.returncode == 0, "tests/%s passes" % name)
+
 print()
 if FAILS:
     print("%d FAILED" % len(FAILS))

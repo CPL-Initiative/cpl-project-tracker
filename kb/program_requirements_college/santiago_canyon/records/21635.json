@@ -122,7 +122,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create a small business."
+   ],
    "careers": []
   },
   "blocks": [
@@ -241,5 +243,38 @@
   "BUS175",
   "MKTG172"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=94",
+   "heading": "Learning Outcomes",
+   "printed_title": "Entrepreneurship, CA",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "21635",
+   "printed_sets": [
+    "Entrepreneurship, COA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "e65e6552-4781-11e9-82d5-fb579cbd56b9"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create a small business.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

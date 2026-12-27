@@ -1,0 +1,29 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 73 of 167 hold none (Applied Art and Design: Illustration A.A. 10807, Medical Assisting certificate 36719). Question: does the page the program record was read from print the program's learning outcomes, and under what heading? A read of a few named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Sierra College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b",
+  "[Uu]pon (?:successful )?completion"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.sierracollege.edu/departments/alh/",
+   "capture_view": true
+  }
+ ]
+}

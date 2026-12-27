@@ -140,7 +140,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Comprehension and application of grammatical structures, appropriate vocabulary, idiomatic expressions, cultural perspectives and mores of the target language to communicate orally and in writing in the target language in culturally appropriate ways.",
+    "Synthesize, analyze and evaluate target language to derive meaning of implicit and explicit written material and spoken messages in authentic cultural context."
+   ],
    "careers": [
     "careers requiring profiency in multiple languages"
    ]
@@ -557,5 +560,45 @@
   "SPAN202",
   "SPAN213"
  ],
- "source_coverage": 0.977
+ "source_coverage": 0.977,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=127",
+   "heading": "Learning Outcomes",
+   "printed_title": "Modern Languages, AA",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "11925",
+   "printed_sets": [
+    "Modern Languages, AA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "9f0a4787-00a5-11f0-9c01-7ff97847c5ac"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Comprehension and application of grammatical structures, appropriate vocabulary, idiomatic expressions, cultural perspectives and mores of the target language to communicate orally and in writing in the target language in culturally appropriate ways.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Synthesize, analyze and evaluate target language to derive meaning of implicit and explicit written material and spoken messages in authentic cultural context.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

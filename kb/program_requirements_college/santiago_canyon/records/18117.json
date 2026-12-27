@@ -370,7 +370,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an ability to create and organize an individualized educational plan.",
+    "Demonstrate responsibility for one’s own learning and educational goal to the fulfillment of the CSU Certificate of Achievement."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1652,5 +1655,45 @@
   "STATC1000H",
   "THEA100"
  ],
- "source_coverage": 0.585
+ "source_coverage": 0.585,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "heading": "Learning Outcomes",
+   "printed_title": "California State University General Education Breadth (CSU), CA",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "18117",
+   "printed_sets": [
+    "California State University General Education Breadth (CSU), COA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "84846a66-46eb-11e9-82d5-27d18e04fea2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an ability to create and organize an individualized educational plan.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate responsibility for one’s own learning and educational goal to the fulfillment of the CSU Certificate of Achievement.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

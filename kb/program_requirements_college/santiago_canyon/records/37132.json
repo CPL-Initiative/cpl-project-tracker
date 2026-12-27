@@ -132,7 +132,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate familiarity with theories and theoretical perspectives, concepts, findings, assessments, problems, institutions, history, and trends within the field of Social Justice: Chicano Studies.",
+    "Articulate theoretical perspectives of social justice in Chicano studies, institutional oppression, marginalized groups, intersectional identities, decolonialism, and social institutions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -296,5 +299,45 @@
   "SOC120",
   "SOC220"
  ],
- "source_coverage": 0.786
+ "source_coverage": 0.786,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=136",
+   "heading": "Learning Outcomes",
+   "printed_title": "Social Justice Studies: Chicano, AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "37132",
+   "printed_sets": [
+    "Social Justice Studies: Chicano, AAT"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "b489df0d-b737-11ea-b822-f914e40941de"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate familiarity with theories and theoretical perspectives, concepts, findings, assessments, problems, institutions, history, and trends within the field of Social Justice: Chicano Studies.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Articulate theoretical perspectives of social justice in Chicano studies, institutional oppression, marginalized groups, intersectional identities, decolonialism, and social institutions.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

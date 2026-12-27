@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply fundamental scientific and biological principles of brewing, including the chemistry and microbiology of malting, mashing, fermentation (both yeast and bacterial), and ingredient interactions, to safely and effectively produce beer and other fermented products.",
+    "Utilize instrumental, sensory, and analytical techniques to monitor, evaluate, and control the quality of wort, beer, and fermented beverages, integrating data from chemical analysis, sensory evaluation, and process monitoring to ensure consistency and optimize production.",
+    "Implement comprehensive quality assurance and quality control systems in brewing and fermentation operations, including validation procedures, Good Manufacturing Practices (GMP), accurate documentation, and compliance with regulatory requirements (FDA and industry standards).",
+    "Operate and optimize fermentation processes at various scales, from laboratory to production-style environments, using batch and continuous systems while applying best practices in process control, sanitation, and troubleshooting to achieve desired product outcomes.",
+    "Demonstrate professional competence and industry readiness by effectively communicating technical information, evaluating real-world applications of brewing and fermentation technology, and applying quality and regulatory knowledge to support safe, consistent, and successful production in the brewing industry."
+   ],
    "careers": [
     "brewing and craft beer industries"
    ]
@@ -162,5 +168,63 @@
    "BIOT 240 is marked with a prerequisite of BIOT 130."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "BREWING TECHNOLOGY",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "BREWING TECHNOLOGY – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply fundamental scientific and biological principles of brewing, including the chemistry and microbiology of malting, mashing, fermentation (both yeast and bacterial), and ingredient interactions, to safely and effectively produce beer and other fermented products.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize instrumental, sensory, and analytical techniques to monitor, evaluate, and control the quality of wort, beer, and fermented beverages, integrating data from chemical analysis, sensory evaluation, and process monitoring to ensure consistency and optimize production.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Implement comprehensive quality assurance and quality control systems in brewing and fermentation operations, including validation procedures, Good Manufacturing Practices (GMP), accurate documentation, and compliance with regulatory requirements (FDA and industry standards).",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Operate and optimize fermentation processes at various scales, from laboratory to production-style environments, using batch and continuous systems while applying best practices in process control, sanitation, and troubleshooting to achieve desired product outcomes.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate professional competence and industry readiness by effectively communicating technical information, evaluating real-world applications of brewing and fermentation technology, and applying quality and regulatory knowledge to support safe, consistent, and successful production in the brewing industry.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,706 @@
+#!/usr/bin/env python3
+"""Add the learning outcomes a college prints to its program records that hold none, one add-only batch a college (S880).
+
+Sam, 2026-12-26: "I would like to make another run at the missing pieces of our college collections next." 3,133 program
+records held no outcomes (live, 2026-12-27) and most of their colleges print them (kb/program_outcomes_leads.json). This
+follows kb/_taft_plo_handover_s819.py, the first add-only outcomes load, and keeps its rules.
+
+ADD-ONLY. A record that holds an outcome keeps what it holds and takes nothing. A record that holds none takes the set
+its college prints for it, whole and in the printed order. The live write appends to the row's own array, and only while
+every row of the batch still holds none, so a second run changes nothing.
+
+EVERY OUTCOME IS PROVEN. The printed sets are filed under kb/program_outcomes_printed/, each with the lines its page
+prints and the page's address. An outcome that does not stand on those lines stops the build (proof()).
+
+THE RULES, by name (RULES). Each says which printed set belongs to a record, the bare flag its row carries and a 0-100
+confidence. A sure match is by control number, or by exact title and award. An unsure one is loaded too, under a flag
+of its own and a lower confidence, with its reason on the record: REVIEWED names those pairs one by one, so none is a
+score's guess. A record no rule reaches is a skip, counted and named with its reason.
+
+THE COHORT KEY. Every row carries checks.plo_handover = {batch, flag, confidence, application}, the key Taft's load made:
+checks->'plo_handover'->>'batch' finds one college's batch, and one statement takes it back. load_rows carries the same
+block from the record file, so a later college load posts it again.
+
+WHAT A ROUND WRITES (ROUNDS: a few colleges, one migration)
+  records   kb/program_requirements_college/<slug>/records/<cn>.json   the outcomes, and a plo_handover block
+  receipt   kb/receipts/program_requirement_records_<slug>_plo_s880.json, one a college
+  SQL       kb/migrations/2026-12-27_s880_plo_round_<n>.sql and its _rollback.sql, neither applied by this file
+
+    python3 kb/_program_outcomes_add.py --round 1            # write the records, the receipts and the SQL
+    python3 kb/_program_outcomes_add.py --round 1 --check    # fail when one of them no longer matches
+    python3 kb/_program_outcomes_add.py --check              # the same, for every round
+Guard: tests/program_outcomes_add_test.py.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import copy
+import glob
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import _program_outcomes_printed as P  # noqa: E402
+
+COLLEGE_DIR = os.path.join(HERE, "program_requirements_college")
+PRINTED = os.path.join(HERE, "program_outcomes_printed")
+SESSION, DAY, DASHED = "S880", "20261227", "2026-12-27"
+
+# rule: (flag, confidence, application, the rule in words)
+RULES = {
+    "own_page_own_number": ("outcomes_from_the_catalog_page", 95, "own_page",
+                            "the record's own catalog page prints the set, with the record's control number"),
+    "own_page": ("outcomes_from_the_catalog_page", 90, "own_page",
+                 "the record's own catalog page prints the set; the page prints no control number"),
+    "public_view_own_number": ("outcomes_from_the_public_elumen_view", 95, "public_view",
+                               "the college's public eLumen view gives the set under the record's control number"),
+    "public_view_set_named_for_another": ("outcome_set_named_for_another_program", 75, "public_view",
+                                          "the public view gives the set under the record's control number, and the set's "
+                                          "own name is another award's or another program's"),
+    "public_view_title_and_award": ("outcomes_from_the_public_elumen_view", 85, "public_view",
+                                    "the public view gives the program with no control number; its title and award are the "
+                                    "record's"),
+    "public_view_other_number": ("outcomes_view_gives_another_control_number", 75, "public_view",
+                                 "the public view gives the record's title and award another control number"),
+    "public_view_name_of_the_set": ("outcome_typed_as_the_name_of_its_set", 70, "public_view",
+                                    "the public view holds an empty set whose name is the outcome itself"),
+    "section_title_and_award": ("outcomes_from_the_catalog_section", 90, "catalog_section",
+                                "the catalog's outcomes section prints the set under the record's own title and award"),
+    "section_title_spelled": ("outcomes_title_printed_differently", 80, "catalog_section",
+                              "the section spells or prefixes the title differently; the award is the same"),
+    "section_title_renamed": ("outcomes_title_printed_differently", 65, "catalog_section",
+                              "the section prints the set under another name for what looks like the same program"),
+    "section_printed_twice": ("outcomes_printed_twice_and_differ", 75, "catalog_section",
+                              "the section prints the program twice with different sets"),
+    "section_other_award": ("outcomes_printed_under_another_award", 60, "catalog_section",
+                            "the section prints the title under another award only"),
+    "own_page_other_number": ("page_prints_another_control_number", 85, "own_page",
+                              "the page prints the record's own title and award, with a control number the state gives to "
+                              "another program"),
+    "page_of_the_newer_version": ("outcomes_of_the_programs_newer_version", 65, "own_page",
+                                  "the record's page is now its newer version's, and prints that version's number"),
+    "department_set": ("outcomes_set_by_the_department", 50, "department_set",
+                       "the college sets one list for a department and none for a program; the catalog puts the record's "
+                       "program in the department"),
+    "department_set_program_not_named": ("outcomes_set_by_the_department", 30, "department_set",
+                                         "the same, and the department's page names the programs it covers without this one"),
+}
+FLAG = re.compile(r"^[a-z0-9_]+$")
+
+HOLDS = "the record already holds outcomes; it keeps them and takes nothing"
+
+
+def _json(path: str):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def printed(name: str) -> dict:
+    return _json(os.path.join(PRINTED, name + ".json"))
+
+
+def squash(s) -> str:
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+# ── the records ──────────────────────────────────────────────────────────────
+def batch_of(slug: str) -> str:
+    return "plo_%s_%s" % (slug, DAY)
+
+
+def records(slug: str) -> dict[str, dict]:
+    """The college's committed records by control number, each as it stood before this batch."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(COLLEGE_DIR, slug, "records", "*.json"))):
+        rec = _json(f)
+        h = rec.get("plo_handover")
+        if isinstance(h, dict) and h.get("batch") == batch_of(slug):
+            rec["record"]["program"]["outcomes"] = list(h["before"]["outcomes"])
+            rec.pop("plo_handover")
+        out[str(rec["control_number"])] = rec
+    return out
+
+
+def held(rec: dict) -> list[str]:
+    return list(((rec.get("record") or {}).get("program") or {}).get("outcomes") or [])
+
+
+NUMBER = re.compile(r"^\(?\d{1,2}[.)]\s+")
+
+
+def proof(text: str, lines: list[str]) -> list[int]:
+    """The 1-based numbers of the printed lines an outcome stands on: one line, or the run of lines a break inside the
+    item made. Empty when the page does not print it."""
+    want = squash(text)
+    flat = [squash(NUMBER.sub("", squash(l))) for l in lines]
+    for i, l in enumerate(flat):
+        if l == want:
+            return [i + 1]
+    for i in range(len(flat)):
+        got = squash(lines[i])
+        for j in range(i, min(i + 12, len(flat))):
+            if j > i:
+                got = squash(got + " " + lines[j])
+            if squash(NUMBER.sub("", got)) == want:
+                return list(range(i + 1, j + 2))
+    return []
+
+
+# ── which printed set belongs to which record ────────────────────────────────
+# A match function answers {control number: (rule, printed file, printed row, why or None)} and {control number: reason}.
+Match = tuple
+
+
+def award_kind(award: str | None) -> str:
+    """The record's own award (COCI's words), as one short kind."""
+    a = award or ""
+    for start, kind in (("A.S. T", "AS-T"), ("A.A- T", "AA-T"), ("A.A. T", "AA-T"), ("A.S.", "AS"), ("A.A.", "AA"),
+                        ("Certificate", "CERTIFICATE"), ("Noncredit", "NONCREDIT"), ("B", "BS")):
+        if a.startswith(start):
+            return kind
+    return a.upper()
+
+
+# Rio Hondo's page heading ends with its award (ARCHITECTURE - Associate of Science Degree); section 11 prints a short
+# form (ARCHITECTURE – AS DEGREE).
+RH_HEADING = re.compile(r"^(.*?)\s+-\s+((?:Associate|Certificate|Noncredit)\b.*)$")
+RH_AWARDS = {"AS DEGREE": ("AS",), "AA DEGREE": ("AA",), "AS-T DEGREE": ("AS-T",), "AA-T DEGREE": ("AA-T",),
+             "CERTIFICATE": ("CERTIFICATE",), "AS DEGREE AND CERTIFICATE": ("AS", "CERTIFICATE"),
+             "CERTIFICATE OF SKILL PROFICIENCY": ("CERTIFICATE OF SKILL PROFICIENCY",), "B.S.": ("BS",)}
+RH_NOT_PRINTED = "neither the program's page nor the catalog's outcomes section (section 11) prints outcomes for it"
+# Read one by one, 2026-12-27: the record's page heading beside the section's line. The award is the same but for the
+# last group.
+RH_REVIEWED = {
+    "03194": ("section_title_spelled", "ELECTRONIC TECHNOLOGY – AS DEGREE", "the page says ELECTRONICS TECHNOLOGY"),
+    "22710": ("section_title_spelled", "ELECTRONIC TECHNOLOGY – CERTIFICATE", "the page says ELECTRONICS TECHNOLOGY"),
+    "03210": ("section_title_spelled", "ART/STUDIO ART DEGREE – AA DEGREE", "the page says ART/STUDIO ARTS"),
+    "32449": ("section_title_spelled", "ART/STUDIO ART DEGREE – AA-T DEGREE", "the page says ART/STUDIO ARTS"),
+    "03212": ("section_title_spelled", "THEATER ARTS – AS DEGREE", "the page says THEATRE ARTS"),
+    "32580": ("section_title_spelled", "THEATER ARTS – AA-T DEGREE", "the page says THEATRE ARTS"),
+    "03223": ("section_title_spelled", "NURSING/VOCATIONAL NURSING – AS DEGREE", "the page says NURSING/VOCATIONAL NURSING PROGRAM"),
+    "22713": ("section_title_spelled", "NURSING/VOCATIONAL NURSING – CERTIFICATE", "the page says NURSING/VOCATIONAL NURSING PROGRAM"),
+    "19275": ("section_title_spelled", "GENERAL STUDIES: SCIENCE AND MATHEMATICS – AS DEGREE", "the page says GENERAL STUDIES IN SCIENCE AND MATHEMATICS"),
+    "22712": ("section_title_spelled", "WELDING TECHNOLOGY/LADBS STRUCTURAL STEEL CERTIFICATION PROGRAM – CERTIFICATE", "the page drops a letter: CERTIFICATON"),
+    "30504": ("section_title_spelled", "HONDA PROFESSIONAL CAREER TRAINING PROGRAM SPECIALIZATION (PACT) – AS DEGREE", "the page adds AUTOMOTIVE; the state's title is the section's"),
+    "36591": ("section_title_spelled", "GRAPHIC DESIGN/BRANDING IDENTITY DESIGN – CERTIFICATE", "the page says BRANDING IDENTITY & DESIGN"),
+    "37022": ("section_title_spelled", "COMPUTER INFORMATION TECHNOLOGY/CYBERSECURITY ETHICAL HACKER – CERTIFICATE", "the page sets ETHICAL HACKER after a slash"),
+    "37057": ("section_title_spelled", "KINESIOLOGY/YOGA TEACHER TRAINING – CERTIFICATE", "the page says YOGA TEACHING TRAINING CERTIFICATION"),
+    "40851": ("section_title_spelled", "KINESIOLOGY/SPORTS STUDIES – CERTIFICATE", "the page says SPORT STUDIES"),
+    "43653": ("section_title_spelled", "ADMINISTRATION OF JUSTICE/CRIME SCENE INVESTIGATIONS AND FORENSICS – CERTIFICATE", "the section adds the department"),
+    "44406": ("section_title_spelled", "CHARACTER DESIGN FOR GAMES – CERTIFICATE", "the page adds the department, ANIMATION"),
+    "44979": ("section_title_spelled", "GAME DEVELOPMENT FUNDAMENTALS – CERTIFICATE", "the page adds the department, ANIMATION"),
+    "44980": ("section_title_spelled", "GAME DEVELOPMENT PRODUCTION – CERTIFICATE", "the page adds the department, ANIMATION"),
+    "37977": ("section_title_renamed", "BASIC POLICE TRAINING – CERTIFICATE", "the page says POLICE ACADEMY/BASIC POLICE ACADEMY; the section names no other certificate for the whole academy"),
+    "44408": ("section_title_renamed", "EMERGENCY MEDICAL TECHNICIAN – CERTIFICATE", "the page says EMERGENCY MEDICAL SERVICES; its two courses are EMT 100 and EMT 110"),
+    "37869": ("section_printed_twice", "BASIC FIRE ACADEMY – CERTIFICATE", "the line FIRE ACADEMY/BASIC FIRE ACADEMY prints the emergency medical technician's nine outcomes word for word, so the second line's six are taken"),
+    "12112": ("section_other_award", "INTERNATIONAL BUSINESS – AS DEGREE", "the record is the certificate; the section prints the same four outcomes for International Business Management"),
+    "30753": ("section_other_award", "INTERNATIONAL BUSINESS MANAGEMENT – CERTIFICATE", "the record is the A.S. degree; the section prints the same four outcomes for International Business"),
+    "36175": ("section_other_award", "HOSPITALITY MANAGEMENT – AS DEGREE", "the record is the transfer degree, the only Hospitality Management degree"),
+    "35702": ("section_other_award", "KINESIOLOGY/SPORTS MEDICINE – CERTIFICATE", "the record is the A.S. degree"),
+    "46069": ("section_other_award", "KINESIOLOGY/SPORT LEADERSHIP AND HUMAN PERFORMANCE – CERTIFICATE", "the record is the A.A. degree"),
+    "33785": ("section_other_award", "SOCIAL WORK AND HUMAN SERVICES – AA-T DEGREE", "the record is the A.A. degree and shares the transfer degree's page"),
+}
+RH_NOT_THIS_AWARD = {"45795": "the section prints outcomes for the bachelor's degree in Electronic Digital Instrument only, not the "
+                              "A.S. degree",
+                     "32258": "the section prints outcomes for Physics 2.0 only, a program of its own (46471)"}
+
+
+def title_key(t: str) -> str:
+    """A title without the marks the two printings set differently: case, a slash or a dash, a comma, an ampersand."""
+    t = re.sub(r"[,.]", " ", (t or "").upper().replace("&", " AND ").replace("’", "'"))
+    return re.sub(r"\s+", " ", re.sub(r"\s*[:/–-]\s*", "/", t)).strip(" /")
+
+
+def match_rio_hondo(recs: dict[str, dict]) -> tuple[dict, dict]:
+    rows = printed("rio_hondo")["programs"]
+    by_key = {r["key"]: r for r in rows}
+    by_title = {}
+    for r in rows:
+        for kind in RH_AWARDS[r["award"]]:
+            by_title.setdefault((title_key(r["title"]), kind), []).append(r)
+    got, skips = {}, {}
+    for cn, rec in recs.items():
+        if cn in RH_REVIEWED:
+            rule, key, why = RH_REVIEWED[cn]
+            got[cn] = (rule, "rio_hondo", by_key[key], why)
+            continue
+        head = RH_HEADING.match(squash(rec["record"]["program"].get("section_heading")))
+        sets = by_title.get((title_key(head.group(1)), award_kind(rec["award"]))) if head else None
+        if sets and len(sets) == 1:
+            got[cn] = ("section_title_and_award", "rio_hondo", sets[0], None)
+        else:
+            skips[cn] = RH_NOT_THIS_AWARD.get(cn, RH_NOT_PRINTED)
+    return got, skips
+
+
+# ── a public eLumen view: by control number ──────────────────────────────────
+# A set carries a name of its own (Accounting, AS), typed by the college. Santiago Canyon's A.S. in Accounting holds the
+# set named "Accounting, COA" and its certificate the one named "Accounting, AS". The college attached each to that
+# program, so the row takes it, and says so when no set of its own name holds the outcome.
+SET_AWARDS = (("NONCREDIT", r"\(?\b(?:[Nn]on-?credit|CC|COM|COMP|Competency|Completion|DIPL)\b\)?"),
+              ("AS-T", r"\bA\.?S\.?\s?-?\s?T\b"), ("AA-T", r"\bA\.?A\.?\s?-?\s?T\b"),
+              ("AS", r"\bA\.S\.?(?!\w)|\bAS\b"), ("AA", r"\bA\.A\.?(?!\w)|\bAA\b"),
+              ("CERTIFICATE", r"\b(?:COA|CA|CERT|CP|Cert|Certificate|CERTIFICATE)\b|\bC\.A\."))
+SET_WORDS = re.compile(r"\b(degree|of achievement|major|pslos?|plos?)\b", re.I)
+SET_GENERIC = re.compile(r"(program |student |learning )*outcomes?$")
+# Names no rule pairs, read one by one (2026-12-27): each is the program's own set under another wording.
+SETS_OF_THE_PROGRAM = {
+    ("37806", "Home Health Aide, CC"), ("41770", "Pre-Nursing Health Science A.S."), ("43876", "Aerial Drone Photography"),
+    ("45619", "California General Education Transfer Curriculum (Cal-GETC), CA"),
+    ("46027", "ASE Advanced Mathematical Concepts, COM"),
+}
+
+
+def set_kinds(name: str | None) -> set[str]:
+    """The awards a set's name gives. AS-T outranks AS, and a noncredit word outranks the certificate beside it."""
+    got = {k for k, rx in SET_AWARDS if re.search(rx, (name or "").replace("_", " "))}
+    if "NONCREDIT" in got:
+        return {"NONCREDIT"}
+    return got - ({"AS"} if "AS-T" in got else set()) - ({"AA"} if "AA-T" in got else set())
+
+
+def set_title(name: str | None) -> str:
+    t = (name or "").replace("_", " ")
+    for _k, rx in SET_AWARDS:
+        t = re.sub(rx, " ", t)
+    return re.sub(r"[^a-z0-9]+", " ", SET_WORDS.sub(" ", t).lower().replace("&", " and ")).strip()
+
+
+def set_is_the_programs(cn: str, rec: dict, title: str, name: str | None) -> bool:
+    t, kinds, award = set_title(name), set_kinds(name), award_kind(rec.get("award"))
+    if (cn, name) in SETS_OF_THE_PROGRAM:
+        return True
+    return bool((t in {set_title(title), set_title(rec.get("title"))} or SET_GENERIC.match(t))
+                and (not kinds or award in kinds or (not award and kinds == {"NONCREDIT"})))
+
+
+def view_row(p: dict) -> dict:
+    """A program of the public view as one printed row: each set's name, then its outcomes."""
+    return {"key": p["key"], "title": p["title"], "award": p["award"], "control_number": p["control_number"],
+            "address": p["page"], "heading": p["heading"] or "Learning Outcomes",
+            "lines": [x for s in p["sets"] for x in [s["name"] or ""] + s["outcomes"]], "outcomes": list(p["outcomes"]),
+            "sets": [s["name"] for s in p["sets"] if s["outcomes"]]}
+
+
+# record: (rule, the view's title, why). Read one by one, 2026-12-27.
+VIEW_REVIEWED = {
+    "santiago_canyon": {
+        "45737": ("public_view_title_and_award", "Social Work and Human Services Assistant, AS", None),
+        "46150": ("public_view_title_and_award", "Social Work and Human Services Assistant, CA", None),
+        "45794": ("public_view_title_and_award", "California-specific Certified Community Association Management (CCAM), CC", None),
+        "38281": ("public_view_other_number", "Food Handler, CC", "the view says 38181, which the state holds for another college's program"),
+        "11859": ("public_view_name_of_the_set", "Business Management, AS", "the set holds no outcome of its own"),
+    },
+}
+VIEW_LACKS = "the college's public eLumen view lists no program under its control number, or under its title and award"
+VIEW_EMPTY = "the college's public eLumen view gives the program no outcomes"
+
+
+def view_by_number(name: str) -> dict[str, dict]:
+    rows = [r for r in printed(name)["programs"] if r["control_number"]]
+    out = {r["control_number"].lstrip("0"): r for r in rows}
+    if len(out) != len(rows):
+        raise SystemExit("%s: a control number stands twice in the view" % name)
+    return out
+
+
+def view_match(name: str, cn: str, rec: dict, p: dict) -> Match:
+    """The match of a record to the view's program of its own control number."""
+    own = {t for s in p["sets"] if set_is_the_programs(cn, rec, p["title"], s["name"]) for t in s["outcomes"]}
+    other = [s["name"] for s in p["sets"] if any(t not in own for t in s["outcomes"])]
+    if other:
+        return ("public_view_set_named_for_another", name, view_row(p), "a set it holds is named %s" % " and ".join(other))
+    return ("public_view_own_number", name, view_row(p), None)
+
+
+def match_public_view(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
+    name = slug + "_public_view"
+    by_number, by_title = view_by_number(name), {r["title"]: r for r in printed(name)["programs"]}
+    got, skips = {}, {}
+    for cn, rec in recs.items():
+        reviewed = VIEW_REVIEWED.get(slug, {}).get(cn)
+        if reviewed:
+            rule, title, why = reviewed
+            row = view_row(by_title[title])
+            if rule == "public_view_name_of_the_set":
+                row["outcomes"] = [squash(x) for x in row["lines"] if x]
+            got[cn] = (rule, name, row, why)
+            continue
+        p = by_number.get(cn.lstrip("0"))
+        if not p:
+            skips[cn] = VIEW_LACKS
+        elif not p["outcomes"]:
+            skips[cn] = VIEW_EMPTY
+        else:
+            got[cn] = view_match(name, cn, rec, p)
+    return got, skips
+
+
+# ── an eLumen catalog: the record's own page, by its address ─────────────────
+# De Anza's page prints its control number, and ten records share a page with another award of the same title. The
+# college's public view holds seven of them under their own numbers, and five of those seven sets differ from the page's
+# (Energy Management 19532 prints two outcomes, the advanced certificate on the page three), so a shared page alone never
+# says which set is whose. The other three, read one by one on 2026-12-27:
+PAGE_REVIEWED = {
+    "de_anza": {
+        "45563": ("own_page_other_number", "the page prints 45564, which the state gives to the A.A. degree in UI/UX; this is the "
+                                           "college's only A.A. degree in Illustration"),
+        "36263": ("page_of_the_newer_version", "the page prints 46513, the same certificate approved again (same title, award and "
+                                               "18 units); the college's public view no longer lists 36263"),
+        "30911": ("page_of_the_newer_version", "the page prints 46684, Mathematics 2.0, the transfer degree on the newer state "
+                                               "model; the college's public view no longer lists 30911"),
+    },
+}
+PAGE_UNREAD, PAGE_EMPTY = "its catalog page was not read", "its catalog page prints no outcomes"
+PAGE_SHARED = ("it shares its catalog page with another award, the page prints the other's number, and nothing says which "
+               "outcomes are its own")
+
+
+def match_own_page(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
+    by_address = {r["address"]: r for r in printed(slug)["programs"]}
+    view = slug + "_public_view"
+    by_number = view_by_number(view) if os.path.isfile(os.path.join(PRINTED, view + ".json")) else {}
+    got, skips = {}, {}
+    for cn, rec in recs.items():
+        r = by_address.get((rec.get("source_url") or "").split("#")[0])
+        p = by_number.get(cn.lstrip("0"))
+        if not r:
+            skips[cn] = PAGE_UNREAD
+        elif not r["outcomes"]:
+            skips[cn] = PAGE_EMPTY
+        elif r["control_number"] == cn:
+            got[cn] = ("own_page_own_number", slug, r, None)
+        elif p and p["outcomes"]:
+            got[cn] = view_match(view, cn, rec, p)
+        elif cn in PAGE_REVIEWED.get(slug, {}):
+            rule, why = PAGE_REVIEWED[slug][cn]
+            got[cn] = (rule, slug, r, why)
+        else:
+            skips[cn] = PAGE_SHARED
+    return got, skips
+
+
+# ── a list the college sets for a department ─────────────────────────────────
+# San Diego College of Continuing Education prints ten lists, one a department, and none for a program. Its catalog lists
+# each certificate program under an area, and its page 4 says which areas make up a department. An outcome whose own words
+# name a kind of program, or a course, is only for the programs that have it.
+SD = "san_diego_of_continuing_education"
+SD_ONLY = (
+    ("a food/nutrition course or program", "food and nutrition programs", lambda area, codes: area == "Hospitality & Culinary Arts"),
+    ("a fashion production course or program", "fashion programs", lambda area, codes: area == "Clothing & Textiles"),
+    ("the CNA course", "programs with the nursing assistant course, HLTH 605", lambda area, codes: "HLTH 605" in codes),
+)
+# The state's title beside the catalog's line, read one by one.
+SD_LISTED = {"24148": "Certified Network Associate (CCNA)", "40474": "High School Equivalency Preparation Level 1",
+             "40475": "High School Equivalency Preparation Level 2"}
+# The healthcare page covers "entry level healthcare careers" and names five programs. These four are not among them.
+SD_NOT_NAMED = ("38005", "42360", "46213", "46214")
+SD_NOT_LISTED = "the catalog's lists of certificate programs do not name it, so its department is not known"
+
+
+def list_key(t: str) -> str:
+    """A program's words, with ESL spelled out and no last word Program: the state and the catalog's lists vary those,
+    and a hyphen (Full Stack, Full-Stack)."""
+    t = re.sub(r"\bESL\b", "English as a Second Language", t or "").lower().replace("&", " and ")
+    return re.sub(r" program$", "", re.sub(r"[^a-z0-9]+", " ", t).strip())
+
+
+def area_of(title: str, areas: list[dict]) -> dict | None:
+    """The one area whose printed list names the program: a line of it, or the two lines a break made of one."""
+    want = list_key(title)
+    hits = [a for a in areas if any(list_key(" ".join(a["lines"][i:i + n])) == want for n in (1, 2) for i in range(len(a["lines"])))]
+    return hits[0] if len(hits) == 1 else None
+
+
+def match_department(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
+    doc = printed(slug)
+    by_department = {r["key"]: r for r in P.rows_of(doc)}
+    got, skips = {}, {}
+    for cn, rec in recs.items():
+        area = area_of(SD_LISTED.get(cn) or rec["title"], doc["catalog"]["areas"])
+        if not area:
+            skips[cn] = SD_NOT_LISTED
+            continue
+        codes = {c.get("code") for b in rec["record"].get("blocks") or [] for c in b.get("courses") or []}
+        r, left = by_department[area["department"]], []
+        for text in r["outcomes"]:
+            left += [(text, whom) for words, whom, has in SD_ONLY if words in text and not has(area["area"], codes)]
+        why = "the catalog lists it under %s, in the department %s" % (area["area"], r["title"])
+        for text, whom in left:
+            why += "; outcome %d is left out, because its own words are for %s" % (r["outcomes"].index(text) + 1, whom)
+        if cn in SD_NOT_NAMED:
+            why += "; the department's page names five programs, and this is not one of them"
+        out = {t for t, _w in left}
+        got[cn] = ("department_set_program_not_named" if cn in SD_NOT_NAMED else "department_set", slug,
+                   {**r, "outcomes": [t for t in r["outcomes"] if t not in out]}, why)
+    return got, skips
+
+
+# ── the colleges, and the round that loads each ──────────────────────────────
+COLLEGES = {
+    "de_anza": {"college": "De Anza College", "match": lambda recs: match_own_page("de_anza", recs)},
+    "rio_hondo": {"college": "Rio Hondo College", "match": match_rio_hondo},
+    "santiago_canyon": {"college": "Santiago Canyon College", "match": lambda recs: match_public_view("santiago_canyon", recs)},
+    SD: {"college": "San Diego College of Continuing Education", "match": lambda recs: match_department(SD, recs)},
+}
+# One migration a round, because kb/migrations/.apply names one file. Each college keeps its own batch key and its own
+# undo statement.
+ROUNDS = {1: ("de_anza", "rio_hondo", "santiago_canyon"), 2: (SD,)}
+# What a read-only SELECT said just before a round was handed over: the college's live rows with no outcome are the same
+# records as the committed ones (their control numbers, compared by md5), so every row of the batch is among them.
+LIVE_CHECK = {
+    slug: {"read_at": "2026-12-27T%sZ" % at, "rows_with_no_outcome": n, "same_records_as_committed": True,
+           "trial": "the statement's own expression as a SELECT on four rows of the round: the list it leaves is the printed "
+                    "set, nothing else in the record or in checks changes, and the undo gives back the row as it was"}
+    for slug, n, at in (("de_anza", 225, "19:59"), ("rio_hondo", 295, "19:59"), ("santiago_canyon", 253, "19:59"),
+                        (SD, 100, "20:13"))}
+# After the load: the read-back's own answer for a college (rows, with_outcomes, outcomes), with read_at and apply_run.
+LIVE_RESULT: dict[str, dict] = {}
+
+
+def paths(rnd: int) -> dict[str, str]:
+    base = os.path.join(HERE, "migrations", "%s_s880_plo_round_%d" % (DASHED, rnd))
+    return {"migration": base + ".sql", "rollback": base + "_rollback.sql"}
+
+
+def receipt_path(slug: str) -> str:
+    return os.path.join(HERE, "receipts", "program_requirement_records_%s_plo_s880.json" % slug)
+
+
+def plan(slug: str) -> tuple[list[dict], list[dict]]:
+    """(one entry a record to load, one a record left out)."""
+    recs = records(slug)
+    got, reasons = COLLEGES[slug]["match"](recs)
+    load, skips = [], []
+    for cn, rec in sorted(recs.items()):
+        who = {"control_number": cn, "title": rec.get("title"), "award": rec.get("award")}
+        if held(rec):
+            skips.append({**who, "holds": len(held(rec)), "why": HOLDS})
+            continue
+        if cn not in got:
+            skips.append({**who, "holds": 0, "why": reasons[cn]})
+            continue
+        rule, source, r, why = got[cn]
+        flag, confidence, application, _words = RULES[rule]
+        added = []
+        for text in dict.fromkeys(r["outcomes"]):      # a page that prints one outcome twice files it once
+            at = proof(text, r["lines"])
+            if not at:
+                raise SystemExit("%s %s: an outcome is not on its printed lines: %s" % (slug, cn, text[:120]))
+            added.append({"seq": len(added) + 1, "text": text, "lines": at})
+        if not added:
+            raise SystemExit("%s %s: no outcome in %s" % (slug, cn, r["key"]))
+        load.append({"cn": cn, "title": rec.get("title"), "award": rec.get("award"), "rule": rule, "flag": flag,
+                     "confidence": confidence, "application": application, "why": why, "file": source, "printed": r,
+                     "added": added})
+    return load, skips
+
+
+def handover_block(slug: str, p: dict) -> dict:
+    r, doc = p["printed"], "kb/program_outcomes_printed/%s.json" % p["file"]
+    return {"session": SESSION, "batch": batch_of(slug), "flag": p["flag"], "confidence": p["confidence"],
+            "application": p["application"], "action": "add_outcomes_to_existing_record", "rule": p["rule"],
+            **({"why": p["why"]} if p["why"] else {}),
+            "source": {"address": r["address"], "heading": r["heading"], "printed_title": r["title"],
+                       "printed_award": r["award"], "printed_control_number": r["control_number"],
+                       **({"printed_sets": r["sets"]} if r.get("sets") else {}), "filed_in": doc, "key": r["key"]},
+            "before": {"outcomes": []}, "added": p["added"]}
+
+
+def build_records(slug: str, load: list[dict]) -> dict[str, dict]:
+    recs, out = records(slug), {}
+    for p in load:
+        rec = copy.deepcopy(recs[p["cn"]])
+        rec["record"]["program"]["outcomes"] = [a["text"] for a in p["added"]]
+        rec["plo_handover"] = handover_block(slug, p)
+        out[p["cn"]] = rec
+    return out
+
+
+# ── the SQL ──────────────────────────────────────────────────────────────────
+def _q(v) -> str:
+    return "null" if v is None else "'" + str(v).replace("'", "''") + "'"
+
+
+def _qj(v) -> str:
+    return _q(json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"))) + "::jsonb"
+
+
+def checks_block(h: dict) -> dict:
+    return {k: h.get(k) for k in ("batch", "flag", "confidence", "application")}
+
+
+HELD_SQL = "coalesce(r.record->'program'->'outcomes', '[]'::jsonb)"
+
+
+def live_select(slugs) -> str:
+    return ("select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) "
+            "as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from "
+            "public.program_requirement_records where checks->'plo_handover'->>'batch' in (%s) group by college order by "
+            "college;" % ", ".join(_q(batch_of(s)) for s in slugs))
+
+
+def migration_sql(rnd: int, built: dict) -> str:
+    """One statement for the round. built: slug -> (load, skips, records)."""
+    n = sum(len(b[2]) for b in built.values())
+    said, vals = [], []
+    for slug, (load, _skips, recs) in built.items():
+        college = COLLEGES[slug]["college"]
+        said.append("--   %s, batch %s: %d outcomes on %d records that hold none; receipt %s"
+                    % (college, batch_of(slug), sum(len(p["added"]) for p in load), len(load), os.path.relpath(receipt_path(slug), ROOT)))
+        for rule, k in collections.Counter(p["rule"] for p in load).most_common():
+            said.append("--     %d: %s (%s, %d)" % (k, RULES[rule][3], RULES[rule][0], RULES[rule][1]))
+        vals += ["  (%s, %s, %s, %s)" % (_q(college), _q(cn), _qj([a["text"] for a in recs[cn]["plo_handover"]["added"]]),
+                                         _qj(checks_block(recs[cn]["plo_handover"]))) for cn in sorted(recs)]
+    said, vals = "\n".join(said), ",\n".join(vals)
+    names = ", ".join(COLLEGES[s]["college"] for s in built)
+    who = "%d colleges print" % len(built) if len(built) > 1 else "the college prints"
+    return f"""-- declared-rows: public.program_requirement_records {n}
+-- The learning outcomes {who}, added to {n} program records that hold none (S880, the missing pieces
+-- run, step 3; Sam, 2026-12-26). Built by kb/_program_outcomes_add.py --round {rnd}; --check fails when this file no longer
+-- matches. {names}.
+-- ADD-ONLY. Each row keeps everything it holds; its empty outcome list takes the printed set. The guard: every one of the
+-- {n} rows still holds no outcome, or the statement raises and writes nothing, so a second run adds nothing twice.
+{said}
+-- Every row takes checks.plo_handover: its college's batch, its flag, its 0-100 confidence. A batch finds or removes one
+-- college. Privacy (Rule 10 a3): what the colleges publish about their programs; no student or staff detail.
+-- ROLLBACK: {os.path.relpath(paths(rnd)["rollback"], ROOT)}
+with v(college, control_number, added, handover) as (values
+{vals}),
+g as (select count(*) as n from v join public.program_requirement_records r
+        on r.college = v.college and r.control_number = v.control_number
+       where {HELD_SQL} = '[]'::jsonb),
+u as (
+update public.program_requirement_records r
+   set record = jsonb_set(r.record, '{{program,outcomes}}', {HELD_SQL} || v.added),
+       checks = r.checks || jsonb_build_object('plo_handover', v.handover)
+  from v, g
+ where g.n = {n} and r.college = v.college and r.control_number = v.control_number
+   and {HELD_SQL} = '[]'::jsonb
+returning r.college, r.control_number)
+select case when (select count(*) from u) = {n}
+            then (select json_object_agg(college, k) from (select college, count(*) as k from u group by college) t)
+            else ('s880 guard: ' || (select n from g) || ' of {n} rows hold no outcome, '
+                  || (select count(*) from u) || ' appended')::int::text::json end as returned;
+
+-- Read back: expect {"; ".join("%s %d rows, %d with outcomes, %d outcomes" % (COLLEGES[s]["college"], len(b[0]), len(b[0]), sum(len(p["added"]) for p in b[0])) for s, b in built.items())}.
+--   {live_select(built)}
+"""
+
+
+def rollback_sql(rnd: int, built: dict) -> str:
+    n = sum(len(b[2]) for b in built.values())
+    out = [f"""-- declared-rows: public.program_requirement_records {n}
+-- Rollback for {os.path.relpath(paths(rnd)["migration"], ROOT)} (S880), NOT applied. One statement a college,
+-- each found by its batch in checks->'plo_handover'->>'batch': the rows get their empty outcome lists again and lose the
+-- key, only while their outcomes are still the ones the load left. A statement restores all its rows or raises. To take
+-- back one college alone, keep its statement and set the first line to its number of rows."""]
+    for slug, (_load, _skips, recs) in built.items():
+        k, college, batch = len(recs), COLLEGES[slug]["college"], batch_of(slug)
+        vals = ",\n".join("  (%s, %s)" % (_q(cn), _qj(recs[cn]["record"]["program"]["outcomes"])) for cn in sorted(recs))
+        out.append(f"""
+-- {college}: {k} rows.
+with v(control_number, after) as (values
+{vals}),
+r as (
+update public.program_requirement_records t
+   set record = jsonb_set(t.record, '{{program,outcomes}}', '[]'::jsonb), checks = t.checks - 'plo_handover'
+  from v
+ where t.college = {_q(college)} and t.control_number = v.control_number
+   and t.checks->'plo_handover'->>'batch' = {_q(batch)} and t.record->'program'->'outcomes' = v.after
+returning t.control_number)
+select case when (select count(*) from r) = {k}
+            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
+            else ('s880 rollback: ' || (select count(*) from r) || ' of {k} restored')::int::text::json end as returned;""")
+    return "\n".join(out) + "\n"
+
+
+# ── the receipt ──────────────────────────────────────────────────────────────
+def receipt(slug: str, rnd: int, load: list[dict], skips: list[dict]) -> dict:
+    p = paths(rnd)
+    rows = [{"control_number": x["cn"], "title": x["title"], "award": x["award"], "rule": x["rule"], "flag": x["flag"],
+             "confidence": x["confidence"], **({"why": x["why"]} if x["why"] else {}), "printed": x["printed"]["key"],
+             "address": x["printed"]["address"], "outcomes_before": [], "added": x["added"]} for x in load]
+    by_rule = collections.OrderedDict()
+    for r in RULES:
+        mine = [x for x in load if x["rule"] == r]
+        if mine:
+            by_rule[r] = {"programs": len(mine), "outcomes": sum(len(x["added"]) for x in mine), "flag": RULES[r][0],
+                          "confidence": RULES[r][1], "rule": RULES[r][3]}
+    added = sum(len(x["added"]) for x in load)
+    left = [s for s in skips if not s["holds"]]
+    return {"session": SESSION, "college": COLLEGES[slug]["college"], "table": "public.program_requirement_records",
+            "status": "applied" if slug in LIVE_RESULT else "handed over, not applied", "round": rnd, "migration": os.path.relpath(p["migration"], ROOT),
+            "rollback": os.path.relpath(p["rollback"], ROOT), "batch": batch_of(slug),
+            "cohort_filter": "checks->'plo_handover'->>'batch' = '%s'" % batch_of(slug),
+            "printed_sets": sorted({"kb/program_outcomes_printed/%s.json" % x["file"] for x in load}),
+            "counts": {"records": len(load) + len(skips), "programs_filled": len(load), "outcomes_added": added,
+                       "by_rule": by_rule, "kept_as_they_are": len(skips) - len(left), "left_with_none": len(left),
+                       "left_with_none_by_reason": dict(collections.Counter(s["why"] for s in left).most_common())},
+            "skipped": skips, "rows": rows,
+            "undo": "Apply %s through kb/migrations/.apply: its %s statement empties the %d rows' outcome lists again, each found "
+                    "by checks->'plo_handover'->>'batch' = '%s'." % (os.path.relpath(p["rollback"], ROOT), COLLEGES[slug]["college"],
+                                                                     len(load), batch_of(slug)),
+            "live_check_before": LIVE_CHECK.get(slug), "live_select": live_select([slug]),
+            "live_select_expected": {"rows": len(load), "with_outcomes": len(load), "outcomes": added},
+            "live_select_result": LIVE_RESULT.get(slug)}
+
+
+def dump(obj) -> str:
+    return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+
+
+def files(rnd: int) -> tuple[dict[str, str], list[dict]]:
+    """Every file of a round with its text, and the receipts."""
+    built, want, receipts = {}, {}, []
+    for slug in ROUNDS[rnd]:
+        load, skips = plan(slug)
+        recs = build_records(slug, load)
+        built[slug] = (load, skips, recs)
+        want.update({os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"): dump(r) for cn, r in recs.items()})
+        receipts.append(receipt(slug, rnd, load, skips))
+        want[receipt_path(slug)] = dump(receipts[-1])
+    want[paths(rnd)["migration"]], want[paths(rnd)["rollback"]] = migration_sql(rnd, built), rollback_sql(rnd, built)
+    return want, receipts
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--round", type=int, choices=sorted(ROUNDS), help="one round; with --check, all of them when left out")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(argv)
+    if not a.round and not a.check:
+        ap.error("--round names the round to build")
+    bad = 0
+    for rnd in [a.round] if a.round else sorted(ROUNDS):
+        want, receipts = files(rnd)
+        for rc in receipts:
+            c = rc["counts"]
+            print("%s, batch %s: %d outcomes on %d of %d records" % (rc["college"], rc["batch"], c["outcomes_added"],
+                                                                    c["programs_filled"], c["records"]))
+            for r, x in c["by_rule"].items():
+                print("  %s: %d programs, %d outcomes (%s, %d)" % (r, x["programs"], x["outcomes"], x["flag"], x["confidence"]))
+            print("  kept as they are: %d" % c["kept_as_they_are"])
+            for why, k in c["left_with_none_by_reason"].items():
+                print("  left with none: %d, %s" % (k, why))
+        if a.check:
+            stale = [os.path.relpath(f, ROOT) for f, text in sorted(want.items())
+                     if not os.path.isfile(f) or open(f, encoding="utf-8").read() != text]
+            if stale:
+                print("STALE: %s; rerun kb/_program_outcomes_add.py --round %d" % (", ".join(stale[:6]), rnd))
+                bad += 1
+            continue
+        for f, text in want.items():
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(text)
+        print("round %d: wrote %d files" % (rnd, len(want)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

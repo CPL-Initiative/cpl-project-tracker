@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will gain an understanding of health and wellness concepts and evaluate personal strategies to manage stress and anxiety levels.",
+    "Students will prepare to fulfill the requirements for American Red Cross certifications in Standard First Aid, Cardiopulmonary Resuscitation (C.P.R.) and Automatic Defibrillation (AED).",
+    "Students will study nutrition and study the function of optimal fuels for the exercising muscle."
+   ],
    "careers": [
     "city recreation sport and youth programs"
    ]
@@ -195,5 +199,49 @@
    "Course descriptions note students receive credit for only one of KIN 191, KIN 192, or KIN 196, consistent with the 'select one' block."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/HEALTH, SAFETY, AND WELLNESS",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/HEALTH, SAFETY, AND WELLNESS – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will gain an understanding of health and wellness concepts and evaluate personal strategies to manage stress and anxiety levels.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will prepare to fulfill the requirements for American Red Cross certifications in Standard First Aid, Cardiopulmonary Resuscitation (C.P.R.) and Automatic Defibrillation (AED).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will study nutrition and study the function of optimal fuels for the exercising muscle.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

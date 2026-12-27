@@ -112,7 +112,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Be eligible to work as an Acoustical Installer journeyworker."
+   ],
    "careers": []
   },
   "blocks": [
@@ -306,5 +308,38 @@
   "staged_sha256": "d829d105a57d4d51fb71144ce993c21748362f67afb8a9b746971a7d38b30ca0",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "units check is incomplete"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Carpentry, Acoustical Installer, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "31107",
+   "printed_sets": [
+    "Apprenticeship Carpentry, Acoustical Installer, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "38ab05fe-469e-11e9-82d5-450c00cca4ea"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Be eligible to work as an Acoustical Installer journeyworker.",
+    "lines": [
+     2
+    ]
+   }
+  ]
  }
 }

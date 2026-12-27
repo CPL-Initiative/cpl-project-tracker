@@ -121,7 +121,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Perform undercar inspections and repair suspension, steering, hydraulic and active braking systems"
+   ],
    "careers": []
   },
   "blocks": [
@@ -175,5 +177,35 @@
    "The description mentions preparing for 'an entry-level position in automotive undercar inspection and repair procedures', and the metadata 'Program Header' reads 'Noncredit: Automotive Technician'. Neither is clearly named as a career for this program, so careers is left empty; a reviewer may want to check this."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Automotive Chassis Technology",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": "39288",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "automotive-chassis-technology-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Perform undercar inspections and repair suspension, steering, hydraulic and active braking systems",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

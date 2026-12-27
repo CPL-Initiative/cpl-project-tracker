@@ -127,7 +127,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "In the strength lab, apply knowledge and understand exercise science principles and terminology.",
+    "With specific athletic populations, demonstrate proficiency in fitness, nutritional, and functional movement assessments of individuals.",
+    "Through video and in-person observation, understand the unique movements associated with skill development and performance in various sports.",
+    "For a performance athlete, design science-based exercise programs for both injury prevention and performance enhancement.",
+    "Develop performance-based group exercise routines to meet the needs of various sport and tactical athletes.",
+    "Using the latest technology and software programs, input and analyze exercise performance data."
+   ],
    "careers": [
     "Strength and conditioning coaches"
    ]
@@ -225,5 +232,70 @@
    "Careers: the description names 'Strength and conditioning coaches'; it also says the program will expose students to areas such as fitness, health promotion, coaching, pre-allied health, and medical fields, which were not recorded as careers because they are presented as areas of exposure rather than career outcomes."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/STRENGTH AND PERFORMANCE COACH",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/STRENGTH AND PERFORMANCE COACH – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "In the strength lab, apply knowledge and understand exercise science principles and terminology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "With specific athletic populations, demonstrate proficiency in fitness, nutritional, and functional movement assessments of individuals.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Through video and in-person observation, understand the unique movements associated with skill development and performance in various sports.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "For a performance athlete, design science-based exercise programs for both injury prevention and performance enhancement.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop performance-based group exercise routines to meet the needs of various sport and tactical athletes.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Using the latest technology and software programs, input and analyze exercise performance data.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

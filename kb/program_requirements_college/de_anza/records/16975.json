@@ -148,7 +148,12 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Describe network components, protocols, architectures and the application of current communication and networking technologies",
+    "Define properties of all modern network types",
+    "Determine, at a more advanced level, how to detect and stop security breaches in network and application layer",
+    "Help organizations increase awareness of security policies and procedures"
+   ],
    "careers": [
     "general public or private management",
     "federal or local government civil service",
@@ -304,5 +309,56 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/cybersecurity-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Cybersecurity",
+   "printed_award": "Associate in Arts (A.A.) Degree",
+   "printed_control_number": "16975",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "cybersecurity-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe network components, protocols, architectures and the application of current communication and networking technologies",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Define properties of all modern network types",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Determine, at a more advanced level, how to detect and stop security breaches in network and application layer",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Help organizations increase awareness of security policies and procedures",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,37 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 192 of 209 hold none (Literature certificate 41053 holds none, Dental Assisting A.S. 01779 holds two). Question: does the page the program record was read from print the program's learning outcomes, and under what heading? A read of a few named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "Reedley College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b",
+  "[Uu]pon (?:successful )?completion"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3521/3293",
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3517/3264",
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&navigationtypeId=1"
+  }
+ ]
+}

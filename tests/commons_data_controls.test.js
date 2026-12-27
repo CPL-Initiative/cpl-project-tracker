@@ -552,6 +552,17 @@ function audit(x, where, bad, seen) {
         ph && txt(ph) === "Program learning outcomes" && P.querySelectorAll("details.cdd-plo").length === OCO.programs.length && det && !det.open
         && det.querySelector("summary") && det.querySelector("ol li") && txt(det.querySelector("ol li")) === OCO.programs[0].outcomes[0], [!!ph, P.querySelectorAll("details.cdd-plo").length]);
     }
+    /* A list the college sets for a department says so under the program's name (S880); no other program's does. */
+    const df = JSON.parse(JSON.stringify(FIX));
+    df.colleges[0].outcomes_file = SIDE + "ridge.outcomes.json";
+    const dOut = { schema: 1, college: "Ridge College", slug: "ridge", courses: { slo_courses: 1, objective_courses: 0, by_subject: [{ subject: "BIO", slo_courses: 1, objective_courses: 0 }] },
+      programs: [{ cn: "00001", title: "Bread Baking", award: "Noncredit program", outcomes: ["Bake a loaf."], set_by: "department" }, { cn: "00002", title: "Welding", award: "A.S. Degree", outcomes: ["Weld a joint."] }] };
+    const dv = load("#collect/college/ridge-college/slos", df, { [SIDE + "ridge.outcomes.json"]: dOut }, () => []);
+    await dv.M.boot(); await settle();
+    const dOf = (cn) => txt(dv.d.querySelector('#cdd-panel details.cdd-plo[data-cn="' + cn + '"]'));
+    check("plo 3: a list set for a department says so with the program's outcomes, and another program's does not",
+      /Set by the department for all its programs\./.test(dOf("00001")) && /Weld a joint\./.test(dOf("00002")) && !/Set by the department/.test(dOf("00002")),
+      txt(dv.d.querySelector("#cdd-panel")).slice(-300));
     /* A college with no committed outcomes file says so in the PLO section; one with an empty programs list says so too. */
     const nf = JSON.parse(JSON.stringify(FIX));
     nf.colleges[0].outcomes_file = SIDE + "ridge.outcomes.json";

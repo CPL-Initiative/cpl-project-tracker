@@ -140,7 +140,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop analytical skills by evaluating key historical decisions, testing hypotheses, and choosing among contending viewpoints.",
+    "Develop communication skills through writing exercises and discussions of critical historical events.",
+    "Act as better informed citizens and knowledgeable voters through the study of U.S. political traditions and concepts of citizenship.",
+    "Discuss, analyze, compare and contrast, diverse world cultural, religious, and political traditions."
+   ],
    "careers": [
     "law",
     "education",
@@ -444,5 +449,59 @@
   "POLT230"
  ],
  "source_coverage": 0.966,
- "read_run": "43339249633"
+ "read_run": "43339249633",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=144",
+   "heading": "Learning Outcomes",
+   "printed_title": "History, AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "31720",
+   "printed_sets": [
+    "History, AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "bb9ade8c-00a8-11f0-9c01-4df956b9b9cc"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop analytical skills by evaluating key historical decisions, testing hypotheses, and choosing among contending viewpoints.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop communication skills through writing exercises and discussions of critical historical events.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Act as better informed citizens and knowledgeable voters through the study of U.S. political traditions and concepts of citizenship.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Discuss, analyze, compare and contrast, diverse world cultural, religious, and political traditions.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

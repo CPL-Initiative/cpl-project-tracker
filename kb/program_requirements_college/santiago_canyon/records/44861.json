@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recall basic breastfeeding management principles, such as basic anatomy and physiology of lactation, positioning and latch, and common breastfeeding methods",
+    "Develop a breastfeeding care plan from the provided case studies incorporating best practices in lactation management to support breastfeeding/chestfeeding individuals and their families."
+   ],
    "careers": [
     "International Board Certified Lactation Consultant (IBCLC)"
    ]
@@ -180,5 +183,46 @@
   "VMED101",
   "VMED102"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "heading": "Learning Outcomes",
+   "printed_title": "Lactation Consultant Education, CC",
+   "printed_award": "Non-Credit award requiring from 96 to fewer than 144 hours",
+   "printed_control_number": "44861",
+   "printed_sets": [
+    "Program Outcomes",
+    "Lactation Consultant Education"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "55492632-bc99-11ef-a4d7-83d3eab427b7"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recall basic breastfeeding management principles, such as basic anatomy and physiology of lactation, positioning and latch, and common breastfeeding methods",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop a breastfeeding care plan from the provided case studies incorporating best practices in lactation management to support breastfeeding/chestfeeding individuals and their families.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

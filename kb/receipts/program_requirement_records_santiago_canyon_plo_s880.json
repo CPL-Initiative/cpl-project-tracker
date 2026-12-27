@@ -1,0 +1,6438 @@
+{
+ "session": "S880",
+ "college": "Santiago Canyon College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 1,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_1.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_1_rollback.sql",
+ "batch": "plo_santiago_canyon_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_santiago_canyon_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/santiago_canyon_public_view.json"
+ ],
+ "counts": {
+  "records": 254,
+  "programs_filled": 251,
+  "outcomes_added": 438,
+  "by_rule": {
+   "public_view_own_number": {
+    "programs": 239,
+    "outcomes": 411,
+    "flag": "outcomes_from_the_public_elumen_view",
+    "confidence": 95,
+    "rule": "the college's public eLumen view gives the set under the record's control number"
+   },
+   "public_view_set_named_for_another": {
+    "programs": 7,
+    "outcomes": 16,
+    "flag": "outcome_set_named_for_another_program",
+    "confidence": 75,
+    "rule": "the public view gives the set under the record's control number, and the set's own name is another award's or another program's"
+   },
+   "public_view_title_and_award": {
+    "programs": 3,
+    "outcomes": 9,
+    "flag": "outcomes_from_the_public_elumen_view",
+    "confidence": 85,
+    "rule": "the public view gives the program with no control number; its title and award are the record's"
+   },
+   "public_view_other_number": {
+    "programs": 1,
+    "outcomes": 1,
+    "flag": "outcomes_view_gives_another_control_number",
+    "confidence": 75,
+    "rule": "the public view gives the record's title and award another control number"
+   },
+   "public_view_name_of_the_set": {
+    "programs": 1,
+    "outcomes": 1,
+    "flag": "outcome_typed_as_the_name_of_its_set",
+    "confidence": 70,
+    "rule": "the public view holds an empty set whose name is the outcome itself"
+   }
+  },
+  "kept_as_they_are": 1,
+  "left_with_none": 2,
+  "left_with_none_by_reason": {
+   "the college's public eLumen view lists no program under its control number, or under its title and award": 2
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "11857",
+   "title": "Business Administration",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  },
+  {
+   "control_number": "11929",
+   "title": "Communications",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46367",
+   "title": "Real Estate Career Preparation",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "the college's public eLumen view lists no program under its control number, or under its title and award"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "11856",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "f207a7c5-63c0-11ea-b501-8bcb41030c9d",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the basic theories of biology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a knowledge of and an ability to apply and effectively communicate the scientific method.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11858",
+   "title": "Accounting",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Accounting, COA",
+   "printed": "576697cd-469a-11e9-82d5-5979db26ce61",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=96",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared for a job or transfer to a four-year institution.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11859",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "rule": "public_view_name_of_the_set",
+   "flag": "outcome_typed_as_the_name_of_its_set",
+   "confidence": 70,
+   "why": "the set holds no outcome of its own",
+   "printed": "f1983852-46e9-11e9-82d5-7f985cc06c8d",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=94",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Prepare for a job or transfer to a four-year institution.",
+     "lines": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11860",
+   "title": "Entrepreneurship",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "f27a2dff-4780-11e9-82d5-3dc437d847a9",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=94",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Launch a small business or determine that the potential business would not be successful.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11861",
+   "title": "Management",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1392b450-e033-11ef-a039-c516b1393758",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=105",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Qualify for a management position.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11866",
+   "title": "General Marketing",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6d21379b-47a5-11e9-a36f-81f1c2228787",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=106",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Have the skills for an entry-level marketing position.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11869",
+   "title": "Real Estate",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8396142d-bd62-11ef-b57e-c725be1a9018",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=107",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared to pass the California Real Estate Sales Associate Exam.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be prepared to obtain an entry-level job in a Real Estate field of their choice.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Transfer to a four-year institution.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11874",
+   "title": "Gemology",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8b505e1f-47a0-11e9-a36f-112292b71821",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=104",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the theory and practice of gemology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of the business of gem stones.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11902",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3f4cb74c-473d-11e9-a36f-8bf8eb1bc2c0",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=98",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge and practice of CIS systems and computer science.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of software applications.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11903",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Computer Science, AS-T",
+   "printed": "12aa9c7b-9121-11e9-8997-0b6173e4bd0c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=101",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge and practice of computer information systems and computer science.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11905",
+   "title": "American Sign Language",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7ceac06b-469d-11e9-82d5-655f3a16e166",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=122",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Maintain an ongoing dialogue in ASL at an intermediate conversational level.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11906",
+   "title": "Land Surveying",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4f985647-46d6-11e9-82d5-f1e361063fab",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=108",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared for careers in Geographical Information Systems, Land Surveying, and Digital Photogrammetry.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11907",
+   "title": "Water Distribution, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "32c439a4-8817-11ee-bab6-31b73188991f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=111",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze drinking water distribution systems and practices with respect to their ability to achieve compliance with California public health standards.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11908",
+   "title": "Wastewater/Environmental Sanitation, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7890b9f6-8817-11ee-bab6-df8864811f4c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=111",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate wastewater treatment processes with respect to their capabilities to achieve compliance with California public health and environmental standards.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11909",
+   "title": "Construction Management",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "286a47d5-c4af-11f0-9509-45b8e9e0ca5f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible for employment in high wage, high growth careers as demonstrated by the biennial review process in Construction Management.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11910",
+   "title": "Construction Inspection for Public Works, CA",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "aadb1d3c-d518-11eb-b81d-5bcf6ec41cde",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible for employment in high wage, high growth careers as demonstrated by the biennial review process in Construction Inspection.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11911",
+   "title": "Art",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a32c69cf-46e6-11e9-82d5-c37fd76cc8fd",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=117",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to create works of art using a variety of materials and techniques, visual elements and principles of design.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate critical analysis of works of art in historical and cultural context.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11921",
+   "title": "Graphic Design",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "01c84a48-8818-11ee-bab6-6f013fb2ea81",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=117",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of tools and techniques to create graphic design images using visual elements and principles of design.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate critical analysis of works of art in historical and cultural context.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11925",
+   "title": "Modern Languages",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9f0a4787-00a5-11f0-9c01-7ff97847c5ac",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=127",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Comprehension and application of grammatical structures, appropriate vocabulary, idiomatic expressions, cultural perspectives and mores of the target language to communicate orally and in writing in the target language in culturally appropriate ways.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Synthesize, analyze and evaluate target language to derive meaning of implicit and explicit written material and spoken messages in authentic cultural context.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11928",
+   "title": "English",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d6dc8c46-477e-11e9-82d5-63fff2691349",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=114",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate texts, written, visual, and oral, for structure, soundness, and creativity.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compose texts that focus on specific purposes for specific audiences and that demonstrate effective organization, development, grammatical precision, clarity, originality, and correct use of sources.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11933",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "f50d1cf5-6544-11ea-be13-f18805939548",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=175",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Solve problems that embody the intellectual principles of Chemistry.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Critically analyze, and interpret data to draw valid scientific conclusions and communicate those conclusions in a clear and articulate manner.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11934",
+   "title": "Earth Sciences",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b2859f63-63c5-11ea-b501-c901124d7853",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=177",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of geoscience processes based upon observation of Earth materials and features.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of the basic principles of the geosciences.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11938",
+   "title": "Gender, Sexuality, and Women's Studies",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7fe2b6a5-01fe-11ef-b584-db4c7a3d7fe0",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=138",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Understand the socio-historic context of gender and its intersection with sexuality, race, class, nationality, ability, and other dimensions of differences.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Articulate interdisciplinary perspectives of gender and sexuality through writing, digital, and oral presentations.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11943",
+   "title": "Economics",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d294391a-009d-11f0-9c01-5389b2dd71bc",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=142",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the economic approach to analyzing and explaining human behavior, communicate using basic economic terminology, interpret relevant economic data, and follow and construct fundamental economic arguments using verbal, graphical, and basic mathematical tools.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply analytical reasoning and problem solving skills to formulat predictions and deduce cause-and-effect relationships in hypothetical scenarios and actual real world situations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify study skills, methods, and strategies that are effective for the student’s learning style and likely to be effective for the student in further study of economics and other fields.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11947",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "58e537d4-00ab-11f0-9c01-d5ddbb6aec6c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=136",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate familiarity with the theoretical perspectives, concepts, findings, problems, institutions, history, and trends in the field of sociology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Learn to implement perspectives in dealing with social dynamics.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Learn the application of research methods in investigating social problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand group interaction, including gender, ethnicity, age differences, and social class.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11948",
+   "title": "Cosmetology",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "adb75b4e-ea72-11ee-9e99-d1a26d7840cc",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=102",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate and apply knowledge of principles, procedures and practices of cosmetology according to the California Board of Barbering and Cosmetology.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11981",
+   "title": "Apprenticeship: Power Lineman",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8449fbde-07d9-11ea-ab48-e3ab92dc71a7",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=91",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker power lineman.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11982",
+   "title": "Apprenticeship: Maintenance Mechanic II",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a3fb806f-072e-11ea-a8f8-61d45a823fdb",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=89",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker maintenance electrician.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11985",
+   "title": "Apprenticeship: Electricity, Industrial",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "ca880ed7-46b5-11e9-82d5-71132b4d6660",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=88",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker electrician.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11986",
+   "title": "Apprenticeship Carpentry, Millwrighting",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5399fffe-310e-11f0-8768-9d42811bc35f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker carpenter.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Continue their college education, using the units earned.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11988",
+   "title": "Apprenticeship: Carpentry, Drywall/Lather",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3affc846-310e-11f0-8768-79e23a9cff9f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker carpenter.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Continue their college education, using the units earned.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11990",
+   "title": "Apprenticeship: Surveying, Chief of Party",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "dd1aa438-46e0-11e9-a36f-3f9aefa2783a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=92",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker party chief surveyor.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11991",
+   "title": "Apprenticeship: Cosmetology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6b63ad1c-46b5-11e9-82d5-dd5c50395cc3",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=87",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a licensed cosmetologist.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13230",
+   "title": "Apprenticeship: Surveying, Chainman",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9473a9d2-46df-11e9-a36f-8f7b1681dd58",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=92",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker chainman surveyor.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13231",
+   "title": "Apprenticeship: Carpentry, Finish Carpentry",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "af36969e-46a1-11e9-82d5-d5cd32918f77",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker carpenter.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13232",
+   "title": "Apprenticeship: Carpentry, Framing",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1c14816c-46a3-11e9-82d5-19619f4dedee",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Safely operate tools and equipment used by framers in the carpentry trade.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Interpret prints to determine the appropriate use of construction methods and materials consistent with carpentry industry standards.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13233",
+   "title": "Apprenticeship: Carpentry, Tilt-Up",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c1262265-46b4-11e9-82d5-e9663cdd0f7f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Safely operate tools and equipment used by carpenters in the tilt-up construction industry.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Interpret prints to determine the appropriate use of construction methods and materials consistent with tilt-up construction standards.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13234",
+   "title": "Apprenticeship Carpentry, Drywall Finisher, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7d1eb228-d139-11f0-a19f-af3a735e47ee",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be eligible to work as a journeyworker carpenter.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13235",
+   "title": "Apprenticeship: Carpentry, Concrete",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a290b3d2-469e-11e9-82d5-1bd40157a187",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible to work as a Concrete journeyworker.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16839",
+   "title": "Apprenticeship: Maintenance Mechanic I",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c27949f7-072e-11ea-a8f8-7f5d504836df",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=89",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker maintenance mechanic.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17686",
+   "title": "Apprenticeship: Operating Engineers, Plant Equipment/Rock, Sand & Gravel Operator",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b8803565-46dc-11e9-a36f-5fd1ce41c55e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker operating engineer.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17687",
+   "title": "Apprenticeship: Operating Engineers, Heavy Duty Repairman",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "509f4cf8-46db-11e9-a36f-ef5d433ea0cb",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker operating engineer.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17688",
+   "title": "Apprenticeship: Operating Engineers, Special Inspector",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a3246a0c-46dd-11e9-a36f-f34b05885b37",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker operating engineer.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17759",
+   "title": "Elementary Education",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "cc1745b2-477a-11e9-82d5-110da12a38eb",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=53",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify elements of diversity and diverse learning styles in student populations and discover how teachers and schools can promote learning for all students.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in academic content areas required for subject matter competency for elementary teachers.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18117",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "84846a66-46eb-11e9-82d5-27d18e04fea2",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an ability to create and organize an individualized educational plan.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate responsibility for one’s own learning and educational goal to the fulfillment of the CSU Certificate of Achievement.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18118",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e08ac8a4-46d9-11e9-82d5-e9380618f050",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an ability to create and organize an individualized educational plan.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate responsibility for one’s own learning and educational goal to the fulfillment of the IGETC Certificate of Achievement.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18317",
+   "title": "Liberal Arts: Arts, Humanities, and Communication, AA",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "637564c8-31a8-11f0-a70e-5ff543fec6b6",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Think critically in terms of constructing arguments and presenting evidence to support their views through oral, artistic and written communication.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding and articulate how culture, society, and diversity shape the role of the individual within society and human relations across cultures and disciplines.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18318",
+   "title": "Liberal Arts: Mathematics and Sciences, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Liberal Arts: Mathematics and Sciences, AA",
+   "printed": "561644ec-2f7e-11f0-8589-257f9ee40e47",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate scientific and mathematical topics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Clearly communicate scientific and mathematical reasoning and qualitative problem solving skills using appropriate vocabulary, methodologies and diverse technologies.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18319",
+   "title": "Liberal Arts: Multi-Cultural Studies",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "67425361-2f7e-11f0-8589-79d1f94ebdde",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge, skills, and attitudes to function positively and productively within a diverse society and in upper division coursework.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate effectively with individuals and groups from diverse populations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Appreciate the multi-cultural influences on our contemporary culture and society.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18320",
+   "title": "Liberal Arts: Social and Behavioral Sciences, AA",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7e4038a4-31a8-11f0-a70e-9f50bbf894f4",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Think critically about how individuals are influenced by political, economic, cultural and family institutions in various cultural settings.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Experience using social science methods of data collection and analysis in order to draw logical conclusions about individuals and society.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discuss, compare and contrast, and analyze U.S. and world political systems in various historical periods.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18790",
+   "title": "General Electrician, CA",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "f08acc41-47a3-11e9-a36f-053c66e3891e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=103",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recertify health and safety, first aid and legally manded electrical training required to maintain journeyworker status.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18791",
+   "title": "General Electrician, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8957e19f-47a3-11e9-a36f-69a256232f7a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=103",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recertify health and safety, first aid and legally manded electrical training required to maintain journeyworker status.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19587",
+   "title": "Apprenticeship: Electricity, Sound Installer",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9f879802-46d6-11e9-a36f-2b3e9b0d1c05",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=88",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker electrician.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19588",
+   "title": "Apprenticeship: Electricity, Sound Installer",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "38038137-46d6-11e9-a36f-932458542f07",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=88",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker electrician",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19589",
+   "title": "Apprenticeship: Electricity, Sound Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "665dd8fe-46d7-11e9-a36f-21801e345eb0",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=88",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker electrician.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19590",
+   "title": "Apprenticeship: Electricity, Sound Technician",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d5b59179-46d7-11e9-a36f-fde46e445ca2",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=88",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker electrician.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19623",
+   "title": "Water Treatment, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "216d9909-8817-11ee-bab6-3b176947f25a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=111",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze conventional and advanced water treatment technologies for their capability to provide drinking water that meets public health and safety standards established by the State of California.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19624",
+   "title": "Water Treatment, CA",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "848aac51-8817-11ee-bab6-3ff70ab73c97",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=111",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze conventional and advanced water treatment technologies for their capability to provide drinking water that meets public health and safety standards established by the State of California.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19625",
+   "title": "Water Distribution, CA",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4d678862-8817-11ee-bab6-09bc4cbd5ba8",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=111",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate drinking water distribution systems and practices with respect to their capabilities to achieve compliance with California public health standards.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21631",
+   "title": "Accounting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Accounting, AS",
+   "printed": "88ee57bc-469a-11e9-82d5-6b8adb9e7670",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=96",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible to apply for a job in accounting.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21635",
+   "title": "Entrepreneurship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e65e6552-4781-11e9-82d5-fb579cbd56b9",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=94",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a small business.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21639",
+   "title": "Real Estate",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d2fc2884-bd62-11ef-b57e-1d0c375c565a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=107",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared for the California Real Estate Sales Associate Exam.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be prepared for an entry-level job into the Real Estate field of their choice.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21644",
+   "title": "Gemology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "0ac06b61-47a1-11e9-a36f-6fd7d6a212be",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=104",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the theory and practice of gemology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of the business of gem stones.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21647",
+   "title": "Computer Information Systems",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e5ce241f-473d-11e9-a36f-0f62854cd43c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=98",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge and practice of CIS systems and computer science.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of software applications.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21649",
+   "title": "Computer Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9fd1a867-473f-11e9-a36f-b768cf19c492",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=101",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge and practice of computer science.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21651",
+   "title": "Maintenance Mechanic",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d771a233-072e-11ea-a8f8-71636aca46bf",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=89",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker maintenance mechanic.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21652",
+   "title": "Apprenticeship: Power Lineman",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "aeb3111b-07d9-11ea-ab48-c58772235256",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=91",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker power lineman.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21653",
+   "title": "Maintenance Electrician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b36d0df3-072e-11ea-a8f8-579dc5878f5f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=89",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker maintenance electrician.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21655",
+   "title": "Apprenticeship: Operating Engineers, Heavy Equipment Operator",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "70747379-46dc-11e9-a36f-c975752c9d10",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker operating engineer.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21656",
+   "title": "Apprenticeship: Operating Engineers, Plant Equipment/Rock, Sand & Gravel Operator",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "2eefe0b0-46dd-11e9-a36f-c78c9dac0d8c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker operating engineer.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21657",
+   "title": "Apprenticeship: Carpentry, Concrete",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "fc87196c-469e-11e9-82d5-8b996aff9eb6",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible to work as a Concrete journeyworker.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21658",
+   "title": "Apprenticeship: Carpentry, Finish Carpentry",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1cbbb2fb-46a2-11e9-82d5-79294ae227b5",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker carpenter.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21659",
+   "title": "Apprenticeship: Carpentry, Framing",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "ae837e30-46a2-11e9-82d5-05e479385bf1",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Safely operate tools and equipment used by framers in the carpentry trade.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Interpret prints to determine the appropriate use of construction methods and materials consistent with carpentry industry standards.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21660",
+   "title": "Apprenticeship: Carpentry, Tilt-Up",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "2f3d92b1-46b5-11e9-82d5-c9b44a951bfc",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Safely operate tools and equipment used by carpenters in the tilt-up construction industry.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Interpret prints to determine the appropriate use of construction methods and materials consistent with tilt-up construction standards.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21661",
+   "title": "Apprenticeship: Electricity, Industrial",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3cb8d8f2-46b6-11e9-82d5-e379bb6b2602",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=88",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker electrician.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21662",
+   "title": "Apprenticeship: Carpentry, Millwrighting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4d3a6430-94bc-11f0-ba98-75c167d98d66",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible to work as a journeyworker carpenter.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Continue their college education, using the units earned.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21663",
+   "title": "Apprenticeship: Carpentry, Drywall Finisher",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3668fd31-2619-11eb-9dba-63e972652bb5",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker drywall finisher.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21664",
+   "title": "Apprenticeship: Carpentry, Drywall/Lather",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "497b0f42-310e-11f0-8768-b37fa4450249",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker carpenter.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Continue their college education, using the units earned.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21666",
+   "title": "Apprenticeship: Surveying, Chief of Party",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3741b66c-46e1-11e9-a36f-1fa031eb4943",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=92",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker party chief surveyor.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21667",
+   "title": "Apprenticeship: Surveying, Chainman",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "0a6b65fd-46e0-11e9-a36f-3582d34cff23",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=92",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker chainman surveyor.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21668",
+   "title": "Land Surveying",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c85320b5-46d5-11e9-82d5-df058590d715",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=108",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared for careers in Geographical Information Systems (GIS), Land Surveying, and Digital Photogrammetry.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21669",
+   "title": "Wastewater/Environmental Sanitation, CA",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8fd3ed4c-8817-11ee-bab6-f5bb0130296e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=111",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate wastewater treatment processes with respect to their capabilities to achieve compliance with California public health and environmental standards.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21670",
+   "title": "Digital Media Arts Graphic Design",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9494a079-4743-11e9-a36f-250f5b07ed0e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=117",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the use of a variety of digital media tools and techniques to create graphic design images.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to create graphic design images using visual elements and principles of design.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21673",
+   "title": "Construction Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "210fa714-c4af-11f0-9509-3b1d3abb93c6",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible for employment in high wage, high growth careers as demonstrated by the biennial review process in Construction Management.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21674",
+   "title": "Cosmetology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "dd7d941d-ea72-11ee-9e99-dbe1ff2a34ff",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=102",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate and apply knowledge of principles, procedures and practices of cosmetology according to the California Board of Barbering and Cosmetology.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22270",
+   "title": "Apprenticeship: Electricity, Intelligent Transportation Systems Electrician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a9aee36c-46d5-11e9-a36f-81a01ad06331",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=88",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker intelligent transportation systems electrician.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22271",
+   "title": "Apprenticeship: Electricity, Intelligent Transportation Systems Electrician",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b52d80d1-46d4-11e9-a36f-c9312b54201a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=88",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journey worker intelligent transportation systems electrician and practice motivation and leadership skills on the job. Research, identify and implement codes, standards, and specifications to install an electrical transportation system. Recognize and install devices for controlling equipment operation. Recognize and identify safe work practices described in OSHA 30 training.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a basis for further college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24037",
+   "title": "Construction Laborer",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "41e2c013-47b6-11e9-a36f-bb51ebd32879",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=231",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the concepts and skills of safe welding in the design and construction of a project.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24052",
+   "title": "Medical Billing",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4e00ffb3-5ef5-11ed-8bb5-057e51cdd6e4",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the concepts and skills of medical billing using industry-standard software; e.g., using TotalMD software.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective workforce skills, including oral and written communication, and resume and interview preparation.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24093",
+   "title": "Food Service Manager",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "83608be7-5ba4-11ed-b76b-9d329c24abf5",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=221",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the concepts of food service administration in commercial and institutional kitchens.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24095",
+   "title": "General Office Clerk",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e5c59a2b-481b-11e9-a36f-05577c685bec",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in computer equipment office skills used including data entry, word processing, spreadsheets, and machine operation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Work efficiently with Windows-based applications using common, cross-application keyboard shortcuts; e.g., save, open, print, copy, paste, etc",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24097",
+   "title": "Carpenter",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8d6c4f7e-7b26-11e9-8846-2bab4f1c58c2",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=229",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the concepts and skills of safe cabinetry in the design and construction of a project.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24146",
+   "title": "Commercial Textile Worker",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c0b4d617-47b5-11e9-a36f-bd9808a2ff1b",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=230",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the concept and skills of sewing to successfully construct a garment.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24187",
+   "title": "First-Line Supervisor/Manager, Office & Administrative Support Workers",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "bfc48e83-481a-11e9-a36f-b92d58a8c851",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate competence in a variety of Windows-based applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Work efficiently with Windows-based applications using common, cross-application keyboard shortcuts; e.g., save, open, print, copy, paste, etc.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24191",
+   "title": "ESL for Citizenship",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6772673f-bcc3-11ef-bc35-071c88f89e98",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of citizenship and civic-related issues.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24195",
+   "title": "ESL Intermediate Communication",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "daaab5c6-bcc3-11ef-bc35-2dcf483dc4cc",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate essential oral communication skills in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24196",
+   "title": "ESL Intermediate Writing, COM",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "35e8a903-2f7e-11f0-8589-e5469ef4ee07",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=201",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate essential written communication skills in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24198",
+   "title": "Vocational ESL",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7f13150f-dc3f-11ec-901c-7b71a3993736",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate essential workplace communication skills.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24230",
+   "title": "ESL Literacy, COM",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "214df138-bcc5-11ef-bc35-7fa41805957b",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate basic oral communication and literacy skills in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24233",
+   "title": "ESL Beginning Multilevel",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "85888ac8-bcc2-11ef-bc35-a99729a01f6b",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate fundamental, reading, writing, listening, and speaking skills in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24234",
+   "title": "ESL Intermediate Multilevel, COM",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "17df32c5-bcc4-11ef-bc35-27962dd890dd",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate essential reading, writing, listening, and speaking skills in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24285",
+   "title": "English as a Second Language Program",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "90bf0d53-bcbf-11ef-bc35-d5d4bf92d21a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate improved communication skills as they pertain to second language learners.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to complete everyday written tasks.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24420",
+   "title": "Web Associate",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "57e71f79-ea72-11ee-9e99-bd4b9254c994",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in creating, editing, and managing websites and images using industry standard web applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Work efficiently with window-based applications that operate in multiple platforms.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24426",
+   "title": "Executive Assistant",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "f51ea7c7-4819-11e9-a36f-b9eb836f35ba",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Work efficiently with Windows-based applications using common, cross-application keyboard shortcuts; e.g., save, open, print, copy, paste, etc.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate competence in a variety of Windows-based applications.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "24427",
+   "title": "Customer Service Representative",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "fe8416bb-9591-11ee-a5a0-89334fe889bd",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate competence in a variety of Windows-based applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Work efficiently with Windows-based applications using common, cross-application keyboard shortcuts; e.g., save, open, print, copy, paste, etc.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30644",
+   "title": "ESL Beginning, COM",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d59df213-bcc2-11ef-bc35-8d4ea5cabc7f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate fundamental reading, writing, listening, and speaking skills in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30646",
+   "title": "ESL Intermediate, COM",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d2dc0062-bcc4-11ef-bc35-b13f1eee8413",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate essential reading, writing, listening, and speaking skills in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30647",
+   "title": "Enhanced Intermediate ESL Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "2bccebd0-2f7e-11f0-8589-8d11b036d55f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate essential reading, writing, listening, and speaking skills with a focus on writing in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30690",
+   "title": "Enhanced Beginning ESL Skills, COM",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e56ac563-f9b5-11ed-be2a-db09faae38a9",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate fundamental reading, writing, listening, and speaking skills with a focus on pronunciation in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30985",
+   "title": "Receptionist/Information Clerk",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4d1643f9-ea72-11ee-9e99-19a78817ad3d",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate competence in a variety of Windows-based applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete job applications and prepare for the interviewing process.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31039",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "130619bb-469c-11e9-82d5-fb7e4678daff",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=179",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply appropriate physical laws and mathematical techniques to analyze various physical situations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform various scientific experiments and analyze data to check agreement with theoretical predictions.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31040",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c176d486-1e03-11ef-8aa8-a1fb3dc21fb6",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=170",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create mathematical models of real world phenomena, apply those models to make predictions about the behavior of the phenomena, apply appropriate problem solving techniques and critically evaluate the veracity of the obtained results.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Clearly communicate mathematical reasoning and problem solving skills using a variety of formats, diverse technologies, and appropriate mathematical vocabulary and notation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate into educational and professional conduct a calm, confident, and ethical approach to mathematical reasoning and problem solving while taking personal responsibility for mathematical success.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31041",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a488e775-1e05-11ef-8aa8-d1114df40530",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=145",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate familiarity with the major concepts, theoretical perspectives, empirical findings, and historical trends in psychology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Respect and use critical thinking, skeptical inquiry, and when possible, the scientific approach to solve problems related to behavior and mental processes.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop insight into their own and others' behavior and mental processes and apply effective strategies for self-management and self-improvement.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31107",
+   "title": "Apprenticeship: Carpentry, Acoustical Tile",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "38ab05fe-469e-11e9-82d5-450c00cca4ea",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible to work as an Acoustical Installer journeyworker.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31366",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3ed20d2c-4780-11e9-82d5-c5ebbef1d6fa",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=114",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and evaluate texts, written, visual, and oral, for structure, soundness, and creativity.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Compose texts that focus on specific purposes for specific audiences and that demonstrate effective organization, development, grammatical precision, clarity, originality, and correct use of sources.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31503",
+   "title": "Apprenticeship: Operating Engineers, Construction Safety Inspector",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "625c1fa2-46da-11e9-a36f-096ee4b3bb58",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Meet the related and supplemental instruction requirements for operating engineer apprentices to become journeyworkers.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a foundation for furthering their college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31574",
+   "title": "Apprenticeship: Operating Engineers, Construction Safety Inspector",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e173104d-46da-11e9-a36f-a7f7b5e298f3",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=90",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Meet the related and supplemental instruction requirements for operating engineers apprentices to become journeyworkers.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a foundation for furthering their college education.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31588",
+   "title": "Apprenticeship: Carpentry, Pile Driver",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5c71f57b-94bc-11f0-ba98-6bc0093bc3fa",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Or Begin a career as a journeyworker carpenter",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Continue their college education, using the units earned.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31589",
+   "title": "Apprenticeship: Carpentry, Pile Driver",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "66f09294-94bc-11f0-ba98-2bf0656d42f4",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible to work as a Pile Driver journeyworker.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Continue their college education, using the units earned.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31601",
+   "title": "Adult High School Diploma",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "638d1a27-fa9a-11e9-bbde-6d0836a526f8",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge and comprehension of the natural sciences, social and behavioral sciences, and humanities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in the core concepts from the student's selected mathematics courses.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate effective written communication skills.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31705",
+   "title": "Apprenticeship: Carpentry, Plastering",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "39989cdb-261a-11eb-9dba-6766c24a4ee9",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Safely operate tools and equipment used by plasterers in the construction industry.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Interpret prints to determine the appropriate use of construction methods and materials consistent with plastering industry standards.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31706",
+   "title": "Apprenticeship: Carpentry, Plastering",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4fb8855d-261a-11eb-9dba-031dcf273c36",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Safely operate tools and equipment used by plasterers in the construction industry.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Interpret prints to determine the appropriate use of construction methods and materials consistent with plastering industry standards.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31715",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "15d429fb-4698-11e9-82d5-b58f3f0d2d4d",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=117",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to create works of art using a variety of materials and techniques, visual elements and principles of design.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate critical analysis of works of art in historical and cultural context.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31720",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "bb9ade8c-00a8-11f0-9c01-4df956b9b9cc",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=144",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop analytical skills by evaluating key historical decisions, testing hypotheses, and choosing among contending viewpoints.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop communication skills through writing exercises and discussions of critical historical events.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Act as better informed citizens and knowledgeable voters through the study of U.S. political traditions and concepts of citizenship.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Discuss, analyze, compare and contrast, diverse world cultural, religious, and political traditions.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31730",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b7016bad-00a6-11f0-9c01-af3883b27944",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=133",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate critical thinking skills and formulate a thesis in a written and/or oral format.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a basic knowledge of political institutions and processes of American government.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate how individuals by applying their political science skills can make a difference in their local communities.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31735",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3008d1de-00aa-11f0-9c01-9d6b74b889c6",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=53",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify elements of diversity and diverse learning styles in student populations and discover how teachers and schools can promote learning for all students.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in 14 content areas required for subject matter competency for elementary teachers.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31847",
+   "title": "Environmental Management",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "aab80f9f-d519-11eb-b81d-414f956bf9cc",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible for employment in high wage, high growth careers as demonstrated by the biennial review process in Environmental Management.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31848",
+   "title": "Environmental Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d1203667-d519-11eb-b81d-e1b60fb4a7da",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible for employment in high wage, high growth careers as demonstrated by the biennial review process in Environmental Management.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32042",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4cb4563c-469c-11e9-82d5-d3b587bbe4d2",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=148",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of the discipline of philosophy.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an ability to analyze and evaluate topics and problems in a way that comports with philosophic method.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32043",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9880f5c2-0099-11f0-9c01-c307e8e31454",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=141",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain cultures past and present and how cultures fit into modern globalization.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Discuss hominidae biological development over millennium and their social and biological attributes.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand and explain culture in Archaeological terms and try to interpret artifacts into economic, religious, political and social context.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32044",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "adcdf265-46de-11e9-82d5-bd38d2940a1a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=233",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of geological processes based upon observation of Earth materials and features.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of the basic principles of geology.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32045",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "ae8ad09d-84f8-11ea-9f45-df4771cec331",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=128",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate understanding of the cultural perspectives and mores of Spanish speakers in Latin America and Spain.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate understanding of the Spanish language through the synthesis, analysis and evaluation of the target language to derive meaning of implicit and explicit written material and spoken messages in authentic cultural context.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32319",
+   "title": "Construction Inspection for Public Works, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9476ffdb-d518-11eb-b81d-ab9482f00a3e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible for employment in high wage, high growth careers as demonstrated by the biennial review process in Construction Inspection.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32364",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4f346e8a-46e2-11e9-82d5-b5140d6ce9de",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=143",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate using basic terminology, interpret spatial patterns as inidicated on maps, graphs and charts, and utilize tabular and textual information as a means to produce basic maps.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply knowledge of the fundamentals of global and regional political, economic, social, and cultural systems to academic, professional and everyday endeavors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate fundamentals of physical and social sciences within a spatial network of human-environment interactions.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32434",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5c0659ec-dffb-11ef-99df-ada05a965516",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=167",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a general understanding of human anatomy, human physiology, and the mechanics of human movement.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate practical application of fitness concepts.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32598",
+   "title": "Biotechnology Biomanufacturing Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1de31613-46e4-11e9-82d5-addaab572741",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of and follow workplace safety guidelines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in following standard operating procedures (SOPs).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Properly maintain a laboratory notebook.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand and correctly operate laboratory equipment.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32599",
+   "title": "Biotechnology",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "133b92a9-009a-11f0-9c01-43e6bc799cd2",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of and follow workplace safety guidelines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in following standard operating procedures (SOPs).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Properly maintain a laboratory notebook.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an understanding of and correctly operate laboratory equipment.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32602",
+   "title": "General Biotechnology Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "650048d6-0922-11ef-8b68-6ff1afa64181",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of and follow workplace safety guidelines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in following standard operating procedures (SOPs).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Properly maintain a laboratory notebook.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand and correctly operate laboratory equipment.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32648",
+   "title": "Biotechnology Laboratory Technician: Food Safety",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1638e6e1-161a-11ea-a623-a107e4865680",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of and follow workplace safety guidelines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency operating within a regulated environment as it pertains to food safety.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32968",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7bf1eb63-009e-11f0-9c01-6db9b29ea459",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=142",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and explain the fundamental economic problem of allocating scarce resources and the role of positive economics in explaining choices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communicate using basic economic terminology, interpret relevant economic data, and follow and construct fundamental economic arguments.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33137",
+   "title": "ESL Advanced",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3bc52e6f-bcc2-11ef-bc35-efb8e7f08696",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate advanced written communication skills in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33161",
+   "title": "Multi-Media Artists and Animators",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "21f628bd-46eb-11e9-a36f-b94255bc06c6",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in Digital Cameras, Video, 2D and 3D Animation applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Work efficiently with Windows-based applications that operate in multiple platforms.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33223",
+   "title": "Astronomy",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a9a7081d-46e2-11e9-82d5-f518052669ca",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=173",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding that science is based on observations of the universe and how it is used to understand some basic phenomena of our world.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33379",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "884d2aac-f421-11ed-8742-b318ea739d67",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=101",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply knowledge of mathematics, science, and computer science to identify, formulate, and solve computer science problems.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33420",
+   "title": "Adult Basic Education/Adult Secondary Education Reading",
+   "award": "",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "88147d65-469b-11e9-82d5-0585d295363e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=206",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate level gains in reading.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33421",
+   "title": "Adult Basic Education",
+   "award": "",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "06002a10-469b-11e9-82d5-e72614fb7747",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=206",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficient skills in basic writing, mathematics, reading and spelling used in high school courses, GED Preparation, and college courses.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33422",
+   "title": "Adult Basic Education/Adult Secondary Education Mathematics",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5230ae90-bcb1-11ef-a4d7-89c2dfa42e1a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=206",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in pre algebraic concepts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in online learning environment.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33555",
+   "title": "Adult Basic Education/Adult Secondary Education Writing",
+   "award": "",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "aad1502f-469b-11e9-82d5-3711b9b7822a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=206",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Emphasize mastery of grammar, sentence and paragraph skills, including organization in terms of unity, support, and coherence.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33561",
+   "title": "Shelter Dog Training",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8492067f-46e8-11e9-a36f-133e079e2fa5",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate mastery of canine handling and training skills.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33562",
+   "title": "Warehousing",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "06b5beaf-46e5-11e9-a36f-b13206d33213",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the concepts and skills needed in receiving, storing, and issuing a variety of supplies in a warehouse and maintaining accurate records of the transactions.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33941",
+   "title": "High School Equivalency Test (HiSET)",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b3675ac7-481c-11e9-a36f-4fe916828bd8",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge and comprehension of the natural sciences, social and behavioral sciences, and humanities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in the core math concepts from arithmetic through geometry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate effective written communication skills.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33942",
+   "title": "Student Leadership",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1678e76a-46e8-11e9-a36f-8b56a95fff5b",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop and demonstrate leadership skills.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify team building strategies and the effect that interpersonal awareness and communication have on group dynamics.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35110",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "cb3ffe7f-46e3-11e9-82d5-99c8294d136c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the basic theories of biology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a knowledge of and an ability to apply and effectively communicate the scientific method.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35233",
+   "title": "Apprenticeship Carpentry, Insulator",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "ad16756a-2619-11eb-9dba-6b449912f7e1",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible to work as an Insulator journeyworker.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35234",
+   "title": "Apprenticeship Carpentry, Insulator",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d1b7e63f-2619-11eb-9dba-719e9152b4ca",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible to work as an Insulator journeyworker.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35614",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "69f0e5ec-4758-11e9-82d5-270ed5b47fe4",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=97",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a knowledge of early childhood curriculum, program practices, and the development of young children.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply for and receive a Child Development Center permit",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35735",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "78a733bb-00a6-11f0-9c01-0f7d73b9c53e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=168",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Effectively demonstrate knowledge of nutrition science including an analysis of information sources, and an examination of the scientific method in relation to current nutrition research.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze and explain the relationship between diet, lifestyle, and health outcomes, within the framework of cultural and social influences.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36208",
+   "title": "General Medical Office Clerk",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "aa30bf35-31ad-11f0-a70e-f972905ccbfc",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=227",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of providing basic clerical support.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36209",
+   "title": "Adult Secondary Education, College Preparation Algebra",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "0db922e2-469c-11e9-82d5-6b3f14443d2b",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in core elementary algebra concepts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective math study skills.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36210",
+   "title": "3D Printing, CC",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "cce26699-9591-11ee-a5a0-4bc93616c68b",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create 3D models and designs",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36211",
+   "title": "Adult Secondary Education, College Preparatory Composition",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "2f58edc3-bc99-11ef-a4d7-c19c8672fdae",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Utilize the writing process to compose grammatically correct sentences, paragraphs, and essays that are unified, supported, organized, and coherent.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply critical reading strategies to written works for meaning, rhetorical strategies, and evaluation of ideas.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of college credit student support services and career preparation skills.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36212",
+   "title": "Medical Assistant",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "fee86517-46ec-11e9-a36f-13c5efff37de",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate how to perform administrative and patient care duties.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36213",
+   "title": "Nursing Assistant",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1ce1b44a-aabc-11ec-8565-7dd12eae1541",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the clinical skills required to become a Nursing Assistant.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36214",
+   "title": "Effective Communication Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "33d96f9a-161a-11ea-a623-23d8a0b62f24",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational communication skills to interact effectively with other people.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36215",
+   "title": "Employment Readiness",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "702295f5-47b8-11e9-a36f-dbc844c12c3e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge and comprehension of basic employment skills.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36216",
+   "title": "Technical Skills for Higher Learning",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7369b822-5ef5-11ed-8bb5-2f6bde5f2e29",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate appropriate decision-making skills on-the-job.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate basic touch-typing proficiency.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36217",
+   "title": "Transition to Higher Learning",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "fb9b44de-46e6-11e9-a36f-df17a7a3201b",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate how to appropriately ask for accommodations needed in the classroom.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36370",
+   "title": "Basic Employment Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "98077424-1619-11ea-a623-a599bf3146d5",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=227",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficient money handling, reading, and writing skills that are used in the workplace.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36371",
+   "title": "Home-Based Business",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "237f95fe-05a2-11f0-8b89-cbccf5d6016e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop a home-based business.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in using business and web applications.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36372",
+   "title": "College Readiness",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5904e4dd-f7ef-11ec-ba35-6bcec4638179",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate college readinesss in composition.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate college readiness in algebra.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate strategies for academic success.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36520",
+   "title": "Esthetician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5f3d2a3f-d6c8-11ec-a68a-f93e2cfa6f40",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=102",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate and apply knowledge of principles, procedures and practices of skin care according to the California Board of Barbering and Cosmetology.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36584",
+   "title": "Adult Secondary Education Mathematics",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e922ae84-469b-11e9-82d5-396398876a89",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in pre algebraic concepts",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36585",
+   "title": "Digital Marketing Specialist, CC",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "9633dffd-47b7-11e9-a36f-53fc9fd307d1",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a digital marketing campaign.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36665",
+   "title": "ESL Communication",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "2a7c04db-bcc3-11ef-bc35-d35687b4aa26",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=200",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate fundamental communication skills with a focus on pronunciation in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36897",
+   "title": "College Preparation Mathematics",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5fbffd47-4828-11e9-a36f-c949b8d899fb",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Accurately compute using core arithmetic and elementary algebra concepts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective math study skills.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36898",
+   "title": "Essential Mathematics and Math Study Skills Support",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7e95f8b9-4828-11e9-a36f-c3164befabe0",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Accurately compute essential arithmetic concepts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective math study skills.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36900",
+   "title": "Custodial Technician",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "326e4625-4828-11e9-a36f-81dc0f875243",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=220",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the concepts of safety standards and hazardous materials used for custodial work in a private and public facility.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36901",
+   "title": "Caregiver / Personal Care Aide",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6cab9b4e-0e46-11ef-a754-b3dd92d35582",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate how to correctly perform the duties of a caregiver.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36914",
+   "title": "Secondary Education",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5a37b79d-fa96-11e9-92f3-81812944625e",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge and comprehension of the natural sciences, social and behavioral sciences, and humanities.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in the core concepts from the student's selected mathematics courses.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate effective written communication skills.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37073",
+   "title": "Code Enforcement and Compliance",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6efd380a-f421-11ed-8742-81fe4e18fbf1",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assess the laws and procedures related to code enforcement for Substandard Housing, Zoning, and Vehicle Abatement.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Formulate the elements for preparation and documentation for Administrative Hearings and prosecution in court.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37102",
+   "title": "Code Enforcement and Compliance, CA",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7668ef63-f421-11ed-8742-81c507f5ba45",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assess the laws and procedures related to code enforcement for Substandard Housing, Zoning, and Vehicle Abatement.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Formulate the elements for preparation and documentation for Administrative Hearings and prosecution in court.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37132",
+   "title": "Social Justice Studies: Chicano",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b489df0d-b737-11ea-b822-f914e40941de",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=136",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate familiarity with theories and theoretical perspectives, concepts, findings, assessments, problems, institutions, history, and trends within the field of Social Justice: Chicano Studies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Articulate theoretical perspectives of social justice in Chicano studies, institutional oppression, marginalized groups, intersectional identities, decolonialism, and social institutions.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37133",
+   "title": "Social Justice Studies: Gender",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a7058454-339a-11ed-8287-d1397edc4e04",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=136",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate familiarity with gender theories, concepts, findings, assessments, problems, institutions, history, and trends within the field of Social Justice and Gender Studies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Articulate perspectives of social justice, institutional oppression, marginalized groups, intersectional identities, and social institutions through a gendered lens.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37161",
+   "title": "Social Justice Studies: General",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d631c6a2-00a7-11f0-9c01-95afcf39c0ce",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=136",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate familiarity with theories and theoretical perspectives, concepts, findings, assessments, problems, institutions, history, and trends within the field of Social Justice.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Articulate perspectives of social justice, institutional oppression, marginalized groups, intersectional identities, and social institutions.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37162",
+   "title": "Social Justice Studies: Ethnic",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7af499e2-bf76-11ed-8aa9-454349a591c3",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=136",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate familiarity with theories and theoretical perspectives, concepts, findings, assessments, problems, institutions, history, and trends within the field of Social Justice: Ethnic Studies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Articulate theoretical perspectives of social justice in ethnic studies, institutional oppression, marginalized groups, intersectional identities, decolonialism, and social institutions.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37164",
+   "title": "Social Work and Human Services",
+   "award": "A.A- T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "00ebb431-00ab-11f0-9c01-abfdd870c269",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge and understanding of theoretical perspectives, legal and ethical principles and social issues related to Social Work and Human Services fields.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop communication skills and cultural competencies as a foundation to success in the fields of Social Work and Human Services.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37478",
+   "title": "American College English/ESL",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "af01c910-a450-11ea-948a-61ab4fe4c60d",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=146",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively in conversations, oral presentations, and written work.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37803",
+   "title": "Office Leadership Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "982ae4f7-161a-11ea-a623-b7f097fd24ed",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Employ office leadership skills using clear and concise communication and basic budgeting knowledge.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37805",
+   "title": "Nurse Assistant Acute Care",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "75ba2e5c-0e46-11ef-a754-317db6ff7189",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proper patient-care skills in the acute care setting.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37806",
+   "title": "Home Health Aide (HHA) for Certified Nurse Assistants (CNA)",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "62f6de30-0e46-11ef-a754-6102c6df0503",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate how to perform administrative and patient care duties.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37807",
+   "title": "Healthcare Support Worker",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "387caccb-487c-11e9-a36f-cb8991b43659",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify the academic and clinical requirements to become a healthcare support worker",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37825",
+   "title": "Workforce Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5a4e49c5-487e-11e9-a36f-4f4c818f052f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=227",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain how to achieve wellness through physical, emotional, social, intellectual and occupational development.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create a personal budget.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37911",
+   "title": "After School Program Associate Teacher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "11662b5d-0099-11f0-9c01-158c1285ec07",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=53",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the advanced skills necessary to work with students in an after school program setting that includes knowledge of academic support/enrichment and activity programming.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37913",
+   "title": "Bilingual Instructional Aide: Spanish",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "23d0a431-bd64-11ef-b57e-216ea26d125b",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=53",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of the practical skills and knowledge required to work in an educational setting requiring bilingual abilities.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38157",
+   "title": "After School Program Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6193a125-7a18-11ea-905b-89c81d7d1b33",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=53",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of the practical skills and requirements to work at an entry-level with children, assisting a teacher, in an after-school care, tutoring, or mentoring program.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38158",
+   "title": "Instructional Assistant: Special Education, CA",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3d9f95d6-4699-11e9-82d5-8d12197e5332",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=53",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate analysis and knowledge of the personal and team roles and responsibilities of the Special Education Paraeducator in the public school which includes diagnosis and implementation strategies for students with special needs.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38281",
+   "title": "Food Handler",
+   "award": "Noncredit program",
+   "rule": "public_view_other_number",
+   "flag": "outcomes_view_gives_another_control_number",
+   "confidence": 75,
+   "why": "the view says 38181, which the state holds for another college's program",
+   "printed": "0e0e43aa-482b-11e9-a36f-bf1fa9f71d59",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=221",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the concepts of safe food preparation in commercial and institutional kitchens.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38398",
+   "title": "Behavior Technician",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6eb5e578-bcbd-11ef-bc35-1b0d1a3fb6b1",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Perform the duties of a behavior technician.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38399",
+   "title": "Office Technology",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b38a319b-9120-11e9-8997-ad8e3b2bb0f4",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Employ office technology skills using effective communication skills via social media networking and other online media forms.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38400",
+   "title": "Working with Students with Disabilities",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d12b0862-9120-11e9-8997-93cd3a79bc58",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop an understanding of different instructional strategies to support a diverse classroom.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39807",
+   "title": "Global Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named History Department SLOs and History, AA-T",
+   "printed": "a193b79d-5ba4-11ed-b76b-574e429bf83f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=144",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Analysis: Analyze primary and secondary sources to develop analytical skill skills by evaluating key historical decisions, testing hypotheses, and choosing among contending viewpoints.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Communication Skills: Develop communication skills through writing exercises and discussion of critical historical events",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Global Citizenship: Demonstrate the ability to discuss, analyze, and compare and contrast, diverse world cultural, religious, and political traditions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop analytical skills by evaluating key historical decisions, testing hypotheses, and choosing among contending viewpoints.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop communication skills through writing exercises and discussions of critical historical events.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Act as better informed citizens and knowledgeable voters through the study of U.S. political traditions and concepts of citizenship.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Discuss, analyze, compare and contrast, diverse world cultural, religious, and political traditions.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39808",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7ead55b5-bcc6-11ef-bc35-0bc63f4cb719",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=137",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Outline the impact power has had on structural systems from an intersectional and social justice perspective.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate familiarity with the history, epistemology, theories, concepts, methodologies, and trends within the field of Ethnic Studies.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39916",
+   "title": "Kinesiology - Fitness and Active Lifestyle",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5fb24b19-00a1-11f0-9c01-dff7e9888a3c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=165",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of an integrated kinesiological approach to encourage the adoption of healthy and physically active lifestyles across diverse populations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate practical application of fitness concepts.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39917",
+   "title": "Kinesiology - Fitness and Active Lifestyle",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7d9fbb0c-00a1-11f0-9c01-33653fc11d39",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=165",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of an integrated kinesiological approach to encourage the adoption of healthy and physically active lifestyles across diverse populations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate practical application of fitness concepts.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39918",
+   "title": "Kinesiology - Health Promotion",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "993e0adf-00a1-11f0-9c01-7dd0b653de81",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=165",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of the broad content within the disciplines of kinesiology and health promotion, and develop skills to enable the synthesis of concepts within and across those disciplines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate practical application of fitness concepts.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39919",
+   "title": "Kinesiology - Health Promotion",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "b3168ed2-00a1-11f0-9c01-67fdf6f4f80f",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=165",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of the broad content within the disciplines of kinesiology and health promotion, and develop skills to enable the synthesis of concepts within and across those disciplines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate practical application of fitness concepts.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39920",
+   "title": "Kinesiology - Sport Studies",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "f05607f5-00a1-11f0-9c01-f15a6e1c447c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=165",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of kinesthetic forms, processes and structures as they apply to the personal expression and culture of human movement.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate practical application of fitness concepts.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39921",
+   "title": "Kinesiology - Sport Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "98f10758-00a2-11f0-9c01-b3bf3fe31d4d",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=165",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of kinesthetic forms, processes and structures as they apply to the personal expression and culture of human movement.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate practical application of fitness concepts.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40510",
+   "title": "Enhanced Advanced ESL Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "da7d4f0b-bcc1-11ef-bc35-11afa67f9565",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate advanced reading, writing, listening, and speaking skills with a focus on writing in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40639",
+   "title": "Biotechnology Lab Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "d2d6424f-1cec-11ed-b570-719754696a1c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop knowledge necessary to select and develop Science, Technology, Engineering & Mathematics (STEM) careers.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41165",
+   "title": "Financial Advisor Preparation",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "eb4461f3-d13e-11f0-a19f-2ddd5bed1c6c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recall concepts fundamental to working in the securities industry, such as types of products and their risks, the structure of the securities industry markets, regulatory agencies, and prohibited practices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Deliver persuasive sales messages that demonstrate audience analysis and logical structure",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41770",
+   "title": "Pre-Nursing and Allied Health Science",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e1674d3d-00a6-11f0-9c01-3fb141460ec1",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the inter-relationship between human tissues, organs, organ systems and the microbiome from a structural and functional perspective.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conduct laboratory investigations according to given experimental procedure, collect and analyze resulting experimental data, and formulate valid conclusions based on the results.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42027",
+   "title": "High School Equivalency Test Preparation in All Subject Areas",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "12bb9d13-e02d-11ef-a039-b5c93701c196",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge and comprehension of the natural sciences, social and behavioral sciences, and humanities",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in the core math concepts from arithmetic through geometry.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate effective written communication skills.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42317",
+   "title": "ESL for CNA and Caregiving",
+   "award": "Noncredit program",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Vocational ESL, COM",
+   "printed": "a13033c6-bcc3-11ef-bc35-91fd90312aa2",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate effective communication strategies and skills in a vocational context, with a focus on health-related topics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate essential workplace communication skills.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42387",
+   "title": "Lactation Educator Specialist",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "dd47c498-bd61-11ef-b57e-bb7ec9cb12a5",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recall basic breastfeeding management principles, such as basic anatomy and physiology of lactation, positioning and latch, and common breastfeeding methods",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42497",
+   "title": "Water System Automation, CA",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "868ec1a8-d140-11f0-a19f-2578ecbf4d09",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=271",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze automation technologies that control drinking water and sanitation systems to facilitate compliance with public health and safety standards established by the State of California.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42815",
+   "title": "Adult Secondary Education Visual and Performing Arts",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "403e851e-5ef9-11ed-8bb5-e334281eec09",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify foundational knowledge and comprehension of the visual and performing arts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply elements of visual and performing arts to original and traditional works of art.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42990",
+   "title": "Public Administration",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "78bd8c36-bd61-11ef-b57e-31bc85fe3d62",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible for employment in a high-wage, high-growth career in a civil service, government, school district, city, county work position.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be eligible for civil service promotions due to having a broad understanding of government work and functions in all classifications.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42991",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "362e1afe-009a-11f0-9c01-295e73484400",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=94",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Transfer to a four-year institution",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have a broad background in the fundamentals of business leading to a career in management, finance, teaching, or entrepreneurship",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43227",
+   "title": "Diversity in the Workforce",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "25ebc595-f421-11ed-8742-db2d01d1bf19",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify three types of cultural workplace differences.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43259",
+   "title": "Making Remote Employment Work for You",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "335db28e-f421-11ed-8742-913820a7b858",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Employ soft skills using the basic principals to effectively work remotely.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43319",
+   "title": "Vocational Real Estate Salesperson",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "33431201-bd63-11ef-b57e-87c1b89794f3",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=285",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared to sit for the California Real Estate Sales Associate State Exam.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be prepared to obtain an entry-level job in a Real Estate field of their choice.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43691",
+   "title": "Companion Animal Training, AA",
+   "award": "A.A. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e4c65840-009b-11f0-9c01-ffdbb3aa2197",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=145",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of how companion animals think and learn.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of companion animal behavior, development, and body language.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply evidence-based practices to teach basic manners and solve problematic behaviors.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43692",
+   "title": "Data Science, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "5d63c40a-009d-11f0-9c01-0f3c0b4d4cba",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=170",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Solve organizational problems by applying the methods, techniques, and tools relevant to systems analysis and design.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate prescriptive analytics techniques to common industry scenarios.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43876",
+   "title": "Drone Operation and Photography, CC",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "8e4ecfab-9591-11ee-a5a0-af59e86e1c42",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=224",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Operate a drone, in compliance with FAA regulations, and use it to take photographs",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43901",
+   "title": "Public Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3d345890-bd62-11ef-b57e-db2add83b76c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=95",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be eligible for employment in a high-wage, high-growth career in a civil service, government, school district, city, county work position.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Be eligible for civil service promotions due to having a broad understanding of government work and functions in all classifications.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44174",
+   "title": "Apprenticeship in Early Childhood, CA",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "24e2f413-8818-11ee-bab6-bb1da3fc34ec",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=303",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a knowledge of early childhood curriculum, program practices, and the development of young children.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply for and receive a Child Development Center permit",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44233",
+   "title": "Introduction to Artificial Intelligence (AI) in the Workforce, CC",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6f39bb24-01fe-11ef-b584-3be8f55ed10a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate two ways to use AI in the customer service field",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44319",
+   "title": "Data Science, CA",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e678e49f-00ad-11f0-9c01-e124f187c438",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=170",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Solve organizational problems by applying the methods, techniques, and tools relevant to systems analysis and design.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate prescriptive analytics techniques to common industry scenarios.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44326",
+   "title": "Apprenticeship in Early Childhood, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_set_named_for_another",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "why": "a set it holds is named Apprenticeship in Early Childhood, AA",
+   "printed": "189c8eaa-8818-11ee-bab6-971f3f8ae9cb",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=303",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a knowledge of early childhood curriculum, program practices, and the development of young children.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply for and receive a Child Development Center permit.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44436",
+   "title": "Water Utility Management",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "879fa83f-0922-11ef-8b68-755da28457b9",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=111",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Formulate and evaluate a project team to execute routine and special missions in the Water and Wastewater industries.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44459",
+   "title": "Water Utility Management",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "274647b8-0922-11ef-8b68-ef9781765f80",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=111",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Formulate and evaluate a project team to execute routine and special missions in the Water and Wastewater industries.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44797",
+   "title": "Social Media, AS",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "7bab60de-00a8-11f0-9c01-59ccdaa5a13a",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=106",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Prepare students for careers in social media and related fields.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Transfer to a four-year institution.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44861",
+   "title": "Lactation Consultant Education",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "55492632-bc99-11ef-a4d7-83d3eab427b7",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=223",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recall basic breastfeeding management principles, such as basic anatomy and physiology of lactation, positioning and latch, and common breastfeeding methods",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop a breastfeeding care plan from the provided case studies incorporating best practices in lactation management to support breastfeeding/chestfeeding individuals and their families.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44862",
+   "title": "Unarmed Public Safety and Security Officer Program",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "6ad6c12e-bcbb-11ef-bc35-fbd11b7e24f0",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=279",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Perform the duties of an unarmed public safety and security officer",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45504",
+   "title": "Solar Installation Technician",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a03a040c-2c39-11f0-826f-794600f02105",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=304",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design a solar photovoltaic system for a household",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45505",
+   "title": "Solar Sales Representative",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "a99b71e5-2c39-11f0-826f-25fde01694dc",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=304",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop a solar sales proposal",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45533",
+   "title": "Clinical Genetics and Molecular Biology Scientist (CGMBS) Training Program",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "4f0e84de-31ad-11f0-a70e-459abb1f6daa",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared for the American Society Exam for Clinical Pathology (ASCP).",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45579",
+   "title": "Apprenticeship Carpentry, General Carpenter",
+   "award": "A.S. Degree",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "e9ff4da7-2f74-11f0-8589-974bfc8a8054",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker carpenter.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Continue their college education, using the units earned.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45580",
+   "title": "Apprenticeship Carpentry, General Carpenter",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1be4e4d7-2f75-11f0-8589-1748123797c7",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Begin a career as a journeyworker carpenter.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Continue their college education, using the units earned.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45581",
+   "title": "C++ Programming, CA",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "3a658732-3757-11f0-a6b4-a1eb51137572",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=101",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in writing, testing, and debugging C++ programs using fundamental programming constructs such as variables, control structures, functions, arrays, and pointers.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply object-oriented programming principles—including encapsulation, inheritance, and polymorphism—to design and implement modular and maintainable C++ applications.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and solve programming problems by applying algorithmic thinking, evaluating code efficiency, and demonstrating an understanding of basic time complexity using Big-O notation.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45606",
+   "title": "ESL Advanced Writing",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "84be3005-2c39-11f0-826f-c998ea6ca440",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=201",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate advanced written communication skills in English.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45607",
+   "title": "Adult Secondary Education Foreign Language",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "10bb4e80-3b92-11f0-a3ce-4da213104886",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use Spanish language grammar, vocabulary, idiomatic expressions in written and oral communication.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Describe Spanish speakers' culture in written and oral communication.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45609",
+   "title": "Digital Literacy for Online Learning Skills",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "38a7e344-2c39-11f0-826f-b92ac699d752",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=227",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop foundational and advanced digital literacy skills to successfully navigate online learning platforms, engage in virtual environments, and apply these skills in educational and workplace settings.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45619",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "26c082ff-3b92-11f0-a3ce-a5663b088cfd",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demostrate an ability to create and organize an individualized Student Education Plan (SEP).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate responsibility for one's learning and educational goal by fulfilling the Cal-GETC Certificate of Achievement.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45737",
+   "title": "Social Work and Human Services Assistant",
+   "award": "A.S. Degree",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "44577549-3757-11f0-a6b4-bb0e03c0ec14",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop the foundations of success in the fields of Social Work and Human Services through effective communication skills and cultural competencies.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply classroom knowledge in a real-world social work or human services setting, developing problem-solving skills, self-reflection, and self-evaluation to gain deeper insight into professional roles within the helping professions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Work effectively within interdisciplinary teams and recognize the importance of collaboration across service systems.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45794",
+   "title": "California-specific Certified Community Association Management (CCAM)",
+   "award": "Noncredit program",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "598d679f-05a4-11f0-8b89-5738ad04eb1d",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=285",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate and apply knowledge of the basics of association management, related laws and ethics.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45881",
+   "title": "Becoming a Social Media Influencer",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "58a9756e-d0af-11f0-8684-5b47d19db950",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=226",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to create, manage, and evaluate a professional online presence by applying social media strategies, analyzing performance data, maintaining an ethical reputation, and building sustainable partnerships with audiences and brands.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46019",
+   "title": "AI and Computer Literacy for ESL, COM",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "1e696742-b033-11f0-b1b3-2baff3bf33b6",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=199",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate effective use of digital tools to support English language development.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46027",
+   "title": "Adult Secondary Education Advanced Mathematical Concepts, COM",
+   "award": "Noncredit program",
+   "rule": "public_view_own_number",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "printed": "c53b7d89-b914-11f0-9ea7-4b48c781e5b7",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=208",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply algebraic, trigonometric, or statistical methods to solve real-world and academic problems, demonstrating accuracy in computation and interpretation of results.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze mathematical models, graphs, or data sets to draw valid conclusions and justify solutions using appropriate mathematical reasoning and terminology.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46150",
+   "title": "Social Work and Human Services Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "public_view_title_and_award",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 85,
+   "printed": "4ffc6a62-3757-11f0-a6b4-09b7605b3d4c",
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=52",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge and understanding of theoretical perspectives, legal and ethical principles and social issues related to Social Work and Human Services fields.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop communication skills and cultural competencies as a foundation to success in the fields of Social Work and Human Services.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop the foundations of success in the fields of Social Work and Human Services through communication skills and cultural competencies.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply classroom knowledge in a real-world social work or human services setting, developing problem-solving skills,self-reflection, and self-evaluation to gain deeper insight into professional roles within the helping professions.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Work effectively within interdisciplinary teams and recognize the importance of collaboration across service systems.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_1_rollback.sql through kb/migrations/.apply: its Santiago Canyon College statement empties the 251 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_santiago_canyon_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-27T19:59Z",
+  "rows_with_no_outcome": 253,
+  "same_records_as_committed": true,
+  "trial": "the statement's own expression as a SELECT on four rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_santiago_canyon_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 251,
+  "with_outcomes": 251,
+  "outcomes": 438
+ },
+ "live_select_result": null
+}

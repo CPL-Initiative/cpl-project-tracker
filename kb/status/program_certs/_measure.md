@@ -42,6 +42,11 @@ Architect); the Department of Pesticide Regulation and Section 608 count only be
 (hits 4 and 5); Fire Officer and COTA were added (misses 0, 3, 4). The record and hit counts above are after the
 fixes.
 
+**2026-12-27 (S880), two rules changed.** The Red Cross entry says instructor or lifeguard, so its line must say one of
+those words; a line on Red Cross First Aid or cardiopulmonary resuscitation is the CPR entry. Three programs changed
+(Rio Hondo 40849, Santa Monica 36389, Cabrillo 38994). Every hit of the two rules was then read: 12 CPR and 4 Red Cross,
+all but one true (Bakersfield 45142 applies the principles of a certification and does not lead to it).
+
 ## Round 4's sample
 
 | # | Key | Line (trimmed) | Verdict |

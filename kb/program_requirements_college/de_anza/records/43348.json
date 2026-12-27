@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Write well-developed essays that analyze and synthesize main ideas and differing viewpoints from a variety of academic reading materials",
+    "Demonstrate advanced grammar, sentence structures and vocabulary in writing",
+    "Evaluate one's own writing for rhetorical structure and clarity by means of revision and editing",
+    "Construct paragraph-length essays to provide meaningful materials for application of grammar and proofreading skills",
+    "Develop appropriate strategies for proofreading and error correction",
+    "Identify, analyze, and apply grammatical structures commonly used in academic writing"
+   ],
    "careers": []
   },
   "blocks": [
@@ -162,5 +169,70 @@
    "The text prints no program learning outcomes and names no careers."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/english-writing-grammar-and-proofreading-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "English Writing, Grammar and Proofreading",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": "43348",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "english-writing-grammar-and-proofreading-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Write well-developed essays that analyze and synthesize main ideas and differing viewpoints from a variety of academic reading materials",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate advanced grammar, sentence structures and vocabulary in writing",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate one's own writing for rhetorical structure and clarity by means of revision and editing",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Construct paragraph-length essays to provide meaningful materials for application of grammar and proofreading skills",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop appropriate strategies for proofreading and error correction",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Identify, analyze, and apply grammatical structures commonly used in academic writing",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

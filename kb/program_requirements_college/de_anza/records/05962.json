@@ -144,7 +144,15 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an application of four-stroke engine theory",
+    "Identify basic electrical circuits and diagnose automotive electrical circuit systems",
+    "Apply the basic principles of physics as they work in the automotive industry",
+    "Demonstrate knowledge of the job procurement process in the automotive industry",
+    "Demonstrate basic safe machining practices",
+    "Demonstrate knowledge of estimates and repair orders",
+    "Demonstrate knowledge of hazardous materials handling in the automotive industry"
+   ],
    "careers": [
     "automotive repair industry"
    ],
@@ -254,5 +262,77 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-machining-and-engine-repair-fall-2026v2",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Automotive Machining and Engine Repair",
+   "printed_award": "Associate in Science (A.S.) Degree",
+   "printed_control_number": "05962",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "automotive-machining-and-engine-repair-fall-2026v2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an application of four-stroke engine theory",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify basic electrical circuits and diagnose automotive electrical circuit systems",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply the basic principles of physics as they work in the automotive industry",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate knowledge of the job procurement process in the automotive industry",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate basic safe machining practices",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate knowledge of estimates and repair orders",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Demonstrate knowledge of hazardous materials handling in the automotive industry",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

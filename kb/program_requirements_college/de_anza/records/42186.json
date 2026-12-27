@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply knowledge of additive manufacturing (AM)/3D printing to analyze, compare, and utilize multiple 3D printing processes and materials to design, prototype, and fabricate components and products for industry",
+    "Analyze AM/3D printing design and production considerations to evaluate and determine the optimal processes and materials to meet industry standards and client specifications",
+    "Demonstrate the skills required for each of the different roles within an AM product development and production facility: CAD designer, AM technician, applications engineer, and quality control",
+    "Produce prototypes and components for fabrication utilizing Design for Additive Manufacturing (DfAM) concepts based on current industry standards and practices"
+   ],
    "careers": []
   },
   "blocks": [
@@ -258,5 +263,56 @@
    "The program description is cut off ('prepares individuals for a range of existing and emerging occupations in the a...'); any careers named after the cut are not in the text, so careers is empty. No program learning outcomes appear in the text."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/additive-manufacturing-technology-3d-design-and-production-fall-2024",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Additive Manufacturing Technology: 3D Design and Production",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "42186",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "additive-manufacturing-technology-3d-design-and-production-fall-2024"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge of additive manufacturing (AM)/3D printing to analyze, compare, and utilize multiple 3D printing processes and materials to design, prototype, and fabricate components and products for industry",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze AM/3D printing design and production considerations to evaluate and determine the optimal processes and materials to meet industry standards and client specifications",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the skills required for each of the different roles within an AM product development and production facility: CAD designer, AM technician, applications engineer, and quality control",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Produce prototypes and components for fabrication utilizing Design for Additive Manufacturing (DfAM) concepts based on current industry standards and practices",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -128,7 +128,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Solve organizational problems by applying the methods, techniques, and tools relevant to systems analysis and design.",
+    "Demonstrate prescriptive analytics techniques to common industry scenarios."
+   ],
    "careers": [
     "Associate Data Scientist",
     "Junior Data Scientist",
@@ -308,5 +311,45 @@
   "STATC1000H"
  ],
  "source_coverage": 0.938,
- "read_run": "43387912036"
+ "read_run": "43387912036",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=170",
+   "heading": "Learning Outcomes",
+   "printed_title": "Data Science, CA",
+   "printed_award": null,
+   "printed_control_number": "44319",
+   "printed_sets": [
+    "Data Science, CA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "e678e49f-00ad-11f0-9c01-e124f187c438"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Solve organizational problems by applying the methods, techniques, and tools relevant to systems analysis and design.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate prescriptive analytics techniques to common industry scenarios.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

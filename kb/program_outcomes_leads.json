@@ -1,0 +1,958 @@
+{
+ "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt.",
+ "read_date": "2026-12-27",
+ "colleges": 25,
+ "records_with_no_outcomes": 2826,
+ "by_answer": {
+  "a": {
+   "colleges": 15,
+   "records": 1446
+  },
+  "b": {
+   "colleges": 7,
+   "records": 1160
+  },
+  "c": {
+   "colleges": 1,
+   "records": 125
+  },
+  "held": {
+   "colleges": 2,
+   "records": 95
+  }
+ },
+ "leads": [
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "records_with_no_outcomes": 295,
+   "records": 295,
+   "answer": "b",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "sample_line": "Students will apply legal definitions, concepts, and principles to law enforcement, courts, or correctional settings.",
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "outcomes_set_by": "program",
+   "note": "The program pages print no outcomes. Section 11 of the same catalog prints them all on one page, under a line for each program and award (ADMINISTRATION OF JUSTICE – AS DEGREE, six outcomes).",
+   "pages_opened": [
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24244",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24209",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&navigationtypeId=1",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22171",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getPage?catalogId=16&id=22171",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52159988192",
+     "date": "2026-12-27"
+    }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/rio_hondo.json"
+   ]
+  },
+  {
+   "college": "Santiago Canyon College",
+   "slug": "santiago_canyon",
+   "records_with_no_outcomes": 253,
+   "records": 254,
+   "answer": "b",
+   "heading": "Learning Outcomes, in the program's record of the college's public eLumen view",
+   "sample_line": "Be prepared for a job or transfer to a four-year institution.",
+   "address": "https://sccollege.elumenapp.com/public/",
+   "outcomes_set_by": "program",
+   "note": "The catalog PDF prints program outcomes for one program only (11929, page 97). The public view lists each department's programs and answers each program with its control number and its outcomes (Accounting, A.S. 11858 and the Certificate of Achievement 21631, one outcome each).",
+   "pages_opened": [
+    {
+     "url": "https://www.sccollege.edu/uploads/campus/documents/SCC_2026_2027_Catalog.pdf",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156407648",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://sccollege.elumenapp.com/public/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52159988192",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://sccollege.elumenapp.com/public/?orgEntityId=96",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52160388336",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/curriculum/api/programs/576697cd-469a-11e9-82d5-5979db26ce61?tenant=sccollege.elumenapp.com",
+     "control_number": "11858",
+     "status": 200,
+     "access": "ok",
+     "read": "the public view's own guest sign-in, from this session's machine",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/curriculum/api/programs/88ee57bc-469a-11e9-82d5-6b8adb9e7670?tenant=sccollege.elumenapp.com",
+     "control_number": "21631",
+     "status": 200,
+     "access": "ok",
+     "read": "the public view's own guest sign-in, from this session's machine",
+     "date": "2026-12-27"
+    }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/santiago_canyon_public_view.json"
+   ]
+  },
+  {
+   "college": "De Anza College",
+   "slug": "de_anza",
+   "records_with_no_outcomes": 225,
+   "records": 242,
+   "answer": "a",
+   "heading": "Program Learning Outcomes",
+   "sample_line": "Perform undercar inspections and repair suspension, hydraulic and active braking systems",
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2025v2",
+   "outcomes_set_by": "program",
+   "note": "The page prints its outcomes about 14,000 characters before its first course, and the text the reader kept began 2,500 characters before it. All 234 pages were then read: each prints the heading, the outcomes and a control number. The 17 records with outcomes have the same layout (12821 opened).",
+   "pages_opened": [
+    {
+     "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2025v2",
+     "control_number": "10118",
+     "status": 200,
+     "access": "ok",
+     "read": "eLumen's catalog content call, from this session's machine",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/facility-and-sustainable-building-management-fall-2025v2",
+     "control_number": "35923",
+     "status": 200,
+     "access": "ok",
+     "read": "eLumen's catalog content call, from this session's machine",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/lvn-transition-to-rn-fall-2026",
+     "control_number": "12821",
+     "status": 200,
+     "access": "ok",
+     "read": "eLumen's catalog content call, from this session's machine",
+     "date": "2026-12-27"
+    }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/de_anza.json",
+    "kb/program_outcomes_printed/de_anza_public_view.json"
+   ]
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "records_with_no_outcomes": 192,
+   "records": 209,
+   "answer": "a",
+   "heading": "Program Learning Outcome(s):",
+   "sample_line": "Demonstrate an understanding of a broad range of literary works by analyzing major themes and literary techniques.",
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3521/3293",
+   "outcomes_set_by": "program",
+   "note": "A style sheet printed as text stands between the outcomes and the courses, so the kept text began after the outcomes. A record with outcomes (01779) has the same layout and a shorter page.",
+   "pages_opened": [
+    {
+     "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3521/3293",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3517/3264",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&navigationtypeId=1",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/Catalog/_getPage?catalogId=23&id=3293",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "records_with_no_outcomes": 191,
+   "records": 269,
+   "answer": "a",
+   "heading": "Program Learning Outcomes",
+   "sample_line": "Demonstrate skills and knowledge required in the field of restaurant management including: …",
+   "address": "https://catalog.glendale.edu/programs/RM-AS/program-learning-outcomes-i1Fvq",
+   "outcomes_set_by": "program",
+   "note": "The outcomes have a tab of their own beside the requirements tab. The reader opened the requirements tab only (11194 and 36416 opened). The college's public eLumen view gives them too, by control number, and was read whole the same day.",
+   "pages_opened": [
+    {
+     "url": "https://catalog.glendale.edu/programs/RM-AS/completion-requirements-zaZdl",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.glendale.edu/programs/RM-AS/program-learning-outcomes-i1Fvq",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.glendale.edu/programs/CE-C/completion-requirements-zaZdl",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.glendale.edu/programs/CE-C/program-learning-outcomes-i1Fvq",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/glendale_community_public_view.json"
+   ]
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "records_with_no_outcomes": 185,
+   "records": 186,
+   "answer": "b",
+   "heading": "Program Learning Outcomes",
+   "sample_line": "Demonstrate a comprehension and appreciation of the connections, contributions, experiences, …",
+   "address": "https://catalog.vvc.edu/degrees-certificates/criminal-justice/",
+   "outcomes_set_by": "department",
+   "note": "The program page prints none (40924). The department's page prints them in its Learning Outcomes tab and says they apply to all certificates and degrees within that program. The one record with outcomes (04967) was read from its department's page.",
+   "pages_opened": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/criminal-justice/correctional-science-ca/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/criminal-justice/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "records_with_no_outcomes": 174,
+   "records": 174,
+   "answer": "a",
+   "heading": "learning outcomes in the program record the page loads (learningOutcomesV2)",
+   "sample_line": "Demonstrate an understanding of the physical, mechanical, and electrical principles required in engineering analyses.",
+   "address": "https://catalog.mccd.edu/programs/09350.AS/requisites-ojrrt",
+   "outcomes_set_by": "program",
+   "note": "Neither tab prints them. The record the page itself loads carries them, and the reader hears that record already and keeps only its courses (07718 and 24382 opened). The college's public eLumen view gives them too, by control number, and was read whole the same day.",
+   "pages_opened": [
+    {
+     "url": "https://catalog.mccd.edu/programs/09350.AS/requisites-ojrrt",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.mccd.edu/about/islo",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs/21078.NC/requisites-ojrrt",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs/09350.AS/program-overview-aoYks",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/merced_public_view.json"
+   ]
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "records_with_no_outcomes": 162,
+   "records": 162,
+   "answer": "b",
+   "heading": "Program SLOs:",
+   "sample_line": "Prepare accurate financial statements and associated footnotes, management accounting reports, and tax returns of the business entity both manually and using financial accounting software.",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf",
+   "outcomes_set_by": "department",
+   "note": "The program pages print none (02519 and 37186 opened). One PDF of 24 pages, Program Student Learning Outcomes, prints a list for each department (Accounting, Division: Business). Three of its pages have been read; one more read of the same file gives the rest. The Business division's page prints the same two Accounting outcomes. The outcomes office's page links one statement a department, and the two opened (Accounting, Anthropology) answer 404.",
+   "pages_opened": [
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3657&print",
+     "status": 202,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3688&print",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=895",
+     "status": 202,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/outcomes/program-level-learning-outcomes/plo-statements-alignment-timelines.php",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52159988192",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/slo/PLO_Statements_Alignment_Timelines/ACCTG%20Program%20PLO%20Statements.pdf",
+     "status": 404,
+     "access": "unreachable",
+     "read": "college-page-read run 52160715749",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/slo/PLO_Statements_Alignment_Timelines/ANTH%20Program%20PLO%20Statements.pdf",
+     "status": 404,
+     "access": "unreachable",
+     "read": "college-page-read run 52161091538",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52161091538",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/divisions/business/student-learning-outcomes.aspx",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52161091538",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "records_with_no_outcomes": 125,
+   "records": 409,
+   "answer": "c",
+   "heading": null,
+   "sample_line": null,
+   "address": "https://catalog.mtsac.edu/programs/programsaz/",
+   "outcomes_set_by": null,
+   "note": "The program's Outcomes tab holds one line where the outcomes should stand: Review Student Learning Outcomes (SLOs) for this program (37603 and 41115 opened). Its link opens a search whose program pages print the outcomes of the program's courses, none of the program. The records with outcomes print them in that same tab.",
+   "pages_opened": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/hospitality/hospitality-management/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/computer-networking-technology/computer-networking-technology-fundamentals/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.mtsac.edu/instruction/outcomes/sloinfo.html",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.mtsac.edu/slo/index.html?unit=Aeronautics,%20Transportation%20Degree:%20AS%20%E2%80%93%20Unmanned%20Aircraft%20Systems%20%E2%80%93%20S0661",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52159988192",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "records_with_no_outcomes": 114,
+   "records": 116,
+   "answer": "b",
+   "heading": "Program Learning Outcomes",
+   "sample_line": "Follow safe practices in the laboratory and in plant operations.",
+   "address": "https://catalog.msjc.edu/instructional-programs/water-technology/",
+   "outcomes_set_by": "department",
+   "note": "The program page prints none (14270). The department's page prints them in a tab of its own, seven for Water Technology.",
+   "pages_opened": [
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/water-technology/water-technology-as/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/water-technology/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "records_with_no_outcomes": 100,
+   "records": 100,
+   "answer": "b",
+   "heading": "Program Student Learning Outcomes",
+   "sample_line": "Students demonstrate interpersonal skill by learning and working cooperatively in a diverse environment.",
+   "address": "https://slo.sdcce.edu/",
+   "outcomes_set_by": "department",
+   "note": "The catalog PDF prints the institution's outcomes only (page 14). The outcomes office's page prints 35 program outcomes under ten departments (read by the lead session, run 52151792359).",
+   "pages_opened": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156407648",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://slo.sdcce.edu/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52151792359",
+     "date": "2026-12-27"
+    }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/san_diego_of_continuing_education.json"
+   ]
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "records_with_no_outcomes": 92,
+   "records": 95,
+   "answer": "a",
+   "heading": "Program Outcomes",
+   "sample_line": "Articulate their own unique communication opportunities and strengths through a lens of intrapersonal and cultural exploration.",
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/general-aoYks",
+   "outcomes_set_by": "program",
+   "note": "The outcomes print on the General tab. The reader opened the Requirements tab only (31146 and 40261 opened).",
+   "pages_opened": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/requirements-ipyf8",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.BCL/requirements-ipyf8",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/general-aoYks",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "records_with_no_outcomes": 73,
+   "records": 167,
+   "answer": "a",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "sample_line": "Generate informed design solutions by applying the elements and principles of design …",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "outcomes_set_by": "department",
+   "note": "The record's own address is its department's page, and the outcomes stand in that page's Student Learning Outcomes tab. The reader kept the Degrees/Certificates tab for these (10807 and 36719 opened). The 94 with outcomes carry their department's set.",
+   "pages_opened": [
+    {
+     "url": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/alh/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Merritt College",
+   "slug": "merritt",
+   "records_with_no_outcomes": 70,
+   "records": 82,
+   "answer": "a",
+   "heading": "Learning Outcome(s)",
+   "sample_line": "Recall, list, and define common terms used in the field of corrections",
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48775",
+   "outcomes_set_by": "program",
+   "note": "The outcomes stand at the end of the Summary tab, farther from the first course than the kept text reached (09051 opened).",
+   "pages_opened": [
+    {
+     "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48775",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://mc.curriqunet.com/Catalog/_getPage?catalogId=10549&id=49614",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48775",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "records_with_no_outcomes": 69,
+   "records": 351,
+   "answer": "a",
+   "heading": "Learning Outcome(s):",
+   "sample_line": "Develop a portfolio of personal artwork work rooted in the creative career path that the student chooses",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36408",
+   "outcomes_set_by": "program",
+   "note": "The outcomes stand at the end of the program's summary, above the requirements, farther from the first course than the kept text reached. A record with outcomes (04240) has the same layout.",
+   "pages_opened": [
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36408",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36146/35859",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "records_with_no_outcomes": 65,
+   "records": 196,
+   "answer": "a",
+   "heading": "Program Outcomes",
+   "sample_line": "Solve mathematical problems, including computational, real world, and proof, independently.",
+   "address": "https://avc.elumenapp.com/catalog/2026-27/program/mathematics-2-0-as-t-fall-2026",
+   "outcomes_set_by": "program",
+   "note": "The outcomes print after the courses, farther than the kept text reached. All 65 pages were then read: each prints them.",
+   "pages_opened": [
+    {
+     "url": "https://avc.elumenapp.com/catalog/2026-27/program/mathematics-2-0-as-t-fall-2026",
+     "control_number": "30661",
+     "status": 200,
+     "access": "ok",
+     "read": "eLumen's catalog content call, from this session's machine",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://avc.elumenapp.com/catalog/2026-27/program/supply-chain-warehouse-essentials-certificate-noncredit-fall-2026",
+     "control_number": "44810",
+     "status": 200,
+     "access": "ok",
+     "read": "eLumen's catalog content call, from this session's machine",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://avc.elumenapp.com/catalog/2026-27/program/graphic-design-aa-fall-2026",
+     "control_number": "10241",
+     "status": 200,
+     "access": "ok",
+     "read": "eLumen's catalog content call, from this session's machine",
+     "date": "2026-12-27"
+    }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/antelope_valley.json"
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "records_with_no_outcomes": 57,
+   "records": 97,
+   "answer": "a",
+   "heading": "Program Outcomes",
+   "sample_line": "Perform measurements, tests, and assays, and use mathematical manipulations for analysis and preparation.",
+   "address": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-fall-2025",
+   "outcomes_set_by": "program",
+   "note": "The outcomes print after the courses, farther than the kept text reached. All 56 pages were then read: 55 print them.",
+   "pages_opened": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/biotechnology-fall-2025",
+     "control_number": "07598",
+     "status": 200,
+     "access": "ok",
+     "read": "eLumen's catalog content call, from this session's machine",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/emed-paramedic-studies-spring-2021",
+     "control_number": "36157",
+     "status": 200,
+     "access": "ok",
+     "read": "eLumen's catalog content call, from this session's machine",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/liberal-arts-social-and-behavioral-sciences-fall-2026",
+     "control_number": "18984",
+     "status": 200,
+     "access": "ok",
+     "read": "eLumen's catalog content call, from this session's machine",
+     "date": "2026-12-27"
+    }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/contra_costa.json"
+   ]
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "records_with_no_outcomes": 54,
+   "records": 186,
+   "answer": "a",
+   "heading": "Learning Outcome(s):",
+   "sample_line": "Explain the relationship between structure and function at the molecular, cellular, and organismal levels.",
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30237",
+   "outcomes_set_by": "program",
+   "note": "The outcomes stand at the end of the program's summary, farther from the first course than the kept text reached. A record with outcomes (07672) has the same layout.",
+   "pages_opened": [
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30237",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30081",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30237",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Southwestern College",
+   "slug": "southwestern",
+   "records_with_no_outcomes": 51,
+   "records": 238,
+   "answer": "held",
+   "heading": null,
+   "sample_line": null,
+   "address": "https://catalog.swccd.edu/",
+   "outcomes_set_by": null,
+   "note": "The catalog answers a firewall challenge since 2026-12-08 and stands on the blocked list, so no page was asked for. The text an earlier read kept holds an outcomes heading for 12 of the 51.",
+   "pages_opened": [
+    {
+     "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/liberal-arts-areas-emphasis/liberal-arts-emphasis-social-behavioral-sciences-aa/",
+     "status": null,
+     "access": "skipped_listed",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.swccd.edu/noncredit-certificates-courses/pragmatic-reading-thinking/",
+     "status": null,
+     "access": "skipped_listed",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Cañada College",
+   "slug": "ca_ada",
+   "records_with_no_outcomes": 51,
+   "records": 119,
+   "answer": "b",
+   "heading": "Program Learning Outcomes",
+   "sample_line": "Design and manage business documents using current technology to engage in creative problem solving.",
+   "address": "https://www.canadacollege.edu/accounting/index.php",
+   "outcomes_set_by": "department",
+   "note": "The catalog's robots.txt now refuses automated reads, so it was not opened. The college's outcomes page says each department's page prints its outcomes; Accounting's prints four (05701 and 20424).",
+   "pages_opened": [
+    {
+     "url": "https://catalog.canadacollege.edu/current/programs/english-aa.php",
+     "status": null,
+     "access": "robots_disallow",
+     "read": "college-page-read run 52156407648",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.canadacollege.edu/current/_pdf-books/can-catalog2026-27-catalog-rights.pdf",
+     "status": null,
+     "access": "robots_disallow",
+     "read": "college-page-read run 52156407648",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://canadacollege.edu/assessmentsloplo/plos.php",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.canadacollege.edu/accounting/index.php",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52159988192",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "records_with_no_outcomes": 49,
+   "records": 155,
+   "answer": "a",
+   "heading": "Learning Outcome(s):",
+   "sample_line": "Students will apply computing techniques to solve common business problems, …",
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51496",
+   "outcomes_set_by": "program",
+   "note": "The outcomes stand at the end of the program's summary, farther from the first course than the kept text reached. A record with outcomes (16848) has the same layout.",
+   "pages_opened": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51496",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51484",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51496",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "City College of San Francisco",
+   "slug": "city_of_san_francisco",
+   "records_with_no_outcomes": 48,
+   "records": 323,
+   "answer": "a",
+   "heading": "Learning Outcomes:",
+   "sample_line": "Evaluate evidence regarding the causes and consequences of human impacts on the environment and societal welfare.",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=351",
+   "outcomes_set_by": "program",
+   "note": "Each program prints its outcomes above its courses. For 39099 the reader missed the lines on the same page (350); for 17617 they stand on the page before the one the record names (311, not 312).",
+   "pages_opened": [
+    {
+     "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156407648",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Clovis Community College",
+   "slug": "clovis_community",
+   "records_with_no_outcomes": 44,
+   "records": 109,
+   "answer": "held",
+   "heading": null,
+   "sample_line": null,
+   "address": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf",
+   "outcomes_set_by": null,
+   "note": "The college's site answers 403 since 2026-12-09 and its robots.txt refuses the read. The text an earlier read kept holds an outcomes heading for 37 of the 44.",
+   "pages_opened": [
+    {
+     "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf",
+     "status": null,
+     "access": "robots_disallow",
+     "read": "college-page-read run 52156407648",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "records_with_no_outcomes": 44,
+   "records": 50,
+   "answer": "a",
+   "heading": "Learning Outcome(s):",
+   "sample_line": "Demonstrate application of sustainable techniques specific to high altitude crop production.",
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1796",
+   "outcomes_set_by": "program",
+   "note": "The outcomes stand in the Program Summary tab, farther from the first course than the kept text reached.",
+   "pages_opened": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getPage?catalogId=5&id=1796",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getPage?catalogId=5&id=1828",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1796",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52158277791",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "records_with_no_outcomes": 43,
+   "records": 204,
+   "answer": "a",
+   "heading": "Program Learning Outcomes",
+   "sample_line": "Graduates will be able to demonstrate the necessary knowledge, entry-level competency, and clinical skills in respiratory therapy.",
+   "address": "https://catalog.foothill.edu/degrees-certificates/respiratory-therapy/",
+   "outcomes_set_by": "program",
+   "note": "The outcomes print above the requirement tables, farther than the kept text reached (06068 and 41328 opened).",
+   "pages_opened": [
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/respiratory-therapy/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/computer-science/",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52156348010",
+     "date": "2026-12-27"
+    }
+   ]
+  }
+ ]
+}

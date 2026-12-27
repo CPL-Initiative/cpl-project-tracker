@@ -130,7 +130,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will assess impacts of fuel, weather, and topography on wildland fire behavior.",
+    "Students will recognize and avoid the four common denominators of wildland fire fatalities.",
+    "Given a wildland fire scenario, students will prepare an incident briefing based on factors of fuel, weather, topography, and artificial hazards.",
+    "Students will demonstrate the three components of wildland fire prevention, including education, engineering, and enforcement.",
+    "Students will make an operation shift plan that includes the following information: people in charge, operational objectives, resources, supplies necessary to meet the objectives, area map, weather forecasting, and safety briefing using standardized ICS forms."
+   ],
    "careers": [
     "entry-level wildland firefighter",
     "municipal firefighters"
@@ -248,5 +254,63 @@
    "'municipal firefighters' comes from the description saying the degree aids currently employed municipal firefighters; reviewer may judge whether it counts as a career for this program."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "WILDLAND FIRE TECHNOLOGY",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "WILDLAND FIRE TECHNOLOGY – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will assess impacts of fuel, weather, and topography on wildland fire behavior.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will recognize and avoid the four common denominators of wildland fire fatalities.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Given a wildland fire scenario, students will prepare an incident briefing based on factors of fuel, weather, topography, and artificial hazards.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will demonstrate the three components of wildland fire prevention, including education, engineering, and enforcement.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will make an operation shift plan that includes the following information: people in charge, operational objectives, resources, supplies necessary to meet the objectives, area map, weather forecasting, and safety briefing using standardized ICS forms.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

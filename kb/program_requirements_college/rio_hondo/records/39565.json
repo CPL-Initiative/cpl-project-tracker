@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to communicate in French with French speakers outside the classroom.",
+    "Students will be able to interact in a culturally appropriate manner with French language speakers.",
+    "Students will have an in-depth knowledge of the French culture and community, and will be able to apply this knowledge in social, professional, and academic settings."
+   ],
    "careers": []
   },
   "blocks": [
@@ -173,5 +177,49 @@
    "The description names no specific career. It says only 'careers not necessarily related to the French language', and it mentions 'interpreter' only to say students will not be able to act as one, so careers is empty."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "FRENCH",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "FRENCH – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to communicate in French with French speakers outside the classroom.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to interact in a culturally appropriate manner with French language speakers.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will have an in-depth knowledge of the French culture and community, and will be able to apply this knowledge in social, professional, and academic settings.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

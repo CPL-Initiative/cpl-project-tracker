@@ -102,7 +102,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Begin a career as a journeyworker maintenance mechanic.",
+    "Have a basis for further college education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -205,5 +208,45 @@
   },
   "staged_sha256": "1fc6513b19b1596970b1feb45b35a4c038502c9abf6a00a67dbd4702d991199c",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=89",
+   "heading": "Learning Outcomes",
+   "printed_title": "Maintenance Mechanic, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "16839",
+   "printed_sets": [
+    "Maintenance Mechanic, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "c27949f7-072e-11ea-a8f8-7f5d504836df"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Begin a career as a journeyworker maintenance mechanic.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a basis for further college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
  }
 }

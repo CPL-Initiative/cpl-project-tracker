@@ -104,7 +104,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Begin a career as a journeyworker power lineman.",
+    "Have a basis for further college education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -221,5 +224,45 @@
   },
   "staged_sha256": "c521d29ec95fcc9387d3ba3fda8bdd21b3490e64022f9537d33b17be0963c880",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=91",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Power Lineman, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11981",
+   "printed_sets": [
+    "Apprenticeship Power Lineman, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "8449fbde-07d9-11ea-ab48-e3ab92dc71a7"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Begin a career as a journeyworker power lineman.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a basis for further college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
  }
 }

@@ -139,7 +139,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will evaluate the use of financial budgeting concepts to make sound decisions in managing business finances through the preparation of financial statements, recording and posting journal entries, and transforming data into information.",
+    "Students will demonstrate an understanding of economic principles by differentiating between micro and macro economics, explaining supply and demand, and applying economic principles to make business decisions.",
+    "Students will use statistical and mathematical expressions to make general statements about populations of customers and make numeric business decisions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -267,5 +271,49 @@
    "ECON C2002H course description lists its credit limit as 'ECON C2002 or ECON C1002H', likely a typo for ECON C2002H."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "BUSINESS ADMINISTRATION",
+   "printed_award": "AA DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "BUSINESS ADMINISTRATION – AA DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will evaluate the use of financial budgeting concepts to make sound decisions in managing business finances through the preparation of financial statements, recording and posting journal entries, and transforming data into information.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate an understanding of economic principles by differentiating between micro and macro economics, explaining supply and demand, and applying economic principles to make business decisions.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will use statistical and mathematical expressions to make general statements about populations of customers and make numeric business decisions.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

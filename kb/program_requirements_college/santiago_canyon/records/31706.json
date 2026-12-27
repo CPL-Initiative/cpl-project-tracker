@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Safely operate tools and equipment used by plasterers in the construction industry.",
+    "Interpret prints to determine the appropriate use of construction methods and materials consistent with plastering industry standards."
+   ],
    "careers": [
     "Plasterers"
    ]
@@ -318,5 +321,45 @@
   "ACPL34",
   "AMF30"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=86",
+   "heading": "Learning Outcomes",
+   "printed_title": "Apprenticeship Carpentry, Plastering, CA",
+   "printed_award": "Certificate requiring 18 to fewer than 30 semester units (valid only through 2018-2019)",
+   "printed_control_number": "31706",
+   "printed_sets": [
+    "Apprenticeship Carpentry, Plastering, COA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "4fb8855d-261a-11eb-9dba-031dcf273c36"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Safely operate tools and equipment used by plasterers in the construction industry.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Interpret prints to determine the appropriate use of construction methods and materials consistent with plastering industry standards.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

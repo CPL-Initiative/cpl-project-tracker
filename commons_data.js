@@ -1441,6 +1441,7 @@
       out.push(el("p", { cls: "cdd-of", "data-plo-gap": "true", text: fmt(lr.active_with_plos) + " programs active in COCI carry PLOs in the live table; the committed records hold the words for " + fmt(pl.length) + " programs. The rest were loaded from reads whose records are not committed here, or are not Active." }));
     out.push(el("div", { cls: "cdd-plos" }, pl.map(function (r) {
       return el("details", { cls: "cdd-plo", "data-cn": r.cn }, [el("summary", { text: (r.title || "Program " + r.cn) + (r.award ? ", " + r.award : "") + " (" + plural(r.outcomes.length, "PLO", "PLOs") + ")" }),
+        r.set_by === "department" ? el("p", { cls: "cdd-of", text: "Set by the department for all its programs." }) : null,
         el("ol", null, r.outcomes.map(function (o) { return el("li", { text: o }); }))]);
     })));
     return out;

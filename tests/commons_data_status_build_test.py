@@ -590,13 +590,17 @@ with tempfile.TemporaryDirectory() as tmp:
     os.makedirs(rd)
     json.dump({"control_number": "00001", "title": "Welding", "award": "A.S.", "record": {"program": {"outcomes": ["Weld.", " "]}}}, open(os.path.join(rd, "00001.json"), "w"))
     json.dump({"control_number": "00002", "title": "Art", "record": {"program": {"outcomes": []}}}, open(os.path.join(rd, "00002.json"), "w"))
+    json.dump({"control_number": "00003", "title": "Baking", "record": {"program": {"outcomes": ["Bake."]}},
+               "plo_handover": {"flag": "outcomes_set_by_the_department"}}, open(os.path.join(rd, "00003.json"), "w"))
     oo = B.college_outcomes(tmp, {"ridge": {"name": "Ridge College"}})["ridge"]
     check("(15) the fixture: one course per normalized key, a groups row counts, a trial folder and another college's rows are left out",
           oo["courses"]["slo_courses"] == 2 and oo["courses"]["objective_courses"] == 1
           and oo["courses"]["by_subject"] == [{"subject": "ANTHC", "slo_courses": 1, "objective_courses": 1}, {"subject": "BIO", "slo_courses": 1, "objective_courses": 0}]
           and oo["courses"]["objectives_printed"] is None, oo["courses"])
     check("(15) the fixture: a program's PLOs in the record's words, blank lines dropped, a program with none left out",
-          oo["programs"] == [{"cn": "00001", "title": "Welding", "award": "A.S.", "outcomes": ["Weld."]}], oo["programs"])
+          oo["programs"][1:] == [{"cn": "00001", "title": "Welding", "award": "A.S.", "outcomes": ["Weld."]}], oo["programs"])
+    check("(15) the fixture: a list the college sets for a department says so on the program, and no other program does",
+          oo["programs"][0] == {"cn": "00003", "title": "Baking", "award": None, "outcomes": ["Bake."], "set_by": "department"}, oo["programs"])
     check("(15) objectives_printed is false only when every read is on a system that prints none and none was found",
           B.objectives_printed({"obj": set(), "systems": {"elumen"}}) is False and B.objectives_printed({"obj": {"X1"}, "systems": {"elumen"}}) is None
           and B.objectives_printed({"obj": set(), "systems": {"elumen", "curriqunet"}}) is None and B.objectives_printed(None) is None)

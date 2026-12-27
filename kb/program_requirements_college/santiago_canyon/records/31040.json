@@ -128,7 +128,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create mathematical models of real world phenomena, apply those models to make predictions about the behavior of the phenomena, apply appropriate problem solving techniques and critically evaluate the veracity of the obtained results.",
+    "Clearly communicate mathematical reasoning and problem solving skills using a variety of formats, diverse technologies, and appropriate mathematical vocabulary and notation.",
+    "Integrate into educational and professional conduct a calm, confident, and ethical approach to mathematical reasoning and problem solving while taking personal responsibility for mathematical success."
+   ],
    "careers": [
     "mathematicians"
    ]
@@ -293,5 +297,52 @@
   "STATC1000",
   "STATC1000H"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=170",
+   "heading": "Learning Outcomes",
+   "printed_title": "Mathematics, AS-T",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "31040",
+   "printed_sets": [
+    "Mathematics, AS-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "c176d486-1e03-11ef-8aa8-a1fb3dc21fb6"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create mathematical models of real world phenomena, apply those models to make predictions about the behavior of the phenomena, apply appropriate problem solving techniques and critically evaluate the veracity of the obtained results.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Clearly communicate mathematical reasoning and problem solving skills using a variety of formats, diverse technologies, and appropriate mathematical vocabulary and notation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate into educational and professional conduct a calm, confident, and ethical approach to mathematical reasoning and problem solving while taking personal responsibility for mathematical success.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

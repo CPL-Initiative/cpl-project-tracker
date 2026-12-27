@@ -125,7 +125,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Examine the foundation, requirements, characteristics and elements of effective functioning nonprofit organizations",
+    "Distinguish the roles, interdependence and impact of a nonprofit governing board as distinct from staff and volunteers",
+    "Examine how nonprofits prepare for and implement the fundraising process successfully",
+    "Design an effective fundraising plan for a nonprofit that targets promising donors and/or funding sources, considers organizational capabilities and strategic goals and includes relevant tracking and performance measures"
+   ],
    "careers": [
     "professional staff",
     "managerial role in a nonprofit organization"
@@ -170,5 +175,56 @@
    "Careers were taken from the program description phrase 'a professional staff or managerial role in a nonprofit organization'; reviewer may prefer it recorded as one entry."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/nonprofit-management-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Nonprofit Management",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": "45940",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "nonprofit-management-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Examine the foundation, requirements, characteristics and elements of effective functioning nonprofit organizations",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Distinguish the roles, interdependence and impact of a nonprofit governing board as distinct from staff and volunteers",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Examine how nonprofits prepare for and implement the fundraising process successfully",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Design an effective fundraising plan for a nonprofit that targets promising donors and/or funding sources, considers organizational capabilities and strategic goals and includes relevant tracking and performance measures",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

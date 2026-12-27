@@ -152,7 +152,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the required skills for effective entry-level management in the automotive repair industry",
+    "Demonstrate knowledge of leadership, ethics, critical thinking, and all forms of communication in business and life",
+    "Recognize and value the intricacies of working and living in a multicultural world by demonstrating gratefulness of diversity"
+   ],
    "careers": []
   },
   "blocks": [
@@ -278,5 +282,49 @@
    "The award type is printed as 'Bachelor of Science (B.S.) Degree'; source URL references fall 2025 though catalog year is 2026-2027."
   ]
  },
- "extracted_run": "43056325121"
+ "extracted_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-technology-management-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Automotive Technology Management",
+   "printed_award": "Bachelor of Science (B.S.) Degree",
+   "printed_control_number": "45499",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "automotive-technology-management-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the required skills for effective entry-level management in the automotive repair industry",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge of leadership, ethics, critical thinking, and all forms of communication in business and life",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize and value the intricacies of working and living in a multicultural world by demonstrating gratefulness of diversity",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

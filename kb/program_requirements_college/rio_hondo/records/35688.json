@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will gain practical skills in computerized accounting systems, including using QuickBooks software for tasks like accounts receivable, payroll, and financial reporting.",
+    "Students will prepare for entry-level accounting roles to improve job-ready skills and highlight career advancement opportunities.",
+    "Students will learn to complete the full accounting cycle, generate financial statements in accordance with GAAP, and perform financial analysis using accounting software."
+   ],
    "careers": [
     "accounting support positions"
    ]
@@ -205,5 +209,49 @@
    "Career entry taken from the description: 'entry-level accounting and other accounting support positions in small and medium-sized businesses'; reviewer may check whether 'entry-level accounting' should be a separate entry. Career mentions in course descriptions were not used."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ACCOUNTING/COMPUTERIZED ACCOUNTING SYSTEMS",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ACCOUNTING/COMPUTERIZED ACCOUNTING SYSTEMS – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will gain practical skills in computerized accounting systems, including using QuickBooks software for tasks like accounts receivable, payroll, and financial reporting.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will prepare for entry-level accounting roles to improve job-ready skills and highlight career advancement opportunities.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will learn to complete the full accounting cycle, generate financial statements in accordance with GAAP, and perform financial analysis using accounting software.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

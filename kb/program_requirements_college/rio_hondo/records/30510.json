@@ -142,7 +142,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate technical information effectively, both orally and in writing, to stakeholders and community partners regarding alternative energy initiatives.",
+    "Demonstrate proficiency in using specialized tools and technologies required for the installation and maintenance of renewable energy equipment.",
+    "Design and implement sustainable energy solutions that meet industry standards and regulatory requirements for green energy projects.",
+    "Evaluate and troubleshoot various alternative energy systems, such as solar, wind, and biofuels, to ensure optimal performance and efficiency.",
+    "Analyze and apply the principles of energy and the laws of thermodynamics to solve technical problems in the alternative energy field."
+   ],
    "careers": [
     "integrator",
     "designer",
@@ -303,5 +309,63 @@
    "The text is cut off at the end (within the ET 280 course description); no program learning outcomes appear in the captured text."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "ALTERNATIVE ENERGY TECHNOLOGY",
+   "printed_award": "AS DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "ALTERNATIVE ENERGY TECHNOLOGY – AS DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate technical information effectively, both orally and in writing, to stakeholders and community partners regarding alternative energy initiatives.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in using specialized tools and technologies required for the installation and maintenance of renewable energy equipment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Design and implement sustainable energy solutions that meet industry standards and regulatory requirements for green energy projects.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate and troubleshoot various alternative energy systems, such as solar, wind, and biofuels, to ensure optimal performance and efficiency.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze and apply the principles of energy and the laws of thermodynamics to solve technical problems in the alternative energy field.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

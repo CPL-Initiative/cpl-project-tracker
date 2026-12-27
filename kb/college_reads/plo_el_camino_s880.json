@@ -1,0 +1,32 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md). 162 of 162 hold none (Respiratory Care A.S. 02519, ESL for Childhood Educators noncredit 37186). Question: does the page the program record was read from print the program's learning outcomes, and under what heading? A read of a few named pages, once each; no model call and no table write. The answer for each college is filed in kb/program_outcomes_leads.json.",
+ "college": "El Camino College",
+ "questions": {
+  "outcomes": "Whether this page prints the program's learning outcomes, the exact heading, and the lines under it."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?",
+  "\\bPS?LOs?\\b",
+  "[Uu]pon (?:successful )?completion"
+ ],
+ "http_hosts": {
+  "catalog.elcamino.edu": "the registry's catalog address is http://catalog.elcamino.edu/, and the harvest's capture reads every program page at that address, so each filed source and record carries it; this read asks for the same pages as filed"
+ },
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3657&print",
+   "links": "outcome|SLO"
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3688&print",
+   "links": "outcome|SLO"
+  }
+ ]
+}

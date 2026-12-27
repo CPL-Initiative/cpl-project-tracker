@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Engage in communicative tasks that require describing personal experiences in the present with some references to the past; expressing basic opinions about abstract topics; understanding main ideas and supporting textual details; producing discourse level writing related to personal experiences",
+    "Demonstrate an understanding of the diversity of cultural, historical, and regional contexts of German-speaking peoples and cultures",
+    "Engage critically with constructions of cultural and social differences (as expressed through language) while examining one’s own cultural positioning and assumptions"
+   ],
    "careers": []
   },
   "blocks": [
@@ -256,5 +260,49 @@
   ]
  },
  "extracted_run": 43072075772,
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/german-language-and-culture-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "German Language and Culture",
+   "printed_award": "Certificate of Achievement (COA)",
+   "printed_control_number": "41859",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "german-language-and-culture-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Engage in communicative tasks that require describing personal experiences in the present with some references to the past; expressing basic opinions about abstract topics; understanding main ideas and supporting textual details; producing discourse level writing related to personal experiences",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of the diversity of cultural, historical, and regional contexts of German-speaking peoples and cultures",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Engage critically with constructions of cultural and social differences (as expressed through language) while examining one’s own cultural positioning and assumptions",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

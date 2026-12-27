@@ -124,7 +124,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Solve problems that embody the intellectual principles of Chemistry.",
+    "Critically analyze, and interpret data to draw valid scientific conclusions and communicate those conclusions in a clear and articulate manner."
+   ],
    "careers": [
     "industry",
     "research",
@@ -237,5 +240,45 @@
   "MATH180",
   "MATH180H"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=175",
+   "heading": "Learning Outcomes",
+   "printed_title": "Chemistry, AS",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "11933",
+   "printed_sets": [
+    "Chemistry, AS"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "f50d1cf5-6544-11ea-be13-f18805939548"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Solve problems that embody the intellectual principles of Chemistry.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Critically analyze, and interpret data to draw valid scientific conclusions and communicate those conclusions in a clear and articulate manner.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

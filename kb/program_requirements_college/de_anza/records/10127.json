@@ -152,7 +152,12 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Explore and develop individual ideas by drawing and creating original works of art while incorporating advanced sculpture techniques",
+    "Create a body of work or develop a portfolio which is reflective of their coursework in preparation for further studies",
+    "Demonstrate advanced critical thinking and problem solving skills during each phase of the sculpture making process",
+    "Use specific tools expertly in working with a variety of sculpture materials and techniques"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -307,5 +312,56 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/sculpture-fall-2025",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Sculpture",
+   "printed_award": "Associate in Arts (A.A.) Degree",
+   "printed_control_number": "10127",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "sculpture-fall-2025"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explore and develop individual ideas by drawing and creating original works of art while incorporating advanced sculpture techniques",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Create a body of work or develop a portfolio which is reflective of their coursework in preparation for further studies",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate advanced critical thinking and problem solving skills during each phase of the sculpture making process",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use specific tools expertly in working with a variety of sculpture materials and techniques",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

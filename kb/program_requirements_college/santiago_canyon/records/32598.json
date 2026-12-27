@@ -97,7 +97,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of and follow workplace safety guidelines.",
+    "Demonstrate proficiency in following standard operating procedures (SOPs).",
+    "Properly maintain a laboratory notebook.",
+    "Understand and correctly operate laboratory equipment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -207,5 +212,59 @@
   "staged_sha256": "ab3bdbc9b96f8f9ff0ae86ee5cfc2f69360dbbf72e6fa60a45c700995efaa248",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "units check is incomplete"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=174",
+   "heading": "Learning Outcomes",
+   "printed_title": "Biotechnology Biomanufacturing Technician, CA",
+   "printed_award": "Certificate requiring 18 to fewer than 30 semester units (valid only through 2018-2019)",
+   "printed_control_number": "32598",
+   "printed_sets": [
+    "Biotechnology Biomanufacturing Technician, COA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "1de31613-46e4-11e9-82d5-addaab572741"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of and follow workplace safety guidelines.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in following standard operating procedures (SOPs).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Properly maintain a laboratory notebook.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Understand and correctly operate laboratory equipment.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

@@ -508,6 +508,10 @@ CAPTURE_LINES = 1400     # lines of one page's capture view printed
 # would otherwise cut.
 CAPTURE_LINES_MAX = 20000
 PDF_PAGE_CAP_MAX = 1000
+# The runner's log drops a line past its own limit, and all the step prints after it, and says nothing: Rio Hondo's
+# outcomes section is one line of 365,304 characters of JSON, and run 52158277791's log ends there, without the plan
+# read after it (S880). A line past LINE_CHARS prints in numbered parts.
+LINE_CHARS = 40000
 
 
 LINKS_SHOWN = 40               # matching links printed from one page
@@ -608,7 +612,8 @@ def dropped_panels(got: dict) -> list[list]:
 
 
 def unfolded(text: str, cap: int = CAPTURE_LINES) -> str:
-    """Every line as the capture splits it; a run of blank lines prints once as (blank)."""
+    """Every line as the capture splits it; a run of blank lines prints once as (blank), a line past LINE_CHARS in
+    parts that join back into it."""
     out: list[str] = []
     for line in (text or "").split("\n"):
         t = line.strip()
@@ -616,7 +621,11 @@ def unfolded(text: str, cap: int = CAPTURE_LINES) -> str:
             if out and out[-1] != "(blank)":
                 out.append("(blank)")
             continue
-        out.append(t)
+        if len(t) <= LINE_CHARS:
+            out.append(t)
+            continue
+        parts = range(0, len(t), LINE_CHARS)
+        out.extend("(part %d of %d) %s" % (n + 1, len(parts), t[i:i + LINE_CHARS]) for n, i in enumerate(parts))
     if len(out) > cap:
         out = out[:cap] + ["(%d more lines)" % (len(out) - cap)]
     return "\n".join(out)

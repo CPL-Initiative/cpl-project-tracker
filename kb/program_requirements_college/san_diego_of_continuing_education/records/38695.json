@@ -117,7 +117,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "A program graduate will be able to apply the knowledge gained from the CNA course to pass the California state written and practical certification examination.",
+    "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+    "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal."
+   ],
    "careers": [
     "Certified Nurse Assistant (CNA)",
     "Acute Care Nurse Assistant"
@@ -159,5 +163,50 @@
    "Careers taken from the program description ('seek employment as a Certified Nurse Assistant (CNA) or an Acute Care Nurse Assistant in a hospital')."
   ]
  },
- "extracted_run": "39035224783"
+ "extracted_run": "39035224783",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_san_diego_of_continuing_education_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog lists it under Healthcare Careers, in the department Healthcare Careers (HCC)",
+  "source": {
+   "address": "https://slo.sdcce.edu/",
+   "heading": "Healthcare Careers (HCC) Department SLOs",
+   "printed_title": "Healthcare Careers (HCC)",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/san_diego_of_continuing_education.json",
+   "key": "Healthcare Careers (HCC)"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "A program graduate will be able to apply the knowledge gained from the CNA course to pass the California state written and practical certification examination.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "A program graduate will be able to efficiently identify a patient change of condition and effectively communicate such changes to the nurse.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "A program graduate will have the skills to assess patient vital signs and know the difference between normal and abnormal.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

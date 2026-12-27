@@ -146,7 +146,13 @@
     "max": 41
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the use of effective language and speech communication skills",
+    "Analyze and solve problems by using thoughtful and logical reasoning skills",
+    "Recognize and value the complexities of living in a multicultural world by demonstrating an appreciation of diversity in its many forms",
+    "Display behaviors that promote the mental and physical well-being of self and others",
+    "Identify basic and foundational theories, concepts and practices in the comprehensive area of emphasis"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -1393,5 +1399,63 @@
    "words": "electives as needed to reach at least 90 units"
   }
  ],
- "read_run": "43056325121"
+ "read_run": "43056325121",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_de_anza_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://deanza.elumenapp.com/catalog/2026-2027/program/liberal-arts-science-math-and-engineering-emphasis-fall-2026",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Liberal Arts (Science, Math and Engineering Emphasis)",
+   "printed_award": "Associate in Arts (A.A.) Degree",
+   "printed_control_number": "15516",
+   "filed_in": "kb/program_outcomes_printed/de_anza.json",
+   "key": "liberal-arts-science-math-and-engineering-emphasis-fall-2026"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the use of effective language and speech communication skills",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze and solve problems by using thoughtful and logical reasoning skills",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize and value the complexities of living in a multicultural world by demonstrating an appreciation of diversity in its many forms",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Display behaviors that promote the mental and physical well-being of self and others",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify basic and foundational theories, concepts and practices in the comprehensive area of emphasis",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

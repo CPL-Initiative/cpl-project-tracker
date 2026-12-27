@@ -99,7 +99,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Begin a career as a journeyworker maintenance electrician.",
+    "Have a basis for further college education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -202,5 +205,45 @@
   },
   "staged_sha256": "f21c4bb89e69fe85ccaf97fe63acaf39cceed50500a7f239b6f2c4a299f8c606",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santiago_canyon_20261227",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://sccollege.elumenapp.com/public/?orgEntityId=89",
+   "heading": "Learning Outcomes",
+   "printed_title": "Maintenance Electrician, CA",
+   "printed_award": "Certificate requiring 30 to fewer than 60 semester units",
+   "printed_control_number": "21653",
+   "printed_sets": [
+    "Maintenance Electrician, CA"
+   ],
+   "filed_in": "kb/program_outcomes_printed/santiago_canyon_public_view.json",
+   "key": "b36d0df3-072e-11ea-a8f8-579dc5878f5f"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Begin a career as a journeyworker maintenance electrician.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Have a basis for further college education.",
+    "lines": [
+     3
+    ]
+   }
+  ]
  }
 }

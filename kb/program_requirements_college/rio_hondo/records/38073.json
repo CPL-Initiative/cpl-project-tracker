@@ -134,7 +134,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will possess a strong foundation in the skills needed to provide ASL/English interpreting.",
+    "Students will meet the entrance expectations for a bachelor's degree in ASL/English interpreting at a 4-year university.",
+    "Students will possess the necessary, industry-specific business skills to work as a professional interpreter after mastering the interpreting skill set."
+   ],
    "careers": []
   },
   "blocks": [
@@ -229,5 +233,49 @@
    "The description says graduates will be 'prepared for employment anywhere Deaf people are present' but names no specific career titles. 'ASL interpreters' appears only in the ASL 220 course description, so it was not recorded as a career."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "AMERICAN SIGN LANGUAGE: FOUNDATIONS OF INTERPRETING",
+   "printed_award": "AA DEGREE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "AMERICAN SIGN LANGUAGE: FOUNDATIONS OF INTERPRETING – AA DEGREE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will possess a strong foundation in the skills needed to provide ASL/English interpreting.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will meet the entrance expectations for a bachelor's degree in ASL/English interpreting at a 4-year university.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will possess the necessary, industry-specific business skills to work as a professional interpreter after mastering the interpreting skill set.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

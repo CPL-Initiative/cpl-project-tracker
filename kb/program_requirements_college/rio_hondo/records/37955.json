@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a comprehensive understanding of human structure, function, and homeostasis by integrating knowledge of anatomical terminology, tissue and organ systems, cellular components, physiological mechanisms, and the interrelationships between body systems.",
+    "Apply principles of microbiology and immunology to explain the structure, function, and interactions of microorganisms with humans, including aseptic technique, microbial control, disease processes, and the role of the immune system in maintaining health.",
+    "Utilize chemical and biochemical principles to analyze and explain the composition, properties, and reactions of biological molecules, solutions, acids/bases, gases, and organic compounds relevant to human health and physiological processes.",
+    "Perform laboratory procedures safely and accurately across multiple disciplines, including anatomical identification, physiological experimentation, microbiological techniques, chemical analysis, and instrumental measurements, while working effectively in a team environment and maintaining proper safety protocols.",
+    "Communicate scientific information clearly and professionally by constructing well-organized written arguments with a clear thesis, effectively integrating and documenting reliable sources in MLA format, and demonstrating control of academic voice, grammar, and technical terminology appropriate for the health sciences."
+   ],
    "careers": [
     "nursing",
     "dental hygiene",
@@ -196,5 +202,63 @@
    "Block total 21.5 matches the printed 'Total : 21.5'."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "HEALTH SCIENCE PREPARATION",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "HEALTH SCIENCE PREPARATION – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a comprehensive understanding of human structure, function, and homeostasis by integrating knowledge of anatomical terminology, tissue and organ systems, cellular components, physiological mechanisms, and the interrelationships between body systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply principles of microbiology and immunology to explain the structure, function, and interactions of microorganisms with humans, including aseptic technique, microbial control, disease processes, and the role of the immune system in maintaining health.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize chemical and biochemical principles to analyze and explain the composition, properties, and reactions of biological molecules, solutions, acids/bases, gases, and organic compounds relevant to human health and physiological processes.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Perform laboratory procedures safely and accurately across multiple disciplines, including anatomical identification, physiological experimentation, microbiological techniques, chemical analysis, and instrumental measurements, while working effectively in a team environment and maintaining proper safety protocols.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Communicate scientific information clearly and professionally by constructing well-organized written arguments with a clear thesis, effectively integrating and documenting reliable sources in MLA format, and demonstrating control of academic voice, grammar, and technical terminology appropriate for the health sciences.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

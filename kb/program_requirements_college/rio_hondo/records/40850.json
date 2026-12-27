@@ -127,7 +127,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate understanding of basic anatomical principles used to maximize performance, biomechanics, training techniques and the role of nutrition to enhance performance.",
+    "Students will study physiological, psychological and sociological principles to evaluate human performance.",
+    "Students will gain an understanding of the connection between cognitive strategies and performance in fitness and sport."
+   ],
    "careers": [
     "sport",
     "athletic",
@@ -266,5 +270,49 @@
    "Certificate total printed as 'Total : 13.0'."
   ]
  },
- "extracted_run": "38843465712"
+ "extracted_run": "38843465712",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_rio_hondo_20261227",
+  "flag": "outcomes_from_the_catalog_section",
+  "confidence": 90,
+  "application": "catalog_section",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "section_title_and_award",
+  "source": {
+   "address": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171",
+   "heading": "Program Level Outcomes (PLOs) – Degrees & Certificates",
+   "printed_title": "KINESIOLOGY/PEAK PERFORMANCE FOR SPORT",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/rio_hondo.json",
+   "key": "KINESIOLOGY/PEAK PERFORMANCE FOR SPORT – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate understanding of basic anatomical principles used to maximize performance, biomechanics, training techniques and the role of nutrition to enhance performance.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will study physiological, psychological and sociological principles to evaluate human performance.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will gain an understanding of the connection between cognitive strategies and performance in fitness and sport.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }
