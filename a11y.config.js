@@ -4439,6 +4439,14 @@ module.exports = {
     seed: (page) => seedCommonsSlides(page, "light", "bridge", "Courses connected to credentials for equal access"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  "commons-slides-lifecycle": {
+    file: "index.html",
+    title: "College Collections: the slide on the life of an M-ID",
+    routes: [{ hash: "commons/lists/slides/lifecycle", name: "commons-slides-lifecycle" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsSlides(page, "light", "lifecycle", "The life of an M-ID"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "commons-slides-review": {
     file: "index.html",
     title: "College Collections: the slide of a credit review, for credit from another college",
