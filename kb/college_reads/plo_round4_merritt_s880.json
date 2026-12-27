@@ -1,0 +1,574 @@
+{
+ "_readme": "S880, 2026-12-27, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 4. The 70 records that hold no outcomes, each read from its own entry in the catalog's data, which prints them (kb/program_outcomes_leads.json). Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Merritt College",
+ "questions": {
+  "outcomes": "The program's learning outcomes, under their heading, with the program's title and award."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48791",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48772",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48795",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48849",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48847",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48843",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48777",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48797",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48838",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48831",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48800",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48775",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48821",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48837",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48828",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48810",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/49733",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48829",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48832",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48773",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48850",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48848",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48854",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48844",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48801",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48778",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48776",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48830",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48774",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/math2-ast",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48813",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48823",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48783",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48852",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48827",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48781",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48814",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48782",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48853",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48826",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48841",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48822",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48856",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48857",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48784",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48793",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48851",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48803",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48804",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48818",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48817",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48796",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48819",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/conservation-resource-mgmt",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48836",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48858",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48805",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48812",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48798",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48779",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48855",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48788",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48794",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48808",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48807",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48811",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48799",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48792",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/49657",
+   "cq_outcomes": true,
+   "cq_catalog": 10549
+  }
+ ]
+}
