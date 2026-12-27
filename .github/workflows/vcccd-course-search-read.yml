@@ -1,0 +1,69 @@
+name: Ventura district course search read
+# Course outlines of Ventura, Moorpark and Oxnard from the district's public course search (issue #4449, section 6; Sam,
+# 2026-11-30 and 2026-12-26). kb/_vcccd_course_search_read.py asks robots.txt first, sends one request at a time, stops
+# at a refusal or a challenge, and writes no table: it files kb/course_outcomes/vcccd_*, which this job commits back to
+# the branch that ran it. The load is kb/course_outcomes/.load after the pull request merges, as for every read.
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'kb/course_outcomes/vcccd_course_search.run'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vcccd-course-search-read-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    # Runs only when the pushed trigger file differs from main's, never on a merge commit or the bot's own push.
+    if: github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'Merge')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Gate on the trigger file
+        id: gate
+        run: |
+          git fetch -q --depth=1 origin main
+          if git diff --quiet FETCH_HEAD -- kb/course_outcomes/vcccd_course_search.run; then
+            echo "go=0" >> "$GITHUB_OUTPUT"; echo "vcccd_course_search.run matches main's: nothing to run."
+          else
+            echo "go=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Read
+        if: steps.gate.outputs.go == '1'
+        run: |
+          grep -v '^\s*#' kb/course_outcomes/vcccd_course_search.run | grep -v '^\s*$' | while read -r line; do
+            echo "::group::kb/_vcccd_course_search_read.py $line"
+            python3 kb/_vcccd_course_search_read.py $line --run "${{ github.run_id }}"
+            echo "::endgroup::"
+          done
+
+      - name: Commit the result to this branch
+        if: steps.gate.outputs.go == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changed=$( (git ls-files --others --modified --exclude-standard kb/course_outcomes/ | grep vcccd;
+                     git ls-files --others --modified --exclude-standard tests/fixtures/vcccd/) || true)
+          if [ -z "$changed" ]; then echo "Nothing new."; exit 0; fi
+          tar -czf "$RUNNER_TEMP/read.tgz" $changed
+          for i in 1 2 3 4; do
+            git fetch -q --depth=1 origin ${{ github.ref_name }} &&
+            git checkout -q -f -B land FETCH_HEAD &&
+            tar -xzf "$RUNNER_TEMP/read.tgz" &&
+            git add kb/course_outcomes/ tests/fixtures/ &&
+            { git diff --cached --quiet || git commit -q -m "Ventura district course search read (run ${{ github.run_id }})"; } &&
+            git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
