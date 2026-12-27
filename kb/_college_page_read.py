@@ -27,7 +27,11 @@ vendor host its "network_hosts" names (a catalog on the college's domain whose
 scripts call the vendor's: Merced's catalog.mccd.edu calls app.coursedog.com),
 and, for each string its "network_find" names, the stretch of a body around it.
 A page with "cq_view": true and "cq_catalog" reads a curriQunet entry through the
-catalog's own JSON exactly as the harvest's capture reads it (cq_view_read).
+catalog's own JSON exactly as the harvest's capture reads it (cq_view_read), and
+one with "cq_outcomes": true and "cq_catalog" prints that entry's program outcomes
+alone, one JSON line an entry (cq_outcomes_read).
+A plan with "stop_on_refusal": true asks a host nothing more once it has said no
+(refusal): the pages left print as not asked, each with the answer that ended them.
 
 Usage (runner): python3 kb/_college_page_read.py kb/college_reads/cerritos_ironworker_ladder.json
 """
@@ -716,14 +720,99 @@ def cq_row_outline(pages: list[dict]) -> list[str]:
     return lines
 
 
+# "cq_outcomes": true reads a curriQunet entry for its program outcomes alone (S880): its own page, and where that
+# holds none the tabs its page lists, a Summary first, until one prints them (C.cq_outcomes). Reedley prints them on the
+# entry's page, one call; Merritt, Santa Ana, Cuesta, Irvine Valley and Feather River in a Summary tab, three. The entry's
+# address is its view, .../iq/.../<node>; one that ends in a word (Merritt's .../48770/math2-ast) is found in its section's
+# list, read once a section. Every tab read is printed with its size, and a page that names an outcome with no list
+# under the heading prints its text, so nothing is asked twice.
+CQ_SUMMARY_TAB = re.compile(r"\bsummary\b", re.I)
+CQ_STYLE = re.compile(r"<style\b.*?</style>", re.I | re.S)
+CQ_TABS_READ = 4
+CQ_TEXT_SHOWN = 6000     # characters of a page that names an outcome and lists none
+
+
+def cq_outcomes_read(reader, url: str, catalog: int, errors: list, sections: dict) -> dict:
+    """One entry's outcomes: {"node", "title", "aliaspath", "head", "read", "found_on", "heading", "outcomes", "headings",
+    "html", "unlisted"}. `sections` keeps each section's list for the plan's next entry."""
+    import _program_requirements_college as C
+    root = C.cq_base(url)[0]
+    get = lambda u: C.cq_json(reader, u, errors)  # noqa: E731
+    path = urllib.parse.urlparse(url).path
+    steps = [p for p in path[path.lower().find("/iq/") + 4:].split("/") if p] if "/iq/" in path.lower() else []
+    if not steps:
+        return {"error": "cq_outcomes needs an entry's iq address, .../iq/.../<node>"}
+    node = steps[-1]
+    if not node.isdigit():
+        section = steps[-2] if len(steps) > 1 else ""
+        if section not in sections:
+            sections[section] = (get("%s/Catalog/_getNavigation?id=%d&parentId=%s" % (root, catalog, section)) or {}).get("navs") or []
+        entry = next((n for n in sections[section] if (n.get("aliaspath") or "").split("/")[-1] == node), None)
+        if not entry:
+            return {"error": "%s is not among the %d entries its section lists" % (node, len(sections[section]))}
+        node = str(entry.get("id"))
+    page = lambda n: get("%s/Catalog/_getPage?catalogId=%d&id=%s" % (root, catalog, n))  # noqa: E731
+    own = page(node)
+    if own is None:
+        return {"node": node, "error": "the entry's page did not answer"}
+    nav = own.get("page") or {}
+    words = lambda p: C.cq_text(CQ_STYLE.sub(" ", "\n".join(b.get("text") or "" for b in p.get("body") or [])))  # noqa: E731
+    out = {"node": node, "title": nav.get("text"), "aliaspath": nav.get("aliaspath"),
+           "head": C.cq_text("\n".join(b.get("text") or "" for b in own.get("header") or [])).split("\n")[:4] + words(own).split("\n")[:4],
+           "read": [], "found_on": None, "heading": None, "outcomes": [], "headings": 0, "unlisted": []}
+    tabs = [own]
+    while tabs:
+        p = tabs.pop(0)
+        n, html_text = p.get("page") or {}, "\n".join(b.get("text") or "" for b in p.get("body") or [])
+        got = C.cq_outcomes(p)
+        out["read"].append([n.get("id"), n.get("text"), len(html_text)])
+        if got:
+            at = C.CQ_OUT_HEAD.search(html_text)
+            out.update(found_on=n.get("id"), heading=got["heading"], outcomes=got["outcomes"],
+                       headings=len(C.CQ_OUT_HEAD.findall(html_text)), html=html_text[at.start() + 1:][:20000])
+            return out
+        text = words(p)
+        if re.search(r"outcome", text, re.I):
+            out["unlisted"].append(text[:CQ_TEXT_SHOWN])
+        if p is own:
+            for nl in C.cq_lists(own):
+                kids = (get("%s/Catalog/_getNavigation?id=%d&parentId=%s" % (root, catalog, nl.get("id"))) or {}).get("navs") or []
+                kids = [k for k in kids if not C.cq_hidden(k) and not C.cq_is_program(k)]
+                tabs += sorted(kids, key=lambda k: not CQ_SUMMARY_TAB.search(k.get("text") or ""))
+            tabs = tabs[:CQ_TABS_READ]
+        while tabs and "page" not in tabs[0]:
+            child = page(tabs.pop(0).get("id"))
+            if child:
+                tabs.insert(0, child)
+    return out
+
+
+def cq_access(errors: list, answered: bool) -> str:
+    """The Reader's word for a JSON call that failed: a robots.txt rule, a refusal by its status, or nothing reached."""
+    text = "; ".join(errors)
+    if "robots disallows" in text:
+        return "robots_disallow"
+    if re.search(r"HTTP (?:401|403|406|429|503)\b", text):
+        return "blocked"
+    return "ok" if answered else "unreachable"
+
+
 def read_one(reader, url: str, pattern: re.Pattern, cache: dict, expand: bool = False,
              rows: str | None = None, network: bool = False, network_hosts: tuple = (),
              network_find: tuple = (), capture_view: bool = False, cq_catalog: int = 0,
-             selects: bool = False) -> dict:
+             selects: bool = False, cq_outcomes: bool = False) -> dict:
     """One page through the census's Reader (or the pilot's PDF reader), with
     its text, its links and the excerpts around the plan's keywords."""
     from _program_requirements_pilot import read_pdf, pdfminer_pages
     out = {"url": url}
+    if cq_catalog and cq_outcomes:
+        errors: list = []
+        got = cq_outcomes_read(reader, url, cq_catalog, errors, cache.setdefault("cq_sections", {}))
+        answered = "read" in got
+        out.update(kind="html", status=200 if answered else None, access=cq_access(errors, answered),
+                   error=got.get("error") or ("; ".join(errors[:6]) or None),
+                   text="\n".join(got.get("outcomes") or got.get("unlisted") or []), cq_outcomes=got, links=[])
+        return finish(out, pattern)
     if cq_catalog:
         errors: list = []
         view = cq_view_read(reader, url, cq_catalog, errors)
@@ -902,6 +991,10 @@ def print_page(n: int, rec: dict, pattern: re.Pattern, plan: dict | None = None)
             # shorter than FOLD_UNDER is not joined to the lines around it (S690).
             print(unfolded(rec["pages"][i], cap=CAPTURE_LINES_MAX) if plan.get("pdf_unfolded") else fold(rec["pages"][i]))
         return
+    if rec.get("cq_outcomes"):
+        print("--- the entry's program outcomes, one JSON line ---")
+        print(json.dumps(rec["cq_outcomes"], ensure_ascii=False))
+        return
     if not text:
         return
     if rec.get("cq_view"):
@@ -965,6 +1058,24 @@ def plan_delay(plan: dict, env: str | None) -> int:
     return max(base, own)
 
 
+# What ends a plan's reading of a host (S880, "stop_on_refusal"): a long list of one college's pages stops at the first no.
+REFUSALS = {"blocked": "it refused the page", "challenge": "it answered with a bot check",
+            "robots_disallow": "its robots.txt has a rule against the page", "skipped_listed": "it is on the blocked list",
+            "skipped_by_procedure": "its procedure record marks it"}
+SIGN_IN = re.compile(r"(?:^|[/._-])(?:log-?in|log-?on|sign-?in|sso|saml2?|cas|adfs|oauth2?)(?:[/._-]|$)", re.I)
+UNREACHED_CAP = 2        # loads running that reach nothing
+
+
+def refusal(rec: dict) -> str | None:
+    """Why this answer is a no, in words, or None: a refusal by name, or a sign-in page in place of the page asked for."""
+    if rec.get("access") in REFUSALS:
+        return REFUSALS[rec["access"]]
+    asked, got = (urllib.parse.urlparse(rec.get(k) or "") for k in ("url", "final_url"))
+    if got.netloc and SIGN_IN.search(got.netloc + got.path) and not SIGN_IN.search(asked.netloc + asked.path):
+        return "it asks for a sign-in"
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
@@ -980,6 +1091,8 @@ def main(argv: list[str] | None = None) -> int:
     cache: dict = {}
     seen: set = set()
     records: list[dict] = []
+    ended: dict[str, str] = {}       # host -> why this plan asks it nothing more
+    unreached: dict[str, int] = {}   # host -> loads running that reached nothing
     print("college page read: %s, %d pages, %.1f s between loads" % (
         plan.get("college"), len(plan["pages"]), delay / 1000.0))
     try:
@@ -998,6 +1111,8 @@ def main(argv: list[str] | None = None) -> int:
                 elif host in skip and not target.get("retry"):
                     rec = {"url": url, "access": "skipped_by_procedure",
                            "error": "the procedure record marks %s: %s" % (host, skip[host])}
+                elif host in ended:
+                    rec = {"url": url, "access": "not_asked", "error": ended[host]}
                 else:
                     rec = read_one(reader, url, pattern, cache,
                                    expand=bool(target.get("expand")) and not parent,
@@ -1006,7 +1121,9 @@ def main(argv: list[str] | None = None) -> int:
                                    network_hosts=tuple(h.lower() for h in target.get("network_hosts") or ()),
                                    network_find=tuple(target.get("network_find") or ()),
                                    capture_view=bool(target.get("capture_view")) and not parent,
-                                   cq_catalog=int(target.get("cq_catalog") or 0) if target.get("cq_view") and not parent else 0,
+                                   cq_catalog=int(target.get("cq_catalog") or 0)
+                                   if (target.get("cq_view") or target.get("cq_outcomes")) and not parent else 0,
+                                   cq_outcomes=bool(target.get("cq_outcomes")) and not parent,
                                    selects=bool(target.get("selects")) and not parent)
                 if target.get("frame_check") and not parent and rec.get("access") == "ok":
                     rec["frame"] = frame_headers(reader, rec.get("final_url") or url)
@@ -1015,6 +1132,11 @@ def main(argv: list[str] | None = None) -> int:
                     rec["from"] = parent
                 records.append(rec)
                 n = len(records)
+                if plan.get("stop_on_refusal") and host not in ended:
+                    unreached[host] = unreached.get(host, 0) + 1 if rec.get("access") == "unreachable" else 0
+                    why = refusal(rec) or ("%d loads running reached nothing" % UNREACHED_CAP if unreached[host] >= UNREACHED_CAP else None)
+                    if why:
+                        ended[host] = "%s is asked nothing more: at page %d %s" % (host, n, why)
                 if not parent:
                     # "links_cap" (S698): a course-descriptions index lists 90 to 130 subjects, each with its own
                     # address, and the first 40 left the rest to be guessed from the code (Cerritos /pols/, a 404).

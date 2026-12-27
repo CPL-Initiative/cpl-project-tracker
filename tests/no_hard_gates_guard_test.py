@@ -172,7 +172,7 @@ images = NG._load_images({"Glendale Community College"})
 seen = set()
 for img in images.values():
     seen |= set((img.get("checks") or {}).keys())
-extra = sorted(seen - set(RF.RECEIPT_CHECK_FIELDS) - set(RF.PENDING_LOAD_FIELDS))
+extra = sorted(seen - set(RF.RECEIPT_CHECK_FIELDS) - set(RF.PENDING_LOAD_FIELDS) - set(RF.HANDOVER_LOAD_FIELDS))
 check(images and not extra,
       "the load writes no unstated check field (%d rows read); new: %r -> regenerate the receipts with it, or state "
       "it in tests/_receipt_fields.py" % (len(images), extra))
