@@ -49,6 +49,8 @@ Started 2026-12-27T12:54Z from [`session_880_handoff`](session_880_handoff.md). 
 
 - **The funding links are live, looked at 23:26Z** (175 clickable words, none underlined at rest, the line returns on hover, six boxes, wide and phone; the memo page too). Thirtieth compact's line posted on #3358. Re-grounded: rules, six memories, the shared memory page, this week's rulings, COBIx's comments.
 
+- **The cheaper way to draft course descriptions is being tested (23:29Z, promised to Sam):** worktree `synth`, branch `claude/lean-descriptions-s880` (not committed yet; `kb/_synth_descriptions.py` gains `shared`, `page`, `judge_lean`). Code counts what the college texts share; the writer gets one page (about 575 tokens a course) and writes only the sentences. 40 courses: the same 20 with official text, and 20 M-IDs without. Two writers at once on less costly models: `$S/lean/written_one.json` (the smallest) and `written_two.json` (the middle one). **Counts:** 48,997 courses have no official text: 15,365 shared (694 with no college text, 4,431 with one, 5,037 with two, 1,741 with three, 948 with four, 2,514 with five or more) and 33,632 taught at one college (3,482 with no text, 30,150 with its own). Next: run `judge_lean` on both, compare with the first 20 drafts, tokens from the logs, then results and cost to Sam. Standing limit for a paid run: $40 (`docs/reference/model_spend.md`).
+
 ## NEWEST STATE, 116 (Dec 27, 22:39Z by the clock)
 
 - **#5627 merged 22:37Z and round 2 is live, read back at 22:40Z:** 100 records, 322 outcomes. Both rounds: 788 records, 2,451 outcomes. **Left:** fill `LIVE_RESULT` in `kb/_program_outcomes_add.py` for rounds 1 and 2 (rides on the next round's branch).
