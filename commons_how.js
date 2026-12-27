@@ -186,9 +186,7 @@
       ".how-db{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;}.how h3:focus{outline:none;}.how-says .how-code{font-size:12.5px;}.how-db h4{margin:0 0 7px;font-size:16px;line-height:22px;font-weight:600;}.how-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}.how-wires path{fill:none;stroke:" + MIX(28) + ";stroke-width:1;}.how-wires path.on{stroke:" + SUN + ";stroke-width:1.6;}",
       ".how-t{position:relative;box-sizing:border-box;margin:0 0 7px;padding:5px 9px 6px;border:1px solid " + MIX(34) + ";border-radius:5px;background:color-mix(in srgb,var(--on-seal-blue) 6%,var(--seal-blue));font-size:11.5px;line-height:16px;overflow-wrap:anywhere;}.how-t[data-on]{border-color:" + SUN + ";box-shadow:0 0 18px color-mix(in srgb," + SUN + " 22%,transparent);}",
       ".how-t h5{margin:0;font:inherit;font-weight:600;color:var(--on-seal-blue);}.how-t p{margin:0;color:" + MIX(80) + ";}.how-t b{font-weight:400;color:" + SUN + ";}.how-home{display:inline-block;margin-right:2px;padding:0 6px;border:1px solid " + MIX(52) + ";border-radius:4px;color:var(--on-seal-blue);font-weight:600;}.how-t .how-acc{font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;font-size:12px;color:" + MIX(80) + ";}",
-".how-six.how-nums .how-step h5{font-size:25px;line-height:30px;font-variant-numeric:tabular-nums;}.how-when{grid-column:1/-1;margin:-6px 0 0;font-size:13px;line-height:18px;color:" + MIX(78) + ";}",
-      ".how-bands{margin-top:6px;padding:9px 0 9px;}.how-six{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 24px;padding:0;border-top:0;}.how-six .how-step h5{font-size:15px;line-height:20px;}.how-six .how-step p{margin-top:3px;font-size:13.5px;line-height:19px;}",
-      "@media (max-width:1000px){.how-top{flex-wrap:wrap;}.how-base{margin-left:-30px;}.how-flow>.how-panel{margin-left:-30px;}.how-db,.how-six{grid-template-columns:minmax(0,1fr);}.how-bands{margin-left:0;}.how-db h4{margin-top:12px;}.how-wires{display:none;}.how-t{font-size:12.5px;line-height:19px;}}",
+      "@media (max-width:1000px){.how-top{flex-wrap:wrap;}.how-base{margin-left:-30px;}.how-flow>.how-panel{margin-left:-30px;}.how-db{grid-template-columns:minmax(0,1fr);}.how-db h4{margin-top:12px;}.how-wires{display:none;}.how-t{font-size:12.5px;line-height:19px;}}",
       "@media (prefers-reduced-motion:reduce){.how-track::after{animation:none;display:none;}}"
     ].join("\n");
     document.head.appendChild(s);
@@ -229,7 +227,7 @@
   }
   /* The second drawing: the tables, the keys that join them, and how the data is governed. A key lights every table it joins. */
   /* The database schema a reader can press, shown on its slide (Sam, 2026-12-27: "can you make the interactive schema a slide rather than a stand alone?"). */
-  function schemaView() {
+  function schemaView(paper) {   /* on paper nothing can be pressed: the tables stand alone */
     css();
     var key = KEYS[0], tables = [].concat.apply([], GROUPS.map(function (g) { return g.tables; })), wires = document.createElementNS("http://www.w3.org/2000/svg", "svg"), v;
     wires.setAttribute("class", "how-wires"); wires.setAttribute("aria-hidden", "true");
@@ -260,24 +258,25 @@
       on.forEach(function (t, i) { says.appendChild(el("span", { class: "how-code", text: t.t })); says.appendChild(document.createTextNode(i === on.length - 1 ? "." : i === on.length - 2 ? " and " : ", ")); });
       draw();
     }
-    v = el("div", { class: "how-schema" }, [
+    v = el("div", { class: "how-schema" }, (paper ? [] : [
       el("div", { class: "how-keys", role: "group", "aria-label": "Keys" }, [el("p", { text: "Keys" })].concat(KEYS.map(function (k) {
         var b = el("button", { type: "button", class: "how-key how-code", "data-k": k.id, "aria-pressed": "false", text: k.name });
         b.addEventListener("click", function () { choose(k); }); return b;
-      }))), el("p", { class: "how-says", role: "status" }),
-      el("div", { class: "how-db" }, [wires].concat(GROUPS.map(function (g) {
+      }))), el("p", { class: "how-says", role: "status" })]).concat([
+      el("div", { class: "how-db" }, (paper ? [] : [wires]).concat(GROUPS.map(function (g) {
         return el("div", {}, [el("h4", { text: g.name })].concat(g.tables.map(function (t) {
           var joins = Object.keys(t.on).map(function (k) { return t.on[k]; }).filter(function (c, i, a) { return t.pk.indexOf(c) < 0 && a.indexOf(c) === i; });
           return el("div", { class: "how-t how-code", "data-t": t.t }, [el("h5", { text: t.t }), el("p", { class: "how-acc" }, [el("span", { class: "how-home", text: home(t) }), document.createTextNode(" " + t.who)]),
             el("p", {}, [el("b", { text: "PK " }), document.createTextNode(t.pk.join(", "))])].concat(joins.length ? [el("p", {}, [el("b", { text: "join " }), document.createTextNode(joins.join(", "))])] : [], [el("p", { text: t.more })]));
         })));
-      })))]);
+      })))]));
+    if (paper) return v;
     choose(key);
     v.redraw = draw;
     return v;
   }
   var STORED = "Postgres on Supabase, with common courses versioned in Git.";
-  var CHATBOX = "Tables named chatbox began with the CPL chatbox on map.rccd.edu, now Sierra. Every COBI view reads them today.";   /* Sam, 2026-12-27: "is chatbox referring to sierra ai?" */
+  var CHATBOX = "Tables named chatbox began with the CPL chatbox on map.rccd.edu, now Sierra. College Collections reads them too.";   /* Sam, 2026-12-27: "is chatbox referring to sierra ai?" */
   var TITLE = "College Collections procedures", SUB = "College records collected, aligned and published as one shared statewide collection. Select a step for its procedures.";
   var live = null;   /* the drawing that is open, if one is */
   function open(opts) {

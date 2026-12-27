@@ -3233,7 +3233,7 @@
     (state.host.closest("#tab-commons") || document.body).appendChild(d);
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
   }
-  /* Procedures, the two linked drawings (Sam, 2026-12-26: "a visual schematic ... showing the tech stack and procedures"; "add a button to it on the CC header").
+  /* Procedures, one drawing; the database schema beside it is a slide since 2026-12-27 (Sam, 2026-12-26: "a visual schematic ... showing the tech stack and procedures"; "add a button to it on the CC header").
      commons_how.js draws it and is read on the press. #commons/lists/procedures is its own address, so the link can be sent to a reader. */
   function onPress(file, name, done) {
     if (window[name]) { done(); return; }

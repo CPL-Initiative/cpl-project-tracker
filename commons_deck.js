@@ -296,7 +296,7 @@
     steps("Data governance", byId(H.BANDS, "governance"), 3);
     steps("Change procedures", byId(H.BANDS, "change"), 3);
     steps("Security and privacy checks", byId(H.BANDS, "checks"), 3);
-    add("schema", "Database schema", [el("p", { class: "deck-more how-lead", text: H.STORED + (o.paper ? "" : " Select a key for the tables it joins.") }), H.schema(), el("p", { class: "how-foot", text: H.CHATBOX })]);
+    add("schema", "Database schema", [el("p", { class: "deck-more how-lead", text: H.STORED + (o.paper ? "" : " Select a key for the tables it joins.") }), H.schema(o.paper), el("p", { class: "how-foot", text: H.CHATBOX })]);
     steps("Supporting services", byId(H.BANDS, "services"), 3);
     steps("Gaps to fill next", byId(H.BANDS, "gaps"), 3);
     var F = o.numbers && o.numbers.counted_at ? (o.numbers.rows || []).filter(function (r) { return typeof r.n === "number" && r.says && ["colleges", "outcomes", "links"].indexOf(r.id) < 0; }) : [];
