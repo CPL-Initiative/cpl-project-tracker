@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-28T01:39:20.768312+00:00",
+  "scraped_at": "2026-12-28T09:14:02.100802+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 35570,
-    "star_colleges": 92
+    "jst": 35649,
+    "star_colleges": 93
   },
-  "computed_star_colleges": 93,
+  "computed_star_colleges": 94,
   "colleges": {
     "Santiago Canyon College": {
       "vets": 232,
@@ -72,7 +72,7 @@
     },
     "West Los Angeles College": {
       "vets": 147,
-      "jst": 160,
+      "jst": 161,
       "star": true
     },
     "Riverside City College": {
@@ -470,11 +470,6 @@
       "jst": 237,
       "star": true
     },
-    "Los Angeles Southwest College": {
-      "vets": 67,
-      "jst": 1,
-      "star": false
-    },
     "Monterey Peninsula College": {
       "vets": 269,
       "jst": 254,
@@ -517,7 +512,7 @@
     },
     "Butte College": {
       "vets": 315,
-      "jst": 162,
+      "jst": 179,
       "star": false
     },
     "Cuyamaca College": {
@@ -538,6 +533,11 @@
     "Santa Barbara City College": {
       "vets": 0,
       "jst": 86,
+      "star": true
+    },
+    "Los Angeles Southwest College": {
+      "vets": 67,
+      "jst": 62,
       "star": true
     },
     "College of the Siskiyous": {

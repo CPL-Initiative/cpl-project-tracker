@@ -8,14 +8,12 @@
       "project_id": "3.1.4",
       "state": "tabled",
       "reason": null,
-      "updated_by": "slee@cccco.edu",
       "updated_at": "2026-10-14T21:54:26.031+00:00"
     },
     {
       "project_id": "4.5.1",
       "state": "archived",
       "reason": "Redundant with 4.5 Law and Regulation Review.",
-      "updated_by": "slee@cccco.edu",
       "updated_at": "2026-10-14T12:47:56.047+00:00"
     }
   ]
