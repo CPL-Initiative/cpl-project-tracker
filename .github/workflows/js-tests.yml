@@ -661,6 +661,11 @@ jobs:
       - name: Daily limit on the public forms against Postgres
         if: matrix.shard == 1
         run: python3 tests/form_day_limits_sql_proof.py
+      # Column grants on eight tables: each listed column answers the page's key, the team phrase still saves, the signed-in
+      # role and the jobs' role read the whole row, and the undo leaves every grant as it was (S880).
+      - name: Column grants match what the pages read, against Postgres
+        if: matrix.shard == 3
+        run: python3 tests/column_grants_sql_proof.py
       # The reader's pickup for hand-overs (kb/_handover_pickup.py): a bot check is filed as one and the reader loads
       # nothing more from that host, and what it found is counts and heading words, never a page's text or a name.
       # pypdf reads the dropped PDFs the test builds.
