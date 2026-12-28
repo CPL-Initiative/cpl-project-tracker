@@ -109,6 +109,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 138 (Dec 28, 09:43Z by the clock)
+
+- **The site build (52263224865) landed at 09:37Z:** 12,111 of 15,996 M-ID courses score 85 or better (76%), from 10,278 (64%). Sam was told. Left: the live page itself.
+- **Round 4 is live** (#5648 merged 09:39Z, run 52268032797, receipt `989a2b8fd`): 585 records, 2,459 outcomes, read back at 09:42Z, every college as planned (Reedley 184 / 906, Hartnell 92 / 378, Merritt 70 / 262, Santa Ana 69 / 205, Cuesta 54 / 250, Foothill 43 / 155, Feather River 42 / 187, Irvine Valley 31 / 116). Left: `LIVE_RESULT` for rounds 1 to 4 in `kb/_program_outcomes_add.py`, and the recheck rows in `kb/program_outcomes_leads.json`.
+- **#5650, the new pathway page, merged 09:39Z.** Look at it live once Pages has deployed, then tell Sam.
+- **#5651 (the eight records) took `main` in** on a real conflict in `kb/status/program_certs/skyline.json` (`1ebfec535`, the three generated files rebuilt, 17 tests pass); the reviewer's clearance carries over a merge of `main`. It is ready and merges by itself. Then the load.
+- **#5656 applies the column grants** (`80837b42b`, `cobix-review`, ready). After it: `has_column_privilege` for the eight tables, then the request log.
+- **Rule 9's count is 7 at 09:42Z, so a checkpoint is due now.** It saves; the session keeps working.
+
 ## NEWEST STATE, 137 (Dec 28, 09:34Z by the clock)
 
 - **09:34Z: #5651 is a draft again on purpose** (`2a5370269`, cleared by COBIx): each merge makes the site build's push step start over. Mark it ready, with #5648 and #5650, once the build ends.
