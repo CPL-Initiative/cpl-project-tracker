@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 288 (Dec 28, 23:52Z): SAM'S GO FOR THE CERTIFICATION CHIPS
+
+- **Sam, typed Dec 28 about 3:52 PM PT:** *"Put the chips live"*, on my question *Should I put the certification chips live on CPL Pathways?*, after four pictures (two program headers, the course cards, the list behind *See all*).
+- **Steps:** (1) the pull request from `claude/pathways-could-be-requested-s880` (`486851954`), text in `scratchpad/posts/pr_chips.md`; (2) my own small one, branch `claude/daily-job-adopt-fields-s880`: the line `git add library/adopt/fields 2>/dev/null || true` after line 293 of the daily job (COBIx reviews it); (3) after both and one daily run: the live look, one line to Sam; (4) the adult ed and noncredit brief to the same helper (`a25d2bb85b202377f`).
+- **Still open with Sam:** the slow-connection fix in `cobi_front.js` with the file editor.
+
 ## NEWEST STATE, 287 (Dec 28, 23:50Z): THE CERTIFICATION CHIPS ARE FINISHED; LOOK AT THE PICTURES, THEN SAM
 
 - **Branch `claude/pathways-could-be-requested-s880`, `486851954`, pushed, no pull request** (helper `a25d2bb85b202377f`, finished; worktree `links`; joins `main` cleanly). *Could request* now names only certifications no college credits: 2,662 chips on course cards, 15 names (before: 8,530, of which 5,875 wrong). 7,194 of 20,053 programs gain something to request; 39,841 of 312,655 course cards gain a chip, 2,512 of them a request. Of 30 pairs read, program lists had 5 plainly wrong (one mended), title chips 0, card request chips 1.
