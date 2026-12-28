@@ -1,0 +1,2631 @@
+{
+ "_readme": "The learning outcomes Victor Valley College prints, one row a department's list, and the programs the college puts under a department; filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Victor Valley College",
+ "slug": "victor_valley",
+ "road": "department_page",
+ "source": "https://catalog.vvc.edu/degrees-certificates/",
+ "read_date": "2026-12-28",
+ "read_runs": [
+  "52309505323"
+ ],
+ "program_pages_with_no_outcomes": [
+  "https://catalog.vvc.edu/degrees-certificates/nursing/nursing-as/",
+  "https://catalog.vvc.edu/degrees-certificates/automotive-technology/automotive-technology-as/",
+  "https://catalog.vvc.edu/degrees-certificates/cosmetology/manicuring-academy-ccn/",
+  "https://catalog.vvc.edu/degrees-certificates/respiratory-therapy/respiratory-therapy-ca/",
+  "https://catalog.vvc.edu/degrees-certificates/business-administration/management-ca/"
+ ],
+ "lines_no_rule_reads": [
+  "fire-technology: Academy Admission Requirements",
+  "liberal-arts: The Associate Degree in Liberal Arts is designed for students who wish to have a broad knowledge of the liberal arts and sciences plus additional coursework in an Area of Emphasis. With these majors, students who plan on transferring to a university can typically satisfy both their general education requirements as well as many pre-major requirements for transfer. Consult with a counselor for information regarding your intended major and the specific college or university of your choice. Visit assist.org for more information. Students may earn more than one of these AA degrees."
+ ],
+ "pages_not_read": [],
+ "counts": {
+  "departments": 60,
+  "lists": 59,
+  "outcomes": 321
+ },
+ "departments": [
+  {
+   "key": "3d-animation",
+   "title": "3D Animation (formerly Media Arts)",
+   "award": null,
+   "control_number": null,
+   "department": "3D Animation (formerly Media Arts)",
+   "address": "https://catalog.vvc.edu/degrees-certificates/3d-animation/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate visual recognition and identification of significant artworks from major historical periods of Western and Non-Western traditions. Students will cultivate an understanding of the contribution of art to humanity with the intent to develop visual literacy.",
+    "Demonstrate intermediate mastery in a range of 2D/3D visual media; employ basic concepts in 2D design and drawing or 3D design and drawing-for-sculpture; create portfolio ready, original artworks; and discuss and apply visual concepts and aesthetics from art history, contemporary art, and popular culture.",
+    "Demonstrate technical command in one or more fine art media.",
+    "Create a body of work that transmits specific intent, personal insight and creative expression that meets the quality set forth by industry standards.",
+    "Prepare a professional portfolio demonstrating formal, conceptual and technical development."
+   ],
+   "outcomes": [
+    "Demonstrate visual recognition and identification of significant artworks from major historical periods of Western and Non-Western traditions. Students will cultivate an understanding of the contribution of art to humanity with the intent to develop visual literacy.",
+    "Demonstrate intermediate mastery in a range of 2D/3D visual media; employ basic concepts in 2D design and drawing or 3D design and drawing-for-sculpture; create portfolio ready, original artworks; and discuss and apply visual concepts and aesthetics from art history, contemporary art, and popular culture.",
+    "Demonstrate technical command in one or more fine art media.",
+    "Create a body of work that transmits specific intent, personal insight and creative expression that meets the quality set forth by industry standards.",
+    "Prepare a professional portfolio demonstrating formal, conceptual and technical development."
+   ],
+   "programs": [
+    {
+     "title": "3D Animation - 3ds Max",
+     "award": "AS"
+    },
+    {
+     "title": "3D Animation - Maya",
+     "award": "AS"
+    },
+    {
+     "title": "Digital Animation Artist 3ds Max",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Digital Animation Artist Maya",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Digital Animation Technician I 3ds Max",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Digital Animation Technician I Maya",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Digital Filmmaker",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Digital Media - Animation and Motion Graphics 3ds Max",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Digital Media - Animation and Motion Graphics Maya",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Expanded Animation Technician 3ds Max",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Expanded Animation Technician Maya",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "6371ede505bf080a55a8ce127afdf722ee78c4965886ab8af0ee360280438f01"
+  },
+  {
+   "key": "adapted-physical-education",
+   "title": "Adapted Physical Education",
+   "award": null,
+   "control_number": null,
+   "department": "Adapted Physical Education",
+   "address": "https://catalog.vvc.edu/degrees-certificates/adapted-physical-education/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and healthy lifestyle.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective."
+   ],
+   "outcomes": [
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and healthy lifestyle.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective."
+   ],
+   "programs": [
+    {
+     "title": "Adapted Fitness Certification",
+     "award": "Certificate of Completion"
+    }
+   ],
+   "page_sha256": "d7f70ac5f464cdc239f2b56248834f7be1b647aafd936ddfefc5c4f4157e6364"
+  },
+  {
+   "key": "adult-home-economics",
+   "title": "Adult Education Home Economics",
+   "award": null,
+   "control_number": null,
+   "department": "Adult Education Home Economics",
+   "address": "https://catalog.vvc.edu/degrees-certificates/adult-home-economics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Critically evaluate the processes, identify, and implement the technical skills necessary in quality apparel construction.",
+    "Critically evaluate the processes, identify, and implement the technical skills necessary in quality textile measurement and production."
+   ],
+   "outcomes": [
+    "Critically evaluate the processes, identify, and implement the technical skills necessary in quality apparel construction.",
+    "Critically evaluate the processes, identify, and implement the technical skills necessary in quality textile measurement and production."
+   ],
+   "programs": [
+    {
+     "title": "Apparel Construction",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Textile Measurement and Production",
+     "award": "Certificate of Completion"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "edf651f2b4533ec175c46bcc6011d553a2c4d8b06c586eb18d541eaebcd59190"
+  },
+  {
+   "key": "agriculture-natural-resources",
+   "title": "Agriculture and Natural Resources",
+   "award": null,
+   "control_number": null,
+   "department": "Agriculture and Natural Resources",
+   "address": "https://catalog.vvc.edu/degrees-certificates/agriculture-natural-resources/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Evaluate and communicate analytically, including synthesis and research on the relationship between natural social and economic systems; principles and values that enhance leadership, personal/social responsibility, community involvement and respect for others; and the practices that support sustainability.",
+    "Apply complex problem-solving skills and critical thinking using technology, the scientific method, natural resource policy, and sustainable practices to current/real-world Agriculture and Natural Resource Management issues.",
+    "To be prepared for an entry level career in the Agriculture and Natural Resource Management Industries and/or to transfer to an institute of higher education to further their preparation in one of the applied natural sciences or related disciplines.",
+    "Ability to solve complex problems and address current/real-world agriculture and natural resource management issues by applying technological solutions, the scientific method, and sustainable practice.",
+    "Ability to apply complex problem-solving skills using technology, scientific knowledge/method, natural resource policy, sustainable practices, computer proficiency, and industry standard equipment to current/real-world agriculture and natural resource management issues.",
+    "Implement animal science and best practice in the animal industry.",
+    "Demonstrate safe restraint and handling of animals, along with appropriate use of animal production and health tools/technologies.",
+    "Implement ecological restoration best practices to restore ecological, physical, and biological processes to ecosystems.",
+    "Apply the scientific concepts and technological skills that support sustainable horticulture and landscape systems.",
+    "Implement best management practices in Environmental Horticulture and Natural Landscaping.",
+    "Implement equine husbandry and health care in the horse industry.",
+    "Demonstrate safe restraint and handling of horses, along with appropriate use of equine health care tools and technologies.",
+    "Apply the scientific concepts and technological skills that support natural resource management.",
+    "Apply the scientific concepts and technological skills that support sustainable plant health and natural resource management.",
+    "Implement agriculture and natural resource best practices to solve agriculture and natural resource management issues."
+   ],
+   "outcomes": [
+    "Evaluate and communicate analytically, including synthesis and research on the relationship between natural social and economic systems; principles and values that enhance leadership, personal/social responsibility, community involvement and respect for others; and the practices that support sustainability.",
+    "Apply complex problem-solving skills and critical thinking using technology, the scientific method, natural resource policy, and sustainable practices to current/real-world Agriculture and Natural Resource Management issues.",
+    "To be prepared for an entry level career in the Agriculture and Natural Resource Management Industries and/or to transfer to an institute of higher education to further their preparation in one of the applied natural sciences or related disciplines.",
+    "Ability to solve complex problems and address current/real-world agriculture and natural resource management issues by applying technological solutions, the scientific method, and sustainable practice.",
+    "Ability to apply complex problem-solving skills using technology, scientific knowledge/method, natural resource policy, sustainable practices, computer proficiency, and industry standard equipment to current/real-world agriculture and natural resource management issues.",
+    "Implement animal science and best practice in the animal industry.",
+    "Demonstrate safe restraint and handling of animals, along with appropriate use of animal production and health tools/technologies.",
+    "Implement ecological restoration best practices to restore ecological, physical, and biological processes to ecosystems.",
+    "Apply the scientific concepts and technological skills that support sustainable horticulture and landscape systems.",
+    "Implement best management practices in Environmental Horticulture and Natural Landscaping.",
+    "Implement equine husbandry and health care in the horse industry.",
+    "Demonstrate safe restraint and handling of horses, along with appropriate use of equine health care tools and technologies.",
+    "Apply the scientific concepts and technological skills that support natural resource management.",
+    "Apply the scientific concepts and technological skills that support sustainable plant health and natural resource management.",
+    "Implement agriculture and natural resource best practices to solve agriculture and natural resource management issues."
+   ],
+   "programs": [
+    {
+     "title": "Agricultural Plant Sciences",
+     "award": "AS-T"
+    },
+    {
+     "title": "Animal Science Specialist",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Ecological Restoration",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Environmental Horticulture and Landscaping",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Environmental Horticulture",
+     "award": "AS"
+    },
+    {
+     "title": "Equine Science Specialist",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Natural Resource and Environmental Technology",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Plant Science and Sustainable Agriculture",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "0bc13cd3ae49c5ea9e3c6d59e332a0a9452bc3ec267823379c521c483528c3dc"
+  },
+  {
+   "key": "allied-health",
+   "title": "Allied Health",
+   "award": null,
+   "control_number": null,
+   "department": "Allied Health",
+   "address": "https://catalog.vvc.edu/degrees-certificates/allied-health/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate administrative and clerical medical office procedures.",
+    "Demonstrate clinical back office procedures."
+   ],
+   "outcomes": [
+    "Demonstrate administrative and clerical medical office procedures.",
+    "Demonstrate clinical back office procedures."
+   ],
+   "programs": [
+    {
+     "title": "Medical Assistant",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "1e728e3b244c5535485a8f53a488801f9d8c3942cdd7570b28a60c8c8038d64e"
+  },
+  {
+   "key": "american-sign-language",
+   "title": "American Sign Language",
+   "award": null,
+   "control_number": null,
+   "department": "American Sign Language",
+   "address": "https://catalog.vvc.edu/degrees-certificates/american-sign-language/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate language proficiency by signing American Sign Language at an intermediate level.",
+    "Translate visual/signed ASL at an intermediate level.",
+    "Demonstrate appropriate knowledge of the Deaf Community and Culture regarding social interactions, beliefs, values, arts, literature, language, entertainment, history, and diversity."
+   ],
+   "outcomes": [
+    "Demonstrate language proficiency by signing American Sign Language at an intermediate level.",
+    "Translate visual/signed ASL at an intermediate level.",
+    "Demonstrate appropriate knowledge of the Deaf Community and Culture regarding social interactions, beliefs, values, arts, literature, language, entertainment, history, and diversity."
+   ],
+   "programs": [
+    {
+     "title": "American Sign Language",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "4fb23cd92a11ac17b986227b83bcbcdd23a38bb49a993f8ac1c9a257bcc08ee0"
+  },
+  {
+   "key": "architecture",
+   "title": "Architecture",
+   "award": null,
+   "control_number": null,
+   "department": "Architecture",
+   "address": "https://catalog.vvc.edu/degrees-certificates/architecture/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "To create compelling two- and three-dimensional projects that meet current industry standards.",
+    "To discuss the key components of design, process, layout, and function as it relates to the real world."
+   ],
+   "outcomes": [
+    "To create compelling two- and three-dimensional projects that meet current industry standards.",
+    "To discuss the key components of design, process, layout, and function as it relates to the real world."
+   ],
+   "programs": [
+    {
+     "title": "Architectural CADD Technician I",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Architectural Drafting and Design",
+     "award": "AS"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "6559e563bc605f15e8aefb2c9d60379f901f061f9b22b77d07a5712544d6ccfb"
+  },
+  {
+   "key": "art-design",
+   "title": "Art and Design",
+   "award": null,
+   "control_number": null,
+   "department": "Art and Design",
+   "address": "https://catalog.vvc.edu/degrees-certificates/art-design/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate visual recognition and identification of significant artworks from major historical periods of Western and Non-Western traditions. Students will cultivate an understanding of the contribution of art to humanity with the intent to develop visual literacy.",
+    "Demonstrate intermediate mastery in a range of 2D/3D visual media; employ basic concepts in 2D design and drawing or 3D design and drawing-for-sculpture; create portfolio ready, original artworks; and discuss and apply visual concepts and aesthetics from art history, contemporary art, and popular culture.",
+    "Demonstrate technical command in one or more fine art media.",
+    "Create a body of work that transmits specific intent, personal insight and creative expression that meets the quality set forth by industry standards.",
+    "Prepare a professional portfolio demonstrating formal, conceptual, and technical development."
+   ],
+   "outcomes": [
+    "Demonstrate visual recognition and identification of significant artworks from major historical periods of Western and Non-Western traditions. Students will cultivate an understanding of the contribution of art to humanity with the intent to develop visual literacy.",
+    "Demonstrate intermediate mastery in a range of 2D/3D visual media; employ basic concepts in 2D design and drawing or 3D design and drawing-for-sculpture; create portfolio ready, original artworks; and discuss and apply visual concepts and aesthetics from art history, contemporary art, and popular culture.",
+    "Demonstrate technical command in one or more fine art media.",
+    "Create a body of work that transmits specific intent, personal insight and creative expression that meets the quality set forth by industry standards.",
+    "Prepare a professional portfolio demonstrating formal, conceptual, and technical development."
+   ],
+   "programs": [
+    {
+     "title": "Art History",
+     "award": "AA-T"
+    },
+    {
+     "title": "Studio Arts",
+     "award": "AA-T"
+    },
+    {
+     "title": "Two-Dimensional Studio Arts",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "7544f2aeb173b8d7462a8c9964523994f945cd71747328af543166cb6286b923"
+  },
+  {
+   "key": "athletics",
+   "title": "Athletics",
+   "award": null,
+   "control_number": null,
+   "department": "Athletics",
+   "address": "https://catalog.vvc.edu/degrees-certificates/athletics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate successful completion of intercollegiate athletic competition.",
+    "Demonstrate successful completion of a foundational general education knowledge."
+   ],
+   "outcomes": [
+    "Demonstrate successful completion of intercollegiate athletic competition.",
+    "Demonstrate successful completion of a foundational general education knowledge."
+   ],
+   "programs": [
+    {
+     "title": "Athletics",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "d05ded7a7d7d980eea89a81cbb89849733d274d479cb751bf5f65db2195c625c"
+  },
+  {
+   "key": "automotive-technology",
+   "title": "Automotive Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Automotive Technology",
+   "address": "https://catalog.vvc.edu/degrees-certificates/automotive-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Perform automotive repairs to a professional level that ensures compliance with industry standards for vehicle safety and function, while maintaining a workplace that meets local, state, and federal safety and environmental regulations and complies with state regulatory agency standards for professionalism and ethics.",
+    "Recognize the procedures to perform automotive repairs while minimizing impact on the environment.",
+    "Determine necessary procedures to bring the ignition, fuel, and computer system into industry compliance for dependable vehicle operation."
+   ],
+   "outcomes": [
+    "Perform automotive repairs to a professional level that ensures compliance with industry standards for vehicle safety and function, while maintaining a workplace that meets local, state, and federal safety and environmental regulations and complies with state regulatory agency standards for professionalism and ethics.",
+    "Recognize the procedures to perform automotive repairs while minimizing impact on the environment.",
+    "Determine necessary procedures to bring the ignition, fuel, and computer system into industry compliance for dependable vehicle operation."
+   ],
+   "programs": [
+    {
+     "title": "Automotive Alternative Propulsion",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Automotive Brake and Suspension Specialist Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Automotive Dealership Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Automotive Detailer and Porter",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Automotive Electrical Specialist",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Automotive Engine Performance Specialist",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Automotive Engine Specialist",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Automotive Heating and Air Conditioning Specialist",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Automotive Service Advisor and Manager",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Automotive Service Management",
+     "award": "AS"
+    },
+    {
+     "title": "Automotive Technology",
+     "award": "AS"
+    },
+    {
+     "title": "Automotive Transmission Specialist Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Introduction to Automotive Drivability Theory",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Light Duty Diesel Technician",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "469be95dc8f53cbf1ec2117c90f849c1906fcda2e7d6689834abe72408114f61"
+  },
+  {
+   "key": "aviation",
+   "title": "Aviation",
+   "award": null,
+   "control_number": null,
+   "department": "Aviation",
+   "address": "https://catalog.vvc.edu/degrees-certificates/aviation/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Determine necessary repairs to bring the aircraft into industry compliance for general maintenance.",
+    "Aviation Maintenance Technology students will demonstrate the skills necessary to perform all tasks required in accordance with FAA Regulations Part 147 Appendix B General Curriculum, Appendix C Airframe Curriculum, and Appendix D Powerplant Curriculum standards.",
+    "Manufacture, inspect, and repair advanced composite parts and components used in the aerospace industry."
+   ],
+   "outcomes": [
+    "Determine necessary repairs to bring the aircraft into industry compliance for general maintenance.",
+    "Aviation Maintenance Technology students will demonstrate the skills necessary to perform all tasks required in accordance with FAA Regulations Part 147 Appendix B General Curriculum, Appendix C Airframe Curriculum, and Appendix D Powerplant Curriculum standards.",
+    "Manufacture, inspect, and repair advanced composite parts and components used in the aerospace industry."
+   ],
+   "programs": [
+    {
+     "title": "Aviation Airframe Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Aviation Maintenance Technology",
+     "award": "AS"
+    },
+    {
+     "title": "Aviation Powerplant Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Composite Aerospace Manufacturing",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "General Aircraft Maintenance Technician",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "718e6cbb40d044f20b8fcd98c42f2ea8fc5d88a773c4c7e520bd66663a35e7f3"
+  },
+  {
+   "key": "biological-science",
+   "title": "Biological Science",
+   "award": null,
+   "control_number": null,
+   "department": "Biological Science",
+   "address": "https://catalog.vvc.edu/degrees-certificates/biological-science/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Use the scientific process to formulate questions, design experiments to test hypotheses, interpret experimental results to draw conclusions, communicate results both orally and in writing, and critically evaluate the use of the scientific method from published sources.",
+    "Apply evolutionary theory at the molecular, cellular, organismal, and population levels to explain the unity and diversity of living things.",
+    "Demonstrate proficiency in principles of basic crime scene investigations, including proper collection, handling, and analysis of biological evidence.",
+    "Demonstrate the ability to work independently to complete in a timely manner a laboratory-based project in forensic science, including completion of an acceptable final report.",
+    "Demonstrate familiarity with courtroom aspects of forensic casework, including experience with providing expert technical opinions under direct and cross examination."
+   ],
+   "outcomes": [
+    "Use the scientific process to formulate questions, design experiments to test hypotheses, interpret experimental results to draw conclusions, communicate results both orally and in writing, and critically evaluate the use of the scientific method from published sources.",
+    "Apply evolutionary theory at the molecular, cellular, organismal, and population levels to explain the unity and diversity of living things.",
+    "Demonstrate proficiency in principles of basic crime scene investigations, including proper collection, handling, and analysis of biological evidence.",
+    "Demonstrate the ability to work independently to complete in a timely manner a laboratory-based project in forensic science, including completion of an acceptable final report.",
+    "Demonstrate familiarity with courtroom aspects of forensic casework, including experience with providing expert technical opinions under direct and cross examination."
+   ],
+   "programs": [
+    {
+     "title": "Biology",
+     "award": "AS-T"
+    },
+    {
+     "title": "Forensic Science, Biology Concentration",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "a24f6daf707f5be605a4d912c0a61a761df6f66adecf029f8b858c8cc7b88efc"
+  },
+  {
+   "key": "business-administration",
+   "title": "Business Administration",
+   "award": null,
+   "control_number": null,
+   "department": "Business Administration",
+   "address": "https://catalog.vvc.edu/degrees-certificates/business-administration/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Effectively use various channels of communication.",
+    "Successfully solve business related mathematical computations.",
+    "Apply ethical principles (behavior) in a business environment.",
+    "Demonstrate appropriate human relation skills in a work environment.",
+    "Describe how the nature of management varies at different organizational levels.",
+    "Demonstrate entry-level competence in recognizing and applying accounting principles and concepts to record and interpret business transactions.",
+    "Perform financial and microcomputer accounting activities.",
+    "Demonstrate various methods of communication.",
+    "Identify various economic systems and market structures.",
+    "Create, interpret, and evaluate financial statements.",
+    "Effectively use various channels of communication.",
+    "Use a variety of resources available to make sound business decisions.",
+    "Demonstrate the ability to effectively communicate business information in a clear, concise, and well-organized manner through written documents, oral presentations, and use of technology.",
+    "Identify and increase their knowledge and skill requirements for their area of business interest.",
+    "Apply core principles of management, including planning, organizing, leading, and controlling, to workplace scenarios in ways that support team productivity, operational efficiency, and professional advancement.",
+    "Demonstrate effective management, leadership, and communication skills by applying foundational theories and practices to real‑world organizational situations, including those common in supervisory and mid‑level roles.",
+    "Analyze business problems using quantitative and qualitative methods to make informed, ethical, and data‑supported decisions that improve organizational performance."
+   ],
+   "outcomes": [
+    "Effectively use various channels of communication.",
+    "Successfully solve business related mathematical computations.",
+    "Apply ethical principles (behavior) in a business environment.",
+    "Demonstrate appropriate human relation skills in a work environment.",
+    "Describe how the nature of management varies at different organizational levels.",
+    "Demonstrate entry-level competence in recognizing and applying accounting principles and concepts to record and interpret business transactions.",
+    "Perform financial and microcomputer accounting activities.",
+    "Demonstrate various methods of communication.",
+    "Identify various economic systems and market structures.",
+    "Create, interpret, and evaluate financial statements.",
+    "Effectively use various channels of communication.",
+    "Use a variety of resources available to make sound business decisions.",
+    "Demonstrate the ability to effectively communicate business information in a clear, concise, and well-organized manner through written documents, oral presentations, and use of technology.",
+    "Identify and increase their knowledge and skill requirements for their area of business interest.",
+    "Apply core principles of management, including planning, organizing, leading, and controlling, to workplace scenarios in ways that support team productivity, operational efficiency, and professional advancement.",
+    "Demonstrate effective management, leadership, and communication skills by applying foundational theories and practices to real‑world organizational situations, including those common in supervisory and mid‑level roles.",
+    "Analyze business problems using quantitative and qualitative methods to make informed, ethical, and data‑supported decisions that improve organizational performance."
+   ],
+   "programs": [
+    {
+     "title": "Bookkeeping I",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Business Administration 2.0",
+     "award": "AS-T"
+    },
+    {
+     "title": "Business Administration",
+     "award": "AS"
+    },
+    {
+     "title": "Business",
+     "award": "AS"
+    },
+    {
+     "title": "Management",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Management",
+     "award": "AS"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "59e95b00987fb64d21659a49ecca23d611924500e2d77de4c169e8452a209450"
+  },
+  {
+   "key": "business-education-technologies",
+   "title": "Business Education Technologies",
+   "award": null,
+   "control_number": null,
+   "department": "Business Education Technologies",
+   "address": "https://catalog.vvc.edu/degrees-certificates/business-education-technologies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate the ability to use software and peripheral components at their own direction in a business environment.",
+    "Implement and relate skills to communicate and produce professional business documents in an office environment.",
+    "Demonstrate the ability to competently use a wide variety of office equipment.",
+    "Demonstrate general research standards to analyze online documentation to produce and integrate material.",
+    "Demonstrate proper techniques to complete tasks thoroughly and precisely.",
+    "Identify and apply appropriate features of Microsoft Office applications to prepare correctly formatted business documents.",
+    "Identify and apply appropriate features of Microsoft Excel applications to prepare correctly formatted business documents.",
+    "Identify and apply appropriate features of Microsoft Word applications to prepare correctly formatted business documents."
+   ],
+   "outcomes": [
+    "Demonstrate the ability to use software and peripheral components at their own direction in a business environment.",
+    "Implement and relate skills to communicate and produce professional business documents in an office environment.",
+    "Demonstrate the ability to competently use a wide variety of office equipment.",
+    "Demonstrate general research standards to analyze online documentation to produce and integrate material.",
+    "Demonstrate proper techniques to complete tasks thoroughly and precisely.",
+    "Identify and apply appropriate features of Microsoft Office applications to prepare correctly formatted business documents.",
+    "Identify and apply appropriate features of Microsoft Excel applications to prepare correctly formatted business documents.",
+    "Identify and apply appropriate features of Microsoft Word applications to prepare correctly formatted business documents."
+   ],
+   "programs": [
+    {
+     "title": "Administrative Assistant",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Business Education Technology",
+     "award": "AS"
+    },
+    {
+     "title": "Computer Systems I",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Computer Systems II",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Medical Office",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Office Services",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Spreadsheet Processor",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Word Processor",
+     "award": "Certificate of Career Preparation"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "0b2d024140ce7e4ccc0004f9333852a9b5e68b57e0fbd96e07005e614e91a1f5"
+  },
+  {
+   "key": "business-real-estate",
+   "title": "Business Real Estate",
+   "award": null,
+   "control_number": null,
+   "department": "Business Real Estate",
+   "address": "https://catalog.vvc.edu/degrees-certificates/business-real-estate/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Identify and effectively communicate real estate concepts, demonstrating a breadth of knowledge regarding principles and practice of real estate, legal compliance, financing structures, valuation methods, investing, economics, property management, administration, escrow, computer applications, and marketing strategies."
+   ],
+   "outcomes": [
+    "Identify and effectively communicate real estate concepts, demonstrating a breadth of knowledge regarding principles and practice of real estate, legal compliance, financing structures, valuation methods, investing, economics, property management, administration, escrow, computer applications, and marketing strategies."
+   ],
+   "programs": [
+    {
+     "title": "Real Estate Business",
+     "award": "AS"
+    },
+    {
+     "title": "Real Estate Career Professional",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Real Estate Management Professional",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Real Estate Sales Professional",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "7ffbb58fdaf931abb78f57fe051ef00da9f1f2e4730bce797fb98828761b027f"
+  },
+  {
+   "key": "calgetc",
+   "title": "Cal-GETC",
+   "award": null,
+   "control_number": null,
+   "department": "Cal-GETC",
+   "address": "https://catalog.vvc.edu/degrees-certificates/calgetc/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program. For the IGETC program, PLOs link to the college's Institutional Learning Outcomes (ILOs).",
+    "Upon completion of this program, students should be able to:",
+    "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate, and appropriate use of multiple sources of information.",
+    "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate, and utilize library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+   ],
+   "outcomes": [
+    "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate, and appropriate use of multiple sources of information.",
+    "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate, and utilize library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+   ],
+   "programs": [
+    {
+     "title": "Cal-GETC (California General Education Transfer Curriculum)",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program. For the IGETC program, PLOs link to the college's Institutional Learning Outcomes (ILOs).",
+   "page_sha256": "9d19f6464157ff8e8cdb5558768b2f40c547475b5df5966992224f0c95d4156d"
+  },
+  {
+   "key": "child-development",
+   "title": "Child Development",
+   "award": null,
+   "control_number": null,
+   "department": "Child Development",
+   "address": "https://catalog.vvc.edu/degrees-certificates/child-development/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Integrate knowledge of the needs, the characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement, and evaluate environments and activities that support positive, developmental play and learning outcomes for all young children.",
+    "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+    "Develop and implement strategies that promote partnerships between programs, teachers, families, and their communities.",
+    "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to the early care and education profession."
+   ],
+   "outcomes": [
+    "Integrate knowledge of the needs, the characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement, and evaluate environments and activities that support positive, developmental play and learning outcomes for all young children.",
+    "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+    "Develop and implement strategies that promote partnerships between programs, teachers, families, and their communities.",
+    "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to the early care and education profession."
+   ],
+   "programs": [
+    {
+     "title": "Child Development",
+     "award": "AS"
+    },
+    {
+     "title": "Early Childhood Education",
+     "award": "AS-T"
+    },
+    {
+     "title": "Level I: Associate Teacher",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Level II: Teacher (Pre School)",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Level III: Site Supervisor (Pre School)",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "dae8b0f80fb52cb40596f6b756671aabcfbb332f6d71763695f3d5f375347749"
+  },
+  {
+   "key": "commercial-drivers-license",
+   "title": "Commercial Drivers License",
+   "award": null,
+   "control_number": null,
+   "department": "Commercial Drivers License",
+   "address": "https://catalog.vvc.edu/degrees-certificates/commercial-drivers-license/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Students completing this certificate will be prepared to enter the workforce as a class \"A\" or class \"B\" commercial driver upon successfully passing the commercial driver test administered by the California Department of Motor Vehicles."
+   ],
+   "outcomes": [
+    "Students completing this certificate will be prepared to enter the workforce as a class \"A\" or class \"B\" commercial driver upon successfully passing the commercial driver test administered by the California Department of Motor Vehicles."
+   ],
+   "programs": [
+    {
+     "title": "Commercial Driver Training",
+     "award": "Certificate of Completion"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "daec01659e1a2a975d4fc6a308a119771383d6ef04765bda275d19bfefddad42"
+  },
+  {
+   "key": "communication-studies",
+   "title": "Communication Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Communication Studies",
+   "address": "https://catalog.vvc.edu/degrees-certificates/communication-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Communicate ethically, responsibly, and effectively as local, national, international, and global citizens and leaders.",
+    "Communicate competently in dyads, groups and organizations demonstrating an understanding of communication theories and principles.",
+    "Monitor and model interpersonal communication competence demonstrating an ability to construct effective messages both oral and written in various formats, including the ability to interpret and evaluate feedback, for a variety of audiences.",
+    "Possess skills to effectively compose and deliver formal and informal oral presentations to a variety of audiences in multiple contexts."
+   ],
+   "outcomes": [
+    "Communicate ethically, responsibly, and effectively as local, national, international, and global citizens and leaders.",
+    "Communicate competently in dyads, groups and organizations demonstrating an understanding of communication theories and principles.",
+    "Monitor and model interpersonal communication competence demonstrating an ability to construct effective messages both oral and written in various formats, including the ability to interpret and evaluate feedback, for a variety of audiences.",
+    "Possess skills to effectively compose and deliver formal and informal oral presentations to a variety of audiences in multiple contexts."
+   ],
+   "programs": [
+    {
+     "title": "Communication Studies 2.0",
+     "award": "AA-T"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "807b35525ccf56ca380b46a02d93c266f1e50d01932b2f4aa80cffd3acdf30bc"
+  },
+  {
+   "key": "computer-information-science",
+   "title": "Computer Information Systems",
+   "award": null,
+   "control_number": null,
+   "department": "Computer Information Systems",
+   "address": "https://catalog.vvc.edu/degrees-certificates/computer-information-science/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "CIS students will attain Technical knowledge and key skills needed to be successful in the IT industry and transfer to university programs."
+   ],
+   "outcomes": [
+    "CIS students will attain Technical knowledge and key skills needed to be successful in the IT industry and transfer to university programs."
+   ],
+   "programs": [
+    {
+     "title": "Computer Information Systems",
+     "award": "AS"
+    },
+    {
+     "title": "Computer Science",
+     "award": "AS-T"
+    },
+    {
+     "title": "MySQL Database Developer",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Programming I",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Unix Administrator",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Web Authoring",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "d54ddd7c65d50183e9a64ab3f01365511d33c3feaea10fcc1d853b369012a6e8"
+  },
+  {
+   "key": "construction-manufacturing-technology",
+   "title": "Construction and Manufacturing Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Construction and Manufacturing Technology",
+   "address": "https://catalog.vvc.edu/degrees-certificates/construction-manufacturing-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Identify procedures and strategies to minimize safety hazards and environmental impact associated with construction and manufacturing projects.",
+    "Properly perform construction and manufacturing trade work following standard industry practice.",
+    "Describe building code and legal requirements associated with construction and manufacturing projects.",
+    "Properly perform masonry and concrete trade work following standard industry practice."
+   ],
+   "outcomes": [
+    "Identify procedures and strategies to minimize safety hazards and environmental impact associated with construction and manufacturing projects.",
+    "Properly perform construction and manufacturing trade work following standard industry practice.",
+    "Describe building code and legal requirements associated with construction and manufacturing projects.",
+    "Properly perform masonry and concrete trade work following standard industry practice."
+   ],
+   "programs": [
+    {
+     "title": "Basic Electrician Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Basic Framing and Carpentry",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Basic Heating, Ventilation, Air Conditioning and Refrigeration (HVAC/R) Service Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Basic Masonry and Concrete",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Basic Residential Maintenance Technician",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Basic Woodworking",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Building Inspection",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Construction Management",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Construction Technology",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Construction Technology",
+     "award": "AS"
+    },
+    {
+     "title": "Photovoltaic Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Plumbing Technician",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "e80f1b033927a7d130f6ff9e3f717599c63c6530697da61c60a702878c6545a0"
+  },
+  {
+   "key": "cosmetology",
+   "title": "Cosmetology",
+   "award": null,
+   "control_number": null,
+   "department": "Cosmetology",
+   "address": "https://catalog.vvc.edu/degrees-certificates/cosmetology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate health, safety, and responsibility standards in practicing cosmetology services as outlined by the California Board of Barbering and Cosmetology, in conjunction with the Business and Professions Code (BPC) and Division 9 of Title 16 of the California Code of Regulations.",
+    "Identify foundational concepts of Barbering Fundamentals, including health and safety, disinfection, hairstyling, chemical hair services, shaving, and trimming of the beard, as outlined by the California Board of Barbering and Cosmetology.",
+    "Identify foundational concepts of Cosmetology Fundamentals, including health and safety, disinfection, hairstyling, chemical hair services, skincare, hair removal, and manicuring, as outlined by the California Board of Barbering and Cosmetology.",
+    "Identify foundational concepts of esthetician services, including health and safety, disinfection, skincare, hair removal, and lash and brow beautification, as outlined by the California Board of Barbering and Cosmetology.",
+    "Identify foundational concepts in manicuring technology, including health and safety, disinfection, manicuring, pedicuring, and nail technology as outlined in the California Board of Barbering and Cosmetology."
+   ],
+   "outcomes": [
+    "Demonstrate health, safety, and responsibility standards in practicing cosmetology services as outlined by the California Board of Barbering and Cosmetology, in conjunction with the Business and Professions Code (BPC) and Division 9 of Title 16 of the California Code of Regulations.",
+    "Identify foundational concepts of Barbering Fundamentals, including health and safety, disinfection, hairstyling, chemical hair services, shaving, and trimming of the beard, as outlined by the California Board of Barbering and Cosmetology.",
+    "Identify foundational concepts of Cosmetology Fundamentals, including health and safety, disinfection, hairstyling, chemical hair services, skincare, hair removal, and manicuring, as outlined by the California Board of Barbering and Cosmetology.",
+    "Identify foundational concepts of esthetician services, including health and safety, disinfection, skincare, hair removal, and lash and brow beautification, as outlined by the California Board of Barbering and Cosmetology.",
+    "Identify foundational concepts in manicuring technology, including health and safety, disinfection, manicuring, pedicuring, and nail technology as outlined in the California Board of Barbering and Cosmetology."
+   ],
+   "programs": [
+    {
+     "title": "Advanced Barbering",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Advanced Cosmetology",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Barber Crossover",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Esthetician Academy",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Hairstylist Academy",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Intermediate Barbering",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Intermediate Cosmetology",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Introductory Barbering",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Introductory Cosmetology",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Manicuring Academy",
+     "award": "Certificate of Completion"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "79683fa9424e3e340ffd9fc571703998e2c40b5ea62366a1a7cbb0a492f33cc1"
+  },
+  {
+   "key": "criminal-justice",
+   "title": "Criminal Justice",
+   "award": null,
+   "control_number": null,
+   "department": "Criminal Justice",
+   "address": "https://catalog.vvc.edu/degrees-certificates/criminal-justice/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate a comprehension and appreciation of the connections, contributions, experiences, and potential conflicts of various ethnicities, races, and genders as they interact with the criminal justice components.",
+    "Demonstrate an understanding of the criminal justice system and how the student, as an individual, understands career opportunities in the field as well as individual/community rights and responsibilities.",
+    "Demonstrate an awareness of crime causation, roles of the components of the criminal justice system, and social and economic impact of crime on society.",
+    "Critically analyze and evaluate behaviors and situations for violations of law; evaluate the lawful admissibility of evidence; and assess legal defenses.",
+    "Communicate effectively, orally and in written formats, to the various professional role players within the Criminal Justice system.",
+    "Critically analyze and assess various sample fingerprints and accurately classify each fingerprint.",
+    "Critically evaluate the search and/or seizure of evidence and determine the admissibility of evidence based on current Federal Supreme Court Decisions.",
+    "Critically analyze and evaluate the procedures in the preliminary investigation of specific crimes.",
+    "Critically examine and evaluate the types of evidence, admissibility of evidence given fourth and fifth amendment restrictions; analyze exceptions to the exclusionary rule.",
+    "Critically evaluate the processes involved in recognizing evidence and investigating any specific crime scene; recognize the barriers to an effective interviews and/or interrogations.",
+    "Critically analyze and describe the criminal trial processes from pre-arrest to sentencing.",
+    "Critically analyze and evaluate the proper procedures in conducting a criminal investigation involving crimes against persons, property, sex crimes, crimes against children, bombs and explosions, and vice and narcotics.",
+    "Critically evaluate and analyze the development of the role players, training and education, and present day challenges of the criminal justice system to include police, courts, and corrections.",
+    "Perform the duties and responsibilities of a Level II Reserve.",
+    "Critically appraise the legal restraints imposed on a peace officer by the US Constitution; critically evaluate the duties and responsibilities of a Level III Reserve.",
+    "Explain the sociological theories of criminology that relate specifically to juvenile delinquency.",
+    "Recognize and explain the development of the Juvenile court system.",
+    "Recognize and explain the role of parens patriae and its role in the social development of the juvenile offender.",
+    "Perform the duties, role, and function of a state certified correctional officer in a county jail or private prison.",
+    "Perform the duties and responsibilities of a campus Peace Officer employed on a K-12 or Community College campus.",
+    "Critically evaluate Vehicle Code violations to determine the cause for an accident.",
+    "Perform the fundamentals of firearm safety, shooting accurately, and cleaning a pistol.",
+    "Demonstrate understanding of U.S. justice systems, both juvenile and adult, and their legal basis as well as an awareness of the social and economic impact of crime on society, as it relates to law enforcement, the courts, corrections, and community partnerships.",
+    "Apply proper investigation procedures as they relate to evidence collection and preservation, crimes against people and property, and forensics.",
+    "Cultivate working knowledge and understanding of challenges and strategies of the Criminal Justice System in a diverse and multicultural society, developing a world view that acknowledges the vital role law enforcement plays in diverse communities.",
+    "Model aptitude for employment in the criminal justice field by demonstrating knowledge of responsibilities and scope of career trajectories.",
+    "Demonstrate the ability to effectively identify, collect, transport and store evidence in criminal investigations.",
+    "Demonstrate an understanding of the legal issues related to forensic science and the importance of adherance to local, state and federal laws, and protections afforded by the U.S. Constitution.",
+    "Perform the duties and responsibilities of a Level II Reserve Officer as prescribed by POST. Or, perform the duties of a peace officer in a State Hospital, Code Enforcement officer for city and county agencies, or perform the duties of a gaming officer in a casino.",
+    "Perform the duties and responsibilities of a Level III Reserve Peace Officer as prescribed in POST regulations . This certificate satisfies the prerequisite for entry into Module II Basic Law Enforcement Course.",
+    "Students will have demonstrated the safe handling of a firearm, cleaning principles, and have qualified on a firearms course of fire as prescribed by POST.",
+    "Perform the Laws of Arrest as prescribed by POST for peace officers with limited peace officer powers.",
+    "Be prepared for a variety of employment opportunities with any Law Enforcement Agency."
+   ],
+   "outcomes": [
+    "Demonstrate a comprehension and appreciation of the connections, contributions, experiences, and potential conflicts of various ethnicities, races, and genders as they interact with the criminal justice components.",
+    "Demonstrate an understanding of the criminal justice system and how the student, as an individual, understands career opportunities in the field as well as individual/community rights and responsibilities.",
+    "Demonstrate an awareness of crime causation, roles of the components of the criminal justice system, and social and economic impact of crime on society.",
+    "Critically analyze and evaluate behaviors and situations for violations of law; evaluate the lawful admissibility of evidence; and assess legal defenses.",
+    "Communicate effectively, orally and in written formats, to the various professional role players within the Criminal Justice system.",
+    "Critically analyze and assess various sample fingerprints and accurately classify each fingerprint.",
+    "Critically evaluate the search and/or seizure of evidence and determine the admissibility of evidence based on current Federal Supreme Court Decisions.",
+    "Critically analyze and evaluate the procedures in the preliminary investigation of specific crimes.",
+    "Critically examine and evaluate the types of evidence, admissibility of evidence given fourth and fifth amendment restrictions; analyze exceptions to the exclusionary rule.",
+    "Critically evaluate the processes involved in recognizing evidence and investigating any specific crime scene; recognize the barriers to an effective interviews and/or interrogations.",
+    "Critically analyze and describe the criminal trial processes from pre-arrest to sentencing.",
+    "Critically analyze and evaluate the proper procedures in conducting a criminal investigation involving crimes against persons, property, sex crimes, crimes against children, bombs and explosions, and vice and narcotics.",
+    "Critically evaluate and analyze the development of the role players, training and education, and present day challenges of the criminal justice system to include police, courts, and corrections.",
+    "Perform the duties and responsibilities of a Level II Reserve.",
+    "Critically appraise the legal restraints imposed on a peace officer by the US Constitution; critically evaluate the duties and responsibilities of a Level III Reserve.",
+    "Explain the sociological theories of criminology that relate specifically to juvenile delinquency.",
+    "Recognize and explain the development of the Juvenile court system.",
+    "Recognize and explain the role of parens patriae and its role in the social development of the juvenile offender.",
+    "Perform the duties, role, and function of a state certified correctional officer in a county jail or private prison.",
+    "Perform the duties and responsibilities of a campus Peace Officer employed on a K-12 or Community College campus.",
+    "Critically evaluate Vehicle Code violations to determine the cause for an accident.",
+    "Perform the fundamentals of firearm safety, shooting accurately, and cleaning a pistol.",
+    "Demonstrate understanding of U.S. justice systems, both juvenile and adult, and their legal basis as well as an awareness of the social and economic impact of crime on society, as it relates to law enforcement, the courts, corrections, and community partnerships.",
+    "Apply proper investigation procedures as they relate to evidence collection and preservation, crimes against people and property, and forensics.",
+    "Cultivate working knowledge and understanding of challenges and strategies of the Criminal Justice System in a diverse and multicultural society, developing a world view that acknowledges the vital role law enforcement plays in diverse communities.",
+    "Model aptitude for employment in the criminal justice field by demonstrating knowledge of responsibilities and scope of career trajectories.",
+    "Demonstrate the ability to effectively identify, collect, transport and store evidence in criminal investigations.",
+    "Demonstrate an understanding of the legal issues related to forensic science and the importance of adherance to local, state and federal laws, and protections afforded by the U.S. Constitution.",
+    "Perform the duties and responsibilities of a Level II Reserve Officer as prescribed by POST. Or, perform the duties of a peace officer in a State Hospital, Code Enforcement officer for city and county agencies, or perform the duties of a gaming officer in a casino.",
+    "Perform the duties and responsibilities of a Level III Reserve Peace Officer as prescribed in POST regulations . This certificate satisfies the prerequisite for entry into Module II Basic Law Enforcement Course.",
+    "Students will have demonstrated the safe handling of a firearm, cleaning principles, and have qualified on a firearms course of fire as prescribed by POST.",
+    "Perform the Laws of Arrest as prescribed by POST for peace officers with limited peace officer powers.",
+    "Be prepared for a variety of employment opportunities with any Law Enforcement Agency."
+   ],
+   "programs": [
+    {
+     "title": "Administration of Justice",
+     "award": "AS-T"
+    },
+    {
+     "title": "Campus Law Enforcement Course: PC 832.3",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Correctional Science",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Criminal Justice",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Criminal Justice",
+     "award": "AS"
+    },
+    {
+     "title": "Forensic Specialist",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Law Enforcement Module II Basic Course",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Law Enforcement Module III Basic Course",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "PC 832 Firearms Only",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "PC 832 Laws of Arrest Course",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Police Technician Specialist",
+     "award": "Certificate of Career Preparation"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "0f484c9bf238a9b9009660b9e0c846c22cb85584a06ddd53f62c19285577a777"
+  },
+  {
+   "key": "electronics-computer-technology",
+   "title": "Electronics and Computer Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Electronics and Computer Technology",
+   "address": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate basic understanding of DC and AC circuit theory.",
+    "Demonstrate the ability to use DMM, Signal Generator, LCR meter, Power Supply, and Oscilloscope to test and troubleshoot electronics equipment.",
+    "Demonstrate the ability to install, navigate and administrate Linux operating system Demonstrate the ability to test and troubleshoot digital electronics systems.",
+    "Demonstrate advanced knowledge in the operation of solid-state devices and Analog/Digital Integrated Circuits.",
+    "Demonstrate the ability to use advanced techniques to troubleshoot using electronic testing equipment such as DMM, Signal Generator, LCR meter, Power Supply and Oscilloscope to test and troubleshoot electronics equipment.",
+    "Demonstrate the ability to design, build, and troubleshoot computer network systems."
+   ],
+   "outcomes": [
+    "Demonstrate basic understanding of DC and AC circuit theory.",
+    "Demonstrate the ability to use DMM, Signal Generator, LCR meter, Power Supply, and Oscilloscope to test and troubleshoot electronics equipment.",
+    "Demonstrate the ability to install, navigate and administrate Linux operating system Demonstrate the ability to test and troubleshoot digital electronics systems.",
+    "Demonstrate advanced knowledge in the operation of solid-state devices and Analog/Digital Integrated Circuits.",
+    "Demonstrate the ability to use advanced techniques to troubleshoot using electronic testing equipment such as DMM, Signal Generator, LCR meter, Power Supply and Oscilloscope to test and troubleshoot electronics equipment.",
+    "Demonstrate the ability to design, build, and troubleshoot computer network systems."
+   ],
+   "programs": [
+    {
+     "title": "Electronics and Computer Technology",
+     "award": "AS"
+    },
+    {
+     "title": "Electronics Technician I",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Electronics Technician II",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "c22c4d675196e8a1e88287b5beb5f5d602043bfe9a44d237debf43213e6fcad0"
+  },
+  {
+   "key": "emergency-medical-certification",
+   "title": "Emergency Medical Certification",
+   "award": null,
+   "control_number": null,
+   "department": "Emergency Medical Certification",
+   "address": "https://catalog.vvc.edu/degrees-certificates/emergency-medical-certification/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Successfully treat a sick or injured patient providing a basic level of care.",
+    "Successfully analyze a sick or injured patient and provide an advanced level of care."
+   ],
+   "outcomes": [
+    "Successfully treat a sick or injured patient providing a basic level of care.",
+    "Successfully analyze a sick or injured patient and provide an advanced level of care."
+   ],
+   "programs": [
+    {
+     "title": "Advanced Life Support Provider",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Basic Bleeding Control Provider",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Heartsaver First Aid, CPR, AED Provider",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Pediatric Life Support Provider",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Trauma Life Support Provider",
+     "award": "Certificate of Completion"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "b483326c1086df445820f8bc71dc718d60f6ab6d7ab2f5fec01919efc41d0075"
+  },
+  {
+   "key": "emergency-medical-services",
+   "title": "Emergency Medical Services",
+   "award": null,
+   "control_number": null,
+   "department": "Emergency Medical Services",
+   "address": "https://catalog.vvc.edu/degrees-certificates/emergency-medical-services/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrates the ability to integrate the knowledge of injury / illness pathophysiology for all patients into a high quality of treatment and patient care.",
+    "Apply effective leadership and communication strategies to effectively manage an emergency situation.",
+    "Demonstrate the ability to evaluate various patient conditions and implement appropriate advanced skills based upon necessity.",
+    "Perform at a minimum, as a competent, safe practitioner in caring for the community and the critically sick and injured.",
+    "Describe the proper assessment, treatment and management of medical and trauma patients.",
+    "Describe the laws and regulations pertaining to the role of an EMT.",
+    "Accurately perform a patient assessment of medical and trauma patients on simulated patients.",
+    "Describe the role of oxygen in the human body and the implications if it does not receive the proper amount.",
+    "Describe the value of knowing the basic anatomy and physiology of the human body when treating a patient.",
+    "Distinguish the attributes, behaviors, historical milestones, and the leadership role you play within the EMS profession.",
+    "Apply the behaviors that promote well being and stress management within the EMS profession.",
+    "Interpret the ethical characteristics and demonstrate appropriate problem solving tools, needed to solve medical ethical dilemmas within the EMS profession.",
+    "Interpret the laws, rules, and regulations as related to: negligence, malpractice, consent, and treatment within the EMS profession.",
+    "Analyze and appropriately treat cardiac patients.",
+    "Compare and contrast the different routes of medication administration and the effects of the medications on the different body systems.",
+    "Differentiate medication classes and their effects on special patients such as: Geriatrics, Pediatrics, Chronically ill, and pregnant patients.",
+    "Calculate and properly prepare medication for administration.",
+    "Recognize safe and effective handling and administration of medications as well as the therapeutic effects on the patients.",
+    "Discuss the side effects, complications, post administration follow-up including: Documentation, and reassessment of the patient.",
+    "Analyze and differentiate the various medical disorders of the human body, associated anatomical / pathophysiological abnormalities, design treatment modalities and assess for patient responses.",
+    "Compare and contrast the anatomical and pathophysiological implications of pediatric emergencies, describe various medical and traumatic emergencies, describe treatment plans and assess for patient response to treatments.",
+    "Differentiate the kinematics of trauma, mechanism of injury, compare and contrast the effects of trauma on various body systems, organize a standard approach to the trauma patient, arrange for specialized assistance and assess a critically injured patient within an acceptable time-frame.",
+    "Successfully analyze a sick or injured patient and provide an advanced level of care.",
+    "Successfully treat a sick or injured patient providing a basic level of care.",
+    "Describe the proper assessment, treatment and management of medical and trauma patients.",
+    "Describe the laws and regulations pertaining to the role of an EMT.",
+    "Accurately perform a patient assessment of medical and trauma patients on simulated patients.",
+    "Recognize and manage a victim experiencing a medical emergency.",
+    "Recognize and manage a victim experiencing a traumatic injury.",
+    "Recognize the role and responsibility of the Emergency Medical Responder in the EMS System.",
+    "Describe the proper assessment, treatment and management of medical and trauma patients.",
+    "Describe the laws and regulations pertaining to the role of an EMT.",
+    "Accurately perform a patient assessment of medical and trauma patients on simulated patients.",
+    "Adequately asses and treat patients requiring emergency medical care.",
+    "Differentiate the pathophysiology, formulate treatment plans and assess for patient improvement of various emergencies and conditions for the adult and pediatric patient.",
+    "Analyze and classify patient conditions, organize patient exam techniques in the clinical setting and evaluate a complete patient assessment.",
+    "Analyze and classify patient conditions, organize patient exam techniques in the field setting and evaluate a patient assessment for organizing effective reporting techniques.",
+    "Recognize the need for basic and advanced life support skills, analyze the effectiveness, organize a standard approach and assess for effectiveness / success of each skill and assessment tool.",
+    "Debate special reporting and documentation conditions, prepare a patient care report, categorize the different types of documentation approved for use in the field setting and choose the appropriate documentation format based on the conditions.",
+    "Demonstrate hands on psychomotor skills under the direct supervision of a clinical preceptor (RN), these skills should include but are not limited to: IV insertion, medication administration, advanced airway procedures, and wound/orthopedic care.",
+    "Describe the various modes of patient transportation, debate the appropriate use of ground versus air transportation, define patient implications for each mode of transportation, create decision patterns for consideration of patient transportation modes and weigh the risks and benefits of each mode.",
+    "Examine the relative importance of complete scene management and leadership skills, formulate a communication plan and consider the safety of the EMS team.",
+    "Toggle the visibility of the item detail panel Analyze and apply pathophysiological principles to manage critically ill or injured patients in pre-hospital or interfacility transport settings, while recognizing the impact of social determinants of health and applying inclusive, culturally competent care practices.",
+    "Using the Incident Command System effectively manage a multi-patient traffic collision simmulation.",
+    "Recognize and manage hazardous material situations"
+   ],
+   "outcomes": [
+    "Demonstrates the ability to integrate the knowledge of injury / illness pathophysiology for all patients into a high quality of treatment and patient care.",
+    "Apply effective leadership and communication strategies to effectively manage an emergency situation.",
+    "Demonstrate the ability to evaluate various patient conditions and implement appropriate advanced skills based upon necessity.",
+    "Perform at a minimum, as a competent, safe practitioner in caring for the community and the critically sick and injured.",
+    "Describe the proper assessment, treatment and management of medical and trauma patients.",
+    "Describe the laws and regulations pertaining to the role of an EMT.",
+    "Accurately perform a patient assessment of medical and trauma patients on simulated patients.",
+    "Describe the role of oxygen in the human body and the implications if it does not receive the proper amount.",
+    "Describe the value of knowing the basic anatomy and physiology of the human body when treating a patient.",
+    "Distinguish the attributes, behaviors, historical milestones, and the leadership role you play within the EMS profession.",
+    "Apply the behaviors that promote well being and stress management within the EMS profession.",
+    "Interpret the ethical characteristics and demonstrate appropriate problem solving tools, needed to solve medical ethical dilemmas within the EMS profession.",
+    "Interpret the laws, rules, and regulations as related to: negligence, malpractice, consent, and treatment within the EMS profession.",
+    "Analyze and appropriately treat cardiac patients.",
+    "Compare and contrast the different routes of medication administration and the effects of the medications on the different body systems.",
+    "Differentiate medication classes and their effects on special patients such as: Geriatrics, Pediatrics, Chronically ill, and pregnant patients.",
+    "Calculate and properly prepare medication for administration.",
+    "Recognize safe and effective handling and administration of medications as well as the therapeutic effects on the patients.",
+    "Discuss the side effects, complications, post administration follow-up including: Documentation, and reassessment of the patient.",
+    "Analyze and differentiate the various medical disorders of the human body, associated anatomical / pathophysiological abnormalities, design treatment modalities and assess for patient responses.",
+    "Compare and contrast the anatomical and pathophysiological implications of pediatric emergencies, describe various medical and traumatic emergencies, describe treatment plans and assess for patient response to treatments.",
+    "Differentiate the kinematics of trauma, mechanism of injury, compare and contrast the effects of trauma on various body systems, organize a standard approach to the trauma patient, arrange for specialized assistance and assess a critically injured patient within an acceptable time-frame.",
+    "Successfully analyze a sick or injured patient and provide an advanced level of care.",
+    "Successfully treat a sick or injured patient providing a basic level of care.",
+    "Describe the proper assessment, treatment and management of medical and trauma patients.",
+    "Describe the laws and regulations pertaining to the role of an EMT.",
+    "Accurately perform a patient assessment of medical and trauma patients on simulated patients.",
+    "Recognize and manage a victim experiencing a medical emergency.",
+    "Recognize and manage a victim experiencing a traumatic injury.",
+    "Recognize the role and responsibility of the Emergency Medical Responder in the EMS System.",
+    "Describe the proper assessment, treatment and management of medical and trauma patients.",
+    "Describe the laws and regulations pertaining to the role of an EMT.",
+    "Accurately perform a patient assessment of medical and trauma patients on simulated patients.",
+    "Adequately asses and treat patients requiring emergency medical care.",
+    "Differentiate the pathophysiology, formulate treatment plans and assess for patient improvement of various emergencies and conditions for the adult and pediatric patient.",
+    "Analyze and classify patient conditions, organize patient exam techniques in the clinical setting and evaluate a complete patient assessment.",
+    "Analyze and classify patient conditions, organize patient exam techniques in the field setting and evaluate a patient assessment for organizing effective reporting techniques.",
+    "Recognize the need for basic and advanced life support skills, analyze the effectiveness, organize a standard approach and assess for effectiveness / success of each skill and assessment tool.",
+    "Debate special reporting and documentation conditions, prepare a patient care report, categorize the different types of documentation approved for use in the field setting and choose the appropriate documentation format based on the conditions.",
+    "Demonstrate hands on psychomotor skills under the direct supervision of a clinical preceptor (RN), these skills should include but are not limited to: IV insertion, medication administration, advanced airway procedures, and wound/orthopedic care.",
+    "Describe the various modes of patient transportation, debate the appropriate use of ground versus air transportation, define patient implications for each mode of transportation, create decision patterns for consideration of patient transportation modes and weigh the risks and benefits of each mode.",
+    "Examine the relative importance of complete scene management and leadership skills, formulate a communication plan and consider the safety of the EMS team.",
+    "Toggle the visibility of the item detail panel Analyze and apply pathophysiological principles to manage critically ill or injured patients in pre-hospital or interfacility transport settings, while recognizing the impact of social determinants of health and applying inclusive, culturally competent care practices.",
+    "Using the Incident Command System effectively manage a multi-patient traffic collision simmulation.",
+    "Recognize and manage hazardous material situations"
+   ],
+   "programs": [
+    {
+     "title": "Advanced Life Support Module 1",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Advanced Life Support Module 2",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Advanced Life Support Module 3",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Basic Life Support Provider",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Basic Provider",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Critical Care Paramedic Provider",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Emergency Medical Services",
+     "award": "AS"
+    },
+    {
+     "title": "Emergency Medical Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Fire & Emergency Medical Services Foundation",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Paramedic",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Paramedic Internship",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "03c2e0eebb8a5e72180d157abd7fb75239a1f950e6a47b0bb8479255c77e7951"
+  },
+  {
+   "key": "engineering",
+   "title": "Engineering Drafting",
+   "award": null,
+   "control_number": null,
+   "department": "Engineering Drafting",
+   "address": "https://catalog.vvc.edu/degrees-certificates/engineering/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "To discuss the key components of design, process, layout, and function as it relates to the real world.",
+    "To create compelling two- and three-dimensional projects that meet current industry standards."
+   ],
+   "outcomes": [
+    "To discuss the key components of design, process, layout, and function as it relates to the real world.",
+    "To create compelling two- and three-dimensional projects that meet current industry standards."
+   ],
+   "programs": [
+    {
+     "title": "CADD (Computer Aided Design and Drafting) Technician I",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Drafting Technician I",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Engineering Drafting and Design",
+     "award": "AS"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "11dd33999b6fe2c5062c9a6f517c74139974acde0c1f3a91254925c631749f5f"
+  },
+  {
+   "key": "english-second-language",
+   "title": "English as a Second Language",
+   "award": null,
+   "control_number": null,
+   "department": "English as a Second Language",
+   "address": "https://catalog.vvc.edu/degrees-certificates/english-second-language/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate basic reading, writing, listening, and speaking skills in English."
+   ],
+   "outcomes": [
+    "Demonstrate basic reading, writing, listening, and speaking skills in English."
+   ],
+   "programs": [
+    {
+     "title": "ESL Level 1 Low-Beginning English Language Skills",
+     "award": "Certificate of Competency"
+    },
+    {
+     "title": "ESL Level 2 High Beginning Language Skills",
+     "award": "Certificate of Competency"
+    },
+    {
+     "title": "ESL Level 3 Low-Intermediate English Language Skills",
+     "award": "Certificate of Competency"
+    },
+    {
+     "title": "ESL Level 4 High Intermediate English Skills",
+     "award": "Certificate of Competency"
+    },
+    {
+     "title": "ESL Level 5 Advanced English Skills",
+     "award": "Certificate of Competency"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "fb0aa9bcee50a25fe2063e082c60e63c25341fdf9b39499115af90581980ca55"
+  },
+  {
+   "key": "entrepreneurship",
+   "title": "Entrepreneurship",
+   "award": null,
+   "control_number": null,
+   "department": "Entrepreneurship",
+   "address": "https://catalog.vvc.edu/degrees-certificates/entrepreneurship/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Effectively use various channels of communication for decision making.",
+    "Apply ethical principles (behavior) in a business environment.",
+    "Describe how the nature of management varies at different organizational levels.",
+    "Apply ethical principles (behavior) in a business environment."
+   ],
+   "outcomes": [
+    "Effectively use various channels of communication for decision making.",
+    "Apply ethical principles (behavior) in a business environment.",
+    "Describe how the nature of management varies at different organizational levels.",
+    "Apply ethical principles (behavior) in a business environment."
+   ],
+   "programs": [
+    {
+     "title": "Entrepreneurship",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "dfdfc50c3d52171501a6086b96e1a5addd58d1614682704c4a04b73e3aff8cf7"
+  },
+  {
+   "key": "ethnic-studies",
+   "title": "Ethnic Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Ethnic Studies",
+   "address": "https://catalog.vvc.edu/degrees-certificates/ethnic-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "To demonstrate a basic understanding of the core concepts in the ethnic studies field.",
+    "Demonstrate the ability to make connections between ethnicity/race and other aspects of social life (i.e. economy, politics, cultural values, and gender relations).",
+    "Analyze both historic and contemporary patterns and issues in multi-ethnic societies",
+    "Students will be able to identify and analyze the causes of inequities in the United States.",
+    "Students will identify and analyze social policies that have the potential to alleviate inequalities."
+   ],
+   "outcomes": [
+    "To demonstrate a basic understanding of the core concepts in the ethnic studies field.",
+    "Demonstrate the ability to make connections between ethnicity/race and other aspects of social life (i.e. economy, politics, cultural values, and gender relations).",
+    "Analyze both historic and contemporary patterns and issues in multi-ethnic societies",
+    "Students will be able to identify and analyze the causes of inequities in the United States.",
+    "Students will identify and analyze social policies that have the potential to alleviate inequalities."
+   ],
+   "programs": [
+    {
+     "title": "Ethnic Studies",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "c1c1cfc8aa041dd8ab629fa15946fc089c05f2ad0f552d8b15dafb96e56b158a"
+  },
+  {
+   "key": "fine-arts",
+   "title": "Fine Arts",
+   "award": null,
+   "control_number": null,
+   "department": "Fine Arts",
+   "address": "https://catalog.vvc.edu/degrees-certificates/fine-arts/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program. For the Fine Arts, AA PLOs link to the college's Institutional Learning Outcomes (ILOs).",
+    "Upon completion of this program, students should be able to:",
+    "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information.",
+    "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+   ],
+   "outcomes": [
+    "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information.",
+    "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate and utilize use library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+   ],
+   "programs": [],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program. For the Fine Arts, AA PLOs link to the college's Institutional Learning Outcomes (ILOs).",
+   "page_sha256": "caafb3929c68d72d3c8ed602ed5c0e4cc2b523d9c0d422fc29ffc1bfd15a408c"
+  },
+  {
+   "key": "fire-technology",
+   "title": "Fire Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Fire Technology",
+   "address": "https://catalog.vvc.edu/degrees-certificates/fire-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate the ability to analyze, appraise and evaluate fire and emergency incidents and identify components of emergency management and fire fighter safety including: Size-up, report on condition, Incident Command System; RECEO; 10 Standard Firefighting Orders; and 18 Situations that “Shout Watch Out”.",
+    "Analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer.",
+    "Demonstrate knowledge and skills required to respond appropriately to fire and environmental emergency situations at the private, city, state and federal levels with emphasis in one or more of the following areas: wildland fire fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical technician; or leadership responsibilities.",
+    "Identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "Identify minimum qualifications and entry level skills for fire fighter hiring. The student will be able to describe the following elements: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and fire fighter probationary process.",
+    "Identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety.",
+    "Apply knowledge and skills required to respond appropriately to fire and environmental emergency situations at the private, city, state and federal levels with emphasis in one or more of the following areas: wildland fire fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical services; or leadership responsibilities.",
+    "Describe the educational requirements, minimum qualifications, entry-level skills and ongoing certification requirements for firefighting positions, as well as the hiring process: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and firefighter probationary process.",
+    "Identify laws, regulations, codes and standards that influence fire department operations, as well as regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "Apply industry fire and emergency safety protocols including: Size-up, report on condition, Incident Command System; 10 Standard Firefighting Orders; and 18 Situations that \"Shout Watch Out.\"",
+    "Identify and apply principles of fire science and use of equipment for designated situations including: Wildland Fire Fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical technician; or leadership responsibilities."
+   ],
+   "outcomes": [
+    "Demonstrate the ability to analyze, appraise and evaluate fire and emergency incidents and identify components of emergency management and fire fighter safety including: Size-up, report on condition, Incident Command System; RECEO; 10 Standard Firefighting Orders; and 18 Situations that “Shout Watch Out”.",
+    "Analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer.",
+    "Demonstrate knowledge and skills required to respond appropriately to fire and environmental emergency situations at the private, city, state and federal levels with emphasis in one or more of the following areas: wildland fire fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical technician; or leadership responsibilities.",
+    "Identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "Identify minimum qualifications and entry level skills for fire fighter hiring. The student will be able to describe the following elements: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and fire fighter probationary process.",
+    "Identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety.",
+    "Apply knowledge and skills required to respond appropriately to fire and environmental emergency situations at the private, city, state and federal levels with emphasis in one or more of the following areas: wildland fire fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical services; or leadership responsibilities.",
+    "Describe the educational requirements, minimum qualifications, entry-level skills and ongoing certification requirements for firefighting positions, as well as the hiring process: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and firefighter probationary process.",
+    "Identify laws, regulations, codes and standards that influence fire department operations, as well as regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "Apply industry fire and emergency safety protocols including: Size-up, report on condition, Incident Command System; 10 Standard Firefighting Orders; and 18 Situations that \"Shout Watch Out.\"",
+    "Identify and apply principles of fire science and use of equipment for designated situations including: Wildland Fire Fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical technician; or leadership responsibilities."
+   ],
+   "programs": [
+    {
+     "title": "All Risk Firefighter",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Fire Fighter",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Fire Technology",
+     "award": "AS"
+    },
+    {
+     "title": "Intermediate Firefighter",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Wildland Firefighter",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "aa2fb754a03d0747c0be7c1db065b1afb84ae9543323a952a177c56811bc3371"
+  },
+  {
+   "key": "geography",
+   "title": "Geography",
+   "award": null,
+   "control_number": null,
+   "department": "Geography",
+   "address": "https://catalog.vvc.edu/degrees-certificates/geography/",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "programs": [],
+   "page_sha256": "80808a2460074a05c27e3e61fb8b6b42f66c5f816d0aea87987b332349c224a7"
+  },
+  {
+   "key": "global-studies",
+   "title": "Global Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Global Studies",
+   "address": "https://catalog.vvc.edu/degrees-certificates/global-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Define concepts in global studies (e.g., globalization, interdependence, development, regional and cultural diversity, inequality, world problems, states, and international organizations).",
+    "Identify, analyze, and discuss the global dimensions to various cultural, social, geographic, economic, and/or political issues, past and present. Demonstrate skills in the methods and theories used to study global topics.",
+    "Demonstrate a breadth of knowledge and critical thinking skills as related to global affairs.",
+    "Analyze global issues within a wide variety of assigned formats."
+   ],
+   "outcomes": [
+    "Define concepts in global studies (e.g., globalization, interdependence, development, regional and cultural diversity, inequality, world problems, states, and international organizations).",
+    "Identify, analyze, and discuss the global dimensions to various cultural, social, geographic, economic, and/or political issues, past and present. Demonstrate skills in the methods and theories used to study global topics.",
+    "Demonstrate a breadth of knowledge and critical thinking skills as related to global affairs.",
+    "Analyze global issues within a wide variety of assigned formats."
+   ],
+   "programs": [
+    {
+     "title": "Global Competency",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Global Studies",
+     "award": "AA-T"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "d8348dba812a040f53362b7972f748544370139daafe42fec59424e1da4ff826"
+  },
+  {
+   "key": "guidance",
+   "title": "Guidance",
+   "award": null,
+   "control_number": null,
+   "department": "Guidance",
+   "address": "https://catalog.vvc.edu/degrees-certificates/guidance/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Students will develop a major and career plan that aligns with their personal, career, and academic goals."
+   ],
+   "outcomes": [
+    "Students will develop a major and career plan that aligns with their personal, career, and academic goals."
+   ],
+   "programs": [
+    {
+     "title": "College Readiness",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "New Student Onboarding",
+     "award": "Certificate of Competency"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "7d20d7e23b0c88ad4ce26f7c0a59929d797aaf28d270510c8c4ae67ec0aee9b9"
+  },
+  {
+   "key": "health",
+   "title": "Health",
+   "award": null,
+   "control_number": null,
+   "department": "Health",
+   "address": "https://catalog.vvc.edu/degrees-certificates/health/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle."
+   ],
+   "outcomes": [
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle."
+   ],
+   "programs": [
+    {
+     "title": "Community Health Worker",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Community Mental Health",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Nutrition and Dietetics",
+     "award": "AS-T"
+    },
+    {
+     "title": "Public Health Science",
+     "award": "AS-T"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "c296a3d79acdd8d28af8101e7d6a20b63c3fff5a4faeb2760b10ccaf493a0c2d"
+  },
+  {
+   "key": "history",
+   "title": "History",
+   "award": null,
+   "control_number": null,
+   "department": "History",
+   "address": "https://catalog.vvc.edu/degrees-certificates/history/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Identify and analyze key historical terms, including historiographical contexts.",
+    "Discuss significant people, institutions and events, using primary and secondary source materials.",
+    "Demonstrate analytical skills in interpreting historical documents and source materials to construct logical arguments about past events and their impact on the future."
+   ],
+   "outcomes": [
+    "Identify and analyze key historical terms, including historiographical contexts.",
+    "Discuss significant people, institutions and events, using primary and secondary source materials.",
+    "Demonstrate analytical skills in interpreting historical documents and source materials to construct logical arguments about past events and their impact on the future."
+   ],
+   "programs": [],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "fe0bca5653084033020abc4b825c88d35ebf324c4f85fd076b9f450aaffbdde6"
+  },
+  {
+   "key": "human-services",
+   "title": "Human Services",
+   "award": null,
+   "control_number": null,
+   "department": "Human Services",
+   "address": "https://catalog.vvc.edu/degrees-certificates/human-services/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Critique major theories related to the understanding of social problems and social welfare policy.",
+    "Apply various methods of inquiry including statistical analysis to examine social welfare issues",
+    "Apply the biopsychosocial model to understand real-life experiences of persons from diverse backgrounds."
+   ],
+   "outcomes": [
+    "Critique major theories related to the understanding of social problems and social welfare policy.",
+    "Apply various methods of inquiry including statistical analysis to examine social welfare issues",
+    "Apply the biopsychosocial model to understand real-life experiences of persons from diverse backgrounds."
+   ],
+   "programs": [
+    {
+     "title": "Social Work and Human Services Assistant",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "53e0c7c7f958b2385ae4626253294d669432e730b23a6807b95b7c1611629612"
+  },
+  {
+   "key": "kinesiology",
+   "title": "Kinesiology",
+   "award": null,
+   "control_number": null,
+   "department": "Kinesiology",
+   "address": "https://catalog.vvc.edu/degrees-certificates/kinesiology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle."
+   ],
+   "outcomes": [
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle."
+   ],
+   "programs": [
+    {
+     "title": "Athletic Trainer Aide I",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Athletic Trainer Aide II",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Coaching",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Fitness Specialist - Personal Trainer",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Kinesiology",
+     "award": "AA-T"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "c3ce1d52fb8714f629805817efcec0f61d610c6c46bf814cf49324cdb7aedeb0"
+  },
+  {
+   "key": "kinesiology-dance",
+   "title": "Kinesiology Dance",
+   "award": null,
+   "control_number": null,
+   "department": "Kinesiology Dance",
+   "address": "https://catalog.vvc.edu/degrees-certificates/kinesiology-dance/",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health, and public health, including nutrition.",
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle."
+   ],
+   "outcomes": [
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health, and public health, including nutrition.",
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle."
+   ],
+   "programs": [
+    {
+     "title": "Dance Teacher I",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Dance",
+     "award": "AA"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "13fa4dd1da231e38ebcc56b012e6830c5858cb07e0af35eefdfd1dec85548f06"
+  },
+  {
+   "key": "liberal-arts",
+   "title": "Liberal Arts",
+   "award": null,
+   "control_number": null,
+   "department": "Liberal Arts",
+   "address": "https://catalog.vvc.edu/degrees-certificates/liberal-arts/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program. For the IGETC program, PLOs link to the college's Institutional Learning Outcomes (ILOs).",
+    "Upon completion of this program, students should be able to:",
+    "Communication: Read and write analytically, including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation, and creativity; identify, evaluate, and appropriate use of multiple sources of information.",
+    "Social and Personal Responsibility: Evaluate the relationship between natural, social, and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate, and utilize library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+   ],
+   "outcomes": [
+    "Communication: Read and write analytically, including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation, and creativity; identify, evaluate, and appropriate use of multiple sources of information.",
+    "Social and Personal Responsibility: Evaluate the relationship between natural, social, and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate, and utilize library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+   ],
+   "programs": [
+    {
+     "title": "Liberal Arts: Arts and Humanities Emphasis",
+     "award": "AA"
+    },
+    {
+     "title": "Liberal Arts: Mathematics/Science Emphasis",
+     "award": "AA"
+    },
+    {
+     "title": "Liberal Arts: Social/Behavioral Science Emphasis",
+     "award": "AA"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program. For the IGETC program, PLOs link to the college's Institutional Learning Outcomes (ILOs).",
+   "page_sha256": "7d74863bfb0d42484d4a60028bc131bf3778413a8e182fc41bbab162e44f0bdc"
+  },
+  {
+   "key": "manufacturing-logistics",
+   "title": "Manufacturing and Logistics",
+   "award": null,
+   "control_number": null,
+   "department": "Manufacturing and Logistics",
+   "address": "https://catalog.vvc.edu/degrees-certificates/manufacturing-logistics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Students completing this certificate will be prepared to enter the workforce as a Class I, II, or III certified forklift operator upon completing the course and passing the exam.",
+    "Students completing this certificate will be prepared to enter the workforce as a Class IV and V certified forklift operator upon completing the course and passing the exam."
+   ],
+   "outcomes": [
+    "Students completing this certificate will be prepared to enter the workforce as a Class I, II, or III certified forklift operator upon completing the course and passing the exam.",
+    "Students completing this certificate will be prepared to enter the workforce as a Class IV and V certified forklift operator upon completing the course and passing the exam."
+   ],
+   "programs": [
+    {
+     "title": "Forklift Class I, II, & III",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Forklift Class IV & V",
+     "award": "Certificate of Completion"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "318445d338b53fd952289ade390433f9771cc603e6aae9e54fc449fb11c13ffd"
+  },
+  {
+   "key": "math-science",
+   "title": "Math/Science",
+   "award": null,
+   "control_number": null,
+   "department": "Math/Science",
+   "address": "https://catalog.vvc.edu/degrees-certificates/math-science/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program. For the IGETC program, PLOs link to the college's Institutional Learning Outcomes (ILOs).",
+    "Upon completion of this program, students should be able to:",
+    "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information.",
+    "Social and Personal Responsibility: Evaluate the relationship between natural, social, and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate, and utilize library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological, and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+   ],
+   "outcomes": [
+    "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information.",
+    "Social and Personal Responsibility: Evaluate the relationship between natural, social, and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate, and utilize library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological, and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+   ],
+   "programs": [],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program. For the IGETC program, PLOs link to the college's Institutional Learning Outcomes (ILOs).",
+   "page_sha256": "deb758dad1f060c567dacfc2cd200e6af8581ba1488ac4a03dc623ce914a12ef"
+  },
+  {
+   "key": "mathematics",
+   "title": "Mathematics",
+   "award": null,
+   "control_number": null,
+   "department": "Mathematics",
+   "address": "https://catalog.vvc.edu/degrees-certificates/mathematics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Calculate arithmetic, algebraic, geometric, spatial, and statistical quantities using appropriate technology.",
+    "Estimate arithmetic, algebraic, geometric, spatial, and statistical solutions.",
+    "Solve arithmetic, algebraic, geometric, spatial, and statistical expressions, equations, functions, and problems using appropriate technology.",
+    "Represent mathematical information numerically, symbolically, graphically, verbally, and visually using appropriate technology.",
+    "Interpret mathematical and statistical models such as formulas, functions, graphs, tables, and schematics, drawing conclusions and making inferences based on those models.",
+    "Develop mathematical and statistical models such as formulas, functions, graphs, tables, and schematics using appropriate technology.",
+    "Communicate mathematical theories and ideas clearly and concisely to others in the oral and written form."
+   ],
+   "outcomes": [
+    "Calculate arithmetic, algebraic, geometric, spatial, and statistical quantities using appropriate technology.",
+    "Estimate arithmetic, algebraic, geometric, spatial, and statistical solutions.",
+    "Solve arithmetic, algebraic, geometric, spatial, and statistical expressions, equations, functions, and problems using appropriate technology.",
+    "Represent mathematical information numerically, symbolically, graphically, verbally, and visually using appropriate technology.",
+    "Interpret mathematical and statistical models such as formulas, functions, graphs, tables, and schematics, drawing conclusions and making inferences based on those models.",
+    "Develop mathematical and statistical models such as formulas, functions, graphs, tables, and schematics using appropriate technology.",
+    "Communicate mathematical theories and ideas clearly and concisely to others in the oral and written form."
+   ],
+   "programs": [],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "755d73b75c55194160c57e11e926e12cc4039da68ee78600398d27c1c4f3a0bd"
+  },
+  {
+   "key": "nursing",
+   "title": "Nursing",
+   "award": null,
+   "control_number": null,
+   "department": "Nursing",
+   "address": "https://catalog.vvc.edu/degrees-certificates/nursing/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to",
+    "Provide quality, safe, patient-centered nursing care using current evidence-based practices as a competent, entry-level professional nurse generalist.",
+    "Function within the scope and standards of practice as a competent, entry-level professional nurse generalist while incorporating all ethical and legal principles in a variety of health care settings for diverse patient populations.",
+    "Assimilate communication principles to foster collaborative relationships, using effective communication with the inter-professional health care team for the purpose of providing and improving patient outcomes as a competent, entry-level professional nurse generalist.",
+    "Integrate critical thinking principles to make sound clinical judgments necessary for providing safe patient care and promoting quality improvement as a competent, entry-level professional nurse generalist.",
+    "Integrate nursing informatics and competently demonstrate the use of technology to effectively communicate, manage and analyze data, prevent errors, and support decision-making as a competent, entry-level professional nurse generalist."
+   ],
+   "outcomes": [
+    "Provide quality, safe, patient-centered nursing care using current evidence-based practices as a competent, entry-level professional nurse generalist.",
+    "Function within the scope and standards of practice as a competent, entry-level professional nurse generalist while incorporating all ethical and legal principles in a variety of health care settings for diverse patient populations.",
+    "Assimilate communication principles to foster collaborative relationships, using effective communication with the inter-professional health care team for the purpose of providing and improving patient outcomes as a competent, entry-level professional nurse generalist.",
+    "Integrate critical thinking principles to make sound clinical judgments necessary for providing safe patient care and promoting quality improvement as a competent, entry-level professional nurse generalist.",
+    "Integrate nursing informatics and competently demonstrate the use of technology to effectively communicate, manage and analyze data, prevent errors, and support decision-making as a competent, entry-level professional nurse generalist."
+   ],
+   "programs": [],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "cac94f7114eb7ad44774001a8de3a9c4481aa55e50049abcf88d84a3386dfc2f"
+  },
+  {
+   "key": "paralegal-studies",
+   "title": "Paralegal Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Paralegal Studies",
+   "address": "https://catalog.vvc.edu/degrees-certificates/paralegal-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Describe the role and function of a paralegal.",
+    "Perform basic legal tasks."
+   ],
+   "outcomes": [
+    "Describe the role and function of a paralegal.",
+    "Perform basic legal tasks."
+   ],
+   "programs": [
+    {
+     "title": "Paralegal Studies",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Paralegal Studies",
+     "award": "AA"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "d164c95ccc3ff82af9ae897e93e682ff9866ce08d5e8dea998a39abafb76665e"
+  },
+  {
+   "key": "pharmacy-technician",
+   "title": "Pharmacy Technician",
+   "award": null,
+   "control_number": null,
+   "department": "Pharmacy Technician",
+   "address": "https://catalog.vvc.edu/degrees-certificates/pharmacy-technician/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Solve sample pharmaceutical dosing and calculation questions.",
+    "Demonstrate knowledge and understanding of federal and state laws and ethical leadership required for the healthcare professional."
+   ],
+   "outcomes": [
+    "Solve sample pharmaceutical dosing and calculation questions.",
+    "Demonstrate knowledge and understanding of federal and state laws and ethical leadership required for the healthcare professional."
+   ],
+   "programs": [
+    {
+     "title": "Pharmacy Principles",
+     "award": "Certificate of Completion"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "dbbb3d2e1693f9a44e4049cd7971f15b8c41d2637d5cbdd7a95f61457d8ea984"
+  },
+  {
+   "key": "philosophy",
+   "title": "Philosophy",
+   "award": null,
+   "control_number": null,
+   "department": "Philosophy",
+   "address": "https://catalog.vvc.edu/degrees-certificates/philosophy/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Define and discuss the methods and subject matter of the academic discipline of Philosophy.",
+    "Identify, discuss, and evaluate works of major philosophical importance in the history of Philosophy.",
+    "Reason effectively about values, including the application of ethical principles and ethical analysis of proposed solutions to social problems.",
+    "Recognize, analyze, evaluate, and apply inductive and deductive reasoning."
+   ],
+   "outcomes": [
+    "Define and discuss the methods and subject matter of the academic discipline of Philosophy.",
+    "Identify, discuss, and evaluate works of major philosophical importance in the history of Philosophy.",
+    "Reason effectively about values, including the application of ethical principles and ethical analysis of proposed solutions to social problems.",
+    "Recognize, analyze, evaluate, and apply inductive and deductive reasoning."
+   ],
+   "programs": [],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "b30ed8f93d0dbecf98a016d15d367fadb64fcc40c7e0034fa344e35aa1f3aa7e"
+  },
+  {
+   "key": "photography",
+   "title": "Photography",
+   "award": null,
+   "control_number": null,
+   "department": "Photography",
+   "address": "https://catalog.vvc.edu/degrees-certificates/photography/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate visual recognition and identification of significant artworks from major historical periods of Western and Non-Western traditions. Students will cultivate an understanding of the contribution of art to humanity with the intent to develop visual literacy.",
+    "Demonstrate intermediate mastery in a range of 2D/3D visual media; employ basic concepts in 2D design and drawing, or 3D design and drawing-for-sculpture; create portfolio ready, original artworks; and discuss and apply visual concepts and aesthetics from art history, contemporary art, and popular culture.",
+    "Demonstrate technical command in one or more fine art media.",
+    "Create a body of work that transmits specific intent, personal insight, and creative expression that meets the quality set forth by industry standards.",
+    "Prepare a professional portfolio demonstrating formal, conceptual, and technical development."
+   ],
+   "outcomes": [
+    "Demonstrate visual recognition and identification of significant artworks from major historical periods of Western and Non-Western traditions. Students will cultivate an understanding of the contribution of art to humanity with the intent to develop visual literacy.",
+    "Demonstrate intermediate mastery in a range of 2D/3D visual media; employ basic concepts in 2D design and drawing, or 3D design and drawing-for-sculpture; create portfolio ready, original artworks; and discuss and apply visual concepts and aesthetics from art history, contemporary art, and popular culture.",
+    "Demonstrate technical command in one or more fine art media.",
+    "Create a body of work that transmits specific intent, personal insight, and creative expression that meets the quality set forth by industry standards.",
+    "Prepare a professional portfolio demonstrating formal, conceptual, and technical development."
+   ],
+   "programs": [
+    {
+     "title": "Photography",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "0062c36a725b2dfc2f0d08d8cee97e7776126e665e0b781cfc1e697a9a004038"
+  },
+  {
+   "key": "physical-therapy-services",
+   "title": "Physical Therapy Services",
+   "award": null,
+   "control_number": null,
+   "department": "Physical Therapy Services",
+   "address": "https://catalog.vvc.edu/degrees-certificates/physical-therapy-services/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health, and public health, including nutrition.",
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective."
+   ],
+   "outcomes": [
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health, and public health, including nutrition.",
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective."
+   ],
+   "programs": [
+    {
+     "title": "Physical Therapy Aide",
+     "award": "Certification of Completion"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "cf55a3bab2e6f8f250aeae5d1ae591b7b67522e1e53313f14dd6e160f0928e69"
+  },
+  {
+   "key": "physics",
+   "title": "Physics",
+   "award": null,
+   "control_number": null,
+   "department": "Physics",
+   "address": "https://catalog.vvc.edu/degrees-certificates/physics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Apply theories to solve problems using lower division level knowledge of mechanics, heat, waves, optics, electricity and magnetism, and modern physics.",
+    "Use common laboratory instruments to make measurements in the areas of mechanics, waves, electricity and magnetism, heat and thermodynamics, and optics.",
+    "Clearly communicate results of scientific inquiries in both oral and written form."
+   ],
+   "outcomes": [
+    "Apply theories to solve problems using lower division level knowledge of mechanics, heat, waves, optics, electricity and magnetism, and modern physics.",
+    "Use common laboratory instruments to make measurements in the areas of mechanics, waves, electricity and magnetism, heat and thermodynamics, and optics.",
+    "Clearly communicate results of scientific inquiries in both oral and written form."
+   ],
+   "programs": [],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "173b87c49516bef7f5f42437afafcb0d997e2992c6ba50bf25cb41d5a33bf72e"
+  },
+  {
+   "key": "political-science",
+   "title": "Political Science",
+   "award": null,
+   "control_number": null,
+   "department": "Political Science",
+   "address": "https://catalog.vvc.edu/degrees-certificates/political-science/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate a breadth of knowledge and critical thinking skills as related to political theory, institutional politics, and political behavior.",
+    "Analyze political and social issues within a wide variety of assigned formats.",
+    "Recognize the relationships among political actors amongst the different levels of political systems and the political processes for policy development."
+   ],
+   "outcomes": [
+    "Demonstrate a breadth of knowledge and critical thinking skills as related to political theory, institutional politics, and political behavior.",
+    "Analyze political and social issues within a wide variety of assigned formats.",
+    "Recognize the relationships among political actors amongst the different levels of political systems and the political processes for policy development."
+   ],
+   "programs": [
+    {
+     "title": "Political Science",
+     "award": "AA-T"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "bb69d534f2b2709121401f7500e3903bd5983217799a8dd534825ca12b7abe1f"
+  },
+  {
+   "key": "psychology",
+   "title": "Psychology",
+   "award": null,
+   "control_number": null,
+   "department": "Psychology",
+   "address": "https://catalog.vvc.edu/degrees-certificates/psychology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of the program, students should be able to:",
+    "Demonstrate a breadth of knowledge and critical thinking skills as related to human behavior and mental processes.",
+    "Apply the scientific method to distinguish science from pseudoscience as it relates to behavior and mental processes.",
+    "Communicate scientifically to peers and to the community.",
+    "Demonstrate a general understanding of typical and atypical human development and functioning.",
+    "Effectively communicate with others to solve problems.",
+    "Develop beginner-level communication skills to work with diverse populations in educational, mental-health, and social services positions."
+   ],
+   "outcomes": [
+    "Demonstrate a breadth of knowledge and critical thinking skills as related to human behavior and mental processes.",
+    "Apply the scientific method to distinguish science from pseudoscience as it relates to behavior and mental processes.",
+    "Communicate scientifically to peers and to the community.",
+    "Demonstrate a general understanding of typical and atypical human development and functioning.",
+    "Effectively communicate with others to solve problems.",
+    "Develop beginner-level communication skills to work with diverse populations in educational, mental-health, and social services positions."
+   ],
+   "programs": [
+    {
+     "title": "Applied Developmental Psychology",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Psychology",
+     "award": "AA-T"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "f590fc70fa52559d80a972cee1cf7adcc0a0731fb25ffb7b7b3e6ee15e4ab3ac"
+  },
+  {
+   "key": "religious-studies",
+   "title": "Religious Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Religious Studies",
+   "address": "https://catalog.vvc.edu/degrees-certificates/religious-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Discuss and apply the central theoretical concepts and methods of the discipline of Religious Studies.",
+    "Critically analyze religious conceptions and behavior in a variety of historical, social, and cultural contexts.",
+    "Discuss works of major religious importance.",
+    "Discuss the role of religious understanding in proposed solutions to social problems and the exercise of responsible national and global citizenship."
+   ],
+   "outcomes": [
+    "Discuss and apply the central theoretical concepts and methods of the discipline of Religious Studies.",
+    "Critically analyze religious conceptions and behavior in a variety of historical, social, and cultural contexts.",
+    "Discuss works of major religious importance.",
+    "Discuss the role of religious understanding in proposed solutions to social problems and the exercise of responsible national and global citizenship."
+   ],
+   "programs": [],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "5185e6ab50a780d4505b08403b6cdaf7bfccca9d73386d2c8f5065e43332165b"
+  },
+  {
+   "key": "respiratory-therapy",
+   "title": "Respiratory Therapy",
+   "award": null,
+   "control_number": null,
+   "department": "Respiratory Therapy",
+   "address": "https://catalog.vvc.edu/degrees-certificates/respiratory-therapy/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "The Victor Valley College Respiratory Program's overall goal is to prepare graduates with demonstrated competence in the cognitive (knowledge), psychomotor (skills), and effective (behavior) learning domains of respiratory care practice as performed by registered respiratory therapists (RRTs). The goals are assessed in using program learning outcomes (PLO's)",
+    "Upon completion of this program, students should be able to:",
+    "Demonstrate the ability to comprehend, apply, and evaluate clinical information relative to their role as an advanced-practiced therapist (Cognitive Domain)",
+    "Demonstrate the technical proficiency in all skills necessary to fulfill the role of Registered Respiratory Therapist (Psychomotor Domain).",
+    "Demonstrate behaviors consistent with professionalism and meet employer expectations for the Registered Respiratory Therapist (Affective Domain).",
+    "Prepare graduates with demonstrated advanced competence in the cognitive (knowledge), psychomotor (skills), and affective (behavior) learning domains of advanced respiratory care practice as performed by case managers focused on cardiopulmonary disorders.",
+    "Prepare graduates with demonstrated advanced competence in the cognitive (knowledge), psychomotor (skills), and affective (behavior) learning domains of advanced respiratory care practice as performed by registered respiratory therapists (RRTs).",
+    "Prepare leaders for the field of respiratory care through the acquisition of skills of advanced clinical practice, management, and education."
+   ],
+   "outcomes": [
+    "Demonstrate the ability to comprehend, apply, and evaluate clinical information relative to their role as an advanced-practiced therapist (Cognitive Domain)",
+    "Demonstrate the technical proficiency in all skills necessary to fulfill the role of Registered Respiratory Therapist (Psychomotor Domain).",
+    "Demonstrate behaviors consistent with professionalism and meet employer expectations for the Registered Respiratory Therapist (Affective Domain).",
+    "Prepare graduates with demonstrated advanced competence in the cognitive (knowledge), psychomotor (skills), and affective (behavior) learning domains of advanced respiratory care practice as performed by case managers focused on cardiopulmonary disorders.",
+    "Prepare graduates with demonstrated advanced competence in the cognitive (knowledge), psychomotor (skills), and affective (behavior) learning domains of advanced respiratory care practice as performed by registered respiratory therapists (RRTs).",
+    "Prepare leaders for the field of respiratory care through the acquisition of skills of advanced clinical practice, management, and education."
+   ],
+   "programs": [
+    {
+     "title": "Bachelor of Science in Respiratory Therapy",
+     "award": "BS"
+    },
+    {
+     "title": "Case Management with a Cardiopulmonary Focus",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Respiratory Therapy",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Respiratory Therapy",
+     "award": "AS"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "73abd77f4ada08365ddcc2adb536f4cc51e76fad3ba8d60510ae69c89efd3248"
+  },
+  {
+   "key": "restaurant-management",
+   "title": "Restaurant Management",
+   "award": null,
+   "control_number": null,
+   "department": "Restaurant Management",
+   "address": "https://catalog.vvc.edu/degrees-certificates/restaurant-management/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Analyze and evaluate procedures for preventing food borne illnesses through the flow of food specifically: purchasing, receiving, storage, preparation and service.",
+    "Demonstrate advanced culinary techniques for various foods and beverages in both front and back of the house.",
+    "Demonstrate proficiency utilizing the five functions of management in the foodservice setting",
+    "Develop measurable skill-based learning objectives in specific areas of front of the house and back of the house operations."
+   ],
+   "outcomes": [
+    "Analyze and evaluate procedures for preventing food borne illnesses through the flow of food specifically: purchasing, receiving, storage, preparation and service.",
+    "Demonstrate advanced culinary techniques for various foods and beverages in both front and back of the house.",
+    "Demonstrate proficiency utilizing the five functions of management in the foodservice setting",
+    "Develop measurable skill-based learning objectives in specific areas of front of the house and back of the house operations."
+   ],
+   "programs": [
+    {
+     "title": "Complete Fundamentals of Catering",
+     "award": "Certificate of Career Preparation"
+    },
+    {
+     "title": "Restaurant Management",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Restaurant Management",
+     "award": "AS"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "5e569a0991ba06166a87ffee8ffe476a88f87aa27298778ad56157ba409d20d8"
+  },
+  {
+   "key": "sociology",
+   "title": "Sociology",
+   "award": null,
+   "control_number": null,
+   "department": "Sociology",
+   "address": "https://catalog.vvc.edu/degrees-certificates/sociology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "Discuss and critically evaluate aspects of groups, cultures, and society.",
+    "Identify and review sociological perspectives and theory.",
+    "Describe and analyze social issues and social problems.",
+    "Recognize and utilize statistics and research methods for sociology.",
+    "Discuss and demonstrate an understanding of cultural differences and social diversity.",
+    "Use the sociological perspective to critically analyze personal experiences and social issues.",
+    "Identify and define the basic concepts, theories, and perspectives of sociology."
+   ],
+   "outcomes": [
+    "Discuss and critically evaluate aspects of groups, cultures, and society.",
+    "Identify and review sociological perspectives and theory.",
+    "Describe and analyze social issues and social problems.",
+    "Recognize and utilize statistics and research methods for sociology.",
+    "Discuss and demonstrate an understanding of cultural differences and social diversity.",
+    "Use the sociological perspective to critically analyze personal experiences and social issues.",
+    "Identify and define the basic concepts, theories, and perspectives of sociology."
+   ],
+   "programs": [
+    {
+     "title": "Social Justice Studies: General",
+     "award": "AA-T"
+    },
+    {
+     "title": "Sociological Foundations",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Sociology",
+     "award": "AA-T"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "4634d4cd9e5eac294e84b7062724b7e3fda0a8e3edda47dc79aa11db8481f1b6"
+  },
+  {
+   "key": "theater-arts",
+   "title": "Theater Arts",
+   "award": null,
+   "control_number": null,
+   "department": "Theater Arts",
+   "address": "https://catalog.vvc.edu/degrees-certificates/theater-arts/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of the program, students should be able to:",
+    "Students will understand the traditions of theatre while exploring their own creative opportunities.",
+    "Students will gain experience through high quality productions and industry standard equipment."
+   ],
+   "outcomes": [
+    "Students will understand the traditions of theatre while exploring their own creative opportunities.",
+    "Students will gain experience through high quality productions and industry standard equipment."
+   ],
+   "programs": [],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "f7161a7a3b9afd29b7d52c98667220c21386efdcfb2c8882cd339ab4dd672369"
+  },
+  {
+   "key": "welding",
+   "title": "Welding",
+   "award": null,
+   "control_number": null,
+   "department": "Welding",
+   "address": "https://catalog.vvc.edu/degrees-certificates/welding/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "A student receiving a degree or certificate in this field will be able to:",
+    "Demonstrate acceptable safety practices daily in order to prevent injuries of any type.",
+    "Practice and perform welder qualification testing at the appropriate level for the course.",
+    "Interpret drawings and welding symbols in order to weld the correct weld type and size per the detailed joint design.",
+    "Practice and demonstrate welding and cutting job practices in multiple processes appropriate for being a combination welder."
+   ],
+   "outcomes": [
+    "Demonstrate acceptable safety practices daily in order to prevent injuries of any type.",
+    "Practice and perform welder qualification testing at the appropriate level for the course.",
+    "Interpret drawings and welding symbols in order to weld the correct weld type and size per the detailed joint design.",
+    "Practice and demonstrate welding and cutting job practices in multiple processes appropriate for being a combination welder."
+   ],
+   "programs": [
+    {
+     "title": "Welding",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Welding",
+     "award": "AS"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "69b1b53231f80603c1360b12a65d524da4db8a7d7b5b3cb4b1b99b42491a911d"
+  },
+  {
+   "key": "work-force-preparation",
+   "title": "Work Force Preparation",
+   "award": null,
+   "control_number": null,
+   "department": "Work Force Preparation",
+   "address": "https://catalog.vvc.edu/degrees-certificates/work-force-preparation/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+    "Upon completion of this program, students should be able to:",
+    "The learner will evaluate and assess their practical and functional skill sets, as they relate to the hiring and employment process, to include academics, social media, resume writing, and 21st century skills.",
+    "Explore the opportunities of employment while identifying industry employment requirements.",
+    "Identify the importance of efficient communication, problem-solving, and decision-making skills in the workforce, as well as the positive impact overall wellness has on workforce success."
+   ],
+   "outcomes": [
+    "The learner will evaluate and assess their practical and functional skill sets, as they relate to the hiring and employment process, to include academics, social media, resume writing, and 21st century skills.",
+    "Explore the opportunities of employment while identifying industry employment requirements.",
+    "Identify the importance of efficient communication, problem-solving, and decision-making skills in the workforce, as well as the positive impact overall wellness has on workforce success."
+   ],
+   "programs": [
+    {
+     "title": "Career and Industry Exploration",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Career Preparation",
+     "award": "Certificate of Completion"
+    },
+    {
+     "title": "Career Success",
+     "award": "Certificate of Completion"
+    }
+   ],
+   "covers": "Program Learning Outcomes (PLOs) are statements of the kind of learning a program hopes a student will achieve. The PLOs describe the knowledge, skills, problem-solving, communication, and values that apply to all certificates and/or degrees within that program.",
+   "page_sha256": "3ff40caea6de0a5386e2681cd0307bf7de7f5ead30f6d24f47be8e3af271be8f"
+  }
+ ]
+}

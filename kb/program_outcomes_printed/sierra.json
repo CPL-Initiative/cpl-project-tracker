@@ -1,0 +1,1459 @@
+{
+ "_readme": "The learning outcomes Sierra College prints, one row a department's list, and the programs the college puts under a department; filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Sierra College",
+ "slug": "sierra",
+ "road": "department_page",
+ "source": "https://catalog.sierracollege.edu/departments/",
+ "read_date": "2026-12-28",
+ "read_runs": [
+  "52156348010",
+  "52307021836",
+  "52309505323"
+ ],
+ "program_pages_with_no_outcomes": [],
+ "lines_no_rule_reads": [],
+ "pages_not_read": [],
+ "programs_from": {
+  "address": "https://catalog.sierracollege.edu/degrees-certificates/",
+  "page_sha256": "cc548d0478752969692efb8bd56fa65cd2ceccea1712d35164d807365c92ad2f"
+ },
+ "counts": {
+  "departments": 32,
+  "lists": 30,
+  "outcomes": 143
+ },
+ "departments": [
+  {
+   "key": "administration-justice",
+   "title": "Administration of Justice",
+   "award": null,
+   "control_number": null,
+   "department": "Administration of Justice",
+   "address": "https://catalog.sierracollege.edu/departments/administration-justice/",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "Justify the importance of ethical behavior as it relates to the social contract between citizens and the justice system.",
+    "Demonstrate effective oral and written communication skills.",
+    "Demonstrate competency in the functional relationships between the three components of the criminal justice system (Law Enforcement, Courts, and Corrections).",
+    "Develop skills necessary to successfully engage a career in the Administration of Justice field.",
+    "Analyze and critically evaluate information to solve problems within the Criminal Justice field.",
+    "Analyze and apply constitutional and legal principals to the Administration of Justice contemporary society."
+   ],
+   "outcomes": [
+    "Justify the importance of ethical behavior as it relates to the social contract between citizens and the justice system.",
+    "Demonstrate effective oral and written communication skills.",
+    "Demonstrate competency in the functional relationships between the three components of the criminal justice system (Law Enforcement, Courts, and Corrections).",
+    "Develop skills necessary to successfully engage a career in the Administration of Justice field.",
+    "Analyze and critically evaluate information to solve problems within the Criminal Justice field.",
+    "Analyze and apply constitutional and legal principals to the Administration of Justice contemporary society."
+   ],
+   "programs": [
+    {
+     "title": "Administration of Justice for Transfer",
+     "award": "AS-T Degree"
+    },
+    {
+     "title": "Administration of Justice—Corrections",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Administration of Justice—Courts",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Administration of Justice—Law Enforcement",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Reserve Peace Officer",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "page_sha256": "bc6a014b6887815ffd2452cec8c27685748766b0226c5727ccbe45d8c6b07c44"
+  },
+  {
+   "key": "advanced-manufacturing",
+   "title": "Advanced Manufacturing",
+   "award": null,
+   "control_number": null,
+   "department": "Advanced Manufacturing",
+   "address": "https://catalog.sierracollege.edu/departments/advanced-manufacturing/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Create and analyze basic CAD drawing files for use in mechanical systems",
+    "Evaluate an industrial process based on principles of Computer Integrated Manufacturing",
+    "Identify necessary tools and describe tool offsets and part offsets for machining designed parts",
+    "Design programing using CAM and basic G code to machine parts on a CNC turning center and CNC milling center that meet the part specification",
+    "Describe and evaluate Geometric Dimensioning and tolerancing of parts from design"
+   ],
+   "outcomes": [
+    "Create and analyze basic CAD drawing files for use in mechanical systems",
+    "Evaluate an industrial process based on principles of Computer Integrated Manufacturing",
+    "Identify necessary tools and describe tool offsets and part offsets for machining designed parts",
+    "Design programing using CAM and basic G code to machine parts on a CNC turning center and CNC milling center that meet the part specification",
+    "Describe and evaluate Geometric Dimensioning and tolerancing of parts from design"
+   ],
+   "programs": [
+    {
+     "title": "Advanced Manufacturing - CNC Programming and Operation",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Mechanical Computer Aided Design and Drafting",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Advanced Manufacturing - CNC Programming and Operation",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Mechanical Computer Aided Design and Drafting",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Mechanical Drafting Specialist",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "33154c105109f7a4944adfc85bb6a97918d0c8a15711be714026e2b62b2da402"
+  },
+  {
+   "key": "agriculture",
+   "title": "Agriculture",
+   "award": null,
+   "control_number": null,
+   "department": "Agriculture",
+   "address": "https://catalog.sierracollege.edu/departments/agriculture/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Assess the interdependence of relationships that exist between plants, animals, the environment and humans.",
+    "Evaluate the economic importance of agriculture to various societies/cultures.",
+    "Assess the impacts of agricultural production practices on the environment and society.",
+    "Relate the biology of plants and or animals to agricultural management practices."
+   ],
+   "outcomes": [
+    "Assess the interdependence of relationships that exist between plants, animals, the environment and humans.",
+    "Evaluate the economic importance of agriculture to various societies/cultures.",
+    "Assess the impacts of agricultural production practices on the environment and society.",
+    "Relate the biology of plants and or animals to agricultural management practices."
+   ],
+   "programs": [
+    {
+     "title": "Forest Science and Management",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Sustainable Agriculture",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Forest Science and Management",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Sustainable Agriculture",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Sustainable Agriculture Business",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Urban and Wildland Forestry",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "8cd6b48ce9ad6e899f1c2f684e7ef1dfc72d50a786b046cbe80f4f035bf80fbc"
+  },
+  {
+   "key": "alh",
+   "title": "Allied Health",
+   "award": null,
+   "control_number": null,
+   "department": "Allied Health",
+   "address": "https://catalog.sierracollege.edu/departments/alh/",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "Demonstrate an understanding of the functions of the organ systems of the human body.",
+    "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+    "Understand and apply foundational knowledge for a future allied health career or program of study."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of the functions of the organ systems of the human body.",
+    "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+    "Understand and apply foundational knowledge for a future allied health career or program of study."
+   ],
+   "programs": [
+    {
+     "title": "Allied Health—General Option",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Allied Health—Pre-Nursing Option",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Surgical Technology",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Allied Health—General Option",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Medical Assisting",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Surgical Technology",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Phlebotomy",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Registered Behavioral Technician (RBT)",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "9818ac14c9329feda33cad8446f7af89defb9adaff30c6f27263e6714957b79d"
+  },
+  {
+   "key": "applied-art-design",
+   "title": "Applied Art and Design",
+   "award": null,
+   "control_number": null,
+   "department": "Applied Art and Design",
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+    "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+    "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+    "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+    "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+    "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects."
+   ],
+   "outcomes": [
+    "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+    "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+    "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+    "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+    "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+    "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects."
+   ],
+   "programs": [
+    {
+     "title": "Applied Art and Design—Digital Media",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Applied Art and Design—Film and Video Production",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Applied Art and Design—Graphic Design",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Applied Art and Design—Illustration",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Applied Art and Design—Web and Interaction Design",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Applied Art and Design—Digital Media",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Applied Art and Design—Film and Video Production",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Applied Art and Design—Graphic Design",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Applied Art and Design—Illustration",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Applied Art and Design—Web and Interaction Design",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Animation and Motion Graphics",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Creative Entrepreneurship",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Graphic Design",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Illustration",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Video Production and Editing",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Visual Media",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Web Design",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "b98669616c59e4a120837896834f6d47176e768f12003386d95bdb633644420a"
+  },
+  {
+   "key": "biological-sciences",
+   "title": "Biological Sciences",
+   "award": null,
+   "control_number": null,
+   "department": "Biological Sciences",
+   "address": "https://catalog.sierracollege.edu/departments/biological-sciences/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Apply the scientific method to design, conduct experiments, and test hypotheses.",
+    "Conduct scientific literature review, critically evaluate, and interpret biological information.",
+    "Outline the organization and integration of biological systems.",
+    "Apply laboratory and/or field skills necessary to answer biological questions.",
+    "As an informed and responsible individual, evaluate contemporary biological issues that have social and/or ethical implications."
+   ],
+   "outcomes": [
+    "Apply the scientific method to design, conduct experiments, and test hypotheses.",
+    "Conduct scientific literature review, critically evaluate, and interpret biological information.",
+    "Outline the organization and integration of biological systems.",
+    "Apply laboratory and/or field skills necessary to answer biological questions.",
+    "As an informed and responsible individual, evaluate contemporary biological issues that have social and/or ethical implications."
+   ],
+   "programs": [
+    {
+     "title": "Biology for Transfer",
+     "award": "AS-T Degree"
+    },
+    {
+     "title": "Biological Sciences",
+     "award": "AS Degree"
+    }
+   ],
+   "page_sha256": "8cc2d5bf7b0817d600c82ab9435ac7561e7c228aa92eaf06ca6adfa918f28acc"
+  },
+  {
+   "key": "buildingindustries",
+   "title": "Building Industries",
+   "award": null,
+   "control_number": null,
+   "department": "Building Industries",
+   "address": "https://catalog.sierracollege.edu/departments/buildingindustries/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Demonstrate a fundamental understanding of the construction and energy industries and identify career pathways and opportunities.",
+    "Identify code compliant construction.",
+    "Demonstrate safety compliance in the construction and energy industries.",
+    "Utilize fundamental building principles to lay out and construct structures and systems.",
+    "Explain the principles of Green Building and prescribe building solutions utilizing emerging technology."
+   ],
+   "outcomes": [
+    "Demonstrate a fundamental understanding of the construction and energy industries and identify career pathways and opportunities.",
+    "Identify code compliant construction.",
+    "Demonstrate safety compliance in the construction and energy industries.",
+    "Utilize fundamental building principles to lay out and construct structures and systems.",
+    "Explain the principles of Green Building and prescribe building solutions utilizing emerging technology."
+   ],
+   "programs": [
+    {
+     "title": "Construction Management",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Drafting Architectural/Civil",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Drafting Architectural/Civil",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Facilities Automation and Building Energy",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Architectural Drafting Specialist",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Construction Basics",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Construction Fundamentals",
+     "award": "Noncredit Certificate of Completion"
+    },
+    {
+     "title": "Energy Surveying and Lighting Retrofits",
+     "award": "Noncredit Certificate of Completion"
+    }
+   ],
+   "page_sha256": "3da442a086f06d601ea8d3d852b965d8e4f397c177244c9b9feda5fb7d65748c"
+  },
+  {
+   "key": "business",
+   "title": "Business",
+   "award": null,
+   "control_number": null,
+   "department": "Business",
+   "address": "https://catalog.sierracollege.edu/departments/business/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Communicate effectively in written and oral forms.",
+    "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+    "Identify and apply ethical principles and responsible citizenship behavior.",
+    "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
+   ],
+   "outcomes": [
+    "Communicate effectively in written and oral forms.",
+    "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+    "Identify and apply ethical principles and responsible citizenship behavior.",
+    "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
+   ],
+   "programs": [
+    {
+     "title": "Business Administration for Transfer 2.0",
+     "award": "AS-T Degree"
+    },
+    {
+     "title": "Administrative Office Specialist",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Accounting",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "General Business",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Innovation and Entrepreneurship",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Management",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Marketing",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Real Estate",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Accounting",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Administrative Office Specialist",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Innovation and Entrepreneurship",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "General Business",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Management",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Marketing",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Real Estate",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Retail Management",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Administrative Office Specialist",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Innovation and Entrepreneurship",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Entrepreneurship for Makers",
+     "award": "Noncredit Certificate of Completion"
+    }
+   ],
+   "page_sha256": "c034d63dd70eeb8fe96b9beaad521fa6b66f8897cd3decdf94b7559cb05d05d4"
+  },
+  {
+   "key": "chemistry",
+   "title": "Chemistry",
+   "award": null,
+   "control_number": null,
+   "department": "Chemistry",
+   "address": "https://catalog.sierracollege.edu/departments/chemistry/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Demonstrate proficiency in chemistry concepts by scoring above the national median in the subject matter ACS (American Chemical Society) exams.",
+    "Demonstrate proficiency in scientific communication.",
+    "Apply critical thinking skills to problem solving."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in chemistry concepts by scoring above the national median in the subject matter ACS (American Chemical Society) exams.",
+    "Demonstrate proficiency in scientific communication.",
+    "Apply critical thinking skills to problem solving."
+   ],
+   "programs": [
+    {
+     "title": "Chemistry for Transfer",
+     "award": "AS-T"
+    },
+    {
+     "title": "Chemistry",
+     "award": "AS Degree"
+    },
+    {
+     "title": "University of California Transfer Pathway (UCTP): Chemistry",
+     "award": "AS-T"
+    }
+   ],
+   "page_sha256": "775a648bb198804cc28ce9194c3f5e2058da8b950f857904225644fb60baeb96"
+  },
+  {
+   "key": "earth-science",
+   "title": "Earth Science",
+   "award": null,
+   "control_number": null,
+   "department": "Earth Science",
+   "address": "https://catalog.sierracollege.edu/departments/earth-science/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Apply the fundamental principles of Earth Science to natural phenomena.",
+    "Solve Earth Science problems using field data.",
+    "Critique, properly manipulate, and present laboratory data needed to solve Earth Science problems.",
+    "Assemble and critique literature relevant to Earth Science investigations.",
+    "Relate Earth Science concepts to real events such as earthquakes, volcanic eruptions, or sever weather events."
+   ],
+   "outcomes": [
+    "Apply the fundamental principles of Earth Science to natural phenomena.",
+    "Solve Earth Science problems using field data.",
+    "Critique, properly manipulate, and present laboratory data needed to solve Earth Science problems.",
+    "Assemble and critique literature relevant to Earth Science investigations.",
+    "Relate Earth Science concepts to real events such as earthquakes, volcanic eruptions, or sever weather events."
+   ],
+   "programs": [
+    {
+     "title": "Geology for Transfer",
+     "award": "AS-T Degree"
+    },
+    {
+     "title": "Geology",
+     "award": "AS Degree"
+    }
+   ],
+   "page_sha256": "25c985d79a6e1388fff307c61e2ab76420deb73e8de6b0a92ef4d7100ad9704c"
+  },
+  {
+   "key": "education",
+   "title": "Education",
+   "award": null,
+   "control_number": null,
+   "department": "Education",
+   "address": "https://catalog.sierracollege.edu/departments/education/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Identify principles that underlie effective relationships with others, basic observation tools, and basic lesson plans.",
+    "Identify academic requirements and experiences needed to obtain a teaching credential.",
+    "Define the role and function of the teacher in the public elementary school setting.",
+    "Explain the ways in which a student's social environment, motivation, and behavior impact student learning."
+   ],
+   "outcomes": [
+    "Identify principles that underlie effective relationships with others, basic observation tools, and basic lesson plans.",
+    "Identify academic requirements and experiences needed to obtain a teaching credential.",
+    "Define the role and function of the teacher in the public elementary school setting.",
+    "Explain the ways in which a student's social environment, motivation, and behavior impact student learning."
+   ],
+   "programs": [
+    {
+     "title": "Elementary Teacher Education for Transfer",
+     "award": "AA-T Degree"
+    },
+    {
+     "title": "Liberal Studies—Elementary Education",
+     "award": "AA Degree"
+    }
+   ],
+   "page_sha256": "f43b5d0b53f3875f5cf359a79094961fc1cb552535b26d41fe2b481914df5462"
+  },
+  {
+   "key": "engineering",
+   "title": "Engineering",
+   "award": null,
+   "control_number": null,
+   "department": "Engineering",
+   "address": "https://catalog.sierracollege.edu/departments/engineering/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Identify and differentiate between the attributes of the various engineering disciplines as related to education and the workforce.",
+    "Read, analyze, and compose industry standard technical engineering drawings.",
+    "Model physical systems correctly through the use of engineering concepts and then apply advanced mathematical techniques to solve the system.",
+    "Create technical reports that identify, analyze, and assess results taken from experiments that are performed within the engineering lab.",
+    "Construct actual physical models from instructions and diagrams given to them by an instructor."
+   ],
+   "outcomes": [
+    "Identify and differentiate between the attributes of the various engineering disciplines as related to education and the workforce.",
+    "Read, analyze, and compose industry standard technical engineering drawings.",
+    "Model physical systems correctly through the use of engineering concepts and then apply advanced mathematical techniques to solve the system.",
+    "Create technical reports that identify, analyze, and assess results taken from experiments that are performed within the engineering lab.",
+    "Construct actual physical models from instructions and diagrams given to them by an instructor."
+   ],
+   "programs": [
+    {
+     "title": "Engineering",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Civil Engineering Technology",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "General Engineering Technology",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "page_sha256": "895c1cb45fa3894ae25789e87bc619782647c9b905a924bb142b4f623c1df425"
+  },
+  {
+   "key": "ethnic-studies",
+   "title": "Ethnic Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Ethnic Studies",
+   "address": "https://catalog.sierracollege.edu/departments/ethnic-studies/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Read and discuss the influences of race, ethnicity, religion, economic status, gender, and sexual orientation.",
+    "Evaluate and examine theories of race relations and the persistence of racism, classism, and sexism.",
+    "Analyze the concepts of individual/institutional racism, cycles of oppression, matrix of domination and policies of exclusion.",
+    "Identify, recognize and appreciate the extensive contributions of historically marginalized people in the formation of the U.S."
+   ],
+   "outcomes": [
+    "Read and discuss the influences of race, ethnicity, religion, economic status, gender, and sexual orientation.",
+    "Evaluate and examine theories of race relations and the persistence of racism, classism, and sexism.",
+    "Analyze the concepts of individual/institutional racism, cycles of oppression, matrix of domination and policies of exclusion.",
+    "Identify, recognize and appreciate the extensive contributions of historically marginalized people in the formation of the U.S."
+   ],
+   "programs": [
+    {
+     "title": "Chicana/o Studies, Latina/o Studies for Transfer",
+     "award": "AA-T"
+    },
+    {
+     "title": "Chicana and Chicano Studies",
+     "award": "AA Degree"
+    },
+    {
+     "title": "Social and Behavioral Sciences",
+     "award": "AA/AS Degree"
+    }
+   ],
+   "page_sha256": "5fe86a9958d204a56fd7d751f5c79121a346550668e62cc79341205e20c987b4"
+  },
+  {
+   "key": "fire-technology",
+   "title": "Fire Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Fire Technology",
+   "address": "https://catalog.sierracollege.edu/departments/fire-technology/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Analyze and apply measures to resolve problems in areas of fire suppression, fire prevention and EMS.",
+    "Recognize the importance of ethics, professionalism and diversity within the fire technology field.",
+    "Communicate effectively in both oral presentations and written reports.",
+    "Demonstrate technical, cognitive, and psycho‐motor skills necessary to achieve and maintain employment in the fire service.",
+    "Demonstrate knowledge and understanding of the fire service industry."
+   ],
+   "outcomes": [
+    "Analyze and apply measures to resolve problems in areas of fire suppression, fire prevention and EMS.",
+    "Recognize the importance of ethics, professionalism and diversity within the fire technology field.",
+    "Communicate effectively in both oral presentations and written reports.",
+    "Demonstrate technical, cognitive, and psycho‐motor skills necessary to achieve and maintain employment in the fire service.",
+    "Demonstrate knowledge and understanding of the fire service industry."
+   ],
+   "programs": [
+    {
+     "title": "Fire Company Officer",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Fire Technology",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Fire Academy",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Fire Company Officer",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Fire Technology",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "page_sha256": "bca0da3fc5742e75b0e0243189d5da2e02e40e53127a7a2a9bc51bfe70673612"
+  },
+  {
+   "key": "health-sciences",
+   "title": "Health Sciences",
+   "award": null,
+   "control_number": null,
+   "department": "Health Sciences",
+   "address": "https://catalog.sierracollege.edu/departments/health-sciences/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Demonstrate and confirm knowledge of current industry standards by successfully completing all course requirements and successfully passing the certifying written examination of the National Registry of Emergency Medical Technicians.",
+    "Demonstrate effective and clear communication skills required for patient care, completing critical skills and incident management, using both verbal and written medical summarizations.",
+    "Demonstrate ability to perform a primary assessment on a medical or trauma patient, manage a simulated emergency scenario, and determine the appropriate critical care interventions.",
+    "Determine the role of legal, ethical, and professional standards of conduct within the Emergency Medical Services and other health care professions.",
+    "Demonstrate proficiency of all required practical skills as mandated to qualify for the National Registry of Emergency Medical Technicians Certification and for EMT and EMR licensing with the State of California."
+   ],
+   "outcomes": [
+    "Demonstrate and confirm knowledge of current industry standards by successfully completing all course requirements and successfully passing the certifying written examination of the National Registry of Emergency Medical Technicians.",
+    "Demonstrate effective and clear communication skills required for patient care, completing critical skills and incident management, using both verbal and written medical summarizations.",
+    "Demonstrate ability to perform a primary assessment on a medical or trauma patient, manage a simulated emergency scenario, and determine the appropriate critical care interventions.",
+    "Determine the role of legal, ethical, and professional standards of conduct within the Emergency Medical Services and other health care professions.",
+    "Demonstrate proficiency of all required practical skills as mandated to qualify for the National Registry of Emergency Medical Technicians Certification and for EMT and EMR licensing with the State of California."
+   ],
+   "programs": [
+    {
+     "title": "Emergency Medical Sciences",
+     "award": "AS degree"
+    },
+    {
+     "title": "Health Science",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Paramedicine",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Emergency Medical Sciences",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Paramedicine",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Advanced Emergency Medical Technician",
+     "award": "Skills Certificate (AEMT)"
+    },
+    {
+     "title": "Emergency Medical Technician",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Pre-Paramedic",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "84dfa5a7b490a9eb9c9385501388e6bb022fc1d4b4a1745bb74e6885d349ce54"
+  },
+  {
+   "key": "human-development-family",
+   "title": "Human Development and Family",
+   "award": null,
+   "control_number": null,
+   "department": "Human Development and Family",
+   "address": "https://catalog.sierracollege.edu/departments/human-development-family/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Identify and evaluate factors that influence child/human development from various theoretical perspectives and current research findings.",
+    "Analyze early childhood lab sites and/or community schools for developmentally appropriate practices and program effectiveness.",
+    "Exhibit professionalism within the field of Early Childhood Education by demonstrating skills relevant to the field that include incorporating meaningful curriculum, content knowledge, culturally and linguistically appropriate learning environments, and observation, documentation, and assessment of young children."
+   ],
+   "outcomes": [
+    "Identify and evaluate factors that influence child/human development from various theoretical perspectives and current research findings.",
+    "Analyze early childhood lab sites and/or community schools for developmentally appropriate practices and program effectiveness.",
+    "Exhibit professionalism within the field of Early Childhood Education by demonstrating skills relevant to the field that include incorporating meaningful curriculum, content knowledge, culturally and linguistically appropriate learning environments, and observation, documentation, and assessment of young children."
+   ],
+   "programs": [
+    {
+     "title": "Early Childhood Education for Transfer",
+     "award": "AS-T Degree"
+    },
+    {
+     "title": "Early Childhood Education",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Child Development Pre-Service Elementary Teacher",
+     "award": "AA Degree"
+    },
+    {
+     "title": "Associate Teacher",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Infant Toddler",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Site Supervisor",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "55e5035945a4cdf17b6c6cdbfce7e46c507fbafb9c6281b3f8a8f1234c60e2d7"
+  },
+  {
+   "key": "humanities",
+   "title": "Humanities",
+   "award": null,
+   "control_number": null,
+   "department": "Humanities",
+   "address": "https://catalog.sierracollege.edu/departments/humanities/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Critically evaluate cultural artifacts (e.g., a work of architecture, music, art, literature, philosophy) using the disciplinary language of the Humanities.",
+    "Analyze past cultural achievements in the context of present day intellectual expressions.",
+    "Evaluate a cultural artifact in the context of the historical era in which it was produced.",
+    "Create clear, cogent and coherent essays on topics relevant to the discipline of Humanities."
+   ],
+   "outcomes": [
+    "Critically evaluate cultural artifacts (e.g., a work of architecture, music, art, literature, philosophy) using the disciplinary language of the Humanities.",
+    "Analyze past cultural achievements in the context of present day intellectual expressions.",
+    "Evaluate a cultural artifact in the context of the historical era in which it was produced.",
+    "Create clear, cogent and coherent essays on topics relevant to the discipline of Humanities."
+   ],
+   "programs": [
+    {
+     "title": "Humanities—Asian Studies",
+     "award": "AA Degree"
+    },
+    {
+     "title": "Humanities—Diverse Perspectives",
+     "award": "AA Degree"
+    },
+    {
+     "title": "Humanities—General",
+     "award": "AA Degree"
+    }
+   ],
+   "page_sha256": "b8a3cfdf1562e97c04593b4e4512e442a127b36a9f4a48bb8025a29f83fa3603"
+  },
+  {
+   "key": "infotech",
+   "title": "Information Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Information Technology",
+   "address": "https://catalog.sierracollege.edu/departments/infotech/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Design LAN and WAN logical topologies that support various sized organizations.",
+    "Assess security risks and identify ways to minimize their threat and/or impact.",
+    "Analyze various operating system options and make recommendations based on organization needs.",
+    "Demonstrate digital literacy and work habits required for a successful virtual business.",
+    "Evaluate effectiveness of web-based business tools for successful operation of a virtual business.",
+    "Develop and implement common deliverables for virtual office entrepreneur.",
+    "Diagnose common software and hardware problems.",
+    "Analyze and integrate software solutions for the business environment.",
+    "Demonstrate professional communication and customer services skills.",
+    "Demonstrate computer literacy.",
+    "Analyze scenarios, investigate options, and appropriately apply workplace computer programs.",
+    "Demonstrate file management proficiency."
+   ],
+   "outcomes": [
+    "Design LAN and WAN logical topologies that support various sized organizations.",
+    "Assess security risks and identify ways to minimize their threat and/or impact.",
+    "Analyze various operating system options and make recommendations based on organization needs.",
+    "Demonstrate digital literacy and work habits required for a successful virtual business.",
+    "Evaluate effectiveness of web-based business tools for successful operation of a virtual business.",
+    "Develop and implement common deliverables for virtual office entrepreneur.",
+    "Diagnose common software and hardware problems.",
+    "Analyze and integrate software solutions for the business environment.",
+    "Demonstrate professional communication and customer services skills.",
+    "Demonstrate computer literacy.",
+    "Analyze scenarios, investigate options, and appropriately apply workplace computer programs.",
+    "Demonstrate file management proficiency."
+   ],
+   "programs": [
+    {
+     "title": "Information Technology—Cloud Computing",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Information Technology—Cybersecurity",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Information Technology—Data Analytics",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Information Technology—IT Technician",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Information Technology—Network Technician",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Information Technology—Cloud Computing",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Information Technology—Cybersecurity",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Information Technology—Data Analytics",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Information Technology—IT Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Information Technology—Network Technician",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Cloud Skills",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Data Specialist",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Information Assurance and Cyber Defense",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "IT Technician",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "1841b67eb402a85e0d20d5a26314ef770bb736495bb2245fc71e98e92a211f42"
+  },
+  {
+   "key": "liberal-arts",
+   "title": "Liberal Arts",
+   "award": null,
+   "control_number": null,
+   "department": "Liberal Arts",
+   "address": "https://catalog.sierracollege.edu/departments/liberal-arts/",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "programs": [
+    {
+     "title": "Arts and Cultures",
+     "award": "AA Degree"
+    }
+   ],
+   "page_sha256": "4004ca1a257048a4bba5411c36142424af52e1ebb2c9c56d64ec3e0d0b21ec91"
+  },
+  {
+   "key": "mathematics",
+   "title": "Mathematics",
+   "award": null,
+   "control_number": null,
+   "department": "Mathematics",
+   "address": "https://catalog.sierracollege.edu/departments/mathematics/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Use mathematical techniques to translate, model, and solve applied problems.",
+    "Differentiate between expressions and equations; and, using appropriate mathematical techniques, simplify expressions and solve equations.",
+    "Interpret and construct visual models of mathematical concepts.",
+    "Clearly communicate mathematical information, concepts, and processes to others.",
+    "Develop a growth mindset, math sophistication, and confidence."
+   ],
+   "outcomes": [
+    "Use mathematical techniques to translate, model, and solve applied problems.",
+    "Differentiate between expressions and equations; and, using appropriate mathematical techniques, simplify expressions and solve equations.",
+    "Interpret and construct visual models of mathematical concepts.",
+    "Clearly communicate mathematical information, concepts, and processes to others.",
+    "Develop a growth mindset, math sophistication, and confidence."
+   ],
+   "programs": [
+    {
+     "title": "Mathematics 2.0 for Transfer",
+     "award": "AS-T Degree"
+    },
+    {
+     "title": "Data Science",
+     "award": "AS Degree"
+    },
+    {
+     "title": "Mathematics",
+     "award": "AA/AS Degree"
+    }
+   ],
+   "page_sha256": "afc44689e6fdcb59f8aab5b140b8735474b39f18da45bcfd3785690f763d42d1"
+  },
+  {
+   "key": "mechatronics",
+   "title": "Mechatronics",
+   "award": null,
+   "control_number": null,
+   "department": "Mechatronics",
+   "address": "https://catalog.sierracollege.edu/departments/mechatronics/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Analyze pneumatic/hydraulic and VFD/electric-motor control diagrams and construct them with appropriate hardware.",
+    "Analyze, construct and test electrical and electronic circuits from schematic diagrams.",
+    "Fabricate and assemble mechanical assemblies from technical drawings using hand and machine tools.",
+    "Analyze, construct and test automated systems including electronic sensors, mechanical actuators and computer control.",
+    "Demonstrate the ability to create PLCs and microcontroller programs and properly interface them to input and output devices."
+   ],
+   "outcomes": [
+    "Analyze pneumatic/hydraulic and VFD/electric-motor control diagrams and construct them with appropriate hardware.",
+    "Analyze, construct and test electrical and electronic circuits from schematic diagrams.",
+    "Fabricate and assemble mechanical assemblies from technical drawings using hand and machine tools.",
+    "Analyze, construct and test automated systems including electronic sensors, mechanical actuators and computer control.",
+    "Demonstrate the ability to create PLCs and microcontroller programs and properly interface them to input and output devices."
+   ],
+   "programs": [
+    {
+     "title": "Mechatronics Technology",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Mechatronics Technology",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Electro-Mechanical",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "a1f9aa618f881d73cddc6276932795bec3e003aaba7d91704c25327759090362"
+  },
+  {
+   "key": "music",
+   "title": "Music",
+   "award": null,
+   "control_number": null,
+   "department": "Music",
+   "address": "https://catalog.sierracollege.edu/departments/music/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+    "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+    "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+    "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings."
+   ],
+   "outcomes": [
+    "• Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+    "• Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+    "• Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+    "• Demonstrate professionalism, musicianship, and collaborative skills in performance settings."
+   ],
+   "programs": [
+    {
+     "title": "Music for Transfer",
+     "award": "AA-T Degree"
+    },
+    {
+     "title": "Music",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Media and Public Event Production",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "page_sha256": "95ae1406d6fcb7d32a8973f5e5ef4b64a68d5e83be4d7d5a0597af0b4251589d"
+  },
+  {
+   "key": "natural-science",
+   "title": "Natural Science",
+   "award": null,
+   "control_number": null,
+   "department": "Natural Science",
+   "address": "https://catalog.sierracollege.edu/departments/natural-science/",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "programs": [
+    {
+     "title": "Natural Science",
+     "award": "AA/AS Degree"
+    }
+   ],
+   "page_sha256": "6f2ee58f4f596e8e47788443bbb686cf8caf05c294b0260ad24b712837cbd273"
+  },
+  {
+   "key": "nursing-registered",
+   "title": "Nursing, Registered",
+   "award": null,
+   "control_number": null,
+   "department": "Nursing, Registered",
+   "address": "https://catalog.sierracollege.edu/departments/nursing-registered/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Apply the nursing process based on Roy's Adaptation Model to support and promote health when caring for clients in all states of the life continuum within a variety of healthcare settings.",
+    "Communicate effectively with clients, families, and within the heath care team using therapeutic and interpersonal strategies and learned skills.",
+    "Teach health maintenance and promotion to clients and their families, and to members of the community.",
+    "Interact collaboratively as a member of the health care team and assume leadership responsibilities in coordinating care for groups of clients in structured health care systems.",
+    "Demonstrate the principles of client advocacy: accept responsibility for nursing practice and function and accountability within the legal scope of registered nursing practice.",
+    "Assume responsibility and accountability for professional growth and implement evidence-based practice model into nursing practice."
+   ],
+   "outcomes": [
+    "Apply the nursing process based on Roy's Adaptation Model to support and promote health when caring for clients in all states of the life continuum within a variety of healthcare settings.",
+    "Communicate effectively with clients, families, and within the heath care team using therapeutic and interpersonal strategies and learned skills.",
+    "Teach health maintenance and promotion to clients and their families, and to members of the community.",
+    "Interact collaboratively as a member of the health care team and assume leadership responsibilities in coordinating care for groups of clients in structured health care systems.",
+    "Demonstrate the principles of client advocacy: accept responsibility for nursing practice and function and accountability within the legal scope of registered nursing practice.",
+    "Assume responsibility and accountability for professional growth and implement evidence-based practice model into nursing practice."
+   ],
+   "programs": [
+    {
+     "title": "Registered Nursing",
+     "award": "AA/AS Degree"
+    }
+   ],
+   "page_sha256": "80c04b8a39111001f04216761f063bb0c780d4545cc50528508ee2fe81a4bf3b"
+  },
+  {
+   "key": "philosophy",
+   "title": "Philosophy",
+   "award": null,
+   "control_number": null,
+   "department": "Philosophy",
+   "address": "https://catalog.sierracollege.edu/departments/philosophy/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Read and critique philosophical texts.",
+    "Apply the disciplinary language of philosophy to philosophical issues.",
+    "Describe and analyze core philosophical problems, their metaphysical presuppositions and practical consequences.",
+    "Craft a clear, coherent, and cogent philosophical essay."
+   ],
+   "outcomes": [
+    "Read and critique philosophical texts.",
+    "Apply the disciplinary language of philosophy to philosophical issues.",
+    "Describe and analyze core philosophical problems, their metaphysical presuppositions and practical consequences.",
+    "Craft a clear, coherent, and cogent philosophical essay."
+   ],
+   "programs": [
+    {
+     "title": "Philosophy for Transfer",
+     "award": "AA-T Degree"
+    },
+    {
+     "title": "Philosophy",
+     "award": "AA Degree"
+    }
+   ],
+   "page_sha256": "f861d0a07771ed60d36afcddaaf875fe72178d723a13bf0abee7d077f1b35253"
+  },
+  {
+   "key": "physical-education",
+   "title": "Kinesiology",
+   "award": null,
+   "control_number": null,
+   "department": "Kinesiology",
+   "address": "https://catalog.sierracollege.edu/departments/physical-education/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Establish a measurable improvement in one or more fitness components.",
+    "Distinguish principles of healthy weight management through exercise and nutrition.",
+    "Identify and practice high safety standards, support environmental needs, and provide a safe positive experience for other participants (students, student athletes, visiting athletes, community, faculty).",
+    "Demonstrate essential motor skills to fit a variety of activities. Describe and perform exercises reflecting increased knowledge and ability over the semester.",
+    "Generate knowledge of physical education and/or the benefits of exercise."
+   ],
+   "outcomes": [
+    "Establish a measurable improvement in one or more fitness components.",
+    "Distinguish principles of healthy weight management through exercise and nutrition.",
+    "Identify and practice high safety standards, support environmental needs, and provide a safe positive experience for other participants (students, student athletes, visiting athletes, community, faculty).",
+    "Demonstrate essential motor skills to fit a variety of activities. Describe and perform exercises reflecting increased knowledge and ability over the semester.",
+    "Generate knowledge of physical education and/or the benefits of exercise."
+   ],
+   "programs": [
+    {
+     "title": "Kinesiology for Transfer",
+     "award": "AA-T Degree"
+    },
+    {
+     "title": "Fitness Trainer",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "page_sha256": "4c9f1f17de50d1be730451fcf151e538e5e43b8323ff8ae9f151c1985e9b05f6"
+  },
+  {
+   "key": "physics",
+   "title": "Physics",
+   "award": null,
+   "control_number": null,
+   "department": "Physics",
+   "address": "https://catalog.sierracollege.edu/departments/physics/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Correctly apply the appropriate mathematical tools and physical concepts to solve problems and model physical systems at a level commensurate with the level of mathematics required.",
+    "Apply basic physical principles conceptually to explain simple physical systems and everyday phenomena at a level commensurate with the level of mathematics required.",
+    "Utilize technology as an experimental tool at a level commensurate with the curriculum.",
+    "Evaluate, analyze, and interpret scientific data and utilize verbal and written communication skills to share results of physical measurements at a level commensurate with the curriculum."
+   ],
+   "outcomes": [
+    "Correctly apply the appropriate mathematical tools and physical concepts to solve problems and model physical systems at a level commensurate with the level of mathematics required.",
+    "Apply basic physical principles conceptually to explain simple physical systems and everyday phenomena at a level commensurate with the level of mathematics required.",
+    "Utilize technology as an experimental tool at a level commensurate with the curriculum.",
+    "Evaluate, analyze, and interpret scientific data and utilize verbal and written communication skills to share results of physical measurements at a level commensurate with the curriculum."
+   ],
+   "programs": [
+    {
+     "title": "Physics for Transfer 2.0",
+     "award": "AS-T Degree"
+    }
+   ],
+   "page_sha256": "91fc9324314c1865585862181cbf2d91ad7f8b0bb55702da120eea1bdb36df81"
+  },
+  {
+   "key": "recreation-management",
+   "title": "Recreation Management",
+   "award": null,
+   "control_number": null,
+   "department": "Recreation Management",
+   "address": "https://catalog.sierracollege.edu/departments/recreation-management/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Identify and practice high safety standards, support environmental needs, and provide a safe positive experience for other participants (students, student athletes, visiting athletes, community and faculty).",
+    "Demonstrate knowledge and skills needed for recreational programs.",
+    "Demonstrate personal responsibility and the importance of different leadership roles.",
+    "Outline criteria for event planning, marketing and promoting in communities.",
+    "Create a balance between physical fitness, social well-being, health, and academic success."
+   ],
+   "outcomes": [
+    "Identify and practice high safety standards, support environmental needs, and provide a safe positive experience for other participants (students, student athletes, visiting athletes, community and faculty).",
+    "Demonstrate knowledge and skills needed for recreational programs.",
+    "Demonstrate personal responsibility and the importance of different leadership roles.",
+    "Outline criteria for event planning, marketing and promoting in communities.",
+    "Create a balance between physical fitness, social well-being, health, and academic success."
+   ],
+   "programs": [
+    {
+     "title": "Hospitality Management for Transfer",
+     "award": "AS-T Degree"
+    },
+    {
+     "title": "Recreation Management",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Recreation Specialist",
+     "award": "Certificate of Achievement"
+    }
+   ],
+   "page_sha256": "cbf7a6367570cbeb0c229d27ab8111c4effc3524709a9c13dfb8bd9d10f52128"
+  },
+  {
+   "key": "sociology",
+   "title": "Sociology",
+   "award": null,
+   "control_number": null,
+   "department": "Sociology",
+   "address": "https://catalog.sierracollege.edu/departments/sociology/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Apply sociological theory and critical analysis to key concepts in the study of society in a formal written assignment.",
+    "Describe, analyze and apply sociological research.",
+    "Apply principles of social justice to the study and practice of sociology."
+   ],
+   "outcomes": [
+    "Apply sociological theory and critical analysis to key concepts in the study of society in a formal written assignment.",
+    "Describe, analyze and apply sociological research.",
+    "Apply principles of social justice to the study and practice of sociology."
+   ],
+   "programs": [
+    {
+     "title": "Social Justice Studies for Transfer",
+     "award": "AA-T Degree"
+    },
+    {
+     "title": "Sociology for Transfer",
+     "award": "AA-T Degree"
+    }
+   ],
+   "page_sha256": "76b4b0f7228b46b3edb16f3e2b8ff8cb37b7cc526201e3292cacfd34673f5788"
+  },
+  {
+   "key": "thea",
+   "title": "Theatre Arts",
+   "award": null,
+   "control_number": null,
+   "department": "Theatre Arts",
+   "address": "https://catalog.sierracollege.edu/departments/thea/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Differentiate and evaluate verbally or in written form a theatre-related assignment or project (self-analysis and class work of other students) in terms of technical and aesthetic success.",
+    "Analyze problem, formulate/invent idea then execute and use appropriate techniques to build or construct a solution/project that meets assignment criteria.",
+    "Practice and demonstrate appropriate, safe and sustainable rehearsal/production practices, when inventing and producing solutions, to meet assigned project criteria.",
+    "Use pre-compiled knowledge and devise alternative knowledge structures to demonstrate understanding (including scene breakdown) of plays or musicals.",
+    "Identify, analyze, and communicate understanding of performed works or objects built for production.",
+    "Identify, recognize and express through discussion and written analysis the achievements and contributions of significant and diverse artists (playwrights, designers, directors, actors, producers, stage technicians) and cultures throughout history."
+   ],
+   "outcomes": [
+    "Differentiate and evaluate verbally or in written form a theatre-related assignment or project (self-analysis and class work of other students) in terms of technical and aesthetic success.",
+    "Analyze problem, formulate/invent idea then execute and use appropriate techniques to build or construct a solution/project that meets assignment criteria.",
+    "Practice and demonstrate appropriate, safe and sustainable rehearsal/production practices, when inventing and producing solutions, to meet assigned project criteria.",
+    "Use pre-compiled knowledge and devise alternative knowledge structures to demonstrate understanding (including scene breakdown) of plays or musicals.",
+    "Identify, analyze, and communicate understanding of performed works or objects built for production.",
+    "Identify, recognize and express through discussion and written analysis the achievements and contributions of significant and diverse artists (playwrights, designers, directors, actors, producers, stage technicians) and cultures throughout history."
+   ],
+   "programs": [
+    {
+     "title": "Theatre Arts for Transfer",
+     "award": "AA-T Degree"
+    },
+    {
+     "title": "Theatre Arts",
+     "award": "AA Degree"
+    },
+    {
+     "title": "Stagecraft",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Costuming",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "b292e8f9e9aa697c328d64644a4b8f8a7f5f596199829078fd33976e51c2477a"
+  },
+  {
+   "key": "welding-technology",
+   "title": "Welding Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Welding Technology",
+   "address": "https://catalog.sierracollege.edu/departments/welding-technology/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Be aware of and demonstrate a high level of understanding of safety practices expected with metal-working equipment in a welding environment.",
+    "Accept personal responsibility in developing manipulative skills of the craft with the knowledge and creativity to recognize, analyze, problem solve to successful completion.",
+    "Apply reading, writing, and listening practice to interpret welding terminology, blueprints, procedures, and directions along with active verbal communication to facilitate mutual understanding in the workforce."
+   ],
+   "outcomes": [
+    "Be aware of and demonstrate a high level of understanding of safety practices expected with metal-working equipment in a welding environment.",
+    "Accept personal responsibility in developing manipulative skills of the craft with the knowledge and creativity to recognize, analyze, problem solve to successful completion.",
+    "Apply reading, writing, and listening practice to interpret welding terminology, blueprints, procedures, and directions along with active verbal communication to facilitate mutual understanding in the workforce."
+   ],
+   "programs": [
+    {
+     "title": "Welding Technology",
+     "award": "AA/AS Degree"
+    },
+    {
+     "title": "Welding",
+     "award": "Certificate of Achievement"
+    },
+    {
+     "title": "Gas Metal Arc Welding",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Gas Tungsten Arc Welding",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Metal Fabricator and Designer",
+     "award": "Skills Certificate"
+    },
+    {
+     "title": "Shielded Metal Arc Welding",
+     "award": "Skills Certificate"
+    }
+   ],
+   "page_sha256": "1727f6785e2a04b0a419dcd5cdbc761cf88f69582df1ecfea1a95d3ce5c7b267"
+  },
+  {
+   "key": "women-gender-studies",
+   "title": "Women and Gender Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Women and Gender Studies",
+   "address": "https://catalog.sierracollege.edu/departments/women-gender-studies/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "lines": [
+    "Program Student Learning Outcomes (PSLOs)",
+    "Differentiate between sex and gender in the context of shifting definitions of woman.",
+    "Define and deconstruct explicit and implicit privilege including, but not limited to, white privilege, male privilege and heterosexual privilege.",
+    "Evaluate the social construction of gender and explore how it pertains to the particular inquiry of study undertaken (e.g., sexuality; queer theory; anthropology; art history).",
+    "Apply cross-cultural, transnational or global awareness to \"significant questions\" concerning women and gender.",
+    "Appraise gendered construction of knowledge and social institutions and how they directly apply to the subject under scrutiny."
+   ],
+   "outcomes": [
+    "Differentiate between sex and gender in the context of shifting definitions of woman.",
+    "Define and deconstruct explicit and implicit privilege including, but not limited to, white privilege, male privilege and heterosexual privilege.",
+    "Evaluate the social construction of gender and explore how it pertains to the particular inquiry of study undertaken (e.g., sexuality; queer theory; anthropology; art history).",
+    "Apply cross-cultural, transnational or global awareness to \"significant questions\" concerning women and gender.",
+    "Appraise gendered construction of knowledge and social institutions and how they directly apply to the subject under scrutiny."
+   ],
+   "programs": [
+    {
+     "title": "Women's Studies",
+     "award": "AA Degree"
+    }
+   ],
+   "page_sha256": "d48b486cfae91cf3271935b6e15333b1c08475de56d64db92a642f88d560e4a5"
+  }
+ ]
+}

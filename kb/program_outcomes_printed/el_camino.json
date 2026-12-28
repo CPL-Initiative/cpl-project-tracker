@@ -1,0 +1,3530 @@
+{
+ "_readme": "The learning outcomes El Camino College prints, one row a department's list, and the programs the college puts under a department; filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "El Camino College",
+ "slug": "el_camino",
+ "road": "department_page",
+ "source": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf",
+ "read_date": "2026-12-28",
+ "read_runs": [
+  "52311035822",
+  "52312957149"
+ ],
+ "sent_to_another_list": {
+  "Athletics": "Kinesiology Athletics",
+  "Chinese": "Foreign Languages",
+  "Digital Arts": "Art",
+  "Engineering": "Pre-Engineering",
+  "Ethnic Studies": "History",
+  "French": "Foreign Languages",
+  "German": "Foreign Languages",
+  "Global Studies": "Sociology",
+  "Horticulture": "Environmental Horticulture",
+  "Italian": "Foreign Languages",
+  "Japanese": "Foreign Languages",
+  "Liberal Studies": "Education",
+  "Physical Education": "Kinesiology Fitness/Wellness",
+  "Police Training": "Administration of Justice",
+  "Spanish": "Foreign Languages",
+  "Women’s Studies": "Sociology"
+ },
+ "catalog": {
+  "address": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+  "departments": [
+   {
+    "department": "Art",
+    "division": "Arts, Media, and Entertainment",
+    "programs": [
+     {
+      "title": "Gallery Management",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3525"
+     },
+     {
+      "title": "Jewelry Design and Fabrication",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3526"
+     },
+     {
+      "title": "Studio Art",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4009"
+     },
+     {
+      "title": "Studio Arts",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3529"
+     },
+     {
+      "title": "Visual Communications",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3527"
+     }
+    ]
+   },
+   {
+    "department": "Dance",
+    "division": "Arts, Media, and Entertainment",
+    "programs": [
+     {
+      "title": "Dance Teacher",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3741"
+     },
+     {
+      "title": "Dance",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3580"
+     }
+    ]
+   },
+   {
+    "department": "Digital Art and Design Technology",
+    "division": "Arts, Media, and Entertainment",
+    "programs": [
+     {
+      "title": "Digital Art & Design Foundation",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3502"
+     },
+     {
+      "title": "Digital Art and Design",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3744"
+     },
+     {
+      "title": "Digital Art and Design: 2D Animation",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3745"
+     },
+     {
+      "title": "Digital Art and Design: 3D Modeling & Animation",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3746"
+     },
+     {
+      "title": "Digital Art and Design: Concept Design",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3747"
+     },
+     {
+      "title": "Digital Art and Design: Game Art and Animation",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3748"
+     }
+    ]
+   },
+   {
+    "department": "Film/Video",
+    "division": "Arts, Media, and Entertainment",
+    "programs": [
+     {
+      "title": "Film, Television and Electronic Media",
+      "award": "AS-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4021"
+     },
+     {
+      "title": "Film/Video Production",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3606"
+     },
+     {
+      "title": "Film/Video",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3605"
+     }
+    ]
+   },
+   {
+    "department": "Music",
+    "division": "Arts, Media, and Entertainment",
+    "programs": [
+     {
+      "title": "Commercial Music",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3634"
+     },
+     {
+      "title": "Music",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3633"
+     },
+     {
+      "title": "Piano Teaching",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3724"
+     },
+     {
+      "title": "Professional Organist",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3717"
+     }
+    ]
+   },
+   {
+    "department": "Photography",
+    "division": "Arts, Media, and Entertainment",
+    "programs": [
+     {
+      "title": "Photography",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3640"
+     },
+     {
+      "title": "Photography",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3639"
+     }
+    ]
+   },
+   {
+    "department": "Theatre",
+    "division": "Arts, Media, and Entertainment",
+    "programs": [
+     {
+      "title": "Theatre Arts",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3666"
+     },
+     {
+      "title": "Theatre",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3664"
+     }
+    ]
+   },
+   {
+    "department": "Behavioral and Social Sciences",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Transfer Studies",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3667"
+     }
+    ]
+   },
+   {
+    "department": "Anthropology",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Anthropology",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3500"
+     }
+    ]
+   },
+   {
+    "department": "Art History",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Art History",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3501"
+     },
+     {
+      "title": "Art History",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528"
+     }
+    ]
+   },
+   {
+    "department": "Childhood Education",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Child Development",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3513"
+     },
+     {
+      "title": "Early Childhood Education",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3557"
+     },
+     {
+      "title": "Early Childhood Education",
+      "award": "AS-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3560"
+     },
+     {
+      "title": "Early Intervention Assistant",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3558"
+     },
+     {
+      "title": "Introduction to Child Development and Early Childhood Education",
+      "award": null,
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3732"
+     },
+     {
+      "title": "Parenting/Caregiving",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3733"
+     },
+     {
+      "title": "Special Education Assistant",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3559"
+     }
+    ]
+   },
+   {
+    "department": "Economics",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Economics",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3581"
+     },
+     {
+      "title": "Economics",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3582"
+     }
+    ]
+   },
+   {
+    "department": "Education",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Elementary Teacher Education",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3625"
+     }
+    ]
+   },
+   {
+    "department": "Ethnic and Social Justice Studies",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Ethnic Studies",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3600"
+     },
+     {
+      "title": "Social Justice Studies",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3719"
+     }
+    ]
+   },
+   {
+    "department": "General Studies",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "General Studies",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614"
+     }
+    ]
+   },
+   {
+    "department": "History",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "History",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3619"
+     }
+    ]
+   },
+   {
+    "department": "Human Development",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Introduction to College and Career Success",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3709"
+     },
+     {
+      "title": "Introduction to College and University Success",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3710"
+     }
+    ]
+   },
+   {
+    "department": "Liberal Studies (Elementary Teaching)",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Liberal Studies (Elementary Teaching)",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3624"
+     }
+    ]
+   },
+   {
+    "department": "Philosophy",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Philosophy",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3638"
+     }
+    ]
+   },
+   {
+    "department": "Political Science",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Political Science",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3647"
+     }
+    ]
+   },
+   {
+    "department": "Psychology",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Psychology",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3650"
+     }
+    ]
+   },
+   {
+    "department": "Sociology",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Sociology",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3661"
+     }
+    ]
+   },
+   {
+    "department": "Women’s Studies",
+    "division": "Behavioral and Social Sciences",
+    "programs": [
+     {
+      "title": "Women’s, Gender and Sexuality Studies",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3698"
+     }
+    ]
+   },
+   {
+    "department": "Accounting",
+    "division": "Business",
+    "programs": [
+     {
+      "title": "Accounting - CPA",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3547"
+     },
+     {
+      "title": "Accounting - Tax Preparation",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3708"
+     },
+     {
+      "title": "Accounting Clerical",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3707"
+     },
+     {
+      "title": "Accounting",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3546"
+     },
+     {
+      "title": "IRS Volunteer Income Tax Assistance (VITA) Program",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3738"
+     },
+     {
+      "title": "IRS Volunteer Income Tax Assistance (VITA) Program",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3739"
+     }
+    ]
+   },
+   {
+    "department": "Business",
+    "division": "Business",
+    "programs": [
+     {
+      "title": "Business Administration 2.0",
+      "award": "AS-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3555"
+     },
+     {
+      "title": "Business Fundamentals",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3692"
+     },
+     {
+      "title": "Business Management",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3549"
+     },
+     {
+      "title": "Business Management",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3548"
+     },
+     {
+      "title": "Business Office Administration",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553"
+     },
+     {
+      "title": "Business Office Applications",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3554"
+     },
+     {
+      "title": "Entrepreneurial Studies",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3699"
+     },
+     {
+      "title": "Entrepreneurial Studies",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3697"
+     },
+     {
+      "title": "Marketing",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3552"
+     },
+     {
+      "title": "Marketing",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3551"
+     },
+     {
+      "title": "Retail Management",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550"
+     }
+    ]
+   },
+   {
+    "department": "Computer Information Systems",
+    "division": "Business",
+    "programs": [
+     {
+      "title": "Business Information Worker",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3686"
+     },
+     {
+      "title": "Business Programming",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3506"
+     },
+     {
+      "title": "Cisco Networking Administration",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3700"
+     },
+     {
+      "title": "Cloud Computing and Programming with Amazon Web Services",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3695"
+     },
+     {
+      "title": "Cloud Computing with Amazon Web Services",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3693"
+     },
+     {
+      "title": "Computer Information Systems",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3505"
+     },
+     {
+      "title": "Computer User Support Specialist",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3687"
+     },
+     {
+      "title": "Cybersecurity",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3702"
+     },
+     {
+      "title": "Database Management",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3566"
+     },
+     {
+      "title": "Technical Support and Networking Specialist",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3705"
+     }
+    ]
+   },
+   {
+    "department": "Paralegal Studies",
+    "division": "Business",
+    "programs": [
+     {
+      "title": "Paralegal Studies",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3636"
+     },
+     {
+      "title": "Paralegal Studies",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3635"
+     }
+    ]
+   },
+   {
+    "department": "Real Estate",
+    "division": "Business",
+    "programs": [
+     {
+      "title": "Mortgage Loan Brokerage",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3496"
+     },
+     {
+      "title": "Real Estate Appraisal",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3654"
+     },
+     {
+      "title": "Real Estate Broker",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3711"
+     },
+     {
+      "title": "Real Estate",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653"
+     },
+     {
+      "title": "Real Estate Escrow",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3712"
+     },
+     {
+      "title": "Real Estate Finance",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3713"
+     },
+     {
+      "title": "Real Estate Investments",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3714"
+     },
+     {
+      "title": "Real Estate Property Management",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3715"
+     },
+     {
+      "title": "Real Estate Salesperson",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3716"
+     },
+     {
+      "title": "Real Estate",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3495"
+     },
+     {
+      "title": "Real Estate: Appraisal",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4010"
+     },
+     {
+      "title": "Real Estate: Mortgage Brokerage",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4011"
+     }
+    ]
+   },
+   {
+    "department": "Air Conditioning and Refrigeration",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Air Conditioning and Refrigeration Electric Controls",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3520"
+     },
+     {
+      "title": "Air Conditioning and Refrigeration",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3518"
+     },
+     {
+      "title": "Air Conditioning and Refrigeration: Automation Fundamentals",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3675"
+     },
+     {
+      "title": "Air Conditioning and Refrigeration: Energy Efficiency",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3694"
+     },
+     {
+      "title": "Air Conditioning and Refrigeration: Heating Technologies",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3676"
+     },
+     {
+      "title": "Air Conditioning and Refrigeration: HVACR Electrical Fundamentals",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3677"
+     },
+     {
+      "title": "Air Conditioning and Refrigeration: HVACR Fundamentals",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3678"
+     },
+     {
+      "title": "Air Conditioning and Refrigeration: Refrigeration Fundamentals",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3679"
+     },
+     {
+      "title": "Air Conditioning",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3519"
+     },
+     {
+      "title": "Heating, Ventilation, and Air Conditioning (HVAC) and Refrigeration",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3521"
+     },
+     {
+      "title": "Refrigeration",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3522"
+     }
+    ]
+   },
+   {
+    "department": "Architecture",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Architecture - Professional Practice",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3523"
+     },
+     {
+      "title": "Architecture",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3524"
+     }
+    ]
+   },
+   {
+    "department": "Automotive Collision Repair/Painting",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Automotive Accident Reconstruction",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3533"
+     },
+     {
+      "title": "Automotive Collision Investigation",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3683"
+     },
+     {
+      "title": "Automotive Collision Repair",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3531"
+     },
+     {
+      "title": "Automotive Collision Repair/Painting",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3530"
+     },
+     {
+      "title": "Automotive Collision Repair/Painting: Damage Estimating",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3704"
+     },
+     {
+      "title": "Automotive Painting and Refinishing",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3532"
+     }
+    ]
+   },
+   {
+    "department": "Automotive Technology",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Automotive Air Conditioning Technician",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3541"
+     },
+     {
+      "title": "Automotive Brakes and Suspension Technician",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3542"
+     },
+     {
+      "title": "Automotive Brakes/Suspension Transmission/Drive Train Technician",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3536"
+     },
+     {
+      "title": "Automotive Engine Management",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3685"
+     },
+     {
+      "title": "Automotive Engine Repair",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3543"
+     },
+     {
+      "title": "Automotive Technician I",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3538"
+     },
+     {
+      "title": "Automotive Technician II",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3539"
+     },
+     {
+      "title": "Automotive Technology",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3535"
+     },
+     {
+      "title": "Automotive Transmission and Drive Train Technician",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3544"
+     },
+     {
+      "title": "Automotive Tune-Up Technician",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3540"
+     },
+     {
+      "title": "Engine and Driveline Technician",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3537"
+     },
+     {
+      "title": "Hybrid, Electric and Alternative Fuels",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3684"
+     },
+     {
+      "title": "Hybrid, Electric, and Alternative Fuels",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3728"
+     },
+     {
+      "title": "Hybrid, Electric, and Alternative Fuels",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3729"
+     }
+    ]
+   },
+   {
+    "department": "Computer Aided Design/Drafting",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "AutoCAD Mechanical Drafting Trainee",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3564"
+     },
+     {
+      "title": "CATIA - 3D Designer & Drafter",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3730"
+     },
+     {
+      "title": "Computer Aided Design/Drafting",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3563"
+     },
+     {
+      "title": "Computer Aided Design/Drafting",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3562"
+     },
+     {
+      "title": "SolidWorks - 3D Designer & Drafter",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3731"
+     }
+    ]
+   },
+   {
+    "department": "Construction Technology",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Cabinet and Fine Woodworking",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3568"
+     },
+     {
+      "title": "Cabinet and Millwork",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3570"
+     },
+     {
+      "title": "Construction Technology",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3569"
+     },
+     {
+      "title": "Construction Technology",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3567"
+     },
+     {
+      "title": "Construction Technology: Cabinet and Fine Woodworking",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4012"
+     },
+     {
+      "title": "Euro Hardware",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3571"
+     },
+     {
+      "title": "Fundamentals of Construction",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3706"
+     },
+     {
+      "title": "Furniture Design and Fabrication",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3572"
+     },
+     {
+      "title": "Residential Construction Trainee",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3573"
+     },
+     {
+      "title": "Residential Electrical Trainee",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3574"
+     },
+     {
+      "title": "Residential Plumbing Trainee",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3575"
+     },
+     {
+      "title": "Residential Remodeling Trainee",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3576"
+     }
+    ]
+   },
+   {
+    "department": "Cosmetology",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Cosmetology Level I",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3579"
+     },
+     {
+      "title": "Cosmetology Level II",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3578"
+     },
+     {
+      "title": "Cosmetology",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3577"
+     }
+    ]
+   },
+   {
+    "department": "Electronics and Computer Hardware Technology",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "CompTIA Computer Hardware Technician",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3586"
+     },
+     {
+      "title": "Computer Hardware Electronics Technician",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3584"
+     },
+     {
+      "title": "Computer Hardware Technician",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3587"
+     },
+     {
+      "title": "Electronics and Computer Hardware Technology: Computer Technology Option",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3583"
+     },
+     {
+      "title": "Electronics and Computer Hardware Technology: Electronics Technology Option",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4013"
+     },
+     {
+      "title": "Electronics Engineering Technician",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3585"
+     },
+     {
+      "title": "Electronics Technician",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3588"
+     },
+     {
+      "title": "Robotics",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3589"
+     }
+    ]
+   },
+   {
+    "department": "Engineering Technology",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Engineering Technician",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3591"
+     },
+     {
+      "title": "Engineering Technology",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3592"
+     },
+     {
+      "title": "Engineering Technology",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4014"
+     },
+     {
+      "title": "Engineering Technology: Electrical and Electronics Engineering Technician",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3593"
+     },
+     {
+      "title": "Engineering Technology: Engineering Technician",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3590"
+     },
+     {
+      "title": "Engineering Technology: Mechanical Engineering Design Technician",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3594"
+     }
+    ]
+   },
+   {
+    "department": "Fashion",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Computer Fashion Illustration",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3742"
+     },
+     {
+      "title": "Fashion Design and Production",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3602"
+     },
+     {
+      "title": "Fashion Design and Production",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3601"
+     },
+     {
+      "title": "Fashion Entrepreneurship",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3754"
+     },
+     {
+      "title": "Fashion Merchandising",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3603"
+     },
+     {
+      "title": "Fashion Merchandising",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4015"
+     },
+     {
+      "title": "Fashion Stylist",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3604"
+     }
+    ]
+   },
+   {
+    "department": "Machine Tool Technology",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "CNC Machine Operator",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3627"
+     },
+     {
+      "title": "Machine Tool Technology: Machinist",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3626"
+     },
+     {
+      "title": "Machine Tool Technology: Numerical Control Programmer",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4016"
+     },
+     {
+      "title": "Machinist",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3628"
+     },
+     {
+      "title": "Numerical Control Programmer",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3629"
+     }
+    ]
+   },
+   {
+    "department": "Manufacturing Technology",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Manufacturing Technology",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3631"
+     },
+     {
+      "title": "Manufacturing Technology",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3630"
+     }
+    ]
+   },
+   {
+    "department": "Robotics",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Robotics Specialist",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4037"
+     }
+    ]
+   },
+   {
+    "department": "Sustainable Design",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Sustainable Design",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3599"
+     }
+    ]
+   },
+   {
+    "department": "Welding",
+    "division": "Design and Applied Technology",
+    "programs": [
+     {
+      "title": "Gas Tungsten Arc Welding (GTAW) Ferrous and Non-Ferrous",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3670"
+     },
+     {
+      "title": "Semi-Automatic Welding",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3671"
+     },
+     {
+      "title": "Shielded Metal Arc Welding (SMAW) Structural Steel",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3672"
+     },
+     {
+      "title": "Structural Steel Fabrication",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3673"
+     },
+     {
+      "title": "Welding",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3669"
+     },
+     {
+      "title": "Welding",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3668"
+     }
+    ]
+   },
+   {
+    "department": "Allied Health",
+    "division": "Healthcare Sciences",
+    "programs": [
+     {
+      "title": "Medical Transcription",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3734"
+     },
+     {
+      "title": "Personal Care Aide",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3726"
+     },
+     {
+      "title": "Sterile Processing Technician",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3735"
+     }
+    ]
+   },
+   {
+    "department": "Nursing",
+    "division": "Healthcare Sciences",
+    "programs": [
+     {
+      "title": "Nursing",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3511"
+     }
+    ]
+   },
+   {
+    "department": "Nutrition Science",
+    "division": "Healthcare Sciences",
+    "programs": [
+     {
+      "title": "Nutrition and Dietetics",
+      "award": "AS-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4017"
+     }
+    ]
+   },
+   {
+    "department": "Radiologic Technology",
+    "division": "Healthcare Sciences",
+    "programs": [
+     {
+      "title": "Radiologic Technology",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3652"
+     },
+     {
+      "title": "Radiologic Technology",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3651"
+     }
+    ]
+   },
+   {
+    "department": "Respiratory Care",
+    "division": "Healthcare Sciences",
+    "programs": [
+     {
+      "title": "Respiratory Care",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3658"
+     },
+     {
+      "title": "Respiratory Care",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3657"
+     },
+     {
+      "title": "Respiratory Care",
+      "award": "BS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3723"
+     }
+    ]
+   },
+   {
+    "department": "American Sign Language",
+    "division": "Humanities",
+    "programs": [
+     {
+      "title": "Sign Language/Interpreter Training",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3659"
+     },
+     {
+      "title": "Sign Language/Interpreter Training",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3660"
+     }
+    ]
+   },
+   {
+    "department": "Communication Studies",
+    "division": "Humanities",
+    "programs": [
+     {
+      "title": "Communication Studies 2.0",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3755"
+     },
+     {
+      "title": "Communication Studies",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3701"
+     }
+    ]
+   },
+   {
+    "department": "English",
+    "division": "Humanities",
+    "programs": [
+     {
+      "title": "Creative Writing",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3596"
+     },
+     {
+      "title": "English as a Second Language",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3509"
+     },
+     {
+      "title": "English",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3595"
+     },
+     {
+      "title": "English",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3508"
+     }
+    ]
+   },
+   {
+    "department": "English as a Second Language",
+    "division": "Humanities",
+    "programs": [
+     {
+      "title": "Advanced English as a Second Language (ESL)",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4033"
+     },
+     {
+      "title": "Beginning English as a Second Language (ESL)",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4031"
+     },
+     {
+      "title": "English as a Second Language",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3720"
+     },
+     {
+      "title": "ESL for Childhood Educators",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3688"
+     },
+     {
+      "title": "ESL for Healthcare",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3689"
+     },
+     {
+      "title": "ESL for Healthcare II",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3690"
+     },
+     {
+      "title": "ESL for Math",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3691"
+     },
+     {
+      "title": "ESL Listening and Speaking",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3703"
+     },
+     {
+      "title": "ESL Reading and Vocabulary",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3721"
+     },
+     {
+      "title": "ESL Writing and Grammar",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3722"
+     },
+     {
+      "title": "Intermediate English as a Second Language (ESL)",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4032"
+     }
+    ]
+   },
+   {
+    "department": "French",
+    "division": "Humanities",
+    "programs": [
+     {
+      "title": "French",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3612"
+     }
+    ]
+   },
+   {
+    "department": "Japanese",
+    "division": "Humanities",
+    "programs": [
+     {
+      "title": "Japanese",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3620"
+     }
+    ]
+   },
+   {
+    "department": "Journalism",
+    "division": "Humanities",
+    "programs": [
+     {
+      "title": "Journalism",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3622"
+     },
+     {
+      "title": "Journalism",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3621"
+     },
+     {
+      "title": "Journalism",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3623"
+     }
+    ]
+   },
+   {
+    "department": "Spanish",
+    "division": "Humanities",
+    "programs": [
+     {
+      "title": "Spanish for Professionals",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3718"
+     },
+     {
+      "title": "Spanish",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3662"
+     },
+     {
+      "title": "Spanish",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3663"
+     }
+    ]
+   },
+   {
+    "department": "Administration of Justice",
+    "division": "Kinesiology, Athletics, and Public Safety",
+    "programs": [
+     {
+      "title": "Administration of Justice",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3498"
+     },
+     {
+      "title": "Administration of Justice",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3497"
+     },
+     {
+      "title": "Administration of Justice",
+      "award": "AS-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3517"
+     },
+     {
+      "title": "Administration of Justice: Homeland Security Essentials",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3674"
+     },
+     {
+      "title": "Forensics",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3516"
+     }
+    ]
+   },
+   {
+    "department": "Fire and Emergency Technology",
+    "division": "Kinesiology, Athletics, and Public Safety",
+    "programs": [
+     {
+      "title": "Fire Academy",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3609"
+     },
+     {
+      "title": "Fire and Emergency Technology",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3608"
+     },
+     {
+      "title": "Fire and Emergency",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3607"
+     },
+     {
+      "title": "Fire Explorer",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3611"
+     },
+     {
+      "title": "Paramedical Technician",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3610"
+     },
+     {
+      "title": "Paramedical Technician",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4008"
+     }
+    ]
+   },
+   {
+    "department": "Physical Education",
+    "division": "Kinesiology, Athletics, and Public Safety",
+    "programs": [
+     {
+      "title": "Athletic Coaching",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3696"
+     },
+     {
+      "title": "Fitness Trainer",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3641"
+     },
+     {
+      "title": "Physical Education",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3512"
+     },
+     {
+      "title": "Physical Education: Kinesiology",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3642"
+     }
+    ]
+   },
+   {
+    "department": "Recreation",
+    "division": "Kinesiology, Athletics, and Public Safety",
+    "programs": [
+     {
+      "title": "Recreation Aquatics Specialist",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3725"
+     },
+     {
+      "title": "Recreation Leadership",
+      "award": "Certificate of Accomplishment",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3655"
+     },
+     {
+      "title": "Recreation",
+      "award": "AA",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3656"
+     }
+    ]
+   },
+   {
+    "department": "Adult High School Diploma",
+    "division": "Library, Academic Support, and Noncredit",
+    "programs": [
+     {
+      "title": "Adult High School Diploma",
+      "award": null,
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3750"
+     }
+    ]
+   },
+   {
+    "department": "Games and Playable Media",
+    "division": "Library, Academic Support, and Noncredit",
+    "programs": [
+     {
+      "title": "Games and Playable Media Foundation",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4019"
+     },
+     {
+      "title": "Games and Playable Media",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4018"
+     }
+    ]
+   },
+   {
+    "department": "Pathways to Academic Success",
+    "division": "Library, Academic Support, and Noncredit",
+    "programs": [
+     {
+      "title": "Academic Skills",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4026"
+     },
+     {
+      "title": "Adult Basic Education",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4027"
+     },
+     {
+      "title": "Basic Computer Office Skills",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3740"
+     },
+     {
+      "title": "High School Equivalency Test",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3727"
+     },
+     {
+      "title": "Math Academy",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4028"
+     },
+     {
+      "title": "Teaching Academy",
+      "award": "Certificate of Completion",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4036"
+     },
+     {
+      "title": "TEAS Exam Preparation",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4029"
+     },
+     {
+      "title": "Truck Driving Preparation",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4030"
+     }
+    ]
+   },
+   {
+    "department": "Computer Science",
+    "division": "Mathematical Sciences",
+    "programs": [
+     {
+      "title": "Computer Science",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3507"
+     },
+     {
+      "title": "Data Science",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3737"
+     }
+    ]
+   },
+   {
+    "department": "Mathematics",
+    "division": "Mathematical Sciences",
+    "programs": [
+     {
+      "title": "Actuarial Science",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3736"
+     },
+     {
+      "title": "Math Essentials",
+      "award": "Certificate of Competency",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4034"
+     },
+     {
+      "title": "Mathematics",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3510"
+     },
+     {
+      "title": "Mathematics",
+      "award": "AS-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3632"
+     }
+    ]
+   },
+   {
+    "department": "Pre-Engineering",
+    "division": "Mathematical Sciences",
+    "programs": [
+     {
+      "title": "Pre-Engineering",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648"
+     }
+    ]
+   },
+   {
+    "department": "Biology",
+    "division": "Natural Sciences",
+    "programs": [
+     {
+      "title": "Biology",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504"
+     },
+     {
+      "title": "Biotechnology Laboratory Assistant",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3752"
+     },
+     {
+      "title": "Biotechnology Technician",
+      "award": "Certificate of Achievement",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3753"
+     },
+     {
+      "title": "Biotechnology",
+      "award": "AS Degree",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3751"
+     }
+    ]
+   },
+   {
+    "department": "General Science",
+    "division": "Natural Sciences",
+    "programs": [
+     {
+      "title": "General Science",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3613"
+     }
+    ]
+   },
+   {
+    "department": "Geography",
+    "division": "Natural Sciences",
+    "programs": [
+     {
+      "title": "Geography",
+      "award": "AA-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3616"
+     }
+    ]
+   },
+   {
+    "department": "Geology/Earth Science",
+    "division": "Natural Sciences",
+    "programs": [
+     {
+      "title": "Geology",
+      "award": "AS-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3617"
+     }
+    ]
+   },
+   {
+    "department": "Physical Science",
+    "division": "Natural Sciences",
+    "programs": [
+     {
+      "title": "Physical Science",
+      "award": "AS",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3643"
+     }
+    ]
+   },
+   {
+    "department": "Physics",
+    "division": "Natural Sciences",
+    "programs": [
+     {
+      "title": "Physics",
+      "award": "AS-T",
+      "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3645"
+     }
+    ]
+   }
+  ],
+  "under_no_department": [
+   {
+    "title": "Associate of Arts and Associate of Science Degree",
+    "award": null,
+    "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3743"
+   },
+   {
+    "title": "Cal-GETC GE Requirements and",
+    "award": "Certificate of Achievement",
+    "address": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3749"
+   }
+  ]
+ },
+ "counts": {
+  "departments": 69,
+  "lists": 72,
+  "outcomes": 192
+ },
+ "departments": [
+  {
+   "key": "Academic Strategies",
+   "title": "Academic Strategies",
+   "award": null,
+   "control_number": null,
+   "department": "Academic Strategies",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Upon completion of their course of study in Academic Strategies, students will be",
+    "able to successfully complete transfer-level or vocational courses."
+   ],
+   "outcomes": [
+    "Upon completion of their course of study in Academic Strategies, students will be able to successfully complete transfer-level or vocational courses."
+   ],
+   "division": "Humanities"
+  },
+  {
+   "key": "Accounting",
+   "title": "Accounting",
+   "award": null,
+   "control_number": null,
+   "department": "Accounting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Prepare accurate financial statements and associated footnotes, management",
+    "accounting reports, and tax returns of the business entity both manually and using",
+    "financial accounting software.",
+    "• Evaluate the financial position, profitability, solvency, liquidity, and taxability of the",
+    "business entity."
+   ],
+   "outcomes": [
+    "Prepare accurate financial statements and associated footnotes, management accounting reports, and tax returns of the business entity both manually and using financial accounting software.",
+    "Evaluate the financial position, profitability, solvency, liquidity, and taxability of the business entity."
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Adapted Physical Education",
+   "title": "Adapted Physical Education",
+   "award": null,
+   "control_number": null,
+   "department": "Adapted Physical Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• During class, student will independently demonstrate their personalized exercise",
+    "program relative to the elements of physical fitness and/or will exhibit improved skills in",
+    "aquatic and bowling activities.",
+    "• Students will utilize sound exercise principles or skill strategies to facilitate and",
+    "improvement with specific course related goals.",
+    "• Students will understand the benefits of the exercises and/or activities.",
+    "• If appropriate, students will utilize adapted equipment to enhance their personalized",
+    "goals that are meaningful to one’s abilities and limitations."
+   ],
+   "outcomes": [
+    "During class, student will independently demonstrate their personalized exercise program relative to the elements of physical fitness and/or will exhibit improved skills in aquatic and bowling activities.",
+    "Students will utilize sound exercise principles or skill strategies to facilitate and improvement with specific course related goals.",
+    "Students will understand the benefits of the exercises and/or activities.",
+    "If appropriate, students will utilize adapted equipment to enhance their personalized goals that are meaningful to one’s abilities and limitations."
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Administration of Justice",
+   "title": "Administration of Justice",
+   "award": null,
+   "control_number": null,
+   "department": "Administration of Justice",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students completing a course of study in administration of justice will:",
+    "• be able to recognize unlawful behavior and take appropriate enforcement action",
+    "properly utilizing probable cause as required in the 4th amendment of the US",
+    "Constitution;",
+    "• be able to properly document a criminal investigation by writing a crime report of a",
+    "simulated crime. The report will include the correct elements of the crime involved, will",
+    "include the relevant facts, be accurate and complete, and will be grammatically correct;",
+    "• successfully earn a certificate/graduate/transfer to 4 year universities and successfully",
+    "compete for jobs in which they can apply legal, investigative and communicative skills",
+    "acquired in the administration of justice program;",
+    "• be able to correctly interpret a behavioral profile of a criminal offender and identify and",
+    "explain at least 3 crime causation theories that explain the behavior described in the",
+    "profile."
+   ],
+   "outcomes": [
+    "be able to recognize unlawful behavior and take appropriate enforcement action properly utilizing probable cause as required in the 4th amendment of the US Constitution;",
+    "be able to properly document a criminal investigation by writing a crime report of a simulated crime. The report will include the correct elements of the crime involved, will include the relevant facts, be accurate and complete, and will be grammatically correct;",
+    "successfully earn a certificate/graduate/transfer to 4 year universities and successfully compete for jobs in which they can apply legal, investigative and communicative skills acquired in the administration of justice program;",
+    "be able to correctly interpret a behavioral profile of a criminal offender and identify and explain at least 3 crime causation theories that explain the behavior described in the profile."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Air Conditioning and Refrigeration",
+   "title": "Air Conditioning and Refrigeration",
+   "award": null,
+   "control_number": null,
+   "department": "Air Conditioning and Refrigeration",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=2",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students completing a course of study in air conditioning and refrigeration will:",
+    "• be able to install, service and repair A/C&R systems as required by the industry",
+    "guidelines;",
+    "• be able to properly pressure test, evacuate and charge AC&R systems;",
+    "• earn a certificate/graduate/transfer to 4 year universities and will successfully compete",
+    "for jobs in which they can apply their knowledge and communicative skills acquired in",
+    "the air conditioning and refrigeration program."
+   ],
+   "outcomes": [
+    "be able to install, service and repair A/C&R systems as required by the industry guidelines;",
+    "be able to properly pressure test, evacuate and charge AC&R systems;",
+    "earn a certificate/graduate/transfer to 4 year universities and will successfully compete for jobs in which they can apply their knowledge and communicative skills acquired in the air conditioning and refrigeration program."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "American Studies",
+   "title": "American Studies",
+   "award": null,
+   "control_number": null,
+   "department": "American Studies",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=2",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• In a written assignment, oral presentation or creative work, students will apply",
+    "interdisciplinary methodologies to develop an original argument about American",
+    "popular culture, and students will use those methods to prove the validity of their",
+    "interpretation.",
+    "• In class discussions and/or written assignments, students will recognize their own moral",
+    "systems and use them to make ethical judgments about popular culture.",
+    "• In an exam or written assignment, students will demonstrate an understanding of the",
+    "diverse methodologies used to study and critique American popular culture."
+   ],
+   "outcomes": [
+    "In a written assignment, oral presentation or creative work, students will apply interdisciplinary methodologies to develop an original argument about American popular culture, and students will use those methods to prove the validity of their interpretation.",
+    "In class discussions and/or written assignments, students will recognize their own moral systems and use them to make ethical judgments about popular culture.",
+    "In an exam or written assignment, students will demonstrate an understanding of the diverse methodologies used to study and critique American popular culture."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Anthropology",
+   "title": "Anthropology",
+   "award": null,
+   "control_number": null,
+   "department": "Anthropology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=2",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will demonstrate an understanding of:",
+    "• the four-field approach in anthropology by outlining each field, identifying which aspects",
+    "of the study of human beings each field addresses and providing two examples of",
+    "specializations within each field and",
+    "• the stages of fieldwork used in the discipline of anthropology by identifying and",
+    "describing each of the stages of fieldwork used in one of the four subfields."
+   ],
+   "outcomes": [
+    "the four-field approach in anthropology by outlining each field, identifying which aspects of the study of human beings each field addresses and providing two examples of specializations within each field and",
+    "the stages of fieldwork used in the discipline of anthropology by identifying and describing each of the stages of fieldwork used in one of the four subfields."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Architecture",
+   "title": "Architecture",
+   "award": null,
+   "control_number": null,
+   "department": "Architecture",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Successful students, completing the Architecture Program, following instructions,",
+    "supervised classroom practice using CADD System; will use proper graphic techniques to",
+    "complete instructions.",
+    "• Successful students tracking for graduation transfer, and or employment in the",
+    "architecture field, will create design drawings and design models to show spatial",
+    "organization."
+   ],
+   "outcomes": [
+    "Successful students, completing the Architecture Program, following instructions, supervised classroom practice using CADD System; will use proper graphic techniques to complete instructions.",
+    "Successful students tracking for graduation transfer, and or employment in the architecture field, will create design drawings and design models to show spatial organization."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Art - Art History, Studio Art, Digital Art",
+   "title": "Art - Art History, Studio Art, Digital Art",
+   "award": null,
+   "control_number": null,
+   "department": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "After completing an A.A. Degree, a certificate, or transfer curriculum in art, students",
+    "will be able to:",
+    "• comprehend and discuss art works in terms of form, medium, style, and content;",
+    "• create art works in terms of form, medium, style, and content;",
+    "• demonstrate comprehension of the historical, geographical, and chronological context of",
+    "art."
+   ],
+   "outcomes": [
+    "comprehend and discuss art works in terms of form, medium, style, and content;",
+    "create art works in terms of form, medium, style, and content;",
+    "demonstrate comprehension of the historical, geographical, and chronological context of art."
+   ],
+   "division": "Fine Arts"
+  },
+  {
+   "key": "Astronomy",
+   "title": "Astronomy",
+   "award": null,
+   "control_number": null,
+   "department": "Astronomy",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will be able to:",
+    "• apply the Scientific Method to the solution of scientific problems;",
+    "• identify and appreciate ways in which astronomy affects their daily lives;",
+    "• describe the structure and contents of the Universe and major events in the history of",
+    "the Universe that led to the formation of the Earth;",
+    "• explain how the study of electromagnetic radiation and the application of the laws of",
+    "physics reveal the properties of stars, planets, and galaxies."
+   ],
+   "outcomes": [
+    "apply the Scientific Method to the solution of scientific problems;",
+    "identify and appreciate ways in which astronomy affects their daily lives;",
+    "describe the structure and contents of the Universe and major events in the history of the Universe that led to the formation of the Earth;",
+    "explain how the study of electromagnetic radiation and the application of the laws of physics reveal the properties of stars, planets, and galaxies."
+   ],
+   "division": "Natural Sciences"
+  },
+  {
+   "key": "Auto Collision Repair/Painting",
+   "title": "Auto Collision Repair/Painting",
+   "award": null,
+   "control_number": null,
+   "department": "Auto Collision Repair/Painting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of this discipline’s course of study, the student will be able",
+    "pass at least one ASE certification test or practice test in Auto Collision Repair (B2, B3, B4, B5 or",
+    "B6)."
+   ],
+   "outcomes": [
+    "Upon completion of this discipline’s course of study, the student will be able pass at least one ASE certification test or practice test in Auto Collision Repair (B2, B3, B4, B5 or B6)."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Automotive Technology",
+   "title": "Automotive Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Automotive Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of a course of study in ATEC:",
+    "• the student will develop knowledge and skills for job entry positions in the automotive",
+    "field;",
+    "• the student working in the field will develop updated knowledge and skills in the",
+    "automotive field."
+   ],
+   "outcomes": [
+    "the student will develop knowledge and skills for job entry positions in the automotive field;",
+    "the student working in the field will develop updated knowledge and skills in the automotive field."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Business Management",
+   "title": "Business Management",
+   "award": null,
+   "control_number": null,
+   "department": "Business Management",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Create a business plan, using all of the components, for a traditional small business.",
+    "• Examine an entrepreneurial challenges in starting a new venture from the four",
+    "alternatives of:",
+    "* startups (starting a business from-scratch)",
+    "* franchising",
+    "* buyouts (buying an existing business)",
+    "* family business"
+   ],
+   "outcomes": [
+    "Create a business plan, using all of the components, for a traditional small business.",
+    "Examine an entrepreneurial challenges in starting a new venture from the four alternatives of: * startups (starting a business from-scratch) * franchising * buyouts (buying an existing business) * family business"
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Chemistry",
+   "title": "Chemistry",
+   "award": null,
+   "control_number": null,
+   "department": "Chemistry",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=5",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Students will be able to create (via molecular models or drawings) accurate",
+    "representations of compounds. The representations will contain appropriate bonds, lone",
+    "pairs, and geometry.",
+    "• Given a word problems, students will be able to correctly write a chemical equation. The",
+    "equation will contain correct formulas, states of matter, and balancing.",
+    "• Students will adhere to safety protocol in the laboratory regarding eye protection.",
+    "Students will follow the proper procedure regarding wearing goggles in the laboratory,",
+    "and keeping them on to protect their eyes."
+   ],
+   "outcomes": [
+    "Students will be able to create (via molecular models or drawings) accurate representations of compounds. The representations will contain appropriate bonds, lone pairs, and geometry.",
+    "Given a word problems, students will be able to correctly write a chemical equation. The equation will contain correct formulas, states of matter, and balancing.",
+    "Students will adhere to safety protocol in the laboratory regarding eye protection. Students will follow the proper procedure regarding wearing goggles in the laboratory, and keeping them on to protect their eyes."
+   ],
+   "division": "Natural Sciences"
+  },
+  {
+   "key": "Childhood Education",
+   "title": "Childhood Education",
+   "award": null,
+   "control_number": null,
+   "department": "Childhood Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=5",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• An Integrated Understanding of Children’s Needs: Students integrate an understanding",
+    "of the needs, characteristics, and multiple influences on the development of children,",
+    "ranging from birth to adolescence, as they relate to high-quality child care and early",
+    "childhood education.",
+    "• Designing Environments for Children: Students design, implement and evaluate",
+    "developmentally appropriate environments and activities that support play and positive",
+    "learning outcomes for all children.",
+    "• Effective Guidance and Interaction Strategies: Students apply effective guidance and",
+    "interaction strategies that support all children’s social and emotional development.",
+    "• Developing Partnerships: Students develop strategies that promote partnerships",
+    "between programs, teachers, families and their communities.",
+    "• Ethics and Professionalism: Students demonstrate and/or evaluate ethical standards and",
+    "professional behaviors that deepen an understanding, knowledge, and commitment to",
+    "the early childhood education field.",
+    "• Student Achievement: Students are earning Child Development Permits, Certificates of",
+    "Achievement, and Associate in Arts Degrees, and are transferring to a four-year",
+    "university to attain a Bachelor of Arts degree in Child Development or a related field."
+   ],
+   "outcomes": [
+    "An Integrated Understanding of Children’s Needs: Students integrate an understanding of the needs, characteristics, and multiple influences on the development of children, ranging from birth to adolescence, as they relate to high-quality child care and early childhood education.",
+    "Designing Environments for Children: Students design, implement and evaluate developmentally appropriate environments and activities that support play and positive learning outcomes for all children.",
+    "Effective Guidance and Interaction Strategies: Students apply effective guidance and interaction strategies that support all children’s social and emotional development.",
+    "Developing Partnerships: Students develop strategies that promote partnerships between programs, teachers, families and their communities.",
+    "Ethics and Professionalism: Students demonstrate and/or evaluate ethical standards and professional behaviors that deepen an understanding, knowledge, and commitment to the early childhood education field.",
+    "Student Achievement: Students are earning Child Development Permits, Certificates of Achievement, and Associate in Arts Degrees, and are transferring to a four-year university to attain a Bachelor of Arts degree in Child Development or a related field."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Communication Studies",
+   "title": "Communication Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Communication Studies",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon successful completion of the courses in this discipline, the student will have acquired the",
+    "following knowledge and skills:",
+    "• communicate with diverse audiences in multiple contexts to meet the goals of the",
+    "intended communication;",
+    "• describe and analyze the symbolic nature of communication and how it creates individual,",
+    "group, and cultural reality;",
+    "• identify, evaluate, and utilize evidence to support claims used in presentations and",
+    "arguments;",
+    "• demonstrate through performance and analysis the importance of both verbal and",
+    "nonverbal communication."
+   ],
+   "outcomes": [
+    "communicate with diverse audiences in multiple contexts to meet the goals of the intended communication;",
+    "describe and analyze the symbolic nature of communication and how it creates individual, group, and cultural reality;",
+    "identify, evaluate, and utilize evidence to support claims used in presentations and arguments;",
+    "demonstrate through performance and analysis the importance of both verbal and nonverbal communication."
+   ],
+   "division": "Fine Arts"
+  },
+  {
+   "key": "Computer Aided Design/Drafting",
+   "title": "Computer Aided Design/Drafting",
+   "award": null,
+   "control_number": null,
+   "department": "Computer Aided Design/Drafting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "heading": "Program SLOS:",
+   "lines": [
+    "Program SLOS:",
+    "Upon completion of this discipline’s course of study, the student will be able to:",
+    "• interpret engineering drawings at an industry entry skill level;",
+    "• utilize CADD software to create engineering drawings at an industry entry skill level;",
+    "• utilize CADD software to create and manipulate 3D solid models of detail parts and",
+    "assemblies at an industry entry skill level."
+   ],
+   "outcomes": [
+    "interpret engineering drawings at an industry entry skill level;",
+    "utilize CADD software to create engineering drawings at an industry entry skill level;",
+    "utilize CADD software to create and manipulate 3D solid models of detail parts and assemblies at an industry entry skill level."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Computer Information Systems",
+   "title": "Computer Information Systems",
+   "award": null,
+   "control_number": null,
+   "department": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Students will demonstrate their proficiency in computer literacy through",
+    "performance in laboratory exercises and objective examinations."
+   ],
+   "outcomes": [
+    "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations."
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Computer Science",
+   "title": "Computer Science",
+   "award": null,
+   "control_number": null,
+   "department": "Computer Science",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of their course of study in the Computer Science Department:",
+    "• students, when given a specification for a program or program segment, will be able to",
+    "design, code, compile, test and document a solution;",
+    "• students, when given a code segment, will be able to trace the execution and give the",
+    "output;",
+    "• students, when given a code segment with errors, will be able to identify and correct the",
+    "problems;",
+    "• students will be able to explain concepts specific to a particular language."
+   ],
+   "outcomes": [
+    "students, when given a specification for a program or program segment, will be able to design, code, compile, test and document a solution;",
+    "students, when given a code segment, will be able to trace the execution and give the output;",
+    "students, when given a code segment with errors, will be able to identify and correct the problems;",
+    "students will be able to explain concepts specific to a particular language."
+   ],
+   "division": "Mathematical Sciences"
+  },
+  {
+   "key": "Construction Technology",
+   "title": "Construction Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Construction Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Upon successful completion of the courses in this program, students will be able",
+    "to identify and safely operate tools commonly used in the construction and/or cabinetmaking",
+    "industry."
+   ],
+   "outcomes": [
+    "Upon successful completion of the courses in this program, students will be able to identify and safely operate tools commonly used in the construction and/or cabinetmaking industry."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Cosmetology",
+   "title": "Cosmetology",
+   "award": null,
+   "control_number": null,
+   "department": "Cosmetology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Students successfully completing the cosmetology program, whether in the",
+    "certificate program or degree program, will acquire and gain proficiency in the aesthetics of",
+    "hairdressing. Students will be able to use specific knowledge, and intermediate skills for entry",
+    "level position as specified by the State Board of Cosmetology after successfully completing the",
+    "State Examination."
+   ],
+   "outcomes": [
+    "Students successfully completing the cosmetology program, whether in the certificate program or degree program, will acquire and gain proficiency in the aesthetics of hairdressing. Students will be able to use specific knowledge, and intermediate skills for entry level position as specified by the State Board of Cosmetology after successfully completing the State Examination."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Dance",
+   "title": "Dance",
+   "award": null,
+   "control_number": null,
+   "department": "Dance",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will:",
+    "• identify, execute and understand exercises specific to supplemental dance training;",
+    "• process a mastery of the terminology, technical skills and the performance artistry of the",
+    "specific theatrical dance styles;",
+    "• process a mastery of the terminology, technical skills and the performance artistry of the",
+    "specific theatrical dance styles."
+   ],
+   "outcomes": [
+    "identify, execute and understand exercises specific to supplemental dance training;",
+    "process a mastery of the terminology, technical skills and the performance artistry of the specific theatrical dance styles;",
+    "process a mastery of the terminology, technical skills and the performance artistry of the specific theatrical dance styles."
+   ],
+   "division": "Fine Arts"
+  },
+  {
+   "key": "Earth Sciences - Geology, Geography, Oceanography",
+   "title": "Earth Sciences - Geology, Geography, Oceanography",
+   "award": null,
+   "control_number": null,
+   "department": "Earth Sciences - Geology, Geography, Oceanography",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Students can identify the salient features of the basic concepts of earth science and",
+    "geography. This includes the ability to recall the definitions of the specialized vocabulary",
+    "of earth science and geography.",
+    "• Students can identify the key elements of the scientific method in popular accounts of",
+    "scientific research in magazines, newspapers, etc.",
+    "• Students recognize and can accurately articulate how their environment (including the",
+    "Earth, the atmosphere, ocean, and biosophere) affects humans’ lives and how human",
+    "activities affect their environment."
+   ],
+   "outcomes": [
+    "Students can identify the salient features of the basic concepts of earth science and geography. This includes the ability to recall the definitions of the specialized vocabulary of earth science and geography.",
+    "Students can identify the key elements of the scientific method in popular accounts of scientific research in magazines, newspapers, etc.",
+    "Students recognize and can accurately articulate how their environment (including the Earth, the atmosphere, ocean, and biosophere) affects humans’ lives and how human activities affect their environment."
+   ],
+   "division": "Natural Sciences"
+  },
+  {
+   "key": "Economics",
+   "title": "Economics",
+   "award": null,
+   "control_number": null,
+   "department": "Economics",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Upon successful completion of the Economics major, students will be able to:",
+    "Using tools of economic analysis, write an essay describing how resources are allocated and",
+    "prices are determined in a market economy."
+   ],
+   "outcomes": [
+    "Using tools of economic analysis, write an essay describing how resources are allocated and prices are determined in a market economy."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Education",
+   "title": "Education",
+   "award": null,
+   "control_number": null,
+   "department": "Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Students will be able to design a lesson plan based upon the state's academic content",
+    "standards.",
+    "• During their fieldwork observations, students will be able to identify several of the",
+    "California Standards for the teaching profession (CSTP's) that are most evident in the",
+    "presentation being observed.",
+    "• Students will be able to design and create a pre-professional portfolio as a basis for",
+    "building the professional portfolio that they will later use to obtain their first teaching",
+    "position."
+   ],
+   "outcomes": [
+    "Students will be able to design a lesson plan based upon the state's academic content standards.",
+    "During their fieldwork observations, students will be able to identify several of the California Standards for the teaching profession (CSTP's) that are most evident in the presentation being observed.",
+    "Students will be able to design and create a pre-professional portfolio as a basis for building the professional portfolio that they will later use to obtain their first teaching position."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Electronics and Computer Hardware Technology",
+   "title": "Electronics and Computer Hardware Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Electronics and Computer Hardware Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Through laboratory and classroom instruction, the ECHT, Electronics and",
+    "Computer Hardware Technology Program, students will learn how to troubleshoot, repair,",
+    "design, and manufacture today's electronic equipment as an electronic technician, computer",
+    "technician or engineering technologist"
+   ],
+   "outcomes": [
+    "Through laboratory and classroom instruction, the ECHT, Electronics and Computer Hardware Technology Program, students will learn how to troubleshoot, repair, design, and manufacture today's electronic equipment as an electronic technician, computer technician or engineering technologist"
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Engineering Technology",
+   "title": "Engineering Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Engineering Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=9",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of the courses in this discipline, the student will be able to",
+    "• identify the phases of a product lifecycle;",
+    "• create a list of tests that a new product should be subjected to."
+   ],
+   "outcomes": [
+    "identify the phases of a product lifecycle;",
+    "create a list of tests that a new product should be subjected to."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "English",
+   "title": "English",
+   "award": null,
+   "control_number": null,
+   "department": "English",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=9",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Basic Writing: Students will demonstrate readiness for transfer-level composition courses",
+    "by composing an appropriately developed expository essay that integrates and",
+    "documents sources. The essay should include an introduction with a thesis, body",
+    "paragraphs with topic sentences, a conclusion and a Works Cited page, and be relatively",
+    "free of errors in grammar and mechanics.",
+    "• Creative Writing: Students will demonstrate knowledge of the creative writing process,",
+    "an understanding of a variety of creative writing conventions, the ability to critique the",
+    "work of others, and the ability to produce and revise their own written work within a",
+    "specific creative genre.",
+    "• Transfer-Level Composition: Students will create a thesis-driven, coherent, unified, and",
+    "well-developed essay in MLA format that demonstrates reading and writing competence",
+    "at the transfer level.",
+    "• Literature: Students will demonstrate knowledge of literary elements and familiarity with",
+    "authors and cultural contexts of representative works."
+   ],
+   "outcomes": [
+    "Basic Writing: Students will demonstrate readiness for transfer-level composition courses by composing an appropriately developed expository essay that integrates and documents sources. The essay should include an introduction with a thesis, body paragraphs with topic sentences, a conclusion and a Works Cited page, and be relatively free of errors in grammar and mechanics.",
+    "Creative Writing: Students will demonstrate knowledge of the creative writing process, an understanding of a variety of creative writing conventions, the ability to critique the work of others, and the ability to produce and revise their own written work within a specific creative genre.",
+    "Transfer-Level Composition: Students will create a thesis-driven, coherent, unified, and well-developed essay in MLA format that demonstrates reading and writing competence at the transfer level.",
+    "Literature: Students will demonstrate knowledge of literary elements and familiarity with authors and cultural contexts of representative works."
+   ],
+   "division": "Humanities"
+  },
+  {
+   "key": "English - Reading",
+   "title": "English - Reading",
+   "award": null,
+   "control_number": null,
+   "department": "English - Reading",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=9",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Students will comprehend non-fiction essays written at the 12th grade level for",
+    "analytic meaning."
+   ],
+   "outcomes": [
+    "Students will comprehend non-fiction essays written at the 12th grade level for analytic meaning."
+   ],
+   "division": "Humanities"
+  },
+  {
+   "key": "English as a Second Language",
+   "title": "English as a Second Language",
+   "award": null,
+   "control_number": null,
+   "department": "English as a Second Language",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Credit ESL: Upon completion of the credit ESL program, students will have adequate",
+    "listening, speaking, reading, writing and academic skills to successfully complete",
+    "transfer-level classes.",
+    "• Non-Credit ESL: Upon completion of the non-credit ESL program, students will have",
+    "adequate skills for interacting successfully in an English-Speaking environment and for",
+    "entry into credit-level ESL classes."
+   ],
+   "outcomes": [
+    "Credit ESL: Upon completion of the credit ESL program, students will have adequate listening, speaking, reading, writing and academic skills to successfully complete transfer-level classes.",
+    "Non-Credit ESL: Upon completion of the non-credit ESL program, students will have adequate skills for interacting successfully in an English-Speaking environment and for entry into credit-level ESL classes."
+   ],
+   "division": "Humanities"
+  },
+  {
+   "key": "Environmental Horticulture",
+   "title": "Environmental Horticulture",
+   "award": null,
+   "control_number": null,
+   "department": "Environmental Horticulture",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of their course of study for the Environmental Horticulture Program, the",
+    "successful student will be able to:",
+    "• accurately identify a set of plant material; use that plant material in a landscape design;",
+    "and prepare a maintenance schedule for the chosen plan materials;",
+    "• select plant material based on water requirements, growth habits and design",
+    "requirements."
+   ],
+   "outcomes": [
+    "accurately identify a set of plant material; use that plant material in a landscape design; and prepare a maintenance schedule for the chosen plan materials;",
+    "select plant material based on water requirements, growth habits and design requirements."
+   ],
+   "division": "Natural Sciences"
+  },
+  {
+   "key": "Fashion",
+   "title": "Fashion",
+   "award": null,
+   "control_number": null,
+   "department": "Fashion",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon successful completion of the courses in the fashion department (both AS degrees and",
+    "certificates) the student will be able to:",
+    "• identify basic sewing techniques and how they are used in garment construction;",
+    "• use Adobe Illustration (Industry level software) to create professional business cards,",
+    "stationery and hangtags related to the fashion field;",
+    "• identify entry level positions and related duties in the fashion industry;",
+    "• describe expectations, duties, and realistic challenges that industry professionals face."
+   ],
+   "outcomes": [
+    "identify basic sewing techniques and how they are used in garment construction;",
+    "use Adobe Illustration (Industry level software) to create professional business cards, stationery and hangtags related to the fashion field;",
+    "identify entry level positions and related duties in the fashion industry;",
+    "describe expectations, duties, and realistic challenges that industry professionals face."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Film/Video",
+   "title": "Film/Video",
+   "award": null,
+   "control_number": null,
+   "department": "Film/Video",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students concentrating in filmmaking will:",
+    "• acquire basic skills needed to operate introductory film/video production equipment;",
+    "• learn historical, cultural, and aesthetic factors that led to rise of the Hollywood and how",
+    "its model of film production became the dominant form practiced by popular cinemas",
+    "worldwide."
+   ],
+   "outcomes": [
+    "acquire basic skills needed to operate introductory film/video production equipment;",
+    "learn historical, cultural, and aesthetic factors that led to rise of the Hollywood and how its model of film production became the dominant form practiced by popular cinemas worldwide."
+   ],
+   "division": "Fine Arts"
+  },
+  {
+   "key": "Fire and Emergency Technology",
+   "title": "Fire and Emergency Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Fire and Emergency Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will be able to:",
+    "• Identify minimum qualifications and the needed entry skills for the fire fighter position;",
+    "• Demonstrate the ability to analyze, appraise, evaluate fire incidents; Explain size-up, the incident",
+    "command system, the 10 standard fire orders, the 18 situations that shout watch out and",
+    "identify the common factors associated with injuries and deaths in the line of duty."
+   ],
+   "outcomes": [
+    "Identify minimum qualifications and the needed entry skills for the fire fighter position;",
+    "Demonstrate the ability to analyze, appraise, evaluate fire incidents; Explain size-up, the incident command system, the 10 standard fire orders, the 18 situations that shout watch out and identify the common factors associated with injuries and deaths in the line of duty."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Foreign Languages",
+   "title": "Foreign Languages",
+   "award": null,
+   "control_number": null,
+   "department": "Foreign Languages",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of foreign language courses, the acquisition sequence, or AA degree",
+    "requirements, students will",
+    "• be able to communicate using culturally appropriate conversation, reading and writing",
+    "skills in interpersonal, interpretative, and presentational settings. The level of language",
+    "proficiency is determined by the students’ personal and academic goals;",
+    "• be able to demonstrate competence in an ever increasing complexity of social, cultural",
+    "and academic topics that will facilitate entry into upper-division university programs;",
+    "• acquire real world communication skills combined with culturally appropriate use of",
+    "lexicon and syntax necessary for employment where bilingual and multicultural abilities",
+    "are beneficial;",
+    "• acquire culturally appropriate language skills for students whose focus is thorough",
+    "functional language ability while traveling to the various countries of the world where",
+    "the language studied is spoken."
+   ],
+   "outcomes": [
+    "be able to communicate using culturally appropriate conversation, reading and writing skills in interpersonal, interpretative, and presentational settings. The level of language proficiency is determined by the students’ personal and academic goals;",
+    "be able to demonstrate competence in an ever increasing complexity of social, cultural and academic topics that will facilitate entry into upper-division university programs;",
+    "acquire real world communication skills combined with culturally appropriate use of lexicon and syntax necessary for employment where bilingual and multicultural abilities are beneficial;",
+    "acquire culturally appropriate language skills for students whose focus is thorough functional language ability while traveling to the various countries of the world where the language studied is spoken."
+   ],
+   "division": "Humanities"
+  },
+  {
+   "key": "History",
+   "title": "History",
+   "award": null,
+   "control_number": null,
+   "department": "History",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=12",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of their course of study in the History Department, students will be able to",
+    "• identify and explain major social, economic, political and cultural historical themes or patterns in",
+    "an oral or written assignment (Historical Content);",
+    "• accurately identify a primary or secondary source relating to history and apply",
+    "appropriate historical methods to explain what the source reveals about its historical",
+    "context (Historical Sources);",
+    "• develop and persuasively argue an historical thesis in a written or oral assignment,",
+    "effectively using primary and/or secondary source(s) as evidence to support their thesis.",
+    "(Historical Argument)"
+   ],
+   "outcomes": [
+    "identify and explain major social, economic, political and cultural historical themes or patterns in an oral or written assignment (Historical Content);",
+    "accurately identify a primary or secondary source relating to history and apply appropriate historical methods to explain what the source reveals about its historical context (Historical Sources);",
+    "develop and persuasively argue an historical thesis in a written or oral assignment, effectively using primary and/or secondary source(s) as evidence to support their thesis. (Historical Argument)"
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Human Development",
+   "title": "Human Development",
+   "award": null,
+   "control_number": null,
+   "department": "Human Development",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=13",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will:",
+    "• identify, integrate and apply cognitive, psychological, social and physical factors",
+    "influencing success in college and in life;",
+    "• demonstrate active learning, critical thinking and personal responsibility in determining",
+    "outcomes for success in college;",
+    "• develop interdependence and employ strategies for establishing effective and supportive",
+    "relationships within diverse college and community environments."
+   ],
+   "outcomes": [
+    "identify, integrate and apply cognitive, psychological, social and physical factors influencing success in college and in life;",
+    "demonstrate active learning, critical thinking and personal responsibility in determining outcomes for success in college;",
+    "develop interdependence and employ strategies for establishing effective and supportive relationships within diverse college and community environments."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Journalism",
+   "title": "Journalism",
+   "award": null,
+   "control_number": null,
+   "department": "Journalism",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=13",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Students will be able to accurately identify the various types of journalistic stories",
+    "and compose and edit articles in each style, conforming to standards established by the",
+    "Associated Press."
+   ],
+   "outcomes": [
+    "Students will be able to accurately identify the various types of journalistic stories and compose and edit articles in each style, conforming to standards established by the Associated Press."
+   ],
+   "division": "Humanities"
+  },
+  {
+   "key": "Kinesiology Athletics",
+   "title": "Kinesiology Athletics",
+   "award": null,
+   "control_number": null,
+   "department": "Kinesiology Athletics",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=13",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Athletic Performance and Skill: Student will evaluate and assess the performance and",
+    "skills appropriate to their position in relation to their athletic program.",
+    "• Scholar-Baller Program: Student-athletes will demonstrate campus academic",
+    "achievement through application of sound practices and guidance.",
+    "• Sportsmanship and Decorum: Student-athletes will demonstrate and implement a",
+    "thorough understanding of campus, state and national intercollegiate athletic values",
+    "and decorum standards."
+   ],
+   "outcomes": [
+    "Athletic Performance and Skill: Student will evaluate and assess the performance and skills appropriate to their position in relation to their athletic program.",
+    "Scholar-Baller Program: Student-athletes will demonstrate campus academic achievement through application of sound practices and guidance.",
+    "Sportsmanship and Decorum: Student-athletes will demonstrate and implement a thorough understanding of campus, state and national intercollegiate athletic values and decorum standards."
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Kinesiology Fitness/Wellness",
+   "title": "Kinesiology Fitness/Wellness",
+   "award": null,
+   "control_number": null,
+   "department": "Kinesiology Fitness/Wellness",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Students will demonstrate an understanding and appreciation of physical",
+    "activities and their relationship to wellness and fitness."
+   ],
+   "outcomes": [
+    "Students will demonstrate an understanding and appreciation of physical activities and their relationship to wellness and fitness."
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Kinesiology Recreation",
+   "title": "Kinesiology Recreation",
+   "award": null,
+   "control_number": null,
+   "department": "Kinesiology Recreation",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will demonstrate an understanding of recreation and leadership skills."
+   ],
+   "outcomes": [
+    "Students will demonstrate an understanding of recreation and leadership skills."
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Kinesiology Theory",
+   "title": "Kinesiology Theory",
+   "award": null,
+   "control_number": null,
+   "department": "Kinesiology Theory",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Students will apply the knowledge and skills in the field of Kinesiology to think",
+    "critically in examining issues and solving problems associated with their chosen sub discipline"
+   ],
+   "outcomes": [
+    "Students will apply the knowledge and skills in the field of Kinesiology to think critically in examining issues and solving problems associated with their chosen sub discipline"
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Library / Learning Resources",
+   "title": "Library / Learning Resources",
+   "award": null,
+   "control_number": null,
+   "department": "Library / Learning Resources",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Students will demonstrate knowledge of the various Learning Resources services",
+    "including bibliographic instruction, use of the book collection, distance education, utilization of",
+    "online resources, visiting a peer tutor, perusing periodicals and actively seeking information",
+    "from the public services staff."
+   ],
+   "outcomes": [
+    "Students will demonstrate knowledge of the various Learning Resources services including bibliographic instruction, use of the book collection, distance education, utilization of online resources, visiting a peer tutor, perusing periodicals and actively seeking information from the public services staff."
+   ],
+   "division": null
+  },
+  {
+   "key": "Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+   "title": "Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+   "award": null,
+   "control_number": null,
+   "department": "Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will:",
+    "• understand and apply principles of the scientific method, recognizing an idea based on",
+    "reproducible evidence;",
+    "• master the use of appropriate biological tools and evaluate evidence gathered to",
+    "explain biological principles;",
+    "• have a working knowledge of biological principles and a mastery of a broad set of",
+    "factual biological knowledge concerning ecology, evolution and cells."
+   ],
+   "outcomes": [
+    "understand and apply principles of the scientific method, recognizing an idea based on reproducible evidence;",
+    "master the use of appropriate biological tools and evaluate evidence gathered to explain biological principles;",
+    "have a working knowledge of biological principles and a mastery of a broad set of factual biological knowledge concerning ecology, evolution and cells."
+   ],
+   "division": "Natural Sciences"
+  },
+  {
+   "key": "Machine Tool Technology",
+   "title": "Machine Tool Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Machine Tool Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon a completion of a course of study in Machine Tool Technology, a student will:",
+    "• practice safety in basic machine tool operations including lathe, milling, grinding",
+    "machines and hand tools;",
+    "• demonstrate an ability to read prints and be proficient at shop calculations;",
+    "• be able to trouble shoot machine tool problems using proper set up technique, RPMs and",
+    "feed calculations;",
+    "• successfully compete for jobs in the machine tool technology job market"
+   ],
+   "outcomes": [
+    "practice safety in basic machine tool operations including lathe, milling, grinding machines and hand tools;",
+    "demonstrate an ability to read prints and be proficient at shop calculations;",
+    "be able to trouble shoot machine tool problems using proper set up technique, RPMs and feed calculations;",
+    "successfully compete for jobs in the machine tool technology job market"
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Manufacturing Technology",
+   "title": "Manufacturing Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Manufacturing Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of the courses in this discipline, the student will be able to",
+    "• identify the differences between open and closed loops control methods;",
+    "• identify different digital and analog sensor technologies."
+   ],
+   "outcomes": [
+    "identify the differences between open and closed loops control methods;",
+    "identify different digital and analog sensor technologies."
+   ],
+   "division": "Industry and Technology"
+  },
+  {
+   "key": "Marketing",
+   "title": "Marketing",
+   "award": null,
+   "control_number": null,
+   "department": "Marketing",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Create a marketing plan, using all of the components, for a traditional small business.",
+    "• Analyze principles of the marketing mix activities that a firm can control to meet the",
+    "needs of customers within its target markets. Activities include:",
+    "* Product",
+    "* Distribution",
+    "* Promotion",
+    "* Pricing"
+   ],
+   "outcomes": [
+    "Create a marketing plan, using all of the components, for a traditional small business.",
+    "Analyze principles of the marketing mix activities that a firm can control to meet the needs of customers within its target markets. Activities include: * Product * Distribution * Promotion * Pricing"
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Mathematics (for GE and non-science students)",
+   "title": "Mathematics (for GE and non-science students)",
+   "award": null,
+   "control_number": null,
+   "department": "Mathematics (for GE and non-science students)",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=16",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will be able to",
+    "• use analytical and computational skills to solve applications involving business, social",
+    "science and biological problems;",
+    "• analyze and solve applied problems using graphical methods."
+   ],
+   "outcomes": [
+    "use analytical and computational skills to solve applications involving business, social science and biological problems;",
+    "analyze and solve applied problems using graphical methods."
+   ],
+   "division": "Mathematical Sciences"
+  },
+  {
+   "key": "Mathematics (for engineering, science & math students)",
+   "title": "Mathematics (for engineering, science & math students)",
+   "award": null,
+   "control_number": null,
+   "department": "Mathematics (for engineering, science & math students)",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=16",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will:",
+    "• analyze problems, recognize appropriate methods of solution, solve the problems, and",
+    "explain and interpret the solutions;",
+    "• demonstrate and explain mathematical concepts using a variety of methods;",
+    "• see and appreciate the nature of mathematical rigor and understands the common",
+    "features and concepts of mathematical thought and practice;",
+    "• construct proofs relevant to the course concepts and content."
+   ],
+   "outcomes": [
+    "analyze problems, recognize appropriate methods of solution, solve the problems, and explain and interpret the solutions;",
+    "demonstrate and explain mathematical concepts using a variety of methods;",
+    "see and appreciate the nature of mathematical rigor and understands the common features and concepts of mathematical thought and practice;",
+    "construct proofs relevant to the course concepts and content."
+   ],
+   "division": "Mathematical Sciences"
+  },
+  {
+   "key": "Mathematics (for prospective elementary teachers)",
+   "title": "Mathematics (for prospective elementary teachers)",
+   "award": null,
+   "control_number": null,
+   "department": "Mathematics (for prospective elementary teachers)",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=16",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will be able to:",
+    "• determine an appropriate strategy to solve an application problem, complete the",
+    "solution of the problem, describe the procedures used to solve the problem, and explain",
+    "the underlying mathematical concepts using written and oral means;",
+    "• demonstrate and explain mathematical concepts using a variety of methods;",
+    "• analyze a solution to a mathematics problem, determine the appropriateness of the",
+    "solution, and if errors are made, explain the misconceptions or errors made and how to",
+    "solve the problem correctly using written and oral means."
+   ],
+   "outcomes": [
+    "determine an appropriate strategy to solve an application problem, complete the solution of the problem, describe the procedures used to solve the problem, and explain the underlying mathematical concepts using written and oral means;",
+    "demonstrate and explain mathematical concepts using a variety of methods;",
+    "analyze a solution to a mathematics problem, determine the appropriateness of the solution, and if errors are made, explain the misconceptions or errors made and how to solve the problem correctly using written and oral means."
+   ],
+   "division": "Mathematical Sciences"
+  },
+  {
+   "key": "Mathematics - Developmental",
+   "title": "Mathematics - Developmental",
+   "award": null,
+   "control_number": null,
+   "department": "Mathematics - Developmental",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=17",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "A student completing basics skills mathematics will:",
+    "• be able to evaluate an expression containing basic operations, utilizing the order of",
+    "operations correctly;",
+    "• demonstrate conversions between fractions, decimals, and percents",
+    "A student completing Pre-Collegiate Mathematics will:",
+    "• recognize the underlying mathematical concepts in a given context (word problems,",
+    "data, diagrams, etc.) and apply those concepts correctly;",
+    "• demonstrate the ability to identify and correctly implement techniques to symbolically",
+    "solve equations and manipulate expressions;",
+    "• use visual and graphical methods to represent and analyze information and to solve",
+    "problems;",
+    "• articulate orally or in written form the mathematical reasoning they used to solve a",
+    "problem or analyze a situation."
+   ],
+   "outcomes": [
+    "be able to evaluate an expression containing basic operations, utilizing the order of operations correctly;",
+    "demonstrate conversions between fractions, decimals, and percents",
+    "recognize the underlying mathematical concepts in a given context (word problems, data, diagrams, etc.) and apply those concepts correctly;",
+    "demonstrate the ability to identify and correctly implement techniques to symbolically solve equations and manipulate expressions;",
+    "use visual and graphical methods to represent and analyze information and to solve problems;",
+    "articulate orally or in written form the mathematical reasoning they used to solve a problem or analyze a situation."
+   ],
+   "division": "Mathematical Sciences"
+  },
+  {
+   "key": "Music",
+   "title": "Music",
+   "award": null,
+   "control_number": null,
+   "department": "Music",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=17",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "After completing coursework to fulfill an AA degree, or to transfer, the student",
+    "should be able to critique a piece of music based on elements of music, including form, style,",
+    "rhythm, harmony, melody, timbre, texture and dynamics"
+   ],
+   "outcomes": [
+    "After completing coursework to fulfill an AA degree, or to transfer, the student should be able to critique a piece of music based on elements of music, including form, style, rhythm, harmony, melody, timbre, texture and dynamics"
+   ],
+   "division": "Fine Arts"
+  },
+  {
+   "key": "Nursing",
+   "title": "Nursing",
+   "award": null,
+   "control_number": null,
+   "department": "Nursing",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=17",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Ninety percent of graduating students who take the National Council Licensure",
+    "Examination-RN (NCLEX-RN) will successfully pass the exam on the first attempt."
+   ],
+   "outcomes": [
+    "Ninety percent of graduating students who take the National Council Licensure Examination-RN (NCLEX-RN) will successfully pass the exam on the first attempt."
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Office Administration: Management Option",
+   "title": "Management Option",
+   "award": null,
+   "control_number": null,
+   "department": "Office Administration",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=18",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Management Option:",
+    "• Identify and apply appropriate features of word processing, spreadsheet, database, and",
+    "presentation software to efficiently prepare correctly formatted business documents and",
+    "presentations.",
+    "• Synthesize and apply listening, nonverbal, and interpersonal communications techniques",
+    "in a business setting, and compose clear and concise written communications for",
+    "effectively dealing with diverse business situations.",
+    "• Criticize, evaluate, and revise the content and structure of written business",
+    "communications.",
+    "• Key by touch at a minimum rate of 25 gross words a minute with no more than three",
+    "errors.",
+    "• Analyze and apply appropriate management principles in a function of business.",
+    "• Demonstrate effective management of time and stress while performing office tasks."
+   ],
+   "outcomes": [
+    "Identify and apply appropriate features of word processing, spreadsheet, database, and presentation software to efficiently prepare correctly formatted business documents and presentations.",
+    "Synthesize and apply listening, nonverbal, and interpersonal communications techniques in a business setting, and compose clear and concise written communications for effectively dealing with diverse business situations.",
+    "Criticize, evaluate, and revise the content and structure of written business communications.",
+    "Key by touch at a minimum rate of 25 gross words a minute with no more than three errors.",
+    "Analyze and apply appropriate management principles in a function of business.",
+    "Demonstrate effective management of time and stress while performing office tasks."
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Office Administration: Office Applications Specialists",
+   "title": "Office Applications Specialists",
+   "award": null,
+   "control_number": null,
+   "department": "Office Administration",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=18",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Office Applications Specialists:",
+    "• Identify and apply appropriate features of word processing, spreadsheet, database, and",
+    "presentation software to efficiently prepare correctly formatted business documents and",
+    "presentations.",
+    "• Demonstrate effective interpersonal relations skills in diverse business situations.",
+    "• Identify and correct errors in various types of business correspondence.",
+    "• Key by touch at a minimum rate of 30 gross words a minute with no more than five",
+    "errors on a 5-minute timing.",
+    "• Demonstrate effective management of time and stress while performing office tasks."
+   ],
+   "outcomes": [
+    "Identify and apply appropriate features of word processing, spreadsheet, database, and presentation software to efficiently prepare correctly formatted business documents and presentations.",
+    "Demonstrate effective interpersonal relations skills in diverse business situations.",
+    "Identify and correct errors in various types of business correspondence.",
+    "Key by touch at a minimum rate of 30 gross words a minute with no more than five errors on a 5-minute timing.",
+    "Demonstrate effective management of time and stress while performing office tasks."
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Office Administration: Office Clerk",
+   "title": "Office Clerk",
+   "award": null,
+   "control_number": null,
+   "department": "Office Administration",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=18",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Office Clerk:",
+    "• Use computer software to efficiently prepare correctly formatted business documents.",
+    "• Demonstrate effective interpersonal relations skills in diverse business situations.",
+    "• Apply appropriate rules for effectively filing and managing paper and electronic records.",
+    "• Accurately complete business calculations and prepare invoices and other business",
+    "forms.",
+    "• Demonstrate effective management of time and stress while performing office tasks."
+   ],
+   "outcomes": [
+    "Use computer software to efficiently prepare correctly formatted business documents.",
+    "Demonstrate effective interpersonal relations skills in diverse business situations.",
+    "Apply appropriate rules for effectively filing and managing paper and electronic records.",
+    "Accurately complete business calculations and prepare invoices and other business forms.",
+    "Demonstrate effective management of time and stress while performing office tasks."
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Office Administration: Office Systems Option",
+   "title": "Office Systems Option",
+   "award": null,
+   "control_number": null,
+   "department": "Office Administration",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=18",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Office Systems Option:",
+    "• Identify and apply advanced features of word processing, spreadsheet, database, and",
+    "presentation software to efficiently prepare correctly formatted business documents and",
+    "presentations.",
+    "• Synthesize and apply interpersonal communications techniques in a business setting, and",
+    "compose clear and concise written communications for effectively dealing with diverse",
+    "business situations.",
+    "• Criticize, evaluate, and revise the content and structure of written business",
+    "communications.",
+    "• Key by touch at a minimum rate of 30 gross words a minute with no more than five",
+    "errors on a 5-minute timing.",
+    "• Analyze and apply appropriate rules for effectively filing and managing paper and",
+    "electronic records.",
+    "• Demonstrate effective management of time and stress while performing office tasks."
+   ],
+   "outcomes": [
+    "Identify and apply advanced features of word processing, spreadsheet, database, and presentation software to efficiently prepare correctly formatted business documents and presentations.",
+    "Synthesize and apply interpersonal communications techniques in a business setting, and compose clear and concise written communications for effectively dealing with diverse business situations.",
+    "Criticize, evaluate, and revise the content and structure of written business communications.",
+    "Key by touch at a minimum rate of 30 gross words a minute with no more than five errors on a 5-minute timing.",
+    "Analyze and apply appropriate rules for effectively filing and managing paper and electronic records.",
+    "Demonstrate effective management of time and stress while performing office tasks."
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Paralegal Studies / Law",
+   "title": "Paralegal Studies / Law",
+   "award": null,
+   "control_number": null,
+   "department": "Paralegal Studies / Law",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Students will prepare pleadings or legal memoranda and/or complete legal",
+    "documents using forms."
+   ],
+   "outcomes": [
+    "Students will prepare pleadings or legal memoranda and/or complete legal documents using forms."
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Philosophy",
+   "title": "Philosophy",
+   "award": null,
+   "control_number": null,
+   "department": "Philosophy",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students who have completed the Philosophy program will:",
+    "• be able to analyze the logical structure of arguments and the rules of critical reasoning,",
+    "as these apply to their own and others' writing and thinking;",
+    "• be able to recognize, analyze and assess the influential positions in the philosophical",
+    "traditions; specifically in the areas of the theory of knowledge, the nature of reality, and",
+    "value theory;",
+    "• develop the ability to critically analyze and apply philosophical theories to contemporary",
+    "social and moral issues."
+   ],
+   "outcomes": [
+    "be able to analyze the logical structure of arguments and the rules of critical reasoning, as these apply to their own and others' writing and thinking;",
+    "be able to recognize, analyze and assess the influential positions in the philosophical traditions; specifically in the areas of the theory of knowledge, the nature of reality, and value theory;",
+    "develop the ability to critically analyze and apply philosophical theories to contemporary social and moral issues."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Photography",
+   "title": "Photography",
+   "award": null,
+   "control_number": null,
+   "department": "Photography",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon successful completion of coursework to complete an A.S. degree, a program certificate, or",
+    "to transfer, students in the Photography Department should be able to",
+    "• visualize and produce fine art and commercial photographs that represent fully-",
+    "developed concepts of form, medium and content;",
+    "• critique and discuss film and digital photographic images that represent fully-developed",
+    "concepts of form, medium and content."
+   ],
+   "outcomes": [
+    "visualize and produce fine art and commercial photographs that represent fully-developed concepts of form, medium and content;",
+    "critique and discuss film and digital photographic images that represent fully-developed concepts of form, medium and content."
+   ],
+   "division": "Fine Arts"
+  },
+  {
+   "key": "Physics",
+   "title": "Physics",
+   "award": null,
+   "control_number": null,
+   "department": "Physics",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=20",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of their course of study in the Physics Department, students will be able to:",
+    "• identify the physical principles which are relevant to or responsible for given physical",
+    "phenomena;",
+    "• identify and apply the applicable laws of physics along with the necessary mathematics",
+    "to successfully solve a physics problem;",
+    "• use appropriate instruments in order to collect data. Students will be able to interpret",
+    "and analyze that data, including error analysis."
+   ],
+   "outcomes": [
+    "identify the physical principles which are relevant to or responsible for given physical phenomena;",
+    "identify and apply the applicable laws of physics along with the necessary mathematics to successfully solve a physics problem;",
+    "use appropriate instruments in order to collect data. Students will be able to interpret and analyze that data, including error analysis."
+   ],
+   "division": "Natural Sciences"
+  },
+  {
+   "key": "Political Science",
+   "title": "Political Science",
+   "award": null,
+   "control_number": null,
+   "department": "Political Science",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=20",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "After completing their course of study in the Political Science Department, students will be able",
+    "to:",
+    "• identify and explain major economic, political, social, cultural and historical themes",
+    "underlying contemporary issues in the policymaking process. This will be done by",
+    "completing an oral or written assignment;",
+    "• critically analyze different theories in a written or oral assignment, using primary and/or",
+    "secondary sources in support of their arguments;",
+    "• identify and distinguish various academic and journalistic sources, and explain what",
+    "these reveal about contemporary political issues and policymaking. This will be done in a",
+    "written and/or oral assignment."
+   ],
+   "outcomes": [
+    "identify and explain major economic, political, social, cultural and historical themes underlying contemporary issues in the policymaking process. This will be done by completing an oral or written assignment;",
+    "critically analyze different theories in a written or oral assignment, using primary and/or secondary sources in support of their arguments;",
+    "identify and distinguish various academic and journalistic sources, and explain what these reveal about contemporary political issues and policymaking. This will be done in a written and/or oral assignment."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Pre-Engineering",
+   "title": "Pre-Engineering",
+   "award": null,
+   "control_number": null,
+   "department": "Pre-Engineering",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=21",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will",
+    "• apply principles from mathematics, physics, and chemistry to solve applied problems in",
+    "engineering;",
+    "• interpret the results from their Math, Physics, Chemistry, and/or Engineering",
+    "problems/projects in short written summaries, longer reports, or oral presentations"
+   ],
+   "outcomes": [
+    "apply principles from mathematics, physics, and chemistry to solve applied problems in engineering;",
+    "interpret the results from their Math, Physics, Chemistry, and/or Engineering problems/projects in short written summaries, longer reports, or oral presentations"
+   ],
+   "division": "Mathematical Sciences"
+  },
+  {
+   "key": "Psychology",
+   "title": "Psychology",
+   "award": null,
+   "control_number": null,
+   "department": "Psychology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=21",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon successful completion of the Psychology major, students will be able to:",
+    "• identify and use the logic and methodology of scientific inquiry to describe and explain",
+    "mental processes and behavior;",
+    "• demonstrate content-mastery of the fundamental principles of psychology;",
+    "• apply psychological concepts and research to real-life phenomena."
+   ],
+   "outcomes": [
+    "identify and use the logic and methodology of scientific inquiry to describe and explain mental processes and behavior;",
+    "demonstrate content-mastery of the fundamental principles of psychology;",
+    "apply psychological concepts and research to real-life phenomena."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Radiological Technology",
+   "title": "Radiological Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Radiological Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=21",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Radiologic Technology Program graduates will:",
+    "• be clinically competent to perform as an entry-level practitioner and produce diagnostic",
+    "quality radiographic images;",
+    "• be able to perform medical imaging procedures in an ethical and caring manor and",
+    "apply radiation safety principles on patients, self and others;",
+    "• be able to demonstrate effective communication, critical thinking and problem solving",
+    "skills;",
+    "• value the concepts of lifelong learning, continued education along with participation in",
+    "professional organizations;",
+    "• develop job attainment skills along with the opportunities to appraise advanced",
+    "educational and professional development career paths."
+   ],
+   "outcomes": [
+    "be clinically competent to perform as an entry-level practitioner and produce diagnostic quality radiographic images;",
+    "be able to perform medical imaging procedures in an ethical and caring manor and apply radiation safety principles on patients, self and others;",
+    "be able to demonstrate effective communication, critical thinking and problem solving skills;",
+    "value the concepts of lifelong learning, continued education along with participation in professional organizations;",
+    "develop job attainment skills along with the opportunities to appraise advanced educational and professional development career paths."
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Real Estate",
+   "title": "Real Estate",
+   "award": null,
+   "control_number": null,
+   "department": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will be able to:",
+    "• Calculate real estate math.",
+    "• Complete real estate forms.",
+    "• Prepare to pass real estate exam.",
+    "• Differentiate the different ways for vesting and holding title to real property."
+   ],
+   "outcomes": [
+    "Calculate real estate math.",
+    "Complete real estate forms.",
+    "Prepare to pass real estate exam.",
+    "Differentiate the different ways for vesting and holding title to real property."
+   ],
+   "division": "Business"
+  },
+  {
+   "key": "Respiratory Care",
+   "title": "Respiratory Care",
+   "award": null,
+   "control_number": null,
+   "department": "Respiratory Care",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Graduates will be able to pass the state license exam to practice respiratory care",
+    "with 6 months of graduation from the program at a least an 80% success rate."
+   ],
+   "outcomes": [
+    "Graduates will be able to pass the state license exam to practice respiratory care with 6 months of graduation from the program at a least an 80% success rate."
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Sign Language/Interpreter Training",
+   "title": "Sign Language/Interpreter Training",
+   "award": null,
+   "control_number": null,
+   "department": "Sign Language/Interpreter Training",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Upon completion of the program students will",
+    "• have basic entrance skills for interpreting/transliterating in entry level interpreting",
+    "settings with individuals who are Deaf and Hard of Hearing;",
+    "• demonstrate critical thinking and appropriate ethical responses required by the Code of",
+    "Professional Conduct;",
+    "• will complete the program with a comprehensive portfolio of job seeking tools, such as a",
+    "resume, DVD’s demonstrating interpreting and transliterating skills, and 42 hours of",
+    "documented supervised work experience."
+   ],
+   "outcomes": [
+    "have basic entrance skills for interpreting/transliterating in entry level interpreting settings with individuals who are Deaf and Hard of Hearing;",
+    "demonstrate critical thinking and appropriate ethical responses required by the Code of Professional Conduct;",
+    "will complete the program with a comprehensive portfolio of job seeking tools, such as a resume, DVD’s demonstrating interpreting and transliterating skills, and 42 hours of documented supervised work experience."
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Sociology - Sociology, Global Studies, Women's Studies",
+   "title": "Sociology - Sociology, Global Studies, Women's Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Sociology - Sociology, Global Studies, Women's Studies",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=23",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Given a social scenario students will use primary and/or secondary sources to",
+    "objectively analyze the influence of society on the individual."
+   ],
+   "outcomes": [
+    "Given a social scenario students will use primary and/or secondary sources to objectively analyze the influence of society on the individual."
+   ],
+   "division": "Behavioral and Social Sciences"
+  },
+  {
+   "key": "Special Resource Center",
+   "title": "Special Resource Center",
+   "award": null,
+   "control_number": null,
+   "department": "Special Resource Center",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=23",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "• Educational Development: Upon completion of one or more Educational Development",
+    "courses and/or Special Resource Center (SRC) services, a student will be able to show",
+    "competency to apply requisite student skills in the integrated campus community.",
+    "• Test Accommodations: By participating in the SRC, students will develop skills to",
+    "effectively advocate for educational services to meet their specific needs as evidences by",
+    "request, utilization, and timeliness of testing accommodations per recommendation.",
+    "• Alternate Media Services: By participating in the Special Resource Center, students will",
+    "develop skills to effectively use alternate media services to meet their unique educational",
+    "needs as documented by request, utilization, and timeless of service process and product",
+    "delivery.",
+    "• Deaf/Hard of Hearing Services: By participating in the Special Resource Center, students",
+    "will develop the skills to request and use Deaf or Hard of Hearing services (ASL",
+    "interpreting, Real-time captioning, Assistive Learning Devices) in a timely, effective and",
+    "accountable manner."
+   ],
+   "outcomes": [
+    "Educational Development: Upon completion of one or more Educational Development courses and/or Special Resource Center (SRC) services, a student will be able to show competency to apply requisite student skills in the integrated campus community.",
+    "Test Accommodations: By participating in the SRC, students will develop skills to effectively advocate for educational services to meet their specific needs as evidences by request, utilization, and timeliness of testing accommodations per recommendation.",
+    "Alternate Media Services: By participating in the Special Resource Center, students will develop skills to effectively use alternate media services to meet their unique educational needs as documented by request, utilization, and timeless of service process and product delivery.",
+    "Deaf/Hard of Hearing Services: By participating in the Special Resource Center, students will develop the skills to request and use Deaf or Hard of Hearing services (ASL interpreting, Real-time captioning, Assistive Learning Devices) in a timely, effective and accountable manner."
+   ],
+   "division": "Health Sciences and Athletics"
+  },
+  {
+   "key": "Theatre",
+   "title": "Theatre",
+   "award": null,
+   "control_number": null,
+   "department": "Theatre",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=23",
+   "heading": "Program SLOs:",
+   "lines": [
+    "Program SLOs:",
+    "Students will:",
+    "• be able to analyze and critique theatre styles of theatrical performance within a cultural,",
+    "relevant and historical context;",
+    "• possess a mastery of the terminology, technical skill, and the performance artistry of the",
+    "specific theatrical style."
+   ],
+   "outcomes": [
+    "be able to analyze and critique theatre styles of theatrical performance within a cultural, relevant and historical context;",
+    "possess a mastery of the terminology, technical skill, and the performance artistry of the specific theatrical style."
+   ],
+   "division": "Fine Arts"
+  },
+  {
+   "key": "Welding",
+   "title": "Welding",
+   "award": null,
+   "control_number": null,
+   "department": "Welding",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=24",
+   "heading": "Program SLO:",
+   "lines": [
+    "Program SLO:",
+    "Students will be able to demonstrate knowledge of the skills needed for success",
+    "in the welding industry."
+   ],
+   "outcomes": [
+    "Students will be able to demonstrate knowledge of the skills needed for success in the welding industry."
+   ],
+   "division": "Industry and Technology"
+  }
+ ]
+}

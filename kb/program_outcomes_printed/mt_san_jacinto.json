@@ -1,0 +1,2445 @@
+{
+ "_readme": "The learning outcomes Mt. San Jacinto College prints, one row a department's list, and the programs the college puts under a department; filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Mt. San Jacinto College",
+ "slug": "mt_san_jacinto",
+ "road": "department_page",
+ "source": "https://catalog.msjc.edu/instructional-programs/",
+ "read_date": "2026-12-28",
+ "read_runs": [
+  "52156348010",
+  "52307883873"
+ ],
+ "program_pages_with_no_outcomes": [
+  "https://catalog.msjc.edu/instructional-programs/water-technology/water-technology-as/",
+  "https://catalog.msjc.edu/instructional-programs/administration-justice/administration-justice-as/",
+  "https://catalog.msjc.edu/instructional-programs/medical-assisting/medical-assisting-clinical-certificate/",
+  "https://catalog.msjc.edu/instructional-programs/logistics/logistics-analyst-certificate/",
+  "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/early-childhood-ast/",
+  "https://catalog.msjc.edu/instructional-programs/business-business-administration/accounting-certificate/"
+ ],
+ "lines_no_rule_reads": [],
+ "pages_not_read": [],
+ "counts": {
+  "departments": 59,
+  "lists": 65,
+  "outcomes": 342
+ },
+ "departments": [
+  {
+   "key": "administration-justice",
+   "title": "Administration of Justice",
+   "award": null,
+   "control_number": null,
+   "department": "Administration of Justice",
+   "address": "https://catalog.msjc.edu/instructional-programs/administration-justice/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Demonstrate the essential qualifications for employment in the criminal justice field to include the mastery of core criminal justice principles and the ability to think critically and to speak and write effectively.",
+    "Demonstrate an understanding of personal and civic responsibility as they apply to the criminal",
+    "justice system.",
+    "Demonstrate a critical awareness of race, cultural diversity, and inequality as manifested in the criminal justice system both locally and nationally and apply these understandings to both study and practice. This includes identifying transformative forces generating social change on a micro and macro level.",
+    "Demonstrate the knowledge of ethical analysis, research, and practice in applying the law, as well as the",
+    "ability to reason and think critically in the application of these principles and/or laws within the criminal justice field.",
+    "Demonstrate the competency to apply criminological theory, research methods, and appropriate technology to assess, evaluate, and address both current and future issues in the practice of criminal justice.",
+    "Demonstrate a meaningful understanding of how discretion permeates every phase of the criminal justice",
+    "system and creates ethical dilemmas for criminal justice professionals."
+   ],
+   "outcomes": [
+    "Demonstrate the essential qualifications for employment in the criminal justice field to include the mastery of core criminal justice principles and the ability to think critically and to speak and write effectively.",
+    "Demonstrate an understanding of personal and civic responsibility as they apply to the criminal justice system.",
+    "Demonstrate a critical awareness of race, cultural diversity, and inequality as manifested in the criminal justice system both locally and nationally and apply these understandings to both study and practice. This includes identifying transformative forces generating social change on a micro and macro level.",
+    "Demonstrate the knowledge of ethical analysis, research, and practice in applying the law, as well as the ability to reason and think critically in the application of these principles and/or laws within the criminal justice field.",
+    "Demonstrate the competency to apply criminological theory, research methods, and appropriate technology to assess, evaluate, and address both current and future issues in the practice of criminal justice.",
+    "Demonstrate a meaningful understanding of how discretion permeates every phase of the criminal justice system and creates ethical dilemmas for criminal justice professionals."
+   ],
+   "programs": [
+    {
+     "title": "Administration of Justice",
+     "award": "A.S.-T"
+    },
+    {
+     "title": "Administration of Justice",
+     "award": "A.S."
+    },
+    {
+     "title": "Administration of Justice",
+     "award": "Certificate"
+    },
+    {
+     "title": "Crime Scene Investigation",
+     "award": "Certificate"
+    },
+    {
+     "title": "Computer Forensics",
+     "award": "Employment Concentration"
+    },
+    {
+     "title": "Corrections",
+     "award": "Employment Concentration"
+    },
+    {
+     "title": "Private Security and Loss Prevention",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "c897b1ea5507f5e3a0f181aff5fbcc90a5df0a2f9980d2a7eb59ceb9220a05b8"
+  },
+  {
+   "key": "allied-health: Certified Nursing Assistant",
+   "title": "Certified Nursing Assistant",
+   "award": null,
+   "control_number": null,
+   "department": "Allied Health",
+   "address": "https://catalog.msjc.edu/instructional-programs/allied-health/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Certified Nursing Assistant",
+    "Perform safe, competent, and therapeutic nursing assistant care to maintain optimum wellness of the client and families.",
+    "Apply basic principles of physical, social, cultural, and spiritual assessment to the nursing assistant care of the client and families.",
+    "Identify and report abnormal physical and social assessment findings to the interdisciplinary patient care team.",
+    "Participate in the plan of care for clients and families in a variety of health care settings.",
+    "Demonstrate effective therapeutic communication and professionalism to clients, families, and other members of the interdisciplinary team.",
+    "Demonstrate ethical, legal and safety standards to clients, families and other members of the interdisciplinary team.",
+    "Prepare to take the CNA NNAAP Test."
+   ],
+   "outcomes": [
+    "Perform safe, competent, and therapeutic nursing assistant care to maintain optimum wellness of the client and families.",
+    "Apply basic principles of physical, social, cultural, and spiritual assessment to the nursing assistant care of the client and families.",
+    "Identify and report abnormal physical and social assessment findings to the interdisciplinary patient care team.",
+    "Participate in the plan of care for clients and families in a variety of health care settings.",
+    "Demonstrate effective therapeutic communication and professionalism to clients, families, and other members of the interdisciplinary team.",
+    "Demonstrate ethical, legal and safety standards to clients, families and other members of the interdisciplinary team.",
+    "Prepare to take the CNA NNAAP Test."
+   ],
+   "programs": [
+    {
+     "title": "Medical Laboratory Assistant",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "77c4cbacc267de438cd97d0dc7982badf7c2ffacf47221863445310269bca6ba"
+  },
+  {
+   "key": "allied-health: Emergency Medical Technician",
+   "title": "Emergency Medical Technician",
+   "award": null,
+   "control_number": null,
+   "department": "Allied Health",
+   "address": "https://catalog.msjc.edu/instructional-programs/allied-health/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Emergency Medical Technician",
+    "Use clinical reasoning when verbalizing and demonstrating the proper techniques when used when ventilating an adult manikin.",
+    "Pass the National Emergency Medical Technician exam.",
+    "Explain and demonstrate how to use all the medications that are in the EMT scope of practice.",
+    "Synthesize and explain the physiological effects of hypoxia on both the molecular and cellular level in a patient that presents with hypoxia.",
+    "Analyze and employ safe scene practices while working at the scene of a traffic collision on the freeway.",
+    "Demonstrate professional behavior and respect for all patients, coworkers, bystanders and assisting agencies in the performance of their duty as cited in the National Emergency Medical Technician code of ethics and behavior."
+   ],
+   "outcomes": [
+    "Use clinical reasoning when verbalizing and demonstrating the proper techniques when used when ventilating an adult manikin.",
+    "Pass the National Emergency Medical Technician exam.",
+    "Explain and demonstrate how to use all the medications that are in the EMT scope of practice.",
+    "Synthesize and explain the physiological effects of hypoxia on both the molecular and cellular level in a patient that presents with hypoxia.",
+    "Analyze and employ safe scene practices while working at the scene of a traffic collision on the freeway.",
+    "Demonstrate professional behavior and respect for all patients, coworkers, bystanders and assisting agencies in the performance of their duty as cited in the National Emergency Medical Technician code of ethics and behavior."
+   ],
+   "programs": [
+    {
+     "title": "Medical Laboratory Assistant",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "77c4cbacc267de438cd97d0dc7982badf7c2ffacf47221863445310269bca6ba"
+  },
+  {
+   "key": "allied-health: Home Health Aide",
+   "title": "Home Health Aide",
+   "award": null,
+   "control_number": null,
+   "department": "Allied Health",
+   "address": "https://catalog.msjc.edu/instructional-programs/allied-health/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Home Health Aide",
+    "Identify State and Federal regulations and requirements for HHA certification.",
+    "Identify members of the home health care team, their functions, and how they interact.",
+    "Describe key steps involved in the communication process and methods used in communication with clients, families, team members, and community agencies.",
+    "Identify the impact of illness on the client’s and family’s physical, emotional, and psychological health.",
+    "Discuss how culture, lifestyle, and life experiences of the client and family can influence care provided.",
+    "Recognize the role of the HHA in maintaining client and family rights and privacy.",
+    "Discuss personal skills care, body mechanics, safety, emergency procedures and methods to improvise and adapt these procedures for the home delivery in home care.",
+    "Demonstrate ability to select and purchase foods with consideration of nutritional principles, budget, preference, and storage."
+   ],
+   "outcomes": [
+    "Identify State and Federal regulations and requirements for HHA certification.",
+    "Identify members of the home health care team, their functions, and how they interact.",
+    "Describe key steps involved in the communication process and methods used in communication with clients, families, team members, and community agencies.",
+    "Identify the impact of illness on the client’s and family’s physical, emotional, and psychological health.",
+    "Discuss how culture, lifestyle, and life experiences of the client and family can influence care provided.",
+    "Recognize the role of the HHA in maintaining client and family rights and privacy.",
+    "Discuss personal skills care, body mechanics, safety, emergency procedures and methods to improvise and adapt these procedures for the home delivery in home care.",
+    "Demonstrate ability to select and purchase foods with consideration of nutritional principles, budget, preference, and storage."
+   ],
+   "programs": [
+    {
+     "title": "Medical Laboratory Assistant",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "77c4cbacc267de438cd97d0dc7982badf7c2ffacf47221863445310269bca6ba"
+  },
+  {
+   "key": "allied-health: Medical Laboratory Technician",
+   "title": "Medical Laboratory Technician",
+   "award": null,
+   "control_number": null,
+   "department": "Allied Health",
+   "address": "https://catalog.msjc.edu/instructional-programs/allied-health/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Medical Laboratory Technician",
+    "The student will demonstrate competency and understanding of the fundamental principles of laboratory procedures.",
+    "The student will adhere to HIPAA confidentiality guidelines in reporting accurate and timely patient test results.",
+    "The student will develop skills in providing the highest level of patient care as defined by established standards.",
+    "The student will apply critical thinking skills in conducting clinical laboratory tests and reporting results to the clinicians.",
+    "Acquire the knowledge and skills necessary to pass the licensing exam and enter the workforce as professional laboratory personnel.",
+    "The student will demonstrate cultural awareness and sensitivity in communicating with patients, patient's family, laboratory staff and clinicians."
+   ],
+   "outcomes": [
+    "The student will demonstrate competency and understanding of the fundamental principles of laboratory procedures.",
+    "The student will adhere to HIPAA confidentiality guidelines in reporting accurate and timely patient test results.",
+    "The student will develop skills in providing the highest level of patient care as defined by established standards.",
+    "The student will apply critical thinking skills in conducting clinical laboratory tests and reporting results to the clinicians.",
+    "Acquire the knowledge and skills necessary to pass the licensing exam and enter the workforce as professional laboratory personnel.",
+    "The student will demonstrate cultural awareness and sensitivity in communicating with patients, patient's family, laboratory staff and clinicians."
+   ],
+   "programs": [
+    {
+     "title": "Medical Laboratory Assistant",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "77c4cbacc267de438cd97d0dc7982badf7c2ffacf47221863445310269bca6ba"
+  },
+  {
+   "key": "allied-health: Telemetry",
+   "title": "Telemetry",
+   "award": null,
+   "control_number": null,
+   "department": "Allied Health",
+   "address": "https://catalog.msjc.edu/instructional-programs/allied-health/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Telemetry",
+    "Demonstrate skills appropriate to the level of knowledge required for entrance into employment related to the medical field.",
+    "Analyze and evaluate cardiac rhythms through a systematic approach comparing electrophysiology to electrocardiogram wave patterns.",
+    "Demonstrate ethical behavior in the clinical setting and maintain patient confidentiality at all times."
+   ],
+   "outcomes": [
+    "Demonstrate skills appropriate to the level of knowledge required for entrance into employment related to the medical field.",
+    "Analyze and evaluate cardiac rhythms through a systematic approach comparing electrophysiology to electrocardiogram wave patterns.",
+    "Demonstrate ethical behavior in the clinical setting and maintain patient confidentiality at all times."
+   ],
+   "programs": [
+    {
+     "title": "Medical Laboratory Assistant",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "77c4cbacc267de438cd97d0dc7982badf7c2ffacf47221863445310269bca6ba"
+  },
+  {
+   "key": "american-indian-studies",
+   "title": "American Indian Studies",
+   "award": null,
+   "control_number": null,
+   "department": "American Indian Studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/american-indian-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Evaluate the complex interrelationship between individual American Indian cultures and the history of invasion, immigration and settlement by others in North and South America.",
+    "Analyze the interrelationship between human societies and their physical environment.",
+    "Recognize the validity of people’s variable language histories and experiences.",
+    "Utilize the scientific method in observations of human attributes (biology, behavior, language, artifacts).",
+    "Analyze the interrelationship between the history, beliefs, and cultural distinctions as they are depicted in oral and written literatures."
+   ],
+   "outcomes": [
+    "Evaluate the complex interrelationship between individual American Indian cultures and the history of invasion, immigration and settlement by others in North and South America.",
+    "Analyze the interrelationship between human societies and their physical environment.",
+    "Recognize the validity of people’s variable language histories and experiences.",
+    "Utilize the scientific method in observations of human attributes (biology, behavior, language, artifacts).",
+    "Analyze the interrelationship between the history, beliefs, and cultural distinctions as they are depicted in oral and written literatures."
+   ],
+   "programs": [
+    {
+     "title": "American Indian Studies",
+     "award": "A.A."
+    }
+   ],
+   "page_sha256": "24632ffa75731d7fc0ff6584b9a39daacf7ddb2b20c2d60c09961f341ddbb9a1"
+  },
+  {
+   "key": "anthropology",
+   "title": "Anthropology",
+   "award": null,
+   "control_number": null,
+   "department": "Anthropology",
+   "address": "https://catalog.msjc.edu/instructional-programs/anthropology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Analyze the interrelationship between humans and their physical environment.",
+    "Apply the principles of cultural relativism to observations of human behavior.",
+    "Recognize the validity of people's variable language histories and experiences.",
+    "Abstract meaning from the archaeological and fossil records.",
+    "Relate Natural Selection to hominin evolution.",
+    "Incorporate the scientific method in observations of human attributes (biology, behavior, language, artifacts)."
+   ],
+   "outcomes": [
+    "Analyze the interrelationship between humans and their physical environment.",
+    "Apply the principles of cultural relativism to observations of human behavior.",
+    "Recognize the validity of people's variable language histories and experiences.",
+    "Abstract meaning from the archaeological and fossil records.",
+    "Relate Natural Selection to hominin evolution.",
+    "Incorporate the scientific method in observations of human attributes (biology, behavior, language, artifacts)."
+   ],
+   "programs": [
+    {
+     "title": "Anthropology",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "98b5f9f51560b11f39b1e161147b7c63ad8b4361a4a96bd005d6eeb98682f8cd"
+  },
+  {
+   "key": "art-design",
+   "title": "Art + Design",
+   "award": null,
+   "control_number": null,
+   "department": "Art + Design",
+   "address": "https://catalog.msjc.edu/instructional-programs/art-design/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Demonstrate problem solving skills in the process of producing art.",
+    "Demonstrate a general awareness of artistic cultures and styles.",
+    "Demonstrate the use of appropriate terminology in evaluating art and design.",
+    "Develop a progression of works that demonstrate their creative style, technical skill, and personal approach to subject and media."
+   ],
+   "outcomes": [
+    "Demonstrate problem solving skills in the process of producing art.",
+    "Demonstrate a general awareness of artistic cultures and styles.",
+    "Demonstrate the use of appropriate terminology in evaluating art and design.",
+    "Develop a progression of works that demonstrate their creative style, technical skill, and personal approach to subject and media."
+   ],
+   "programs": [
+    {
+     "title": "Art History",
+     "award": "A.A.-T"
+    },
+    {
+     "title": "Studio Arts",
+     "award": "A.A.-T"
+    },
+    {
+     "title": "Visual Design",
+     "award": "A.A."
+    },
+    {
+     "title": "Art",
+     "award": "A.A."
+    },
+    {
+     "title": "Graphic Design",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "5c1e73bff4167a21d4357caf04676c97e2dd797559670818666ef622213f1c6c"
+  },
+  {
+   "key": "automotive-transportation-technology",
+   "title": "Automotive/Transportation Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Automotive/Transportation Technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/automotive-transportation-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Pass all eight areas in the ASE certification.",
+    "Complete all NATEF (National Automotive Technician Education Foundation) task sheets.",
+    "Prepare to enter the workforce in the automotive industry"
+   ],
+   "outcomes": [
+    "Pass all eight areas in the ASE certification.",
+    "Complete all NATEF (National Automotive Technician Education Foundation) task sheets.",
+    "Prepare to enter the workforce in the automotive industry"
+   ],
+   "programs": [
+    {
+     "title": "Automotive Technology",
+     "award": "A.S."
+    },
+    {
+     "title": "Automotive/Transportation Technology",
+     "award": "Certificate"
+    },
+    {
+     "title": "Engine Performance Technician",
+     "award": "Employment Concentration"
+    },
+    {
+     "title": "General Technician",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "f130af0d0c92134a3977aae2c58c60db7562cc23e68cb0db77d4ef8df59e7725"
+  },
+  {
+   "key": "biology",
+   "title": "Biology",
+   "award": null,
+   "control_number": null,
+   "department": "Biology",
+   "address": "https://catalog.msjc.edu/instructional-programs/biology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students through persistence will develop problem solving skills in science thinking both critically and abstractly about issues using science as the foundation for understanding.",
+    "Students will gain scientific awareness with a flexible approach including a willingness to change perspectives and an ability to weigh alternative options while staying rooted in the understanding of their impact as local, national, and global citizens.",
+    "Students will apply past knowledge to new scientific situations, being able to think abstractly regarding science and communicate this newfound knowledge in the language of science and the scientific method.",
+    "Students will achieve literacy in the language of science and the scientific method, demonstrating a willingness to respond with wonderment and awe with regards to the physical and biological principles of science, and gather data through all senses.",
+    "Students will learn hands-on skills in the laboratory, demonstrate how to measure and collect data from experiments with accuracy and precision, and think critically about the results.",
+    "Students will learn hands-on skills in the laboratory, demonstrate how to measure and collect data from experiments with accuracy and precision, and think critically about the results."
+   ],
+   "outcomes": [
+    "Students through persistence will develop problem solving skills in science thinking both critically and abstractly about issues using science as the foundation for understanding.",
+    "Students will gain scientific awareness with a flexible approach including a willingness to change perspectives and an ability to weigh alternative options while staying rooted in the understanding of their impact as local, national, and global citizens.",
+    "Students will apply past knowledge to new scientific situations, being able to think abstractly regarding science and communicate this newfound knowledge in the language of science and the scientific method.",
+    "Students will achieve literacy in the language of science and the scientific method, demonstrating a willingness to respond with wonderment and awe with regards to the physical and biological principles of science, and gather data through all senses.",
+    "Students will learn hands-on skills in the laboratory, demonstrate how to measure and collect data from experiments with accuracy and precision, and think critically about the results.",
+    "Students will learn hands-on skills in the laboratory, demonstrate how to measure and collect data from experiments with accuracy and precision, and think critically about the results."
+   ],
+   "programs": [
+    {
+     "title": "Biology",
+     "award": "A.S.-T"
+    }
+   ],
+   "page_sha256": "5c5af4013884956c45695ff2d620c8fdb7489ebc3d22168eb435365129e5511b"
+  },
+  {
+   "key": "business-business-administration",
+   "title": "Business/Business Administration",
+   "award": null,
+   "control_number": null,
+   "department": "Business/Business Administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+    "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+    "Identify and solve business problems, assess results, and determine alternative courses of action."
+   ],
+   "outcomes": [
+    "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+    "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+    "Identify and solve business problems, assess results, and determine alternative courses of action."
+   ],
+   "programs": [
+    {
+     "title": "Business Administration 2.0",
+     "award": "A.S.-T"
+    },
+    {
+     "title": "Business Administration",
+     "award": "A.S."
+    },
+    {
+     "title": "Accounting",
+     "award": "Certificate"
+    },
+    {
+     "title": "Business Administration",
+     "award": "Certificate"
+    },
+    {
+     "title": "Facilities Management",
+     "award": "Certificate"
+    },
+    {
+     "title": "Small Business/Entrepreneurship",
+     "award": "Certificate"
+    },
+    {
+     "title": "Business Information Analysis",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "284081f9c9f9c881ec62ee7fda2ecf298821d3251114fcdc47b6f74c0bda5c74"
+  },
+  {
+   "key": "business-office-administration",
+   "title": "Business/Office Administration",
+   "award": null,
+   "control_number": null,
+   "department": "Business/Office Administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+    "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+    "Identify and solve business problems, assess results, and determine alternative courses of action."
+   ],
+   "outcomes": [
+    "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+    "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+    "Identify and solve business problems, assess results, and determine alternative courses of action."
+   ],
+   "programs": [
+    {
+     "title": "Office Administration",
+     "award": "A.S."
+    }
+   ],
+   "page_sha256": "2f0a18baaad2d0402320c22c729e5113f0ea1c500f72172bdc25d3a2ed1333ea"
+  },
+  {
+   "key": "communication-studies",
+   "title": "Communication Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Communication Studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/communication-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Recognize and discuss the ways in which communication, both verbal and nonverbal, affects lives in various social contexts (e.g., intrapersonal, interpersonal, intercultural, group, organizational, mass, and mediated communication among others).",
+    "Locate, read, and critically evaluate research (traditional and electronic), comparing and contrasting research methodologies used in the discipline.",
+    "Construct and responsibly present different types of speeches both individually and group, demonstrating effective communication practices (e.g., active listening, self-presentation).",
+    "Explore, compare and evaluate the basic communication theories of small group, public, organizational and mass communication, the ways in which technology affects communication, as well as the rhetorical foundations of the field of Communication Studies."
+   ],
+   "outcomes": [
+    "Recognize and discuss the ways in which communication, both verbal and nonverbal, affects lives in various social contexts (e.g., intrapersonal, interpersonal, intercultural, group, organizational, mass, and mediated communication among others).",
+    "Locate, read, and critically evaluate research (traditional and electronic), comparing and contrasting research methodologies used in the discipline.",
+    "Construct and responsibly present different types of speeches both individually and group, demonstrating effective communication practices (e.g., active listening, self-presentation).",
+    "Explore, compare and evaluate the basic communication theories of small group, public, organizational and mass communication, the ways in which technology affects communication, as well as the rhetorical foundations of the field of Communication Studies."
+   ],
+   "programs": [
+    {
+     "title": "Communication Studies 2.0",
+     "award": "A.A.-T"
+    },
+    {
+     "title": "Communication, Teamwork and Leadership",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "28cdac98f949795cb6206533b0655acc917f823d5dc5232e0c8ed32fbb6a8858"
+  },
+  {
+   "key": "computer-information-systems",
+   "title": "Computer/Information Systems",
+   "award": null,
+   "control_number": null,
+   "department": "Computer/Information Systems",
+   "address": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+    "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+    "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+    "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+    "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+    "Research and apply industry reference models and best practices in order to improve process designs.",
+    "Assess, manage, and control IT risks.",
+    "Demonstrate working effectively as a member of the team to accomplish common goals.",
+    "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+    "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+    "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers."
+   ],
+   "outcomes": [
+    "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+    "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+    "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+    "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+    "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+    "Research and apply industry reference models and best practices in order to improve process designs.",
+    "Assess, manage, and control IT risks.",
+    "Demonstrate working effectively as a member of the team to accomplish common goals.",
+    "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+    "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+    "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers."
+   ],
+   "programs": [
+    {
+     "title": "Computer Science",
+     "award": "A.S.-T"
+    },
+    {
+     "title": "Computer Information Systems",
+     "award": "A.S."
+    },
+    {
+     "title": "Cybersecurity",
+     "award": "A.S."
+    },
+    {
+     "title": "Internet Authoring",
+     "award": "Certificate"
+    },
+    {
+     "title": "Networking",
+     "award": "Certificate"
+    },
+    {
+     "title": "Programming",
+     "award": "Certificate"
+    },
+    {
+     "title": "Computer Forensics",
+     "award": "Employment Concentration"
+    },
+    {
+     "title": "Computer Hardware Specialist",
+     "award": "Certification"
+    },
+    {
+     "title": "Cybersecurity",
+     "award": "Employment Concentration"
+    },
+    {
+     "title": "Internet Authoring Apprentice",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "6b04af9f774597ea754ef900d1ddff5baa2b75c8979aef1db277bf57d284169d"
+  },
+  {
+   "key": "creative-media/audio-production",
+   "title": "Audio Production",
+   "award": null,
+   "control_number": null,
+   "department": "Audio Production",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/audio-production/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Integrate theory with technical skill in audio-based productions.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the audio industry.",
+    "Apply appropriate recording devices and methods in new, industry-relevant contexts.",
+    "Interpret and produce audio content in a culturally responsive manner."
+   ],
+   "outcomes": [
+    "Integrate theory with technical skill in audio-based productions.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the audio industry.",
+    "Apply appropriate recording devices and methods in new, industry-relevant contexts.",
+    "Interpret and produce audio content in a culturally responsive manner."
+   ],
+   "programs": [
+    {
+     "title": "Audio Production",
+     "award": "A.A."
+    },
+    {
+     "title": "Audio Production",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "421fd272496b60746605e37b1efb0bd1a2990f0322e23ddd73cc15a76e6dcf3b"
+  },
+  {
+   "key": "creative-media/digital-media",
+   "title": "Digital Media",
+   "award": null,
+   "control_number": null,
+   "department": "Digital Media",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-media/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Integrate theory with technical skills in digital media projects.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the digital media industry.",
+    "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+    "Interpret and produce digital media content in a culturally responsive manner."
+   ],
+   "outcomes": [
+    "Integrate theory with technical skills in digital media projects.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the digital media industry.",
+    "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+    "Interpret and produce digital media content in a culturally responsive manner."
+   ],
+   "programs": [
+    {
+     "title": "Film, Television and Electronic Media",
+     "award": "A.S.-T"
+    },
+    {
+     "title": "Digital Media",
+     "award": "A.S."
+    },
+    {
+     "title": "Digital Media",
+     "award": "Certificate"
+    },
+    {
+     "title": "Game Development",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "cae87cf383a4d927ce1c5915e5e975a99f3cac2d1fc75ebad163b8b71fb6b2ba"
+  },
+  {
+   "key": "creative-media/digital-photography",
+   "title": "Digital Photography",
+   "award": null,
+   "control_number": null,
+   "department": "Digital Photography",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-photography/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will create, imagine, and innovate.",
+    "Students will think interdependently.",
+    "Students will think and communicate with clarity and precision.",
+    "Students will strive for accuracy.",
+    "Students will persist."
+   ],
+   "outcomes": [
+    "Students will create, imagine, and innovate.",
+    "Students will think interdependently.",
+    "Students will think and communicate with clarity and precision.",
+    "Students will strive for accuracy.",
+    "Students will persist."
+   ],
+   "programs": [
+    {
+     "title": "Photography",
+     "award": "A.S."
+    },
+    {
+     "title": "Photography",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "ce40928e345cfd7fde8b62ebd5007ad86d24a61ecb83a1a3331de36c8d86eab6"
+  },
+  {
+   "key": "creative-media: Audio Production",
+   "title": "Audio Production",
+   "award": null,
+   "control_number": null,
+   "department": "Creative Media",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Audio Production",
+    "Integrate theory with technical skill in audio-based productions.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the audio industry.",
+    "Apply appropriate recording devices and methods in new, industry-relevant contexts.",
+    "Interpret and produce audio content in a culturally responsive manner."
+   ],
+   "outcomes": [
+    "Integrate theory with technical skill in audio-based productions.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the audio industry.",
+    "Apply appropriate recording devices and methods in new, industry-relevant contexts.",
+    "Interpret and produce audio content in a culturally responsive manner."
+   ],
+   "programs": [
+    {
+     "title": "Audio Production",
+     "award": "A.A."
+    },
+    {
+     "title": "Audio Production",
+     "award": "Certificate"
+    },
+    {
+     "title": "Film, Television and Electronic Media",
+     "award": "A.S.-T"
+    },
+    {
+     "title": "Digital Media",
+     "award": "A.S."
+    },
+    {
+     "title": "Digital Media",
+     "award": "Certificate"
+    },
+    {
+     "title": "Game Development",
+     "award": "Certificate"
+    },
+    {
+     "title": "Photography",
+     "award": "A.S."
+    },
+    {
+     "title": "Photography",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "a84fcfd10c42f543bcd0ce8469df9ce86bc2a84f320431c7e1a9ff33a55e0878"
+  },
+  {
+   "key": "creative-media: Digital Media",
+   "title": "Digital Media",
+   "award": null,
+   "control_number": null,
+   "department": "Creative Media",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Digital Media",
+    "Integrate theory with technical skills in digital media projects.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the digital media industry.",
+    "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+    "Interpret and produce digital media content in a culturally responsive manner."
+   ],
+   "outcomes": [
+    "Integrate theory with technical skills in digital media projects.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the digital media industry.",
+    "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+    "Interpret and produce digital media content in a culturally responsive manner."
+   ],
+   "programs": [
+    {
+     "title": "Audio Production",
+     "award": "A.A."
+    },
+    {
+     "title": "Audio Production",
+     "award": "Certificate"
+    },
+    {
+     "title": "Film, Television and Electronic Media",
+     "award": "A.S.-T"
+    },
+    {
+     "title": "Digital Media",
+     "award": "A.S."
+    },
+    {
+     "title": "Digital Media",
+     "award": "Certificate"
+    },
+    {
+     "title": "Game Development",
+     "award": "Certificate"
+    },
+    {
+     "title": "Photography",
+     "award": "A.S."
+    },
+    {
+     "title": "Photography",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "a84fcfd10c42f543bcd0ce8469df9ce86bc2a84f320431c7e1a9ff33a55e0878"
+  },
+  {
+   "key": "creative-media: Digital Photography",
+   "title": "Digital Photography",
+   "award": null,
+   "control_number": null,
+   "department": "Creative Media",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Digital Photography",
+    "Students will create, imagine, and innovate.",
+    "Students will think interdependently.",
+    "Students will think and communicate with clarity and precision.",
+    "Students will strive for accuracy.",
+    "Students will persist."
+   ],
+   "outcomes": [
+    "Students will create, imagine, and innovate.",
+    "Students will think interdependently.",
+    "Students will think and communicate with clarity and precision.",
+    "Students will strive for accuracy.",
+    "Students will persist."
+   ],
+   "programs": [
+    {
+     "title": "Audio Production",
+     "award": "A.A."
+    },
+    {
+     "title": "Audio Production",
+     "award": "Certificate"
+    },
+    {
+     "title": "Film, Television and Electronic Media",
+     "award": "A.S.-T"
+    },
+    {
+     "title": "Digital Media",
+     "award": "A.S."
+    },
+    {
+     "title": "Digital Media",
+     "award": "Certificate"
+    },
+    {
+     "title": "Game Development",
+     "award": "Certificate"
+    },
+    {
+     "title": "Photography",
+     "award": "A.S."
+    },
+    {
+     "title": "Photography",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "a84fcfd10c42f543bcd0ce8469df9ce86bc2a84f320431c7e1a9ff33a55e0878"
+  },
+  {
+   "key": "culinary-arts",
+   "title": "Culinary Arts",
+   "award": null,
+   "control_number": null,
+   "department": "Culinary Arts",
+   "address": "https://catalog.msjc.edu/instructional-programs/culinary-arts/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Demonstrate and maintain proper safety and sanitation procedures, understanding of HACCP.",
+    "Have knowledge of nutrition and how to create a nutritionally balanced menu.",
+    "Demonstrate proper use of kitchen terminology, proper knife cuts and proper use and care of knives.",
+    "Define major events in culinary history.",
+    "Define various cooking methods.",
+    "Prepare standardized recipes using a variety of cooking, baking and pastry techniques that meet industry standards.",
+    "Demonstrate and explain how to calculate food costs, properly procure, purchase and receive food and dry items.",
+    "Describe how to properly store food and dry items.",
+    "Demonstrate how to properly set up a buffet and various styles of table service.",
+    "Have knowledge and understand how to conduct business, manage employees, beverage service and effective communication skills."
+   ],
+   "outcomes": [
+    "Demonstrate and maintain proper safety and sanitation procedures, understanding of HACCP.",
+    "Have knowledge of nutrition and how to create a nutritionally balanced menu.",
+    "Demonstrate proper use of kitchen terminology, proper knife cuts and proper use and care of knives.",
+    "Define major events in culinary history.",
+    "Define various cooking methods.",
+    "Prepare standardized recipes using a variety of cooking, baking and pastry techniques that meet industry standards.",
+    "Demonstrate and explain how to calculate food costs, properly procure, purchase and receive food and dry items.",
+    "Describe how to properly store food and dry items.",
+    "Demonstrate how to properly set up a buffet and various styles of table service.",
+    "Have knowledge and understand how to conduct business, manage employees, beverage service and effective communication skills."
+   ],
+   "programs": [
+    {
+     "title": "Culinary Arts & Hospitality",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "6e1f21df52943be82e13dda3781c5b7bb3d4c224ada8f4f2ddb01fcd7de2ca83"
+  },
+  {
+   "key": "dance",
+   "title": "Dance",
+   "award": null,
+   "control_number": null,
+   "department": "Dance",
+   "address": "https://catalog.msjc.edu/instructional-programs/dance/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Develop an awareness of the history, diversity, and cultural significance of dance.",
+    "Apply knowledge and skills gained to new and varied situations through dance expression.",
+    "Discover and evaluate movement through the use of aesthetic tools gained.",
+    "Compose, perform and evaluate works of artistic expression.",
+    "Examine anatomical ideas and discover the connections required to demonstrate depth of knowledge and technical ability."
+   ],
+   "outcomes": [
+    "Develop an awareness of the history, diversity, and cultural significance of dance.",
+    "Apply knowledge and skills gained to new and varied situations through dance expression.",
+    "Discover and evaluate movement through the use of aesthetic tools gained.",
+    "Compose, perform and evaluate works of artistic expression.",
+    "Examine anatomical ideas and discover the connections required to demonstrate depth of knowledge and technical ability."
+   ],
+   "programs": [
+    {
+     "title": "Dance",
+     "award": "A.A. (Transfer)"
+    },
+    {
+     "title": "Dance",
+     "award": "A.A."
+    },
+    {
+     "title": "Dance",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "8e8ae583f0e3da14a5dda91e177a921c4536dc2460006d9aaa1a484be930fa76"
+  },
+  {
+   "key": "diagnostic-medical-sonography",
+   "title": "Diagnostic Medical Sonography",
+   "award": null,
+   "control_number": null,
+   "department": "Diagnostic Medical Sonography",
+   "address": "https://catalog.msjc.edu/instructional-programs/diagnostic-medical-sonography/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Complete the American Registry of Diagnostic Medical Sonographers Physics and Instrumentation exam and one or more specialty exams of Abdomen and Obstetrics/ Gynecology.",
+    "Apply knowledge of proper use of ultrasound equipment and demonstrate image improvement through manipulating the instrumentation of the equipment.",
+    "Document proper imaging of the abdomen, small parts, obstetrics and gynecology ultrasound exams.",
+    "Use effective communication with patients, staff, and physicians.",
+    "Show discretion with and implement HIPPA laws for all patients.",
+    "Demonstrate professional and ethical behavior in the workplace.",
+    "Develop understanding of cultural, racial, and ethnic diversity in a patient centered care setting.",
+    "Establish foundational knowledge in supportive ultrasound specialties of pediatrics, musculoskeletal, breast, and neurosonography."
+   ],
+   "outcomes": [
+    "Complete the American Registry of Diagnostic Medical Sonographers Physics and Instrumentation exam and one or more specialty exams of Abdomen and Obstetrics/ Gynecology.",
+    "Apply knowledge of proper use of ultrasound equipment and demonstrate image improvement through manipulating the instrumentation of the equipment.",
+    "Document proper imaging of the abdomen, small parts, obstetrics and gynecology ultrasound exams.",
+    "Use effective communication with patients, staff, and physicians.",
+    "Show discretion with and implement HIPPA laws for all patients.",
+    "Demonstrate professional and ethical behavior in the workplace.",
+    "Develop understanding of cultural, racial, and ethnic diversity in a patient centered care setting.",
+    "Establish foundational knowledge in supportive ultrasound specialties of pediatrics, musculoskeletal, breast, and neurosonography."
+   ],
+   "programs": [
+    {
+     "title": "Diagnostic Medical Sonography",
+     "award": "A.S."
+    }
+   ],
+   "page_sha256": "e0e2cb15e5f0437fa6b6c11eaddc9bedfab095f6214820055cc59d4a12dbd6de"
+  },
+  {
+   "key": "economics",
+   "title": "Economics",
+   "award": null,
+   "control_number": null,
+   "department": "Economics",
+   "address": "https://catalog.msjc.edu/instructional-programs/economics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Analyze, apply, and communicate economic principles and polices.",
+    "Demonstrate an understanding of the workings of the US economy and its institutions in a global context.",
+    "Identify, evaluate, and solve economic problems.",
+    "Assess benefits and costs of economic decision-making"
+   ],
+   "outcomes": [
+    "Analyze, apply, and communicate economic principles and polices.",
+    "Demonstrate an understanding of the workings of the US economy and its institutions in a global context.",
+    "Identify, evaluate, and solve economic problems.",
+    "Assess benefits and costs of economic decision-making"
+   ],
+   "programs": [
+    {
+     "title": "Economics",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "d796f256041127714d85c063e6f9818d1a0a8b862983c0f642ba5ac37c186c3a"
+  },
+  {
+   "key": "engineering-technology",
+   "title": "Engineering Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Engineering Technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/engineering-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will demonstrate technical skills used in the industry for engineering technology disciplines such as advanced manufacturing, civil and architectural, and electronics.",
+    "Students will use the principles of engineering design to develop a solution, device, or process that resolves a problem or improves an existing solution.",
+    "Students will solve technical problems in engineering technology using a combination of mathematics,",
+    "computer software, scientific principles, and relevant skills."
+   ],
+   "outcomes": [
+    "Students will demonstrate technical skills used in the industry for engineering technology disciplines such as advanced manufacturing, civil and architectural, and electronics.",
+    "Students will use the principles of engineering design to develop a solution, device, or process that resolves a problem or improves an existing solution.",
+    "Students will solve technical problems in engineering technology using a combination of mathematics, computer software, scientific principles, and relevant skills."
+   ],
+   "programs": [
+    {
+     "title": "Engineering",
+     "award": "A.S."
+    },
+    {
+     "title": "Engineering: Drafting Technology",
+     "award": "A.S."
+    },
+    {
+     "title": "Engineering Technologist Support",
+     "award": "Certificate"
+    },
+    {
+     "title": "Engineering: Drafting Technology",
+     "award": "Certificate"
+    },
+    {
+     "title": "Surveying",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "488307caf6bac2010b9e638285f889c5900daf95a8d4060a5f4ef7e7833440ea"
+  },
+  {
+   "key": "english",
+   "title": "English",
+   "award": null,
+   "control_number": null,
+   "department": "English",
+   "address": "https://catalog.msjc.edu/instructional-programs/english/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Present a clear, reasoned, well supported, clearly organized argument, demonstrating college-level writing skills.",
+    "Recognize writing as a process of developing, drafting, revising, and editing.",
+    "Conduct research appropriate to a narrowly specific topic, understanding how to find and evaluate the credibility of sources, incorporating information, concepts and ideas from outside sources through summarizing, paraphrasing, and quoting to develop strong, well-supported arguments, citing sources according to Modern Language Association guidelines.",
+    "Analyze text, recognizing the arguments presented, and construct an effective, argumentative or persuasive response, synthesizing information, concepts, and ideas from various sources and including that knowledge in effective, well reasoned arguments.",
+    "Demonstrate understanding of acknowledged methods of critical thinking and analysis of literature.",
+    "Analyze a variety of literary genres in their social, cultural and historical context.",
+    "Evaluate the artistic contributions made by writers in the English, American and world literary traditions by analyzing the stylistic, formal, and thematic elements of their works."
+   ],
+   "outcomes": [
+    "Present a clear, reasoned, well supported, clearly organized argument, demonstrating college-level writing skills.",
+    "Recognize writing as a process of developing, drafting, revising, and editing.",
+    "Conduct research appropriate to a narrowly specific topic, understanding how to find and evaluate the credibility of sources, incorporating information, concepts and ideas from outside sources through summarizing, paraphrasing, and quoting to develop strong, well-supported arguments, citing sources according to Modern Language Association guidelines.",
+    "Analyze text, recognizing the arguments presented, and construct an effective, argumentative or persuasive response, synthesizing information, concepts, and ideas from various sources and including that knowledge in effective, well reasoned arguments.",
+    "Demonstrate understanding of acknowledged methods of critical thinking and analysis of literature.",
+    "Analyze a variety of literary genres in their social, cultural and historical context.",
+    "Evaluate the artistic contributions made by writers in the English, American and world literary traditions by analyzing the stylistic, formal, and thematic elements of their works."
+   ],
+   "programs": [
+    {
+     "title": "English",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "a0949b437eee4b7ec4d2a851ca4774689b461282e5cccf6454036a248683d3ec"
+  },
+  {
+   "key": "environmental-studies",
+   "title": "Environmental Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Environmental Studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/environmental-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Explain how scientific knowledge is obtained and verified.",
+    "Evaluate the cycling of matter and the flow of energy in environmental systems.",
+    "Achieve basic environmental literacy.",
+    "Think critically about the environmental issues by drawing on an understanding of scientific principles.",
+    "Explore the ethical and social considerations inherent in environmental science.",
+    "Apply the most current environmental discoveries and regulations to contemporary situations."
+   ],
+   "outcomes": [
+    "Explain how scientific knowledge is obtained and verified.",
+    "Evaluate the cycling of matter and the flow of energy in environmental systems.",
+    "Achieve basic environmental literacy.",
+    "Think critically about the environmental issues by drawing on an understanding of scientific principles.",
+    "Explore the ethical and social considerations inherent in environmental science.",
+    "Apply the most current environmental discoveries and regulations to contemporary situations."
+   ],
+   "programs": [
+    {
+     "title": "Environmental Science",
+     "award": "A.S.-T"
+    }
+   ],
+   "page_sha256": "33047c39d216dcdeb7e53dcb2fb8abaa36b9d7fae7ca17d058085c807ceb9fa1"
+  },
+  {
+   "key": "fire-technology",
+   "title": "Fire Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Fire Technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/fire-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Analyze Fire Service theories and techniques as well as conduct research on specific topics related to the Fire Service.",
+    "Demonstrate the ability to address problems while working as part of the team.",
+    "Develop good oral and written communication skills.",
+    "Exhibit a working knowledge of the various aspects of the Fire Service to include but not limited to Fire Department structure, operations, educational and experiential requirements for firefighting jobs.",
+    "Use technology to process information to identify and address problems."
+   ],
+   "outcomes": [
+    "Analyze Fire Service theories and techniques as well as conduct research on specific topics related to the Fire Service.",
+    "Demonstrate the ability to address problems while working as part of the team.",
+    "Develop good oral and written communication skills.",
+    "Exhibit a working knowledge of the various aspects of the Fire Service to include but not limited to Fire Department structure, operations, educational and experiential requirements for firefighting jobs.",
+    "Use technology to process information to identify and address problems."
+   ],
+   "programs": [
+    {
+     "title": "Fire Technology",
+     "award": "A.S."
+    },
+    {
+     "title": "Fire Technology",
+     "award": "Certificate"
+    },
+    {
+     "title": "Fire Academy Preparation",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "42e36b1014fa0cbc3cc64253946bc9f27977cb418fe70fd5cc2cbf41f3457581"
+  },
+  {
+   "key": "general-education-breadth",
+   "title": "General Education",
+   "award": null,
+   "control_number": null,
+   "department": "General Education",
+   "address": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Relate real world problems by demonstrating broad disciplinary knowledge, skills, and values in arts, humanities, sciences, and technology.",
+    "Assess the value of a general education in relation to a major course of study.",
+    "Appraise global and local issues and their impact on society.",
+    "Exhibit intention and reflection to develop and improve one’s own learning."
+   ],
+   "outcomes": [
+    "Relate real world problems by demonstrating broad disciplinary knowledge, skills, and values in arts, humanities, sciences, and technology.",
+    "Assess the value of a general education in relation to a major course of study.",
+    "Appraise global and local issues and their impact on society.",
+    "Exhibit intention and reflection to develop and improve one’s own learning."
+   ],
+   "programs": [
+    {
+     "title": "General Education Breadth, Cal-GETC",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "c652e675f726123f96f6c66da8c840e42b68be9c2f29be112b56f6444325c553"
+  },
+  {
+   "key": "geography",
+   "title": "Geography",
+   "award": null,
+   "control_number": null,
+   "department": "Geography",
+   "address": "https://catalog.msjc.edu/instructional-programs/geography/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss trends and relationships.",
+    "Explore spatial relationships at different scales from local, regional to global.",
+    "Explain the interrelationship between humans and the physical environment.",
+    "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "Appreciate different cultural and ethnic perspectives within the context of opportunities and challenges."
+   ],
+   "outcomes": [
+    "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss trends and relationships.",
+    "Explore spatial relationships at different scales from local, regional to global.",
+    "Explain the interrelationship between humans and the physical environment.",
+    "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "Appreciate different cultural and ethnic perspectives within the context of opportunities and challenges."
+   ],
+   "programs": [
+    {
+     "title": "Geography",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "997ae2497c31f44832b1ba8ea4309b7b80a68cadfd3faf6abbd37893cd4fa4d0"
+  },
+  {
+   "key": "geology",
+   "title": "Geology",
+   "award": null,
+   "control_number": null,
+   "department": "Geology",
+   "address": "https://catalog.msjc.edu/instructional-programs/geology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Explain the interrelationship between humans and the physical environment.",
+    "Appreciate different cultural and ethnic perspectives within the context of environmental opportunities and challenges.",
+    "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "Explore and critically appreciate spatial relationships at different local, regional, and global scales."
+   ],
+   "outcomes": [
+    "Explain the interrelationship between humans and the physical environment.",
+    "Appreciate different cultural and ethnic perspectives within the context of environmental opportunities and challenges.",
+    "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "Explore and critically appreciate spatial relationships at different local, regional, and global scales."
+   ],
+   "programs": [
+    {
+     "title": "Geology",
+     "award": "A.S.-T"
+    }
+   ],
+   "page_sha256": "fa77aa262fe8b37037e02b047c315325323830320cec8d0894897c5b7fb3efb4"
+  },
+  {
+   "key": "geospatial-information-science",
+   "title": "Geospatial Information Science",
+   "award": null,
+   "control_number": null,
+   "department": "Geospatial Information Science",
+   "address": "https://catalog.msjc.edu/instructional-programs/geospatial-information-science/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss",
+    "trends and relationships.",
+    "Explore spatial relationships at different scales from local, regional to global.",
+    "Explain the interrelationship between humans and the physical environment.",
+    "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "Appreciate different cultural and ethnic perspectives within the context of opportunities and",
+    "challenges."
+   ],
+   "outcomes": [
+    "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss trends and relationships.",
+    "Explore spatial relationships at different scales from local, regional to global.",
+    "Explain the interrelationship between humans and the physical environment.",
+    "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "Appreciate different cultural and ethnic perspectives within the context of opportunities and challenges."
+   ],
+   "programs": [
+    {
+     "title": "Geographic Information Science",
+     "award": "A.S."
+    },
+    {
+     "title": "Drone Applications in Geospatial Information Science",
+     "award": "Certificate"
+    },
+    {
+     "title": "Geographic Information Science",
+     "award": "Certificate"
+    },
+    {
+     "title": "Geographic Information Science",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "d4bbf7bbc044e04af9a69a715b06831361507ece77a9828262d2803bd29522d1"
+  },
+  {
+   "key": "gerontology-aging-studies",
+   "title": "Gerontology-Aging Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Gerontology-Aging Studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/gerontology-aging-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Through Gerontology- Aging Studies coursework, experiential learning, and a concentration, the MSJC Gerontology- Aging Studies degree and related certificates will prepare students to:",
+    "Demonstrate knowledge of relationships among older adults, their families, and society.",
+    "Apply current theory and research in the interdisciplinary field of gerontology and its role in society to asses biological. social, and psychological issues that impact older adults and those who work with and care for them.",
+    "Integrate information and perspectives from various disciplines to understand the biological. social, and psychological aspects of aging related to diversity and equity shape the experience of aging.",
+    "Demonstrate the ability to conduct and evaluate gerontological information and research using a variety of methods.",
+    "Understand and evaluate social policy and its impact on programs and services for older adults and examine how issues.",
+    "Express ideas effectively in oral and written formats.",
+    "Analyze critical issues, aspects of ageism in American society and socially conscious behavior regarding the older population and apply knowledge to the field of aging.",
+    "Apply acquired interdisciplinary knowledge of older adults in varied career applications, such as the design of services for older adults, patient care, and engineering and technology for independent living."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of relationships among older adults, their families, and society.",
+    "Apply current theory and research in the interdisciplinary field of gerontology and its role in society to asses biological. social, and psychological issues that impact older adults and those who work with and care for them.",
+    "Integrate information and perspectives from various disciplines to understand the biological. social, and psychological aspects of aging related to diversity and equity shape the experience of aging.",
+    "Demonstrate the ability to conduct and evaluate gerontological information and research using a variety of methods.",
+    "Understand and evaluate social policy and its impact on programs and services for older adults and examine how issues.",
+    "Express ideas effectively in oral and written formats.",
+    "Analyze critical issues, aspects of ageism in American society and socially conscious behavior regarding the older population and apply knowledge to the field of aging.",
+    "Apply acquired interdisciplinary knowledge of older adults in varied career applications, such as the design of services for older adults, patient care, and engineering and technology for independent living."
+   ],
+   "programs": [
+    {
+     "title": "Gerontology/Aging Studies",
+     "award": "A.S."
+    },
+    {
+     "title": "Gerontology: Caregiving",
+     "award": "Certificate"
+    },
+    {
+     "title": "Gerontology: Health and Aging Technology",
+     "award": "Certificate"
+    },
+    {
+     "title": "Gerontology: Memory Care",
+     "award": "Certificate"
+    }
+   ],
+   "covers": "Through Gerontology- Aging Studies coursework, experiential learning, and a concentration, the MSJC Gerontology- Aging Studies degree and related certificates will prepare students to:",
+   "page_sha256": "3196504059f3ab65391442e9ea3d77ae2b57c52efd87108e591f84bf1cb62932"
+  },
+  {
+   "key": "history",
+   "title": "History",
+   "award": null,
+   "control_number": null,
+   "department": "History",
+   "address": "https://catalog.msjc.edu/instructional-programs/history/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "The student will demonstrate the ability to analyze and interpret historical trends to form independent interpretations.",
+    "The student will compare and contrast the histories of different peoples to cultivate empathy and social awareness.",
+    "Through composition and discussion the student will demonstrate a clear and multifaceted understanding of history."
+   ],
+   "outcomes": [
+    "The student will demonstrate the ability to analyze and interpret historical trends to form independent interpretations.",
+    "The student will compare and contrast the histories of different peoples to cultivate empathy and social awareness.",
+    "Through composition and discussion the student will demonstrate a clear and multifaceted understanding of history."
+   ],
+   "programs": [
+    {
+     "title": "History",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "58f8a68e31be7cfebdad59471425415ca06a774e1a5f0b3c763c6885cad69812"
+  },
+  {
+   "key": "honors-enrichment-program",
+   "title": "Honors Enrichment Program",
+   "award": null,
+   "control_number": null,
+   "department": "Honors Enrichment Program",
+   "address": "https://catalog.msjc.edu/instructional-programs/honors-enrichment-program/",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Membership (enrollment and retention) of the Honors Program accurately reflects the demographic diversity of the college and community. This includes ethnicity, gender, sexual orientation, age, socioeconomic status, first generation, geographic distribution, and veteran populations.",
+    "Honors courses will incorporate academically rigorous research as part of the honors experience. This will be reflected in honors course outlines of record including research as a central component, and through the participation of faculty at conferences, presentations, performances and publications and membership in professional organizations.",
+    "Honors Students and Faculty serve as leaders within and outside of the college. This includes SI, Tutoring, Mentors, SGA, PTK, committee service and chairs, Senate, community involvement, and participation in regional and national organizations (including Honors).",
+    "Honors students participate in activities on and off campus that enrich their college experience, including service learning and community volunteerism. Honors faculty participate in professional development activities that enrich the Honors Program and their students.",
+    "Honors students and faculty will engage in positive transgressive behavior that encourages innovative research and willingness to take risks with scholarship.",
+    "The Honors Program will promote holistic well-being of the students and faculty. This includes support of the health centers, the offering of counseling, support services information, and personal enrichment workshops and through the individual and personal interactions and mentoring within the program."
+   ],
+   "outcomes": [
+    "Membership (enrollment and retention) of the Honors Program accurately reflects the demographic diversity of the college and community. This includes ethnicity, gender, sexual orientation, age, socioeconomic status, first generation, geographic distribution, and veteran populations.",
+    "Honors courses will incorporate academically rigorous research as part of the honors experience. This will be reflected in honors course outlines of record including research as a central component, and through the participation of faculty at conferences, presentations, performances and publications and membership in professional organizations.",
+    "Honors Students and Faculty serve as leaders within and outside of the college. This includes SI, Tutoring, Mentors, SGA, PTK, committee service and chairs, Senate, community involvement, and participation in regional and national organizations (including Honors).",
+    "Honors students participate in activities on and off campus that enrich their college experience, including service learning and community volunteerism. Honors faculty participate in professional development activities that enrich the Honors Program and their students.",
+    "Honors students and faculty will engage in positive transgressive behavior that encourages innovative research and willingness to take risks with scholarship.",
+    "The Honors Program will promote holistic well-being of the students and faculty. This includes support of the health centers, the offering of counseling, support services information, and personal enrichment workshops and through the individual and personal interactions and mentoring within the program."
+   ],
+   "programs": [],
+   "page_sha256": "2be274828c166d9038b4aa167b748f3f56de9daa4e5b6c423be0fb2bb1cb2161"
+  },
+  {
+   "key": "journalism",
+   "title": "Journalism",
+   "award": null,
+   "control_number": null,
+   "department": "Journalism",
+   "address": "https://catalog.msjc.edu/instructional-programs/journalism/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Demonstrate news judgment that identifies and develops story ideas through observation, reading, and attention to global and local events.",
+    "Methodically find information through the Internet, public documents, and personal interviews. Assess, analyze, and interpret the quality of information gathered for news stories.",
+    "Create concise, clear, and accurate writing that engages the audience with engaging storytelling. Then, critically evaluate their own work and that of others for accuracy and fairness, clarity, appropriate style, and grammatical correctness.",
+    "Develop cultural competence by understanding how different cultures influence perspectives, attitudes, and personal interaction with the world. Discover and utilize ethical standards and constitutional laws that guide journalism excellence.",
+    "Utilize media literacy to navigate through a rapidly changing media world, understanding media’s influence on society, community and the democratic process, and also integrate the power of image in shaping society’s understanding of the world."
+   ],
+   "outcomes": [
+    "Demonstrate news judgment that identifies and develops story ideas through observation, reading, and attention to global and local events.",
+    "Methodically find information through the Internet, public documents, and personal interviews. Assess, analyze, and interpret the quality of information gathered for news stories.",
+    "Create concise, clear, and accurate writing that engages the audience with engaging storytelling. Then, critically evaluate their own work and that of others for accuracy and fairness, clarity, appropriate style, and grammatical correctness.",
+    "Develop cultural competence by understanding how different cultures influence perspectives, attitudes, and personal interaction with the world. Discover and utilize ethical standards and constitutional laws that guide journalism excellence.",
+    "Utilize media literacy to navigate through a rapidly changing media world, understanding media’s influence on society, community and the democratic process, and also integrate the power of image in shaping society’s understanding of the world."
+   ],
+   "programs": [
+    {
+     "title": "Journalism",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "0da5ab3bb7f3803936e0f4469985befe99e47b25f82bc31985a119d5a48453de"
+  },
+  {
+   "key": "kinesiology",
+   "title": "Kinesiology",
+   "award": null,
+   "control_number": null,
+   "department": "Kinesiology",
+   "address": "https://catalog.msjc.edu/instructional-programs/kinesiology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Apply the principles of exercise testing and prescription to customize the principles of exercise, nutrition, and behavioral modification to create a long-term sustainable healthy lifestyle.",
+    "Demonstrate proficiency, knowledge, skills and abilities to compete in various individual and team sports as an athlete, official, or a coach.",
+    "Design and perform a safe and appropriate exercise program to increase and measure the five components of fitness (cardiovascular endurance, muscle strength, muscle endurance, flexibility, body composition) for diverse populations.",
+    "Design and perform a safe and appropriate practice program to increase and measure the six components of sport performance (agility, balance, ordination, speed, reaction time and power) for diverse populations.",
+    "Develop and write an effective plan of initial treatment, rehabilitation, and preventative care for common",
+    "athletic injuries and other emergency situations.",
+    "Develop the body, mind, social connections and spirit through human movement.",
+    "Examine and critique scientific literature, exercise methods, services and products, and understand and synthesize relevant information from it, and be able to convey findings both orally and in writing.",
+    "Explore and prepare for educational and career options in Physical Education, Kinesiology, Exercise Science, Nutrition, and Athletic Coaching.",
+    "Explore the anatomical, biomechanical and physiological components of human movement."
+   ],
+   "outcomes": [
+    "Apply the principles of exercise testing and prescription to customize the principles of exercise, nutrition, and behavioral modification to create a long-term sustainable healthy lifestyle.",
+    "Demonstrate proficiency, knowledge, skills and abilities to compete in various individual and team sports as an athlete, official, or a coach.",
+    "Design and perform a safe and appropriate exercise program to increase and measure the five components of fitness (cardiovascular endurance, muscle strength, muscle endurance, flexibility, body composition) for diverse populations.",
+    "Design and perform a safe and appropriate practice program to increase and measure the six components of sport performance (agility, balance, ordination, speed, reaction time and power) for diverse populations.",
+    "Develop and write an effective plan of initial treatment, rehabilitation, and preventative care for common athletic injuries and other emergency situations.",
+    "Develop the body, mind, social connections and spirit through human movement.",
+    "Examine and critique scientific literature, exercise methods, services and products, and understand and synthesize relevant information from it, and be able to convey findings both orally and in writing.",
+    "Explore and prepare for educational and career options in Physical Education, Kinesiology, Exercise Science, Nutrition, and Athletic Coaching.",
+    "Explore the anatomical, biomechanical and physiological components of human movement."
+   ],
+   "programs": [
+    {
+     "title": "Kinesiology",
+     "award": "A.A.-T"
+    },
+    {
+     "title": "Physical Education",
+     "award": "A.A."
+    }
+   ],
+   "page_sha256": "0373a6c870658298732b2dae861f6c08acc073f81197e81be0c8da9ea661912d"
+  },
+  {
+   "key": "law-public-policy-and-society",
+   "title": "Law, Public Policy and Society",
+   "award": null,
+   "control_number": null,
+   "department": "Law, Public Policy and Society",
+   "address": "https://catalog.msjc.edu/instructional-programs/law-public-policy-and-society/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Analyze social science concepts and theories using critical thinking.",
+    "Evaluate diverse viewpoints related to human experience and produce evidence-based arguments.",
+    "Identify and explain the institutions that make up the American political system including the legal fields.",
+    "Develop communication skills and demonstrate the ability to write and speak to persuade a diversity of audiences."
+   ],
+   "outcomes": [
+    "Analyze social science concepts and theories using critical thinking.",
+    "Evaluate diverse viewpoints related to human experience and produce evidence-based arguments.",
+    "Identify and explain the institutions that make up the American political system including the legal fields.",
+    "Develop communication skills and demonstrate the ability to write and speak to persuade a diversity of audiences."
+   ],
+   "programs": [
+    {
+     "title": "Law, Public Policy and Society",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "214369816bdd7e040ccbb6845f32d14fe30ef2ebb57f7d454b11f9b5560ed09d"
+  },
+  {
+   "key": "legal-studies",
+   "title": "Legal Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Legal Studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/legal-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Analyze information and legal considerations to assist the attorney in decision-making and advise to clients.​",
+    "Conduct legal and non-legal research using correct legal methods.",
+    "Draft commercial documents, agency filings, court pleadings and agreements using correct formatting and editing skills.",
+    "Explain the theoretical foundation of the legal environment to understand the legal system.",
+    "Student will be able to draft a legal memorandum and a pleading following court rules relating to captions."
+   ],
+   "outcomes": [
+    "Analyze information and legal considerations to assist the attorney in decision-making and advise to clients.​",
+    "Conduct legal and non-legal research using correct legal methods.",
+    "Draft commercial documents, agency filings, court pleadings and agreements using correct formatting and editing skills.",
+    "Explain the theoretical foundation of the legal environment to understand the legal system.",
+    "Student will be able to draft a legal memorandum and a pleading following court rules relating to captions."
+   ],
+   "programs": [
+    {
+     "title": "Legal Studies",
+     "award": "A.S."
+    },
+    {
+     "title": "Legal Studies",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "2f70c96f563e1e7b259c95a5ba9c24e619d6d69b633d96be09d58a4de21b4a06"
+  },
+  {
+   "key": "liberal-arts",
+   "title": "Liberal Arts",
+   "award": null,
+   "control_number": null,
+   "department": "Liberal Arts",
+   "address": "https://catalog.msjc.edu/instructional-programs/liberal-arts/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Assess many different situations, involving diverse people and viewpoints, and compose appropriate responses in writing and speaking.",
+    "Analyze the substance of others’ comments through active listening.",
+    "Evaluate and analyze texts through active reading, writing, and discussion.",
+    "Locate and evaluate information by selecting and using appropriate research methods and tools.",
+    "Propose solutions to problems by thinking logically and critically; explaining conclusions; and evaluating, supporting, or critiquing the thinking of others.",
+    "Identify and analyze real or potential problems and develop, evaluate, and test possible solutions and hypotheses."
+   ],
+   "outcomes": [
+    "Assess many different situations, involving diverse people and viewpoints, and compose appropriate responses in writing and speaking.",
+    "Analyze the substance of others’ comments through active listening.",
+    "Evaluate and analyze texts through active reading, writing, and discussion.",
+    "Locate and evaluate information by selecting and using appropriate research methods and tools.",
+    "Propose solutions to problems by thinking logically and critically; explaining conclusions; and evaluating, supporting, or critiquing the thinking of others.",
+    "Identify and analyze real or potential problems and develop, evaluate, and test possible solutions and hypotheses."
+   ],
+   "programs": [
+    {
+     "title": "Liberal Arts: Mathematics & Science",
+     "award": "A.A."
+    },
+    {
+     "title": "Liberal Arts: Social & Behavioral Sciences",
+     "award": "A.A."
+    }
+   ],
+   "page_sha256": "766bd95d68514c85a37fbb55750597f7b6886bfb30d4e481599d5095e1ec376d"
+  },
+  {
+   "key": "logistics",
+   "title": "Logistics",
+   "award": null,
+   "control_number": null,
+   "department": "Logistics",
+   "address": "https://catalog.msjc.edu/instructional-programs/logistics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Describe the fundamental understanding and critical role of global supply chain logistics.",
+    "Engage with other learners to explore the vast and growing careers in logistics.",
+    "Discriminate between the four models of transportation and their particular functions.",
+    "Evaluate and synthesize the value the third-part logistics brings to the global supply chain."
+   ],
+   "outcomes": [
+    "Describe the fundamental understanding and critical role of global supply chain logistics.",
+    "Engage with other learners to explore the vast and growing careers in logistics.",
+    "Discriminate between the four models of transportation and their particular functions.",
+    "Evaluate and synthesize the value the third-part logistics brings to the global supply chain."
+   ],
+   "programs": [
+    {
+     "title": "Logistics Analyst",
+     "award": "Certificate"
+    },
+    {
+     "title": "Logistics E-Commerce for Entrepreneurs",
+     "award": "Certificate"
+    },
+    {
+     "title": "Logistics Leadership",
+     "award": "Certificate"
+    },
+    {
+     "title": "Logistics Operations Specialist",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "70d4814d1ec6915c1965dfa0ccd0bff80882845d152c7a4903fd76de539390c1"
+  },
+  {
+   "key": "management-supervision",
+   "title": "Management/Supervision",
+   "award": null,
+   "control_number": null,
+   "department": "Management/Supervision",
+   "address": "https://catalog.msjc.edu/instructional-programs/management-supervision/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Demonstrate leadership characteristics and the ability to lead teams.",
+    "Organize written business messages to communicate with efficiency.",
+    "Apply analytical skills in finding trends in data for problem-solving, communicate findings, and develop or adjust processes as needed."
+   ],
+   "outcomes": [
+    "Demonstrate leadership characteristics and the ability to lead teams.",
+    "Organize written business messages to communicate with efficiency.",
+    "Apply analytical skills in finding trends in data for problem-solving, communicate findings, and develop or adjust processes as needed."
+   ],
+   "programs": [
+    {
+     "title": "Management/Supervision",
+     "award": "A.S."
+    },
+    {
+     "title": "Management/Supervision",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "376f103d1ff9a746ca0cb54f125b6fb9a20dfa3042f0a50c912328dfb3764571"
+  },
+  {
+   "key": "mathematics",
+   "title": "Mathematics",
+   "award": null,
+   "control_number": null,
+   "department": "Mathematics",
+   "address": "https://catalog.msjc.edu/instructional-programs/mathematics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students will develop problem-solving and scientific and technological modeling skills to solve mathematical problems. They will be able to reflect on their own thoughts, question and propose problems, and apply past knowledge to new situations.",
+    "Students will develop the ability to think critically, independently, as well as interdependently, express ideas concisely, and reason logically.",
+    "Students will be able to synthesize ideas and apply mathematical reasoning and logic to relevant real-world applications.",
+    "Students will be able to understand, write, and communicate mathematical information symbolically, visually, and numerically with clarity and precision.",
+    "Students will be able to refine understanding of mathematical concepts by discussion and explanation with other students from different kinds of backgrounds, including different socioeconomic backgrounds, different cultures, different ethnic backgrounds, as well as at-risk students."
+   ],
+   "outcomes": [
+    "Students will develop problem-solving and scientific and technological modeling skills to solve mathematical problems. They will be able to reflect on their own thoughts, question and propose problems, and apply past knowledge to new situations.",
+    "Students will develop the ability to think critically, independently, as well as interdependently, express ideas concisely, and reason logically.",
+    "Students will be able to synthesize ideas and apply mathematical reasoning and logic to relevant real-world applications.",
+    "Students will be able to understand, write, and communicate mathematical information symbolically, visually, and numerically with clarity and precision.",
+    "Students will be able to refine understanding of mathematical concepts by discussion and explanation with other students from different kinds of backgrounds, including different socioeconomic backgrounds, different cultures, different ethnic backgrounds, as well as at-risk students."
+   ],
+   "programs": [
+    {
+     "title": "Mathematics",
+     "award": "A.S.-T"
+    }
+   ],
+   "page_sha256": "6aa676af89abc25a70e1492ba4f18e6b617f8f3b1a29d5d14459f93f8ee09738"
+  },
+  {
+   "key": "medical-assisting",
+   "title": "Medical Assisting",
+   "award": null,
+   "control_number": null,
+   "department": "Medical Assisting",
+   "address": "https://catalog.msjc.edu/instructional-programs/medical-assisting/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Demonstrate knowledge of California law and regulations of medical assistant.",
+    "Demonstrate knowledge of medical law, ethics and confidentiality in the performance of medical assistance duties.",
+    "Perform administrative and clinical tasks required of a medical office to professional standards of Medical Assisting."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of California law and regulations of medical assistant.",
+    "Demonstrate knowledge of medical law, ethics and confidentiality in the performance of medical assistance duties.",
+    "Perform administrative and clinical tasks required of a medical office to professional standards of Medical Assisting."
+   ],
+   "programs": [
+    {
+     "title": "Medical Assisting Administrative and Clinical",
+     "award": "A.S."
+    },
+    {
+     "title": "Medical Assisting Administrative",
+     "award": "Certificate"
+    },
+    {
+     "title": "Medical Assisting Clinical",
+     "award": "Certificate"
+    },
+    {
+     "title": "Medical Assisting Preparation",
+     "award": "Employment Concentration"
+    }
+   ],
+   "page_sha256": "08daaeebb05e62f4202ac6aea4fd05301502f98f04903ac6e15848cb191af067"
+  },
+  {
+   "key": "music",
+   "title": "Music",
+   "award": null,
+   "control_number": null,
+   "department": "Music",
+   "address": "https://catalog.msjc.edu/instructional-programs/music/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+    "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+    "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+    "Explore how music has evolved throughout history, and in specific styles and world regions.",
+    "Explore various career paths in music and the expectations of each field.",
+    "Enrich the community through interaction in the Arts."
+   ],
+   "outcomes": [
+    "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+    "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+    "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+    "Explore how music has evolved throughout history, and in specific styles and world regions.",
+    "Explore various career paths in music and the expectations of each field.",
+    "Enrich the community through interaction in the Arts."
+   ],
+   "programs": [],
+   "page_sha256": "850259046509512eabcbe99e78820b6a8bff619114a7ab7d5f54ea4394f1b6fe"
+  },
+  {
+   "key": "nursing-registered-nursing",
+   "title": "Nursing: Registered Nursing",
+   "award": null,
+   "control_number": null,
+   "department": "Nursing: Registered Nursing",
+   "address": "https://catalog.msjc.edu/instructional-programs/nursing-registered-nursing/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Incorporate ethical, legal and safety standards and professionalism (Nurse Practice Act).",
+    "Develop leadership skills and promote research/evidence based practice.",
+    "Design Problem Solving Plans (PSP) using the nursing process to direct and manage care of clients.",
+    "Develop and utilize effective verbal and written communication methods that can be used with clients, family and health care professionals to promote optimum wellness and patient advocacy.",
+    "Incorporate principles of environmental, informatics, client and personal safety when using the nursing process to provide care for clients.",
+    "Integrate knowledge of drug classifications used to promote, maintain and restore optimum wellness.",
+    "Synthesize growth and development concepts for the care of clients of various ages.",
+    "Compare and contrast the various physical, social, cultural and spiritual environments using the nursing process to promote, maintain and restore optimum wellness.",
+    "Analysis of physiological needs for clients to promote, maintain and restore optimum wellness.",
+    "Prepare student for candidacy to take the National Council Licensure by Examination (NCLEX) and continue life-long learning."
+   ],
+   "outcomes": [
+    "Incorporate ethical, legal and safety standards and professionalism (Nurse Practice Act).",
+    "Develop leadership skills and promote research/evidence based practice.",
+    "Design Problem Solving Plans (PSP) using the nursing process to direct and manage care of clients.",
+    "Develop and utilize effective verbal and written communication methods that can be used with clients, family and health care professionals to promote optimum wellness and patient advocacy.",
+    "Incorporate principles of environmental, informatics, client and personal safety when using the nursing process to provide care for clients.",
+    "Integrate knowledge of drug classifications used to promote, maintain and restore optimum wellness.",
+    "Synthesize growth and development concepts for the care of clients of various ages.",
+    "Compare and contrast the various physical, social, cultural and spiritual environments using the nursing process to promote, maintain and restore optimum wellness.",
+    "Analysis of physiological needs for clients to promote, maintain and restore optimum wellness.",
+    "Prepare student for candidacy to take the National Council Licensure by Examination (NCLEX) and continue life-long learning."
+   ],
+   "programs": [
+    {
+     "title": "Nursing",
+     "award": "A.S."
+    }
+   ],
+   "page_sha256": "1a7199c0968673a1a37300ac420e520d335578ba272071c0cd34774c0f676791"
+  },
+  {
+   "key": "nutrition-and-dietetics",
+   "title": "Nutrition and Dietetics",
+   "award": null,
+   "control_number": null,
+   "department": "Nutrition and Dietetics",
+   "address": "https://catalog.msjc.edu/instructional-programs/nutrition-and-dietetics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Demonstrate an understanding of the impact of lifestyle behaviors on human health and wellness.",
+    "Evaluate dietary and exercise patterns.",
+    "Communicate effectively how lifestyle behaviors affect various disease states.",
+    "Develop a plan to meet personal health and wellness goals."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of the impact of lifestyle behaviors on human health and wellness.",
+    "Evaluate dietary and exercise patterns.",
+    "Communicate effectively how lifestyle behaviors affect various disease states.",
+    "Develop a plan to meet personal health and wellness goals."
+   ],
+   "programs": [
+    {
+     "title": "Nutrition and Dietetics",
+     "award": "A.S.-T"
+    }
+   ],
+   "page_sha256": "28b33093396b3186a11c71150f7af529d15abde59c5e71b01dbe56749b617ec5"
+  },
+  {
+   "key": "philosophy",
+   "title": "Philosophy",
+   "award": null,
+   "control_number": null,
+   "department": "Philosophy",
+   "address": "https://catalog.msjc.edu/instructional-programs/philosophy/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Identify and analyze arguments presented in philosophical texts using philosophical tools, methodologies, and ideas.",
+    "Critically assess and evaluate arguments related to metaphysics, epistemology, and ethics for their validity, soundness, and cogency.",
+    "Formulate and defend arguments through the evaluation of both personal viewpoints and opposing perspectives, demonstrated in college-level writing, employing philosophical tools.",
+    "Analyze and evaluate the contributions of philosophers from both Western and non-Western traditions, considering their ideas within appropriate social, cultural, and historical contexts."
+   ],
+   "outcomes": [
+    "Identify and analyze arguments presented in philosophical texts using philosophical tools, methodologies, and ideas.",
+    "Critically assess and evaluate arguments related to metaphysics, epistemology, and ethics for their validity, soundness, and cogency.",
+    "Formulate and defend arguments through the evaluation of both personal viewpoints and opposing perspectives, demonstrated in college-level writing, employing philosophical tools.",
+    "Analyze and evaluate the contributions of philosophers from both Western and non-Western traditions, considering their ideas within appropriate social, cultural, and historical contexts."
+   ],
+   "programs": [
+    {
+     "title": "Philosophy",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "e52a781af8e32cf442c12f806d6c48af54763bd9205f2d5dc0af7aff2745a2af"
+  },
+  {
+   "key": "physics",
+   "title": "Physics",
+   "award": null,
+   "control_number": null,
+   "department": "Physics",
+   "address": "https://catalog.msjc.edu/instructional-programs/physics/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Analyze physical problems using the laws of physics and appropriate mathematical techniques.",
+    "Measure and collect data from experiments.",
+    "Use the principles of physics to analyze and draw appropriate conclusions concerning the collected data."
+   ],
+   "outcomes": [
+    "Analyze physical problems using the laws of physics and appropriate mathematical techniques.",
+    "Measure and collect data from experiments.",
+    "Use the principles of physics to analyze and draw appropriate conclusions concerning the collected data."
+   ],
+   "programs": [
+    {
+     "title": "Physics",
+     "award": "A.S-T"
+    }
+   ],
+   "page_sha256": "cacdca17c0adb2ac6cb2cc5a20658a995badb118dbb83ffe76cabe18a1b4897c"
+  },
+  {
+   "key": "political-science",
+   "title": "Political Science",
+   "award": null,
+   "control_number": null,
+   "department": "Political Science",
+   "address": "https://catalog.msjc.edu/instructional-programs/political-science/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Analyze and critique current political topics and issues.",
+    "Analyze and evaluate the behavior of political institutions, organizations, and individuals.",
+    "Evaluate the validity of their political opinions and the opinions of others.",
+    "Engage in political participation, including but not limited to, participation in community and political organizations."
+   ],
+   "outcomes": [
+    "Analyze and critique current political topics and issues.",
+    "Analyze and evaluate the behavior of political institutions, organizations, and individuals.",
+    "Evaluate the validity of their political opinions and the opinions of others.",
+    "Engage in political participation, including but not limited to, participation in community and political organizations."
+   ],
+   "programs": [
+    {
+     "title": "Political Science",
+     "award": "A.A-T"
+    }
+   ],
+   "page_sha256": "7d7e6325b644959ae1ff955dbcb4756e1915a8158740f35a1f45caeccf8d27f9"
+  },
+  {
+   "key": "psychology",
+   "title": "Psychology",
+   "award": null,
+   "control_number": null,
+   "department": "Psychology",
+   "address": "https://catalog.msjc.edu/instructional-programs/psychology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Produce arguments or projects that apply psychological training, while demonstrating their ability to listen to others with understanding and empathy, and think interdependently.",
+    "Illustrate healthy self awareness and metacognitive abilities, which demonstrate their commitment to persist in their current and lifelong learning pursuits.",
+    "Design projects or research studies illustrating their ability to question ideas, think critically and flexibly, and formulate sound decisions based on their analysis, while integrating appropriate psychological principles, theories, and/or methodology.",
+    "Integrate learning from psychology with their existing knowledge, and determine how they might assimilate new information into existing schemas, and/or accommodate mental structures in order to generate new mindsets or paradigms.",
+    "Generate ideas that apply social science principles, reflecting the diversity of the human experience with a sense of creativity, imagination, innovation, wonderment and awe."
+   ],
+   "outcomes": [
+    "Produce arguments or projects that apply psychological training, while demonstrating their ability to listen to others with understanding and empathy, and think interdependently.",
+    "Illustrate healthy self awareness and metacognitive abilities, which demonstrate their commitment to persist in their current and lifelong learning pursuits.",
+    "Design projects or research studies illustrating their ability to question ideas, think critically and flexibly, and formulate sound decisions based on their analysis, while integrating appropriate psychological principles, theories, and/or methodology.",
+    "Integrate learning from psychology with their existing knowledge, and determine how they might assimilate new information into existing schemas, and/or accommodate mental structures in order to generate new mindsets or paradigms.",
+    "Generate ideas that apply social science principles, reflecting the diversity of the human experience with a sense of creativity, imagination, innovation, wonderment and awe."
+   ],
+   "programs": [
+    {
+     "title": "Psychology",
+     "award": "A.A-T"
+    }
+   ],
+   "page_sha256": "f7170dc561ece36531fc4272949edf31abfffdedc46233ae2bd01be2ab045602"
+  },
+  {
+   "key": "public-health",
+   "title": "Public Health",
+   "award": null,
+   "control_number": null,
+   "department": "Public Health",
+   "address": "https://catalog.msjc.edu/instructional-programs/public-health/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Demonstrate an understanding of the impact of lifestyle behaviors on human health and wellness.",
+    "Evaluate dietary and exercise patterns.",
+    "Communicate effectively how lifestyle behaviors affect various disease states.",
+    "Develop a plan to meet personal health and wellness goals."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of the impact of lifestyle behaviors on human health and wellness.",
+    "Evaluate dietary and exercise patterns.",
+    "Communicate effectively how lifestyle behaviors affect various disease states.",
+    "Develop a plan to meet personal health and wellness goals."
+   ],
+   "programs": [
+    {
+     "title": "Public Health",
+     "award": "A.S.-T"
+    }
+   ],
+   "page_sha256": "092b6cf911571d3b8d07d419a14b9ecdd7312a47a760e884da919e5fcf0ea868"
+  },
+  {
+   "key": "puente-program",
+   "title": "Puente Program",
+   "award": null,
+   "control_number": null,
+   "department": "Puente Program",
+   "address": "https://catalog.msjc.edu/instructional-programs/puente-program/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Design an educational plan that focuses on attaining an AA/AS or other requirements for transfer.",
+    "Analyze social and cultural issues that inform an understanding of civic responsibility and encourage involvement in the college and local communities as mentors or leaders.",
+    "Develop academic skills (reading, writing, oral, and study) that will demonstrate their ability to be successful in a higher education environment."
+   ],
+   "outcomes": [
+    "Design an educational plan that focuses on attaining an AA/AS or other requirements for transfer.",
+    "Analyze social and cultural issues that inform an understanding of civic responsibility and encourage involvement in the college and local communities as mentors or leaders.",
+    "Develop academic skills (reading, writing, oral, and study) that will demonstrate their ability to be successful in a higher education environment."
+   ],
+   "programs": [
+    {
+     "title": "Puente Program Completion",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "29232416350264901380d4efa28115cdea753c216f95ee2a26f3692995d76803"
+  },
+  {
+   "key": "radiologic-technology",
+   "title": "Radiologic Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Radiologic Technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/radiologic-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Apply positioning skills in all required radiographic examinations.",
+    "Select appropriate technical factors for radiographic examinations.",
+    "Practice radiation protection for all radiographic examination.",
+    "Employ proper patient care techniques and effectively provide care for patients from diverse groups/populations.",
+    "Demonstrate oral and written communication skills.",
+    "Relate to and anticipate the needs of the doctors and technologists.",
+    "Adjust to changes, situations, patient conditions, and deviation from the normal routine.",
+    "Demonstrate knowledge of ethical requirements for an entry level radiographer along with ethical practices in a healthcare setting.",
+    "Understand his/her professional obligations upon gaining the ARRT status."
+   ],
+   "outcomes": [
+    "Apply positioning skills in all required radiographic examinations.",
+    "Select appropriate technical factors for radiographic examinations.",
+    "Practice radiation protection for all radiographic examination.",
+    "Employ proper patient care techniques and effectively provide care for patients from diverse groups/populations.",
+    "Demonstrate oral and written communication skills.",
+    "Relate to and anticipate the needs of the doctors and technologists.",
+    "Adjust to changes, situations, patient conditions, and deviation from the normal routine.",
+    "Demonstrate knowledge of ethical requirements for an entry level radiographer along with ethical practices in a healthcare setting.",
+    "Understand his/her professional obligations upon gaining the ARRT status."
+   ],
+   "programs": [
+    {
+     "title": "Radiologic Technology",
+     "award": "A.S."
+    }
+   ],
+   "page_sha256": "eeb0f8a72584112f01ca3c750071fa0773bb32fe7ca6a73a38540b22764d9bb6"
+  },
+  {
+   "key": "real-estate",
+   "title": "Real Estate",
+   "award": null,
+   "control_number": null,
+   "department": "Real Estate",
+   "address": "https://catalog.msjc.edu/instructional-programs/real-estate/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Apply the basic principles of California real estate regulations and laws.",
+    "Demonstrate and differentiate best practices in real estate transactions.",
+    "Describe the ethical standards and responsibilities of real estate professionals.",
+    "Analyze and justify the basic principles of real estate property valuation.",
+    "Identify key real estate terms and procedures."
+   ],
+   "outcomes": [
+    "Apply the basic principles of California real estate regulations and laws.",
+    "Demonstrate and differentiate best practices in real estate transactions.",
+    "Describe the ethical standards and responsibilities of real estate professionals.",
+    "Analyze and justify the basic principles of real estate property valuation.",
+    "Identify key real estate terms and procedures."
+   ],
+   "programs": [
+    {
+     "title": "Real Estate",
+     "award": "A.S."
+    },
+    {
+     "title": "Real Estate",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "4bff8d939f673cce5fbc09092f92a3f0e9494f1ac4a349a85c72417b14521efd"
+  },
+  {
+   "key": "science",
+   "title": "Science",
+   "award": null,
+   "control_number": null,
+   "department": "Science",
+   "address": "https://catalog.msjc.edu/instructional-programs/science/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Analyze real or potential problems and develop, evaluate, and test possible solutions and hypotheses using the scientific method where appropriate.",
+    "Analyze and evaluate alternative points of view and accurately interpret evidence, statements, graphics, questions etc.",
+    "Analyze and explain issues in quantitative terms using college-level mathematical concepts and methods, where appropriate.",
+    "Apply their knowledge and skills to new and varied situations.",
+    "Apply technology competently, selecting and using tools appropriate to the task.",
+    "Explore complex issues and discover the connections and correlations among ideas to advance toward a valid independent conclusion."
+   ],
+   "outcomes": [
+    "Analyze real or potential problems and develop, evaluate, and test possible solutions and hypotheses using the scientific method where appropriate.",
+    "Analyze and evaluate alternative points of view and accurately interpret evidence, statements, graphics, questions etc.",
+    "Analyze and explain issues in quantitative terms using college-level mathematical concepts and methods, where appropriate.",
+    "Apply their knowledge and skills to new and varied situations.",
+    "Apply technology competently, selecting and using tools appropriate to the task.",
+    "Explore complex issues and discover the connections and correlations among ideas to advance toward a valid independent conclusion."
+   ],
+   "programs": [
+    {
+     "title": "Science",
+     "award": "A.S."
+    }
+   ],
+   "page_sha256": "f653e2c9d75aeedf5877cc7d049d18474bdf00e6d980fa02e4e8f236aeef456d"
+  },
+  {
+   "key": "social-behavioral-sciences",
+   "title": "Social/Behavioral Sciences",
+   "award": null,
+   "control_number": null,
+   "department": "Social/Behavioral Sciences",
+   "address": "https://catalog.msjc.edu/instructional-programs/social-behavioral-sciences/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Examine human behavior, domestic and global cultures, and interpersonal development in addition to social, economic and political systems.",
+    "Evaluate theoretical perspectives, concepts, and research methods in diverse disciplines.",
+    "Develop individualized or specialized academic and professional plans in preparation for the workplace."
+   ],
+   "outcomes": [
+    "Examine human behavior, domestic and global cultures, and interpersonal development in addition to social, economic and political systems.",
+    "Evaluate theoretical perspectives, concepts, and research methods in diverse disciplines.",
+    "Develop individualized or specialized academic and professional plans in preparation for the workplace."
+   ],
+   "programs": [
+    {
+     "title": "Social/Behavioral Science",
+     "award": "A.A."
+    }
+   ],
+   "page_sha256": "76dfe32418ebb34899f47e3643ce1839e789cfac0f0e3ae84879461802e0a3c3"
+  },
+  {
+   "key": "social-justice-studies",
+   "title": "Social Justice Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Social Justice Studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/social-justice-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Critically analyze historical and contemporary issues based on social location/identities, including the power structure, oppression, and privilege components as they relate to one intersectional identity.",
+    "Develop an understanding of major sources of inequality, injustice and violence and how these sources may serve as a benefit or detriment to individuals or institutions.",
+    "Identify and analyze the ways injustices are institutionalized in social, political, and economic structures.",
+    "Analyze and identify social justice movements, and practice strategies toward equality, empowerment, transformation, and social change.",
+    "Work and communicate effectively with peers and diverse perspectives to build solidarity within and outside the college community.",
+    "Apply strategies and interdisciplinary understanding of systems of power, privilege and domination including personal, social, cultural, economic, and political consequences to develop a student driven project."
+   ],
+   "outcomes": [
+    "Critically analyze historical and contemporary issues based on social location/identities, including the power structure, oppression, and privilege components as they relate to one intersectional identity.",
+    "Develop an understanding of major sources of inequality, injustice and violence and how these sources may serve as a benefit or detriment to individuals or institutions.",
+    "Identify and analyze the ways injustices are institutionalized in social, political, and economic structures.",
+    "Analyze and identify social justice movements, and practice strategies toward equality, empowerment, transformation, and social change.",
+    "Work and communicate effectively with peers and diverse perspectives to build solidarity within and outside the college community.",
+    "Apply strategies and interdisciplinary understanding of systems of power, privilege and domination including personal, social, cultural, economic, and political consequences to develop a student driven project."
+   ],
+   "programs": [
+    {
+     "title": "Social Justice Studies",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "80a8af1ff5b05eedcc8d8052c3024aa2b4fb18bc1b3164b595948d9272bd7fb7"
+  },
+  {
+   "key": "sociology",
+   "title": "Sociology",
+   "award": null,
+   "control_number": null,
+   "department": "Sociology",
+   "address": "https://catalog.msjc.edu/instructional-programs/sociology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Apply Sociological concepts and theoretical perspectives as they relate to modern daily life.",
+    "Define and apply various Sociological concepts and theory to oral and/or written presentation of evaluated work.",
+    "Define Sociology, its concepts and theoretical perspectives to oral and/or written presentation of evaluated work.",
+    "Explore connections between institutional and societal (domestically and globally) developments in Sociology.",
+    "Identify the various types of careers available with an undergraduate and/or graduate degree in Sociology."
+   ],
+   "outcomes": [
+    "Apply Sociological concepts and theoretical perspectives as they relate to modern daily life.",
+    "Define and apply various Sociological concepts and theory to oral and/or written presentation of evaluated work.",
+    "Define Sociology, its concepts and theoretical perspectives to oral and/or written presentation of evaluated work.",
+    "Explore connections between institutional and societal (domestically and globally) developments in Sociology.",
+    "Identify the various types of careers available with an undergraduate and/or graduate degree in Sociology."
+   ],
+   "programs": [
+    {
+     "title": "Sociology",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "ed6c0d9888146b692074365f147a4274f845abba761c932d8fa655aafb1bc404"
+  },
+  {
+   "key": "teacher-education-developmental-studies",
+   "title": "Teacher Education and Developmental Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Teacher Education and Developmental Studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+    "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+    "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+    "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+    "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice."
+   ],
+   "outcomes": [
+    "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+    "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+    "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+    "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+    "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice."
+   ],
+   "programs": [
+    {
+     "title": "Child and Adolescent Development",
+     "award": "A.A.-T"
+    },
+    {
+     "title": "Early Childhood Education",
+     "award": "A.S.-T"
+    },
+    {
+     "title": "Elementary Teacher Education: Integrated Programs",
+     "award": "A.A.-T"
+    },
+    {
+     "title": "Early Intervention and Inclusion",
+     "award": "A.S."
+    },
+    {
+     "title": "Associate Teacher",
+     "award": "Low-Unit Certificate"
+    },
+    {
+     "title": "Early Intervention and Inclusion",
+     "award": "Certificate"
+    },
+    {
+     "title": "Infant Toddler Teacher",
+     "award": "Low-Unit Certificate"
+    },
+    {
+     "title": "Teacher",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "5d9299c1dc691dc878e4b1c72f8153747fa7fdb3beb4e26a064afaed88cfd5a6"
+  },
+  {
+   "key": "theater-arts",
+   "title": "Theater Arts",
+   "award": null,
+   "control_number": null,
+   "department": "Theater Arts",
+   "address": "https://catalog.msjc.edu/instructional-programs/theater-arts/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+    "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+    "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices."
+   ],
+   "outcomes": [
+    "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+    "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+    "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices."
+   ],
+   "programs": [
+    {
+     "title": "Theatre Arts",
+     "award": "A.A-T"
+    },
+    {
+     "title": "Technical Theater",
+     "award": "A.S."
+    },
+    {
+     "title": "Technical Theater",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "21f85f33c71f54d704019b7415d0ea58741e57ab9e7181fb2520b23d9f0bd032"
+  },
+  {
+   "key": "water-technology",
+   "title": "Water Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Water Technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/water-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Follow safe practices in the laboratory and in plant operations.",
+    "Apply chemical, microbiological and mechanical knowledge and skills to maintain proper plant operations.",
+    "Apply math and hydraulics skills in proper water and wastewater plant, collection system and distribution system operations.",
+    "Understand regulations and operate plant accordingly.",
+    "Interact effectively in oral and written communication.",
+    "Use computers in water and wastewater plant operation.",
+    "Demonstrate work ethic and model professional interaction with the public."
+   ],
+   "outcomes": [
+    "Follow safe practices in the laboratory and in plant operations.",
+    "Apply chemical, microbiological and mechanical knowledge and skills to maintain proper plant operations.",
+    "Apply math and hydraulics skills in proper water and wastewater plant, collection system and distribution system operations.",
+    "Understand regulations and operate plant accordingly.",
+    "Interact effectively in oral and written communication.",
+    "Use computers in water and wastewater plant operation.",
+    "Demonstrate work ethic and model professional interaction with the public."
+   ],
+   "programs": [
+    {
+     "title": "Water Technology",
+     "award": "A.S."
+    },
+    {
+     "title": "Water Technology",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "52045a684f3617ed00fffec749e564f8021b020bc4e450404d40c58767b27b6c"
+  },
+  {
+   "key": "welding-technology",
+   "title": "Welding Technology",
+   "award": null,
+   "control_number": null,
+   "department": "Welding Technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/welding-technology/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Demonstrate an understanding of welding safety practices and procedures as outlined by AWS and NCCER. Identify and explain the different welding processes, their applications, and the materials they are suitable for.",
+    "Interpret welding symbols and technical drawings to determine welding requirements. Explain the principles and techniques of heat control and its impact on welding quality.",
+    "Set up and operate welding equipment for various processes, such as shielded metal arc welding (SMAW), gas metal arc welding (GMAW), and flux-cored arc welding (FCAW). Apply proper welding techniques to join different types of metal using specified welding processes.",
+    "Analyze welding defects and determine their causes, such as improper heat control or electrode selection. Inspect and evaluate welds for compliance with AWS and NCCER quality standards.",
+    "Plan and execute welding procedures for complex projects, considering factors such as joint design, material selection, and welding process optimization. Fabricate welded structures or components based on blueprints, specifications, and welding codes.",
+    "Assess the quality of welds using non-destructive testing methods, such as visual inspection, radiography, or ultrasonic testing. Evaluate welding procedures and make recommendations for process improvements or optimization.",
+    "Demonstrate professionalism and ethical behavior in the workplace, adhering to industry standards and codes of conduct. Communicate effectively with team members, supervisors, and clients regarding welding projects, progress, and challenges.",
+    "Implement proper safety protocols and procedures to mitigate hazards associated with welding, including personal protective equipment (PPE) usage and fire prevention measures. Evaluate work environments for potential safety risks and implement corrective actions."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of welding safety practices and procedures as outlined by AWS and NCCER. Identify and explain the different welding processes, their applications, and the materials they are suitable for.",
+    "Interpret welding symbols and technical drawings to determine welding requirements. Explain the principles and techniques of heat control and its impact on welding quality.",
+    "Set up and operate welding equipment for various processes, such as shielded metal arc welding (SMAW), gas metal arc welding (GMAW), and flux-cored arc welding (FCAW). Apply proper welding techniques to join different types of metal using specified welding processes.",
+    "Analyze welding defects and determine their causes, such as improper heat control or electrode selection. Inspect and evaluate welds for compliance with AWS and NCCER quality standards.",
+    "Plan and execute welding procedures for complex projects, considering factors such as joint design, material selection, and welding process optimization. Fabricate welded structures or components based on blueprints, specifications, and welding codes.",
+    "Assess the quality of welds using non-destructive testing methods, such as visual inspection, radiography, or ultrasonic testing. Evaluate welding procedures and make recommendations for process improvements or optimization.",
+    "Demonstrate professionalism and ethical behavior in the workplace, adhering to industry standards and codes of conduct. Communicate effectively with team members, supervisors, and clients regarding welding projects, progress, and challenges.",
+    "Implement proper safety protocols and procedures to mitigate hazards associated with welding, including personal protective equipment (PPE) usage and fire prevention measures. Evaluate work environments for potential safety risks and implement corrective actions."
+   ],
+   "programs": [
+    {
+     "title": "Welding Technology",
+     "award": "Certificate"
+    }
+   ],
+   "page_sha256": "b06b2e349d634500701953061b212e2042141419a9df26bd94cb9e5bd060c25f"
+  },
+  {
+   "key": "world-languages",
+   "title": "World Languages",
+   "award": null,
+   "control_number": null,
+   "department": "World Languages",
+   "address": "https://catalog.msjc.edu/instructional-programs/world-languages/",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Communicate a target language and be understood by native speakers.",
+    "Listen and comprehend spoken target language.",
+    "Read and comprehend written articles and assignments.",
+    "Use critical thinking skills to create and compose simple conversation and academic research papers."
+   ],
+   "outcomes": [
+    "Communicate a target language and be understood by native speakers.",
+    "Listen and comprehend spoken target language.",
+    "Read and comprehend written articles and assignments.",
+    "Use critical thinking skills to create and compose simple conversation and academic research papers."
+   ],
+   "programs": [
+    {
+     "title": "Spanish",
+     "award": "A.A.-T"
+    }
+   ],
+   "page_sha256": "6df9b9137e100ec67aac373079c479121df056077bd9348e3e20db03605c278d"
+  }
+ ]
+}
