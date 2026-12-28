@@ -109,6 +109,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 164 (Dec 28, 11:37Z by the clock)
+
+- **The 1,345 held courses, counted by the kind of title** (`$S/mv/held_kinds2.py` over `kb/status/held_subject_codes.json` and the state's course list; every title found; 1,270 for credit). All are held for one reason: the title names no subject.
+  - Clinical or practicum 843, at 103 colleges under 251 codes (San Diego Mesa PHYR 291 *Directed Clinical Practice I*, physical therapist assistant; Cabrillo HSERV 56B *Alcohol and Drug/Human Services Practicum II*).
+  - Apprenticeship 146, at 21 colleges (College of San Mateo ELEL 746 *Electrical Apprenticeship VI*).
+  - Seminar 142, at 65 colleges (San Bernardino Valley PHT 74 *Pharmacy Seminar*).
+  - Student instructional assistant 54 (Diablo Valley BUSAC 299); service learning and the rest about 160.
+  - **Card for Sam, when the 301 titles are answered (one question, not before):** *a clinical, practicum, apprenticeship or seminar course takes the common subject its college's other courses under the same code carry, with its confidence bar* (Sacramento City's OTA courses: 12 of 13 say Occupational Therapy Assistant), and the instructional assistants and service learning stay out of the M-IDs. Recommended: yes. Check first `r-no-hard-gates-confidence-bars-sam-2026-11-28` and `r-no-mid-on-a-stray-code-sam-2026-11-25`: the first may already settle it, and then it is a decision to carry out, not an ask. Self-recall before any rule ships: the vote's right and wrong counts by share and number of votes stand in the same file (`floors`).
+
 ## NEWEST STATE, 163 (Dec 28, 11:36Z by the clock)
 
 - **#5664 is up, ready, `cobix-review`** (head `6edbc79d76f95faefd16b2ebda0d847ab5ee8d2b`, worktree `official`): open questions on a college's reading procedure carry a plain label; `.apply` is in it, so it runs when it merges. Post *Ready for COBIx review on* the full head once `test` is green, unless COBIx has cleared it. **After the apply:** the digest `select md5(string_agg(md5(college || coalesce(procedure::text,'')), '' order by college)) from public.program_source_registry` reads `3505ee04a6e98f2ff31d97fbd9f90113` (before: `7de001bd33efb7ad6c5cc7e31aa64fe9`), 10 entries read the label; post the read-back; Sam was told it was next.
