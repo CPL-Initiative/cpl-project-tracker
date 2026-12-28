@@ -35,12 +35,19 @@ docs/reference/dependency_map.md'
 # file by hand, the pin set the catalog back, and C7 went red on every shard that read them (S824). A set also names its
 # builder and what a person edits that it counts: #5510 changed how kb/_build_commons_status.py counts the skills, the
 # pin put the older count back beside the new test, and C7 went red on main (S879, run 51917882271).
-# The census job writes the gap census and the headline of kb/status/program-requirements.json in one commit, and each
-# checkpoint edits that status file by hand. #5657 did so after a census had moved the count: the pin put the older census
-# back beside the newer headline, and commons_cdc_fold F1 read two counts (S880, 2026-12-28, run 52275461674).
+# The census job (harvest-gap-census.yml) commits its files together, and each checkpoint edits one of them by hand,
+# kb/status/program-requirements.json. #5657 did so after a census had moved the count: the pin put the older census back
+# beside the newer headline (commons_cdc_fold F1, S880, 2026-12-28, run 52275461674), then the older history back beside
+# the newer census (commons_phase1_widget (1), run 52281077025).
+# In the set: the census, its headline, the history's first-listed days, the list they are counted from, and
+# commons_data.json, whose live read that job stamps into the history: left out, commons_eta_one_unit (2) reads two
+# counts from the first day after the pin's.
+# Out of it: commons_data_programs/, which each shard builds again from the census it holds; harvest_heading_agreement
+# (from the college record files) and model_spend_daily.json (from run costs and handoffs), which no test compares with
+# the census.
 BUILT_SETS='library/my-cpl-story/ scripts/innovation_showcase/stories.json
 kb/status/commons.json kb/it_ai_credential_catalog.json kb/_build_commons_status.py library/adopt/credential_skills.json
-kb/status/harvest_gap_census.json kb/status/harvest_gap_census.md kb/status/program-requirements.json'
+kb/status/harvest_gap_census.json kb/status/harvest_gap_census.md kb/status/program-requirements.json kb/status/commons_history.json kb/status/collected_first_listed.json kb/status/commons_data.json'
 # Builders of a page whose figures come from the held data and whose words come from files people edit (one per line; each
 # takes --check). #5619 changed one line of the innovation showcase, the daily build then moved its figures, and the pin
 # put the figures back beside the newer page, so its fresh-build check went red on main (2026-12-28, run 52205644167).

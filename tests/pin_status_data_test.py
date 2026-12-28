@@ -131,14 +131,16 @@ for who, path in (("nobody", None), ("the builder", BUILDER), ("the skills file 
               % (who, "the rebuilt copies" if path else "their pinned copies"),
               r.returncode == 0 and got == (["c2", "k2"] if path else ["c1", "k1"]), (got, r.stdout))
 
-# S880 (2026-12-28, #5657, run 52275461674): the census job writes the gap census and the status file's headline in one
-# commit, and a checkpoint's pull request edits the same status file. The pin put the older census back beside the newer
-# headline, so the Programs tab drew two counts. The two are held together, or left together.
-CENSUS, STATUS = "kb/status/harvest_gap_census.json", "kb/status/program-requirements.json"
+# S880 (2026-12-28, #5657, runs 52275461674 and 52281077025): the census job writes these six in one commit, and a
+# checkpoint's pull request edits the status file. The pin put the census back beside the newer headline, then the
+# history back beside the newer census, and each time a Commons test read two counts. All six are held, or none is.
+STATUS = "kb/status/program-requirements.json"
+CENSUS_SET = ("kb/status/harvest_gap_census.json", "kb/status/harvest_gap_census.md", STATUS, "kb/status/commons_history.json",
+              "kb/status/collected_first_listed.json", "kb/status/commons_data.json")
 for name, edit, want in (
-        ("a pull request that leaves the status file alone reads the held census and its headline", ("note.md", "n2"), ["c1", "h1"]),
-        ("⭐ a checkpoint that edits the status file reads the census its headline came from", (STATUS, "h2, next step"),
-         ["c2", "h2, next step"])):
+        ("a pull request that leaves the status file alone reads the six census files as held at the pin", ("note.md", "2"), {}),
+        ("⭐ a checkpoint that edits the status file reads the six as its census wrote them: none goes back alone",
+         (STATUS, "2, next step"), {f: "2, next step" if f == STATUS else "2" for f in CENSUS_SET})):
     with tempfile.TemporaryDirectory() as t:
         sh("git init -q --bare origin.git && git clone -q origin.git w", t, check_rc=False)
         w = os.path.join(t, "w")
@@ -149,9 +151,9 @@ for name, edit, want in (
                 open(os.path.join(w, f), "w").write(v)
             commit(w, who, "step")
 
-        put("samueltlee", (CENSUS, "c1"), (STATUS, "h1"), ("note.md", "n1"))
+        put("samueltlee", ("note.md", "1"), *((f, "1") for f in CENSUS_SET))
         sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
-        put("github-actions[bot]", (CENSUS, "c2"), (STATUS, "h2"))
+        put("github-actions[bot]", *((f, "2") for f in CENSUS_SET))
         sh("git push -q origin main && git checkout -q -b pr", w)
         put("samueltlee", edit)
         sh("git checkout -q --detach main && git -c user.name=g -c user.email=x@y merge -q --no-ff pr -m merge "
@@ -160,8 +162,15 @@ for name, edit, want in (
            "&& git checkout -q --detach FETCH_HEAD" % t, t, check_rc=False)
         ci = os.path.join(t, "ci")
         r = sh("bash " + SCRIPT, ci, {"GITHUB_EVENT_NAME": "pull_request", "GITHUB_STEP_SUMMARY": ""}, check_rc=False)
-        got = [open(os.path.join(ci, f)).read() for f in (CENSUS, STATUS)]
-        check(name, r.returncode == 0 and got == want, (got, r.stdout + r.stderr))
+        got = {f: open(os.path.join(ci, f)).read() for f in CENSUS_SET}
+        check(name, r.returncode == 0 and got == (want or dict.fromkeys(CENSUS_SET, "1")), (got, r.stdout + r.stderr))
+# The job's other files stay out, each for the reason the script gives. A file the job commits later is placed on purpose.
+STAYS_OUT = {"kb/status/commons_data_programs", "kb/status/harvest_heading_agreement.json", "kb/status/harvest_heading_agreement.md",
+             "kb/reference/model_spend_daily.json"}
+job = open(os.path.join(ROOT, ".github", "workflows", "harvest-gap-census.yml")).read()
+commits = set(re.findall(r"kb/[\w./-]+\w", job[job.index("git add kb/status/harvest_gap_census.json"):]))
+check("every file the census job commits is in that set, or stays out for a reason the script gives",
+      set(CENSUS_SET) <= commits and commits - set(CENSUS_SET) == STAYS_OUT, sorted(commits ^ (set(CENSUS_SET) | STAYS_OUT)))
 
 # 2026-12-28 (run 52205644167): a person changed one line of the innovation showcase, the daily build moved its figures,
 # and the pin put the figures back beside the newer page, so its fresh-build check went red on main. A page that matched

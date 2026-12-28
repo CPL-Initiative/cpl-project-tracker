@@ -237,7 +237,10 @@ the pin (COBIx on #4596). After merge, start one Live data checks run by hand an
 `ci-pin-status-green` appears and a later suite run logs "held the data at pin".
 The pin step fails open: with no pin or any doubt it leaves the tree alone. The lints and the `fast` job do not pin.
 **A pull request's suite reads two figures for one thing, and the same test passes on your machine:** the pull request
-changed one file of a pair that one build writes, and the pin put the other back. #5657 edited
+changed one file of a set that one job writes, and the pin put the others back. #5657 edited
 `kb/status/program-requirements.json` after a census had moved the count, and the Commons drew 15,844 in one place and
-15,841 in another (S880). Add the pair to `BUILT_SETS` in the script, with a case in `tests/pin_status_data_test.py`; a set
-is held whole or left whole.
+15,841 in another. Naming that pair alone left the job's history file behind, and the next run failed on it (S880). List
+every file the job commits, and put on one line of `BUILT_SETS` in the script each one that a test compares with another;
+a set is held whole or left whole. Give it a case in `tests/pin_status_data_test.py`. Before the push, merge `main` in a
+scratch worktree, run the script and the suite's two build steps there, and run every test that reads one of the files;
+then once more with a commit of the day before as the pin.
