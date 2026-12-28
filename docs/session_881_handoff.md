@@ -109,6 +109,16 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 141 (Dec 28, 09:49Z by the clock)
+
+- **#5653 (the view's file) and #5654 (the pages) merged at 09:47Z.** COBIx cleared both, and #5655, at 09:46Z. #5655 merges when `test` passes. #5656 has no verdict yet: post *Ready for COBIx review on 80837b42bed67e659f0f9a648bbc83932c96c250* when its `test` is green.
+- **The applies, one at a time, each a branch off the newest `main` that changes only `kb/migrations/.apply`, label `cobix-review`:**
+  1. #5656, the column grants.
+  2. `file=kb/migrations/2026-12-28_s880_matrix_names_view.sql`, `name=s880_matrix_names_view`.
+  3. `file=kb/migrations/2026-12-28_s880_column_grants_funding_settings.sql`, `name=s880_column_grants_funding_settings`, before 14:00Z, then look at the live funding page at once (`$S/mv/fund_live.js`).
+  4. The matrix's read rule: file (from local commit `e4ebe82c2`, branch `claude/matrix-names-s880` in worktree `plo`) and `.apply` together, not before 11:00Z (an hour after the pages reached the site), rows backed up and checked.
+- Worktree `official` is free for each of them once #5656 has merged.
+
 ## NEWEST STATE, 140 (Dec 28, 09:48Z by the clock)
 
 - **The live read-back of rounds 3 and 4 is on their receipts:** `claude/outcomes-live-results-s880` (`3462c24ac`, worktree `fold`, low risk, pushed, **no pull request yet**). It shares San Francisco's receipt with #5651, so wait for that merge, then `git rebase origin/main`, `python3 kb/_program_outcomes_add.py --round 3` and `--round 4`, `--check`, and add the small test that 45768 (San Francisco, Cal-GETC) stays out of that college's program count (Sam's November 28 ruling). One pull request for both.
