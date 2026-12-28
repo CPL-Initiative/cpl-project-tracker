@@ -141,6 +141,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 279 (Dec 28, 22:22Z): SAM'S YES TO NUMBERS 61 TO 90 AND 564
 
 - **Sam, typed Dec 28 about 2:22 PM PT:** *"Move 61 to 90 and 564"*, on my question *Should I move the 84 courses in numbers 61 to 90 and 564 to these homes?* Kept in `answers.json`. **Approved so far: 91 numbers, 278 courses** (101, 93 and 84).
+- **Live, looked at 22:23Z:** `?front=new` shows the new front page on the site, wide and on a phone, no page error, nothing spills; the Pathways note has its own ground (#5698).
 - **The plan for the approved moves** is with a new helper (`a9231ddf06216a6bf`, worktree `verify`, branch `claude/two-course-moves-s880`, brief `scratchpad/briefs/two_course_moves.md`): build and rehearse only.
 - **Next:** the list helper's hand-back (`a96a5ab767606f879`: the cards the search missed, 91 to 180 mended), then I read 91 to 120 and send them.
 - **Certification chips:** the helper confirmed the fault: 5,875 of 8,530 *Could request* chips on course cards named a certification colleges already credit (40 of 58 names; Network+ at 28 colleges, Security+ at 25). It mends the cards and the headers, then new pictures.
