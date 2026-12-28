@@ -1,0 +1,177 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3, second plan for Skyline College. The first (run 52199810040) read the catalog's list of 111 programs and 23 empty pages it no longer links. This one reads the catalog's own comparison of catalog years, row by row (it prints Removed beside a program the new year drops), the 12 printed programs nearest a missing one, and the 9 addresses the comparison prints for a missing one. robots.txt first, 4 s between loads, no model call, nothing written.",
+ "college": "Skyline College",
+ "questions": {
+  "index": "What the college's comparison of catalog years says of each program: new, updated or removed.",
+  "own_page": "Whether the page prints the missing program, or another program with its own courses and total."
+ },
+ "keywords": [
+  "Total[^\\n]{0,80}",
+  "Required[^\\n]{0,80}",
+  "Removed[^\\n]{0,60}"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/_compare.new.programs.php",
+   "rows": ".",
+   "why": "the comparison of catalog years, every row"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs-overview/certificates.php",
+   "why": "the certificate requirements page"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/mathematics-as.php",
+   "why": "05828 Mathematics A.A.: the list links a local Mathematics A.S."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/physics-for-transfer-2-0-as-t.php",
+   "why": "31587 Physics A.S.-T: the list links Physics for Transfer 2.0"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/respiratory-care-as.php",
+   "why": "05821 and 21500 Respiratory Therapy: the list links Respiratory Care"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/esthetics-ca.php",
+   "why": "07692 Cosmetician/Esthetician: the list links Esthetics"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-special-education-ca.php",
+   "why": "22988 Child Development: Special Education: the list links Early Childhood Special Education"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/university-transfer-cal-getc-ca.php",
+   "why": "39214 39215 39243 39972: the list links University Transfer - Cal-GETC"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/business-management-as.php",
+   "why": "07637 Business Administration A.S. and 32964: the list links Business Management A.S."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/administration-of-justice-for-transfer-as-t.php",
+   "why": "05832 and 21508 Administration of Justice: the list links the transfer degree alone"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/office-assistant-ca.php",
+   "why": "07641 Office Assistant A.S.: the list links the certificate alone"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/entrepreneurship-and-small-business-management-ca.php",
+   "why": "33044: the list links the certificate with no energy emphasis"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/automotive-engine-performance-technology-ca.php",
+   "why": "32337 Asian Engine Performance Technology"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/global-studies-for-transfer-aa-t.php",
+   "why": "16796 International Studies A.A."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/mathematics-aa.php",
+   "why": "05828, an address the comparison page prints"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/administration-of-justice-as.php",
+   "why": "05832, an address the comparison page prints"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/administration-of-justice-ca.php",
+   "why": "21508, an address the comparison page prints"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/anesthesia-technology-as.php",
+   "why": "36255, an address the comparison page prints"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/anesthesia-technology-ca.php",
+   "why": "36257, an address the comparison page prints"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/asian-engine-performance-technology-ca.php",
+   "why": "32337, an address the comparison page prints"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/international-studies-aa.php",
+   "why": "16796, an address the comparison page prints"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/physics-for-transfer-as-t.php",
+   "why": "31587, an address the comparison page prints"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.skylinecollege.edu/current/programs/university-transfer-option-4-intersegmental-general-education-transfer-curriculum-for-stem-csu-ca.php",
+   "why": "39243, an address the comparison page prints"
+  }
+ ]
+}
