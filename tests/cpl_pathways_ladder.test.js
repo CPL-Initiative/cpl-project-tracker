@@ -117,6 +117,13 @@ const STOPS = ["Before college", "Apprenticeship", "Associate degree", "Bachelor
     const whole = Object.values(seen).map((x) => x.main).join(" ") + root.textContent;
     check("(c) the stale '27–29 major units' appears nowhere", !/27\s*([–-]|to)\s*29/.test(whole));
 
+    // Its general education, by the name Sam gave it, and what the college might add, which the college alone reads.
+    const ge = [...root.querySelectorAll(".cplpy-main h4")].map((h) => h.textContent).filter((t) => /general education/i.test(t));
+    check("(c) the general education section is named local general education pattern", ge.join() === "Local general education pattern", ge);
+    const openings = async (who) => { DRIVE.press(w, [...root.querySelectorAll(".cplpf-who button")].find((b) => b.textContent === who)); await settle(); let n = 0; for (let i = 0; i < 5; i++) { if (!parts().stops[i].getAttribute("aria-current")) { DRIVE.press(w, parts().stops[i]); await settle(); } n += /An opening for the college/.test(root.textContent) ? 1 : 0; } DRIVE.press(w, parts().stops[2]); await settle(); return n; };
+    const told = [await openings("College"), await openings("Student")];
+    check("(c) an opening for the college shows on the college's side and never on a student's", told[0] > 0 && told[1] === 0, told);
+
     // (d) the facts and sources
     const prog = w.CPL_PATHWAYS.programs.find((x) => x.kind === "ladder"), points = prog.steps.flatMap((s) => s.points || []);
     const facts = [...root.querySelectorAll("details")].find((d) => /facts and sources behind this pathway/.test(d.querySelector("summary").textContent));

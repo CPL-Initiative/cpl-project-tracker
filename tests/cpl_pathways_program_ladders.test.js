@@ -178,7 +178,7 @@ function cards(root) {
   // (j) the rest of a long side
   const long = JSON.parse(fs.readFileSync(DIR + "cerritos.json", "utf8")).programs, most = Object.keys(long).sort((x, y) => long[y].comes_from.length - long[x].comes_from.length)[0], n = long[most].comes_from.length;
   await show("Cerritos College", most, "A degree", "A.A. Degree");
-  const side = [...root.querySelectorAll(".cplpw-rstack ul")][0], all = [...side.children], seen = () => all.filter((li) => w.getComputedStyle(li).display !== "none").length;
+  const side = [...root.querySelectorAll(".cplpw-rstack ul")][0], all = [...side.children], seen = () => all.filter((li) => DRIVE.shown(w, li)).length;
   check("(j) a side with more than four programs shows four", n > 4 && all.length === n && all.filter((li) => li.hidden).length === n - 4 && seen() === 4, [n, all.length, seen()]);
   const more = side.nextElementSibling;
   check("(j) then a word that says how many more", !!more && more.tagName === "BUTTON" && more.textContent === "Show " + (n - 4) + " more", more && more.textContent);

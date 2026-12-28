@@ -11,9 +11,10 @@
 //                    program's record, or null while it is read (then k.title, k.award, k.college and k.control name it);
 //                    k.way, its pathway, or null; k.hand, what is written by hand for the pathway (cpl_pathways_data.js,
 //                    `way`), or null; k.at, a stop that has no record of its own; k.facts(control), what the lists say of
-//                    a program of the college, null where they hold no record of it; k.trained, the training committees;
+//                    a program of the college, null where they hold no record of it; k.field(control), the page that
+//                    follows the credit into a bachelor's degree, or null; k.trained, the training committees;
 //                    k.student; k.reviewer; k.open(to), another stop; k.said(), what a student has changed; k.P, the
-//                    tab's own course parts (CPL_PATHWAYS_TAB.parts).
+//                    tab's own course parts (PARTS in cpl_pathways.js).
 //   head(k)          the header's title and its line.
 //   line(k)          Sierra's line beside the page.
 //
@@ -205,8 +206,9 @@
       var mine = s === rec || (s.control_number && String(s.control_number) === open);
       var known = mine || !k.facts || !s.control_number ? {} : k.facts(String(s.control_number));
       var p = facts(mine && rec ? merge(s, rec) : s, mine ? null : known);
-      // A degree without a record here opens the page it has by hand; a program with neither opens nothing, and says why.
-      p.to = s.record === false || !p.control ? (s.pathway ? { id: s.pathway } : null) : known ? { control: p.control } : null;
+      // A degree without a record here opens its other page; a program with neither opens nothing, and says why.
+      var field = p.level === "bachelor" && k.field ? k.field(p.control) : null, card = field ? { id: field.id } : s.pathway ? { id: s.pathway } : null;
+      p.to = s.record === false || !p.control || !known ? card : { control: p.control };
       (by[p.level] || by.other).push(p);
     });
     // Where the pathway's file did not load, the bachelor's written by hand still stands.
@@ -760,6 +762,7 @@
     add(h2("Career"), big("Careers the college’s catalog names."));
     c.forEach(function (x) { if (c.length > 1) add(h3(x.program.title + (awardShort(x.program.award) ? ", " + awardShort(x.program.award) : ""))); add(ways(x.names.map(function (n) { return [upper(n), ""]; }))); });
   }
+  var MAPPED = "Open the full course map for this degree";
   function bachelor(add, k, h) {
     var secs = (k.bs && k.bs.sections) || [], ge = secs.filter(function (x) { return x.id === "ge-lower"; })[0], up = secs.filter(function (x) { return x.id === "upper-major"; })[0], all = (up && up.courses) || [];
     add(h2(h.title), big(h.lead));
@@ -773,7 +776,7 @@
       show(false);
       add(h3("Upper-division courses"), quiet("The list proposed in June 2024. The college’s catalog will print the final one."), list, all.length > 6 ? el("p", null, [word]) : null);
     }
-    add(opening(k, h.opening), k.bs && k.bs.id ? el("p", null, [F.word("Open the full course map for this degree", function () { k.open({ id: k.bs.id }); })]) : null);
+    add(opening(k, h.opening), k.bs && k.bs.id ? el("p", null, [F.word(MAPPED, function () { k.open({ id: k.bs.id }); })]) : null);
   }
   // Rows without a record of their own: a general education area, a course the catalog does not print yet.
   function plain(rows) {
@@ -808,6 +811,8 @@
     });
     if (!blocks.length) add(quiet("The college’s record lists no courses for this program yet."));
     generalEd(add, k);
+    var field = p.level === "bachelor" && k.field ? k.field(p.control) : null;
+    if (field) add(el("p", null, [F.word(field.map ? MAPPED : "See the credit in this degree’s field", function () { k.open({ id: field.id }); })]));
     add(source(k));
     folds(k).forEach(function (f) { add(f); });
   }

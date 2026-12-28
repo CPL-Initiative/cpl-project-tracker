@@ -55,6 +55,8 @@ put(record(NORCO, "50003", "Ironworking Fundamentals", CERT, [all("Required Cour
 // The same course code at another college, where nothing has been said of it.
 put(record(SANTA, "04207", "Automotive Technology", DEGREE, [all("Core", [course("WEL 10", 3), course("AUTO 1", 3)])],
   { "WEL 10": { title: "Welding One", here: earns("OSHA 30", "y-osha") }, "AUTO 1": { title: "Engines" } }, { total: 6, up: 3 }));
+// A bachelor's degree, two courses and no credit on either.
+put(record(SANTA, "46284", "Automotive Technology", "Baccalaureate of Science (B.S.) Degree.", [all("Upper Division", [course("AUTO 300", 3), course("AUTO 310", 3)])], { "AUTO 300": { title: "Shop Management" }, "AUTO 310": { title: "Diagnostics" } }, { total: 6 }));
 // Hours, all of them earned; and a program nobody has counted.
 put(record(CERR, "41001", "Pre-Apprenticeship", "Noncredit program", [all("Division/Department Requirements", [course("AED 1", 108), course("AED 2", 80)])],
   { "AED 1": { title: "Intro to Construction", here: earns("Construction Trades Pre-Apprenticeship", null, null) }, "AED 2": { title: "Hands-on Construction", here: earns("Construction Trades Pre-Apprenticeship", null, null) } }, { measure: "hours", total: 188, up: 188 }));
@@ -102,6 +104,15 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("(a) none of it threw", !p.errors.length, p.errors);
   p.w.close();
 
+  // A certificate's stop and its degree's say how many of its courses count there, in the words of the fold below.
+  for (const [counts, second, want] of [[3, false, "Every certificate course carries in"], [2, false, "2 of 3 certificate courses count"], [3, true, "Every course of the 2 certificates carries in"], [2, true, "Up to 9 units can come from credit"]]) {
+    const certs = [stop("certificate", "50003", "Ironworking Fundamentals", { asks: 3, counts })].concat(second ? [stop("certificate", "50004", "Pipe Welding", { asks: 2, counts: 2 })] : []);
+    p = await V.open({ hash: at(NORCO, "50001"), records: RECORDS, ladders: { "norco.json": { programs: {}, pathways: [{ id: "50001", title: "Welding Management", stops: certs.concat(stop("associate", "50001", "Management for Welding Shops")) }] } } });
+    s = parts(p).stops;
+    check("⭐ (a) " + counts + " of a certificate's 3 courses count" + (second ? ", beside a second certificate" : "") + ": the degree says \"" + want + "\"", txt(s[s.length - 2].querySelector("em")) === want && names(p)[1] === "Associate degree", s.map(txt));
+    p.w.close();
+  }
+
   p = await V.open({ hash: at(SANTA, "04207"), records: RECORDS, ladders: { "santa_ana.json": { programs: { "04207": {} }, pathways: [] } } });
   s = parts(p).stops;
   check("⭐ (a) a program that stands alone shows its one stop, with nothing to press", s.length === 1 && s[0].tagName === "DIV" && /^Associate degree/.test(txt(s[0])), s.map(txt));
@@ -118,6 +129,41 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   for (const [college, control, stop, ladders] of [[NORCO, "50001", "bachelor", WAY], [NORCO, "50001", "apprenticeship", WAY], [SANTA, "04207", "career", null], [SANTA, "04207", "before", null]]) {
     p = await V.open({ hash: at(college, control, "/" + stop + "/public"), records: RECORDS, ladders: ladders || { "santa_ana.json": { programs: { "04207": {} }, pathways: [] } } });
     check("⭐ (a) /" + stop + " where the pathway has no such view opens the program, its dot and its address", p.at() === at(college, control) && /^Associate degree/.test(parts(p).stop) && /^Associate degree/.test(parts(p).heading) && parts(p).tiles.length > 1, [p.at(), parts(p).stop, parts(p).heading]);
+    p.w.close();
+  }
+
+  // A bachelor's degree and the page that follows its credit: the state's list has a card for each, by control number.
+  const auto = (more) => ({ "santa_ana.json": { programs: { "04207": {}, "46284": {} }, pathways: [{ id: "04207", title: "Automotive Technology", stops: [stop("associate", "04207", "Automotive Technology"), Object.assign(stop("bachelor", "46284", "Automotive Technology"), more)] }] } });
+  p = await V.open({ hash: at(SANTA, "46284"), records: RECORDS, ladders: auto(), rows: [[2, "46284", "Automotive Technology", 4, 0, 0, 0, 0, 2]] });
+  const degree = word(p, "See the credit in this degree’s field");
+  check("⭐ (a) a bachelor's own page leads to the credit in its field", !!degree && /^Bachelor’s degree/.test(parts(p).stop) && parts(p).tiles.length === 2, [parts(p).stop, parts(p).heading]);
+  if (degree) await click(p, degree);
+  check("⭐ (a) one step on, with Back to the degree", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/pathway/t-auto", p.at());
+  await p.back();
+  check("(a) and the degree is there again", p.at() === at(SANTA, "46284") && parts(p).tiles.length === 2, p.at());
+  p.w.close();
+  p = await V.open({ hash: at(SANTA, "04207"), records: RECORDS, ladders: auto({ record: false }) });
+  s = parts(p).stops;
+  check("⭐ (a) a bachelor's whose record is not on file opens its card, though the pathway's file names none", s[1].tagName === "BUTTON" && !/not on file/.test(txt(s[1])), [s[1].tagName, txt(s[1])]);
+  await click(p, s[1]);
+  check("(a) at the card's own address", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/pathway/t-auto", p.at());
+  p.w.close();
+  p = await V.open({ hash: at(SANTA, "04207"), records: RECORDS, ladders: auto({ record: false, control_number: "46999" }) });
+  s = parts(p).stops;
+  check("⭐ (a) and one with neither opens nothing, and says why", s[1].tagName === "DIV" && /Its courses are not on file yet/.test(txt(s[1])), [s[1].tagName, txt(s[1])]);
+  p.w.close();
+
+  // The college's own map is read for a few programs; for the rest there is none to show, and no address for one.
+  p = await V.open({ hash: at(NORCO, "50001", "/term/public"), records: RECORDS, ladders: WAY });
+  check("(a) no map term by term where none was read", ![...p.root.querySelectorAll("summary")].some((x) => /term by term/.test(txt(x))));
+  await click(p, word(p, "College"));
+  check("⭐ (a) and the next address says nothing of terms", p.at() === at(NORCO, "50001", ""), p.at());
+  p.w.close();
+  // The record's checks are the reviewers', below the public part; a visitor, student or college, never sees them.
+  for (const reviewer of [false, true]) for (const who of ["/public", ""]) {
+    p = await V.open({ hash: at(NORCO, "50001", who), records: RECORDS, ladders: WAY, reviewer });
+    check("⭐ (a) " + (reviewer ? "a signed-in reviewer finds the record checks last" : "a visitor sees no record check") + ", " + (who ? "student" : "college"), reviewer
+      ? p.root.querySelector(".cplpy-review") && p.root.querySelector(".cplpy-review").previousElementSibling === p.root.querySelector(".cplpy-sheet") : !p.root.querySelector(".cplpy-review, .cplpw-rchecks") && !/Record checks/i.test(txt(p.root)), txt(p.root.querySelector(".cplpy")).slice(-300));
     p.w.close();
   }
 
@@ -202,6 +248,10 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("⭐ (f) Get credit opens in the bar below the page, on the college's own page or MAP's", !!bar && /Norco College/.test(txt(bar)) && p.root.querySelector(".cplpy > .cplpw-gbar-host").contains(bar), bar && txt(bar).slice(0, 300));
   check("⭐ (f) a credential that counts on two courses is listed once", shown.filter((x) => /OSHA 30/.test(x)).length === 1 && shown.filter((x) => /CLEP/.test(x)).length === 1, shown);
   p.w.close();
+  p = await V.open({ hash: at(NORCO, "50001"), records: RECORDS, ladders: WAY, contacts: "down" });
+  await click(p, word(p, "Ask a counselor"));
+  check("⭐ (f) a contacts list that cannot be read says so, and never that nobody is on file", /The contacts could not be read just now/.test(txt(side(p))) && !/is on file/.test(txt(side(p))), txt(side(p)));
+  p.w.close();
   p = await V.open({ hash: at(CERR, "41002"), records: RECORDS, ladders: { "cerritos.json": { programs: {}, pathways: [] } } });
   check("⭐ (f) a program with no credit there offers no credit page, and points to the college's programs that have some", !word(p, /^Get credit/) && !!word(p, "See the programs there that do"), txt(p.root.querySelector(".cplpy-side")));
   await click(p, word(p, "See the programs there that do"));
@@ -219,6 +269,13 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   await p.landWays();
   check("⭐ (g) the stops join in", names(p).length === 5 && p.title() === "Welding Management", [names(p), p.title()]);
   check("⭐ (g) and nothing a reader has open moves: the same list, the same tick, the same rows", side(p) === list && list.querySelector("input:checked") && DRIVE.cardOf(p.w, p.root, "WEL 10") === rowOf && marked() === "WEL 10,WEL 20" && have() === "3courses left", [side(p) === list, marked(), have()]);
+  p.w.close();
+  p = await V.open({ hash: at(NORCO, "50001"), records: RECORDS, ladders: WAY, slowRecord: "50003" });
+  await click(p, parts(p).stops[1]);
+  check("⭐ (g) while a stop's record is read, the stops stay and the one pressed is marked", names(p).length === 5 && /^Certificate/.test(parts(p).stop) && /Reading its courses/.test(txt(p.root.querySelector(".cplpy-main"))), [names(p), parts(p).stop, txt(p.root.querySelector(".cplpy-main"))]);
+  await click(p, parts(p).stops[2]);
+  await p.landRecord();
+  check("⭐ (g) a stop asked for since keeps the page when the first one's record lands", /^Associate degree/.test(parts(p).stop) && parts(p).tiles.length === 6 && p.at() === at(NORCO, "50001"), [parts(p).stop, parts(p).tiles.length, p.at()]);
   p.w.close();
   p = await V.open({ hash: at(NORCO, "50003", "/career/public"), records: RECORDS, ladders: WAY, slow: true });
   await V.tick(2600); await p.settle();
@@ -268,6 +325,14 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("(i) plain words, never an emoji or an icon", !/\p{Extended_Pictographic}|[✓✔⊕★]/u.test(words + src), (words + src).match(/\p{Extended_Pictographic}|[✓✔⊕★]/gu));
   check("(i) no page names the session tools", !/\bSky\b|COBIx/.test(words + src));
   check("(i) every word that opens something beside the page or under it says so to a screen reader", [...p.root.querySelectorAll(".cplpy-side button, .cplpy-have button")].filter((b) => !/Clear|Show|See the programs|Print/.test(txt(b))).every((b) => b.getAttribute("aria-controls") || b.getAttribute("aria-haspopup")), [...p.root.querySelectorAll(".cplpy-side button, .cplpy-have button")].filter((b) => !b.getAttribute("aria-controls") && !b.getAttribute("aria-haspopup")).map(txt));
+  // What the page marks hidden is out of sight by the page's own rules, at rest and with each part open.
+  const out = [], look = (when) => [...p.root.querySelectorAll("[hidden]")].filter((n) => DRIVE.shown(p.w, n)).forEach((n) => out.push([when, n.tagName + "." + n.className, txt(n).slice(0, 40)]));
+  let parted = 0;
+  for (const [who, presses] of [["Student", ["Add a course or training you have", "Ask a counselor", "Find an online class", /^See all \d+ credentials/, /^Get credit at/]], ["College", ["CPL coordinator", "WEL 10"]]]) {
+    await click(p, word(p, who)); look(who);
+    for (const w of presses) { const b = word(p, w); if (!b) continue; parted++; await click(p, b); look(who + ", " + w); }
+  }
+  check("⭐ (i) whatever the page marks hidden, a browser hides", parted > 4 && !out.length, [parted, out.slice(0, 6)]);
   check("(i) the site's file list serves the page's file, and the tab loads it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_way.js") && /loadScript\("cpl_pathways_way\.js", "CPL_PATHWAYS_WAY"/.test(fs.readFileSync("cpl_pathways.js", "utf8")));
   p.w.close();
 

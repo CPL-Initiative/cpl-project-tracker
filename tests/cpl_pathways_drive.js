@@ -67,4 +67,21 @@ function cardOf(w, root, code) {
   for (const b of root.querySelectorAll(".cplpy-main .cplpy-pick:not(.cplpy-with) button")) { press(w, b); if (find()) return find(); }
   return null;
 }
-module.exports = { press, allCards, cardOf,  withList, withPage, pageParts, withViews, VIEWS, colSelect, chooseCollege, titleButtons, listTitles, openPathway, back };
+/* Whether a browser shows an element, by the page's own rules. jsdom hides everything marked hidden; in a browser a rule
+   that sets display (a grid, say) shows it again, unless one at least as strong hides what is marked. */
+function shown(w, node) {
+  let best = null, n = 0;
+  [...w.document.styleSheets].forEach((sheet) => [...sheet.cssRules].forEach((r) => {
+    if (!r.selectorText || !r.style || !r.style.display) return;
+    r.selectorText.split(/,(?![^(]*\))/).forEach((sel) => {
+      try { if (!node.matches(sel)) return; } catch (e) { return; }
+      const bare = sel.replace(/:not\(([^)]*)\)/g, " $1 ").replace(/::[\w-]+/g, ""), count = (x) => (bare.match(x) || []).length;
+      const rank = [r.style.getPropertyPriority("display") ? 1 : 0, count(/#[\w-]+/g), count(/\.[\w-]+|\[[^\]]*\]|:[\w-]+/g), count(/(^|[\s>+~])[a-z][\w-]*/gi), n++];
+      const i = best ? rank.findIndex((x, k) => x !== best.rank[k]) : 0;
+      if (!best || rank[i] > best.rank[i]) best = { rank, display: r.style.display };
+    });
+  }));
+  return best ? best.display !== "none" : !node.hidden;
+}
+
+module.exports = { press, allCards, cardOf,  withList, withPage, pageParts, withViews, VIEWS, colSelect, chooseCollege, titleButtons, listTitles, openPathway, back, shown };
