@@ -15,8 +15,7 @@
 
   var IN = "#tab-cpl-pathways .cplpy", MOST = 5;
   var CSS = [
-    IN + ".listing .cplpw-rsplit { display:flex; }",
-    IN + " .cplpyl { flex:1 1 0; min-width:0; padding:26px 30px 30px; box-sizing:border-box; }",
+    IN + " .cplpyl { flex:1 1 0; min-width:0; }",
     IN + " .cplpyl p { margin:0; }",
     IN + " .cplpyl table { width:100%; border-collapse:collapse; table-layout:fixed; color: var(--text-body); }",
     IN + " .cplpyl col.a { width:46%; } " + IN + " .cplpyl col.b { width:31%; } " + IN + " .cplpyl col.c { width:23%; }",
@@ -30,11 +29,13 @@
     IN + " .cplpyl .say { margin-top:10px; font-size:.94rem; color: var(--text-muted); }",
     IN + " .cplpyl h4 { margin:26px 0 6px; font-family:inherit; font-size:1rem; font-weight:700; color: var(--text-strong); }",
     IN + " .cplpyl .none { margin:0 0 12px; }",
-    "@container cplpf (max-width:560px) { " + IN + " .cplpyl { padding:16px 16px 22px; } " + IN + " .cplpyl table, " + IN + " .cplpyl tbody, " + IN + " .cplpyl tr, " + IN + " .cplpyl tbody th { display:block; } " + IN + " .cplpyl thead, " + IN + " .cplpyl colgroup { display:none; } " +
+    IN + " .cplpyl .steps { margin-top:12px; } " + IN + " .cplpyl .steps .cplpf-word { font-weight:600; }",
+    IN + " .cplpyl .steps .cplpy-words { display:flex; flex-wrap:wrap; gap:0 28px; }",
+    "@container cplpf (max-width:560px) { " + IN + " .cplpyl .steps .cplpy-words { display:block; } " + IN + " .cplpyl table, " + IN + " .cplpyl tbody, " + IN + " .cplpyl tr, " + IN + " .cplpyl tbody th { display:block; } " + IN + " .cplpyl thead, " + IN + " .cplpyl colgroup { display:none; } " +
       IN + " .cplpyl tr { padding:12px 0; border-top:1px solid var(--border); } " + IN + " .cplpyl tbody th, " + IN + " .cplpyl td { border:0; padding:0 0 6px; } " +
-      IN + " .cplpyl td { display:grid; grid-template-columns:112px minmax(0, 1fr); } " + IN + " .cplpyl td::before { content:attr(data-label); color: var(--text-muted); font-size:.94rem; } }",
+      IN + " .cplpyl td { display:grid; grid-template-columns:120px minmax(0, 1fr); } " + IN + " .cplpyl td::before { content:attr(data-label); color: var(--text-muted); font-size:.94rem; } }",
     // On paper: the list alone, with every course named.
-    "@media print { " + IN + " .cplpyl .codes[hidden] { display:block; } " + IN + " .cplpyl .steps { display:none; } " + IN + ".listing .cplpw-cside, " + IN + ".listing .cplpw-gbar-host { display:none; } " + IN + " .cplpyl { padding:0; } }"
+    "@media print { " + IN + " .cplpyl .codes[hidden] { display:block; } " + IN + " .cplpyl .steps { display:none; } " + IN + ".listing .cplpw-cside, " + IN + ".listing .cplpw-gbar-host { display:none; } }"
   ].join("\n");
   function ensureCss() {
     if (document.getElementById("cplpyl-css")) return;

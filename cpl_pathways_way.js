@@ -673,6 +673,7 @@
       if (is === "list") now.split.insertBefore(now.page = window.CPL_PATHWAYS_LIST.page(kit()), now.split.firstChild);
       else paintHave();
     }
+    if (part.credit && now.adding) k.P.drop();
     if (part.credit) C.credit(kit(), part.course, opener);
     else if (part.course) C.panel(kit(), part.course, opener);
   }

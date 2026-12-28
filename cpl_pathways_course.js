@@ -35,11 +35,16 @@
     IN + " .cplpyc-rows .cv { color: var(--text-body); }",
     IN + " .cplpyc-rows.two > li { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:2px 12px; align-items:baseline; }",
     IN + " .cplpyc-go { margin-top:10px; }",
-    IN + " .cplpyc-go .cplpf-go { width:100%; }",
+    IN + " .cplpyc-go .cplpf-go, " + IN + " .cplpyc .ask .cplpf-go { width:100%; }",
     // The head's line: the title, then the units, as the mock prints them.
-    IN + " .cplpw-cside-head .ttl { color: var(--text-body); overflow-wrap:anywhere; }",
-    IN + " .cplpw-cside-head .cplpyc-sub { flex:1 1 100%; font-size:1rem; color: var(--text-body); }",
-    IN + " .cplpw-cside-head .cplpyc-sub .u { font-size:1rem; color: var(--text-body); }",
+    IN + " .cplpyc-side { border-width:0 0 0 1px; border-radius:0; }",
+    IN + " .cplpyc-side .cplpw-cside-head { flex-wrap:wrap; gap:2px 12px; padding:0 0 10px 26px; border-bottom:0; }",
+    "#tab-cpl-pathways .cplpyc-side .cplpw-cside-head h3 { font-size:1.25rem; }",
+    IN + " .cplpyc-side .cplpw-cside-body { padding:10px 4px 18px 26px; }",
+    IN + " .cplpyc-sub, " + IN + " .cplpw-cside-head .cplpyc-sub .u { font-size:1rem; color: var(--text-body); }",
+    IN + " .cplpyc-sub { flex:1 1 100%; overflow-wrap:anywhere; }",
+    // Below 900px the panel covers the page, so its own edges take the room back.
+    "@media (max-width: 899px) { " + IN + " .cplpyc-side .cplpw-cside-head { padding:16px 18px 10px; } " + IN + " .cplpyc-side .cplpw-cside-body { padding:10px 18px 24px; } }",
     // Get credit, below the page.
     IN + " .cplpyc-bar { border:2px solid var(--seal-blue-text); border-radius:14px; overflow:hidden; }",
     IN + " .cplpyc-bar .cplpw-gbar-top { border-bottom:0; padding:16px 28px 4px; }",
@@ -57,7 +62,7 @@
     IN + " .cplpyc-steps b { color: var(--text-strong); }",
     IN + " .cplpyc-steps p { margin:4px 0 0; color: var(--text-body); }",
     IN + " .cplpyc-steps b + p { margin-top:0; }",
-    IN + " .cplpyc-steps a.cplpf-go { display:flex; align-items:center; justify-content:center; text-align:center; }",
+    IN + " .cplpyc-steps a.cplpf-go { display:flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; }",
     "@container cplpf (max-width:900px) { " + IN + " .cplpyc-bar .cplpw-gbar-body { grid-template-columns:minmax(0, 1fr); padding:12px 16px 20px; } " + IN + " .cplpyc-bar .cplpw-gbar-top { padding:14px 16px 4px; } " + IN + " .cplpyc-bar .page { height:auto; } " + IN + " .cplpyc-bar .page .frame { min-height:420px; } }"
   ].join("\n");
   function ensureCss() {
@@ -106,6 +111,7 @@
     var code_ = tile && tile.querySelector("button.cplpw-rcode");
     var aside = P.side(rec, code, "Resize the course details", body, code_ || opener, { sub: sub, tile: tile, quiet: !opener && !k.part.returned, closed: function () { k.closePart({}); } });
     if (!aside) return null;
+    aside.classList.add("cplpyc-side");
     outcomes(t, code, learn, aims);
     matches(t, info, same, college);
     P.listed(rec.college, code, tile, on);
@@ -297,7 +303,8 @@
     var ul = t.el("ul", "cplpyc-rows" + (two ? " two" : ""), rows);
     word = t.some(ul, t.few || 5, "See all " + rows.length, "Show the first 5");
     box.appendChild(ul);
-    add = student ? t.opens(t.F.word("Add a course or training you have", function () { t.add(add); })) : null;
+    // The list to tick opens beside the page, and offers Get credit again once something is on it.
+    add = student ? t.opens(t.F.word("Add a course or training you have", function () { t.k.closePart({}); t.add(); })) : null;
     keep = t.F.word(student ? "Print or save this list" : "The list as a page to print", function () { t.k.openPart({ list: true }, keep); });
     box.appendChild(t.words([word, add, keep]));
     return box;
@@ -315,6 +322,7 @@
     ensureCss();
     var k = t.k, info = code ? t.info(code) : {}, ex = opensOn(t, code, info), fits = ex.filter(t.P.exhibit.opens).length <= t.P.exhibit.most, back = !k.part.card && code ? { course: code } : {};
     return t.P.bar({ college: t.rec.college, what: code ? "for " + code : "", exhibits: fits ? ex : [], opener: opener, via: "Every course that earns credit at " + t.rec.college,
+      says: k.student ? t.plain.of(t.rec.college) + " own credit page, opened on " + (code ? "what earns " + code : "the credentials that count here") + "." : "",
       before: [toBring(t, code, info, ex), steps(t)], cls: "cplpyc-bar", quiet: !opener, closed: function () { k.closePart(back); } });
   }
 

@@ -1030,7 +1030,7 @@
     ".cplpw-cside-body:focus-visible, .cplpw-gbar-body:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:-3px; }",
     ".cplpw-cside-body p { margin:0; overflow-wrap:anywhere; }",
     ".cplpw-cside-body .grp { color: var(--text-muted); }",
-    "@media (max-width: 899px) { .cplpw-cside { position:fixed; z-index:9001; top:0; right:0; bottom:0; max-height:none; max-width:100vw; width:min(100vw, var(--cplpw-side-w, 348px)); border-radius:0; } .cplpw-cside-grip { left:0; } }",
+    "@media (max-width: 899px) { .cplpw-cside { position:fixed; z-index:9001; top:0; right:0; bottom:0; max-height:none; max-width:100vw; width:min(100vw, var(--cplpw-side-w, 348px)); border-radius:0; } .cplpw-cside-grip { left:0; } #tab-cpl-pathways .cplpw.cplpw-sided { z-index:9001; } }",
     /* The bottom bar: the college's landing page in a frame, below the view (Sam, 2026-11-24 and 11-27). */
     /* The host sticks, so the bar stays at the bottom of the window; a bar stuck inside its own host sat at the end of
        the page, and opening it took the reader away from the course (2026-12-27). */
@@ -1698,7 +1698,8 @@
      where they are more than MAP opens at once. With o.url the bar frames that page instead (the Credential Catalog for
      a credential the college could add), under o.heading and o.via.
      Get credit (cpl_pathways_course.js) adds its own columns ahead of the frame (before, with the line on the frame
-     beside it), its look (cls), and what follows its Close (closed); quiet keeps the reader where they are. */
+     beside it), its look (cls), and what follows its Close (closed); says is that line in a student's words, with no
+     exhibit codes; quiet keeps the reader where they are. */
   function openGetCreditBar(o) {
     var host = getBar.host;
     if (!host) return null;
@@ -1721,7 +1722,7 @@
     h.tabIndex = -1;
     words.appendChild(h);
     if (o.what) words.appendChild(el("span", "what", o.what));
-    var via = el("span", "via", o.url && o.via ? o.via : codes.length ? "Opened on MAP exhibit " + codes.join(", ")
+    var via = el("span", "via", o.url && o.via ? o.via : codes.length ? o.says || "Opened on MAP exhibit " + codes.join(", ")
       : o.via || "MAP cannot open these exhibits by their codes, so the page opens on every course");
     if (!o.before) words.appendChild(via);
     var close = el("button", "cplpw-gbar-close", "Close");
@@ -1833,12 +1834,20 @@
     });
     return g;
   }
+  // On a phone the sidebar covers the page, the site's own header at its top included, so its first row is never under it.
+  function sided(on) {
+    var split = side.split, page = split && split.closest && split.closest(".cplpw");
+    if (page) page.classList.toggle("cplpw-sided", on);
+    // A page still being put together is not in its place yet.
+    else if (on) setTimeout(function () { page = split.closest(".cplpw"); if (page && side.split === split) page.classList.toggle("cplpw-sided", !!side.aside); }, 0);
+  }
   function closeCourseSide(keepFocus) {
     if (!side.aside || !side.aside.parentNode) return;
     if (side.more && side.tile) { side.more.hidden = true; side.tile.appendChild(side.more); }
     if (side.assist && side.tile) { assistClosePop(false); side.assist.hidden = true; side.tile.appendChild(side.assist); }
     side.aside.parentNode.removeChild(side.aside);
     if (side.split) side.split.classList.remove("open");
+    sided(false);
     if (side.tile) side.tile.classList.remove("open");
     var back = side.opener, then = side.closed;
     side.aside = null; side.more = null; side.assist = null; side.tile = null; side.opener = null; side.closed = null;
@@ -2111,6 +2120,7 @@
   function elsewhere(college, info) {
     var id = info.identity && info.identity.id ? info.identity : (info.ids || [])[0], none = { id: "", kind: "", colleges: [] };
     if (!id || !id.id) return Promise.resolve(none);
+    var kind = ((info.ids || []).filter(function (x) { return x && x.id === id.id; })[0] || id).kind || "";
     return siteFile("kb/status/shared_courses/" + encodeURIComponent(String(id.id).split(" ")[0]) + ".json", "courses").then(function (d) {
       var out = [], by = {}, mine = choiceKey(college);
       ((Object.prototype.hasOwnProperty.call(d.courses, id.id) && d.courses[id.id]) || []).forEach(function (r) {
@@ -2119,7 +2129,7 @@
         if (!by[k]) out.push(by[k] = { college: c, courses: [] });
         by[k].courses.push({ code: r[1], title: r[2] || "", units: r[3] });
       });
-      return { id: id.id, kind: id.kind, colleges: out };
+      return { id: id.id, kind: kind, colleges: out };
     });
   }
   /* A panel's body scrolls inside its panel, so the keyboard stops on it, by the panel's own heading, whether or not it
@@ -2314,17 +2324,19 @@
     h.tabIndex = -1;
     readable(body, "cplpw-cside-h");
     var hw = el("div", "w", [h]), sub = more.sub != null ? more.sub : rec.title;
-    if (sub) hw.appendChild(sub.nodeType ? sub : el("span", "u", sub));
+    if (sub && !sub.nodeType) hw.appendChild(el("span", "u", sub));
     var close = el("button", "cplpw-cside-close", more.close || "Close");
     close.type = "button";
     close.addEventListener("click", function () { closeCourseSide(); });
     head.appendChild(hw);
     head.appendChild(close);
+    if (sub && sub.nodeType) head.appendChild(sub);   // a line of its own, under the heading and Close
     aside.appendChild(head);
     aside.appendChild(body);
     aside.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCourseSide(); });
     side.split.appendChild(aside);
     side.split.classList.add("open");
+    sided(true);
     side.aside = aside; side.opener = opener || null; side.closed = more.closed || null;
     side.tile = more.tile || null;
     side.more = side.tile && body.querySelector(".cplpw-rmore"); side.assist = side.tile && body.querySelector(".cplpw-rassistbox");
