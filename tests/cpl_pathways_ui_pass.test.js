@@ -75,7 +75,7 @@ function rule(sel) {
   check("(b) in a choice the option in use is in weight", !!on && /font-weight:\s*700/.test(on), on);
   // The hand-drawn maps, the bachelor's cards and their panels state the rule once, for every word they carry.
   const once = css.filter((x) => /\.cplpw-pdfbtn, /.test(x) && !/:hover/.test(x))[0] || "", back = css.filter((x) => /\.cplpw-pdfbtn:hover, /.test(x))[0] || "";
-  const older = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplpw-panel .cpladp-send", ".cplccr .ccr-vt:not(.on)"];
+  const older = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplccr .ccr-vt:not(.on)"];
   check("⭐ (b) every word on a hand-drawn map, a bachelor's card or its panel rests with no underline", /text-decoration:\s*none/.test(once) && older.every((x) => (once + ",").includes(x + ",") || once.includes(x + " {")), [older.filter((x) => !(once.includes(x + ",") || once.includes(x + " {"))), once]);
   check("⭐ (b) and gets it back from a pointer and from the keyboard", /text-decoration:\s*underline/.test(back) && older.every((x) => back.includes(x + ":hover") && back.includes(x + ":focus-visible")), back);
   const rules = [...css.join("\n").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [m[1].trim(), m[2]]);

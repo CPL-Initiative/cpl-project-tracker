@@ -65,7 +65,7 @@
 
   // ── Scoped CSS (var(--token) only — no raw hex) ──────────────────────────
   var CSS_ID = "cpl-pathways-css";
-  var PAGE_WORDS = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplpw-panel .cpladp-send", ".cplccr .ccr-vt:not(.on)"];
+  var PAGE_WORDS = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplccr .ccr-vt:not(.on)"];
   var CSS = [
     ".cplpw { color: var(--text-body); max-width: none; margin: 0; }",
     /* The whole tab runs the full width of the window (Sam, 2026-11-16: "Use full width of window for everything on

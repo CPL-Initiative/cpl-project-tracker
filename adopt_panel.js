@@ -8,10 +8,16 @@
  * colleges[i][3]), then any college; within each, the college on the most of the course's exhibits, ties
  * alphabetical. A course with statewide recommendations and no granting college reads "Request Adopt (N)".
  *
- * The chip opens a side panel listing every exhibit, each with its issuer, units and granting colleges from the
- * Catalog (title t, issuer i, median units p, per-college units a) and a checkbox. One button sends ONE request
- * for the checked exhibits to the Quick Adopt intake (public cpl_adoption_interest, anon INSERT-only; schema of
- * record kb/supabase_adoption_interest.sql), with the same fields CPL Pathways' Quick Adopt form sends.
+ * The chip opens the form (Sam, 2026-12-27, on the mock of the nine views: "looks beautiful! yes, matching the mock is
+ * good"): the course's code and title, one box for each exhibit, the nearest college's first, each "as <college> credits
+ * it", then who asks. One press shows each exhibit's issuer, units and granting colleges, from the Catalog (title t,
+ * issuer i, median units p, per-college units a). One button sends ONE request for the checked exhibits to the Quick
+ * Adopt intake (public cpl_adoption_interest, anon INSERT-only; schema of record kb/supabase_adoption_interest.sql).
+ * A press while a request saves sends nothing more, and a request that is not saved leaves the form as it was typed.
+ *
+ * opts.onSent({ course: { code, title }, exhibits: [titles], college }), when a caller gives one, is called once, after
+ * the request is saved, and says what comes next (CPL Pathways opens Request recorded, cpl_pathways_sent.js). It is
+ * handed no contact detail. A caller that gives none, or one that fails, leaves the form's own line of thanks.
  *
  * Shared, never copied: CPL Pathways' catalog-record course cards (cpl_pathways.js, into its own side panel) and
  * the CPL Opportunity page (library/cpl-opportunity/, through college_cpl_workbook.js, into this file's panel).
@@ -156,34 +162,44 @@
     ".cpladp-chip { display:inline-block; background:none; border:0; padding:0 2px; min-height:24px; font:inherit; font-size:.86rem; font-weight:600; text-align:left; cursor:pointer;",
     "  color: var(--accent-link, var(--link)); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
     ".cpladp-chip:hover { text-decoration-thickness:2px; }",
-    ".cpladp-chip:focus-visible, .cpladp-panel button:focus-visible, .cpladp-panel input:focus-visible, .cpladp-panel textarea:focus-visible, .cpladp-panel a:focus-visible { outline:2px solid var(--focus-ring, var(--accent)); outline-offset:2px; }",
+    ".cpladp-chip:focus-visible, .cpladp-panel :is(button, a):focus-visible, .cpladp-list :focus-visible, .cpladp-form :focus-visible { outline:2px solid var(--focus-ring, var(--accent)); outline-offset:2px; }",
     ".cpladp-panel { position:fixed; z-index:9002; top:0; right:0; bottom:0; width:min(520px, 100vw); display:flex; flex-direction:column;",
     "  background: var(--surface-opaque, var(--surface)); color: var(--text-body, var(--ink)); border-left:1px solid var(--border, var(--line)); box-shadow:-8px 0 24px var(--shadow, transparent); }",
     ".cpladp-panel[hidden] { display:none !important; }",
     ".cpladp-head { flex:0 0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:max(12px, env(safe-area-inset-top, 0px)) 18px 10px; border-bottom:1px solid var(--border, var(--line)); }",
     ".cpladp-head h2 { margin:0; font-size:1.15rem; line-height:1.3; color: var(--text-strong, var(--heading)); }",
     ".cpladp-head h2:focus { outline:none; }",
-    ".cpladp-head p { margin:2px 0 0; font-size:.88rem; color: var(--text-muted, var(--muted)); }",
-    ".cpladp-word { flex:0 0 auto; background:none; border:0; padding:0 2px; min-height:24px; font:inherit; color: var(--accent-link, var(--link)); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }",
+    ".cpladp-head p { margin:2px 0 0; color: var(--text-body, var(--ink)); overflow-wrap:anywhere; }",
+    ".cpladp-word { flex:0 0 auto; background:none; border:0; padding:0 2px; min-height:24px; font:inherit; text-align:left; color: var(--accent-link, var(--link)); text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
+    ".cpladp-word:hover, .cpladp-word:focus-visible { text-decoration:underline; }",
+    ".cpladp-details { padding:0; }",
     ".cpladp-body { flex:1 1 auto; overflow:auto; padding:8px 18px 28px; line-height:1.5; }",
-    ".cpladp-intro, .cpladp-more, .cpladp-wait { margin:6px 0 10px; font-size:.9rem; color: var(--text-muted, var(--muted)); }",
+    ".cpladp-more, .cpladp-wait { margin:6px 0 10px; font-size:.94rem; color: var(--text-muted, var(--muted)); }",
     ".cpladp-list { border:0; margin:0; padding:0; min-width:0; }",
-    ".cpladp-list legend { padding:0; margin:8px 0 6px; font-weight:700; color: var(--text-strong, var(--heading)); }",
-    ".cpladp-row { display:grid; grid-template-columns:24px minmax(0, 1fr); gap:2px 8px; padding:10px 0; border-top:1px solid var(--border, var(--line)); }",
+    ".cpladp-list legend { padding:0; margin:4px 0 0; font-weight:600; color: var(--text-strong, var(--heading)); }",
+    ".cpladp-list .cpladp-sr { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
+    ".cpladp-row { display:grid; grid-template-columns:20px minmax(0, 1fr); gap:4px 10px; padding:10px 0; }",
+    ".cpladp-row + .cpladp-row { border-top:1px solid var(--border, var(--line)); }",
     ".cpladp-row input { width:20px; height:20px; margin:2px 0 0; accent-color: var(--accent-link, var(--link)); }",
-    ".cpladp-row label { font-weight:600; color: var(--text-strong, var(--heading)); overflow-wrap:anywhere; cursor:pointer; }",
-    ".cpladp-facts { grid-column:2; display:grid; gap:2px; font-size:.86rem; color: var(--text-body, var(--ink)); overflow-wrap:anywhere; }",
+    ".cpladp-row label { min-height:24px; font-weight:400; color: var(--text-strong, var(--heading)); overflow-wrap:anywhere; text-wrap:pretty; cursor:pointer; }",
+    ".cpladp-row p, .cpladp-facts { grid-column:2; margin:0; font-size:.94rem; color: var(--text-muted, var(--muted)); overflow-wrap:anywhere; }",
+    ".cpladp-facts { display:grid; gap:2px; color: var(--text-body, var(--ink)); }",
+    ".cpladp-facts[hidden] { display:none; }",
     ".cpladp-facts .cpladp-unk { color: var(--text-muted, var(--muted)); }",
-    ".cpladp-form { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-top:14px; }",
-    ".cpladp-form label { display:grid; gap:2px; font-size:.85rem; color: var(--text-muted, var(--muted)); }",
-    ".cpladp-form input, .cpladp-form textarea { font:inherit; font-size:.9rem; padding:6px 8px; min-height:32px; border:1px solid var(--border, var(--line-strong)); border-radius:4px;",
-    "  background: var(--surface-opaque, var(--surface)); color: var(--text-body, var(--ink)); }",
-    ".cpladp-form .cpladp-wide { grid-column:1 / -1; }",
-    ".cpladp-send { justify-self:start; background:none; border:0; padding:0 2px; min-height:24px; font:inherit; font-weight:700; color: var(--accent-link, var(--link)); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }",
-    ".cpladp-send[disabled] { cursor:wait; color: var(--text-muted, var(--muted)); }",
-    ".cpladp-err { color: var(--red-alert, var(--heading)); font-size:.88rem; font-weight:600; }",
+    ".cpladp-form { display:flex; flex-direction:column; gap:12px; min-width:0; margin-top:12px; }",
+    ".cpladp-form label { display:block; font-weight:600; color: var(--text-strong, var(--heading)); }",
+    ".cpladp-form input, .cpladp-form textarea { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:46px; margin:5px 0 0; padding:11px 12px; font:inherit; font-weight:400;",
+    "  color: var(--text-strong, var(--ink)); background: var(--surface-opaque, var(--surface)); border:1px solid var(--text-muted, var(--muted)); border-radius:8px; }",
+    ".cpladp-form textarea { min-height:74px; resize:vertical; }",
+    /* The next step: the one filled button. */
+    ".cpladp-send { box-sizing:border-box; width:100%; min-height:46px; padding:12px 14px; border:0; border-radius:8px; font:inherit; font-weight:700; line-height:1.35; text-align:center; cursor:pointer;",
+    "  color: var(--on-seal-blue, var(--surface)); background: var(--seal-blue, var(--link)); }",
+    ".cpladp-send:hover { background: var(--lib-primary-hover, var(--seal-blue, var(--link))); }",
+    ".cpladp-send[aria-disabled=true] { cursor:wait; opacity:.75; }",
+    ".cpladp-err { color: var(--red-alert, var(--heading)); font-weight:600; }",
+    ".cpladp-err:empty { margin-top:-12px; }",   // no line, no gap
     ".cpladp-ok { margin-top:14px; font-weight:600; color: var(--text-strong, var(--heading)); }",
-    ".cpladp-small { font-size:.82rem; color: var(--text-muted, var(--muted)); }",
+    ".cpladp-small { margin:0; font-size:.94rem; color: var(--text-muted, var(--muted)); }",
     "@media print { .cpladp-panel, .cpladp-chip { display:none !important; } }"
   ].join("\n");
   function ensureCss() {
@@ -297,6 +313,24 @@
     if (it.credit) return "Units not on file; the statewide recommendation reads: " + it.credit + ".";
     return "";
   }
+  // "Ironworker Apprenticeship — Reinforcing" reads with a comma in a sentence. What is sent keeps the title as it is.
+  function plain(title) { return String(title || "").replace(/\s*[—:]\s+/g, ", "); }
+  /* The exhibits in the order a college reads them, the nearest college's first: those of the college the chip names, then
+     those of another college in the home college's region, then the rest, then the recommendations no college grants yet.
+     by: the college whose credit the exhibit's line names. */
+  function nearestFirst(m, home) {
+    var lead = pickCollege(m, home).name;
+    return m.items.map(function (it, i) {
+      var p = lead && grantors(it, home).indexOf(lead) >= 0 ? { name: lead } : pickCollege({ items: [it] }, home);
+      return { it: it, i: i, by: p.name, rank: !p.name ? 3 : p.name === lead ? 0 : p.near ? 1 : 2 };
+    }).sort(function (a, b) { return a.rank - b.rank || a.i - b.i; });
+  }
+  // A recommendation for consideration says so in sight.
+  function considers(it, home) {
+    if (it.kind !== "consider") return "";
+    if (!grantors(it, home).length) return "No college grants it yet; it is a statewide recommendation" + (it.cid ? " for " + it.cid : "") + ".";
+    return it.cid ? "A statewide recommendation for " + it.cid + "." : "";
+  }
   function facts(it, home) {
     var box = el("div", "cpladp-facts"), e = entryFor(it.title);
     function line(text, unknown) { box.appendChild(el("span", unknown ? "cpladp-unk" : null, text)); }
@@ -306,8 +340,7 @@
     line(u || "The units are not on file.", !u);
     var g = grantors(it, home);
     if (g.length) line("Already gives CPL for it: " + g.join(", ") + ".");
-    else line(it.kind === "consider" ? "No college grants it yet; it is a statewide recommendation" + (it.cid ? " for " + it.cid : "") + "." : "No granting college is on file.", true);
-    if (it.kind === "consider" && g.length && it.cid) line("A statewide recommendation for " + it.cid + ".");
+    else if (it.kind !== "consider") line("No granting college is on file.", true);
     var links = typeof it.links === "function" ? it.links(it.title, home) : null;
     if (links) box.appendChild(links);
     return box;
@@ -365,9 +398,7 @@
   }
   var formSeq = 0;
   function paint(body, m, opts) {
-    var home = opts.home || "";
-    var n = exhibitCount(m);
-    body.appendChild(el("p", "cpladp-intro", "Check the exhibits " + (opts.adopterCollege || "your college") + " should consider, then send one request. The CPL team routes it to your curriculum office."));
+    var home = opts.home || "", n = exhibitCount(m), list = nearestFirst(m, home), one = list.length === 1;
     if (m.missing > 0) {
       body.appendChild(el("p", "cpladp-more", m.missing + (m.missing === 1 ? " more exhibit matches" : " more exhibits match") + " this course than this list shows ("
         + n + " in all). The full list arrives with the next catalog display update."));
@@ -377,81 +408,109 @@
         ? "The Credential Catalog could not be read (" + cat.error + "), so issuers and units come only from this page's own data."
         : "The Credential Catalog is still loading, so issuers and units come only from this page's own data."));
     }
-    var id = "cpladp-f" + (++formSeq);
-    var fs = el("fieldset", "cpladp-list");
-    fs.appendChild(el("legend", null, m.items.length + (m.items.length === 1 ? " exhibit" : " exhibits") + " for " + ((opts.course || {}).code || (opts.course || {}).title || "this course")));
-    var boxes = [];
-    m.items.forEach(function (it, i) {
-      var row = el("div", "cpladp-row");
-      var cb = document.createElement("input");
+    // The boxes a caller asks to start checked; a course with one exhibit has nothing to choose, so its box starts checked.
+    var on = opts.checked || (one ? [list[0].it.title] : []);
+    var id = "cpladp-f" + (++formSeq), fs = el("fieldset", "cpladp-list"), boxes = [], told = [];
+    fs.id = id;
+    fs.appendChild(el("legend", one ? "cpladp-sr" : null, one ? "The exhibit to request" : "Check the exhibits to request"));
+    list.forEach(function (x, i) {
+      var row = el("div", "cpladp-row"), cb = document.createElement("input"), lb = el("label"), say = considers(x.it, home), why = facts(x.it, home);
       cb.type = "checkbox";
       cb.id = id + "-x" + i;
       cb.value = String(i);
-      if ((opts.checked || []).indexOf(it.title) >= 0) cb.checked = true;
-      var lb = el("label", null, it.title);
+      cb.checked = on.indexOf(x.it.title) >= 0;
       lb.setAttribute("for", cb.id);
+      lb.appendChild(el("span", "cpladp-t", plain(x.it.title)));
+      if (x.by) lb.appendChild(document.createTextNode(", as " + x.by + " credits it"));
       row.appendChild(cb);
       row.appendChild(lb);
-      row.appendChild(facts(it, home));
+      if (say) row.appendChild(el("p", null, say));
+      row.appendChild(why);
       fs.appendChild(row);
       boxes.push(cb);
+      told.push(why);
     });
+    // Each exhibit's issuer, units, colleges and MAP page, one press away. Over a list, so the word stays where it was pressed.
+    var more = el("button", "cpladp-word cpladp-details");
+    more.type = "button";
+    more.setAttribute("aria-controls", id);
+    function tell(on) {
+      told.forEach(function (f) { f.hidden = !on; });
+      more.textContent = (on ? "Hide" : "Show") + " issuer, units and colleges";
+      more.setAttribute("aria-expanded", on ? "true" : "false");
+    }
+    more.addEventListener("click", function () { tell(told[0].hidden); });
+    tell(false);
+    fs.insertBefore(more, one ? null : fs.querySelector(".cpladp-row"));
     body.appendChild(fs);
 
     var form = el("form", "cpladp-form");
     form.noValidate = true;
-    function field(name, words, type, value, wide) {
-      var lb = el("label", wide ? "cpladp-wide" : null, words);
+    function field(name, words, type, value, fills) {
+      var lb = el("label", null, words);
       var i = document.createElement(type === "textarea" ? "textarea" : "input");
-      if (type !== "textarea") i.type = type || "text";
+      if (type !== "textarea") i.type = type || "text"; else i.rows = 2;
       i.name = name;
       i.setAttribute("maxlength", name === "note" ? "2000" : "200");
+      if (fills) i.setAttribute("autocomplete", fills);
       if (value) i.value = value;
       lb.appendChild(i);
       form.appendChild(lb);
       return i;
     }
-    var college = field("adopter_college", "Your college (required)", "text", opts.adopterCollege || "");
-    var name = field("contact_name", "Your name", "text");
-    var email = field("contact_email", "Work email (required)", "email");
-    var note = field("note", "Anything the team should know", "textarea", "", true);
+    var college = field("adopter_college", "Your college (required)", "text", opts.adopterCollege || "", "organization");
+    var name = field("contact_name", "Your name", "text", "", "name");
+    var email = field("contact_email", "Work email (required)", "email", "", "email");
+    var note = field("note", "Anything the team should know", "textarea");
     var go = el("button", "cpladp-send", "Send one request for the checked exhibits");
     go.type = "submit";
     var err = el("span", "cpladp-err", "");
     err.setAttribute("role", "alert");
     form.appendChild(go);
     form.appendChild(err);
-    form.appendChild(el("p", "cpladp-small cpladp-wide", "This records the request for the CPL team. Your contact details go only to them; the public cannot read them."));
+    form.appendChild(el("p", "cpladp-small", "The request goes to the CPL team. The public cannot read your contact details."));
     body.appendChild(form);
+    var saving = false;
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (saving) return;
       err.textContent = "";
-      var checked = boxes.filter(function (b) { return b.checked; }).map(function (b) { return m.items[Number(b.value)]; });
-      var got = requestBody(opts, checked, { adopter_college: college.value, contact_name: name.value, contact_email: email.value, note: note.value }, home);
+      var checked = boxes.filter(function (b) { return b.checked; }).map(function (b) { return list[Number(b.value)].it; });
+      var got = requestBody(opts, checked, { adopter_college: college.value, contact_name: name.value, contact_email: email.value, note: note.value }, home), going;
       if (got.error) { err.textContent = got.error; return; }
-      go.disabled = true;
-      (opts.send || send)(got.body).then(function () {
+      function busy(on) { saving = on; if (on) go.setAttribute("aria-disabled", "true"); else go.removeAttribute("aria-disabled"); }
+      function saved() {
+        var c = opts.course || {};
+        if (typeof opts.onSent === "function") {
+          try {
+            opts.onSent({ course: { code: c.code || "", title: c.title || "" }, exhibits: checked.map(function (it) { return it.title; }), college: got.body.adopter_college });
+            return;
+          } catch (e) { /* the request is saved all the same, so the form says it */ }
+        }
         var ok = el("p", "cpladp-ok", "Request recorded for " + checked.length + (checked.length === 1 ? " exhibit" : " exhibits") + ". The CPL team will follow up with your curriculum office.");
         ok.setAttribute("role", "status");
         form.parentNode.replaceChild(ok, form);
         boxes.forEach(function (b) { b.disabled = true; });
-      }, function () {
-        go.disabled = false;
+      }
+      function failed() {
+        busy(false);
         err.textContent = "The request could not be recorded. Try again, or email the CPL team.";
-      });
+      }
+      busy(true);
+      try { going = (opts.send || window.CPL_ADOPT_PANEL.send)(got.body); } catch (e) { failed(); return; }
+      going.then(saved, failed);
     });
     return { boxes: boxes, form: form };
   }
-  function panelTitle(opts) {
-    var c = opts.course || {};
-    return "Request Adopt: " + [c.code, c.title].filter(Boolean).join(" ");
-  }
-  /* Open the panel for a model. A caller with its own side panel passes opts.open(title, sub, opener) -> body;
-   * otherwise this file's panel opens. opts.refind() finds the chip again after the page repaints. */
+  // The course under the form's heading, as its page prints it.
+  function courseLine(opts) { var c = opts.course || {}; return [c.code, c.title].filter(Boolean).join(", "); }
+  /* Open the form for a model. A caller with its own side panel passes opts.open(title, sub, opener) -> body;
+   * otherwise this file's panel opens. opts.sub is said where no course is named. opts.refind() finds the chip again after the page repaints. */
   function openFor(opener, m, opts) {
     ensureCss();
-    var sub = opts.sub != null ? opts.sub : (opts.home ? opts.home : "");
-    var body = opts.open ? opts.open(panelTitle(opts), sub, opener) : openOwn(panelTitle(opts), sub, opener, opts.refind);
+    var title = "Request Adopt", sub = courseLine(opts) || opts.sub || opts.home || "";
+    var body = opts.open ? opts.open(title, sub, opener) : openOwn(title, sub, opener, opts.refind);
+    if (!body) return Promise.resolve(null);   // the caller's own sidebar shut on a second press
     if (opener && opener.setAttribute) opener.setAttribute("aria-expanded", "true");
     if (!cat.data && cat.loading && !cat.error) {
       var wait = el("p", "cpladp-wait", "Reading the Credential Catalog for issuers and units.");

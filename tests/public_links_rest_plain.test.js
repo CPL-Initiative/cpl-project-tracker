@@ -91,8 +91,6 @@ const KEPT = [
   ["button.rst.primary", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
   [".cplfund-aud-link", "cpl_funding.js", "a word COBI's CPL Funding tab draws too", "lifted"],
   [".cpladp-chip", "adopt_panel.js", "the panel COBI and CPL Pathways draw too", "lifted"],
-  [".cpladp-word", "adopt_panel.js", "the same panel", "lifted"],
-  [".cpladp-send", "adopt_panel.js", "the same panel", "lifted"],
   [".cpl-mapchip", "map_links.js", "COBI's chips; a public page takes only the address from this script"],
   [".cpl-mapnear", "map_links.js", "the same script"],
   [".cobi-rsi-alt", "reviewer_signin.js", "the team's sign-in form, COBI's"],

@@ -402,7 +402,7 @@ const PROGRAM_STUB = {
   const side = w.document.getElementById("cplpw-panel");
   const form = side.querySelector("form.cpladp-form");
   check("the request form renders in the side panel", !!form);
-  check("privacy note present (write-only intake)", /public cannot read them/.test(side.textContent));
+  check("privacy note present (write-only intake)", /The public cannot read your contact details\./.test(side.textContent));
   side.querySelector("input[type=checkbox]").checked = true;
   form.querySelector("input[name=adopter_college]").value = "";
   form.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
