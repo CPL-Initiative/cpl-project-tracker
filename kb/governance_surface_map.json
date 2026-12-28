@@ -45,6 +45,7 @@
     "table:tmc_curator_notes": "DR-18",
     "table:cpl_memory": "DR-19",
     "table:item_raci": "DR-20",
+    "table:item_raci_names": "DR-20",
     "table:item_updates": "DR-20",
     "table:team_members": "DR-20",
     "table:liftoff_state": "DR-13",

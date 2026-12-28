@@ -657,6 +657,11 @@ jobs:
       - name: Commons hand-over, answered as filed, against Postgres (guarded, with before-values)
         if: matrix.shard == 3
         run: python3 tests/handover_mark_filed_sql_proof.py
+      # The Team & RACI matrix by name: every reader gets each row with everyone on it by name, nobody writes through it, a
+      # record of names alone is refused, and the rollback leaves what stood before (S880).
+      - name: Team & RACI matrix by name against Postgres (names for every reader, written by none)
+        if: matrix.shard == 3
+        run: python3 tests/matrix_names_sql_proof.py
       # The daily limit on the public forms: the row past it is refused with 429, a changed rating still saves, the undo leaves no trace.
       - name: Daily limit on the public forms against Postgres
         if: matrix.shard == 1
