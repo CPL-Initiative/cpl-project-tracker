@@ -111,7 +111,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 ## SAM, typed Dec 28 at about 8:22 AM PT: *"y all"* → BATCH 7 APPROVED (183 to 212), NONE LEFT OUT: 204 approved, 12 kept, 85 left; batch 8 shown next (`python3 $S/titles/batch.py next 30`)
 
-- **State at 16:22Z (15th compact, re-grounded):** the fifth checkpoint, #5676, merged 16:20Z; its helper is done, three memory drafts in `$S/cp5/memory_rows.json` (not filed yet). **#5666:** `test` is green on `f05a098da3b2018db80cd2fb6411b5349fc97af0` and every generated file is current; left: the new title and body (20,053 programs, the ruling quoted; counts from `$S/display_work/compare_220.txt` and `join_220.py`), then the Ready line on that head. **The Request Adopt helper started 16:25Z** (`a7124ffda2cba038d`, worktree `fold`, branch on `4fcb07438`). The outcomes helper (`a1ee0af5e238e89b3`, worktree `plo`, #5674) still runs. **19,992 is not on the site yet:** the published list was built at 15:33Z; look again after the deploy of `4fcb07438` (`node $S/live15/look.js`, last line).
+- **State at 16:22Z (15th compact, re-grounded):** the fifth checkpoint, #5676, merged 16:20Z; its helper is done, three memory drafts in `$S/cp5/memory_rows.json` (not filed yet). **#5666 is with COBIx since 16:23Z** on `f05a098da3b2018db80cd2fb6411b5349fc97af0` (new title and body, 20,053 programs, the ruling quoted; Ready line 8156730741). On its verdict it merges by itself; then Skyline first (`step=display`, `display_college=Skyline College`), read back, the whole build, read back, the lane lines and the ruling row in `sam_rulings.md`. **The Request Adopt helper started about 16:21Z** (`a7124ffda2cba038d`, worktree `fold`, branch on `4fcb07438`). The outcomes helper (`a1ee0af5e238e89b3`, worktree `plo`, #5674) still runs. **19,992 is not on the site yet:** the published list was built at 15:33Z; look again after the deploy of `4fcb07438` (`node $S/live15/look.js`, last line).
 
 ## SAM, typed Dec 28 at about 8:16 AM PT: *"Approve 153 to 182"* → BATCH 6 APPROVED, NONE LEFT OUT: 174 approved, 12 kept, 115 left; batch 7 shown next (`python3 $S/titles/batch.py next 30`)
 
@@ -121,6 +121,8 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **Doing now (16:13Z):** the local build (stamp `bf1edd7bd92c`, branch `claude/display-220-local-s880`, worktree `synth`) is pushed to `claude/display-build-s880`; the comparison with the live build runs into `$S/display_work/compare_220.txt`. **Then:** new title and body for #5666 (no hold; the ruling quoted; figures from that file; 20,053 programs), `check_generated.sh`, green `test`, the Ready line on the new head. The `cpl_memory` row is in (`r-show-the-220-hand-filed-programs-under-80-sam-2026-12-28`). **Owed:** a line in `docs/reference/sam_rulings.md` (with #5666 or the titles' pull request).
 - **Batch 5 of the titles is the next question for him.**
+
+- The line on #3358 for the 15th compact is posted (16:23Z).
 
 ## NEWEST STATE, 187 (Dec 28, 16:05Z by the clock)
 
