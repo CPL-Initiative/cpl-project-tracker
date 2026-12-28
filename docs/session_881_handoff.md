@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 273 (Dec 28, 22:01Z): SAM'S GO TO SWITCH THE NEW FRONT PAGE ON
+
+- **Sam, typed Dec 28 about 2:01 PM PT:** *"Switch it on"*, on my question *Should I switch COBI's new front page on for everyone?*, after the four pictures of the real page. The go covers the switch for everyone. The written name stays COBI, the First Light greeting stays, the funding page is not touched.
+- **Order:** #5696 marked ready and merged; then pull request 3, by the same helper (`ac2efbceaac1da660`, worktree `front`, a new branch from `main` once #5696 is in): the new front by default, `?front=old` as the way back for a week, the about thirty lines in ten views that name *the About menu in the header*, the tests and the accessibility targets on the new front. Then a live look by day, at night and on a phone, and one line to Sam. The old header and menu are retired a week later.
+- **#5698 merged** 21:58Z; #5699 in its tests.
+
 ## NEWEST STATE, 272 (Dec 28, 21:58Z): COBI'S REAL FRONT PAGE IS READY TO SHOW
 
 - **The helper handed back #5696** (`d742e8007`, draft, every check green, deletes nothing, switch off: `?front=new` shows it once merged). I took the pictures again at double size: `scratchpad/front_live/20261228_COBI_new_front_page_{home,down,menu,inside,phone}.png`, and send them to Sam with one question: **switch it on for everyone?** No switch before a typed yes.
