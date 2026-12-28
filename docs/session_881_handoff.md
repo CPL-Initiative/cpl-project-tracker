@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 289 (Dec 28, 23:56Z): THREE WORDS OF SAM'S ON THE CHIPS, BEFORE THEY GO LIVE
+
+- **Sam, typed Dec 28 about 3:56 PM PT, on the pictures of the certification chips:** *"Could Adopt should be "Adopt""* · *"could Request="Request""* · *"Approved label is not needed if we use a green checkmark or some other icon"*.
+- **So:** the labels read **Adopt** and **Request**; an approved certification's chip carries a small green check mark in place of the row's word *Approved* (the word stays for screen readers and on hover). They go into the chips' own branch before its pull request opens. The go *"Put the chips live"* stands.
+- **The daily job's line** is on `claude/daily-job-adopt-fields-s880` (worktree `fold`); its text is `scratchpad/posts/pr_daily_fields.md`; 35 tests that read the job ran, none failed.
+
 ## NEWEST STATE, 288 (Dec 28, 23:52Z): SAM'S GO FOR THE CERTIFICATION CHIPS
 
 - **Sam, typed Dec 28 about 3:52 PM PT:** *"Put the chips live"*, on my question *Should I put the certification chips live on CPL Pathways?*, after four pictures (two program headers, the course cards, the list behind *See all*).
