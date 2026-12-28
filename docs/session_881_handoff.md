@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 205 (Dec 28, 17:17Z): SAM ON THE HEADER AND THE COLORS, TYPED ABOUT 9:17 AM PT
+
+- **Sam's words:** *"can you use elements of our header with the downward light from upper left corner and the co ghosted seal? maybe the mountains should be shades of green and brown--the blue looks cool but a little arctic cool:)"*
+- **Where the mock stands:** three equal figures and three ridges of real Sierra summits are built (`scratchpad/front_mock`, `scratchpad/sierra/skylines.py`: 143 summits named by the U.S. Geological Survey, skylines from its elevation data; each of the 115 colleges takes one, both in order from north to south). The private page still holds the first version.
+- **Left:** the public header's own light and seal, green and brown mountains, a last look and contrast check, then the page (same slug) and the message to Sam.
+
 ## NEWEST STATE, 204 (Dec 28, 17:07Z): SAM ON THE MOUNTAINS, TYPED 9:07 AM PT
 
 - **Sam's words:** *"can you make the mountains follow the ridgelines of different sierra peaks?"*
