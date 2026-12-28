@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 280 (Dec 28, 22:35Z): SAM LOOKED AT THE LIVE PREVIEW
+
+- **Sam, typed Dec 28 about 2:35 PM PT:** *"front page looks ready to roll!"*, on the live preview (`?front=new`). The go of 2:01 PM (*"Switch it on"*) stands; nothing in the page changes before the switch.
+
 ## NEWEST STATE, 279 (Dec 28, 22:22Z): SAM'S YES TO NUMBERS 61 TO 90 AND 564
 
 - **Sam, typed Dec 28 about 2:22 PM PT:** *"Move 61 to 90 and 564"*, on my question *Should I move the 84 courses in numbers 61 to 90 and 564 to these homes?* Kept in `answers.json`. **Approved so far: 91 numbers, 278 courses** (101, 93 and 84).
