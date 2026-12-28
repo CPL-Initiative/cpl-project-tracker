@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 207 (Dec 28, 17:24Z): THE MOCK'S SECOND VERSION IS WITH SAM; THREE THINGS WAIT ON OTHERS
+
+- **The mock:** updated 17:20Z (version 1798478459-aecd), told to Sam with the question *Should I build COBI's live front end from this mock?* No answer yet, so nothing in COBI changes. Its source is in the vault, `04-projects/cpl-initiative/20261228_cobi_front_end_mock/` (vault 1125, merged). To update the page: build there or in `scratchpad/front_mock`, then `publish_files` with that version as `base_version`.
+- **Shared memory** holds two new lines (vault 1126, merged): the three measures count equally; FIRE and adaptive titles stay.
+- **Waiting:** #5679 (the titles) on its last lints, cleared by COBIx on `601e15580`; #5674 on its worker (COBIx cleared `2e539903b`); #5677 on its worker's report and pictures.
+- **After #5679 merges, in this order:** (1) `python3 scratchpad/docs_dec28.py` in the worktree `links` on a fresh branch from `main` (six ruling rows, the lane's live line, the Progress view's next step; rehearsed clean), then `kb/_build_docs_index.py`, one small PR; (2) the titles' `.apply` PR; (3) #5674's own `.apply` only after that one has run; (4) a site build, a live look, tell Sam with an example.
+
 ## NEWEST STATE, 206 (Dec 28, 17:20Z): THE MOCK'S SECOND VERSION IS BUILT AND CHECKED
 
 - **Built** (`scratchpad/front_mock`: `python3 -I build.py`, `shot.js`, `axe.js`, `contrast.js`, `board.py`): three equal figures (students served, units of credit applied, units of credit transcribed), each with its place on the way to 2030; three ridges of real Sierra summits in green, brown and granite gold; the public header's own light and seal. Contrast passes in eight states, the accessibility check is clean in eight.
