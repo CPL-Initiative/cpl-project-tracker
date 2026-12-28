@@ -27,7 +27,7 @@
     IN + " .cplpyl .codes[hidden] { display:none; }",
     IN + " .cplpyl .sum { margin-top:14px; color: var(--text-strong); }",
     IN + " .cplpyl .say { margin-top:10px; font-size:.94rem; color: var(--text-muted); }",
-    IN + " .cplpyl h4 { margin:26px 0 6px; font-family:inherit; font-size:1rem; font-weight:700; color: var(--text-strong); }",
+    "#tab-cpl-pathways .cplpyl h3 { margin:26px 0 6px; font-family:inherit; font-size:1rem; font-weight:700; color: var(--text-strong); }",
     IN + " .cplpyl .none { margin:0 0 12px; }",
     IN + " .cplpyl .steps { margin-top:12px; } " + IN + " .cplpyl .steps .cplpf-word { font-weight:600; }",
     IN + " .cplpyl .steps .cplpy-words { display:flex; flex-wrap:wrap; gap:0 28px; }",
@@ -119,7 +119,7 @@
     }), true);
     var find = t.listed.length ? t.opens(t.F.word("Find an online class for a course still needed", function () { t.find(find); })) : null;
     var talk = t.opens(t.F.word("Ask a counselor", function () { t.contact(talk, "counselor"); }));
-    box.appendChild(el("div", "steps", [add ? t.words([add]) : null, t.h3("Next steps"),
+    box.appendChild(el("div", "steps", [add ? t.words([add]) : null, el("h3", null, "Next steps"),
       t.words([t.out(C.portal, "Create an account at Credit for Being You"), t.F.word("Print or save the page", t.print), open, find, talk])]));
     box._paint = paint;
     return box;
