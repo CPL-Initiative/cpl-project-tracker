@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 259 (Dec 28, 21:13Z): THE 27TH COMPACT; THE CHECKPOINT GOES UP AFTER ONE CHECK
+
+- **Re-grounded** after the 27th compact (memories, the shared page, COBIx: nothing new since 19:10Z); the line on #3358 is comment 8164448203.
+- **The seventh checkpoint:** the vault half is merged (CPLBrain 1131), its three memory rows are filed as proposed. The tracker half (#5695, worktree `verify`, local commit `3ab6bc740`, not pushed) also holds four rulings rows, the status file and the finished items. `scratchpad/cp7_check.sh` (task `bzn2l29s4`) runs the generated files check; when it passes: push, set the text from `posts/pr_cp7.md` (its footer needs the pull request form), mark ready.
+- **The accessibility sweep** (task `bkdx2pmmg`) is two thirds through. Three findings to mend in worktree `plo` once it ends (it serves its pages from there, so change nothing before): *Teach a rule* on Exhibits in dark (3.92:1; look at the ground first), the student's name on COBI's Team Library whose last letter touches the photograph at 1440 (give the words a small gap), the deck's *Previous* when it is disabled on the first slide (4.38:1; a hair more ink). *Memory, a team-phrase holder's view* did not finish under load: run it again.
+- **The computer is busy** (load 17): start nothing heavy until the sweep and the check end. Then the next catalogs (Ohlone 48, Mt. San Antonio 45) by the way of #5651 and #5658.
+
 ## NEWEST STATE, 258 (Dec 28, 21:07Z): SKYVIEW AT NIGHT IS LIVE
 
 - **#5694** merged 21:04Z and seen on the site 21:06Z: the sign-in box stands light and solid over the night map. Told to Sam.
