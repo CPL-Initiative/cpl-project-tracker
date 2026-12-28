@@ -109,6 +109,8 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## SAM, typed Dec 28 at about 8:38 AM PT: *"y all but leave 300, 301 as is"* → BATCH 10 ANSWERED (277 to 301; 23 yes, 2 stay): 287 approved, 14 kept, 0 left
+
 ## SAM, typed Dec 28 at about 8:30 AM PT: *"Approve 246 to 276"* → BATCH 9 ANSWERED (246 to 276; 30 yes, 0 stay): 264 approved, 12 kept, 25 left
 
 ## SAM, typed Dec 28 at about 8:25 AM PT: *"y all"* → BATCH 8 ANSWERED (213 to 244; 30 yes, 0 stay): 234 approved, 12 kept, 55 left
@@ -127,6 +129,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 - **Batch 5 of the titles is the next question for him.**
 
 - The line on #3358 for the 15th compact is posted (16:23Z).
+
+## NEWEST STATE, 191 (Dec 28, 16:38Z by the clock)
+
+- **THE CREDIT FIGURES ARE LIVE AT EVERY COLLEGE** (run 52337541806, green; read back): 20,023 of 20,049 rows on `bf1edd7bd92c`, the 220 with their flag, 5,921 programs with credit at their own college; 18 rows keep an older build and 8 hold none (no usable record). Told to Sam in this turn's closing message. **Left:** look at one of the 220 on the site, the lane lines, the ruling row in `sam_rulings.md`.
+- **ALL 301 TITLES ARE ANSWERED: 287 yes, 14 stay. NOW THE ONE WRITE,** in worktree `ladders`, branch `claude/m-id-titles-s880` (`8206ae905` holds the code: the plan carries only what Sam said yes to; tests for each rule, each seen red without it). **Steps:** (1) copy `$S/titles/answers.json` over `kb/mid_titles_out/2026-12-28/answers.json`; (2) bring the branch onto today's `main`, taking `kb/coci_minted_courses.json` from `main` (an earlier `--apply` edited it for titles Sam later kept); (3) read `settled.json` again (`SETTLED_SQL`, `_read_at` from the clock); (4) delete `plan.json` and the three `kb/migrations/2026-12-28_s880_mid_titles*` files, run the tool, read `yes_not_carried`, `--apply`, `--check`; (5) `problems()` in section 5 of the test gets the answers, and a case broken on purpose for it; (6) rows in `sam_rulings.md`, lane lines, `check_generated.sh`; (7) a PR with `cobix-review`; after the merge, the `.apply` PR, then a site build, then look live.
 
 ## NEWEST STATE, 190 (Dec 28, 16:31Z by the clock)
 
