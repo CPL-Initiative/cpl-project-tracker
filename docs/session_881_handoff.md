@@ -109,6 +109,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 174 (Dec 28, 13:32Z by the clock, after the 11th compact)
+
+- **Re-grounded:** rules, eight memories, the shared memory page, this week's rulings, COBIx's comments through #5664; no lane reread. The line on #3358 is posted (8151907915).
+- **#5667** (exhibit names) is ready and waits on COBIx's verdict. Nothing else holds it.
+- **#5668** (one plain curator label) is read by me and right: every reader tests for a job's `@bot` ending, so *a curator* still counts as a person's save, in the pages too. Its helper has finished; `test` is green on `80903872c`. **It conflicts with #5667 in `kb/exhibit_repoint.py`** (checked with `git merge-tree`), so: #5667 merges, then merge `main` into #5668 once in `links`, keep both changes, run `tests/curator_label_test.py`, `tests/exhibit_names_survive_spacing_test.py` and `tests/exhibit_repoint_test.py`, push, ready, the Ready line. **One site build after both** publishes the names and the label together.
+- After #5668: the re-point list a person runs by hand holds 1,813 titles, up from 776, because every person's save is final there now, not one person's.
+- **Step 3 of CPL Pathways** is with `a61bc07279d1a79ef` in `fold`.
+
 ## NEWEST STATE, 173 (Dec 28, 13:14Z by the clock)
 
 - **MERGED: #5665** (CPL Pathways: a course, *Get credit*, the list to take along) **and #5657** (the checkpoint; `docs/session_881_handoff.md` on `main` is now its version). **Owed:** look at the course page live (`#cpl-pathways/college/Cerritos%20College/record/42158/course/IWAP%2040.63`, then `/credit`, then `.../list`), and show Sam `$S/step2_work/1_course_wide.png`.
