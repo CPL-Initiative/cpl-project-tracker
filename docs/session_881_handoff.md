@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 118 (Dec 28, 06:19Z by the clock; the worker restarted, idle 03:00Z to 06:15Z)
+
+- **`main` IS RED since the 01:53Z site build (`0faeff6a1`), and the fix is mine** (said on #3358, comment 8141318942; label `fixes-main`). Failing: `ccr_rules_g_m_test` (rule M, one wrong call), the rules test in lints 4 (BUSI M1137; M needs a tracked row), `course_rescore_test`, `honors_of_test`, `commons_eta_one_unit.test.js`, `priority_order_of_operations.test.js`, `commons_status_build_test.py`, the innovation showcase's fresh-build check. Logs: `$S/red/*.log`, summaries `*.sum`.
+- **The build landed green:** still to read live: PHIL 110, BUSI M1076, one cleaned Spanish course.
+- **#5637 and #5638 are ready and wait on COBIx** (marked by the night run at 06:15Z). A night run (S880n, 06:12Z) is live: it holds the Los Medanos reread and the Peralta index for Merritt.
+- **Three helpers finished, nothing merged:** `claude/m-id-titles-s880` at `fe0893a74` (379 titles; ten examples to Sam first), `claude/pathways-live-pathway-s880` at `b03616eb4` (picture `$S/walk_mock/20261227_CPL_Pathways_live_pathway_page.png`), `claude/missing-records-s880` at `c078ed29c` (8 programs ready, 142 verdicts, 1,832 counted by reason). Their reports are in the transcript; the main lines are above.
+
 ## NEWEST STATE, 117 (Dec 28, 01:42Z by the clock, after the thirty-fifth compact)
 
 - **The site build is run 52203278836** (dispatched once, 01:35Z; do not dispatch it again). When it lands: read PHIL 110 (official text), BUSI M1076 (a draft) and one cleaned Spanish course on the live site, then tell Sam. No merge before it lands.
