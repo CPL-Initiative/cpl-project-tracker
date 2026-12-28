@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 210 (Dec 28, 17:32Z): SAM LOVES VERSION 3 AND ASKS FOR A LOGO, TYPED ABOUT 9:32 AM PT
+
+- **Sam's words:** *"in love with this, sky! give me a better logo for COBI...never was happy with the all caps and font. also add Initiative to credit for prior learning..."* Praise and two changes; still not a typed go to build COBI live, so ask again with version 4.
+- **Logo, my lean:** *Cobi* in mixed case, a new typeface (drawn as outlines, from an open-licensed font through npm `@fontsource`), its *o* holding the contour rings of a real Sierra summit with a gold point at the top, so the rings alone serve as the small icon. Draw two other directions beside it, look at all three on the header blue and on white, at header size and large; put the pick in the mock and show the others in one picture. The name in running text stays COBI until Sam says otherwise.
+- **Header words:** *Credit for Prior Learning Initiative*.
+- **Other work:** #5674 merged 17:31Z; #5680 (the titles' apply) cleared by COBIx on `f1032a0a2` (8158612765), merges and runs once `test` is green; then #5674's own `.apply` pull request (`file=kb/migrations/2026-12-27_s880_plo_round_5.sql`), then `scratchpad/docs_dec28.py`, a site build, a live look.
+
 ## NEWEST STATE, 209 (Dec 28, 17:28Z): THE MOCK'S THIRD VERSION IS UP; THE TITLES MERGED
 
 - **The mock, version 3:** page version 1798478893-98d2 (17:28Z), all of Sam's four changes in, contrast and the accessibility check clean in eight states each. Its source: vault 1127 (open, merge it). Sam is told in this turn's closing message, with the question whether to build COBI's front end from it. Still no go.
