@@ -13,7 +13,8 @@ modes guarded:
   5. the auditor counts a card blank when a member course carries a description, counts the legacy marker as one,
      or stops tagging a card whose members carry one and it does not (description_not_carried);
   6. a collected row loads without a bare snake_case flag, a 0-100 confidence and a public flag, or a row under 80
-     with text goes public.
+     with text goes public;
+  7. --refill leaves a card with the text of a course that has moved to another card (S880), or takes a real one away.
 Offline and stdlib only (the xlsx is never opened: the COCI cache is seeded). Run: python3 tests/card_descriptions_carry_test.py
 """
 import json
@@ -85,6 +86,22 @@ check("2h the fill replaces it from the card's own members", split["SONO M1"]["d
       and split["SONO M1"]["description_source"] == CD.COCI_SOURCE, split["SONO M1"])
 check("2i a card's own member outranks the members of cards merged into it", split["RADT M1"]["description"] == COCI["CCC3"],
       split["RADT M1"])
+
+# 2j-2l. A course moves to another card and leaves its text behind (S880): --refill picks again from the courses still there.
+MOVED = {"WELD M1": [{"control_number": "CCC1"}, {"control_number": "CCC3"}], "WELD M2": [{"control_number": "CCC1"}]}
+HERE = {"WELD M1": [("C", "CCC3"), ("D", "CCC4"), ("E", "CCC5")], "WELD M2": [("D", "CCC4")], "WELD M3": [("F", "CCC9")], "WELD M4": [("A", "CCC1")]}
+cards = {k: {"description": "Welding fundamentals.", "description_source": CD.COCI_SOURCE, "description_flag": CD.COCI_FLAG} for k in HERE}
+got = CD.refill(cards, list(HERE), MOVED, HERE, dict(COCI, CCC4="Merged text.", CCC5="Merged text."), ACT, {})
+check("2j it takes the text of a course on the card now, the card's own first", [cards["WELD M1"]["description"], cards["WELD M2"]["description"]]
+      == ["Another text.", "Merged text."] and [(r["id"], r["before"]["description"]) for r in got] == [("WELD M1", "Welding fundamentals."), ("WELD M2", "Welding fundamentals.")],
+      (cards, got))
+check("2k a card with no other text, or whose text is right, keeps it", cards["WELD M3"]["description"] == cards["WELD M4"]["description"] == "Welding fundamentals.", cards)
+said = ""
+try:
+    CD.refill(cards, ["WELD M4", "WELD 100"], MOVED, HERE, COCI, ACT, {})
+except SystemExit as e:
+    said = str(e)
+check("2l a C-ID is refused, because it always shows its official text", "WELD 100" in said and "WELD M4" not in said, said)
 
 # 3. Every script that makes a card calls the one fill, none copies the parent's text, and the Z-band materialize uses it.
 for script in ("_zband_retire_apply.py", "_remint_apply.py", "_content_remint_apply.py", "_mapped_remint.py", "_subject_unfold_apply.py"):

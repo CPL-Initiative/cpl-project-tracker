@@ -23,8 +23,9 @@ THE FILL (fill_cards), in order, for each card whose description is blank or car
      the discipline rules, Sierra's corpus) takes the marker for a course description.
 A card's members are the union of its kb/coci_minted_memberships.json rows, its machine-cluster members' rows (a
 Z-band card has no membership entry of its own) and its rows in unified_courses_members.js (the identity file the
-page reads), one per college and control number. A filled card is never refilled; a person's curated description
-(kb_curation) still wins on the page (excel_to_dashboard.py's details precedence).
+page reads), one per college and control number. A filled card is never refilled, unless --refill names it: a course
+that moved to another card leaves its text behind (S880). A person's curated description (kb_curation) still wins on
+the page (excel_to_dashboard.py's details precedence).
 
 UNDO. One filter on the flag: `python3 kb/_card_descriptions.py --undo FLAG --apply` sets description, its source
 and the fill fields back to null on every card carrying that flag. The receipt (kb/receipts/card_descriptions_*.json)
@@ -34,6 +35,8 @@ Usage (repo root):
   python3 kb/_card_descriptions.py              dry run: counts, by step, and the skips with reasons
   python3 kb/_card_descriptions.py --apply      write kb/coci_minted_courses.json and the receipt
   python3 kb/_card_descriptions.py --check      exit 1 when a blank card could be filled (CI and the daily build)
+  python3 kb/_card_descriptions.py --refill "REAL M1044, WELD M1037" --apply
+                                                pick these cards' text again, from the courses the page shows on them now
 Guard: tests/card_descriptions_carry_test.py.
 """
 from __future__ import annotations
@@ -287,6 +290,25 @@ def fill_cards(courses, memberships, singletons, mjs, coci, active, local):
     return counts, rows, skips
 
 
+def refill(courses, ids, memberships, mjs, coci, active, local):
+    """The named cards, whose text came from a course that has since left: pick it again from the courses the page shows
+    on each card now, its own first. Returns the receipt rows; a card with no other text to show keeps what it has."""
+    rows, unknown = [], [c for c in ids if c not in courses]
+    if unknown:          # Sam, 2026-12-27: a C-ID or a common course number always shows its official text
+        raise SystemExit("--refill takes M-ID cards; these are not one, and a C-ID always shows its official text: %s" % ", ".join(unknown))
+    for cid in ids:
+        rec, here = courses[cid], mjs.get(cid) or []
+        own = {str(x.get("control_number") or "").strip().upper() for x in memberships.get(cid) or []}
+        new = describe([x for x in here if x[1] in own], coci, active, local) or describe(here, coci, active, local)
+        if not new or new["description"] == rec.get("description"):
+            print(f"  {cid}: kept, {'it is the text of a course on the card' if new else 'no course on it has a text'}")
+            continue
+        rows.append({"id": cid, "flag": new["description_flag"], "confidence": new["description_confidence"],
+                     "members": len(here), "before": {k: rec[k] for k in FIELDS if rec.get(k) is not None}})
+        _set(rec, dict(new, description_filled_by=FILLED_BY))
+    return rows
+
+
 def undo(courses, flag):
     n = 0
     for rec in courses.values():
@@ -306,6 +328,7 @@ def main(argv=None):
     ap.add_argument("--apply", action="store_true", help="write kb/coci_minted_courses.json and the receipt")
     ap.add_argument("--check", action="store_true", help="exit 1 when a blank card could be filled")
     ap.add_argument("--undo", metavar="FLAG", help="null the fill on every card carrying FLAG (with --apply)")
+    ap.add_argument("--refill", metavar="CARDS", help="pick these cards' text again (comma-separated; with --apply)")
     ap.add_argument("--receipt", default=None, help="receipt path (default kb/receipts/card_descriptions_<date>.json)")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
@@ -320,8 +343,13 @@ def main(argv=None):
     blank_before = sum(1 for r in courses.values() if not has_description(r))
     memberships = (_load(MEMBERSHIPS) or {}).get("memberships") or {}
     singletons = (_load(SINGLETONS) or {}).get("courses") or {}
-    counts, rows, skips = fill_cards(courses, memberships, singletons, members_js(), coci_descriptions(),
-                                     active_controls(), local_rows())
+    if a.refill:
+        rows = refill(courses, [c.strip() for c in a.refill.split(",")], memberships, members_js(), coci_descriptions(),
+                      active_controls(), local_rows())
+        counts, skips = Counter(r["flag"] for r in rows), Counter()
+    else:
+        counts, rows, skips = fill_cards(courses, memberships, singletons, members_js(), coci_descriptions(),
+                                         active_controls(), local_rows())
     blank_after = sum(1 for r in courses.values() if not has_description(r))
     real = counts[COCI_FLAG] + counts[LOCAL_FLAG]
     if not a.quiet or a.check:
@@ -340,7 +368,7 @@ def main(argv=None):
     if a.apply and rows:
         _write(doc)
         day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        path = a.receipt or os.path.join(HERE, "receipts", f"card_descriptions_{day}.json")
+        path = a.receipt or os.path.join(HERE, "receipts", f"card_descriptions_{'refill_' if a.refill else ''}{day}.json")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             head = {"_about": "Cards kb/_card_descriptions.py filled; before holds each card's non-null fill fields "
