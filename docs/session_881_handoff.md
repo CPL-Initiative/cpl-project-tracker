@@ -109,6 +109,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## SAM, typed Dec 28 at about 6:26 AM PT: *"Y all"* → BATCH 1 APPROVED, TITLES 1 TO 30, NONE LEFT OUT
+
+- His answer to *Do you approve 1 to 30?* The thirty rows stand in `$S/titles/answers.json` (id, before, after). **Batch 2 (31 to 60) goes to him next.** Nothing is written until the approved rows are in the plan (worktree `ladders`, `claude/m-id-titles-s880`); one write for all the approved batches, not one each, unless he asks to see a batch live first.
+
 ## SAM, typed Dec 28 at about 6:22 AM PT: *"Give me the list of 301 30 at a time so I can approve in batches"*
 
 - **The 301 M-ID titles go to Sam in chat, 30 at a time, numbered 1 to 301 across the batches,** the surest first and the outliers last, each with today's title, the new one, how many courses use it and its confidence (`r-lightning-round-10-cards-confident-first-sam-2026-12-18`; his 30 replaces the ten). The list in its order: `$S/titles/batches.json`. **Nothing changes until a batch has his typed yes;** then only that batch's approved rows go into the plan (worktree `ladders`, `claude/m-id-titles-s880`). Record each answer here, with the numbers he leaves out.
