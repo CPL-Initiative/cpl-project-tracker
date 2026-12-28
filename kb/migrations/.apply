@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql
-name=s880_column_grants_match_page_reads
+file=kb/migrations/2026-12-28_s880_matrix_names_view.sql
+name=s880_matrix_names_view
