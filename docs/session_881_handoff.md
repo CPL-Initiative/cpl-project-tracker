@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 162 (Dec 28, 11:33Z by the clock)
+
+- **After the 9th compact, re-grounded** (rules, eight memories, the shared memory page, this week's rulings, COBIx's newest comments; newest is #5662 at 11:08Z). The line on #3358 for it is owed.
+- **The follow-up is being written** in worktree `official`, branch `claude/open-questions-plain-label-s880`: `kb/migrations/2026-12-28_s880_open_questions_plain_label.sql` and its rollback, the same one word in `chatbox/supabase_program_record_verdicts.sql`, a proof `tests/open_questions_label_sql_proof.py` against Postgres, `.apply`. Facts: the live function is the committed one less one comment line; the registry's history trigger files one row an update (`declared-rows` 2 and 2) and that history is closed to visitors, so the rollback restores from it; no page shows an entry's `by`.
+
 ## NEWEST STATE, 161 (Dec 28, 11:31Z by the clock)
 
 - **The follow-up of block 160, what to write:** the database function `public.program_record_verdict_add` adds an entry to a college's `procedure.open` with `by`; from now on that `by` is `a curator` (the entry's `verdict` id still leads to the full record). One migration on branch `claude/open-questions-plain-label-s880` (worktree `official`, off the newest `main`): `create or replace` of the live definition with that one value changed, the 10 entries of 2 rows set to the label (guarded), a read-back inside the transaction, `-- declared-rows: public.program_source_registry 2`, a rollback, a proof against Postgres, and `.apply` in the same pull request; `cobix-review`. Neutral words.
