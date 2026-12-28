@@ -50,7 +50,8 @@ One script, `cobi_front.js`, draws the new front over the old one behind a switc
 
 - **The switch** is `ON`, near the top of `cobi_front.js`. It stays false until pull request 3 makes it true.
 - **A new view** shows in the new menu by itself, by name. Its line goes in `LINES`. Admin's names, groups, order and hidden views hold; `WORDS` shortens the three longest group names.
-- **Growth** counts from the day after duplicate student records last came out of the count (a fall of more than one percent in a day; today that is August 8, 2026), so the comparison is like with like.
+- **Growth** counts from the first day kept, April 14, 2026. The fall of August 6 and 7 was one college's records leaving the count, and they returned on December 20, so a count from any later day would read their return as growth. The changes over 1, 7 and 30 days are true counts too, and a college may load many records in one day; the page says so, and never calls a change a month's work.
+- **The names on the skyline** keep the whole place in a college's name (Napa Valley, not Napa). Only *College* and *Community College* are left out, and Los Angeles reads LA.
 - **A phone** has four words at its foot: Today, Views, Search and Account. The site picker is the first word under Views.
 - **A side panel** starts under the band, and the band keeps the whole width of the window beside it. On a phone, what a view keeps at the foot of the window stands on the four words. A new side panel joins the list in `underBand()`; the test names one that is missing.
 - **The words over the sky** are measured from the page's own pixels in thirteen states (`tests/cobi_front_contrast.js`), as part of `npm run a11y -- cobi-front`.

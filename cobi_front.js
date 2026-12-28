@@ -11,7 +11,7 @@
  * What it draws, and where each part gets its facts
  *   the three figures   window.CPL_DATA.kpis, with the workplan's own goals for the year (CPL_DATA.workplan_goals)
  *   the ridges          window.COLLEGE_ACTIVITY_DATA, on the skylines in cobi_front/ridges.json (U.S. Geological Survey)
- *   growth, changes     kpi_history.json, from the first day after the last cleanup of duplicate student records
+ *   growth, changes     kpi_history.json; growth counts from the first day kept
  *   the week            kb/status/front_week.json (kb/_build_front_week.py)
  *   the menu            nav.cpl-tabs, with one written line for each view (LINES); a view with no line shows by name
  *
@@ -164,7 +164,7 @@
     F + ".cfr-home{padding:0 var(--cfr-edge);color:var(--text-body);font:400 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-home :is(p,h2,h3,figure){margin:0}",
     F + ".cfr-cap{padding:16px 0 0;color:var(--text-muted);font-size:1rem;max-width:var(--cpl-measure,none)}",
     F + ".cfr-figs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(24px,4vw,64px);padding:34px 0 26px}html.cfr-on .cfr-figs:empty{display:none}html.cfr-on .cfr-figs h2{color:var(--text-body);font:600 1.0625rem/1.3 var(--cfr-text)}",
-    F + ".cfr-n{font:600 clamp(2.25rem,3.7vw,3.375rem)/1.08 var(--cfr-show);font-variant-numeric:lining-nums;letter-spacing:-.01em}html.cfr-on .cfr-figs svg{display:block;width:100%;height:46px;margin:8px 0 6px;overflow:visible}html.cfr-on .cfr-figs svg path{fill:none;stroke:var(--cobalt);stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}html.cfr-on .cfr-figs p:last-child{color:var(--text-muted);font-size:1rem;line-height:1.38}",
+    F + ".cfr-n{font:600 clamp(2.25rem,3.7vw,3.375rem)/1.08 var(--cfr-show);font-variant-numeric:lining-nums;letter-spacing:-.01em}html.cfr-on .cfr-plus{margin-right:.07em}html.cfr-on .cfr-figs svg{display:block;width:100%;height:46px;margin:8px 0 6px;overflow:visible}html.cfr-on .cfr-figs svg path{fill:none;stroke:var(--cobalt);stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}html.cfr-on .cfr-figs p:last-child{color:var(--text-muted);font-size:1rem;line-height:1.38}",
     F + ".cfr-also{display:flex;flex-wrap:wrap;gap:8px 40px;padding:18px 0;border-top:1px solid var(--front-line)}html.cfr-on .cfr-also b{font-weight:600}html.cfr-on .cfr-also .cfr-w{font-weight:600}html.cfr-on .cfr-also a{margin:0 -4px;padding:0 4px}",
     F + ".cfr-more{display:flex;flex-wrap:wrap;gap:6px 26px;padding:2px 0 0;font-weight:600}",
     F + ".cfr-fold{padding:18px 0 0}html.cfr-on .cfr-fold[hidden]{display:none}html.cfr-on .cfr-fold>h2,html.cfr-on .cfr-two{color:var(--text-strong);font:600 clamp(1.75rem,2.8vw,2.5rem)/1.15 var(--cfr-show)}html.cfr-on .cfr-fold .cpl-path{margin:0}",
@@ -519,6 +519,9 @@
   /* ---------- the colleges, north to south, each on the skyline of a real summit ---------- */
   var peaks = [], colleges = [], L = null, at = -1, ridgeOn = null;
   function counted(v) { return typeof v === "number" && isFinite(v) && v > 0 ? v : null; }
+  /* on the skyline a college keeps the whole place in its name: Napa Valley, never Napa. Only College and
+     Community College are left out, and Los Angeles reads LA. */
+  function nameOf(college) { return college.replace(/ (?:Community )?College$/, "").replace("Los Angeles", "LA"); }
   function readPeaks(file) {
     var by = {};
     (window.COLLEGE_ACTIVITY_DATA || []).forEach(function (r) { by[r.college] = r; });
@@ -529,9 +532,9 @@
       return { name: r[1], feet: r[2], side: r[3], s: s, a: a, l: r[6] ? r[6].split("|") : null };
     });
     colleges = file.colleges.map(function (r) {
-      var row = by[r[0]] || {}, thin = /^\s*</.test(String(row.students)) || (counted(row.students) || 10) < 10, short = window.cplCollegeShort;
+      var row = by[r[0]] || {}, thin = /^\s*</.test(String(row.students)) || (counted(row.students) || 10) < 10;
       /* a college with fewer than ten students stands at one small height, and its units are left out */
-      return { name: r[0], short: (short && short(r[0])) || r[0], thin: thin, s: thin ? 5 : counted(row.students), a: thin ? null : counted(row.eligible_units), t: thin ? null : counted(row.transcribed_units) };
+      return { name: r[0], short: nameOf(r[0]), thin: thin, s: thin ? 5 : counted(row.students), a: thin ? null : counted(row.eligible_units), t: thin ? null : counted(row.transcribed_units) };
     });
   }
   /* a mountain: 65 heights across, and the ridge that parts the lit side from the shade, with contour lines where it is tall enough */
@@ -715,13 +718,9 @@
     }).join("");
   }
 
-  /* The day growth is counted from. An unduplicated headcount never falls by itself, so a fall of more than one percent
-     in a day is duplicate records coming out. Growth starts the day after the last one, so it is always like with like. */
-  function growthStart(h) {
-    var at = 0;
-    for (var i = 1; i < h.length; i++) if (h[i].students < h[i - 1].students * 0.99) at = i + 1;
-    return h[Math.min(at, h.length - 1)];
-  }
+  /* Growth counts from the first day kept. A fall inside the history does not move that day: it can be one college's
+     records leaving the count, and a later start would read their return as growth. */
+  function growthStart(h) { return h[0]; }
   /* the last day kept at least n days back; none when the history does not reach that far */
   function daysBack(h, n) {
     var t = new Date(h[h.length - 1].date + "T00:00:00Z");
@@ -731,6 +730,8 @@
   }
   var MONTHS = "January February March April May June July August September October November December".split(" ");
   function dayName(d, year) { var p = d.split("-"); return MONTHS[p[1] - 1] + " " + Number(p[2]) + (year ? ", " + p[0] : ""); }
+  /* "April" while the year is the same as today's, and "April 2026" from the next one on */
+  function monthName(d, today) { var p = d.split("-"); return MONTHS[p[1] - 1] + (p[0] === today.split("-")[0] ? "" : " " + p[0]); }
   function change(f, now, then) {
     var a = now && now[f.past], b = then && then[f.past];
     if (typeof a !== "number" || typeof b !== "number") return "";
@@ -746,8 +747,8 @@
     return '<svg viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path d="M' + v.map(function (n, i) { return (i / (v.length - 1) * 100).toFixed(2) + " " + (42 - (n - low) / (high - low || 1) * 36).toFixed(2); }).join("L") + '"/></svg>';
   }
   function drawGrowth() {
-    var h = history, now = h[h.length - 1], from = growthStart(h), since = h.slice(h.indexOf(from)), day = dayName(from.date);
-    var was = MONTHS[from.date.split("-")[1] - 1], more = now.active_colleges - from.active_colleges, impact = published({ kpi: "twenty_year_impact" });
+    var h = history, now = h[h.length - 1], from = growthStart(h), was = monthName(from.date, now.date);
+    var more = now.active_colleges - from.active_colleges, impact = published({ kpi: "twenty_year_impact" });
     function per(r) { return (r.eligible_units / r.students).toFixed(1); }
     var figs = [
       ["Students", "students", "", now.active_colleges > 0 ? "At " + num(now.active_colleges) + " colleges" + (more > 0 ? ", " + more + " more than in " + was : "") + "." : ""],
@@ -758,7 +759,7 @@
     /* only what grew: a figure that is missing or has not moved is left out */
     $(".cfr-figs", early).innerHTML = figs.filter(function (f) { return now[f[1]] - from[f[1]] >= 1; }).map(function (f) {
       var d = num(now[f[1]] - from[f[1]]);
-      return "<div><h2>" + f[0] + " since " + day + '</h2><p class="cfr-n"><a class="cfr-w" href="#dashboard/figures" data-cfr-tab="dashboard" data-cfr-part="figures">+' + (f[2] ? "$" + d + f[2] : d) + "</a></p>" + spark(since, f[1]) + (f[3] ? "<p>" + f[3] + "</p>" : "") + "</div>";
+      return "<div><h2>" + f[0] + " since " + was + '</h2><p class="cfr-n"><a class="cfr-w" href="#dashboard/figures" data-cfr-tab="dashboard" data-cfr-part="figures">' + (f[2] ? '<span class="cfr-plus">+</span>$' + d + f[2] : "+" + d) + "</a></p>" + spark(h, f[1]) + (f[3] ? "<p>" + f[3] + "</p>" : "") + "</div>";
     }).join("");
   }
   function drawFigures() {
@@ -766,7 +767,7 @@
     var rows = FIGURES.filter(published), old = $("#kpiSectionWrapper");
     $("#cfr-figures", early).innerHTML = '<h2 tabindex="-1" id="cfr-figures-name">All figures</h2><div class="cfr-scroll" role="region" aria-labelledby="cfr-figures-name" tabindex="0"><table class="cfr-table"><thead><tr><th scope="col">Figure</th><th scope="col">Today</th>' + (h ? '<th scope="col">1 day</th><th scope="col">7 days</th><th scope="col">30 days</th>' : "") + "</tr></thead><tbody>" +
       rows.map(function (f) { return '<tr><th scope="row">' + place(f, esc(f.name)) + "</th><td>" + esc(published(f)) + "</td>" + (h ? back.map(function (b) { return "<td>" + change(f, now, b) + "</td>"; }).join("") : "") + "</tr>"; }).join("") + "</tbody></table></div>" +
-      (h ? '<p class="cfr-note">Each change compares ' + dayName(now.date, true) + " with the last figure kept 1, 7 and 30 days before it. An empty place means COBI had not begun to keep that figure. Growth is counted from " + dayName(from.date, true) + (from === h[0] ? ", the first day kept." : ", the day after duplicate student records last came out of the count.") + "</p>" : "") +
+      (h ? '<p class="cfr-note">Each change compares ' + dayName(now.date, true) + " with the last figure kept 1, 7 and 30 days before it. An empty place means COBI had not begun to keep that figure. A college may load many records in one day, and a change counts them all. Growth is counted from " + dayName(from.date, true) + ", the first day kept.</p>" : "") +
       (old ? '<div class="cfr-more"><button type="button" class="cfr-w" data-cfr-fold="kpis" aria-expanded="' + old.classList.contains("cfr-open") + '" aria-controls="kpiSectionWrapper">Breakdowns and sources</button></div>' : "");
   }
   /* All figures and Path to 2030 open in place, and keep an address so that a link can open them */
@@ -916,7 +917,7 @@
     if (to) to.scrollIntoView();
   }
   FRONT.menu = function () { return menu; };
-  FRONT._growthStart = growthStart; FRONT._daysBack = daysBack; FRONT._weekLines = weekLines; FRONT._colleges = function () { return colleges; };
+  FRONT._growthStart = growthStart; FRONT._monthName = monthName; FRONT._daysBack = daysBack; FRONT._weekLines = weekLines; FRONT._colleges = function () { return colleges; };
   /* Every other script sets itself up on DOMContentLoaded. This one waits for all of them, then draws. */
   function ready() { giveAddresses(); setTimeout(start, 0); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
