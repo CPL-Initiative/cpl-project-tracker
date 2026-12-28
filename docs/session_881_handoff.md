@@ -145,6 +145,9 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 - **Paintings:** `first_light.js` links them from Wikimedia, which this container and an artifact cannot load; one public-domain painting is in the repo: `sierra/art/payne-laguna-beach-1600.webp` (use it in the mock).
 - **Next:** COBIx's answer on #3358, live KPI figures (`live_metrics.json`, the KPI cards in `index.html`), the header of College Collections, then draw.
 
+- **Today's KPI cards, from Sam's picture (live data Dec 28, 6:41 AM PT; compute them again from the page for the mock):** headcount 64,874 (goal 250,000 by 2030; 30 days +3,595, quarter +15,180) · applied units 316,843 (+22,965; +100,480; 4.88 a student) · transcribed units 153,923 (target 85,000 exceeded; +66,732; +77,661; 2.37 a student) · savings $486M (20-year $2.0B; +$66M; +$173M) · statewide exhibits 159 · common exhibit titles 2,954 · college pathways with CPL 2,663 · apprenticeship sprint 992 (goal 10,000 for 2026-27; +27; +403; 6,378 transcribed units) · active colleges 110 · two hidden cards. Header: COBI Alpha mark, site picker, *Where To?*, signed in, theme, About, updated time, the alpha notice. Picture: the path is in Sam's message (tool-results, image-ea2e9b59…webp).
+- **COBIx had not answered on #3358 at 16:52Z.** #5678 and #5679 each have a test run in progress (the cancelled one on #5679 was replaced when it was marked ready).
+
 ## NEWEST STATE, 195 (Dec 28, 16:51Z by the clock)
 
 - **#5678 (the low mark) is ready;** low risk, merges by itself when `test` is green. Looked at wide and phone: a small bar, the number, the flag's sentence, above the source line. After its merge and the next Pages publish: look at Allan Hancock 05862 live (its bar 70).
