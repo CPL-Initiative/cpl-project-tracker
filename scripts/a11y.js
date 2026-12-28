@@ -374,11 +374,25 @@ function MEASURE(cfg) {
 function CONTRAST() {
   const srgb = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
   const lum = (r, g, b) => 0.2126 * srgb(r) + 0.7152 * srgb(g) + 0.0722 * srgb(b);
+  /* color-mix() does not compute to rgb(): the browser hands back color(srgb 0.1 0.2 0.3 / 0.9), or oklab(). Until 2026-12-28 this read
+     rgb() alone, and a word in any other color was passed over without a line in the report. The browser itself now turns the rest into
+     red, green and blue; one it cannot turn is counted and named (unread), never passed over. */
+  const swatch = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
   const parse = (s) => {
-    const m = /rgba?\(([^)]+)\)/.exec(s || "");
-    if (!m) return null;
-    const p = m[1].split(",").map((x) => parseFloat(x));
-    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    const m = /^\s*rgba?\(([^)]+)\)/.exec(s || "");
+    if (m) {
+      const p = m[1].split(",").map((x) => parseFloat(x));
+      return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    }
+    const mix = /^\s*color\(srgb\s+([^)]+)\)/.exec(s || "");
+    if (mix) {
+      const [r, g, b, alpha] = mix[1].split(/[\s/]+/).map((x) => (x === "none" ? 0 : parseFloat(x))), of = (x) => Math.max(0, Math.min(255, x * 255));
+      return { r: of(r), g: of(g), b: of(b), a: alpha === undefined ? 1 : alpha };
+    }
+    if (!s || !CSS.supports("color", s)) return null;
+    swatch.clearRect(0, 0, 1, 1); swatch.fillStyle = s; swatch.fillRect(0, 0, 1, 1);
+    const d = swatch.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
   };
   /* ⭐ A RATIO WITHOUT ITS TWO COLORS IS NOT ACTIONABLE. The fix for a contrast
      fault is always "which token painted this", and the report used to name the
@@ -408,7 +422,7 @@ function CONTRAST() {
      permanently excuse the h1, the role line and the only link above the fold. */
   const gradientStops = (bgImage) => {
     if (!/gradient\(/.test(bgImage)) return null;
-    const stops = (bgImage.match(/rgba?\([^)]+\)/g) || []).map(parse).filter(Boolean);
+    const stops = (bgImage.match(/\b(?:rgba?|color|oklab|oklch|lab|lch)\([^)]+\)/g) || []).map(parse).filter(Boolean);
     return stops.length ? stops : null;
   };
 
@@ -478,7 +492,7 @@ function CONTRAST() {
     return { boxes: open.map((l) => [l.left + scrollX, l.top + scrollY, l.right - l.left, l.tall]), share: lines.length ? ink(open) / ink(lines) : 1, covered: lines.length > 0 && !open.length };
   };
 
-  const results = [], unmeasurable = [], notPainted = [], covered = [];
+  const results = [], unmeasurable = [], notPainted = [], covered = [], unread = [];
   const seen = new Set();
   /* THE PAGE BEHIND A NATIVE MODAL DIALOG IS NOT WHAT IS ON SCREEN. showModal() makes it inert without an [inert] mark and lays the dialog
      and its backdrop over it, so a word there was scored against the dialog's own pixels (College Collections' Vision Statement, 2026-12-26:
@@ -498,7 +512,7 @@ function CONTRAST() {
     if (el.closest(".skip-link, .sr-only, .s-sr")) return;
 
     let fg = parse(cs.color);
-    if (!fg) return;
+    if (!fg) { unread.push(name(el) + " " + cs.color); return; }
     // element opacity multiplies the text's own alpha — a .75-opacity pill is
     // painting lighter text than its `color` claims
     let opacity = 1, p = el;
@@ -562,7 +576,7 @@ function CONTRAST() {
                    fg: worstFg ? hex(worstFg) : null, bg: worstBg ? hex(worstBg) : null,
                    over: stops ? `gradient (worst of ${candidates.length} stops)` : "solid" });
   });
-  return { results, unmeasurable, notPainted, covered };
+  return { results, unmeasurable, notPainted, covered, unread };
 }
 
 /* THE WORDS A RUN LEFT OUT BECAUSE SOMETHING SOLID LIES OVER THEM, by name and on every run. A view that leaves a panel open over its header takes the
@@ -860,6 +874,7 @@ function MOTION(known) {
           const fails = c.results.filter((x) => !x.pass);
           fails.forEach((f) => note(route.name, `contrast  ${f.ratio}:1 (needs ${f.need}) ${f.fg || "?"} on ${f.bg || "?"} ${f.el} ${f.size}px [${f.over}] "${f.text}"`));
           c.unmeasurable.forEach((u) => note(route.name, `contrast  unmeasurable: ${u.el} ${u.color} — ${u.why}`));
+          c.unread.forEach((u) => note(route.name, `contrast  color not read: ${u}`));
           if (c.covered.length) console.log(coveredLine(route.name, c.covered));
           if (verbose) console.log(`   ${route.name || "(page)"}: ${c.results.length - fails.length}/${c.results.length} painted pairs meet AA` +
             (c.notPainted.length ? `; ${c.notPainted.length} not on screen (opacity 0, a scroll reveal; under an open panel; or for screen readers alone)` : ""));
