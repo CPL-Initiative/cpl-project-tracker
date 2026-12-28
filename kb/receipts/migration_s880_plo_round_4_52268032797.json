@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-27_s880_plo_round_4.sql",
+ "name": "s880_plo_round_4",
+ "version": "20261228094127",
+ "sha256": "9d0a41412b776e9b72a65dfcc49a462e25e2811590ff8ea1cc198c8f1c55f2a0",
+ "run": "52268032797",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.program_requirement_records": 585
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.program_requirement_records": "public.program_requirement_records_backup_m20261228094127"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"returned\":{\"Foothill College\":43,\"Irvine Valley College\":31,\"Reedley College\":184,\"Santa Ana College\":69,\"Feather River College\":42,\"Hartnell College\":92,\"Cuesta College\":54,\"Merritt College\":70}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
