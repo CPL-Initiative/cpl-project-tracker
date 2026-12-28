@@ -103,13 +103,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T23:59:41Z",
+  "written_at": "2026-12-28T10:16:46Z",
   "project": "course",
   "next_step": {
-    "title": "Drafted descriptions for M-IDs",
-    "text": "As of December 27, 2,513 M-IDs have catalog texts from five or more colleges. Each takes a drafted description, labeled as a draft for faculty to revise and reviewed before it shows; the drafts are being written. Five courses and two empty M-IDs still need a ruling. The renumbering of the misfiled courses, with 83 retirements, waits for approval."
+    "title": "Names for M-IDs from the courses they join",
+    "text": "301 M-IDs would take the name that half or more of their courses already carry, and that list waits for approval; 78 more wait for their course outlines. Five courses and two empty M-IDs still need a ruling. The renumbering of the misfiled courses, with 83 retirements, waits for approval."
   },
   "changes": [
+    {
+      "at": "2026-12-28T09:37:00Z",
+      "text": "12,111 of 15,996 M-ID courses score 85 or better, from 10,278 the day before: the rulings saved for whole subjects on December 26 and 27 now count in the scores (PR 5646)."
+    },
+    {
+      "at": "2026-12-28T01:53:00Z",
+      "text": "2,510 M-IDs show a drafted description, each written from the catalog texts of five or more colleges and labeled a draft for faculty to revise (PR 5632). A description opens on the course, with no raw codes (PR 5635)."
+    },
     {
       "at": "2026-12-27T22:38:00Z",
       "text": "The course rulings are filed in the lists the pages read: 58 more courses fold into their C-ID, 825 in all, and 174 stay where they are. 83 M-IDs are ruled to retire, and none is retired yet (PR 5625)."

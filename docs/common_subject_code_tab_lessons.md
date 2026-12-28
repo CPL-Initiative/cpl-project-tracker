@@ -1264,3 +1264,18 @@ M1143 and CNST M1188/M1189; the islands did not move). The KIN, ART and CHICANO 
   reads *ruled ADDS M1012 to retire*, because the retirements wait for Sam's go.
 - **A test that needs the list as it was keeps a copy of it.** The fold tests start from
   `tests/fixtures/cid_pattern_folds_before_rulings.json`, and two new checks read the live files.
+
+## S880, the scores (2026-12-28): 2,780 rulings that did not count (#5645, #5646, #5652)
+
+- **A ruling filed in a batch must be read by the builder that scores it.** Sam's *all cards* rulings of December 26 and
+  27 were filed under two batch accounts, and the fold of such rulings read a person's account alone. 2,780 of his answers
+  earned nothing. With both batches named in `RULED_BATCHES`, 2,641 cards moved up and none down, and courses at 85 or
+  better went from 10,278 to 12,111 of 15,996. Any other batch account still decides nothing.
+- **The next batch cannot go uncounted without a word.** The test reads every *all cards* row a committed migration
+  inserts and fails when its account is one the fold does not count (#5652).
+- **A word that two fields teach decides neither.** The title rule read *songwriting* as Commercial Music, and Sam ruled
+  Songwriting 1 (MUSI M1405) Music. The word stands in both lists now, so such a title waits for a person.
+- **Hold out one card at a time.** The check judged a fifth of the decided cards at a time, so each new ruling dealt the
+  fifths again and one wrong accept (KINE M1663) came and went. It now holds out a single card and names each it gets wrong.
+- **Rehearse the next build before a scoring change merges.** #5645 mended `main` after about seven hours of red tests.
+  Before #5646 merged, a copy of the tree took the build it would cause, and the tests ran there first.
