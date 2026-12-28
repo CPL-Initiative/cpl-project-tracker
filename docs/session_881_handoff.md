@@ -111,6 +111,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 ## NEWEST STATE, 137 (Dec 28, 09:34Z by the clock)
 
+- **09:34Z: #5651 is a draft again on purpose** (`2a5370269`, cleared by COBIx): each merge makes the site build's push step start over. Mark it ready, with #5648 and #5650, once the build ends.
 - **#5647 merged at about 09:30Z** (`cf50736c1`). Its apply comes after round 4's: a branch off the newest `main` that points `kb/migrations/.apply` at `kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql`, name `s880_column_grants_match_page_reads`, `cobix-review`.
 - **#5655 is the funding settings row's grants** (`claude/column-grants-funding-s880`, `d2912b1e3f5d25da3a7969df9d60ed26f061dfcf`, `cobix-review`, ready, no `.apply`): 70/70 and 50/50.
 - **Order of the applies, one at a time:** round 4 (#5648, ready once the site build ends) · column grants · the view (#5653) · the funding settings row (#5655, quiet hours, then look at the live funding page at once) · the read rule.
