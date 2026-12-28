@@ -4525,7 +4525,7 @@
     return readOnce(collegeReads, college, function () { return readCollegeStatusWith(college, readCollegeRows(college)); });
   }
   var CPLPW_FILTERS = [["", "All"], ["degree", "Degrees"], ["cert", "Certificates"], ["noncredit", "Noncredit"],
-    ["map", "Course maps"], ["here", "CPL here"], ["adopt", "Could adopt"], ["consider", "For consideration"],
+    ["map", "Course maps"], ["here", "CPL here"], ["none", "No credit yet"], ["adopt", "Could adopt"], ["consider", "For consideration"],
     ["conf", "Confirmed"], ["fail", "Fails a check"]];
   // Record checks are a reviewer's: Confirmed and Fails a check show to a signed-in reviewer alone.
   function filtersShown() { return CPLPW_FILTERS.filter(function (f) { return !/^(conf|fail)$/.test(f[0]) || !!roepSession(); }); }
@@ -4566,6 +4566,7 @@
     switch (L.f) {
       case "degree": case "cert": case "noncredit": case "map": return r.g === L.f;
       case "here": return r.h > 0;
+      case "none": return r.h === 0;   // a program not counted yet has no figure, so it is not among them
       case "adopt": return r.ad > 0;
       case "consider": return r.c > 0;
       case "conf": return r.conf;
@@ -5029,6 +5030,7 @@
     if (L.lens === "colleges") return "Each row is one college. Open one to see its programs.";
     if (L.found) return "Each row is one program. The one with the most credit comes first.";
     if (L.f === "here") return "These programs already count what people know. Open one to see its courses.";
+    if (L.f === "none") return "No course in these programs earns credit at its college yet. The Could adopt column counts the ones another college already credits.";
     if (L.f === "adopt") return "Each of these programs has a course that could take one more credential.";
     return pickedCollege && !student && (credSet(pickedCollege) || { recs: [] }).recs.length
       ? "Start with the first credential. The course already exists, so faculty have a match to review."
