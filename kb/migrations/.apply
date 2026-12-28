@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-28_s880_column_grants_funding_settings.sql
-name=s880_column_grants_funding_settings
+file=kb/migrations/2026-12-28_s880_matrix_read_rule.sql
+name=s880_matrix_read_rule
