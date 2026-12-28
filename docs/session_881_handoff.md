@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 257 (Dec 28, 21:02Z): THE BUTTON AND THE CHIPS ARE LIVE, AND SAM IS TOLD
+
+- **#5693** is on the site since 21:01Z: *See all 210 programs* stands outlined at Allan Hancock, wide, on a phone and as a student, and opens the list. The new chip code is served; a real CVC answer was not seen from here, so Sam was given Cerritos College's record 41982 (HED 110) to look at.
+
 ## NEWEST STATE, 256 (Dec 28, 20:59Z): THE CHIPS AND THE BUTTON HAVE MERGED
 
 - **#5693** merged 20:59Z. `scratchpad/wait_chips.sh` (task `bl5aomo3i`) waits for it on the live site, then `fold_look/chips_live.js` presses the button wide, on a phone and as a student (pictures `fold_look/cl_<name>.png`). Then tell Sam, with the page where a CVC chip should show: `#cpl-pathways/college/Cerritos%20College/record/41982`, course HED 110 (this container cannot reach CVC or the records).
