@@ -38,6 +38,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import curator_label  # noqa: E402
 import fold_issuer  # noqa: E402
 
 CREDENTIALS = os.path.join(HERE, "credentials.json")
@@ -375,10 +376,14 @@ def main(argv=None):
     if not os.path.isfile(up):
         sys.exit(f"No {up}: this apply predates the undo file (before #3110 build step 1); "
                  f"reverse it from git history.")
-    undo = _load(up)
+    # The receipt keeps what it was given and the served files carry the plain curator label (kb/curator_label.py), so
+    # both sides are read through it: a value only the label changed is no drift, and what goes back into a served
+    # file carries the label. The kb_curation half below reads its own logs as they stand.
+    undo = curator_label.mend(_load(up))
     snap_path = os.path.join(a.receipt, "alias_map.json")
     snapshot = _load(snap_path) if os.path.isfile(snap_path) else {}
-    creds, ut, art_doc = _load(CREDENTIALS), _load(UNIFIED_TITLES), _load(ARTICULATIONS)
+    creds, ut = curator_label.mend(_load(CREDENTIALS)), curator_label.mend(_load(UNIFIED_TITLES))
+    art_doc = _load(ARTICULATIONS)
     arts = art_doc.get("articulations") or []
     changes, drift, skipped = plan_undo(undo, creds, ut, arts, resolutions_of(snapshot))
     for d in drift:

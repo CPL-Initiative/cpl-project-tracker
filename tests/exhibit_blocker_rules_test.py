@@ -253,7 +253,7 @@ def _fixture():
         # after an apply: the pair already sits on its twin
         "Poultry Science IC": {"unified_title": "Poultry Science (Industry Certification)", "confidence_title": 0.9,
                                "source_exhibit_ids": ["MAPICI-PS-1-001"]},
-        "Sam's welding": {"unified_title": "Settled Welding", "confidence_title": 0.9, "reviewed_by": "samueltlee",
+        "Sam's welding": {"unified_title": "Settled Welding", "confidence_title": 0.9, "reviewed_by": "a curator",
                           "source_exhibit_ids": ["MAPICI-SW-1-001"]},
         # leftovers
         "Old AP Biology": {"unified_title": "AP Biology", "confidence_title": 0.95,

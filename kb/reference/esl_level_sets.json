@@ -1,6 +1,6 @@
 {
   "_about": "ESL level bands per LADDER LENGTH — authored by Sam, 2026-08-24, in session. Attributed DATA, never hard-coded: a curator ruling lives in a file so it can be corrected without a code change (the pattern set by kb/reference/college_identity_rulings.json).",
-  "_ruled_by": "Sam Lee (map@rccd.edu)",
+  "_ruled_by": "a curator",
   "_ruled_at": "2026-08-24",
   "_supersedes": "The absolute bands 0-2 / 3-5 / 6-10 that Sam ruled earlier the same day, which in turn superseded the P-4 pinning 1-2 / 3-4 / 5+. Sam revised after seeing the measured ladder-length distribution.",
   "_status": "IMPLEMENTED — kb/_esl_ladder_relevel_dryrun.py, Session 189, 2026-08-24. Dry-run only; no apply has been run.",
@@ -145,7 +145,7 @@
   "_note_L2": "⚠️ L=2 is Sam's ruling of 2026-08-24, taken AFTER being shown that the 21 colleges reading as 2-rung are large ESL providers (De Anza, Santa Ana, Saddleback, North Orange Continuing Education) — so a 2-rung read is more likely a PARTIAL VIEW of the ladder than a 2-level program. He ruled L1=Intermediate, L2=Advanced: there is NO Beginning band at L=2, because a '1' at these colleges is not the bottom of their ladder. This is a domain judgment about specific institutions, not an extension of the L>=3 pattern — do not 'regularise' it to 1=Beginning.",
   "noncredit_shift": {
     "_about": "A NONCREDIT course sits one band BELOW where its college's ladder rung would put a credit course, because noncredit ESL is generally preparation FOR college ESL. Applied ONLY on the ladder path — a course stating its level in words keeps it.",
-    "_ruled_by": "Sam Lee (map@rccd.edu)",
+    "_ruled_by": "a curator",
     "_ruled_at": "2026-08-24",
     "_why": "Sam, first on NOCE — \"1=B and 2=I (because it is NC, it is generally a prep course for college ESL)\" — then \"Scope it to NC not just NOCE\" when it was implemented as a single-institution override.",
     "_source": "credit_status, per COURSE, from kb/coci_minted_memberships.json UNION kb/coci_minted_singletons.json['courses'], joined on control_number. 118,195 control numbers carry it; coverage over the ESL corpus is 100%.",

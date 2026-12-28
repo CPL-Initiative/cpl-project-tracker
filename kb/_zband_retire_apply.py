@@ -61,6 +61,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _zband_retire_dryrun as zdry  # noqa: E402
+import curator_label  # noqa: E402  (the committed overlay names a person by one plain label)
 import _card_descriptions as CD  # noqa: E402  (a new card carries its members' description, S811)
 from _authority_recode_apply import (_atomic_dump, _trailing_nl, fresh_read_matches,  # noqa: E402
                                      plan_fidelity, rebuild_overlay)
@@ -314,7 +315,7 @@ def main():
 
     if args.curation_export:
         rebuilt = rebuild_overlay(_load(args.curation_export))
-        if json.dumps(rebuilt, sort_keys=True) != json.dumps(committed, sort_keys=True):
+        if not curator_label.same(rebuilt, committed):
             sys.exit("ABORT (P3): the export does not rebuild the committed overlay — live curation drifted.")
         p3 = f"export rebuilds the committed overlay exactly ({len(committed)} entries)"
     elif args.fresh_read:

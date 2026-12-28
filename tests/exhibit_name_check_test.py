@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import exhibit_ai_checked as A      # noqa: E402
+from curator_label import LABEL     # noqa: E402  (what the served file holds for a person)
 import exhibit_name_check as N      # noqa: E402
 
 ok = bad = 0
@@ -213,7 +214,7 @@ with tempfile.TemporaryDirectory() as tmp:
     A.undo(tmp, now, out=lambda *_: None)
     ut = json.load(open(os.path.join(tmp, "kb", "unified_titles.json"), encoding="utf-8"))
     check("the one undo takes them all back", not [r for r, e in ut.items() if A.is_ai_checked(e)]
-          and ut["AP Biology (score 3)"]["reviewed_by"] == "reviewer@example.org", ut["AP Biology (score 3)"])
+          and ut["AP Biology (score 3)"]["reviewed_by"] == LABEL, ut["AP Biology (score 3)"])
 
 tree = N.Check(ROOT)
 changed = json.load(open(os.path.join(ROOT, "tests", "fixtures", "exhibit_names_changed_since_may.json"), encoding="utf-8"))["rows"]

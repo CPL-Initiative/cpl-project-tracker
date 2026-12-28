@@ -23,9 +23,11 @@ Two signals:
 
 Run from repo root: python3 kb/_detect_cpl_type_dupes.py
 """
-import json, os, re, collections, datetime
+import json, os, re, sys, collections, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from curator_label import LABEL  # noqa: E402  (the plain curator label the served file carries)
 
 def load(name):
     with open(os.path.join(HERE, name), encoding="utf-8") as f:
@@ -80,7 +82,7 @@ for k in sorted(collisions):
         print(f"  loser : {lo!r}  ({ev(lo)})")
         snippets.append({
             "loser": lo, "winner": win,
-            "reviewed_by": "map@rccd.edu",
+            "reviewed_by": LABEL,
             "reviewed_at": datetime.date.today().isoformat(),
             "reason": f"Normalized-title duplicate (differ only by punctuation/&-vs-and): "
                       f"{lo!r} == {win!r}. Same credential; CER keys on unified_title.",

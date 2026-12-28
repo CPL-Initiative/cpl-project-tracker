@@ -18,8 +18,11 @@ Actions (reviewer: samueltlee):
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import curator_label  # noqa: E402  (the plain curator label the served file carries)
 REVIEWED_AT = "2026-05-20"
 REVIEWER = "samueltlee"
 
@@ -55,7 +58,7 @@ def main():
 
     cr = {k: cr[k] for k in sorted(cr)}
     with open(os.path.join(HERE, "credentials.json"), "w", encoding="utf-8") as f:
-        json.dump(cr, f, indent=2, ensure_ascii=False)
+        json.dump(curator_label.mend(cr), f, indent=2, ensure_ascii=False)
         f.write("\n")
     print(f"credentials curation: fixed {fixed} (IBEW/carpentry), confirmed {confirmed} issuers.")
 

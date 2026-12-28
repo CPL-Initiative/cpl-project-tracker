@@ -42,6 +42,9 @@ import urllib.request
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import curator_label  # noqa: E402
 SEED_PATH = os.path.join(HERE, "discipline_canonical_subj4.json")
 URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 KEY = os.environ.get("SUPABASE_SERVICE_KEY")
@@ -205,8 +208,9 @@ def main():
                             f"'{KEY_PREFIX}%')")
     seed["disciplines"] = dict(sorted(disciplines.items()))
 
+    # The served file carries the plain curator label (kb/curator_label.py); the table keeps each row's account.
     with open(SEED_PATH, "w", encoding="utf-8") as f:
-        json.dump(seed, f, indent=2, ensure_ascii=False)
+        json.dump(curator_label.mend(seed), f, indent=2, ensure_ascii=False)
         f.write("\n")
 
     print(f"applied {applied} curator edits from Supabase to {SEED_PATH}")

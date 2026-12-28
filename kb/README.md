@@ -34,6 +34,7 @@ There are **two** layers:
 | `_apply_college_short_names.py` | Reference | **Daily, in the curation sync before every builder (S545).** Folds `public.college_short_names` into `college_short_names.json` + `college_short_names.js`: carries forward any spelling the committed file reached a college by, refuses a collision, a missing college or an empty short (files kept, `::warning::`), writes nothing when nothing changed. `--rows FILE` offline, `--check`. Guard: `tests/college_short_names_apply_test.py`. | — |
 | `discipline_inference.json` | Course | Authored, editable lexicon for filling blank disciplines: `subject_map` (subject → discipline; entries may be **college-scoped** `{discipline, colleges}` for homonym subjects — Session 45) + `title_keyword` fallback. Applied by `_infer_disciplines.py`; validated by `_audit_subject_map.py` (curator clearances persist in `_subject_map_notes.audit_cleared`). | — |
 | `coci_curation.json` | Course | Human curation overlay synced from Supabase `kb_curation` by `_apply_curation.py`; each entry carries curated fields (`discipline`, `merge_into`, `unified_title`, `description`) + `reviewed_by` + `reviewed_at`. Applied on top of the AI drafts by `excel_to_dashboard.py` (regen-safe). | `course_id` |
+| `curator_label.py` | All | **The plain curator label (S880).** A served file names a person as `a curator`, one label for every person, and a job by its own account (`<lane>-s<N>@bot`); `kb_curation` keeps the account. `label()` and `mend()` at each write, `is_person()` for a reader that must tell a person's save from a job's. The daily build closes its curation sync with `--apply`. | — |
 | `_infer_disciplines.py` | Course | **Re-runnable** discipline inference: applies `discipline_inference.json` to the minted/cluster/singleton staging files. Validates targets against `mq_disciplines.json`; skips reviewed/curated; stamps `discipline_source`/`_confidence`/`_inferred_at` (`subject_map`\|`title_keyword`). Re-derives + **RETRACTS its own prior fills** when the lexicon changes (Session 45 — removals propagate; the later passes re-fill from per-row evidence); other passes' fills untouched. College-scoped entries fire only when every college behind the row is allowlisted. | — |
 | `_infer_disciplines_from_desc.py` | Course | **Re-runnable** description-aware discipline inference (complement to the above): scores the course *description* against a safe, high-precision phrase set (plurality, unique-winner). Descriptions from in-file `description`/`synthesized_description` (parents) + generated `unified_courses_details.js` (singletons; skipped if absent). Stamps `discipline_source="description"` at confidence 0.5. Skips reviewed/curated; fills blanks only. | — |
 | `_infer_disciplines_from_top.py` | Course | **Re-runnable** TOP-aware discipline inference (highest-yield): maps each blank course's `top_code` → MQ discipline via `top_discipline_map.json`. Stamps `discipline_source="top_code"` at confidence 0.5. Skips reviewed/curated + the coarse catch-all TOP codes (omitted from the map); fills blanks only. | — |
@@ -795,8 +796,8 @@ training agency is 0.60 confident — keep them separate.
 1. **Edit the JSON directly** in this directory — these are the
    source of truth.
 2. When marking an entry as human-reviewed, set `reviewed_at` to the
-   date (YYYY-MM-DD) and `reviewed_by` to the reviewer's GitHub
-   handle.
+   date (YYYY-MM-DD) and `reviewed_by` to `a curator`, the one label
+   a served file carries for every person (`curator_label.py`).
 3. For low-confidence entries, write the reasoning into `_notes` so
    the next reviewer (human or model) can pick up where you left off.
 4. After bulk re-classification by the LLM, hand-reviewed entries

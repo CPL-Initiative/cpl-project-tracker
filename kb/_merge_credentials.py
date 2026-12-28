@@ -44,6 +44,8 @@ from datetime import date, datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import curator_label  # noqa: E402  (the plain curator label the served files carry)
 MERGES = os.path.join(HERE, "credential_merges.json")
 UT_PATH = os.path.join(HERE, "unified_titles.json")
 CR_PATH = os.path.join(HERE, "credentials.json")
@@ -201,8 +203,8 @@ def main():
         got = next(x["articulations_repointed"] for x in applied if x["loser"] == c["loser"])
         assert got == len(art_repoint.get(c["loser"], [])), "V4 violated: articulation count drift"
 
-    write_json(UT_PATH, ut)
-    write_json(CR_PATH, cr)
+    write_json(UT_PATH, curator_label.mend(ut))
+    write_json(CR_PATH, curator_label.mend(cr))
     if art is not None:
         write_json(ART_PATH, art)
 

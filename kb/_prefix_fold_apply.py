@@ -93,6 +93,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _authority_recode_dryrun as rec  # noqa: E402  (paths, parse_id, the allocator)
 import _prefix_fold_dryrun as pf  # noqa: E402  (the planner: apply == spec)
+import curator_label  # noqa: E402  (the committed overlay names a person by one plain label)
 from _authority_recode_apply import (MZ_RE, _atomic_dump, _trailing_nl,  # noqa: E402
                                      fresh_read_matches, plan_fidelity, rebuild_overlay)
 
@@ -407,7 +408,7 @@ def main():
     # ── P3: freshness at write-time ─────────────────────────────────────────
     if args.curation_export:
         rebuilt = rebuild_overlay(_load(args.curation_export))
-        if json.dumps(rebuilt, sort_keys=True) != json.dumps(committed, sort_keys=True):
+        if not curator_label.same(rebuilt, committed):
             only_e = sorted(set(rebuilt) - set(committed))[:5]
             only_c = sorted(set(committed) - set(rebuilt))[:5]
             sys.exit(f"ABORT (P3): the export does not rebuild the committed overlay — live curation "

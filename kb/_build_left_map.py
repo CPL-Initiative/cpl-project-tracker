@@ -9,14 +9,14 @@ Reads committed files only and writes kb/exhibit_left_map.json, which exhibits.j
 
 - `titles`: each old local title the auditor tags stale_kb_entry (and not unclassified_in_map), keyed by the raw title
   as unified_titles.json holds it, with its canonical title, its CPL type and group, whether anything still points at
-  it (`used`, with where), its live near-twin (`twin`), whether Sam reviewed its link (`reviewed`), and whether it is the
-  only local title still under its canonical (`only_local`).
+  it (`used`, with where), its live near-twin (`twin`), whether a person reviewed its link (`reviewed`), and whether it is
+  the only local title still under its canonical (`only_local`).
 - `canonicals`: every canonical title's CPL type label and group, from all of its local titles (official wording when
   known, else the exhibit-id path), for the labels in the Move search box and the combine picker.
 
-The reviewer's identity never leaves this script: a title is `reviewed` when its reviewed_by is the Senior Advisor's
-reviewer identity, read from the environment variable LEFT_MAP_REVIEWER or, by default, the most frequent human
-reviewer among the leftover titles (2026-11-17: 112 titles). Bot cohorts (an address ending @bot) never count.
+A title is `reviewed` when its reviewed_by is the environment variable LEFT_MAP_REVIEWER or, by default, the most
+frequent person's value among the leftover titles. kb/unified_titles.json names every person by one plain label
+(kb/curator_label.py), so that value is every person's save. A job's own account (`<lane>-s<N>@bot`) never counts.
 
     python3 kb/_build_left_map.py           # write kb/exhibit_left_map.json
     python3 kb/_build_left_map.py --check   # exit 1 if the committed file is stale
@@ -31,6 +31,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import exhibit_paths as XP  # noqa: E402  (the one reader of a MAP id's path)
+from curator_label import is_person  # noqa: E402  (a person's value from a job's)
 
 OUT = "kb/exhibit_left_map.json"
 GRADED = ("Credit By Exam", "Portfolio Review")
@@ -128,7 +129,7 @@ def build():
 
     reviewers = collections.Counter((ut.get(c["raw_title"]) or {}).get("reviewed_by") for c in gone)
     who = os.environ.get("LEFT_MAP_REVIEWER") or next(
-        (w for w, _ in reviewers.most_common() if w and not w.endswith("@bot")), None)
+        (w for w, _ in reviewers.most_common() if is_person(w)), None)
 
     def twin(raw, canon):
         n, k = norm(raw), kind(raw)

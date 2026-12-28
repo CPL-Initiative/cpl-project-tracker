@@ -6,12 +6,13 @@ The site serves data files that say who reviewed a value, in fields such as `rev
 initials (r-public-pages-no-names-sam-2026-12-14). A job keeps its own account, `<lane>-s<N>@bot` or a plain word such
 as `ai`, because the scripts and the pages tell a person's save from a job's by it, and a person's save is final.
 
-The database keeps the account (`kb_curation.reviewer_email`), and so does a receipt or an undo file a rollback reads.
+In the database nothing changes, and a receipt or an undo file that a rollback reads keeps what it holds.
 
   label(v)      what a file holds for the account `v`: a job's account as it stands, LABEL for a person
   is_person(v)  True for LABEL and for an account that is not a job's; False for a job's and for an empty value
   mend_text(t)  free text: an account named inside it reads LABEL
   mend(doc)     a copy of a document with label() on FIELDS and mend_text() on TEXT_FIELDS; every other value stands
+  same(a, b)    True when two documents are equal once each person reads LABEL: an export of the table beside its file
 
 A script that writes one of these fields into a served file does its work with the accounts the database gave it, and
 sends the whole document through mend() at the write. The daily build closes its curation sync with --apply, so a file
@@ -103,6 +104,12 @@ def mend(doc, changed=None):
             changed.extend(key for a, b in zip(before, after) if isinstance(a, str) and a != b)
         out[key] = new
     return out
+
+
+def same(a, b):
+    """True when two documents hold the same values once every person reads LABEL. For a script that rebuilds a served
+    file from an export of the table, whose rows hold the accounts, and compares the two."""
+    return json.dumps(mend(a), sort_keys=True) == json.dumps(mend(b), sort_keys=True)
 
 
 def _dumps(doc):

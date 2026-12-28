@@ -28,8 +28,11 @@ Decisions (project-lead samueltlee, via review session):
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import curator_label  # noqa: E402  (the plain curator label the served files carry)
 REVIEWED_AT = "2026-05-20"
 REVIEWER = "samueltlee"
 
@@ -40,7 +43,7 @@ def load(name):
 
 def save(name, obj):
     with open(os.path.join(HERE, name), "w") as f:
-        json.dump(obj, f, indent=2, ensure_ascii=False)
+        json.dump(curator_label.mend(obj), f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 

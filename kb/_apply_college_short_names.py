@@ -126,7 +126,7 @@ def fold(rows, committed):
 def meta_for(records, previous_meta, changed):
     meta = dict(previous_meta or {})
     meta["source"] = ("public.college_short_names (Supabase), edited in the College Identity tab's Short name column; "
-                      "seeded 2026-11-02 (S545) from the curator-provided mapping (MAP@rccd.edu).")
+                      "seeded 2026-11-02 (S545) from a mapping a curator provided.")
     meta["generator"] = "kb/_apply_college_short_names.py (the daily run's curation sync)"
     meta["rule"] = ("A changed short keeps the old one as an alias (the table's trigger), and every spelling the committed "
                     "file reached a college by is carried forward, so no join loses a college.")
