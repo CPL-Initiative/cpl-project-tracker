@@ -119,7 +119,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of Latin American history, geography, cultural traditions and innovations, political structures, and social issues..",
+    "Engage with the integrative, multidisciplinary nature of Latin American and Latino/a Studies and apply multiple perspectives from the Humanities and Social Sciences.",
+    "Use effective written and oral communication skills that reflect knowledge of the Spanish language, critical thinking and a comparative approach to cross cultural understanding."
+   ],
    "careers": []
   },
   "blocks": [
@@ -371,5 +375,50 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "ca720ad348cfd8b7d7bd04c1370ffd8fd61551126aa37eaa541e546422499047"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ca_ada_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Latin American and Latino/a Studies",
+  "source": {
+   "address": "https://canadacollege.edu/latinamericanstudies/index.php",
+   "heading": "Program Learning Outcomes:",
+   "printed_title": "Latin American and Latino/a Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ca_ada.json",
+   "key": "latinamericanstudies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge of Latin American history, geography, cultural traditions and innovations, political structures, and social issues..",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Engage with the integrative, multidisciplinary nature of Latin American and Latino/a Studies and apply multiple perspectives from the Humanities and Social Sciences.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use effective written and oral communication skills that reflect knowledge of the Spanish language, critical thinking and a comparative approach to cross cultural understanding.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

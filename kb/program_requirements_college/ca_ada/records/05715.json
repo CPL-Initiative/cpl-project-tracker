@@ -132,7 +132,12 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Compare and contrast cultural elements from Spanish speaking countries with their own culture, both within the Latino culture in the United States and American culture in general.",
+    "Produce and understand oral and written communication at an Advanced High level, as defined by the ACTFL.",
+    "Recognize their own errors and self-correct in order to improve accuracy in Spanish grammar and spelling.",
+    "Compare and contrast cultural aspects of Spanish-speaking countries, including art, music, history, socio-economic and political realities."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -365,5 +370,57 @@
   ],
   "found_in_catalog_after_all": true,
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ca_ada_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Spanish",
+  "source": {
+   "address": "https://canadacollege.edu/spanish/index.php",
+   "heading": "Program Learning Outcomes:",
+   "printed_title": "Spanish",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ca_ada.json",
+   "key": "spanish"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Compare and contrast cultural elements from Spanish speaking countries with their own culture, both within the Latino culture in the United States and American culture in general.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Produce and understand oral and written communication at an Advanced High level, as defined by the ACTFL.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize their own errors and self-correct in order to improve accuracy in Spanish grammar and spelling.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Compare and contrast cultural aspects of Spanish-speaking countries, including art, music, history, socio-economic and political realities.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

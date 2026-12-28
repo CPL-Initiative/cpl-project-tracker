@@ -123,7 +123,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Use the scientific method and appreciate its importance to the development of scientific thought.",
+    "Demonstrate critical thinking and analyze physical systems in terms of scientific concepts.",
+    "Document and communicate their work effectively."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -265,5 +269,50 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "429d9c451cfe7095607a2a8e803b45e0f0322c4e848b1efe04691495cf9fcd63"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ca_ada_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Physical Sciences",
+  "source": {
+   "address": "https://canadacollege.edu/physicalsciences/index.php",
+   "heading": "Program Learning Outcomes:",
+   "printed_title": "Physical Sciences",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ca_ada.json",
+   "key": "physicalsciences"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use the scientific method and appreciate its importance to the development of scientific thought.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate critical thinking and analyze physical systems in terms of scientific concepts.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Document and communicate their work effectively.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

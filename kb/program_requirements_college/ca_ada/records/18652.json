@@ -138,7 +138,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use the scientific method to investigate scientific questions and critically evaluate and effectively communicate scientific data",
+    "Use symbolic, graphical and numerical representation of mathematical ideas to address real world problems",
+    "Critically evaluate scientific information and examine its significance and impact on society and the environment"
+   ],
    "careers": []
   },
   "blocks": [
@@ -515,5 +519,50 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "65a6cb5933515e4e4d2aefee590df41c9fb7630256717a1f6d43c62809f82a7a"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ca_ada_20261227",
+  "flag": "outcomes_from_the_department_page",
+  "confidence": 85,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_page_title",
+  "why": "the department's page prints a list for each of its three degrees, this one for the emphasis in Natural Science and Mathematics",
+  "source": {
+   "address": "https://canadacollege.edu/interdisciplinarystudies/index.php",
+   "heading": "Program Learning Outcomes for AA Interdisciplinary Studies Emphasis in Natural Science and Mathematics:",
+   "printed_title": "Interdisciplinary Studies Emphasis in Natural Science and Mathematics",
+   "printed_award": "AA",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ca_ada.json",
+   "key": "interdisciplinarystudies: Interdisciplinary Studies Emphasis in Natural Science and Mathematics"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use the scientific method to investigate scientific questions and critically evaluate and effectively communicate scientific data",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use symbolic, graphical and numerical representation of mathematical ideas to address real world problems",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critically evaluate scientific information and examine its significance and impact on society and the environment",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

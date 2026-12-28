@@ -131,7 +131,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+    "Recognize and explain the evolutionary connections between biological structures and their function and between organisms and their environment.",
+    "Critically evaluate biological information and examine its significance and impact on society and the environment."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -328,5 +332,50 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "46a7123d13d6a3226b2f358183d710e9f3c7b327b3047bdbf401b11000b43488"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ca_ada_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Biological Sciences",
+  "source": {
+   "address": "https://canadacollege.edu/biologicalsciences/index.php",
+   "heading": "Program Learning Outcomes:",
+   "printed_title": "Biological Sciences",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ca_ada.json",
+   "key": "biologicalsciences"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize and explain the evolutionary connections between biological structures and their function and between organisms and their environment.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Critically evaluate biological information and examine its significance and impact on society and the environment.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

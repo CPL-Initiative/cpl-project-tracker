@@ -130,7 +130,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -336,5 +340,50 @@
   "parser_notes": [],
   "found_in_catalog_after_all": true,
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ca_ada_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Sociology",
+  "source": {
+   "address": "https://canadacollege.edu/sociology/index.php",
+   "heading": "Program Learning Outcomes:",
+   "printed_title": "Sociology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ca_ada.json",
+   "key": "sociology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze social science concepts and theories.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate diverse viewpoints related to the human experience.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Produce evidence-based arguments.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

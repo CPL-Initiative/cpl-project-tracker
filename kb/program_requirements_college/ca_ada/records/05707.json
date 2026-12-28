@@ -251,7 +251,13 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize and evaluate the importance of physical activity in leading a healthy, functional lifestyle and in creating or increasing a sense of well-being.",
+    "Exhibit interpersonal communication, cooperative relationships and social interaction within diverse and dynamic environments.",
+    "Analyze and understand the discipline of kinesiology to apply appropriate scientific and quantitative conclusions to physical activity.",
+    "Demonstrate and improve fitness components along with alignment, body positioning, special awareness, or rhythm while performing exercise movements.",
+    "Demonstrate professional and ethical decision-making and civic responsibility when applying knowledge of kinesiology."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -1306,5 +1312,69 @@
   ],
   "found_in_catalog_after_all": true,
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ca_ada_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Kinesiology",
+  "source": {
+   "address": "https://canadacollege.edu/kinesiology/index.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Kinesiology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ca_ada.json",
+   "key": "kinesiology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize and evaluate the importance of physical activity in leading a healthy, functional lifestyle and in creating or increasing a sense of well-being.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Exhibit interpersonal communication, cooperative relationships and social interaction within diverse and dynamic environments.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and understand the discipline of kinesiology to apply appropriate scientific and quantitative conclusions to physical activity.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate and improve fitness components along with alignment, body positioning, special awareness, or rhythm while performing exercise movements.",
+    "lines": [
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate professional and ethical decision-making and civic responsibility when applying knowledge of kinesiology.",
+    "lines": [
+     15,
+     16
+    ]
+   }
+  ]
  }
 }
