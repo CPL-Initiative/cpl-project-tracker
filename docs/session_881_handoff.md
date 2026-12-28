@@ -109,6 +109,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 147 (Dec 28, 10:34Z by the clock)
+
+- **COBIx cleared #5656 at 10:33Z** on `80837b42b`; it merges by itself and `supabase-migrate.yml` applies it. **Then, in this order:** (a) one SELECT of `has_table_privilege` and `has_column_privilege` for `anon`, `authenticated` and `service_role` on the eight tables; (b) the request log for refused reads (401, 403) on those tables since the apply; (c) open the pages that read them; (d) post (a) and (b) on #5656 as COBIx asked, with the rollback file's path as the undo line, and on the receipt `kb/receipts/migration_s880_column_grants_match_page_reads_<run>.json`; (e) the view's `.apply` pull request (block 141, item 2).
+
 ## NEWEST STATE, 146 (Dec 28, 10:34Z by the clock)
 
 - **#5657 (the checkpoint) has one red test:** `tests/commons_cdc_fold.test.js`, F1, at `ea13ff2cf`: the status file's headline says 15,844 programs complete and the committed census 15,841. The checkpoint helper (`a149bb474ddb8bbc8`, worktree `moves40`) has the fix in hand and reports after it.
