@@ -79,7 +79,10 @@ const open = (more, o) => V.open(Object.assign({ hash: at(NORCO, "50001", more),
   await click(p, show);
   check("(g) and close on it", !codes.hidden && txt(show) === "Hide the courses" && show.getAttribute("aria-expanded") === "true");
   const css = p.w.document.getElementById("cplpyl-css").textContent, paper = css.slice(css.indexOf("@media print"));
-  check("⭐ (g) on paper every course is named and no control prints", /\.codes\[hidden\] \{ display:block; \}/.test(paper) && /td button[^{]*\{ display:none; \}/.test(paper) && /\.steps/.test(paper));
+  check("⭐ (g) on paper every course is named, each link prints its address, and no control does", /\.codes\[hidden\] \{ display:block; \}/.test(paper) && /td button[^{]*\.steps[^{]*\{ display:none; \}/.test(paper) && /td a::after \{ content:attr\(href\)/.test(paper), paper);
+  // The site's own header leaves the paper for this page alone: the rule asks for the open tab and the list in it.
+  const bare = [...paper.matchAll(/([^{}]*)\{ display:none; \}/g)].map((m) => m[1]).filter((s) => /> \.header|cpl-hamburger|cpl-sidebar/.test(s)).flatMap((s) => s.split(/,\s*/));
+  check("⭐ (g) the site's header stays off this paper, and on every other", bare.length === 3 && bare.every((s) => s.trim().startsWith("body:has(#tab-cpl-pathways.active .cplpyl) ")), bare);
   await click(p, word(list(p), "Print or save the page"));
   check("(g) and one word prints it", printed === 1);
 

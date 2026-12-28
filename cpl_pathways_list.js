@@ -13,7 +13,7 @@
   "use strict";
   if (window.CPL_PATHWAYS_LIST) return;
 
-  var IN = "#tab-cpl-pathways .cplpy", MOST = 5;
+  var IN = "#tab-cpl-pathways .cplpy", MOST = 5, PRINTS = "body:has(#tab-cpl-pathways.active .cplpyl)";
   var CSS = [
     IN + " .cplpyl { flex:1 1 0; min-width:0; }",
     IN + " .cplpyl p { margin:0; }",
@@ -34,8 +34,11 @@
     "@container cplpf (max-width:560px) { " + IN + " .cplpyl .steps .cplpy-words { display:block; } " + IN + " .cplpyl table, " + IN + " .cplpyl tbody, " + IN + " .cplpyl tr, " + IN + " .cplpyl tbody th { display:block; } " + IN + " .cplpyl thead, " + IN + " .cplpyl colgroup { display:none; } " +
       IN + " .cplpyl tr { padding:12px 0; border-top:1px solid var(--border); } " + IN + " .cplpyl tbody th, " + IN + " .cplpyl td { border:0; padding:0 0 6px; } " +
       IN + " .cplpyl td { display:grid; grid-template-columns:120px minmax(0, 1fr); } " + IN + " .cplpyl td::before { content:attr(data-label); color: var(--text-muted); font-size:.94rem; } }",
-    // On paper: the list alone, with every course named.
-    "@media print { " + IN + " .cplpyl .codes[hidden] { display:block; } " + IN + " .cplpyl td button, " + IN + " .cplpyl .steps { display:none; } " + IN + ".listing .cplpw-cside, " + IN + ".listing .cplpw-gbar-host { display:none; } }"
+    // On paper: the list alone, with every course named and the address of each link, and without the site's own header.
+    "@media print { " + IN + " .cplpyl .codes[hidden] { display:block; } " + IN + " .cplpyl td button, " + IN + " .cplpyl .steps, " + IN + " .cplpyl .leave { display:none; } " + IN + ".listing .cplpw-cside, " + IN + ".listing .cplpw-gbar-host { display:none; } " +
+      IN + " .cplpyl col.a { width:28%; } " + IN + " .cplpyl col.b { width:50%; } " + IN + " .cplpyl col.c { width:22%; } " + IN + " .cplpyl tr { break-inside:avoid; } " + IN + " .cplpyl th, " + IN + " .cplpyl td { padding-top:7px; padding-bottom:7px; } " +
+      IN + " .cplpyl table, " + IN + " .cplpyl .sum { font-size:.9rem; } " + IN + " .cplpyl small, " + IN + " .cplpyl .say { font-size:.85rem; } " + IN + " .cplpyl .codes { font-size:.8rem; } " + IN + " .cplpyl td a::after { content:attr(href); display:block; font-size:.8rem; color: var(--text-muted); } }",
+    "@media print { " + PRINTS + " > .header, " + PRINTS + " > .cpl-hamburger, " + PRINTS + " .cpl-sidebar { display:none; } " + PRINTS + " .cpl-layout { display:block; } }"
   ].join("\n");
   function ensureCss() {
     if (document.getElementById("cplpyl-css")) return;
@@ -109,7 +112,7 @@
         top.appendChild(el("p", "sum", "Together they can count for " + t.plain.many(sum.n, "course") + (sum.units ? ", " + sum.units : "") + ". " + t.plain.many(left.n, "course") + " left " + left.goal + (left.rest ? ": " + left.rest.charAt(0).toLowerCase() + left.rest.slice(1) : ".")));
       }
       top.appendChild(el("p", "say", short + " decides each one. When two match the same course, it counts once."));
-      if (student) top.appendChild(el("p", "say", "Nothing here is stored or sent. A reload empties the list, so print or save it before you leave."));
+      if (student) top.appendChild(el("p", "say leave", "Nothing here is stored or sent. A reload empties the list, so print or save it before you leave."));
     }
     paint();
     box.appendChild(top);
