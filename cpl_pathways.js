@@ -1693,10 +1693,9 @@
       getBar.quiet = null;
     }
   }
-  /* o: { college, what, exhibits, opener, via, listHead, list } — the bar opens on o.exhibits' passing codes; via says how
-     the page opened when no code passes, listHead (or listTitle) heads the exhibit list, and list names the credentials
-     where they are more than MAP opens at once. With o.url the bar frames that page instead (the Credential Catalog for
-     a credential the college could add), under o.heading and o.via.
+  /* o: { college, what, exhibits, opener, via, listHead } — the bar opens on o.exhibits' passing codes; via says how the
+     page opened when no code passes, and listHead (or listTitle) heads the exhibit list. With o.url the bar frames that
+     page instead (the Credential Catalog for a credential the college could add), under o.heading and o.via.
      Get credit (cpl_pathways_course.js) adds its own columns ahead of the frame (before, with the line on the frame
      beside it), its look (cls), and what follows its Close (closed); says is that line in a student's words, with no
      exhibit codes; quiet keeps the reader where they are. */
@@ -1736,7 +1735,7 @@
     frameBox.appendChild(el("p", "wait", "Reading " + o.college + "’s landing page…"));
     (o.before || []).forEach(function (n) { body.appendChild(n); });
     body.appendChild(o.before ? el("div", "page", [via, frameBox]) : frameBox);
-    var named = o.before ? [] : (o.exhibits || []).length ? o.exhibits : o.list || [];
+    var named = o.before ? [] : o.exhibits || [];
     if (named.length) {
       var side = el("div", "list");
       side.appendChild(el("h4", null, o.listHead || o.listTitle || "CPL for this course"));
@@ -2500,7 +2499,6 @@
   var OUT_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
   var OUT_KIND = { slo: "Student learning outcomes", objective: "Course objectives" };
   var outIndex = {};
-  var outPrinted = {};
   var outPending = false;
   function outcomeIndex(college) {
     if (!outIndex[college]) {
@@ -2527,31 +2525,29 @@
     return hit ? { outcomes: hit.outcomes, year: rec.catalog_year || "", url: rec.source_url || "" } : null;
   }
   // The card's place for the word; filled once the college's index is read.
-  function outcomeSlot(college, code, title, printed) {
+  function outcomeSlot(college, code, title) {
     var s = el("span", "cplpw-outslot");
     if (!college || !code) return s;
     s.setAttribute("data-college", college);
     s.setAttribute("data-code", code);
     if (title) s.setAttribute("data-title", title);
-    if (printed) outPrinted[college + "|" + statKey(code)] = printed;
     if (!outPending) {
       outPending = true;
       setTimeout(function () { outPending = false; fillOutcomeSlots(); }, 0);
     }
     return s;
   }
-  function outcomeWords(entry, printed) {
-    var slo = !!((entry && entry.slo) || printed), obj = !!(entry && entry.objective);
+  function outcomeWords(entry) {
+    var slo = !!(entry && entry.slo), obj = !!(entry && entry.objective);
     return slo && obj ? "SLOs and objectives" : obj ? "Objectives" : slo ? "SLOs" : "";
   }
   function paintOutcomeSlot(slot, entry) {
     var college = slot.getAttribute("data-college"), code = slot.getAttribute("data-code");
-    var printed = outPrinted[college + "|" + statKey(code)] || null;
-    var words = outcomeWords(entry, printed);
+    var words = outcomeWords(entry);
     clearNode(slot);
     if (!words) return;
     // The chip opens the text on the card itself (Sam, 2026-11-16, #3412); the word beside it still opens the panel.
-    var o = { college: college, code: code, title: slot.getAttribute("data-title") || "", entry: entry, printed: printed };
+    var o = { college: college, code: code, title: slot.getAttribute("data-title") || "", entry: entry };
     var region = el("div", "cplpw-outinline");
     region.id = "cplpw-outinline-" + (++outInlineSeq);
     region.hidden = true;
@@ -2572,9 +2568,7 @@
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-controls", "cplpw-panel");
     b.setAttribute("aria-label", words + " of " + code + " at " + college + "; open them beside the page");
-    b.addEventListener("click", function () {
-      openOutcomePanel({ college: college, code: code, title: slot.getAttribute("data-title") || "", entry: entry, printed: printed }, b);
-    });
+    b.addEventListener("click", function () { openOutcomePanel(o, b); });
     slot.appendChild(b);
     slot.appendChild(region);
   }
@@ -2642,13 +2636,6 @@
     box.appendChild(outcomeList(items, o.shape === "paragraph"));
     box.appendChild(el("p", "cplpw-outsrc", ["As printed in ", outcomeSource(o.source_url, OUT_SOURCE[o.source_kind] || "the college's page"),
       (o.source_system ? " (" + o.source_system + ")" : "") + (o.loaded_at ? ", read " + outcomeDay(o.loaded_at) : "") + "."]));
-    return box;
-  }
-  function printedBlock(p) {
-    var box = el("section", "cplpw-outblock");
-    box.appendChild(el("h3", null, "Learning outcomes in the program's catalog record (" + p.outcomes.length + ")"));
-    box.appendChild(outcomeList(p.outcomes, false));
-    box.appendChild(el("p", "cplpw-outsrc", ["Copied word for word from ", outcomeSource(p.url, "the " + (p.year ? p.year + " " : "") + "catalog"), "."]));
     return box;
   }
 
@@ -2807,13 +2794,12 @@
     });
   }
   function openOutcomePanel(o, opener) {
-    var body = openPanel(outcomeWords(o.entry, o.printed), o.code + (o.title ? " " + o.title : "") + ", " + o.college, opener);
+    var body = openPanel(outcomeWords(o.entry), o.code + (o.title ? " " + o.title : "") + ", " + o.college, opener);
     var seq = ++panelSeq;
     fillOutcomes(o, body, function () { return seq === panelSeq; });
   }
-  // The same text in the panel or on the card: the record's printed outcomes, then the newest read of each kind.
+  // The same text in the panel or on the card: the newest read of each kind.
   function fillOutcomes(o, body, live) {
-    if (o.printed) body.appendChild(printedBlock(o.printed));
     if (!o.entry || !(o.entry.codes || []).length) return;
     var wait = el("p", "cplpw-outsrc", "Reading the outlines…");
     body.appendChild(wait);
@@ -2823,7 +2809,7 @@
       var cur = currentOutcomeRows(rows || []);
       // SLOs first, then objectives, as the outline prints them.
       cur.sort(function (a, b) { return (a.kind === "objective" ? 1 : 0) - (b.kind === "objective" ? 1 : 0); });
-      if (!cur.length && !o.printed) { body.appendChild(el("p", null, "No outcomes or objectives are on file for " + o.code + " yet.")); return; }
+      if (!cur.length) { body.appendChild(el("p", null, "No outcomes or objectives are on file for " + o.code + " yet.")); return; }
       cur.forEach(function (r) { if ((r.outcomes || []).length) body.appendChild(outcomeBlock(r)); });
     }, function (err) {
       if (!live()) return;
@@ -3569,7 +3555,7 @@
     checks: roepChecks, side: openSideBody, bar: openGetCreditBar, contacts: collegeContacts, online: cvcLookup,
     asks: roepAsk, name: roepTitle, learn: courseOutcomes, official: officialText, coci: fillCourseDesc, elsewhere: elsewhere,
     shared: sharedIds, transfers: transfersTo, source: outcomeSource, day: outcomeDay, sourceOf: OUT_SOURCE,
-    exhibit: { name: exhibitName, type: exhibitType, line: exhibitLine, through: creditVersionOf, says: creditVersionWords, opens: function (e) { return EXHIBIT_CODE.test(String((e && e.exhibit) || "").trim()); }, most: EXHIBIT_MAX },
+    exhibit: { name: exhibitName, type: exhibitType, through: creditVersionOf, says: creditVersionWords, opens: function (e) { return EXHIBIT_CODE.test(String((e && e.exhibit) || "").trim()); }, most: EXHIBIT_MAX },
     // Listed on CVC, in the course's panel and on its card, once CVC's search has answered.
     listed: function (college, code, tile, box) {
       cvcLookup(college, code).then(function (hit) {
@@ -4937,7 +4923,8 @@
     }
     return plan;
   }
-  function partIn(plan) { return { course: plan.course || "", credit: !!plan.credit, list: !!plan.list && !plan.course, card: false }; }
+  // One part at a time, as the page opens them: a course may have its Get credit, and the list stands alone.
+  function partIn(plan) { return { course: plan.course || "", credit: !!plan.credit, list: !!plan.list && !plan.course && !plan.credit, card: false }; }
   function arrive() {
     var h = String(location.hash || ""), came = away, visit = away || h !== seenHash;
     away = false; seenHash = h;
