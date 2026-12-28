@@ -10,7 +10,7 @@
 <style>
 /* ══ First Light tokens (docs/kb-notes/reference-ui-design-system.md) ══
    The map's top row takes them by night too: the public header standard, at the end of this sheet. */
-:root,body.u-dark .u-top{
+:root,body.u-dark :is(.u-top,.mast,.u-signin){
   color-scheme:light;
   --paper:#F4F2ED; --text-strong:#1C1C1A; --text-body:#3A3A36; --text-muted:#5C5C55;
   --text-faint:#87877F; --surface:rgba(255,255,255,.78); --surface-opaque:#FFFFFF;
@@ -671,7 +671,7 @@ details.u-views:not([open]) .u-views-menu{display:none}   /* the flat list in th
    the zoom stack (8), the Show menu (3), the window controls and menu (1),
    the token search (2.1), the legend's own corner (5), the explainer (6) and
    the dark canvas (2). ══ */
-:root,body.u-dark .u-top{
+:root,body.u-dark :is(.u-top,.mast,.u-signin){
   --u-chip-h:30px; --u-chip-fs:.8rem; --u-chip-r:6px;
   --on-accent:#fff; --tip-sub:#D6D6D0;
   /* On the map's blue header, whose own colors come with ../library/public_band.css: the words of the lines under the row, the thin line between two
@@ -1133,7 +1133,7 @@ footer{border-top:1px solid var(--border);margin-top:32px;padding-top:16px;
    the map's own top row and on the other views' masthead.
    ⭐ THE MAP'S HEADER HAS ONE LOOK, BY NIGHT AND BY DAY (the team lead, 2026-12-28: r-this-week-in-the-colleges-and-skyview-header-sam-2026-12-28, and
    for the picture it follows r-skyview-header-one-look-night-and-day-sam-2026-12-28). Night used to reach the row's boxes and turn them black on the
-   blue. The two token blocks above name `body.u-dark .u-top` beside :root, so the row and every menu that opens from it stay on the light palette while
+   blue. The two token blocks above name `body.u-dark :is(.u-top,.mast,.u-signin)` beside :root, so the row, every menu that opens from it, the other views' masthead with its search, and the sign-in box stay on the light palette while
    the map under them keeps its night. No other rule may give the header a night of its own; tests/public_band.test.js (5) reads the whole sheet for one.
    From 1101px up a control in the row is a white word on the blue, with no border, fill or underline at rest, and a gold line stands under what is on.
    The search keeps its white field and the picks in it their tags. From 1100px down the controls fold behind the word Controls, on the light palette's
