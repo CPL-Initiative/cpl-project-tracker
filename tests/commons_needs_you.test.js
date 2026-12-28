@@ -279,6 +279,13 @@ let base;
   const FILES = Object.assign(on(withFacts({ to_confirm: BLOCK })), NODOUBT), bk = await list(FILES), cj = bk.get("confirm") || {}, sj = bk.get("subjrule") || {}, sm = String(sj.metric);
   check("(D) ⭐ the metric is computed from the file: the cards, the common subjects, batch 1, what a confirm brings to ready, what waits on a statewide filing with its owner and recheck date",
     cj.metric === "4,131 cards to confirm under 3 common subjects; 132 in batch 1 of the content remint, listed first; a confirm brings 3,901 to ready; 712 wait on a statewide subject filing COBI owes, recheck 2026-12-18", cj.metric);
+  /* Batch 1 confirmed in full, as the file read on Dec 28, 2026: nothing in it is left to list first, and the job goes on. */
+  const NONE = Object.assign({}, BLOCK, { batch1: 0, by_discipline: BLOCK.by_discipline.map((r) => Object.assign({}, r, { batch1: 0 })) });
+  const dn = (await list(Object.assign(on(withFacts({ to_confirm: NONE })), NODOUBT))).get("confirm") || {};
+  check("(D) ⭐ with batch 1 confirmed in full the line says none of it is left, and nothing reads as listed first",
+    dn.metric === "4,131 cards to confirm under 3 common subjects; none left in batch 1 of the content remint; a confirm brings 3,901 to ready; 712 wait on a statewide subject filing COBI owes, recheck 2026-12-18" && !/listed first|\b0 in/.test(dn.metric), dn.metric);
+  check("(D) ⭐ the credit line names a batch 1 confirm only while one is left to give", /A batch 1 confirm counts in full; an all cards confirm earns partial credit\.$/.test(cj.sub) && /first\. An all cards confirm earns partial credit\.$/.test(dn.sub) && !/batch 1/.test(dn.sub), dn.sub);
+  check("(D) the job then starts with the common subject that holds the most cards", dn.first === "Common subject ARTS Art: 510 cards; first card ARTS M1336.", dn.first);
   check("(D) the job is a curator's, on the Courses card", cj.pillar === "Curate" && cj.owner === "CPL curator" && !cj.cobi && bk.F.JOB_CARD.confirm === "courses", cj.owner);
   check("(D) ⭐ batch 1 ranks first: Business (28), Biological Sciences (7), then Art (none, though it holds the most cards)", bk.M.toConfirm.by.map((r) => r.code).join("|") === "BUSI|BIOL|ARTS", bk.M.toConfirm.by.map((r) => r.code).join("|"));
   check("(D) ⭐ the job starts with that common subject, labeled, its code and title together, with its counts and first card", cj.first === "Common subject BUSI Business: 213 cards, 28 in batch 1; first card BUSI M1450.", cj.first);
