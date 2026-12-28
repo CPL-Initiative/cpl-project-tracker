@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 166 (Dec 28, 11:57Z by the clock)
+
+- **#5664 is live and read back** (run 52289590141, 11:57Z; the digest is the one worked out before; ten entries read the label). The read-back stands on it. Worktree `official` is free. **Owed after 15:00Z:** the request log on all five applies.
+- **`main`'s tests are green on `6110c7999`.** #5657 still reads `87fcb9250`; its helper's fix is `44279117c`, not pushed at 11:54Z.
+- **Next:** #5665's pictures and reading (block 165), then the display build's and the label's reports.
+
 ## NEWEST STATE, 165 (Dec 28, 11:38Z by the clock)
 
 - **COBIx cleared #5664** on `6edbc79d7` (11:37Z, comment 8148968723): it merges on green, and background job `b68si3cbz` reports the apply. Then the read-back in block 163, and tell Sam in one line.
