@@ -107,6 +107,13 @@ AWARD_WORDS = {
     "noncredit": re.compile(r"certificate\s+of\s+(?:completion|competency)|\bnoncredit\b", re.I),
     "bs": re.compile(r"(?i:bachelor|baccalaureate|\bB\.\s?[SA]\.?)|\bB[SA]\b" + _ABBR_END),
 }
+# An award's words can break over the line's end. San Francisco's 2026-27 catalog heads its noncredit 36964 "ESL
+# Beginning High Oral Communication Skills – Certificate of" and prints "Competency" on the next line, so no line held
+# the phrase and rule A read no heading (36964, 42318; S880). Where the words run over the line's end, the line is read
+# with the line after it, and never alone: the same line no longer reads as a credit certificate's award line either.
+AWARD_CUT = re.compile(r"\bcertificate\s*\n\s*of\s|\bcertificate\s+of\s*\n\s*\w|\bassociates?(?:\s+degree)?\s*\n\s*(?:in|of)\s"
+                       r"|\bassociates?(?:\s+degree)?\s+(?:in|of)\s*\n\s*(?:arts|sciences?)\b"
+                       r"|(?:\bassociates?\s+(?:in|of)\s+(?:arts|sciences?)|\bdegree)\s+for\s*\n\s*transfer\b", re.I)
 COA_REACH = 1                # a certificate's word prints on the heading line or the line after it
 NAV_LINE = re.compile(r"\s>\s|\u00bb|\u203a")   # a breadcrumb ("Home > Degrees & Certificates > Accounting")
 
@@ -530,8 +537,13 @@ def heading_line(lines: list[str], title: str | None, award: str | None) -> int:
     kind = P.award_kind(award)
     reach = COA_REACH if arx is AWARD_WORDS["coa"] else HEADING_REACH
     tlen, level = len(title or ""), _level(title)
+    # A noncredit diploma's title is its award: San Francisco heads 31602 "CCSF High School Diploma Program" and prints
+    # no certificate word and no "noncredit" beside it (S880).
+    diploma = kind == "noncredit" and "diploma" in words
 
     def names_award(x: str) -> bool:
+        if diploma and re.search(r"\bdiploma\b", x or "", re.I) and not NAV_LINE.search(x):
+            return True
         cd = CD_AWARD_CODE.search(x or "")
         if cd and not NAV_LINE.search(x):
             return CD_AWARD_KIND[cd.group(1).lower()] == ("coa" if arx is AWARD_WORDS["coa"] else kind)
@@ -541,10 +553,16 @@ def heading_line(lines: list[str], title: str | None, award: str | None) -> int:
             return False      # a transfer degree's award line is never a local degree's
         return not (arx is AWARD_WORDS["coa"] and AWARD_WORDS["noncredit"].search(x))
 
+    def whole(k: int) -> str:
+        """Line k, with the line after it where an award's words run over the line's end (AWARD_CUT)."""
+        two = "%s\n%s" % (lines[k] or "", lines[k + 1] or "") if k + 1 < len(lines) else ""
+        return two.replace("\n", " ") if two and AWARD_CUT.search(two) else lines[k] or ""
+
     for i, ln in enumerate(lines):
-        if not ln or NAV_LINE.search(ln) or not _prints_title(ln, words, tlen, level=level, title=title):
+        if not ln or NAV_LINE.search(ln) or not any(_prints_title(x, words, tlen, level=level, title=title)
+                                                    for x in dict.fromkeys((ln, whole(i)))):
             continue
-        if arx is None or any(names_award(x) for x in lines[max(0, i - reach): i + reach + 1]):
+        if arx is None or any(names_award(whole(k)) for k in range(max(0, i - reach), min(len(lines), i + reach + 1))):
             return i
     return -1
 

@@ -22,6 +22,7 @@ its evidence (the committed files keep no catalog text, and today's session fetc
   * scope: only a program whose filed record places none is marked; a general-education pattern program never is;
     an unmarked program reads exactly as before, and CPL_READER_PAGE_CHECKS=0 turns the rules off;
   * the discontinued-program check lists rule D's programs as candidates, never as flags;
+  * S880: rule A reads an award whose words break over the line's end, and a noncredit diploma by its own title;
   * S689: rule A reads a heading printed with the fi ligature (Santa Rosa Junior's certificates), and a program a
     committed capture refused by a rule stays marked until a committed record places its courses.
 
@@ -185,6 +186,33 @@ check(RC.heading_at("Viticulture Level 1 - Certificate of Achievement\n", "Vitic
 check(RC.heading_at("Viticulture Level 2 - Certificate of Achievement\n", "Viticulture Level 2",
                     "Certificate of Achievement") == 0, "rule A: Level 2's own heading stands")
 check(RC.heading_at("SPANISH I\nAssociate in Arts\n", "Spanish II", "A.A. Degree") < 0, "rule A: Spanish I is never Spanish II")
+
+# S880: an award's words that break over the line's end. San Francisco's 2026-27 catalog (PDF p.162) heads its noncredit
+# 36964 "... Certificate of" and prints "Competency" on the next line; before the fix no line held the phrase, the
+# program read as not printed, and two rounds set it aside. The line is read whole, so it is the noncredit program's
+# heading and no longer a credit certificate's.
+NONCREDIT, ESL = "Noncredit program", "ESL Beginning High Oral Communication Skills"
+OVER = ESL + " – Certificate of\nCompetency\nProgram Summary\nThe certificate provides the opportunity for students\n"
+check(RC.heading_at(OVER, ESL, NONCREDIT) == 0, "rule A: 'Certificate of / Competency' heads a noncredit program")
+check(RC.heading_at(OVER, ESL, COA) < 0, "rule A: 'Certificate of / Competency' is never a credit certificate's award")
+check(RC.heading_at(OVER.replace("Competency", "Achievement"), ESL, COA) == 0
+      and RC.heading_at(OVER.replace("Competency", "Achievement"), ESL, NONCREDIT) < 0,
+      "rule A: 'Certificate of / Achievement' heads the credit certificate alone")
+check(RC.heading_at("Art History – Associate in Arts for\nTransfer\n", "Art History", "A.A- T Degree") == 0
+      and RC.heading_at("Art History – Associate in Arts for\nTransfer\n", "Art History", "A.A. Degree") < 0,
+      "rule A: 'Associate in Arts for / Transfer' heads the transfer degree, never the local A.A.")
+check(RC.heading_at("Art History – Associate in\nArts\n", "Art History", "A.A. Degree") == 0
+      and RC.heading_at("Art History – Associate in\nArts\n", "Art History", "A.S. Degree") < 0,
+      "rule A: 'Associate in / Arts' heads the A.A. alone")
+check(RC.heading_at("Accounting Certificate\nNoncredit courses meet at the Downtown Center.\n", "Accounting", COA) == 0,
+      "rule A: a line whose award words end at the line's end is read alone, whatever the next line says")
+# A noncredit diploma's title is its award (San Francisco 31602, PDF p.224): no certificate word prints beside it.
+HSD = "CCSF High School Diploma Program\nProgram Summary\nThe program is open to adult students.\n"
+check(RC.heading_at(HSD, "CCSF High School Diploma", NONCREDIT) == 0, "rule A: a noncredit diploma's title names its award")
+check(RC.heading_at(HSD, "CCSF High School Diploma", COA) < 0
+      and RC.heading_at("CCSF High School Program\nProgram Summary\n", "CCSF High School Diploma", NONCREDIT) < 0
+      and RC.heading_at("Accounting\nA high school diploma is required.\n", "Accounting", NONCREDIT) < 0,
+      "rule A: the word diploma names an award only for a noncredit program titled a diploma")
 
 # A heading at the foot of a page whose award line opens the next page (COBIx on #3514, finding 2): rule A reads the
 # award within HEADING_REACH lines across the page break, past the running header, and the heading stays on its own
