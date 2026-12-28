@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 256 (Dec 28, 20:59Z): THE CHIPS AND THE BUTTON HAVE MERGED
+
+- **#5693** merged 20:59Z. `scratchpad/wait_chips.sh` (task `bl5aomo3i`) waits for it on the live site, then `fold_look/chips_live.js` presses the button wide, on a phone and as a student (pictures `fold_look/cl_<name>.png`). Then tell Sam, with the page where a CVC chip should show: `#cpl-pathways/college/Cerritos%20College/record/41982`, course HED 110 (this container cannot reach CVC or the records).
+- **#5694** (SkyView at night) in its tests. Check-in armed for 21:46Z (`trig_01AYDTcbTY3TEb9xCs72t3zf`).
+
 ## NEWEST STATE, 255 (Dec 28, 20:55Z): SKYVIEW AT NIGHT IS READY
 
 - **#5694** (SkyView's sign-in box and the other views' search at night) is ready: 37 SkyView tests and `public_band` pass, both parts looked at by night. Low risk, merges by itself; then a live look and one line to Sam.
