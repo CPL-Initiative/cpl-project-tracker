@@ -63,7 +63,27 @@ async function open(file, changes) {
   const e = await open(null), f = await open({ rows: "no" });
   check("⭐ (e) with no file, or a broken one, the table is read as before", [e, f].every((x) => x.reads().length && !/loaded_at/.test(x.reads()[0])), [e.reads()[0], f.reads()[0]]);
 
-  [a, b, c, d, e, f].forEach((x) => x.w.close());
+  // The full table says of a low record what the search page says, on screen and in the spreadsheet (2026-12-28).
+  const t = await open(Object.assign({}, LIST, { low: [[0, 70, [0]]], flags: ["Filed by hand."] })), files = [];
+  const heads = () => [...t.root.querySelectorAll(".cplpwl-table thead tr:first-child th")].map((h) => h.textContent.replace(/[^A-Za-z ]/g, "").trim());
+  const cell = (title) => [...t.root.querySelectorAll(".cplpwl-table tbody tr")].find((r) => r.textContent.includes(title)).lastElementChild;
+  const everywhere = heads();
+  D.chooseCollege(t.w, t.root, "Cerritos College"); await settle();
+  const low = cell("Field Ironworkers"), plain = cell("Welding"), mark = low.querySelector(".cplpwl-low");
+  check("⭐ (f) a low record shows its confidence beside its standing, with what its checks found", low.textContent === "Beta draftConfidence 70 of 100" && mark && mark.title === "Filed by hand.", low.outerHTML);
+  check("(f) a record that is not low shows its standing alone", plain.textContent === "Beta draft" && !plain.querySelector(".cplpwl-low"), plain.outerHTML);
+  check("(f) the total is a college's own read: its table has the column, the statewide one leaves it out", heads().includes("Total") && everywhere.some((h) => /^College/.test(h)) && !everywhere.includes("Total"), [everywhere, heads()]);
+  t.w.URL.createObjectURL = (blob) => { files.push(blob); return "blob:x"; }; t.w.URL.revokeObjectURL = () => {};
+  [...t.root.querySelectorAll("button")].find((n) => /as a spreadsheet$/.test(n.textContent)).click(); await settle();
+  const csv = files.length ? await new Promise((yes) => { const r = new t.w.FileReader(); r.onload = () => yes(r.result); r.readAsText(files[0]); }) : "";
+  check("⭐ (f) the spreadsheet carries it in words", /Field Ironworkers.*"Beta draft, confidence 70 of 100"/.test(csv) && /Welding.*,Beta draft\r?\n/.test(csv), csv.slice(0, 400));
+  // A blue word is enough to say "press here" (2026-12-27). What is switched on keeps its line: the list on screen.
+  const css = t.w.document.getElementById("cpl-pathways-css").textContent.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g, "$1"), lined = [];
+  css.replace(/([^{}]+)\{([^{}]*)\}/g, (m, sel, body) => { if (/text-decoration(?:-line)?:\s*underline/.test(body)) lined.push(...sel.split(/,(?![^(]*\))/).map((x) => x.trim()).filter((x) => !/:hover|:focus/.test(x))); });
+  check("⭐ (g) nothing is underlined at rest in the tab's own styles but the list that is on screen", lined.join() === ".cplpw-lens button[aria-pressed='true']", lined);
+  check("(g) the shared table's own words follow, where nothing is switched on", /\.cplpw-list button\.cl-w:not\(\.cl-on\)[^{}]*\{ text-decoration:none; \}/.test(css));
+
+  [a, b, c, d, e, f, t].forEach((x) => x.w.close());
   let bad = 0;
   for (const [n, ok, why] of results) if (!ok) { bad++; console.log("FAIL " + n + (why !== undefined ? "  [" + JSON.stringify(why).slice(0, 300) + "]" : "")); }
   console.log((results.length - bad) + "/" + results.length + " checks passed: CPL Pathways published list");

@@ -991,7 +991,8 @@
       var C = listCols();
       var q = function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
       var lines = [[N.keyHeader].concat(C.map(function (c) { return c.h; })).map(q).join(",")];
-      rows.forEach(function (r) { lines.push([K(r)].concat(C.map(function (c) { return c.v(r); })).map(q).join(",")); });
+      // A column whose cell draws more than its word (cell) says the same in words here (out).
+      rows.forEach(function (r) { lines.push([K(r)].concat(C.map(function (c) { return (c.out || c.v)(r); })).map(q).join(",")); });
       return "\ufeff" + lines.join("\r\n") + "\r\n";
     }
     function listDownload(rows) {

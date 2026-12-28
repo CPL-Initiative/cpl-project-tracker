@@ -66,6 +66,9 @@
   // ── Scoped CSS (var(--token) only — no raw hex) ──────────────────────────
   var CSS_ID = "cpl-pathways-css";
   var PAGE_WORDS = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplccr .ccr-vt:not(.on)"];
+  // The Lists' words: a row's title in each of the three, the shared table's words, and the ones around the table.
+  var LIST_WORDS = [".cplpw-list .cplpwl-open", ".cplpw-list .cplpwc-open", ".cplpw-list .cplpwk-open", ".cplpw-list button.cl-w:not(.cl-on)",
+    ".cplpw-lens button:not([aria-pressed='true'])", ".cplpw-more", ".cplpw-hero-pause", ".cplpw-colstat .go", ".cplpw-card-n"];
   var CSS = [
     ".cplpw { color: var(--text-body); max-width: none; margin: 0; }",
     /* The whole tab runs the full width of the window (Sam, 2026-11-16: "Use full width of window for everything on
@@ -73,8 +76,8 @@
     "#tab-cpl-pathways .main-container { max-width:none; padding-left:clamp(16px, 2vw, 32px); padding-right:clamp(16px, 2vw, 32px); }",
     /* THE LINK RULE on a program's page drawn by hand, a bachelor's card and their panels, as on the pages read from a
        catalog (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable"):
-       a blue word, its underline on hover and on keyboard focus alone. The Lists keep their line until their own pages
-       take the mock's shape. */
+       a blue word, its underline on hover and on keyboard focus alone. The Lists follow it too (LIST_WORDS): their
+       titles, their filters and their commands. What is switched on keeps its line. */
     PAGE_WORDS.join(", ") + " { text-decoration:none; text-underline-offset:3px; }",
     PAGE_WORDS.map(function (w) { return w + ":hover, " + w + ":focus-visible"; }).join(", ") + " { text-decoration:underline; }",
     ".cplpw-panel-body a, .cplpw-outsrc a { font-weight:600; }",   // a link inside a sentence
@@ -196,7 +199,7 @@
     /* The chosen college's program data, one quiet line under the selectors (Sam, 2026-10-21). */
     ".cplpw-colstat { flex:1 0 100%; margin:0; font-size:.82rem; line-height:1.6; color: var(--text-muted); min-width:0; }",
     ".cplpw-colstat[hidden] { display:none; }",
-    ".cplpw-colstat .go { font:inherit; color:inherit; background:none; border:0; padding:0; min-height:24px; text-decoration:underline; cursor:pointer; }",
+    ".cplpw-colstat .go { font:inherit; font-weight:600; color: var(--cobalt); background:none; border:0; padding:0; min-height:24px; text-underline-offset:3px; cursor:pointer; }",
     ".cplpw-colstat .go:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     /* a link in the Sources line is a target of its own, not a word in a sentence (WCAG 2.2 SC 2.5.8) */
     ".cplpw-dsrc a { display:inline-block; padding-block:6px; }",
@@ -230,7 +233,7 @@
     ".cplpw-hero-v::before { content:''; position:absolute; inset:0; background: var(--border); clip-path: ellipse(calc(67% + 6px) calc(60% + 6px) at 75% 50%); }",
     ".cplpw-hero-v img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; clip-path: ellipse(67% 60% at 75% 50%); opacity:0; transition: opacity 1.2s ease; }",
     ".cplpw-hero-v img.is-on { opacity:1; }",
-    ".cplpw-hero-pause { position:absolute; z-index:1; right:12px; bottom:12px; min-height:24px; padding:2px 10px; border:0; border-radius:999px; background: var(--surface-opaque); font:inherit; font-size:.86rem; color: var(--cobalt); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }",
+    ".cplpw-hero-pause { position:absolute; z-index:1; right:12px; bottom:12px; min-height:24px; padding:2px 10px; border:0; border-radius:999px; background: var(--surface-opaque); font:inherit; font-size:.86rem; color: var(--cobalt); text-underline-offset:4px; cursor:pointer; }",
     ".cplpw-hero-pause:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     "@media (prefers-reduced-motion: reduce) { .cplpw-hero-v img { transition:none; } }",
     "@media (max-width: 900px) { .cplpw-head.has-hero { grid-template-columns:1fr; gap:12px; } .cplpw-hero-v { min-height:180px; } }",
@@ -241,23 +244,23 @@
     ".cplpw-card { display:block; text-align:left; font:inherit; min-width:0; cursor:pointer; background: var(--surface); color: var(--text-body); border:1px solid var(--border); border-radius:11px; padding:16px 17px; }",
     ".cplpw-card[aria-pressed='true'] { border:2px solid var(--focus-ring, var(--cobalt)); padding:15px 16px; }",
     ".cplpw-card:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-card-n { display:block; font-family: var(--cmn-serif, Georgia, serif); font-size:1.85rem; line-height:1.1; color: var(--text-strong); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; font-variant-numeric:tabular-nums; }",
+    ".cplpw-card-n { display:block; font-family: var(--cmn-serif, Georgia, serif); font-size:1.85rem; line-height:1.1; color: var(--cobalt); text-decoration-thickness:1px; text-underline-offset:5px; font-variant-numeric:tabular-nums; }",
     ".cplpw-card-l { display:block; margin-top:6px; font-weight:700; color: var(--text-strong); }",
     ".cplpw-card-s { display:block; margin-top:4px; font-size:.85rem; line-height:1.45; color: var(--text-muted); }",
     ".cplpw-card-x { display:block; margin-top:6px; font-size:.85rem; line-height:1.45; color: var(--text-muted); }",
     ".cplpw-list { margin:10px 0 16px; min-width:0; }",
     // A program's title opens its pathway, so it reads as a link (the controls-are-underlined-words rule).
-    ".cplpw-list .cplpwl-open { color: var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-align:left; }",
+    ".cplpw-list .cplpwl-open { color: var(--cobalt); font-weight:600; text-underline-offset:3px; text-align:left; }",
     /* The Credentials list's titles in the Programs list's blue (Sam, 2026-11-27: "the credential names and links should
        be the same blue as the programs listview"). */
-    ".cplpw-list .cplpwc-open { color: var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-align:left; }",
-    ".cplpw-list .cplpwk-open { color: var(--cobalt); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-align:left; }",
+    ".cplpw-list .cplpwc-open { color: var(--cobalt); font-weight:600; text-underline-offset:3px; text-align:left; }",
+    ".cplpw-list .cplpwk-open { color: var(--cobalt); font-weight:600; text-underline-offset:3px; text-align:left; }",
     ".cplpw-backrow { margin:14px 0 6px; }",
     /* Programs or Credentials, and the recommended credentials a college could adopt (Sam, 2026-11-06, the mock). */
     ".cplpw-lens { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 24px; margin:6px 0 4px; padding-bottom:8px; border-bottom:1px solid var(--border); }",
     ".cplpw-lens-l { font-size:.85rem; font-weight:700; color: var(--text-muted); }",
-    ".cplpw-lens button { min-height:24px; padding:0; border:0; background:none; font:inherit; font-size:1.05rem; font-weight:700; color: var(--cobalt); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; cursor:pointer; }",
-    ".cplpw-lens button[aria-pressed='true'] { color: var(--text-strong); text-decoration-thickness:3px; }",
+    ".cplpw-lens button { min-height:24px; padding:0; border:0; background:none; font:inherit; font-size:1.05rem; font-weight:700; color: var(--cobalt); text-decoration-thickness:1px; text-underline-offset:6px; cursor:pointer; }",
+    ".cplpw-lens button[aria-pressed='true'] { color: var(--text-strong); text-decoration:underline; text-decoration-thickness:3px; }",
     ".cplpw-recs { margin:6px 0 14px; padding:16px 18px; background: var(--surface); border:1px solid var(--border-strong); border-radius:11px; }",
     ".cplpw-recs-top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 20px; }",
     ".cplpw-recs h3 { margin:0; font-family: var(--cmn-serif, Georgia, serif); font-size:1.35rem; color: var(--text-strong); }",
@@ -270,8 +273,16 @@
     ".cplpw-badge { display:inline-block; padding:1px 8px; font-size:.75rem; font-weight:600; border-radius:999px; border:1px solid var(--border-strong); color: var(--text-strong); background: var(--surface-subtle, var(--surface)); }",
     ".cplpw-badge.ai { border-style:dashed; background: var(--surface); }",
     ".cplpw-rec p { margin:0; font-size:.9rem; }",
-    ".cplpw-more { min-height:24px; padding:0; border:0; background:none; font:inherit; font-weight:700; color: var(--cobalt); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }",
+    ".cplpw-more { min-height:24px; padding:0; border:0; background:none; font:inherit; font-weight:700; color: var(--cobalt); text-underline-offset:4px; cursor:pointer; }",
+    LIST_WORDS.join(", ") + " { text-decoration:none; }",
+    LIST_WORDS.map(function (w) { return w + ":hover, " + w + ":focus-visible"; }).join(", ") + ", button:hover > .cplpw-card-n, button:focus-visible > .cplpw-card-n { text-decoration:underline; }",
+    ".cplpw-list .cplpwl-low { display:block; color: var(--text-muted); white-space:normal; }",
+    ".cplpw-list .cplpwl-low .cmn-cbar-track { width:36px; }",   // the column's own width; the pages draw 64px
     ".cplpw-back { font-size:.95rem; }",
+    /* The shared confidence bar (commons.js confBar) in this tab's colors, wherever parts.confidence draws it. */
+    ".cplpw-conf .cmn-cbar { display:inline-flex; align-items:center; gap:6px; vertical-align:middle; font-variant-numeric:tabular-nums; color: var(--text-body); }",
+    ".cplpw-conf .cmn-cbar-track { display:inline-block; width:64px; height:6px; border-radius:3px; background: var(--surface-subtle); border:1px solid var(--border-strong); overflow:hidden; }",
+    ".cplpw-conf .cmn-cbar-fill { display:block; height:100%; background: var(--cobalt); }",
     "@media print { .cplpw-progrow, .cplpw-selrow, .cplpw-backrow, .cplpw-cards { display:none; } .cplpw-sec { break-inside: avoid; } }",
   ].join("\n");
 
@@ -4534,6 +4545,7 @@
         r.tot = tot && tot.min != null ? fmtU(tot.min) + (tot.max != null && tot.max !== tot.min ? " to " + fmtU(tot.max) : "") + " " + (measure === "hours" ? "hours" : "units") : "";
         r.n = cnt ? cnt.courses : null; r.h = cnt ? cnt.here : null; r.ad = cnt ? cnt.adopt : null; r.c = cnt ? cnt.consider : null;
         r.rec = roepChecked(p) ? "Confirmed" : "Beta draft"; r.conf = roepChecked(p);
+        r.low = p.low || null;   // the publish's own mark: a low confidence bar, and what its checks found
         r.fail = !!(checks && statFails(checks).length);
       } else if (it.kind === "directory") {
         var d = dir ? resolveDirectory(p, dir, directory) : null;
@@ -5639,6 +5651,15 @@
       function programsIn(rs) { return alone ? rs.filter(function (r) { return r.kind === "roep"; }) : rs; }
       function passes(r, L) { return !alone ? cplpwFilterPass(r, L) : L.f === "map" ? r.kind !== "roep" : r.kind === "roep" && cplpwFilterPass(r, L); }
       function credRows() { var c = credSet(college); return c ? c.here.concat(c.could) : []; }
+      // A record whose confidence is low shows its bar here too (Sam, 2026-11-28: a bar and a public flag, nothing hidden).
+      // What its checks found is a pointer away, and in words on the program's own page.
+      function recordCell(r) {
+        if (!r.low) return null;
+        var m = window.CPL_PATHWAYS_TAB.parts.confidence(r.low.bar);
+        m.className += " cplpwl-low"; if (r.low.says.length) m.title = r.low.says.join(" ");
+        return [r.rec, m];
+      }
+      function recordWords(r) { return r.rec + (r.low ? ", confidence " + r.low.bar + " of 100" : ""); }
       var engine = window.CPL_COMMONS_LIST ? window.CPL_COMMONS_LIST.create({
         prefix: "cplpwl-", frPrefix: "cplpwl-fr-",
         noun: { many: "pathways", region: (state ? "Every college" : college) + "'s pathways, A to Z", keyHeader: "Pathway",
@@ -5648,13 +5669,13 @@
         state: function () { return L; }, rows: found ? searched : rows, cols: function () {
           // The engine draws the title in the first column, so the statewide List names the college second.
           return [{ h: "Program", w: 24, v: function (r) { return r.t; } }].concat(state ? [{ h: "College", w: 14, v: function (r) { return r.col; } }] : [], [
-            { h: "Award", w: 18, v: function (r) { return r.a; } },
-            { h: "Total", w: 8, v: function (r) { return r.tot; } },
+            { h: "Award", w: 18, v: function (r) { return r.a; } }], state ? [] : [   // a college's own read holds the totals
+            { h: "Total", w: 8, v: function (r) { return r.tot; } }], [
             { h: "Courses", w: 6, n: true, v: function (r) { return r.n; } },
             { h: "CPL here", w: 6, n: true, v: function (r) { return r.h; } },
             { h: "Could adopt", w: 6, n: true, v: function (r) { return r.ad; } },
             { h: "For consideration", w: 7, n: true, v: function (r) { return r.c; } },
-            { h: "Record", w: 7, v: function (r) { return r.rec; } }]);
+            { h: "Record", w: 12, v: function (r) { return r.rec; }, cell: recordCell, out: recordWords }]);
         },
         key: function (r) { return r.key; }, title: function (r) { return r.t; }, render: paintList,
         filters: filtersShown(), filterPass: passes, hay: hayOf, findWords: true,
