@@ -109,6 +109,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 145 (Dec 28, 10:31Z by the clock)
+
+- **The receipts' follow-up is up as a low-risk pull request** from `claude/outcomes-live-results-s880` (`ec3cf3e33`, ready; it merges by itself once `test` is green). Worktree `fold` is free after that.
+
 ## NEWEST STATE, 144 (Dec 28, 10:30Z by the clock)
 
 - **A whole display build is due.** 835 live program records hold no `display` (597 filed by hand, 238 others; 622 of the 835 loaded since December 14). The newest build in the table is `ac531ae34270` (19,182 rows). The page and Sierra read their facts and course counts from it, so these 835 open without counts. The procedure: `kb/_build_roep_display.py` on a branch off `main`, a second read of the diff, one gate college, then `program-requirements-college.yml` with `step=display` (free of model calls; the workflow's head comment and lines 98 to 130 hold the inputs; past builds: S750, S754 in `docs/program_requirements_harvest_lessons.md`; memory `d-whole-display-build-carries-bars-s754`, `p-handoff-display-build-says-loaded-s754`). It leaves out the 220 records under the public line by its own rule (`college_records()`), so the page's list must leave them out too. **Give it to a helper of its own as soon as the checkpoint helper is done** (two helpers at most), ahead of step 3.
