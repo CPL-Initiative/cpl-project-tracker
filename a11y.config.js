@@ -5760,7 +5760,11 @@ module.exports = {
   },
   },
 };
-/* Every target that opens COBI opens its front, so what the front leaves out on a narrow window is named once, for all. */
-Object.values(module.exports.targets).forEach((t) => {
-  if (t.file === "index.html" && t.query !== "?front=old") t.mayHideBelow = [...new Set(FRONT_HIDES.concat(t.mayHideBelow || []))];
+/* Every target that opens COBI opens its front, so what the front leaves out on a narrow window is named once, for all. So is the greeting's window: it
+   opens by itself 650 ms after the page does, and once closed it stays in the page, hidden, so a busy machine had it at one width and not at the next. The
+   first-light targets measure the greeting, and keep it. */
+Object.entries(module.exports.targets).forEach(([key, t]) => {
+  if (t.file !== "index.html") return;
+  const also = (t.query === "?front=old" ? [] : FRONT_HIDES).concat(/^first-light/.test(key) ? [] : [".cplfl-overlay", ".cplfl-overlay *"]);
+  t.mayHideBelow = [...new Set(also.concat(t.mayHideBelow || []))];
 });
