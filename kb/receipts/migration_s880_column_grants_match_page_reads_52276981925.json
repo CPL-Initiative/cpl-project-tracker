@@ -1,0 +1,21 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-27_s880_column_grants_match_page_reads.sql",
+ "name": "s880_column_grants_match_page_reads",
+ "version": "20261228103637",
+ "sha256": "a0e0dff370e9de87dd6e3c7b6177691b43ff15fffed1750a8a17aa793fa0889f",
+ "run": "52276981925",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
