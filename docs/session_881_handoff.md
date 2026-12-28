@@ -109,6 +109,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 185 (Dec 28, 15:33Z by the clock), after the 14th compact
+
+- **Re-grounded:** rules, ten memories, the shared memory page, the whole private list, the rulings of Dec 26 to 28, COBIx's comments through #5663. The line for the 13th and 14th compacts is on #3358 (8155323433).
+- **#5670 merged 15:32Z;** the page's deploy runs (`b91ou1gbh` waits for `cpl_pathways_search.js` on the site). Then the live look, then tell Sam.
+- **Clovis is confirmed live:** the served `kb/exhibits_adoption.json` lists 88 colleges under *AP Human Geography*, Clovis among them (colleges stand there as numbers into its `colleges` list). What I told Sam holds.
+- **Rule 9: seven human commits since the handoff on `main` (`aa10681bb`), so the fifth checkpoint runs now,** with a helper. Then step 4 (Request Adopt) with a helper when the outcomes helper is done.
+- **Batch 5 (122 to 152 without 136) still waits for Sam.**
+
 ## NEWEST STATE, 184 (Dec 28, 15:31Z by the clock)
 
 - **#5670 (CPL Pathways search and college page) is ready since 15:31Z:** all 17 tests passed on `7cae85bf3`; low risk, merges by itself. After the merge and the page's deploy: look live at `#cpl-pathways/search/ironworker` and `#cpl-pathways/college/Cerritos%20College` on both sides (`$S/mv/way_live.js`), then tell Sam, then step 4 (Request Adopt). Its helper reported at 15:32Z and is done; worktree `fold` is free once it has merged. **Owed from it:** the CPL Pathways lane line; a small PR of its own for the general education title rule in `kb/_harvest_gap_census.py`, which misses *UC 7 Course Pattern* (College of the Desert 44854, Diablo Valley 46431; high risk, because a database workflow runs that file); Safari and Firefox not looked at. **One helper slot is free: step 4 (Request Adopt), from `main` after #5670 merges.**
