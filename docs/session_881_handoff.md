@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 133 (Dec 28, 09:22Z by the clock)
+
+- **The matrix goes in as separate pull requests** (worktree `plo`; the three commits still stand on local `claude/matrix-names-s880`, `e4ebe82c2`): the view is **#5653** (`claude/matrix-view-s880`, `31a61732ff7eaba7269bb5eabe37e3d9906ce98a`, `cobix-review`, ready, no `.apply`). Next: the pages from `94d977cad` on their own branch `claude/matrix-pages-s880` (they work with or without the view, so they can merge first), after I read their diff. Last: the read rule from `e4ebe82c2`, file and `.apply` in one pull request, about an hour after the pages are live.
+- **Order of the applies, one at a time:** round 4 (#5648) · column grants (after #5647) · the view (after #5653) · the read rule.
+- All proofs and page tests pass on a trial merge of #5647 and the three steps (61/61, 43/43, 109/109, 63/63, 24/24, 9/9). Live at 09:21Z the view's conditions hold.
+- The line on #3358 for this compact is posted (8145563910). Rule 9's count was 2 at 09:20Z.
+
 ## NEWEST STATE, 132 (Dec 28, 09:16Z by the clock)
 
 - **COBIx cleared #5647 (`1e4bf2412`) and #5648 (`21478e14d`) at 09:14Z, before the Ready lines, so none is needed.** #5647 merges when `test` passes. #5648 merges once it is marked ready, after the site build (52263224865; the wait runs as `bzoyzgdgx`).
