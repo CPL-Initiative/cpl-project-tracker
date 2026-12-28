@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 262 (Dec 28, 21:24Z): THE FRONT PAGE'S GROWTH COUNTS FROM APRIL
+
+- **Found while checking #5696's pictures:** the growth line counted *since August 8* on a wrong reason (duplicates coming out). Read from the page's own history: on August 6 and 7 one college's records left the count (Los Angeles Pierce, units on transcripts 27,434 to 879, the whole fall of 26,329), and they came back on December 20 (1,312 to 37,028). Chaffey's rose 30,478 on December 7. So *since August 8* read the return as growth: +77,661 units transcribed, against +56,714 since April. **The helper changes it to *since April*, as on Sam's mock,** with a test; also *Napa Valley* in full and a hair of room in *+$173M*. Then new pictures, my look, and they go to Sam.
+- The question *re-upload or correction?* in `map-custom-reports.md` (August drop) has its answer: the records returned on December 20. Say so in that lane at its next change (memory row `august-2026-transcribed-drop-pierce-s651`).
+
 ## NEWEST STATE, 261 (Dec 28, 21:21Z): SAM LIKES WHAT THEY HEAR OF THE REAL FRONT PAGE
 
 - **Sam, typed Dec 28, about 1:21 PM PT:** *"Looking great!"*, after I said the real front page matches the mock closely. It answers no question and is no go for the switch: Sam has not seen pictures of the real page yet. Pictures next.
