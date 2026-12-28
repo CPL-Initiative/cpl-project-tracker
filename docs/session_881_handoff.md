@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 212 (Dec 28, 17:36Z): SAM PICKED THE LOGO, TYPED ABOUT 9:35 AM PT
+
+- **Sam's words:** *"i like this one"*, with the picture of the third direction: *Cobi* in mixed case, Young Serif, a round gold dot on the *i*, *Credit for Prior Learning Initiative* beside it (`r-cobi-logo-young-serif-gold-dot-sam-2026-12-28`). The mountain-dot version is dropped. The written name stays COBI in text; changing it is Sam's call (the program's name or identity), ask once with a real example.
+- **Logo files:** `scratchpad/logo/final_c.py` writes `cobi_logo_on_blue.svg`, `cobi_logo_on_white.svg`, `cobi_tile.svg` (browser tab); gold `#F9C64A` on blue, `#B77900` on white; Young Serif is open-licensed (SIL OFL), drawn as outlines so no font loads. In the mock through `refine11.py`; contrast passes in eight states.
+- **Next on the front end:** the mock's version 4 (base `1798478893-98d2`), its vault copy, then the build plan `docs/plans/cobi_front_end_live_build.md`.
+- **Helpers handed back, both free:** #5677 (Request Adopt) draft, green, clean, head `ea4a0204a`: read its diff and four pictures in `scratchpad/step4_work/`, show Sam, then mark ready. #5674 merged 17:31Z, **not applied: fix one outcome first** (Victor Valley 45880 opens with the page's button label *Toggle the visibility of the item detail panel*: `kb/_program_outcomes_printed.py` drops it, rebuild round 5, small pull request), then its `.apply`, then one live SELECT into `LIVE_RESULT`. Six records need a new requirements read: Sierra 10808, 12059, 37742; Victor Valley 36761; El Camino 02483; Mt. San Jacinto 08688.
+- **#5680** cleared by COBIx, waiting on `test`.
+
 ## NEWEST STATE, 211 (Dec 28, 17:32Z): SAM'S GO: COBI'S LIVE FRONT END IS BUILT FROM THE MOCK, TYPED ABOUT 9:32 AM PT
 
 - **Sam's words:** *"yes, let's go with your mock for the front end!"*, in answer to *Should I build COBI's live front end from this mock?* This is the typed go. It covers the header, the menu, the three equal figures, the ridges and the figures row of the mock's third version, with the two changes of block 210 (the logo, *Initiative*).
