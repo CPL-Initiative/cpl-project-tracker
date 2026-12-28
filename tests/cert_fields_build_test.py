@@ -4,9 +4,11 @@
 Sam, 2026-12-28: "should be an opportunity for everyone to see what's already approved and what could be adopted or
 requested. there are still hundreds of certifications out there that haven't been evaluated for credit and could be".
 Guarded here:
-  - a retired certification, an exam, one with no field code and one MAP holds under another name never reach the page;
+  - a retired certification, an exam, one with no field code and one MAP holds under another name never reach the page, nor
+    a training school's own program or another state's license;
   - two listings of one certification are one row, and two issuers' certifications of one name stay two;
   - the match reads a certification's own words beside the program's courses, and soft words alone match nothing;
+  - a board that certifies doctors reads as the weakest match whatever its words say, so it is last and never a chip;
   - CPL-AI's ratings leave out what the college credits already, what its course could adopt, limited evidence, and a
     course no program asks for;
   - a certification any California community college credits is never one to request: under another name MAP holds it, it
@@ -53,6 +55,10 @@ check("half its words or more is most, and fewer is part or one",
       str([kind("Certified Welding Inspector Bridge", "Welding", ["Welding Inspection"]), kind("Police and Public Safety Psychology", "Police Academy", ["Police Academy"]),
            kind("Certified Pharmacy Compounding Nurse", "Nursing", ["Nursing Care"])]))
 check("a match on soft words alone counts for nothing", kind("Certified Office Manager", "Office Technology", ["Office Management"]) == "")
+SOFTER = [("Designer Specialist", "Interior Design", ["Introduction to Interior Design"]), ("Certified Associate: Programmer", "Engineering", ["Programming in MATLAB"]),
+          ("General Communications Technician - Level 1", "Cybersecurity", ["Professional Communications"])]
+check("nor does a word taught in every field: a home electronics designer is no interior designer, and an interior designer still is",
+      [kind(*x) for x in SOFTER] == ["", "", ""] and kind("Certified Interior Designer", *SOFTER[0][1:]) == "all", str([kind(*x) for x in SOFTER]))
 check("nursing and nurse read as one word, pharmacology and pharmacist as two",
       C.stem("nursing") == C.stem("nurse") and C.stem("pharmacology") != C.stem("pharmacist"))
 
@@ -74,6 +80,9 @@ CATALOG = [
     row("Medical Assistant With No Field", "Someone", code=None),
     row("Automobile & Light Truck Certification - A4 Suspension & Steering", "National Institute for Automotive Service Excellence", code="47.0604"),
     row("Known To MAP Already", "Someone", map_status="in MAP"),
+    row("Bilingual Medical Assistant", "National Latino Education Inst. (NLEI)"),
+    row("Nurse Practitioner Certification", "LARA - Bureau of Professional Licensing"),
+    row("Medical Assistant Supervision", "American Board of Family Medicine"),
     {"issuer": "A row with no name", "map_status": "not in MAP"},
 ]
 LISTED = {(r.get("name"), r["issuer"]): {"t": r.get("name"), "i": r["issuer"]} for r in CATALOG}
@@ -96,6 +105,19 @@ rows_, left_ = C.candidates(AGAIN, {(r["name"], r["issuer"]): {"t": r["name"], "
 check("a retired certification listed again without the flag stays out, and another issuer's of that name stays in",
       [r["row"]["issuer"] for r in rows_] == ["Another Issuer"] and left_["retired"] == 2, str([left_, [r["row"] for r in rows_]]))
 check("the best known comes first", names[0][0].startswith("Certified Clinical"), str(names))
+check("a training school's own program and another state's license stay out, each counted", (left.get("school"), left.get("state")) == (1, 1) and not any("Bilingual" in n or "Nurse" in n for n, _ in names), str(left))
+# ── A board that certifies doctors ── Each issuer is one the catalog holds.
+SAYS = [bool(C.DOCTORS.search(i)) for i in (
+    "American Board of Professional Psychology", "American Board of Emergency Medicine (ABEM)", "American Osteopathic Board of Pathology", "American Board of Pediatric Dentistry",
+    "Board of Pharmacy Specialties", "American Board of Oral and Maxillofacial Surgeons", "American College of Sports Medicine", "National Academy of Sports Medicine",
+    "Dental Assisting National Board", "American Board of Managed Care Nursing", "American Board of Certification for Gastroenterology Nurses",
+    "American Board of Opticianry and the National Contact Lens Examiners", "American Board of Cardiovascular Perfusion")]
+check("a board of physicians, dentists, psychologists or pharmacists is known, and one of nurses, opticians or trainers is not one", SAYS == [True] * 6 + [False] * 7, str(SAYS))
+POLICE = C.titles_of("Administration of Justice", ["Patrol Procedures and Police Report Writing", "Public Safety Leadership"])
+psych = C.candidates([row("Police and Public Safety Psychology", "American Board of Professional Psychology", code="43.0107")],
+                     {("Police and Public Safety Psychology", "American Board of Professional Psychology"): {"t": "Police and Public Safety Psychology"}}, [])[0][0]
+check("Police and Public Safety Psychology shares most of its words with a police program, and reads as the weakest match all the same",
+      C.fits(psych["own"], POLICE)[0] == "most" and C.reads(psych, POLICE) == "one" and C.reads(psych, C.titles_of("Welding", [])) == "", str([C.fits(psych["own"], POLICE), C.reads(psych, POLICE)]))
 check("a row whose card is gone from the adoption page stays out", C.candidates(CATALOG[:1], {}, [])[1] == {"in MAP": 1})
 check("a name prints clean: entities, trademark signs, escapes and capitals",
       [C.clean("Implementation Professional&copy;Delta"), C.clean("Pipe \\[Certified Welder\\]"), C.clean("UPC RESIDENTIAL AND COMMERCIAL PLUMBING INSPECTOR"), C.clean("Therapist  (OTR\u00ae)")]
@@ -229,7 +251,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check("what fits no program's courses is counted, not dropped in silence", told["left"].get("no match") == 2, str(told["left"]))
     check("every line main() prints has its reason in words", all(w in " ".join(C.said(told)) for w in ("retired or retiring", "no field code", "words match no program", "right", "wrong")))
     check("a certification's line is its name, its issuer, its short form and the issuer's page, no blanks at the end",
-          health["fields"]["51.0801"][0] == ["Certified Clinical Medical Assistant (CCMA)", 0, "CCMA"] and health["issuers"][0] == ["National Healthcareer Association (NHA)", "NHA"],
+          health["fields"]["51.0801"][0] == ["Certified Clinical Medical Assistant (CCMA)", 0, "CCMA"] and health["issuers"][0] == ["National Healthcareer Association (NHA)", "NHA"]
+          and ["American Board of Family Medicine", "", 1] in health["issuers"] and sum(len(i) > 2 for i in health["issuers"]) == 1,
           str([health["fields"]["51.0801"][0], health["issuers"]]))
     check("too few pairs to measure the match, and no file is written over the last one", whole(tmp, 10)[0] is None)
     out = os.path.join(tmp, "fields")

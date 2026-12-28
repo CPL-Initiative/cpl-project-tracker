@@ -18,8 +18,9 @@ index.json is read once, when the first pathway opens. A field's certifications 
             credential and no more, so this is how its page tells CompTIA Network+ from a class called Introduction to Business.
 
 LEFT OUT, each counted and printed by main(): a retired or retiring certification, under either of its listings; an exam
-(AP and IB are not certifications); one with no field code; one MAP holds under another name (held(), below); a second listing of one already
-in; one in a field no program is in; and one whose words match no program's courses.
+(AP and IB are not certifications); a training school's own program and another state's license (NOT_OURS, below); one with
+no field code; one MAP holds under another name (held(), below); a second listing of one already in; one in a field no
+program is in; and one whose words match no program's courses.
 
 THE MATCH. A field code alone is right about four times in ten (measure(), below), so a certification is read beside the
 program's own courses: how many of its own words one course title holds, that title read with the program's. fits() names the
@@ -27,7 +28,8 @@ kind of match, and the page's 0 to 100 bar is that kind's own measured share, ne
   all    every word of the certification's own        most   half of them or more, and at least two
   part   two or more, under half; or one of two       one    one of three or more
 Words every certification carries (certified, technician, level) are no word of its own, and a match on soft words alone
-(system, management, technology) counts for nothing.
+(system, management, design) counts for nothing. A board that certifies doctors reads as the last kind whatever its words
+say, so a police academy is offered Police and Public Safety Psychology last and never as a chip.
 
 THE SELF-RECALL TEST. measure() puts the rule to the certifications MAP already holds: each takes a field code by the
 catalog's own rule, and the answer, which the rule never sees, is the programs whose own courses the crediting college's
@@ -56,6 +58,7 @@ FLOOR = 25          # a kind of match measured under this stays off the page
 LEAST = 30          # pairs a kind needs before its share is worth printing
 KINDS = ("all", "most", "part", "one")
 WHY = {"retired": "retired or retiring", "exam": "an exam, not a certification", "no field": "no field code",
+       "school": "a training school's own program", "state": "another state's license",
        "in MAP": "MAP holds it under this name", "held": "MAP holds it under another name",
        "twice": "a second listing of one already in", "no program": "in a field no program is in",
        "no match": "its words match no program's courses"}
@@ -73,6 +76,9 @@ iii iv v""".split())
 SOFT = set("""technology technologies technical tech system systems management manager managers service services information
 application applications support solutions solution administration administrator administrative operations office officer
 science business professional using""".split())
+# Taught in so many fields that one alone says nothing of a program: "design" put a home electronics certification (Designer
+# Specialist) under every Interior Design title. Beside the colleges' own credit lines (teaching(), below) it still counts.
+BROAD = set("design designs designer designers communication communications programmer programmers programming".split())
 ENDS = ("icity", "ship", "ial", "ational", "ations", "ation", "ators", "ator", "ative", "ments", "ment", "ings", "ing", "ians",
         "ian", "ions", "ion", "ists", "ist", "ants", "ant", "ance", "ers", "er", "ors", "or", "ics", "ic", "als", "al", "ed", "es", "s")
 # An acronym in parentheses says the name again: "Certified Clinical Medical Assistant (CCMA)".
@@ -110,6 +116,7 @@ def own(name):
 
 
 SOFT_STEMS = {stem(w) for w in SOFT}
+ALONE = SOFT_STEMS | {stem(w) for w in BROAD}       # no match on these alone
 
 
 def fits(mine, titles):
@@ -117,7 +124,7 @@ def fits(mine, titles):
     m = 0
     for t in titles:
         both = mine & t
-        if both - SOFT_STEMS:
+        if both - ALONE:
             m = max(m, len(both))
     n = len(mine)
     if not m:
@@ -127,7 +134,7 @@ def fits(mine, titles):
 
 def rule():
     """The word lists, as the page reads them."""
-    return {"stop": " ".join(sorted(STOP)), "plain": " ".join(sorted(PLAIN)), "soft": " ".join(sorted(SOFT_STEMS)), "ends": " ".join(ENDS)}
+    return {"stop": " ".join(sorted(STOP)), "plain": " ".join(sorted(PLAIN)), "soft": " ".join(sorted(ALONE)), "ends": " ".join(ENDS)}
 
 
 def titles_of(program_title, course_titles):
@@ -326,6 +333,17 @@ class Name:
             or any(x.startswith(y) or y.startswith(x) for x in self.said for y in b.said))
 
 
+# ── Not ours to request ──
+# Listed by Credential Engine as certifications, and read one by one (Dec 28, 2026): a school's own program is no
+# certification, and another state's license does not count here.
+NOT_OURS = {"Bell-Brown Medical Institute": "school", "National Latino Education Inst. (NLEI)": "school", "Symbol Training Institute": "school",
+            "Universal Technical Institute of Arizona": "school", "LARA - Bureau of Professional Licensing": "state", "POST Colorado": "state"}
+# A board that certifies physicians, dentists, psychologists or pharmacists. Each asks for the doctor's own license first.
+DOCTORS = re.compile(r"^(?:the )?american (?:\w+ )?board of (?!.*\bnurs).*\b(?:\w*medicine|surg\w+|physicians?|psych\w+|\w+olog(?:y|ists?)|"
+                     r"pediatrics?|orthodontics|podiatry|optometry|clinical chemistry|medical (?:physics|genetics|examiners)|nutrition)\b|"
+                     r"^american osteopathic|^board of pharmacy specialties|\bphysician certification\b", re.I)
+
+
 # ── The inputs ───────────────────────────────────────────────────────────────────────────────────────────────────────
 def program_codes(root):
     """{control number, no leading zeros: (six-digit field code or "", title)} from the state's program export."""
@@ -470,6 +488,8 @@ def candidates(catalog, listed, taken):
             drop("retired")
         elif x.get("kind") == "exam":
             drop("exam")
+        elif x.get("issuer") in NOT_OURS:
+            drop(NOT_OURS[x["issuer"]])
         elif not (x.get("cip") or {}).get("code"):
             drop("no field")
         elif not card:
@@ -483,8 +503,15 @@ def candidates(catalog, listed, taken):
             elif any(o["code"] == x["cip"]["code"] and name.twin(o["name"]) for o in out):
                 drop("twice")
             else:
-                out.append({"row": x, "code": x["cip"]["code"], "own": own(x["name"]), "name": name, "card": card})
+                out.append({"row": x, "code": x["cip"]["code"], "own": own(x["name"]), "name": name, "card": card,
+                            "doctors": bool(DOCTORS.search(x.get("issuer") or ""))})
     return out, left
+
+
+def reads(x, titles):
+    """The kind of match a candidate makes with a program's titles: a doctors' board never more than the last."""
+    kind = fits(x["own"], titles)[0]
+    return "one" if kind and x["doctors"] else kind
 
 
 def line(x, issuers):
@@ -693,7 +720,7 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
     kept = []
     for x in rows:
         near = here.get(x["code"][:5]) or []
-        hits = [p for p in near if fits(x["own"], p["titles"])[0] in bars["same" if p["code"] == x["code"] else "near"]]
+        hits = [p for p in near if reads(x, p["titles"]) in bars["same" if p["code"] == x["code"] else "near"]]
         if not hits:
             left["no program" if not near else "no match"] = left.get("no program" if not near else "no match", 0) + 1
             continue
@@ -711,7 +738,8 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
     theirs = held(issuers_of, issuers)
 
     def listed_issuers(at):
-        return [[i, short_of[i]] if short_of.get(i) else [i] for i, _ in sorted(at.items(), key=lambda kv: kv[1])]
+        return [[i, short_of.get(i) or "", 1] if DOCTORS.search(i) else [i, short_of[i]] if short_of.get(i) else [i]
+                for i, _ in sorted(at.items(), key=lambda kv: kv[1])]
     lines = credit_lines(adoption)
     told = {"measured": measured, "certs": certs, "bars": bars, "left": left, "off": off, "kept": len(kept), "held": len(theirs),
             "gone": sorted({t for t in RENAMED.values() if not lines.get(folded(t))}),
@@ -725,7 +753,8 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
         "_about": "Certifications a program's page can offer to request (kb/_cert_fields.py, written by kb/_build_adopt_page.py, "
                   "read by cpl_pathways_certs.js). Each two-digit file: fields = {six-digit field code: [[name, issuer index, "
                   "short form, the issuer's page, the card's title where it differs]]}, best known first, the catalog's "
-                  "certifications no California community college has evaluated; issuers = [[name, short name]]. Here: "
+                  "certifications no California community college has evaluated; issuers = [[name, short name, 1 where it "
+                  "certifies doctors, whose match never reads above the last kind]]. Here: "
                   "programs = {field code: the control numbers of its programs}. rule = the word lists the match reads; "
                   "measured = [right, wrong] per kind of match on the certifications MAP already holds, in the same field and "
                   "a near one (four digits); confidence = each kind's share. rated = CPL-AI's certifications ([name, issuer, "
