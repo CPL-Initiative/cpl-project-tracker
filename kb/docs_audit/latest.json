@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1804,
-    "bytes": 22114219,
+    "bytes": 22114027,
     "over_budget": 8,
     "handoff_max": 881,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 200,
-        "bytes": 8222836,
+        "bytes": 8222776,
         "over": 4
       },
       "index": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 534699,
+        "bytes": 534712,
         "over": 2
       },
       "handoff": {
         "files": 830,
-        "bytes": 7161471,
+        "bytes": 7161326,
         "over": 1
       }
     },
@@ -63,7 +63,7 @@
     },
     "vault": {
       "files": 36001,
-      "bytes": 1838580294,
+      "bytes": 1838580106,
       "heavy_bytes": 1220089737,
       "heavy_share": 0.664,
       "ignore_filters": [

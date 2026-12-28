@@ -8,9 +8,9 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 # Session 881 handoff (from Sky 880, 2026-12-28 UTC)
 
-Spend: not available; 2026-12-27T12:54Z to 2026-12-28T10:25Z.
+Spend: not available; 2026-12-27T12:54Z to 2026-12-28T10:33Z.
 
-You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (2:25 AM PT, December 28), and it refreshes this file at its close. It is a full one, because the run wrote data. Skipped: the Pipeline tab (its receipt cards draw from `kb/row_audit/latest.json`, so nothing in it is kept by hand), `kb/README.md` (each pull request brought its own rows up to date), the vault's note (one a session, written at the close) and the UI pass. Friction so far: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB; a second one is drafted, on tests that hold one day's figures.
+You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was written** (2:33 AM PT, December 28), and it refreshes this file at its close. It is a full one, because the run wrote data. Skipped: the Pipeline tab (its receipt cards draw from `kb/row_audit/latest.json`, so nothing in it is kept by hand), `kb/README.md` (each pull request brought its own rows up to date), the vault's note (one a session, written at the close) and the UI pass. Friction so far: [#5599](https://github.com/CPL-Initiative/cpl-project-tracker/issues/5599), a worktree takes 1.8 GB; a second one is drafted, on tests that hold one day's figures.
 
 **Read in order:** this file · [`my-college-action-page`](reference/lanes/my-college-action-page.md) (CPL Pathways) · [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) · [`common-subjects-reference`](reference/lanes/common-subjects-reference.md) · [`commons`](reference/lanes/commons.md) · [`eacr-exhibit-cr-adoption`](reference/lanes/eacr-exhibit-cr-adoption.md) (the Exhibits tab) · [`sierra-page-redesign`](reference/lanes/sierra-page-redesign.md) · [`implementation-funding`](reference/lanes/implementation-funding.md) · [the missing pieces plan](plans/missing_pieces_run_plan.md) · the December 27 rows of [`sam_rulings`](reference/sam_rulings.md) · COBIx's newest comments on the open pull requests and [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358).
 
@@ -18,7 +18,7 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 1. Restart the COBIx watcher in the background: `bash scripts/cobix_watch.sh <state dir>`. Clone with `--filter=blob:none`, never whole, and make a small work copy (`--no-checkout`, then sparse).
 2. The COBIx merge workflow merges; sessions do not. A high-risk or `cobix-review` pull request takes *Ready for COBIx review on <head SHA>* once `test` passes. Merge `main` in only on a real conflict, once. Never push to a cleared one, never commit `commons_data.json`, `priority_items.json` or `collect_hunts.json`.
 3. Collection comes first (`r-collection-first-sam-2026-11-20`), ranked by the M-ID cards it unblocks (`r-collect-for-mids-work-order-sam-2026-11-20`).
-4. **State at this save:** one pull request is open beside this checkpoint's: [#5656](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5656), the first of the four applies below; it is ready and waits on COBIx's verdict. Everything else the run opened has merged, #5651 last (2:02 AM PT). `main` has been green since 1:04 AM PT: its tests last passed at 2:06 AM, on #5648, and the run on #5651 was still going.
+4. **State at this save:** one pull request is open beside this checkpoint's: [#5656](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5656), the first of the four applies below; it is ready and waits on COBIx's verdict. Everything else the run opened has merged, #5651 last (2:02 AM PT). `main` has been green since 1:04 AM PT; its tests last passed at 2:27 AM, on #5651.
 
 ## Sam's words, December 27
 - **About 4:18 PM PT, the newest,** asked with the six saves that leave named: *"Take the old list off"*. Done the same afternoon (#5630).
@@ -32,13 +32,13 @@ You are Sky 881. **This checkpoint saves: Sky 880 was still working when it was 
 - **A pathway in CPL Pathways opens on one page, drawn from start to end** ([#5650](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5650)), looked at live seven minutes after the merge.
 - **The old Exhibits list is off its tab** ([#5630](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5630), #5636), seen live. The tab opens on *Rules*, and the titles are in College Collections.
 - **`main` is mended** ([#5645](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5645), #5649). Eight test files failed after the site build of 5:53 PM PT, most of them because they held one day's figures, and it read red until 1:04 AM. So the first bullet of the night section below is done.
-- **Eight programs that had no catalog record** ([#5651](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5651)): San Francisco's four are live since 2:04 AM PT, and Skyline's four follow. All 142 programs with no record at the two colleges have a verdict: 129 are not in the current catalog.
+- **Eight programs that had no catalog record** ([#5651](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5651)): all eight are live, San Francisco's four since 2:04 AM PT and Skyline's four since 2:26 AM. All 142 programs with no record at the two colleges have a verdict: 129 are not in the current catalog.
 - **Pages and database read the same columns** (#5638, #5647, #5653, #5654 and #5655 are merged; the applies are first in the list below).
 - **Also:** the page reader's procedure line gives counts and the time (#5634); the night run's Los Medanos outlines, credential watch and rows (#5641, #5643, #5644).
 
 ## Next, in order
 1. **Four applies, one at a time,** each on its own branch off the newest `main`, with `cobix-review`; the first three change only `kb/migrations/.apply`. After each, open the pages that read those tables. (1) The column grants, [#5656](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5656), open. (2) The Team & RACI matrix by name: `kb/migrations/2026-12-28_s880_matrix_names_view.sql`, name `s880_matrix_names_view`. (3) The funding settings row: `kb/migrations/2026-12-28_s880_column_grants_funding_settings.sql`, name `s880_column_grants_funding_settings`, before 6 AM PT, then the live funding page at once. (4) That matrix's read rule, file and `.apply` together, from `claude/matrix-names-s880`, not before 3 AM PT.
-2. **The catalog records and the receipts** ([`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md)): Skyline's four of #5651 by the command in `kb/program_requirements_college/hand_filed_20261228_missing.json`, a live read of the eight, then one pull request from `claude/outcomes-live-results-s880`: rebase, `python3 kb/_program_outcomes_add.py --round 3`, then `--round 4`, `--check`, and the test that San Francisco's 45768 stays out of that college's program count.
+2. **The catalog records and the receipts** ([`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md)): a live read of the eight, then one pull request from `claude/outcomes-live-results-s880`: rebase, `python3 kb/_program_outcomes_add.py --round 3`, then `--round 4`, `--check`, and the test that San Francisco's 45768 stays out of that college's program count.
 3. **CPL Pathways** ([`my-college-action-page`](reference/lanes/my-college-action-page.md)): the course, *Get credit* and the student's list are in work on `claude/pathways-course-s880`; then search and the college view; then *Request Adopt*. The plan's file goes onto `main` with its two Rio Hondo sentences corrected.
 4. **Program outcomes at the five colleges that print one set for a department,** 585 records: Victor Valley, El Camino, Mt. San Jacinto, Sierra and Cañada.
 5. **The next colleges with no catalog record,** by the check San Francisco and Skyline had: Ohlone 48, Mt. San Antonio 45, then four with 41 each ([plan](plans/missing_pieces_run_plan.md)).
@@ -66,7 +66,7 @@ The parts of CPL Pathways the walk never pressed, then the walk's own pull reque
 - After a merge, open the live page as a first-time visitor, wide and on a phone.
 - A live write needs a named ruling, Sam's typed yes and a receipt. A host that is listed or refuses is never routed around, and neither is a guard. Credit from another college reads *Planned*, on the public slides alone.
 
-**Held by Sky 880 at this save:** the applies and the loads above, which the session runs itself, and a helper on the course view of CPL Pathways. The closing save names every check-in, subscription and watch.
+**Held by Sky 880 at this save:** the applies above, which the session runs itself, and a helper on the course view of CPL Pathways. The closing save names every check-in, subscription and watch.
 
 *Greetings, you are Sky 881, see Sky 880's handoff — [`docs/session_881_handoff.md`](https://github.com/CPL-Initiative/cpl-project-tracker/blob/main/docs/session_881_handoff.md) — let's keep rolling with our queue.*
 

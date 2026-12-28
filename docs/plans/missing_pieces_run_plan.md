@@ -155,8 +155,7 @@ the 142 programs at San Francisco and Skyline.
 
 **Next, in order:**
 
-1. Skyline's four of the eight records of #5651 (San Francisco's four are live since 2:04 AM PT), then a live read of the
-   eight.
+1. A live read of the eight records of #5651, all loaded by 2:26 AM PT.
 2. The live read of rounds 3 and 4 on their receipts (`claude/outcomes-live-results-s880`).
 3. Program outcomes at the five colleges that print one set for a whole department, 585 records.
 4. The missing catalog records at the next colleges, by the same check: Ohlone 48, Mt. San Antonio 45, then the four with
