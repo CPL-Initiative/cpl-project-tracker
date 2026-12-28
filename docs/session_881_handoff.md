@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 171 (Dec 28, 12:59Z by the clock)
+
+- **Hung runners, not a test failure:** `lints (2)` on #5657 and #5665 and `suite (3)` on #5665 sat on *checkout* from 12:06Z to 12:57Z. I stopped both runs and ran the hung jobs once more at 12:58Z (the one re-run each may have): runs 52291292950 and 52291390810, attempt 2. Both pull requests are ready and low risk, so each merges by itself on a green `test`.
+- **The exhibit names' mend** stands at `e342593b4` in `official`, its helper still at work, no pull request yet. **The plain label** has two uncommitted files in `links`, its helper still at work.
+- **Check-in:** 13:52Z (`trig_01SSbyaj9TvVKc3LaVvrMH58`). `main` is green on `7eaa38b96`.
+
 ## NEWEST STATE, 170 (Dec 28, 12:20Z by the clock)
 
 - **THE TITLE FAULT IS REAL, checked on the files myself** (`kb/exhibits_adoption.json`, the copy of December 3 against today's: 7,403 exhibits then, 7,903 now, 78 gone, 76 of them named only under a spelling with a spacing fault): Advanced Placement *AP: Environmental  Science*, *AP:  Human Geography*, *AP U.S. History,  Area 4*, each written with two spaces until someone tidied it in MAP, as Sam asked on December 15. The mend is with `a19c4c9663d406989` (worktree `official`, `claude/exhibit-names-survive-spacing-s880`). Told to Sam at the close of this turn. **After it merges:** one site build, then the 76 are back in the file; then #5666 with the hold left in place.
