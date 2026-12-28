@@ -1,0 +1,38 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second round, read 5 at Mt. San Antonio College. The reader's view keeps a page's first eight hidden tabs (kb/_program_requirements_pilot.py, tabPanels), and the Adult Basic Education page has nine: Services, Courses, seven certificates. The ninth is Financial and Database Management, the title of 36115, so runs 52390356886 and 52392929076 printed its name and none of its text. This read opens the page's tabs first, so the last one shows and prints with the page. The second page is the Cal-GETC certificate, for the address its own words \"Cal-GETC link\" lead to. 2 loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Mt. San Antonio College",
+ "questions": {
+  "ninth_tab": "What the tab Financial and Database Management prints: its award, the state's control number, its courses and its outcomes.",
+  "pattern": "Which page the Cal-GETC certificate sends its reader to for the courses."
+ },
+ "keywords": [
+  "#\\s?\\d{5}",
+  "Financial and Database",
+  "getc",
+  "certificate"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "ninth_tab"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+   "expand": true,
+   "capture_view": true,
+   "rows": ".",
+   "why": "36115, Financial and Database Management: the page's ninth tab"
+  },
+  {
+   "answers": [
+    "pattern"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/california-general-education-transfer-curriculum-certificate/",
+   "links": "getc",
+   "links_cap": 60,
+   "why": "45046: where the certificate's page sends the reader for the pattern"
+  }
+ ]
+}
