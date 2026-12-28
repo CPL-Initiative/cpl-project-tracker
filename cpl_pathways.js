@@ -3227,11 +3227,6 @@
     return { chip: chip, pop: pop };
   }
 
-  /* A course card (the mock's, Sam, 2026-12-27; his compact cards before it, 2026-11-27): its code, which opens the course
-     beside the page, and its units; its title, with the code of any course that may stand in for it; then the marks it
-     carries. CPL where a credential earns the course here; You have this, once a student says so; and Adopt, as a college
-     sees the page, where a credential could. The card's other details sit in its hidden region (.cplpw-rmore), which
-     moves into the sidebar while the sidebar is open. Its look is cpl_pathways_way.js's. */
   // What a course asks of a student, in the page's words: its units (short on the card, whole in its panel) and its rule.
   function roepAsk(rec, c, b) {
     var m = roepMeasure(rec), info = (rec.display.courses || {})[c.code] || {};
@@ -3246,6 +3241,11 @@
   }
   // The course's name on the page. One the state's file has no title for takes its shared course's.
   function roepTitle(info) { return info.title || ((info.ids || []).filter(function (x) { return x && x.title; })[0] || {}).title || ""; }
+  /* A course card (the mock's, Sam, 2026-12-27; his compact cards before it, 2026-11-27): its code, which opens the course
+     beside the page, and its units; its title, with the code of any course that may stand in for it; then the marks it
+     carries. CPL where a credential earns the course here; You have this, once a student says so; and Adopt, as a college
+     sees the page, where a credential could. The card's other details sit in its hidden region (.cplpw-rmore), which
+     moves into the sidebar while the sidebar is open. Its look is cpl_pathways_way.js's. */
   function roepTile(rec, c, b) {
     var courses = rec.display.courses || {};
     var m = roepMeasure(rec);

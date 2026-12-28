@@ -8,11 +8,11 @@
 //       with the --map-crimson token, which both HTMLs define in light and dark; only CPL-here courses carry it.
 //   (c) hover and focus show a tooltip naming each exhibit that gives CPL for the course, with its type.
 //   (d) a click opens the bottom bar with a frame of the college's landing page on the course's valid codes, the
-//       "CPL for this course" list beside it, and Close; a code holding "&" is dropped; no landing page means no frame
-//       and a sentence saying so.
+//       credentials that earn it and the last steps beside it, and Close; a code holding "&" is dropped; no landing page
+//       means no frame and a sentence saying so.
 //   (e) the course code opens a sidebar beside the view, Close in its top row, with the cleaned COCI description, the
-//       exhibits with CPL here, and Get credit on one exhibit; it resizes from the keyboard; Close puts the card's
-//       details back.
+//       credentials that earn the course here, and Get credit on one exhibit; it resizes from the keyboard; Close puts
+//       the card's details back. What else it says is tests/cpl_pathways_course.test.js's.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_compact_cards.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -53,6 +53,7 @@ async function render(landingRows) {
   const T = w.CPL_PATHWAYS_TAB;
   const root = w.document.getElementById("cpl-pathways-root");
   const rec = JSON.parse(JSON.stringify(w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158")));
+  rec.display.courses["IWAP 40.09"].coci = { status: "Inactive", program_ccn: "CCC000584685" };   // a card with a detail of its own
   T._roepView.lay = "req"; T._roepView.who = "college";
   T._renderRoepProgram(root, rec);
   await tick();
@@ -155,8 +156,8 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   check("(d) its top row says Get credit at the college, the course, and Close",
     bar && /^Get credit at Cerritos College$/.test(bar.querySelector(".cplpw-gbar-top h3").textContent) && /IWAP 40\.50/.test(bar.querySelector(".cplpw-gbar-top .what").textContent) &&
     bar.querySelector(".cplpw-gbar-top button.cplpw-gbar-close").textContent === "Close");
-  check("(d) beside the frame, the CPL for this course", bar && /CPL for this course/.test(bar.querySelector(".list").textContent) &&
-    bar.querySelectorAll(".list li").length === ex50.length);
+  check("(d) beside the frame, the credentials that earn the course, and the last steps", bar && bar.querySelector(".list h4").textContent === "The list a student brings" && /Any one of these can earn IWAP 40\.50\./.test(bar.querySelector(".list").textContent) &&
+    bar.querySelectorAll(".list li").length === ex50.length && bar.querySelectorAll(".steps li").length === 3, bar && bar.textContent.slice(0, 200));
   check("(d) the control says the bar is open", cpl.getAttribute("aria-expanded") === "true" && cpl.getAttribute("aria-controls") === bar.id);
   // The host sticks, not the bar inside it: a bar stuck inside a host of its own size sat at the end of the page.
   check("(d) the bar stays at the bottom of the window", /"\.cplpw-gbar-host \{ position:sticky; bottom:0;/.test(SRC) && !/"\.cplpw-gbar \{[^}]*sticky/.test(SRC));
@@ -174,7 +175,7 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   await tick();
   const nbar = none.root.querySelector(".cplpw-gbar");
   check("(d) no landing page on file: no frame, and a sentence saying so",
-    nbar && !nbar.querySelector("iframe") && !nbar.querySelector("a") && /Cerritos College has no MAP landing page on file/.test(nbar.textContent));
+    nbar && !nbar.querySelector("iframe") && !nbar.querySelector(".page a") && /Cerritos College has no MAP landing page on file/.test(nbar.textContent));
 
   // (e) the sidebar
   fire(w, code50, "click");
@@ -197,10 +198,9 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
   check("(e) the description shows cleaned: no _x000D_, no mojibake",
     desc && desc.textContent === "This course acquaints the apprentice with the trade’s specifications. It covers safety.", desc && desc.textContent);
   const hereSec = side.querySelector(".cplpw-rhere");
-  check("(e) Exhibits with CPL here lists each exhibit with title, type and code",
-    hereSec && hereSec.querySelector("h4").textContent === "Exhibits with CPL here (" + ex50.length + ")" &&
-    hereSec.querySelector(".t").textContent === ex50[0].credential && new RegExp("Credit by exam · MAP exhibit " + ex50[0].exhibit).test(hereSec.querySelector(".k").textContent));
-  check("(e) the card's details moved in, and the card holds none while open", !t50.querySelector(".cplpw-rmore") && side.querySelector(".cplpw-rmore"));
+  check("(e) the credentials that earn it here, each with its name, type and exhibit",
+    hereSec && hereSec.querySelector("h4").textContent === "Credentials that earn it at Cerritos" && hereSec.querySelectorAll("li").length === ex50.length &&
+    hereSec.querySelector(".t").textContent === ex50[0].credential.replace(/\s*—\s*/g, ", ") && new RegExp("Credit by exam · MAP exhibit " + ex50[0].exhibit).test(hereSec.querySelector(".k").textContent));
   const go = hereSec.querySelector("button.cplpw-rgo");
   fire(w, go, "click");
   await tick();
@@ -216,13 +216,19 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
     /"\.cplpw-cside \{[^"]*max-width:calc\(100% - 376px\)/.test(SRC) && /@media \(max-width: 899px\) \{ \.cplpw-cside \{ position:fixed;/.test(SRC));
   const adoptCode = Object.keys(courses).find((k) => courses[k].adopt);
   fire(w, side.querySelector(".cplpw-cside-close"), "click");
-  check("(e) Close shuts the sidebar and puts the details back on the card",
-    !root.querySelector(".cplpw-cside") && t50.querySelector(".cplpw-rmore") && t50.querySelector(".cplpw-rmore").hidden && code50.getAttribute("aria-expanded") === "false");
+  check("(e) Close shuts the sidebar", !root.querySelector(".cplpw-cside") && code50.getAttribute("aria-expanded") === "false");
+  const t09 = tileOf(r, "IWAP 40.09"), kept = t09.querySelector(".cplpw-rmore");
+  check("(e) a card's own details wait on it, unseen", kept && kept.hidden && /Inactive on this program/.test(kept.textContent), kept && kept.textContent);
+  fire(w, t09.querySelector(".cplpw-rcode"), "click");
+  await tick();
+  check("(e) they move into its sidebar, and the card holds none while open", !t09.querySelector(".cplpw-rmore") && root.querySelector(".cplpw-cside").contains(kept) && !kept.hidden);
+  fire(w, root.querySelector(".cplpw-cside-close"), "click");
+  check("(e) and Close puts them back", t09.contains(kept) && kept.hidden);
   const ta = tileOf(r, adoptCode);
   fire(w, ta.querySelector(".cplpw-rcode"), "click");
   await tick();
-  check("(e) a course another college gives CPL for shows its Could adopt note in the sidebar",
-    /Could adopt/.test(root.querySelector(".cplpw-cside").textContent), adoptCode);
+  check("(e) a course another college gives CPL for names that credential in the sidebar",
+    /Another credential could also earn it/.test(root.querySelector(".cplpw-cside .could").textContent) && root.querySelectorAll(".cplpw-cside .could li").length > 0, adoptCode);
   check("(e) a course with no COCI control number says so", /No COCI description is on file for /.test(root.querySelector(".cplpw-cside .dtext").textContent),
     root.querySelector(".cplpw-cside .dtext").textContent);
   root.querySelector(".cplpw-cside").dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));

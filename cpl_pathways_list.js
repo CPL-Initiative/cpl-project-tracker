@@ -35,7 +35,7 @@
       IN + " .cplpyl tr { padding:12px 0; border-top:1px solid var(--border); } " + IN + " .cplpyl tbody th, " + IN + " .cplpyl td { border:0; padding:0 0 6px; } " +
       IN + " .cplpyl td { display:grid; grid-template-columns:120px minmax(0, 1fr); } " + IN + " .cplpyl td::before { content:attr(data-label); color: var(--text-muted); font-size:.94rem; } }",
     // On paper: the list alone, with every course named.
-    "@media print { " + IN + " .cplpyl .codes[hidden] { display:block; } " + IN + " .cplpyl .steps { display:none; } " + IN + ".listing .cplpw-cside, " + IN + ".listing .cplpw-gbar-host { display:none; } }"
+    "@media print { " + IN + " .cplpyl .codes[hidden] { display:block; } " + IN + " .cplpyl td button, " + IN + " .cplpyl .steps { display:none; } " + IN + ".listing .cplpw-cside, " + IN + ".listing .cplpw-gbar-host { display:none; } }"
   ].join("\n");
   function ensureCss() {
     if (document.getElementById("cplpyl-css")) return;
@@ -84,7 +84,7 @@
       else {
         var list = el("p", "codes", codes.map(course).join("; ") + "."), word = t.F.word("Show the courses", function () { list.hidden = !list.hidden; word.textContent = list.hidden ? "Show the courses" : "Hide the courses"; word.setAttribute("aria-expanded", String(!list.hidden)); });
         list.hidden = true; list.id = "cplpyl-codes-" + (++seq);
-        word.setAttribute("aria-expanded", "false"); word.setAttribute("aria-controls", list.id); word.className += " cplpf-noprint";
+        word.setAttribute("aria-expanded", "false"); word.setAttribute("aria-controls", list.id);
         kids = [t.plain.many(codes.length, "course"), sum.units ? el("small", null, sum.units) : null, word, list];
       }
       tr = el("tr", null, [cell("th", "", [el("b", null, name), el("small", null, note)]), cell("td", "It can count for", kids.filter(Boolean)), cell("td", "Ask at", [at])]);

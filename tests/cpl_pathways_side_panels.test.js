@@ -11,12 +11,12 @@
 //   (a) a card with a Could adopt or For consideration credential gets ONE chip (adopt_panel.js, #3412 item 4) naming
 //       a granting college, its own region first, and how many more; the panel lists every exhibit with its issuer,
 //       units, colleges and a checkbox, and checking two sends one intake row for both; a card with neither gets none;
-//   (b) the SLOs word appears only on a course with collected rows, says which kinds it holds, matches codes printed
-//       with or without a space or hyphen, reads the college's index once, and a failed read claims nothing;
-//   (c) the panel is a labeled non-modal dialog showing the newest read of each kind, SLOs before objectives, and
-//       Escape shuts it with focus back on the word;
-//   (d) the chip shows on CPL Pathways and the Library whichever tab's listener runs last, hides elsewhere, and the
-//       two tabs map the bar's tokens with one string;
+//   (b) a course's outcomes show only where rows were collected, under codes printed with or without a space or hyphen;
+//       the college's index is read once, and a failed read claims nothing;
+//   (c) the course's panel shows the newest read of each kind, outcomes in sight and objectives folded, and Escape shuts
+//       it with focus back on the code; the word on a line of courses opens the same in a labeled non-modal dialog;
+//   (d) the chip shows on CPL Pathways and the Library whichever tab's listener runs last, hides elsewhere and on a
+//       program's own page, whose header offers her, and the two tabs map the bar's tokens with one string;
 //   (e) Ask Sierra opens her side bar with the program's question when the bar has loaded, and keeps its link otherwise;
 //   (f) the tab lifts the shell's 1400px cap;
 //   (g) the workbook reports its steps only to a caller that asks, and the visual page shows a bar, the step in a live
@@ -176,52 +176,74 @@ function tile(root, code) { return DRIVE.cardOf(root.ownerDocument.defaultView, 
     w.close();
   }
 
-  // (b) and (c) the SLOs word and the panel.
+  // (b) and (c) a course's learning outcomes, in the course's own panel (cpl_pathways_course.js), and the word that opens
+  // them where the tab still lists courses on a line (_outcomeSlot).
   {
     const index = [{ course_code: "IWAP40.07", kind: "slo" }, { course_code: "IWAP 40.07", kind: "objective" }, { course_code: "IWAP-40.50", kind: "slo" }];
     const rows = [
       { course_code: "IWAP 40.07", kind: "slo", heading: "Student Learning Outcomes", outcomes: ["Old outcome."], fingerprint: "o", read_run: 2, source_kind: "course_outline", source_url: "https://example.org/old" },
       { course_code: "IWAP 40.07", kind: "objective", heading: "Course Objectives", outcomes: ["Describe the apprenticeship agreement."], fingerprint: "b", read_run: 3, source_kind: "course_outline", source_url: "https://example.org/cor" },
-      { course_code: "IWAP40.07", kind: "slo", heading: "Student Learning Outcomes", outcomes: ["Identify jobsite hazards.", "Explain the trade's history."], fingerprint: "a", read_run: 3, source_kind: "course_outline", source_url: "https://example.org/cor", loaded_at: "2026-11-10T12:00:00Z" }];
-    const { w, T, root, calls } = freshWindow((u) => /course_outcomes\?select=course_code,kind&/.test(u) ? index : rows);
+      { course_code: "IWAP40.07", kind: "slo", heading: "Student Learning Outcomes", outcomes: ["Identify jobsite hazards.", "Explain the trade's history."], fingerprint: "a", read_run: 3, source_kind: "course_outline", source_url: "https://example.org/cor", loaded_at: "2026-11-10T12:00:00Z" },
+      { course_code: "IWAP-40.50", kind: "slo", heading: "Student Learning Outcomes", outcomes: ["Set a mixed base."], fingerprint: "c", read_run: 3, source_kind: "course_outline", source_url: "https://example.org/cor50" }];
+    const { w, T, root, calls } = freshWindow((u) => /course_outcomes\?select=course_code,kind&/.test(u) ? index : /course_outcomes\?/.test(u) ? rows.filter((r) => u.includes('"' + r.course_code + '"')) : []);
     const rec = record(w, "Cerritos College", "42158");
     T._renderRoepProgram(root, rec);
     await wait(40);
-    const word = (code) => { const t = tile(root, code); return t && t.querySelector(".cplpw-outword"); };
-    check("(b) a course with SLOs and objectives says both", word("IWAP 40.07") && word("IWAP 40.07").textContent === "SLOs and objectives",
-      word("IWAP 40.07") && word("IWAP 40.07").textContent);
-    check("(b) a course with SLOs alone says SLOs, its code printed with a hyphen", word("IWAP 40.50") && word("IWAP 40.50").textContent === "SLOs");
-    check("(b) a course with nothing collected has no word", !word("IWAP 40.56"));
-    const b = word("IWAP 40.07");
-    check("(b) the word is a button that names its dialog", b && b.tagName === "BUTTON" && b.getAttribute("aria-haspopup") === "dialog" &&
-      b.getAttribute("aria-controls") === "cplpw-panel" && /IWAP 40\.07/.test(b.getAttribute("aria-label")));
+    check("(b) no card carries the word now that the course's panel shows them", !root.querySelector(".cplpw-rtile .cplpw-outword"));
+    const code = (c) => tile(root, c).querySelector(".cplpw-rcode"), panel = () => root.querySelector(".cplpw-cside");
+    const open = async (c) => { code(c).dispatchEvent(new w.Event("click", { bubbles: true })); await wait(40); return panel(); };
+    let P = await open("IWAP 40.07");
+    const learn = P.querySelector(".learn"), aims = P.querySelector(".aims");
+    check("(c) it opens as a named region beside the page, never a dialog over it", P.tagName === "ASIDE" && P.parentNode.classList.contains("cplpw-rsplit") && w.document.getElementById(P.getAttribute("aria-labelledby")).textContent === "IWAP 40.07" && code("IWAP 40.07").getAttribute("aria-controls") === P.id && code("IWAP 40.07").getAttribute("aria-expanded") === "true");
+    const q = decodeURIComponent(calls.filter((u) => /course_outcomes/.test(u)).pop());
+    check("(c) it names both kinds, so an objective never stands in for an SLO", /kind=in\.\(slo,objective\)/.test(q), q);
+    check("(c) it reads both of the course's printed codes", /course_code=in\.\("IWAP40\.07","IWAP 40\.07"\)|course_code=in\.\("IWAP 40\.07","IWAP40\.07"\)/.test(q), q);
+    check("(c) the outcomes in sight, the objectives folded below them and counted", [...learn.querySelectorAll("li")].map((x) => x.textContent).join(" | ") === "Identify jobsite hazards. | Explain the trade's history." &&
+      !aims.hidden && aims.querySelector("details:not([open]) > summary").textContent === "Course objectives (1)" && /apprenticeship agreement/.test(aims.textContent) && !/apprenticeship agreement/.test(learn.textContent), [learn.textContent, aims.textContent]);
+    check("(c) an older read of a kind is not shown", !/Old outcome/.test(P.textContent));
+    check("(c) each list names where it was printed", [learn, aims].every((x) => { const a = x.querySelector(".src a"); return a && a.getAttribute("href") === "https://example.org/cor" && a.target === "_blank"; }));
+    P.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    check("(c) Escape shuts it and hands focus back to the code", !panel() && w.document.activeElement === code("IWAP 40.07") && code("IWAP 40.07").getAttribute("aria-expanded") === "false");
+    P = await open("IWAP 40.50");
+    check("(b) a code the outline prints with a hyphen finds its outcomes, and claims no objectives", /Set a mixed base\./.test(P.querySelector(".learn").textContent) && P.querySelector(".aims").hidden);
+    P = await open("IWAP 40.56");
+    check("(b) a course with nothing collected says so", /Not collected for this course yet\./.test(P.querySelector(".learn").textContent) && P.querySelector(".aims").hidden, P.querySelector(".learn").textContent);
     T._renderRoepProgram(root, rec);
     await wait(40);
     check("(b) the college's index is read once across re-renders",
       calls.filter((u) => /select=course_code,kind&/.test(decodeURIComponent(u))).length === 1);
-
-    word("IWAP 40.07").dispatchEvent(new w.Event("click", { bubbles: true }));
-    await wait(40);
-    const panel = w.document.getElementById("cplpw-panel");
-    check("(c) the panel opens as a labeled non-modal dialog", panel && !panel.hidden && panel.getAttribute("role") === "dialog" &&
-      panel.getAttribute("aria-modal") === "false" && w.document.getElementById(panel.getAttribute("aria-labelledby")).textContent === "SLOs and objectives");
-    const q = decodeURIComponent(calls[calls.length - 1]);
-    check("(c) it names both kinds, so an objective never stands in for an SLO", /kind=in\.\(slo,objective\)/.test(q), q);
-    check("(c) it reads both of the course's printed codes", /course_code=in\.\("IWAP40\.07","IWAP 40\.07"\)|course_code=in\.\("IWAP 40\.07","IWAP40\.07"\)/.test(q), q);
-    const heads = [...panel.querySelectorAll(".cplpw-outblock h3")].map((h) => h.textContent);
-    check("(c) SLOs first, then objectives, each counted", heads.join(" | ") === "Student learning outcomes (2) | Course objectives (1)", heads.join(" | "));
-    check("(c) an older read of a kind is not shown", !/Old outcome/.test(panel.textContent));
-    check("(c) each list names where it was printed", [...panel.querySelectorAll(".cplpw-outblock a")].every((a) => a.getAttribute("href") === "https://example.org/cor" && a.target === "_blank"));
-    panel.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-    check("(c) Escape shuts it and hands focus back to the word", panel.hidden && w.document.activeElement === word("IWAP 40.07"));
     check("(c) the outcome rows pick the newest run of each kind",
-      T._currentOutcomeRows(rows).map((r) => r.fingerprint).sort().join(",") === "a,b");
+      T._currentOutcomeRows(rows.slice(0, 3)).map((r) => r.fingerprint).sort().join(",") === "a,b");
+
+    // The word, on a course that stands on a line of its own.
+    const line = w.document.createElement("p"), words = {};
+    w.document.body.appendChild(line);
+    for (const c of ["IWAP 40.07", "IWAP 40.50", "IWAP 40.56"]) { const at = T._outcomeSlot("Cerritos College", c, "Title"); line.appendChild(at); await wait(20); words[c] = at.querySelector(".cplpw-outword") || (at.classList.contains("cplpw-outword") ? at : null); }
+    const b = words["IWAP 40.07"];
+    check("(b) a course with SLOs and objectives says both", b && b.textContent === "SLOs and objectives", b && b.textContent);
+    check("(b) a course with SLOs alone says SLOs, its code printed with a hyphen", words["IWAP 40.50"] && words["IWAP 40.50"].textContent === "SLOs");
+    check("(b) a course with nothing collected has no word", !words["IWAP 40.56"]);
+    check("(b) the word is a button that names its dialog", b && b.tagName === "BUTTON" && b.getAttribute("aria-haspopup") === "dialog" &&
+      b.getAttribute("aria-controls") === "cplpw-panel" && /IWAP 40\.07/.test(b.getAttribute("aria-label")));
+    b.dispatchEvent(new w.Event("click", { bubbles: true }));
+    await wait(40);
+    const dialog = w.document.getElementById("cplpw-panel");
+    check("(c) its panel opens as a labeled non-modal dialog", dialog && !dialog.hidden && dialog.getAttribute("role") === "dialog" &&
+      dialog.getAttribute("aria-modal") === "false" && w.document.getElementById(dialog.getAttribute("aria-labelledby")).textContent === "SLOs and objectives");
+    const heads = [...dialog.querySelectorAll(".cplpw-outblock h3")].map((h) => h.textContent);
+    check("(c) SLOs first, then objectives, each counted", heads.join(" | ") === "Student learning outcomes (2) | Course objectives (1)", heads.join(" | "));
+    dialog.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    check("(c) Escape shuts it and hands focus back to the word", dialog.hidden && w.document.activeElement === b);
+    w.close();
   }
   {
     const { w, T, root } = freshWindow(() => new Error("Failed to fetch"));
     T._renderRoepProgram(root, record(w, "Cerritos College", "42158"));
+    const line = w.document.body.appendChild(w.document.createElement("p"));
+    line.appendChild(T._outcomeSlot("Cerritos College", "IWAP 40.07", "Title"));
     await wait(40);
-    check("(b) a failed read claims no outcomes", !root.querySelector(".cplpw-outword"));
+    check("(b) a failed read claims no outcomes", !w.document.querySelector(".cplpw-outword"));
+    w.close();
   }
 
   // (d) and (e) Ask Sierra.
@@ -250,6 +272,7 @@ function tile(root, code) { return DRIVE.cardOf(root.ownerDocument.defaultView, 
 
     const rec = record(w, "Cerritos College", "42158");
     T._renderRoepProgram(root, rec);
+    check("⭐ (d) a program's page, which offers her in its header, leaves the floating chip out, whichever listener runs last", chips[chips.length - 1] === false && fire("cpl-pathways") === false && fire("library") === true && fire("cpl-pathways") === false, JSON.stringify(chips));
     const ask = root.querySelector("a.cplpw-rask");
     const ev = new w.MouseEvent("click", { bubbles: true, cancelable: true });
     ask.dispatchEvent(ev);

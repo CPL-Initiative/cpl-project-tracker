@@ -661,22 +661,22 @@
     now.k = k;
     var part = k.part || {}, was = now.open || "", is = part.list ? "list" : part.credit ? "credit " + part.course : part.course ? "course " + part.course : "", C = window.CPL_PATHWAYS_COURSE;
     if (is === was) return;
-    now.open = is;
-    if (/^course/.test(was)) k.P.drop();
+    now.open = is; now.extra = null;
+    if (/^course/.test(was) || was === "list" || now.adding && (part.credit || part.list)) putAway(k);
     if (/^credit/.test(was)) k.P.dropBar();
     if (was === "list" || is === "list") {
-      if (now.adding || was === "list") k.P.drop();
       if (now.page) { now.split.removeChild(now.page); now.page = null; }
       [now.path, now.main, now.side].forEach(function (n) { n.hidden = is === "list" || n === now.path && now.stops.length === 0; });
       now.have.hidden = is === "list" || !now.count;
       now.box.classList.toggle("listing", is === "list");
       if (is === "list") now.split.insertBefore(now.page = window.CPL_PATHWAYS_LIST.page(kit()), now.split.firstChild);
-      else paintHave();
     }
-    if (part.credit && now.adding) k.P.drop();
-    if (part.credit) C.credit(kit(), part.course, opener);
-    else if (part.course) C.panel(kit(), part.course, opener);
+    paintHave();
+    if (part.credit) now.extra = C.credit(kit(), part.course, opener);
+    else if (part.course) now.extra = C.panel(kit(), part.course, opener);
   }
+  // The sidebar leaves for another part of the page, the list to tick with it.
+  function putAway(k) { k.P.drop(); now.adding = false; now.list = null; now.box.classList.remove("adding"); }
   // What those files share with the page: its words, what the student has, and the ways on from it.
   function kit() {
     var k = now.k, rec = k.rec, info = rec.display.courses || {}, areas = geAreas(k);
@@ -709,6 +709,7 @@
     now.k = k; now.stops = stops(k); now.at = own(now.stops, k.at); now.way = k.way ? k.way.id : "";
     var had = now.path.contains(document.activeElement), p = path(now.stops), at = p.querySelector("[aria-current]");
     now.sheet.replaceChild(p, now.path); now.path = p;
+    if (now.open === "list") p.hidden = true;
     if (had && at) at.focus({ preventScroll: true });
     if (now.at || were) paintMain(); else paintWay();
   }
@@ -734,7 +735,8 @@
     return row;
   }
   function paintHave(tell) {
-    if (now.page && tell) now.page._paint();
+    // What is open besides takes in what a student just added or cleared.
+    if (tell) [now.page, now.extra].forEach(function (n) { if (n && n._paint) n._paint(); });
     if (!now.count) return;
     var k = now.k, t = ticks(k), n = t.groups.length + t.codes.length, on = n > 0 || now.adding, l = left(k), none = "No account, and nothing is stored.", g = got(k);
     now.have.className = "cplpy-have" + (now.adding ? " open" : "");
@@ -1068,6 +1070,7 @@
   /* ── The list of what a student has, beside the courses (above them on a phone) ── */
   var SHOWN = 8;
   function openList(by) {
+    if (/^credit/.test(now.open || "")) now.k.closePart({});
     var from = by && by.nodeType ? by : now.add, k = now.k, m = mineAt(k.rec.college), body = el("div", "cplpw-cside-body"), g = now.creds.groups, page = now;
     function door(x) {
       return el("p", "cplpy-door", ["Ask through ", out("https://creditforbeingyou.org/main/student", "Credit for Being You"), ", the CPL student portal. Add there: " + BRING[x.kind] + "."]);

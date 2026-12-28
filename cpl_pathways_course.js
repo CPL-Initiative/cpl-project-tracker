@@ -89,9 +89,14 @@
     var who = el("section", "who"), more = tile && tile.querySelector(".cplpw-rmore");
     if (asks.group) who.appendChild(el("p", "grp", asks.group));
     if (more && more.firstChild) { more.hidden = false; who.appendChild(more); }
-    var yours = through(t, code);
-    if (yours) who.appendChild(yours);
-    if (who.firstChild) add(who);
+    function yours() {
+      var was = who.querySelector(".got"), is = through(t, code);
+      if (was) who.removeChild(was);
+      if (is) who.appendChild(is);
+      who.hidden = !who.firstChild;
+    }
+    yours();
+    add(who);
 
     var learn = section(t, "learn", "Learning outcomes"), aims = el("section", "aims");
     add(learn);
@@ -115,6 +120,7 @@
     outcomes(t, code, learn, aims);
     matches(t, info, same, college);
     P.listed(rec.college, code, tile, on);
+    aside._paint = yours;
     return aside;
   }
 
@@ -122,7 +128,7 @@
   function through(t, code) {
     var have = t.ticks(), by = have.groups.filter(function (g) { return g.codes.indexOf(code) >= 0; }).map(function (g) { return g.name; }), own = have.codes.indexOf(code) >= 0;
     if (!by.length && !own) return null;
-    return t.el("p", null, [t.el("b", "cplpw-rgot", "You have this"), t.el("span", "src", own ? ", on your " + t.plain.short + " record" : ", through " + t.plain.said(by))]);
+    return t.el("p", "got", [t.el("b", "cplpw-rgot", "You have this"), t.el("span", "src", own ? ", on your " + t.plain.short + " record" : ", through " + t.plain.said(by))]);
   }
 
   function printed(t, r) {
@@ -304,7 +310,7 @@
     word = t.some(ul, t.few || 5, "See all " + rows.length, "Show the first 5");
     box.appendChild(ul);
     // The list to tick opens beside the page, and offers Get credit again once something is on it.
-    add = student ? t.opens(t.F.word("Add a course or training you have", function () { t.k.closePart({}); t.add(); })) : null;
+    add = student ? t.opens(t.F.word("Add a course or training you have", function () { t.add(); })) : null;
     keep = t.F.word(student ? "Print or save this list" : "The list as a page to print", function () { t.k.openPart({ list: true }, keep); });
     box.appendChild(t.words([word, add, keep]));
     return box;
@@ -320,10 +326,12 @@
   }
   function credit(t, code, opener) {
     ensureCss();
-    var k = t.k, info = code ? t.info(code) : {}, ex = opensOn(t, code, info), fits = ex.filter(t.P.exhibit.opens).length <= t.P.exhibit.most, back = !k.part.card && code ? { course: code } : {};
-    return t.P.bar({ college: t.rec.college, what: code ? "for " + code : "", exhibits: fits ? ex : [], opener: opener, via: "Every course that earns credit at " + t.rec.college,
+    var k = t.k, info = code ? t.info(code) : {}, ex = opensOn(t, code, info), fits = ex.filter(t.P.exhibit.opens).length <= t.P.exhibit.most, back = !k.part.card && code ? { course: code } : {}, list = toBring(t, code, info, ex);
+    var bar = t.P.bar({ college: t.rec.college, what: code ? "for " + code : "", exhibits: fits ? ex : [], opener: opener, via: "Every course that earns credit at " + t.rec.college,
       says: k.student ? t.plain.of(t.rec.college) + " own credit page, opened on " + (code ? "what earns " + code : "the credentials that count here") + "." : "",
-      before: [toBring(t, code, info, ex), steps(t)], cls: "cplpyc-bar", quiet: !opener, closed: function () { k.closePart(back); } });
+      before: [list, steps(t)], cls: "cplpyc-bar", quiet: !opener, closed: function () { k.closePart(back); } });
+    if (bar) bar._paint = function () { var is = toBring(t, code, info, ex); list.parentNode.replaceChild(is, list); list = is; };
+    return bar;
   }
 
   window.CPL_PATHWAYS_COURSE = { panel: panel, credit: credit, portal: PORTAL, brings: brings, css: ensureCss };

@@ -110,8 +110,8 @@ const srcOf = (f) => (f && f.frame ? f.frame.getAttribute("src") : null);
 
   const c = await render([{ college: "Cerritos College", landing_page_url: "" }]);
   const nc = await frameFor(c, "IWAP 40.50");
-  check("(d) no landing page on file: the bar says so, with no frame and no link",
-    nc && nc.bar && !nc.frame && !nc.bar.querySelector("a") && /has no MAP landing page on file/.test(nc.bar.textContent),
+  check("(d) no landing page on file: the bar says so, with no frame and no link in its place",
+    nc && nc.bar && !nc.frame && !nc.bar.querySelector(".page a") && /has no MAP landing page on file/.test(nc.bar.textContent),
     nc && nc.bar && nc.bar.textContent.slice(0, 200));
 
   // The reader keeps their place (2026-12-27): opening the bar scrolls by what it covers and no more, and Close hands
