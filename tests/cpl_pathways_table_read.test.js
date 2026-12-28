@@ -31,6 +31,7 @@
 
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -59,7 +60,9 @@ function freshWindow(fetchImpl, session) {
   }
   if (fetchImpl) w.fetch = fetchImpl;
   w.eval(SRC);
-  require("./cpl_pathways_drive.js").withList(w);
+  DRIVE.withPage(w);
+  DRIVE.withList(w);
+  w.scrollTo = function () {};
   return w;
 }
 
@@ -113,7 +116,6 @@ function tableStub(opts) {
 // The new format (Sam, 2026-11-06: "Require college first"): a record is listed in its college's List and opened by
 // its title. recordTexts reads each college's catalog-record rows as the old selector's options read
 // ("<college> — <title>", and " (not yet confirmed)" for a Beta draft).
-const DRIVE = require("./cpl_pathways_drive.js");
 // The number a List chip shows ("CPL here (5,499)"), read from the chip's own words; null when no chip carries one.
 function chipN(root, label) {
   const hit = [...root.querySelectorAll("#cplpwl-filters button, #cplpwl-filters span")].map((n) => n.textContent)
@@ -131,6 +133,11 @@ function recordTexts(w, root, colleges) {
     });
   });
   return out;
+}
+// The program on screen: its name in the header, how many of its courses are drawn, and what the page says of the record.
+function onScreen(root) {
+  const p = DRIVE.pageParts(root), src = root.querySelector(".cplpy-source");
+  return { title: p.title, cards: p.tiles.length, says: src ? src.textContent : "", main: (root.querySelector(".cplpy-main") || { textContent: "" }).textContent };
 }
 function pickRecord(w, root, title) {
   if (DRIVE.openPathway(w, root, null, title)) return true;
@@ -186,16 +193,16 @@ function pickRecord(w, root, title) {
     const root = w.document.getElementById("cpl-pathways-root");
     const before = f.calls.length;
     pickRecord(w, root, "Table Program Two");
-    check("(c) the page says it is reading", /Reading Table Program Two/.test(root.textContent));
+    check("(c) the page says it is reading, under the program's name", onScreen(root).title === "Table Program Two" && /Reading its courses from the college’s record/.test(onScreen(root).main) && !onScreen(root).cards, onScreen(root));
     await settle();
     const rec = f.calls.slice(before).filter((c) => /control_number=eq\./.test(c.url));
     check("(c) one record read, by college and control number", rec.length === 1
       && /college=eq\.Long%20Beach%20City%20College/.test(rec[0].url) && /control_number=eq\.90002/.test(rec[0].url), rec.map((c) => c.url));
     check("(c) it asks for the record and its display", rec.length === 1 && /record/.test(rec[0].url) && /display/.test(rec[0].url));
-    const card = root.querySelector(".cplpw-rprog");
-    check("(c) the record renders", !!card && /Table Program Two/.test(card.textContent));
+    const card = onScreen(root);
+    check("(c) the record renders", card.title === "Table Program Two" && card.cards > 0, card);
     check("(c) the row's checked wins over the build's copy (built checked, row unchecked)",
-      !!card && /Confidence \d+ of 100/.test(card.textContent) && !/Not yet confirmed|Checked record/.test(card.textContent), card && card.textContent.slice(0, 200));
+      /Confidence \d+ of 100/.test(card.says) && !/Not yet confirmed|Checked record/.test(card.says), card.says);
     // opening it again reads nothing
     const n = f.calls.length;
     pickRecord(w, root, "Table Program One");
@@ -203,13 +210,11 @@ function pickRecord(w, root, title) {
     pickRecord(w, root, "Table Program Two");
     await settle();
     check("(c) a record read once is not read again", f.calls.filter((c, i) => i >= n && /control_number=eq\.90002/.test(c.url)).length === 0);
-    const one = root.querySelector(".cplpw-rprog");
     pickRecord(w, root, "Table Program One");
     await settle();
-    const card1 = root.querySelector(".cplpw-rprog");
-    check("(c) a checked row reads as checked though its build said not", !!card1 && /Checked record/.test(card1.textContent));
-    check("(c) the provenance names the registry's platform", !!card1 && /CourseLeaf reading procedure/.test(card1.textContent), card1 && card1.textContent.slice(0, 300));
-    void one;
+    const card1 = onScreen(root);
+    check("(c) a checked row reads as checked though its build said not", card1.title === "Table Program One" && /Checked record/.test(card1.says), card1.says);
+    check("(c) the record checks name the registry's platform", /CourseLeaf reading procedure/.test((root.querySelector(".cplpy-review") || { textContent: "" }).textContent), root.querySelector(".cplpy-review") && root.querySelector(".cplpy-review").textContent.slice(0, 300));
   }
 
   // ── (d) a failed record read ──
@@ -222,14 +227,14 @@ function pickRecord(w, root, title) {
     const root = w.document.getElementById("cpl-pathways-root");
     pickRecord(w, root, checkedFile.title);
     await settle();
-    const note = root.querySelector(".cplpw-roep .cplpw-note");
-    check("(d) with a file copy, the copy renders", !!root.querySelector(".cplpw-rprog"));
+    const note = root.querySelector(".cplpy > .cplpy-note");
+    check("(d) with a file copy, the copy renders", onScreen(root).cards > 0, onScreen(root));
     check("(d) and the note says the table failed and names the build", !!note && /table could not be read \(program_requirement_records answered 503\)/.test(note.textContent)
       && /pilot file, display build/.test(note.textContent), note && note.textContent);
     pickRecord(w, root, "Table Program One");
     await settle();
-    check("(d) with no copy, the page says the read failed", /record could not be read just now \(program_requirement_records answered 503\)/.test(root.textContent)
-      && !root.querySelector(".cplpw-rprog"));
+    check("(d) with no copy, the page says the read failed, and offers to try again", onScreen(root).title === "Table Program One" && /record could not be read just now \(program_requirement_records answered 503\)/.test(onScreen(root).main)
+      && !onScreen(root).cards && [...root.querySelectorAll(".cplpy-main button")].some((b) => b.textContent === "Try again"), onScreen(root));
   }
 
   // ── (e) a failed list read ──
@@ -273,8 +278,9 @@ function pickRecord(w, root, title) {
   // ── (f) a later pick wins over a slower earlier read ──
   {
     const hold = [];
+    const T3 = Object.assign({}, T1, { control_number: "90003", program_title: "Table Program Three" });
     const f = tableStub({
-      anonIndex: [T1, Object.assign({}, T2, { checked: true })], hold,
+      anonIndex: [T1, Object.assign({}, T2, { checked: true }), T3], hold,
       rowFor: (url) => (/90002/.test(url) ? [fullRow(Object.assign({}, T2, { checked: true }), checkedFile)] : [fullRow(T1, checkedFile)]),
     });
     const w = freshWindow(f);
@@ -288,16 +294,19 @@ function pickRecord(w, root, title) {
     await settle();
     if (hold[0]) hold[0]();
     await settle();
-    const card = root.querySelector(".cplpw-rprog");
-    check("(f) the page shows the later pick", !!card && /Table Program Two/.test(card.textContent) && !/Table Program One/.test(card.textContent));
-    // a record read in flight when the reader moves to a featured map never lands over it
+    check("(f) the page shows the later pick", onScreen(root).title === "Table Program Two" && onScreen(root).cards > 0 && !/Table Program One/.test(root.textContent), onScreen(root));
+    // the slower read was kept: its program opens at once, with nothing read again
     pickRecord(w, root, "Table Program One");
+    await settle();
+    check("(f) the program read too late opens at once, reading nothing", onScreen(root).title === "Table Program One" && onScreen(root).cards > 0 && hold.length === 2, [onScreen(root).title, hold.length]);
+    // a record read in flight when the reader moves to a featured map never lands over it
+    pickRecord(w, root, "Table Program Three");
     const pending = hold.length;
     check("(f) a third read in flight", pending === 3, pending);
     DRIVE.openPathway(w, root, "Cerritos College", "Field Ironworker Supervisor");
     if (hold[2]) hold[2]();
     await settle();
-    check("(f) a featured map picked meanwhile stays on screen", !root.querySelector(".cplpw-rprog") && !!root.querySelector(".cplpw-hero, .cplpw-ladder"),
+    check("(f) a featured map picked meanwhile stays on screen", !root.querySelector(".cplpy") && !!root.querySelector(".cplpw-hero, .cplpw-ladder"),
       root.textContent.slice(0, 120));
   }
 
@@ -317,7 +326,7 @@ function pickRecord(w, root, title) {
     w.dispatchEvent(new w.CustomEvent("cpl-session-changed"));
     await settle(10);
     check("(g) signing in re-reads the list as the reviewer", f.calls.slice(n).some((c) => c.reviewer && /program_requirement_records\?select=college,control_number,program_title/.test(c.url)));
-    check("(g) the pathway shown stays", !!root.querySelector(".cplpw-rprog") && /Table Program One/.test(root.querySelector(".cplpw-rprog").textContent));
+    check("(g) the program shown stays", onScreen(root).title === "Table Program One" && onScreen(root).cards > 0, onScreen(root));
     check("(g) the record is read again under the new session", f.calls.slice(n).some((c) => /control_number=eq\.90001/.test(c.url) && c.reviewer));
     check("(g) and the Lists hold every record", recordTexts(w, root).length === 2);
   }

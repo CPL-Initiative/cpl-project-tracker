@@ -322,17 +322,49 @@ async function cplpwOpen(page, college, title) {
     if (b) b.click();
   }, title.source);
 }
-async function seedRoepRecord(page, theme, lay) {
+/* A program's page (cpl_pathways_way.js), on the pilot file's records. side "public" is the student's; "term" is a program
+   whose map has been read, with that fold open (Irvine Valley's, since Cerritos's has none), on the college's side. */
+async function seedRoepRecord(page, theme, side) {
   // The motion pass loads the page without a route, so open the tab here too.
   await cplpwAt(page, "cpl-pathways/programs");
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   // A college first, then its List (Sam, 2026-11-06: "Require college first"): Cerritos, then the record's title.
-  await cplpwOpen(page, "Cerritos College", /^Apprenticeship: Field Ironworkers$/);
-  if (lay !== "public") await cplpwAt(page, cplpwCollege("Cerritos College", "record/42158"));
-  if (lay === "term") await page.evaluate(() => {
-    const b = document.querySelector('.cplpw-rseg button[data-value="term"]');
-    if (b) b.click();
-  });
+  if (side === "term") { await cplpwOpen(page, "Irvine Valley College", /^Art$/); await cplpwAt(page, cplpwCollege("Irvine Valley College", "record/10265/term")); }
+  else {
+    await cplpwOpen(page, "Cerritos College", /^Apprenticeship: Field Ironworkers$/);
+    if (side !== "public") await cplpwAt(page, cplpwCollege("Cerritos College", "record/42158"));
+  }
+  await cplpwDrawn(page, side === "term" ? ".cplpw-rmap" : ".cplpy-cards .cplpw-rtile");
+  await closeGreeting(page);
+  await page.waitForTimeout(200);
+}
+// The page draws its courses once its college's pathways and certifications have been asked for.
+async function cplpwDrawn(page, sel) { await page.waitForSelector("#cpl-pathways-root " + sel, { state: "visible", timeout: 60000 }); }
+/* The parts of a program's page a press opens. what: "list", what a student has, with its first credential ticked;
+   "bachelor" or "career", a stop of the Cerritos pathway with no record of its own; on an ordinary program, "course", the
+   sidebar of a course with credit, or "bar", the college's credit page in the bottom bar. */
+async function seedWay(page, theme, what) {
+  const plain = what === "course" || what === "bar";
+  await cplpwAt(page, plain ? cplpwCollege("Riverside City College", "record/31456/public") : cplpwCollege("Cerritos College", "record/42158" + (what === "list" ? "" : "/" + what) + "/public"));
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, what === "bachelor" || what === "list" || plain ? ".cplpy-cards .cplpw-rtile" : ".cplpy-ways li");
+  await closeGreeting(page);
+  await page.evaluate((what) => {
+    const root = document.querySelector("#cpl-pathways-root"), at = (sel) => { const n = root.querySelector(sel); if (!n) throw new Error("not on the page: " + sel); return n; };
+    if (what === "list") { at(".cplpy-have .cplpf-word").click(); at(".cplpy-ticks input").click(); }
+    if (what === "course") at(".cplpw-rtile.chips .cplpw-rcode").click();
+    if (what === "bar") at(".cplpy-side .cplpf-go").click();
+  }, what);
+  await page.waitForTimeout(400);
+}
+
+/* The pages a bachelor's stop opens where the degree's own record has not been read: a course map written by hand, or the
+   degree's card in the bachelor's directory. Both end on the line of sources. */
+const CPLPW_MAP = cplpwCollege("Cerritos College", "pathway/cerritos-field-ironworker-bs"), CPLPW_CARD = cplpwCollege("Rio Hondo College", "pathway/0948-rio-hondo-automotive-technology");
+async function seedDegree(page, theme, at) {
+  await cplpwAt(page, at);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ".cplpw-dsrc a");
   await closeGreeting(page);
   await page.waitForTimeout(200);
 }
@@ -5029,7 +5061,7 @@ module.exports = {
   },
   "cpl-pathways-roep": {
     file: "index.html",
-    title: "CPL Pathways: a catalog record, By requirement",
+    title: "CPL Pathways: a program's page, viewed as a college",
     routes: [{ hash: cplpwCollege("Cerritos College", "record/42158"), name: "roep-record" }],
     widths: [390, 768, 1024, 1440],
     seed: (page) => seedRoepRecord(page, "light"),
@@ -5037,8 +5069,8 @@ module.exports = {
   },
   "cpl-pathways-roep-dark": {
     file: "index.html",
-    title: "CPL Pathways: a catalog record, By term, dark",
-    routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/term"), name: "roep-record-term" }],
+    title: "CPL Pathways: a program's page, its college's map term by term, dark",
+    routes: [{ hash: cplpwCollege("Irvine Valley College", "record/10265/term"), name: "roep-record-term" }],
     widths: [390, 1440],
     seed: (page) => seedRoepRecord(page, "dark", "term"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
@@ -5058,6 +5090,88 @@ module.exports = {
     routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/public"), name: "student-dark" }],
     widths: [390, 1440],
     seed: (page) => seedRoepRecord(page, "dark", "public"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // What a press opens on a program's page (Sam, 2026-12-27, on the mock of the nine views).
+  "cpl-pathways-way": {
+    file: "index.html",
+    title: "CPL Pathways: the list of what a student has, one credential ticked",
+    routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/public"), name: "way-list" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedWay(page, "light", "list"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-way-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the list of what a student has, one credential ticked, dark",
+    routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/public"), name: "way-list-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedWay(page, "dark", "list"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-stop": {
+    file: "index.html",
+    title: "CPL Pathways: the bachelor's stop of a pathway",
+    routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/bachelor/public"), name: "way-bachelor" }],
+    widths: [390, 1440],
+    seed: (page) => seedWay(page, "light", "bachelor"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-stop-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the career stop of a pathway, dark",
+    routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/career/public"), name: "way-career-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedWay(page, "dark", "career"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-program": {
+    file: "index.html",
+    title: "CPL Pathways: an ordinary program, a course open beside it",
+    routes: [{ hash: cplpwCollege("Riverside City College", "record/31456/public"), name: "way-course" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedWay(page, "light", "course"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-program-dark": {
+    file: "index.html",
+    title: "CPL Pathways: an ordinary program, the college's credit page in the bar, dark",
+    routes: [{ hash: cplpwCollege("Riverside City College", "record/31456/public"), name: "way-bar-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedWay(page, "dark", "bar"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // The pages a bachelor's stop opens where the degree's own record has not been read (2026-12-27).
+  "cpl-pathways-map": {
+    file: "index.html",
+    title: "CPL Pathways: a course map written by hand",
+    routes: [{ hash: CPLPW_MAP, name: "degree-map" }],
+    widths: [320, 390, 1440],
+    seed: (page) => seedDegree(page, "light", CPLPW_MAP),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-map-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a course map written by hand, dark",
+    routes: [{ hash: CPLPW_MAP, name: "degree-map-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedDegree(page, "dark", CPLPW_MAP),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-card": {
+    file: "index.html",
+    title: "CPL Pathways: a bachelor's degree's card",
+    routes: [{ hash: CPLPW_CARD, name: "degree-card" }],
+    widths: [320, 390, 1440],
+    seed: (page) => seedDegree(page, "light", CPLPW_CARD),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-card-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a bachelor's degree's card, dark",
+    routes: [{ hash: CPLPW_CARD, name: "degree-card-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedDegree(page, "dark", CPLPW_CARD),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-certs": {

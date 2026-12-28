@@ -24,6 +24,7 @@
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_side_panels.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -54,14 +55,14 @@ function freshWindow(answer, posts) {
     s.textContent = "Request Quick Adopt in MAP";
     return s;
   } };
-  w.eval(ADOPT_PANEL); w.eval(DATA); w.eval(ROEP); w.eval(SRC);
+  w.eval(ADOPT_PANEL); w.eval(DATA); w.eval(ROEP); w.eval(SRC); DRIVE.withPage(w);
   w.Element.prototype.scrollIntoView = function () {};
   return { w, calls, T: w.CPL_PATHWAYS_TAB, root: w.document.getElementById("cpl-pathways-root") };
 }
 function record(w, college, control) {
   return w.CPL_PATHWAYS_ROEP.programs.find((p) => p.college === college && String(p.control_number) === String(control));
 }
-function tile(root, code) { return root.querySelector('.cplpw-rtile[data-code="' + code + '"]'); }
+function tile(root, code) { return DRIVE.cardOf(root.ownerDocument.defaultView, root, code); }
 
 (async function () {
   // (a) One Adopt chip per course card, opening the multi-select panel (#3412 item 4).

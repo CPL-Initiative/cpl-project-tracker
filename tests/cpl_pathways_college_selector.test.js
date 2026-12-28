@@ -71,8 +71,10 @@ check("(c) the List holds every pathway the college has", mt.length === own(MT).
 check("(c) and no other college's", !mt.some((t) => /Field Ironworkers/.test(t)));
 DRIVE.chooseCollege(w, root, "Cerritos College");
 const cer = DRIVE.listTitles(root);
-check("(c) Cerritos lists its featured maps and its catalog records",
-  cer.includes("Field Ironworkers, high school to career") && cer.includes("Apprenticeship: Field Ironworkers"), cer.join(" | "));
+check("(c) Cerritos lists its featured map and its catalog records",
+  cer.includes("Field Ironworker Supervisor") && cer.includes("Apprenticeship: Field Ironworkers"), cer.join(" | "));
+check("⭐ (c) the pathway drawn on a record has one row, the record's (2026-12-27)",
+  cer.filter((t) => t === "Apprenticeship: Field Ironworkers").length === 1 && !cer.includes("Field Ironworkers, high school to career"), cer.join(" | "));
 check("(c) every card counts programs and sets a List filter (Sam's call 1, 2026-11-06)",
   JSON.stringify([...root.querySelectorAll(".cplpw-card")].map((b) => b.getAttribute("data-filter") + ":" + b.hasAttribute("aria-pressed")))
     === JSON.stringify([":true", "creds:true", "here:true", "adopt:true", "consider:true"]));

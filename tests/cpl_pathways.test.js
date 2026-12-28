@@ -307,7 +307,8 @@ const PROGRAM_STUB = {
   check("activate() is idempotent", root.querySelectorAll(".cplpw-hero").length === 1);
 }
 
-// (h) status stages — banner, selector, persistence, data default
+// (h) a hand-made map says what it is, the same to every reader: its label comes from the data file, and the switch that
+//     relabeled one browser is gone (2026-12-27, docs/plans/cpl_pathways_live_build.md)
 {
   const w = freshWindow();
   w.CPL_PATHWAYS = { programs: [PROGRAM_STUB] };
@@ -320,17 +321,11 @@ const PROGRAM_STUB = {
     banner.classList.contains("draft") && /DISCUSSION DRAFT/.test(banner.textContent));
   check("banner carries the feedback note", /mock-up for feedback/.test(banner.textContent));
   check("hero carries a stage chip", !!root.querySelector(".cplpw-chip.stage-draft"));
-  const selBtns = root.querySelectorAll(".cplpw-stagesel button");
-  check("selector offers the 3 stages", selBtns.length === 3);
-  check("Discussion Draft selected by default", selBtns[0].className.indexOf("on") === 0);
-  // flip to Active
-  selBtns[1].dispatchEvent(new w.Event("click", { bubbles: true }));
-  const banner2 = root.querySelector(".cplpw-stagebanner");
-  check("selecting Active swaps the banner", banner2.classList.contains("active") && /ACTIVE PATHWAY/.test(banner2.textContent));
-  check("stage persisted to localStorage", w.localStorage.getItem("cplPathwaysStage.test-prog") === "active");
-  check("hero chip follows the stage", !!root.querySelector(".cplpw-chip.stage-active"));
+  check("⭐ no switch offers to relabel it", !root.querySelector(".cplpw-stagesel, [role=radiogroup], [role=radio]")
+    && ![...root.querySelectorAll("button")].some((b) => /^(Discussion Draft|Active|Tabled)$/i.test(b.textContent.trim())) && !/Status:/.test(root.textContent));
+  check("and the visit stores nothing about it", ![...Array(w.localStorage.length).keys()].some((i) => /Stage/i.test(w.localStorage.key(i))));
 }
-// (h2) localStorage override wins over the data default in a fresh window
+// (h2) a label an older visit left in this browser is not read: the page says what the data file says
 {
   const w = freshWindow();
   w.localStorage.setItem("cplPathwaysStage.test-prog", "tabled");
@@ -338,9 +333,9 @@ const PROGRAM_STUB = {
   w.CPL_TABS = { loadScript: function (src, g, cb) { w.CPL_CREDENTIAL_REFERENCE = CER_STUB; cb(); } };
   w.CPL_PATHWAYS_TAB.activate();
   const banner = w.document.querySelector(".cplpw-stagebanner");
-  check("localStorage view override wins over data stage", banner.classList.contains("tabled") && /TABLED/.test(banner.textContent));
+  check("⭐ a label left in this browser no longer changes the page", banner.classList.contains("active") && !/TABLED/.test(banner.textContent), banner.textContent);
 }
-// (h3) data stage field respected when no override
+// (h3) the data file's stage is the label
 {
   const w = freshWindow();
   w.CPL_PATHWAYS = { programs: [Object.assign({}, PROGRAM_STUB, { stage: "active" })] };
@@ -350,7 +345,7 @@ const PROGRAM_STUB = {
     w.document.querySelector(".cplpw-stagebanner").classList.contains("active"));
 }
 
-// (i) PDF extract — opens a print window with the map, banner, no toolbar
+// (i) Print or save this page — opens a print window with the map, banner, no toolbar
 {
   const w = freshWindow();
   w.CPL_PATHWAYS = { programs: [PROGRAM_STUB] };
@@ -364,9 +359,9 @@ const PROGRAM_STUB = {
   w.CPL_PATHWAYS_TAB.activate();
   const root = w.document.getElementById("cpl-pathways-root");
   const pdfBtn = root.querySelector(".cplpw-pdfbtn");
-  check("PDF button present in the toolbar", !!pdfBtn);
+  check("the map carries Print or save this page, the words a program's page uses", !!pdfBtn && pdfBtn.textContent === "Print or save this page", pdfBtn && pdfBtn.textContent);
   pdfBtn.dispatchEvent(new w.Event("click", { bubbles: true }));
-  check("PDF window opened + print() called", !!opened && printed === 1);
+  check("its window opens and prints", !!opened && printed === 1);
   const pbody = opened ? opened.document.body : null;
   check("print doc carries the program name", !!pbody && /Field Ironworker Supervisor/.test(pbody.textContent));
   check("print doc carries the status banner", !!pbody && /DISCUSSION DRAFT/.test(pbody.textContent));
@@ -634,6 +629,7 @@ check("boot lazy-loads the current-course catalog", /loadScript\("cpl_coci_cours
   DRIVE.openPathway(w, root, null, "Respiratory Care");
   const text = root.textContent;
   check("directory card renders full width on a press", !!root.querySelector(".cplpw-dirtag") && /Respiratory Care — Bachelor of Science/.test(text) && !root.querySelector("#cplpw-list"));
+  check("directory card points to no control the page lacks (the Featured group left the tab)", !/Featured pathway/i.test(text));
   check("directory card shows the ✓ in-field CPL", /RCP License/.test(text) && root.querySelectorAll(".cplpw-course.done").length >= 1);
   check("directory card shows the ⊕ adoption pool", /NBRC CRT/.test(text) && !!root.querySelector("button.cplpw-dadopt"));
   check("directory card shows the field cohort", !!root.querySelector(".cplpw-cohort") && /Crafton Hills/.test(text));

@@ -21,6 +21,7 @@
 
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -43,6 +44,7 @@ async function render(landingRows, edit) {
   w.eval(DATA);
   w.eval(ROEP);
   w.eval(SRC);
+  DRIVE.withPage(w);
   w.Element.prototype.scrollIntoView = function () {};
   const T = w.CPL_PATHWAYS_TAB;
   const root = w.document.getElementById("cpl-pathways-root");
@@ -53,7 +55,7 @@ async function render(landingRows, edit) {
   await tick();
   return { w, T, root, asked, rec };
 }
-const tileOf = (r, code) => [...r.root.querySelectorAll(".cplpw-rtile")].find((x) => x.getAttribute("data-code") === code);
+const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
 async function frameFor(r, code) {
   const t = tileOf(r, code);
   const b = t && t.querySelector(".cplpw-rcpl");
@@ -68,7 +70,7 @@ const srcOf = (f) => (f && f.frame ? f.frame.getAttribute("src") : null);
 (async () => {
   const cer = [{ college: "Cerritos College", landing_page_url: LANDING }];
   const a = await render(cer);
-  const tiles = [...a.root.querySelectorAll(".cplpw-rmap .cplpw-rtile")];
+  const tiles = DRIVE.allCards(a.w, a.root);
   const here = tiles.filter((t) => t.classList.contains("here"));
   check("(a) the program has CPL here cards", here.length >= 10, here.length);
   check("(a) every CPL here card carries the CPL control", here.every((t) => t.querySelector("button.cplpw-rcpl")),

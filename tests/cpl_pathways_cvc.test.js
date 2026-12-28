@@ -1,11 +1,11 @@
-// CPL Pathways: "Listed on CVC" on a course card and in its sidebar (Sam, 2026-12-15: "CVC chips on CPL Pathways as a
+// CPL Pathways: CVC on a course card and "Listed on CVC" in its sidebar (Sam, 2026-12-15: "CVC chips on CPL Pathways as a
 // live lookup in the visitor's browser, with no harvest and nothing stored").
 //
 // The visitor's browser asks the California Virtual Campus course search whether one course is in CVC's catalog.
 // Guards the failure modes:
 //   (a) nothing is asked as the page loads: neither CVC nor the college id file;
 //   (b) a pointer resting on a card asks once, with the code's spaces removed and the college's CVC id, sending no
-//       cookies and no referrer; a match shows "Listed on CVC" linking to CVC's page for the course, with its note;
+//       cookies and no referrer; a match shows CVC, linking to CVC's page for the course, with its note;
 //   (c) the answer is kept for the visit: a second hover, focus and the sidebar ask nothing more, and the sidebar
 //       shows the link with the note in plain sight;
 //   (d) no match shows nothing and is kept; a result whose code only starts with the course's, or whose id is not
@@ -20,6 +20,7 @@
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_cvc.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -57,13 +58,14 @@ function freshWindow(cvcAnswer, idsAnswer) {
     return reply([]);
   };
   w.eval(DATA); w.eval(ROEP); w.eval(SRC);
+  DRIVE.withPage(w);
   w.Element.prototype.scrollIntoView = function () {};
   return { w, cvc, ids, opts, T: w.CPL_PATHWAYS_TAB, root: w.document.getElementById("cpl-pathways-root") };
 }
 function record(w, college, control) {
   return w.CPL_PATHWAYS_ROEP.programs.find((p) => p.college === college && String(p.control_number) === String(control));
 }
-function tile(root, code) { return root.querySelector('.cplpw-rtile[data-code="' + code + '"]'); }
+function tile(root, code) { return DRIVE.cardOf(root.ownerDocument.defaultView, root, code); }
 function fire(w, node, type) { node.dispatchEvent(new w.Event(type, { bubbles: type !== "mouseenter" && type !== "mouseleave" })); }
 function link(node) { return node && node.querySelector("a.cplpw-cvc"); }
 const HED110 = { results: [{ id: "course-1049277", text: "HED110 Drugs And Health", results: 2, number: 110 }] };
@@ -91,10 +93,9 @@ const HED110 = { results: [{ id: "course-1049277", text: "HED110 Drugs And Healt
     check("(b) and Cerritos's CVC id", u && u.searchParams.get("university_id") === "480", cvc[0]);
     check("(b) sending no cookies and no referrer", opts[0] && opts[0].credentials === "omit" && opts[0].referrerPolicy === "no-referrer", opts[0]);
     const a = link(t);
-    check("(b) a match shows the words Listed on CVC", a && a.querySelector(".full") && a.querySelector(".full").textContent === "Listed on CVC" &&
-      a.getAttribute("aria-label") === "Listed on CVC", a && a.textContent);
-    check("(b) with CVC alone ready for a card too narrow for the three words", a && a.querySelector(".short") && a.querySelector(".short").textContent === "CVC" &&
-      /@container \(max-width: 259px\) \{ \.cplpw-cvc \.full \{ display:none; \} \.cplpw-cvc \.short \{ display:inline; \}/.test(SRC));
+    check("(b) a match shows the word CVC, named Listed on CVC", a && a.textContent === "CVC" && a.getAttribute("aria-label") === "Listed on CVC", a && a.outerHTML);
+    check("(b) and the code and the units keep their places on either side of it", a && [...t.querySelector(".cplpw-rtop").children].map((n) => n.className).join(" ") === "cplpw-rcode cplpw-cvcslot u" &&
+      t.querySelector(".cplpw-rtop > .u").textContent === "3 units", t.querySelector(".cplpw-rtop").innerHTML);
     check("(b) linking to CVC's page for the course", a && a.href === "https://search.cvc.edu/courses/1049277", a && a.href);
     check("(b) in a new tab, handing CVC no opener or referrer", a && a.target === "_blank" && /noopener/.test(a.rel) && /noreferrer/.test(a.rel));
     check("(b) the link sits in the card's top row, after the code", a && a.closest(".cplpw-rtop") && a.parentNode.previousElementSibling &&

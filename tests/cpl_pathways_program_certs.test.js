@@ -1,14 +1,14 @@
-// CPL Pathways: the Industry certs control on a program card (Sam, 2026-11-27).
+// CPL Pathways: the Industry certs control on a program's page (Sam, 2026-11-27).
 //
 // Sam: "when you find that there are also stackable industry certs associated with a program though a CPL exhibit or
 // becasue the program teaches to a cert like CompTIA or both, can you note it with a chip that clicks to a sidebar for
 // deatils?" kb/_build_program_certs.py files kb/status/program_certs/<slug>.json; the record view reads its college's
-// file and puts the words "Industry certs" with a count on the program card.
+// file and puts the words "Industry certs" with a count beside the program's courses.
 //
 // WHAT THIS GUARDS:
 //   (a) no entry for the program, a missing file, or no fetch at all: no control, nothing thrown;
-//   (b) entries: an underlined-word button reading "Industry certs (N)", a certification in both groups counted once,
-//       on the program card;
+//   (b) entries: a word button reading "Industry certs (N)", a certification in both groups counted once, beside the
+//       courses;
 //   (c) the click opens the sidebar beside the view (inside the split, the view keeps its place), with its frozen top
 //       row and Close, and two headed groups: Earns CPL here and The program prepares for; the catalog's line quoted;
 //       a certification in both groups says "Also earns CPL here" in words;
@@ -20,6 +20,7 @@
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_program_certs.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -62,7 +63,7 @@ async function render(opts) {
   } else {
     w.fetch = undefined;
   }
-  w.eval(DATA); w.eval(ROEP); w.eval(SRC);
+  w.eval(DATA); w.eval(ROEP); w.eval(SRC); DRIVE.withPage(w);
   w.Element.prototype.scrollIntoView = function () {};
   const T = w.CPL_PATHWAYS_TAB, root = w.document.getElementById("cpl-pathways-root");
   const rec = JSON.parse(JSON.stringify(w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158")));
@@ -79,7 +80,7 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   for (const [label, opts] of [["no entry for the program", { file: { college: "Cerritos College", slug: "cerritos", programs: { "99999": FILE.programs["42158"] } } }],
     ["a missing file", { missing: true }], ["no fetch at all", { noFetch: true }]]) {
     const r = await render(opts);
-    const host = r.root.querySelector(".cplpw-rprog .cplpw-rcerts");
+    const host = r.root.querySelector(".cplpy-side .cplpw-rcerts");
     check("(a) " + label + ": no control, nothing thrown", !r.threw && (!host || host.hidden) && !r.root.querySelector(".cplpw-rcerts-open"),
       r.threw ? String(r.threw) : host && host.outerHTML);
   }
@@ -88,11 +89,13 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   const r = await render({ file: FILE });
   const { w, root } = r;
   const b = root.querySelector(".cplpw-rcerts-open");
-  check("(b) the control is a button on the program card", b && b.tagName === "BUTTON" && b.type === "button" && b.closest(".cplpw-rprog"));
+  check("(b) the control is a button beside the courses", b && b.tagName === "BUTTON" && b.type === "button" && b.closest(".cplpy-side"));
   check("(b) it reads Industry certs with the count, a certification in both groups counted once",
     b && b.textContent === "Industry certs (3)", b && b.textContent);
-  check("(b) it is an underlined word: no border, no fill",
-    /"\.cplpw-rcerts-open \{[^"]*background:none; border:0;[^"]*text-decoration:underline;/.test(SRC));
+  const words = [...w.document.querySelectorAll("style")].map((x) => x.textContent).join("\n").split("\n").filter((x) => /\.cplpw-rcerts-open/.test(x));
+  check("(b) it is a blue word: no border, no fill, and an underline only on hover and on keyboard focus",
+    words.some((x) => /border:0; background:none;[^}]*color: var\(--cobalt\);[^}]*text-decoration:none/.test(x))
+      && words.some((x) => /\.cplpw-rcerts-open:hover/.test(x) && /\.cplpw-rcerts-open:focus-visible/.test(x) && /\{ text-decoration:underline; \}/.test(x)), words.map((x) => x.slice(-160)));
   check("(b) it says the sidebar is shut and names what it controls",
     b && b.getAttribute("aria-expanded") === "false" && b.getAttribute("aria-controls") === "cplpw-cside");
 
@@ -101,7 +104,7 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   const side = root.querySelector("aside.cplpw-cside");
   const split = root.querySelector(".cplpw-rsplit");
   check("(c) the click opens the sidebar beside the view, inside the split", side && side.parentNode === split && split.classList.contains("open")
-    && split.querySelector(".cplpw-rmain"));
+    && split.querySelector(".cplpy-main .cplpw-rtile"));
   check("(c) its top row names it and holds Close", side && side.querySelector(".cplpw-cside-head h3").textContent === "Industry certs"
     && side.querySelector(".cplpw-cside-head button.cplpw-cside-close").textContent === "Close");
   check("(c) it resizes from its inner edge", side && side.querySelector(".cplpw-cside-grip[role=separator]")
@@ -151,7 +154,7 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
   // (f) tokens and motion
   const css = (SRC.split("var CERTS_CSS = [")[1] || "").split("].join")[0];
   check("(f) the injected CSS names tokens, never a raw hex", css.length > 200 && !/#[0-9a-fA-F]{3,8}\b/.test(css));
-  check("(f) motion respects the reader's setting", /prefers-reduced-motion: reduce/.test(css));
+  check("(f) nothing in it moves", !/transition|animation/.test(css));
 
   let failed = 0;
   for (const [name, ok, why] of results) {

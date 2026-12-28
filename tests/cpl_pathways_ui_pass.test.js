@@ -1,20 +1,25 @@
 // CPL Pathways UI pass (S367, after Open Asks Sheet 65 card 2 lifted the ledger hold).
 //
 // Guards what the pass changed, each a failure the sweep cannot see:
-//   (a) the catalog record's provenance line never repeats "college's": the
-//       custom_html platform read "Long Beach City College's college's own catalog
-//       pages reading procedure", visible once the table served Long Beach City;
-//   (b) controls are underlined words (Sam, 2026-10-09): the record's Lay out and
-//       Viewer toggles, Ask Sierra, the PDF button, Quick Adopt and the ladder's open
-//       button carry no border or fill and are underlined at rest; in a toggle set the
-//       view in use is the word that is not underlined, in weight;
+//   (a) the record's provenance line never repeats "college's": the custom_html
+//       platform read "Long Beach City College's college's own catalog pages reading
+//       procedure", visible once the table served Long Beach City;
+//   (b) controls are words, with no border and no fill. On the pages in the approved
+//       mock's shape they are blue with no underline until a pointer or the keyboard
+//       reaches them (Sam, 2026-12-27: "take off the underlines on the links and just
+//       rely on the blue to indicate clickable"), and in a choice the option in use is
+//       in weight. The hand-drawn maps, the bachelor's cards and their panels follow
+//       the same rule, since the pathway page's last stops open them;
 //   (c) the Student / College toggle is a labeled group whose buttons carry
 //       aria-pressed, and a click moves it (never color alone);
 //   (d) no emoji stands in a control label or a section heading of the directory
-//       card (the plain-words rule).
+//       card (the plain-words rule);
+//   (e) a hand-drawn map is read whole: a course's title wraps instead of ending in
+//       an ellipsis, a section fits a 320px screen, and its exam buttons are 24px.
 
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -27,20 +32,24 @@ const w = dom.window;
 ["requestAnimationFrame"].forEach(function (k) { if (!w[k]) w[k] = function (cb) { return setTimeout(cb, 0); }; });
 w.eval(ROEP);
 w.eval(SRC);
+DRIVE.withPage(w);
 const T = w.CPL_PATHWAYS_TAB;
 const root = w.document.getElementById("cpl-pathways-root");
 
+let asked = null;
 // ── (a) ──
 {
   const base = w.CPL_PATHWAYS_ROEP.programs[0];
   const rec = JSON.parse(JSON.stringify(base));
   rec.college = "Long Beach City College";
   rec.platform = "custom_html";
+  w.CPL_SESSION = { get: () => ({ email: "reviewer@example.edu" }), isFresh: () => true };
   T._renderRoepProgram(root, rec);
-  const card = root.querySelector(".cplpw-rprog");
-  const line = card ? (card.textContent.match(/Read from[^.]*\./) || [""])[0] : "";
-  check("(a) the custom_html provenance names the college once", /Long Beach City College's catalog pages reading procedure/.test(line), line);
-  check("(a) and never \"college's college's\"", !/college's college's/i.test(card ? card.textContent : ""), line);
+  delete w.CPL_SESSION;
+  asked = root.querySelector("a.cplpw-rask");
+  const row = [...root.querySelectorAll(".cplpw-rchecks > div")].find((x) => x.querySelector("dt").textContent === "Read by"), line = row ? row.querySelector("dd").textContent : "";
+  check("(a) the custom_html provenance is one plain phrase", line === "Catalog pages reading procedure", line);
+  check("(a) and nothing on the page reads \"college's college's\"", !/college['’]s college['’]s/i.test(root.textContent) && root.textContent.includes("Long Beach City College"));
 }
 
 // ── (b) the injected rules ──
@@ -50,24 +59,37 @@ function rule(sel) {
   const m = new RegExp("(?:^|[}\\n\"])\\s*" + esc + "\\s*\\{([^}]*)\\}").exec(css);
   return m ? m[1] : null;
 }
-function isWord(body) {
-  return !!body && /background:\s*none/.test(body) && /border:\s*0/.test(body) && /text-decoration:\s*underline/.test(body)
-    && /min-height:\s*24px/.test(body) && /var\(--cobalt\)/.test(body);
-}
 {
   // the record view's CSS is injected when a record renders (above); the tab's own CSS
   // when the tab activates.
   T.activate();
-  check("(b) the record's toggles are underlined words", isWord(rule(".cplpw-rseg button")), rule(".cplpw-rseg button"));
-  const on = rule(".cplpw-rseg button[aria-pressed='true']");
-  check("(b) the view in use is the word not underlined, in weight", !!on && /text-decoration:\s*none/.test(on) && /font-weight:\s*700/.test(on), on);
-  const ask = rule(".cplpw-rask");
-  check("(b) Ask Sierra is an underlined word", !!ask && /text-decoration:\s*underline/.test(ask) && !/border:\s*1px/.test(ask) && /min-height:\s*24px/.test(ask), ask);
-  check("(b) the PDF button is an underlined word", isWord(rule(".cplpw-pdfbtn")), rule(".cplpw-pdfbtn"));
-  check("(b) Quick Adopt's buttons are underlined words", isWord(rule(".cplpw-qa .go")), rule(".cplpw-qa .go"));
-  // the ladder's CSS is injected only when a ladder renders; read its rule from the source
-  const lopen = (/"\.cplpw-lopen \{([^}]*)\}"/.exec(SRC) || [])[1] || null;
-  check("(b) the ladder's open button is an underlined word", isWord(lopen), lopen);
+  const css = Array.from(w.document.querySelectorAll("style")).map((x) => x.textContent).join("\n").split("\n");
+  const said = (cls) => css.filter((x) => x.includes("." + cls)), F = "cplpf-word";
+  const quiet = (cls) => said(cls).some((x) => /border:\s*0/.test(x) && /background:\s*none/.test(x) && /text-decoration:\s*none/.test(x) && /min-height:\s*24px/.test(x) && /var\(--cobalt\)/.test(x))
+    && said(cls).some((x) => /:hover/.test(x) && /text-decoration:\s*underline/.test(x)) && said(cls).some((x) => /:focus-visible/.test(x) && /text-decoration:\s*underline/.test(x));
+  check("(b) a word on a program's page is blue, with an underline on hover and on keyboard focus alone", quiet(F), said(F));
+  check("(b) so are the words the course cards and sidebars carry", ["cplpw-rcadopt", "cplpw-cvc", "cplpw-rgo", "cplpw-cside-close", "cplpw-gbar-close", "cplpw-rcerts-open", "cplpw-rassist"].every(quiet),
+    ["cplpw-rcadopt", "cplpw-cvc", "cplpw-rgo", "cplpw-cside-close", "cplpw-gbar-close", "cplpw-rcerts-open", "cplpw-rassist"].filter((x) => !quiet(x)));
+  check("(b) Ask Sierra is one of them", !!asked && asked.classList.contains(F), asked && asked.className);
+  const on = said(F).filter((x) => /\.cplpf-word\[aria-pressed=true\] \{ color:var\(--text-strong\)/.test(x))[0];
+  check("(b) in a choice the option in use is in weight", !!on && /font-weight:\s*700/.test(on), on);
+  // The hand-drawn maps, the bachelor's cards and their panels state the rule once, for every word they carry.
+  const once = css.filter((x) => /\.cplpw-pdfbtn, /.test(x) && !/:hover/.test(x))[0] || "", back = css.filter((x) => /\.cplpw-pdfbtn:hover, /.test(x))[0] || "";
+  const older = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplpw-panel .cpladp-send", ".cplccr .ccr-vt:not(.on)"];
+  check("⭐ (b) every word on a hand-drawn map, a bachelor's card or its panel rests with no underline", /text-decoration:\s*none/.test(once) && older.every((x) => (once + ",").includes(x + ",") || once.includes(x + " {")), [older.filter((x) => !(once.includes(x + ",") || once.includes(x + " {"))), once]);
+  check("⭐ (b) and gets it back from a pointer and from the keyboard", /text-decoration:\s*underline/.test(back) && older.every((x) => back.includes(x + ":hover") && back.includes(x + ":focus-visible")), back);
+  const rules = [...css.join("\n").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [m[1].trim(), m[2]]);
+  const again = rules.filter(([sel, body]) => /text-decoration:\s*underline/.test(body)
+    && sel.split(",").map((x) => x.trim()).some((x) => older.some((o) => x === o || x === o.replace(/:not\(.*/, ""))));
+  check("⭐ (b) no rule of theirs draws it at rest again", !again.length, again);
+}
+
+// ── (e) a hand-drawn map is read whole ──
+{
+  const t = rule(".cplpw-course .t"), row = rule(".cplpw-course");
+  check("⭐ (e) a course's title on a hand-drawn map wraps, and is never cut short", !!t && !/ellipsis|nowrap|overflow:\s*hidden/.test(t) && /flex-wrap:\s*wrap/.test(row), [t, row]);
+  check("(e) a section of it never asks for more room than the screen has", /minmax\(min\(100%, 320px\), 1fr\)/.test(rule(".cplpw-sections")), rule(".cplpw-sections"));
+  check("(e) its exam buttons are 24px targets", /min-height:\s*24px/.test(rule(".cplpw-course .how.clep")), rule(".cplpw-course .how.clep"));
 }
 
 // ── (c) + (d) the Student / College toggle ──
@@ -88,7 +110,7 @@ function isWord(body) {
   check("(c) a click moves it", bs[0].getAttribute("aria-pressed") === "false" && bs[1].getAttribute("aria-pressed") === "true"
     && box.classList.contains("view-college"));
   const vt = rule(".cplccr .ccr-vt");
-  check("(c) its buttons are underlined words, no fill", !!vt && /background:\s*none/.test(vt) && /text-decoration:\s*underline/.test(vt) && /min-height:\s*24px/.test(vt), vt);
+  check("(c) its buttons are blue words, no fill, with no underline at rest", !!vt && /background:\s*none/.test(vt) && /color:\s*var\(--cobalt\)/.test(vt) && !/text-decoration/.test(vt) && /min-height:\s*24px/.test(vt), vt);
   const vton = rule(".cplccr .ccr-vt.on");
   check("(c) the view in use is marked in weight, never a fill", !!vton && /font-weight:\s*700/.test(vton) && !/background/.test(vton), vton);
   const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;

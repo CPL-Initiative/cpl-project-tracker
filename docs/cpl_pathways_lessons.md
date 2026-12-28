@@ -129,6 +129,10 @@ what it could be — and use it to ask for feedback."*
   literal-hex First Light token block is injected there (the sanctioned
   canvas/SVG-style exception).
 
+**The switch left on 2026-12-27**, with the build of the approved mock (`docs/plans/cpl_pathways_live_build.md`): a visitor
+met *Status: Discussion Draft / Active / Tabled* and could not tell what it did, and it relabeled one browser alone. The
+label stays, from the data file; ⬇ PDF became *Print or save this page*; and nothing on the tab writes to browser storage.
+
 ### Close-out (2026-07-10, end of the SkyIron side-lane)
 
 **State:** #732 (the tab) + #733 (status stages + PDF) both merged same-day;
