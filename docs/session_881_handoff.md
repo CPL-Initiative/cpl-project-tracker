@@ -109,6 +109,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 184 (Dec 28, 15:31Z by the clock)
+
+- **#5670 (CPL Pathways search and college page) is ready since 15:31Z:** all 17 tests passed on `7cae85bf3`; low risk, merges by itself. After the merge and the page's deploy: look live at `#cpl-pathways/search/ironworker` and `#cpl-pathways/college/Cerritos%20College` on both sides (`$S/mv/way_live.js`), then tell Sam, then step 4 (Request Adopt). Its helper `a61bc07279d1a79ef` has not reported yet.
+
 ## NEWEST STATE, 183 (Dec 28, 15:22Z by the clock)
 
 - **#5666, committed and pushed at 15:22Z** (worktree `synth`; `git log -1` for the head). Build `777a8d86f854`, 19,833 programs, against the live `ac531ae34270` (19,344): 492 join, 3 leave (San Diego Mesa 18270 and 31695, San Diego City 22333), 19,341 in both, 12,623 change, 6,718 do not. **607 of the 835 are filled** (377 filed by hand at 80 or more). Up-to figures: 388 rise and **3 fall, each rightly** (Glendale 38717 and 45108, Gavilan 12002): the 19 that fell for a lost exhibit name are back. Credit is new at 397 courses of 27 colleges; 92 of the new programs hold credit here and 364 a course to adopt; 3 show no course. By part: courses 11,045 · map line 3,651 · adopt 1,113 · consider 536 · here 433 · up-to 391 · gaps 177 · bar 139 · coverage 129 · additions 126.
