@@ -1,8 +1,9 @@
-// CPL Pathways: the compact course cards of a catalog record (Sam, 2026-11-27, iterated live: "OK, let's go with that").
+// CPL Pathways: a program's course cards (Sam, 2026-11-27, iterated live: "OK, let's go with that"; the approved mock's
+// shape, 2026-12-27).
 //
 // Guards, on Cerritos's Field Ironworkers A.S. (cerritos_42158):
-//   (a) every card is one size and shows two rows: the code (a button) with units and, on a CPL-here course, the CPL
-//       control; then the title. The card's other details wait in a hidden region.
+//   (a) every card shows the code (a button) with its units, then the title, then the marks it carries, and nothing
+//       else: a card with no mark holds no empty row. The card's other details wait in a hidden region.
 //   (b) the CPL control is a button reading CPL, no border and no fill, with the MAP pointer (Sam's ruled glyph) filled
 //       with the --map-crimson token, which both HTMLs define in light and dark; only CPL-here courses carry it.
 //   (c) hover and focus show a tooltip naming each exhibit that gives CPL for the course, with its type.
@@ -15,6 +16,7 @@
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_compact_cards.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -22,6 +24,7 @@ function check(name, cond, why) { results.push([name, !!cond, why]); }
 const DATA = fs.readFileSync("cpl_pathways_data.js", "utf8");
 const ROEP = fs.readFileSync("cpl_pathways_roep_data.js", "utf8");
 const SRC = fs.readFileSync("cpl_pathways.js", "utf8");
+const WAY = fs.readFileSync("cpl_pathways_way.js", "utf8");
 const DASH = fs.readFileSync("CPL_Dashboard.html", "utf8");
 const INDEX = fs.readFileSync("index.html", "utf8");
 const LANDING = "https://cpldashboardcccco.azurewebsites.net/www.cerritos.edu";
@@ -43,6 +46,7 @@ async function render(landingRows) {
   w.eval(DATA);
   w.eval(ROEP);
   w.eval(SRC);
+  DRIVE.withPage(w);
   w.Element.prototype.scrollIntoView = function () {};
   // A description shard as COCI's export writes it: carriage returns and cp1252-read UTF-8.
   w.CPL_COCI_DESC = { I: { [CCN]: "This course acquaints the apprentice with the tradeÃ¢â‚¬â„¢s specifications._x000D_Ã‚Â It covers safety." } };
@@ -55,39 +59,37 @@ async function render(landingRows) {
   return { w, T, root, asked, rec };
 }
 const fire = (w, n, type) => n.dispatchEvent(new w.Event(type, { bubbles: type !== "mouseenter" && type !== "mouseleave" && type !== "focus" && type !== "blur" }));
-const tileOf = (r, code) => r.root.querySelector('.cplpw-rmap .cplpw-rtile[data-code="' + code + '"]');
+const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
 
 (async () => {
   const cer = [{ college: "Cerritos College", landing_page_url: LANDING }];
   const r = await render(cer);
   const { w, root, rec } = r;
   const courses = rec.display.courses;
-  const tiles = [...root.querySelectorAll(".cplpw-rmap .cplpw-rtile")];
+  const tiles = DRIVE.allCards(w, root);
 
-  // (a) one size, two rows
-  check("(a) the program draws its cards", tiles.length === 24, tiles.length);
-  check("(a) every card has the one card class, and the class sets one fixed height",
-    tiles.every((t) => /^cplpw-rtile( here)?$/.test(t.className)) && /"\.cplpw-rtile \{ position:relative; box-sizing:border-box; height:5\.75rem;/.test(SRC));
-  const shown = (t) => [...t.children].filter((n) => !n.hidden);
-  check("(a) every card shows exactly two rows: code and units, then the title",
-    tiles.every((t) => { const s = shown(t); return s.length === 2 && s[0].classList.contains("cplpw-rtop") && s[1].classList.contains("ttl"); }),
-    tiles.map((t) => shown(t).map((n) => n.className).join("+")).find((x) => x !== "cplpw-rtop+ttl"));
-  check("(a) row 1 never wraps and the title clamps to two lines",
-    /\.cplpw-rtop \{[^}]*flex-wrap:nowrap[^}]*white-space:nowrap/.test(SRC) && /\.cplpw-rtile \.ttl \{[^}]*-webkit-line-clamp:2/.test(SRC));
+  // (a) the code and units, the title, the marks
+  check("(a) the program draws its cards", tiles.length === rec.record.blocks.reduce((n, x) => n + x.courses.length, 0) && tiles.length === 24, tiles.length);
+  const shown = (t) => [...t.children].filter((n) => !n.hidden).map((n) => n.className);
+  const odd = tiles.map((t) => shown(t).join("+")).filter((x) => x !== "cplpw-rtop+ttl" && x !== "cplpw-rtop+ttl+cplpw-rchips");
+  check("(a) every card shows its code and units, its title, then its marks, and nothing else", !odd.length, odd[0]);
+  check("(a) a card with no mark holds no empty row", tiles.every((t) => t.querySelector(".cplpw-rchips").hidden === !t.querySelector(".cplpw-rcpl, .cplpw-rchips .cplpw-rcadopt")));
+  check("(a) a title wraps in full, never cut", /\.cplpw-rtile \.ttl \{[^}]*overflow-wrap:anywhere/.test(WAY) && !/line-clamp|text-overflow/.test(WAY));
   const t50 = tileOf(r, "IWAP 40.50");
   const code50 = t50.querySelector(".cplpw-rtop > button.cplpw-rcode");
-  check("(a) the code is a button carrying the code and the units",
-    code50 && code50.querySelector(".code").textContent === "IWAP 40.50" && /unit/.test(code50.querySelector(".u").textContent), code50 && code50.textContent);
+  check("(a) the code is a button, with the units beside it",
+    code50 && code50.textContent === "IWAP 40.50" && t50.querySelector(".cplpw-rtop > .u").textContent === "2 units", code50 && code50.parentNode.textContent);
+  check("(a) and its name says it opens the course's details", /^IWAP 40\.50, .*: course details beside the page$/.test(code50.getAttribute("aria-label")), code50.getAttribute("aria-label"));
   check("(a) no Details button, no CPL type line, no Get credit link and no count on a card",
-    tiles.every((t) => shown(t).every((n) => !/Details|Get credit|Credit by exam|\d+ more/i.test(n.textContent))));
+    tiles.every((t) => [...t.children].filter((n) => !n.hidden).every((n) => !/Details|Get credit|Credit by exam|\d+ more/i.test(n.textContent))));
 
   // (b) the CPL control
   const here = Object.keys(courses).filter((k) => courses[k].here);
   check("(b) the CPL control is on every CPL-here course and only those",
     tiles.every((t) => !!t.querySelector(".cplpw-rcpl") === here.includes(t.getAttribute("data-code"))));
   const cpl = t50.querySelector(".cplpw-rcpl");
-  check("(b) it is a button reading CPL, after the code in row 1",
-    cpl && cpl.tagName === "BUTTON" && cpl.type === "button" && cpl.textContent === "CPL" && cpl.parentNode.lastElementChild === cpl);
+  check("(b) it is a button reading CPL, the first of the card's marks",
+    cpl && cpl.tagName === "BUTTON" && cpl.type === "button" && cpl.textContent === "CPL" && cpl.parentNode.classList.contains("cplpw-rchips") && cpl.parentNode.firstElementChild === cpl);
   const cplRule = (SRC.match(/"\.cplpw-rcpl \{[^"]*"/) || [""])[0];
   check("(b) the button has no border, no fill and no underline; 16px regular weight, uppercase, a 24px target",
     /border:0/.test(cplRule) && /background:none/.test(cplRule) && /text-decoration:none/.test(cplRule) && !/border-bottom/.test(cplRule) &&
@@ -147,7 +149,7 @@ const tileOf = (r, code) => r.root.querySelector('.cplpw-rmap .cplpw-rtile[data-
   await tick();
   let bar = root.querySelector(".cplpw-gbar");
   const frame = bar && bar.querySelector("iframe");
-  check("(d) the click opens the bottom bar, the last thing in the view", bar && bar.parentNode === root.querySelector(".cplpw-roep").lastElementChild);
+  check("(d) the click opens the bottom bar, the last thing in the view", bar && bar.parentNode === root.querySelector(".cplpy").lastElementChild);
   check("(d) the bar frames the landing page on the course's exhibit codes",
     frame && frame.getAttribute("src") === LANDING + "?Exhibit=" + ex50.map((e) => e.exhibit).filter(Boolean).join(",") && /landing|CPL page/i.test(frame.title), frame && frame.getAttribute("src"));
   check("(d) its top row says Get credit at the college, the course, and Close",
@@ -227,10 +229,12 @@ const tileOf = (r, code) => r.root.querySelector('.cplpw-rmap .cplpw-rtile[data-
   check("(e) Escape shuts it", !root.querySelector(".cplpw-cside"));
 
   // mobile and motion
-  check("(f) cards go single column under 560px, and motion respects the reader's setting",
-    /@media \(max-width: 560px\) \{ \.cplpw-rtiles \{ grid-template-columns:1fr; \}/.test(SRC) && /prefers-reduced-motion: no-preference\) \{ \.cplpw-rtile/.test(SRC));
-  check("(f) the stack of programs stays above the requirements", root.querySelector(".cplpw-rstack") &&
-    root.querySelector(".cplpw-rstack").compareDocumentPosition(root.querySelector(".cplpw-rsplit")) & w.Node.DOCUMENT_POSITION_FOLLOWING);
+  check("(f) on a phone each course is one row across the page, and nothing on the cards moves",
+    /@container cplpf \(max-width:560px\)[^@]*\.cplpw-rtile \{ grid-template-columns:minmax\(0, 1fr\) auto;/.test(WAY) && !/transition|animation/.test(WAY));
+  check("(f) the programs that share its courses stay under the courses, folded", (() => {
+    const box = root.querySelector(".cplpw-rstack"), cards = root.querySelector(".cplpy-cards");
+    return !box || (box.closest("details") && !box.closest("details").open && !!(cards.compareDocumentPosition(box) & w.Node.DOCUMENT_POSITION_FOLLOWING));
+  })());
 
   let failed = 0;
   for (const [name, ok, why] of results) {

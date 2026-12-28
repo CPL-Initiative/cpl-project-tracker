@@ -2934,7 +2934,7 @@
     b.setAttribute("aria-controls", "cplpw-panel");
     // The full chip's label names a granting college once the Credential Catalog is read (relabelAll), so the word
     // takes its name and tooltip from it again whenever a reader reaches it.
-    var also = info && info.here && info.adopt && (info.adopt.credentials || [])[0];
+    var also = info && info.here && (((info.adopt || {}).credentials || [])[0] || (info.consider || [])[0]);
     function name() {
       var words = also ? "Another credential could also earn this course: " + also.credential + ((also.colleges || []).length ? ", at " + also.colleges[0] : "") : full.textContent;
       b.setAttribute("aria-label", "Adopt CPL for " + code + ": " + words); b.title = words;
@@ -3495,7 +3495,7 @@
     byCourse.forEach(function (c) {
       d.appendChild(el("p", null, c.code + ": " + c.outcomes.join(" ")));
     });
-    d.appendChild(el("p", null, "Copied word for word from " + (page || "the " + (rec.catalog_year || "") + " catalog") + "; the harvest checks each one against the page it read."));
+    d.appendChild(el("p", null, "Copied word for word from " + (page || "the " + (rec.catalog_year || "") + " catalog") + "; each one is checked against the page it was read from."));
     return d;
   }
 

@@ -6,10 +6,24 @@ const LIST = fs.readFileSync("commons_list.js", "utf8");
 
 // The List engine, as the tab's boot loads it (CPL_TABS.loadScript("commons_list.js")); the tests' loaders stub it.
 function withList(w) { if (!w.CPL_COMMONS_LIST) w.eval(LIST); }
-// The front page and Sierra's guide, on their shared frame, as the tab's boot loads them. A test that leaves them out
-// sees the tab a reader gets where they did not load: it opens on its List.
-const VIEWS = ["cpl_pathways_frame.js", "cpl_pathways_front.js", "cpl_pathways_guide.js"];
-function withViews(w) { VIEWS.forEach((f) => w.eval(fs.readFileSync(f, "utf8"))); }
+// A pathway's page (cpl_pathways_way.js) on the shared frame. With these two alone the tab opens on its List.
+const PAGE = ["cpl_pathways_frame.js", "cpl_pathways_way.js"];
+function withPage(w) { PAGE.forEach((f) => { w.eval(fs.readFileSync(f, "utf8")); }); }
+// The front page and Sierra's guide too, as the tab's boot loads them. A test that leaves them out sees the tab a
+// reader gets where they did not load.
+const VIEWS = PAGE.concat(["cpl_pathways_front.js", "cpl_pathways_guide.js"]);
+function withViews(w) { VIEWS.forEach((f) => { w.eval(fs.readFileSync(f, "utf8")); }); }
+// A program's page, by the parts a reader sees.
+const pageParts = (root) => ({
+  title: (root.querySelector(".cplpf-title, .cplpy-bare h2") || { textContent: "" }).textContent,
+  lead: (root.querySelector(".cplpf-lead, .cplpy-bare p") || { textContent: "" }).textContent,
+  stops: Array.from(root.querySelectorAll(".cplpy-path .cplpy-at")),
+  stop: (root.querySelector(".cplpy-path [aria-current]") || { textContent: "" }).textContent,
+  heading: (root.querySelector(".cplpy-main h3") || { textContent: "" }).textContent,
+  says: (root.querySelector(".cplpy-main .cplpf-big") || { textContent: "" }).textContent,
+  groups: Array.from(root.querySelectorAll(".cplpy-main h4")).map((h) => h.textContent),
+  tiles: Array.from(root.querySelectorAll(".cplpy-main .cplpw-rtile")),
+});
 function colSelect(root) { return root.querySelector("select.cplpw-colsel"); }
 function chooseCollege(w, root, college) {
   const s = colSelect(root);
@@ -28,10 +42,29 @@ function openPathway(w, root, college, title) {
   b.dispatchEvent(new w.Event("click", { bubbles: true }));
   return true;
 }
+// The way back to the List: the row over a hand-drawn page, or the college on the trail over a program's.
 function back(w, root) {
-  const b = root.querySelector("button.cplpw-back");
+  const trail = Array.from(root.querySelectorAll(".cplpf-trail button"));
+  const b = root.querySelector("button.cplpw-back") || trail[trail.length - 1];
   if (!b) return false;
   b.dispatchEvent(new w.Event("click", { bubbles: true }));
   return true;
 }
-module.exports = { withList, withViews, VIEWS, colSelect, chooseCollege, titleButtons, listTitles, openPathway, back };
+const press = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }));
+// Every course card of a program, each option of a choice opened in turn. A general education area is no course.
+function allCards(w, root) {
+  const out = [], of = (n) => Array.from(n.querySelectorAll("li.cplpw-rtile")).filter((t) => t.querySelector("button.cplpw-rcode"));
+  of(root.querySelector(".cplpy-main")).forEach((t) => { if (!t.closest(".cplpy-pick + div")) out.push(t); });
+  root.querySelectorAll(".cplpy-main .cplpy-pick:not(.cplpy-with)").forEach((row) => {
+    Array.from(row.querySelectorAll("button")).forEach((b) => { press(w, b); out.push(...of(row.nextElementSibling)); });
+  });
+  return out;
+}
+// One course's card on the page, its option opened where it stands in one.
+function cardOf(w, root, code) {
+  const find = () => Array.from(root.querySelectorAll(".cplpy-main li.cplpw-rtile")).find((t) => t.getAttribute("data-code") === code) || null;
+  if (find()) return find();
+  for (const b of root.querySelectorAll(".cplpy-main .cplpy-pick:not(.cplpy-with) button")) { press(w, b); if (find()) return find(); }
+  return null;
+}
+module.exports = { press, allCards, cardOf,  withList, withPage, pageParts, withViews, VIEWS, colSelect, chooseCollege, titleButtons, listTitles, openPathway, back };
