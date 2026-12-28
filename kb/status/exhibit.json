@@ -99,13 +99,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-28T10:16:46Z",
+  "written_at": "2026-12-28T15:49:28Z",
   "project": "exhibit",
   "next_step": {
-    "title": "The live count of names not curated",
-    "text": "The page should read about 210 exhibit names not curated, from 235. Six names wait for a person before the name check may pass them. Three files the old list read are still built each night, and no page reads them."
+    "title": "The spellings that lead to two credentials",
+    "text": "Twelve exhibit spellings lead to two credentials each, as of December 28: Elementary French stands under 1 and 2. A person picks one for each. The page should read about 210 exhibit names not curated, from 235. Six names wait for a person before the name check may pass them. Three files the old list read are still built each night, and no page reads them."
   },
   "changes": [
+    {
+      "at": "2026-12-28T14:56:00Z",
+      "text": "An exhibit keeps its common name when MAP corrects the spacing of its title (PR 5667). 76 exhibits have their name back, so all 7,979 hold one, and 88 colleges show under AP Human Geography."
+    },
     {
       "at": "2026-12-28T01:53:00Z",
       "text": "58 more exhibit names pass the name check, which took 25 names off the list of names not curated."

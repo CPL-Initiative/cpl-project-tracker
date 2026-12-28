@@ -11,7 +11,7 @@ related:
 
 # CPL Pathways, live: the seven views after the front page
 
-The mock was approved December 27, 2026. **Pull request 1 is live** ([#5650](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5650), December 28); 2 is in work; 3 and 4 follow. Each source here was run or read that day. *Record*: a row of `program_requirement_records`. *List*: `kb/status/pathways_index.json`, built at publish. *Ladders*: `kb/status/program_ladders/`.
+The mock was approved December 27, 2026. **Pull requests 1, 2 and 3 are live** ([#5650](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5650), [#5665](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5665), [#5670](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5670), December 28); 4 is next. Each source here was run or read that day. *Record*: a row of `program_requirement_records`. *List*: `kb/status/pathways_index.json`, built at publish. *Ladders*: `kb/status/program_ladders/`.
 
 ## The pathway rule
 
@@ -110,7 +110,7 @@ A stop without a source is absent for a student; the College view may name the o
 
 Words match by stem at the start of a title word: *ironworker* finds San Jose City's *Ironworking*, nine programs at three colleges, and *iron* never finds *Environmental*. Programs that name the work only among their careers come second, under their own heading.
 
-**General education patterns leave the program count.** Sam, November 28, 2026 (`r-ge-patterns-off-program-count-sam-2026-11-28`): the pattern certificates (Cal-GETC, IGETC, CSU GE-Breadth, the UC seven-course pattern) *come out of the program count and show on a GE page instead*. No page carries it yet: counted December 28 over the committed records by title, 57 pattern certificates at 46 colleges stand in the list and in every college's figure. In this change they leave the list, the search and both figures, and stand on the college's page under *General education patterns*, each opening its record. The title rule lives once (`GE_PATTERN_TITLE` and `NOT_GE_PATTERN_TITLE` in `kb/_harvest_gap_census.py`): the publish step reads it and marks the row, and no page holds a copy. Test: City College of San Francisco's 45768 (Cal-GETC) is a pattern and moves no count; its 31602 (the high school diploma) is a program.
+**General education patterns leave the program count.** Sam, November 28, 2026 (`r-ge-patterns-off-program-count-sam-2026-11-28`): the pattern certificates (Cal-GETC, IGETC, CSU GE-Breadth, the UC seven-course pattern) *come out of the program count and show on a GE page instead*. Live since #5670: 55 pattern certificates at 44 colleges left the list, the search and both figures, and stand on the college's page under *General education patterns*, each opening its record. *UC 7 Course Pattern*, two more, follows in [#5675](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5675). The title rule lives once (`GE_PATTERN_TITLE` and `NOT_GE_PATTERN_TITLE` in `kb/_harvest_gap_census.py`): the publish step reads it and marks the row, and no page holds a copy. Test: City College of San Francisco's 45768 (Cal-GETC) is a pattern and moves no count; its 31602 (the high school diploma) is a program.
 
 **Left out by the mock.** Search: filters, columns and the spreadsheet stay behind *See every program as a list*, today's List. College, in sight: the college menu; for colleges, *Create My College CPL Plan*, *Download CPL Extract*, *My College*. *Credentials* opens from *See all 45*. Gone as repeats: the five cards. Photos: front page only.
 
