@@ -350,9 +350,11 @@ check(G.named_gap(dict(col, college="Lassen College"), "100", "no_closed_list") 
 import glob  # noqa: E402
 import json  # noqa: E402
 import re  # noqa: E402
-LOOSE = re.compile(r"general\s+ed|getc|igetc|\bcsu\b|breadth|transfer\s+curriculum|\bGE\b", re.I)
+LOOSE = re.compile(r"general\s+ed|getc|igetc|\bcsu\b|\buc\b|breadth|transfer\s+curriculum|course\s+pattern|\bGE\b", re.I)
 NOT_PATTERNS = {  # held answers: not a general-education pattern certificate
     "CSU/UC Preparation", "GENERAL EDUCATION DIPLOMA", "GENERAL EDUCATION DIPLOMA (GED)",
+    "Biology UC Pathway", "Biology UC Preparation", "Chemistry for UC", "Electrical Engineering UC Pathway",
+    "Mechanical Engineering UC Pathway",
     "GENERAL EDUCATION DIPLOMA - BILINGUAL", "General Education Development Preparation",
     "General Educational Development Program", "Media Arts: Graphic Design (CSU Option)",
 }
@@ -369,6 +371,8 @@ for t in ("GENERAL EDUCATION DIPLOMA", "General Education Development Preparatio
     check(G.named_gap({"college": "Pasadena City College", "titles": {"1": t}}, "1", "page_not_found") is None,
           "a diploma or GED takes no GE pattern label: %s" % t)
 check(hit("Intersegmental GE Transfer Curriculum") and hit("SRJC Local GE"), "IGETC spelled out and a local GE pattern")
+check(hit("UC 7 Course Pattern") and hit("UC Seven-Course Pattern") and not hit("Biology UC Pathway") and not hit("CSU/UC Preparation"),
+      "the UC seven course pattern is one, and a major's UC pathway is a program")
 
 # listed_twice self-recall over held answers: a program whose own listing has a course list never takes the label.
 lt_right = lt_wrong = 0
