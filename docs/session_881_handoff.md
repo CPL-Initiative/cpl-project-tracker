@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 227 (Dec 28, 18:56Z): THE CHECKPOINT IS WRITTEN; BOTH COBIX REVIEWS ARE IN
+
+- **Sixth checkpoint (light): [#5685](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5685)**, draft, `50f1028e0`, docs only, green, read by me. Its four `cpl_memory` rows are filed. Mark it ready once site build 52360116808 ends. The closing checkpoint is a full one. The vault's session note is merged (1130, `8e50cb0d8`); refresh it at the close.
+- **#5683:** COBIx, *No blockers on 5fbee9332* (comment 8160701189). Ready after the build; then round 5's `.apply` pull request, with `scratchpad/titles_receipt_applied.patch` in it.
+- **#5684** is the watch job's own notice of the failed build; it closes by itself on a good run.
+- **Main's tests** are green through `215456bef`.
+- **Check-in:** 19:48Z (`trig_01DT42a6EqfRhK5ABYPB1VYN`).
+- **Small:** `my-college-action-page.md` links a private mock page; take the link out at that lane's next change.
+
 ## NEWEST STATE, 226 (Dec 28, 18:39Z): THE SITE BUILD RUNS; COBIX CLEARED THE FRONT END'S FIRST PULL REQUEST
 
 - **Site build 52360116808** (asked 18:39Z on `16cd6cf60`, with *Commons data on main* idle; a background task waits for it). **No merge until it ends.** Then: mark #5682 and #5683 ready, look live at the titles, tell Sam.
