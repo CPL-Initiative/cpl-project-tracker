@@ -15,6 +15,7 @@ reports top-1 accuracy overall, on the curator-labelled records alone, and by ma
 reports the evaluation beside its verdicts, so a reader sees how often the signal is right before reading what it says.
 Read-only.
 """
+import copy
 import glob
 import json
 import math
@@ -50,6 +51,8 @@ def load_descriptions(root=ROOT):
 class Model:
     """Nearest discipline centroid over sublinear TF-IDF vectors."""
 
+    swap = (None, {})   # without() sets it: one discipline, and the vocabulary to read it by
+
     def __init__(self, docs):
         """docs: [(discipline, token list)]."""
         df = Counter()
@@ -61,6 +64,7 @@ class Model:
         for d, toks in docs:
             for w, x in self.vec(toks).items():
                 cent[d][w] += x
+        self.sums = cent
         self.cent = {d: self._norm(v) for d, v in cent.items()}
         self.index = defaultdict(list)
         for d, v in self.cent.items():
@@ -78,11 +82,24 @@ class Model:
 
     def rank(self, toks, k=3):
         """[(discipline, cosine)] best first, or [] for a text with no known word."""
+        swapped, vocabulary = self.swap
         score = Counter()
         for w, x in self.vec(toks).items():
             for d, y in self.index.get(w, ()):
-                score[d] += x * y
+                if d != swapped:
+                    score[d] += x * y
+            if w in vocabulary:
+                score[swapped] += x * vocabulary[w]
         return [(d, round(s, 4)) for d, s in score.most_common(k)]
+
+    def without(self, disc, toks):
+        """This model with the label `disc` taken off one text it learned from, so a card can be read by a model that
+        never saw the card's own label. The word weights still count the text itself, which names no discipline."""
+        rest = Counter(self.sums[disc])
+        rest.subtract(self.vec(toks))
+        out = copy.copy(self)
+        out.swap = (disc, self._norm({w: x for w, x in rest.items() if x > 1e-9}))
+        return out
 
 
 def record_text(cid, rec, memberships, desc):

@@ -45,7 +45,7 @@ after the others; every card they decide carries `rule` "G" or "M" so kb/_ccr_co
   M    the Music vs Commercial Music title split (#3480 Source 15, COBIx yes 2:50 PM PT), straight after G: a card
        still waiting, guessed Music, whose disagreement is with Commercial Music. Commercial Music words only in the
        title move it to Commercial Music (source `music_split_v1`); Music words only keep it as Music; both kinds or
-       neither, it stays waiting. Nothing goes to Sam's band.
+       neither, it stays waiting (a songwriting title counts as both). Nothing goes to Sam's band.
   A card a person renamed (a person's unified_title in the overlay) is never moved to another field by any rule; only
   G, which keeps the guess and changes no field, accepts one.
   Rule T (the 27 missing TOP codes) is held by COBIx and is not here.
@@ -74,6 +74,7 @@ Run from the repo root:
 """
 import argparse
 import contextlib
+import copy
 import csv
 import io
 import json
@@ -174,7 +175,9 @@ G_NONCREDIT_SUFFIX = ": Noncredit"
 
 # Rule M (#3480 Source 15): the Music vs Commercial Music title split, matched in the lower-cased title. "Popular",
 # "rap" and "hip-hop" are left out of the Commercial Music words on purpose: American Popular Music and the History
-# of Rap and Hip-Hop are music history, and the trusted cards file them under Music.
+# of Rap and Hip-Hop are music history, and the trusted cards file them under Music. "Songwrit" is in both lists on
+# purpose, so a songwriting title alone decides nothing: both fields teach it. Sam ruled MUSI M1405, Songwriting 1,
+# Music on 2026-12-26, against this rule's old call; MUSC M1014, Contemporary Songwriting, is Commercial Music.
 M_PAIR = ("Music", "Commercial Music")
 M_CM_WORDS = (r"record(?!er)|audio|pro tools|production|producing|business|industry|entrepreneur|commercial|songwrit|"
               r"electronic music|computer music|\bmidi\b|digital audio|\bdj\b|mixer|\bsound\b|scoring for film|"
@@ -182,7 +185,7 @@ M_CM_WORDS = (r"record(?!er)|audio|pro tools|production|producing|business|indus
 M_MUSIC_WORDS = (r"choir|chorus|choral|chorale|carol|orchestra|symphony|ensemble|piano|accompan|\bstring|woodwind|brass|"
                  r"percussion|marching|chamber|theory|musicianship|sight-?reading|recital|applied music|world music|"
                  r"music cultures|music in america|honors|\bvoice\b|vocal|singing|history|renaissance|quire|broadway|"
-                 r"conduct|culture|appreciation|survey|popular music|american music")
+                 r"conduct|culture|appreciation|survey|popular music|american music|songwrit")
 
 WORD = re.compile(r"[a-z]+")
 
@@ -330,10 +333,12 @@ def anchor_table(trusted, exclude=()):
     return out
 
 
-def practice_table(trusted, mem):
+def practice_table(trusted, mem, exclude=()):
     """{subject code: Counter(discipline)} over trusted cards' local courses: where a code lands in practice."""
     out = defaultdict(Counter)
     for cid, (disc, _t, rec) in trusted.items():
+        if cid in exclude:
+            continue
         subs = {m.get("subject") for m in (mem.get(cid) or [])} or {rec.get("subject")}
         for s in subs:
             if s:
@@ -610,15 +615,29 @@ def seedless(inp):
             yield cid, rec
 
 
-def context(inp, exclude=()):
-    S = inp.S
-    train = [(d, S.tokens(S.record_text(cid, rec, inp.mem, inp.desc)))
-             for cid, (d, _t, rec) in inp.trusted.items() if cid not in exclude]
-    train = [(d, t) for d, t in train if len(t) >= 5]
-    return {"S": S, "mem": inp.mem, "subj": inp.subj, "top": inp.top, "desc": inp.desc,
+def learned_words(inp, cid, rec):
+    """The words the description model learns from a trusted card, or [] when its text is too short to teach."""
+    toks = inp.S.tokens(inp.S.record_text(cid, rec, inp.mem, inp.desc))
+    return toks if len(toks) >= 5 else []
+
+
+def context(inp):
+    train = [(d, learned_words(inp, cid, rec)) for cid, (d, _t, rec) in inp.trusted.items()]
+    return {"S": inp.S, "mem": inp.mem, "subj": inp.subj, "top": inp.top, "desc": inp.desc,
             "title": lambda cid, rec: display_title(cid, rec, inp.cur),
-            "model": S.Model(train), "stems": name_stems(inp.mq),
-            "anchors": anchor_table(inp.anchor_cards, exclude), "practice": practice_table(inp.trusted, inp.mem)}
+            "model": inp.S.Model([(d, t) for d, t in train if t]), "stems": name_stems(inp.mq),
+            "anchors": anchor_table(inp.anchor_cards), "practice": practice_table(inp.trusted, inp.mem)}
+
+
+def held_out(inp, ctx, cid):
+    """`ctx` as it would stand had nobody ruled on `cid`: the card's own label is out of the description model, the
+    anchor words and the count of where its codes land, and every other card's label stays in."""
+    if cid not in inp.trusted:
+        return ctx
+    disc, _t, rec = inp.trusted[cid]
+    toks = learned_words(inp, cid, rec)
+    return dict(ctx, model=ctx["model"].without(disc, toks) if toks else ctx["model"],
+                anchors=anchor_table(inp.anchor_cards, {cid}), practice=practice_table(inp.trusted, inp.mem, {cid}))
 
 
 def run(inp, rules=DEFAULT_RULES, ctx=None):
@@ -695,6 +714,20 @@ def run(inp, rules=DEFAULT_RULES, ctx=None):
     return out
 
 
+def unruled(inp):
+    """`inp` as if nobody had acted on any seed card: each one's overlay entry keeps only its title, none is flagged or
+    missing from the List, and no ruling on one teaches the tables. run() drops a card from its pile the day a person
+    rules on it; what the rules make of a card here stays put, so this is the run a test reads a named card from."""
+    seeds = {c for c, r in inp.courses.items() if isinstance(r, dict) and r.get("discipline") and not r.get("discipline_source")}
+    out = copy.copy(inp)
+    out.cur = {c: {k: v for k, v in e.items() if k == "unified_title"} if c in seeds else e for c, e in inp.cur.items()}
+    out.flagged = {}
+    out.list_members = dict(dict.fromkeys(seeds, []), **inp.list_members)
+    out.trusted = {c: t for c, t in inp.trusted.items() if c not in seeds}
+    out.anchor_cards = {c: t for c, t in inp.anchor_cards.items() if c not in seeds}
+    return out
+
+
 def summarize(rows):
     bands = Counter(r["band"] for _c, r in rows)
     base = Counter(r["base"] for _c, r in rows)
@@ -708,10 +741,13 @@ def summarize(rows):
             "rule_m_calls": dict(sorted(Counter(r["m_call"] for _c, r in rows if r.get("m_call")).items()))}
 
 
-def calibrate(inp, rules=DEFAULT_RULES + HELD_RULES, folds=5):
+def calibrate(inp, rules=DEFAULT_RULES + HELD_RULES):
     """Self-recall on the decided cards (a person set the discipline over a seed): each is scored as if still
-    seedless by a model and anchor table that never saw its own label, and by precedent with its own ruling taken
-    out. Per rule: how often it fires, and how often its call matches the person's."""
+    seedless, by tables that never saw its own label (held_out) and by precedent with its own ruling taken out. Per
+    rule: how often it fires, how often its call matches the person's, and the cards it gets wrong.
+
+    One card is held out at a time. A fifth of them used to be held out together, so every new ruling reshuffled the
+    fifths, and a wrong accept (rule W on KINE M1663) came and went with the shuffle."""
     decided = []
     for cid, rec in inp.courses.items():
         if cid.startswith("_") or not isinstance(rec, dict):
@@ -720,47 +756,56 @@ def calibrate(inp, rules=DEFAULT_RULES + HELD_RULES, folds=5):
         if rec.get("discipline") and not rec.get("discipline_source") and c.get("discipline") and not c.get("merge_into"):
             decided.append((cid, rec, c["discipline"]))
     per = {k: Counter() for k in ("base",) + tuple(rules)}
-    for f in range(folds):
-        part = [x for i, x in enumerate(decided) if i % folds == f]
-        ctx = context(inp, exclude={cid for cid, _r, _d in part})
-        for cid, rec, person in part:
-            guess = rec["discipline"]
-            hold = held(cid, rec)
-            s0 = score_card(cid, rec, guess, ctx, use_w=False)
-            b0 = band_of(s0, hold)
-            if b0 == "auto_accept":
-                per["base"]["right" if guess == person else "wrong"] += 1
-            if b0 != "waiting" or hold:
+    wrong = defaultdict(list)
+
+    def tally(rule, cid, call, person):
+        per[rule]["right" if call == person else "wrong"] += 1
+        if call != person:
+            wrong[rule].append(cid)
+
+    whole = context(inp)
+    for cid, rec, person in decided:
+        ctx = held_out(inp, whole, cid)
+        guess = rec["discipline"]
+        hold = held(cid, rec)
+        s0 = score_card(cid, rec, guess, ctx, use_w=False)
+        b0 = band_of(s0, hold)
+        if b0 == "auto_accept":
+            tally("base", cid, guess, person)
+        if b0 != "waiting" or hold:
+            continue
+        # The same order as run(): W, then D or FPR, then G and M on what is still waiting.
+        if "W" in rules:
+            sw = score_card(cid, rec, guess, ctx, use_w=True)
+            if band_of(sw, hold) == "auto_accept":
+                tally("W", cid, guess, person)
                 continue
-            # The same order as run(): W, then D or FPR, then G and M on what is still waiting.
-            if "W" in rules:
-                sw = score_card(cid, rec, guess, ctx, use_w=True)
-                if band_of(sw, hold) == "auto_accept":
-                    per["W"]["right" if guess == person else "wrong"] += 1
+        other = main_pair(s0, guess)
+        if other and s0["members"] and not s0["narrow"]:
+            v = s0["votes"]; n = sum(v.values())
+            if "D" in rules and (guess, other) in D_PAIRS:
+                fo, fx = v.get(guess, 0), v.get(other, 0)
+                if n >= 2 and fo * 3 >= 2 * n:
+                    tally("D", cid, guess, person)
                     continue
-            other = main_pair(s0, guess)
-            if other and s0["members"] and not s0["narrow"]:
-                v = s0["votes"]; n = sum(v.values())
-                if "D" in rules and (guess, other) in D_PAIRS:
-                    fo, fx = v.get(guess, 0), v.get(other, 0)
-                    if n >= 2 and fo * 3 >= 2 * n:
-                        per["D"]["right" if guess == person else "wrong"] += 1
-                        continue
-                    if n >= 2 and (fx * 3 >= 2 * n or (fo == fx and fo > 0)):
-                        continue  # D sends it to Sam's band; G and M never read it
-                elif "FPR" in rules and (guess, other) in fpr_pairs(inp.precedent, leave_out=(guess, person)) and \
-                        fpr_title_ok(display_title(cid, rec, inp.cur), other):
-                    per["FPR"]["right" if other == person else "wrong"] += 1
-                    continue
-            # G and M run last, on what the rules above leave waiting.
-            if "G" in rules and rule_g(cid, guess, s0, inp.precedent, leave_out=(guess, person))[0] == "accept":
-                per["G"]["right" if guess == person else "wrong"] += 1
+                if n >= 2 and (fx * 3 >= 2 * n or (fo == fx and fo > 0)):
+                    continue  # D sends it to Sam's band; G and M never read it
+            # Only the pairs run() applies. A pair with three moves is not one, but a person's keep takes no move out of
+            # its count, so the leave-one-out test alone would judge the kept card by a move run() never makes.
+            elif "FPR" in rules and (guess, other) in inp.fpr_pairs and \
+                    (guess, other) in fpr_pairs(inp.precedent, leave_out=(guess, person)) and \
+                    fpr_title_ok(display_title(cid, rec, inp.cur), other):
+                tally("FPR", cid, other, person)
                 continue
-            if "M" in rules and m_in_scope(guess, s0):
-                call = split_call(display_title(cid, rec, inp.cur))
-                if call in M_NOTES:
-                    per["M"]["right" if call == person else "wrong"] += 1
-    return {"decided": len(decided), "per_rule": {k: dict(v) for k, v in per.items()}}
+        # G and M run last, on what the rules above leave waiting.
+        if "G" in rules and rule_g(cid, guess, s0, inp.precedent, leave_out=(guess, person))[0] == "accept":
+            tally("G", cid, guess, person)
+            continue
+        if "M" in rules and m_in_scope(guess, s0):
+            call = split_call(display_title(cid, rec, inp.cur))
+            if call in M_NOTES:
+                tally("M", cid, call, person)
+    return {"decided": len(decided), "per_rule": {k: dict(v) for k, v in per.items()}, "wrong_cards": dict(wrong)}
 
 
 def main():
