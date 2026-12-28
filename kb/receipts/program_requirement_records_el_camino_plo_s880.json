@@ -2,7 +2,7 @@
  "session": "S880",
  "college": "El Camino College",
  "table": "public.program_requirement_records",
- "status": "handed over, not applied",
+ "status": "applied",
  "round": 5,
  "migration": "kb/migrations/2026-12-27_s880_plo_round_5.sql",
  "rollback": "kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql",
@@ -5297,5 +5297,11 @@
   "with_outcomes": 148,
   "outcomes": 377
  },
- "live_select_result": null
+ "live_select_result": {
+  "rows": 148,
+  "with_outcomes": 148,
+  "outcomes": 377,
+  "read_at": "2026-12-28T19:28Z",
+  "apply_run": 52368276549
+ }
 }

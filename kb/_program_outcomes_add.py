@@ -870,6 +870,10 @@ LIVE_RESULT.update({
                          (52268032797, (("reedley", 184, 906), ("merritt", 70, 262), ("santa_ana", 69, 205), ("cuesta", 54, 250),
                                         ("irvine_valley", 31, 116), ("feather_river", 42, 187), ("hartnell", 92, 378), ("foothill", 43, 155))))
     for slug, rows, outcomes in college})
+LIVE_RESULT.update({
+    slug: {"rows": rows, "with_outcomes": rows, "outcomes": outcomes, "read_at": "2026-12-28T19:28Z", "apply_run": 52368276549}
+    for slug, rows, outcomes in (("sierra", 70, 347), ("mt_san_jacinto", 113, 594), ("victor_valley", 184, 1225), ("el_camino", 148, 377),
+                                 ("ca_ada", 34, 123))})
 
 
 def paths(rnd: int) -> dict[str, str]:
