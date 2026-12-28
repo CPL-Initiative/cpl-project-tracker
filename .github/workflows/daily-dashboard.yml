@@ -324,6 +324,8 @@ jobs:
             git add kb/status/commons_history.json 2>/dev/null || true
             git add kb/ccr_doubt.json 2>/dev/null || true
             git add kb/status/program-requirements-checked.json 2>/dev/null || true
+            # This week in the colleges (the step before the copy): the nine kept readings and the week they give.
+            git add kb/status/front_week.json kb/status/front_week_days.json 2>/dev/null || true
             # The Common Subjects Reference's daily scan (the step before the Commons build).
             git add kb/csr_out/latest.json 2>/dev/null || true
             # Project lifecycle (Session 84): committed ledger of Tabled/Archived

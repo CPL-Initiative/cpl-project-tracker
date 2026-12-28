@@ -227,6 +227,8 @@ withhold kb/reference/subjects_nc_near_clear_cut_2026-12-01.csv
 withhold kb/reference/subjects_nc_splits_2026-12-01.csv
 # A person's saved subject decisions (#3655): the builders read it; the Subjects page reads the titles file and kb_curation.
 withhold kb/status/subject_decisions.json
+# Nine days of each college's three figures: kb/_build_front_week.py reads them; the page reads the week they give.
+withhold kb/status/front_week_days.json
 # The CR Reference decisions as read live (S840): kb/_build_commons_status.py reads it; no page does. A pattern, since the daily run, not this change, commits it.
 withhold kb/status/cr_decisions_live*.json
 # The harvest's scout files and heading-agreement snapshot (S645, review of #3201).
@@ -338,6 +340,7 @@ publish cobi_a11y.js
 publish cobi_admin_surface.js
 publish cobi_brand.js
 publish cobi_framed.js
+publish cobi_front
 publish cobi_identity.js
 publish cobi_orgs.js
 publish cobi_refresh.js
@@ -646,6 +649,7 @@ publish kb/status/cr.json
 publish? kb/status/cr_pair_match.json
 publish kb/status/electives_fill_section_census_2026-11-14.json
 publish kb/status/exhibit.json
+publish kb/status/front_week.json
 publish kb/status/harvest_gap_census.json
 publish kb/status/harvest_gap_census.md
 publish kb/status/harvest_no_closed_list.json

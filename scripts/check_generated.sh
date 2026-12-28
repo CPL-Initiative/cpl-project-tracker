@@ -82,6 +82,8 @@ srun "status: program_certs/"                     "python3 kb/_build_program_cer
 # The session side of each Progress view, written at checkpoints: course.json, cr.json, exhibit.json,
 # subjects.json and program-requirements.json. Hand-kept, so the check is their shape, never their bytes.
 srun "status: five checkpoint-written files"      "q() { python3 scripts/queue_status.py --check --project \$1; }; q course && q cr && q exhibit && q subjects && q program-requirements"
+# front_week.json is what front_week_days.json gives: the daily run writes both, and no page is read to check them.
+srun "status: front_week.json, front_week_days.json" "python3 kb/_build_front_week.py --check"
 # The two readiness counts are report lines (main rebuilds them after each merge), and each takes about 2 minutes,
 # so they run here in the background too instead of one after the other in the foreground. Both are --check and
 # write nothing; they read committed inputs only, and no step between here and their old place writes one.

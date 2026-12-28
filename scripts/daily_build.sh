@@ -794,6 +794,14 @@ step "Rebuild the Adult Ed page's college noncredit block" <<'STEP'
 python3 kb/_build_adult_ed_noncredit_exam.py || echo "::warning title=Adult Ed noncredit not rebuilt::kb/_build_adult_ed_noncredit_exam.py failed; the page reads the previous block and JS tests' freshness check reads it stale. Check the step log."
 STEP
 
+# This week in the colleges, for COBI's new front end (docs/plans/cobi_front_end_live_build.md): each college's students served, units applied
+# and units transcribed, read from the page this run built, one reading a day, nine kept. kb/status/front_week.json
+# holds what rose since the nearest kept day at least seven days back; kb/status/front_week_days.json holds the readings.
+# No clock is read and no secret is needed. A failure warns, and yesterday's week stands with its own dates on it.
+step "Build this week in the colleges" <<'STEP'
+python3 kb/_build_front_week.py || { git checkout -- kb/status/front_week.json kb/status/front_week_days.json 2>/dev/null || true; echo "::warning title=This week in the colleges not rebuilt::kb/_build_front_week.py failed; COBI's front end reads the previous week, which carries its own dates. Check the step log."; }
+STEP
+
 step "Copy dashboard to index.html" <<'STEP'
 cp CPL_Dashboard.html index.html
 STEP

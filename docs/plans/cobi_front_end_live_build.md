@@ -18,9 +18,11 @@ Sam, December 28, 2026: *"I've never been happy with the cobi masthead/header or
 ## Rulings it keeps
 
 - Students served, credit applied and credit transcribed lead at one size (`r-applied-and-transcribed-credit-count-equally-with-students-sam-2026-12-28`).
-- The mountains follow real Sierra ridgelines, in green, brown and granite with some gray, faint contour lines, no sun; the sky lightens toward the ridge; the light comes from the upper left and the seal is ghosted in the band.
+- The mountains follow real Sierra ridgelines, in green, brown and granite with some gray, faint contour lines, no sun. The light comes from the upper left and the seal is ghosted in the band.
+- The sky is one blue from edge to edge, a touch lighter as it nears the ridge, with no painting behind the mountains; every college's name is white and stands in clear sky (`r-front-end-plain-blue-sky-all-across-sam-2026-12-28`).
+- A hint of yellow sunlight comes from the corner beside the white light (`r-front-end-hint-of-yellow-sunlight-sam-2026-12-28`).
 - The logo is *Cobi* in Young Serif with a gold dot on the *i*; the *C* alone has the dot in its center. *Credit for Prior Learning Initiative* stands beside it. The written name stays COBI until Sam says otherwise.
-- The First Light paintings stay. Links are blue words with no underline at rest. No all capitals.
+- The First Light greeting keeps its painting. Links are blue words with no underline at rest. No all capitals.
 
 ## Approach
 
@@ -52,4 +54,4 @@ One script, `cobi_front.js`, draws the new front over the old one behind a switc
 
 ## Ship checks
 
-Every view opens from the new menu and from its old address, signed out and signed in; every figure is read from data; the words over the painting pass contrast in light and dark; one column on a phone with no sideways scroll; reduced motion; keyboard and screen reader names; `npm run a11y`.
+Every view opens from the new menu and from its old address, signed out and signed in; every figure is read from data; the words over the sky pass contrast in light and dark; one column on a phone with no sideways scroll; reduced motion; keyboard and screen reader names; `npm run a11y`.
