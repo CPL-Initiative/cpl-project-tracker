@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 244 (Dec 28, 20:33Z): SAM'S THREE ASKS ON THE PATHWAY PAGES
+
+- **Sam, typed Dec 28, about 12:33 PM PT:** *"i see now how to see all programs. might make that look like a real button to give a bit more focus. note the cvc chips are not showing on the cards unless you hover over them. make sure the Adopt chips are showing where needed."*
+- So: (1) *See all N programs* becomes a real button; (2) the CVC chip on a course card shows at rest, not only on hover; (3) every course card that could adopt a credential shows its Adopt chip (the ruling stands: a course that already has CPL shows one only when another credential could also earn it).
+
 ## NEWEST STATE, 243 (Dec 28, 20:30Z): THE THIRD GROUP IS BEING BUILT
 
 - **Helper at work** (task 29): brief `scratchpad/briefs/could_be_requested.md`, worktree `links`, branch `claude/pathways-could-be-requested-s880`. It pushes a branch and hands back pictures; **I open the pull request after Sam has seen them.**
