@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 250 (Dec 28, 20:40Z): THE SEVENTH CHECKPOINT (LIGHT, SAVING) IS UNDER WAY
+
+- **#5692 is live** and pressed on the site (14,088 pathways); told to Sam. **#5693** is ready and in its tests.
+- **Eight human commits** stand since the last handoff commit, so the light checkpoint runs now, on `claude/checkpoint7-s880` in worktree `verify` (made from `origin/main`). Copy the way of the sixth: brief `scratchpad/briefs/checkpoint6.md`. It takes: the lint, the CPL Pathways, Commons and program lanes, the handoff on main, the docs index, the memory rows, the vault note with Sam's words on CPL Pathways as a braindump.
+
 ## NEWEST STATE, 249 (Dec 28, 20:39Z): THE CHIPS AND THE BUTTON ARE READY, THE FILTER HAS MERGED
 
 - **#5693** looked at in a browser (wide, dark, phone: the button stands 46 pixels tall, outlined, nothing spills) and marked ready; low risk, merges by itself. After it: a live look with a real CVC answer (this container cannot reach CVC, so ask Sam or read the page another way), then tell Sam.
