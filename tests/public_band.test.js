@@ -156,6 +156,11 @@ const unlike = (night, day) => [...new Set([...night.keys(), ...day.keys()])].fi
   const by = (night) => { d.body.classList.toggle("u-dark", night); d.body.classList.toggle("u-day", !night); return reach(d); }, NIGHT = by(true), DAY = by(false);
   [1440, 1200, 1100, 390].forEach((px) => { const n = given(NIGHT, px), y = given(DAY, px), off = unlike(look(n, top), look(y, top)).concat(under.flatMap((x) => unlike(look(n, x), look(y, x)).slice(1)));
     check("⭐ (5) at " + px + "px every part of the header, its menus and its lines is drawn by night as by day", off.length === 0, off.length + " unlike: " + off.slice(0, 3).join(" | ")); });
+  // The sign-in box opens over the map, and the other views carry the same header with the search in it, so night leaves both as they are too.
+  d.getElementById("u-signin").hidden = false;
+  [["the sign-in box", "#u-signin"], ["the other views' masthead and its search", ".mast"]].forEach(([what, at]) => { const el = d.querySelector(at);
+    const off = el ? [1440, 390].flatMap((px) => unlike(look(given(NIGHT, px), el), look(given(DAY, px), el))) : ["not on the page"];
+    check("\u2b50 (5) " + what + " is drawn by night as by day", off.length === 0, off.length + " unlike: " + off.slice(0, 3).join(" | ")); });
   const foot = d.getElementById("u-foot"), seen = unlike(look(given(NIGHT, 1440), foot), look(given(DAY, 1440), foot));
   check("(5) and the same reading sees the night at the foot of the map, where it belongs", seen.length > 5, seen.length);
 
