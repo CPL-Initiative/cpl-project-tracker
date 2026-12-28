@@ -83,6 +83,15 @@ const collected = /collected/i;
   await p.settle();
   check("(a) its own code closes it", !panel(p) && p.at() === iron(), p.at());
   p.w.close();
+  // From the college's own list: a course opened and closed leaves no step of its own on the way back.
+  p = await open("", { hash: "#cpl-pathways/college/Cerritos%20College" });
+  const from = p.at();
+  await click(p, [...p.root.querySelectorAll("#cplpw-list button.cplpwl-open")].find((b) => /Ironworkers/.test(txt(b))));
+  await click(p, code(p, "IWAP 40.63"));
+  await click(p, word(panel(p), "Close"));
+  await p.back();
+  check("⭐ (a) a course closed leaves no step for Back to stop on", p.at() === from && !p.root.querySelector(".cplpy"), [from, p.at()]);
+  p.w.close();
   p = await open("/course/iwap40.63/public");
   check("(a) a code typed loosely opens the course and takes its spelling", !!panel(p) && p.at() === iron(COURSE + "/public"), p.at());
   p.w.close();

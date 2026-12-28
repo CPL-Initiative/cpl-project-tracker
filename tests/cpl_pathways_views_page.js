@@ -79,12 +79,13 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
    certs, the training and certification files; contacts, the colleges' contact rows, or "down"; shared, the credit on shared courses (prototype/ccr_cpl.json).
    For a course: outcomes, the table's rows of learning outcomes; elsewhere, the shared-course files by subject; official,
    { ccn, cid }, the state's descriptions. Each may be "down", and `answer` holds them as the page reads them, to change
-   while it is up. sierra, her side bar stands in, and `chips` keeps what the tab asked of its floating button. */
+   while it is up. sierra, her side bar stands in, and `chips` keeps what the tab asked of its floating button. kept, the
+   browser's own store as an earlier page left it ({ local, per }), for a reload. */
 async function open(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="main-container"><div id="tab-cpl-pathways"><div class="main-container"><div id="cpl-pathways-root"></div></div></div></div></body></html>',
     { url: "https://example.org/index.html" + (opts.hash || "#cpl-pathways"), runScripts: "outside-only", pretendToBeVisual: true });
-  const w = dom.window, local = {}, per = {}, asked = [], timers = [], errors = [];
+  const w = dom.window, local = Object.assign({}, (opts.kept || {}).local), per = Object.assign({}, (opts.kept || {}).per), asked = [], timers = [], errors = [];
   const bag = (o) => ({ getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } });
   Object.defineProperty(w, "localStorage", { value: bag(local), configurable: true });
   Object.defineProperty(w, "sessionStorage", { value: bag(per), configurable: true });
