@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 222 (Dec 28, 18:01Z): THE FRONT END'S FIRST PULL REQUEST IS UP
+
+- **[#5682](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5682)** (draft, `8efb657f6`, `cobix-review`: it adds a step to the daily job): the logo, the letter mark, 115 skylines, their builders, the plan, and the daily count behind *This week in the colleges*. No page reads any of it yet. **To do:** read its diff, wait for a green `test`, mark it ready, post the Ready line for COBIx.
+- **The live week:** dated in Pacific time from December 21, 23 colleges moved, led by Monterey Peninsula (118 more students). Counts of students under ten are never written.
+- The helper is now building the view on a local branch (pull request 2), then its pictures.
+
 ## NEWEST STATE, 221 (Dec 28, 18:00Z): THE RECORDS PULL REQUEST IS UP, SKYVIEW'S HELPER IS AT WORK
 
 - **[#5681](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5681)** (draft, `78d43e80a`): fifteen rulings and the next steps, words only, low-risk. Mark it ready with #5677 once site build 52349809045 ends. The titles receipt's `applied` line stands in `scratchpad/titles_receipt_applied.patch`: `kb/migrations/**` needs COBIx's check, so it goes in with round 5's `.apply` pull request.
