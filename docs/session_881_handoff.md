@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 126 (Dec 28, 07:55Z by the clock)
+
+- **Sam answered the first item on the private list** (typed, about 11:55 PM PT): leave it as it is for now. Do nothing on it and do not raise it again. The list holds the exact words.
+- Open with Sam: the 301 M-ID titles; the old page-reader logs.
+
 ## NEWEST STATE, 125 (Dec 28, 07:43Z by the clock)
 
 - **#5645 merged at 07:43Z** (`938016346`). `main`'s own test run on it decides whether #5637 and #5638 go in; both are cleared and merge by themselves.
