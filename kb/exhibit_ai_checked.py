@@ -44,6 +44,9 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import curator_label  # noqa: E402
 
 RULING = ("D13 (Sam's Dec 16 Commons rulings): the nightly stamp marks May-classified exhibit titles at 0.9+ "
           "confidence as reviewed, counted as AI-checked partial credit (0.75), with human override and undo")
@@ -186,7 +189,8 @@ def apply(root=ROOT, now=None, write=True, out=print, resolver=None, names=True)
     if names_left:
         out("names left for a look, by what holds them (a name can have several): %s" % ", ".join("%s %d" % x for x in names_left.most_common()))
     if write and rows:
-        _write(os.path.join(root, UT_REL), ut)
+        # The served file carries the plain curator label (kb/curator_label.py); the receipt keeps what it was given.
+        _write(os.path.join(root, UT_REL), curator_label.mend(ut))
         summary["receipt"] = _receipt(root, "stamp", now, rows)
         out("receipt %s" % os.path.relpath(summary["receipt"], root))
     return summary
@@ -206,7 +210,7 @@ def undo(root=ROOT, now=None, out=print):
             e.pop("review_kind", None)
             e.update(reviewed_at=None, reviewed_by=None)
     if rows:
-        _write(os.path.join(root, UT_REL), ut)
+        _write(os.path.join(root, UT_REL), curator_label.mend(ut))
     path = _receipt(root, "undo", now, rows)
     _write(os.path.join(root, HOLD_REL), {
         "_about": "Holds the nightly AI-checked stamp (kb/exhibit_ai_checked.py, ruling D13) after an undo. "

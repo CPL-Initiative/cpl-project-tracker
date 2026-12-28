@@ -1,7 +1,7 @@
 ---
 title: "EACR — Exhibit & CR Adoption — lane state"
 created: 2026-08-28
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -20,7 +20,10 @@ related:
 **Folding into the Exhibits tab (Sam, Open Asks Sheet 147 card 1, 2026-10-31).** The per-credential view (each
 college's credit lines and units, the course a could-adopt college already teaches, Request Quick Adopt) lived in the
 Exhibits tab's credential panel until that panel left (S880, 2026-12-27). It is here and on the public adoption page now;
-`kb/exhibits_adoption.json` is still built for the ASE page and the builders that read it. The public adoption page
+`kb/exhibits_adoption.json` is still built for the ASE page and the builders that read it. **NEXT:** three files the old
+list read are built every night and no page reads them: `kb/exhibits_ai_sort.json`, `kb/exhibit_slo_neighbors.json` and
+`kb/exhibit_side_by_side.json` (`hunt-exhibits-nightly-files-no-page-reads-s880`, recheck January 4; #5636). Stop building
+them, and keep `kb/side_by_side.json`, which the third one's builder also writes. The public adoption page
 (`library/adopt/`, SkyTwinberry, 2026-10-31) now carries the college matrix, its statewide and college filters, the
 exports and Create Handout, named the Credential Catalog. The tab is retired (Sam, Open Asks Sheet 148 card 2): off the side
 menu since Sam hid its `cobi_nav` row at 23:51Z 2026-10-30, still open at `#exhibit-adoption`, its files kept. Its 2026-09-24

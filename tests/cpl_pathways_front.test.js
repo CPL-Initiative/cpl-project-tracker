@@ -276,6 +276,19 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   while (p.queue.length) await p.next();
   check("⭐ (j) and opens the rows once they do", p.rows().length === above0(5) && p.at() === "#cpl-pathways/programs/here", [p.at(), p.rows()]);
   p.w.close();
+  // The front page is up, the table's read has failed, and the saved copy of the records is still on its way.
+  for (const [what, at, open] of [
+    ["a course's address", "#cpl-pathways/college/Cerritos%20College/record/42158/course/IWAP%2040.63/public", () => !!p.root.querySelector(".cplpy-sheet") && !!p.root.querySelector(".cplpyc-side")],
+    ["a bachelor's pathway's address", "#cpl-pathways/pathway/0948-rio-hondo-automotive-technology", () => /Automotive Technology/.test(txt(p.root.querySelector(".cplpw-path")))]]) {
+    p = await V.open({ loader: "late", down: true });
+    for (const f of FILES) await p.next(f);
+    const front = p.title() === "CPL Pathways";
+    p.w.location.hash = at; await V.tick(20); await p.settle();
+    const early = open();
+    while (p.queue.length) await p.next();
+    check("⭐ (j) " + what + ", asked for before the saved copy lands, opens once it does", front && !early && open() && p.at() === at && !p.errors.length, [front, early, p.at(), txt(p.root).slice(0, 160), p.errors]);
+    p.w.close();
+  }
   p = await V.open({ loader: "none" });
   while (p.queue.length) await p.next();
   check("⭐ (j) where the two views' files never load, the tab opens on its List, as it did", txt(p.root.querySelector(".cplpw-h")) === "Every college, every program" && p.rows().length === 12 && p.at() === "#cpl-pathways" && !p.errors.length, [txt(p.root).slice(0, 200), p.errors]);

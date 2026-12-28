@@ -131,6 +131,47 @@ for who, path in (("nobody", None), ("the builder", BUILDER), ("the skills file 
               % (who, "the rebuilt copies" if path else "their pinned copies"),
               r.returncode == 0 and got == (["c2", "k2"] if path else ["c1", "k1"]), (got, r.stdout))
 
+# S880 (2026-12-28, #5657, runs 52275461674 and 52281077025): the census job writes these six in one commit, and a
+# checkpoint's pull request edits the status file. The pin put the census back beside the newer headline, then the
+# history back beside the newer census, and each time a Commons test read two counts. All six are held, or none is.
+STATUS = "kb/status/program-requirements.json"
+CENSUS_SET = ("kb/status/harvest_gap_census.json", "kb/status/harvest_gap_census.md", STATUS, "kb/status/commons_history.json",
+              "kb/status/collected_first_listed.json", "kb/status/commons_data.json")
+for name, edit, want in (
+        ("a pull request that leaves the status file alone reads the six census files as held at the pin", ("note.md", "2"), {}),
+        ("⭐ a checkpoint that edits the status file reads the six as its census wrote them: none goes back alone",
+         (STATUS, "2, next step"), {f: "2, next step" if f == STATUS else "2" for f in CENSUS_SET})):
+    with tempfile.TemporaryDirectory() as t:
+        sh("git init -q --bare origin.git && git clone -q origin.git w", t, check_rc=False)
+        w = os.path.join(t, "w")
+        sh("git checkout -q -b main && mkdir -p kb/status", w)
+
+        def put(who, *pairs):
+            for f, v in pairs:
+                open(os.path.join(w, f), "w").write(v)
+            commit(w, who, "step")
+
+        put("samueltlee", ("note.md", "1"), *((f, "1") for f in CENSUS_SET))
+        sh("git push -q origin main && git push -q origin main:refs/tags/ci-pin-status-green", w)
+        put("github-actions[bot]", *((f, "2") for f in CENSUS_SET))
+        sh("git push -q origin main && git checkout -q -b pr", w)
+        put("samueltlee", edit)
+        sh("git checkout -q --detach main && git -c user.name=g -c user.email=x@y merge -q --no-ff pr -m merge "
+           "&& git push -q origin HEAD:refs/pull/1/merge", w)
+        sh("git clone -q --depth=1 file://%s/origin.git ci && cd ci && git fetch -q --depth=1 origin refs/pull/1/merge "
+           "&& git checkout -q --detach FETCH_HEAD" % t, t, check_rc=False)
+        ci = os.path.join(t, "ci")
+        r = sh("bash " + SCRIPT, ci, {"GITHUB_EVENT_NAME": "pull_request", "GITHUB_STEP_SUMMARY": ""}, check_rc=False)
+        got = {f: open(os.path.join(ci, f)).read() for f in CENSUS_SET}
+        check(name, r.returncode == 0 and got == (want or dict.fromkeys(CENSUS_SET, "1")), (got, r.stdout + r.stderr))
+# The job's other files stay out, each for the reason the script gives. A file the job commits later is placed on purpose.
+STAYS_OUT = {"kb/status/commons_data_programs", "kb/status/harvest_heading_agreement.json", "kb/status/harvest_heading_agreement.md",
+             "kb/reference/model_spend_daily.json"}
+job = open(os.path.join(ROOT, ".github", "workflows", "harvest-gap-census.yml")).read()
+commits = set(re.findall(r"kb/[\w./-]+\w", job[job.index("git add kb/status/harvest_gap_census.json"):]))
+check("every file the census job commits is in that set, or stays out for a reason the script gives",
+      set(CENSUS_SET) <= commits and commits - set(CENSUS_SET) == STAYS_OUT, sorted(commits ^ (set(CENSUS_SET) | STAYS_OUT)))
+
 # 2026-12-28 (run 52205644167): a person changed one line of the innovation showcase, the daily build moved its figures,
 # and the pin put the figures back beside the newer page, so its fresh-build check went red on main. A page that matched
 # its builder is built again from the held figures; one a person left out of step is never built for them, so its own test

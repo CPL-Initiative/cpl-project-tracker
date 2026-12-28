@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-28T10:58:02Z",
- "head": "fca7808f7ddc2829adf4f236e7de0c081ad288dd",
+ "generated_at": "2026-12-28T15:11:42Z",
+ "head": "c068e85990cb01679c291f74ed46e851cd8cd2d3",
  "items": [
   {
    "id": "skills",
@@ -647,17 +647,17 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "864 M-IDs ready against the trigger of 300; 406 ready M-IDs are not on the list pinned Dec 9, 2026, and 106 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go",
-   "n": 406,
+   "metric": "863 M-IDs ready against the trigger of 300; 407 ready M-IDs are not on the list pinned Dec 9, 2026, and 108 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go",
+   "n": 407,
    "list": "sam",
    "list_n": 7,
    "rank": {
     "unit": "M-ID",
-    "n": 406,
+    "n": 407,
     "weight": 5.55,
-    "courses": 2252,
+    "courses": 2258,
     "ready": 1,
-    "score": 2252,
+    "score": 2258,
     "pin": true
    },
    "order": {
@@ -685,14 +685,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 7 of 12 (remint) on CPL Commons (Curate).\nJob: Next big move: the second mapped remint.\nMetric: 864 M-IDs ready against the trigger of 300; 406 ready M-IDs are not on the list pinned Dec 9, 2026, and 106 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 7 of 12 (remint) on CPL Commons (Curate).\nJob: Next big move: the second mapped remint.\nMetric: 863 M-IDs ready against the trigger of 300; 407 ready M-IDs are not on the list pinned Dec 9, 2026, and 108 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "1ec0f16681a48d1dfd634a75f9653206571738638842ac02d920c1e2d6b00278",
+   "state_hash": "9dc3e33aee08240f8e24ab03b6a79852ba495174415ad26adbfa6da5a2071149",
    "live_overlay": null
   },
   {
@@ -5783,9 +5783,9 @@
     {
      "label": "Credit at one or more colleges",
      "metric": "credentials_with_credit",
-     "n": 2873,
+     "n": 2897,
      "of": 3192,
-     "value": "2873 of 3192 credentials",
+     "value": "2897 of 3192 credentials",
      "met": false
     },
     {
@@ -5807,7 +5807,7 @@
      "label": "Credit status on the CPL list",
      "metric": "credit_status_cpl",
      "of": null,
-     "value": "2873 articulated; 207 with a credit recommendation and no college yet; 112 potential",
+     "value": "2897 articulated; 195 with a credit recommendation and no college yet; 100 potential",
      "met": false
     },
     {
@@ -5871,17 +5871,17 @@
     {
      "label": "MAP credit-recommendation pairs whose wording matches ACE's text (exactly, or in type only)",
      "metric": "cr_pairs_matched",
-     "n": 24423,
-     "of": 30973,
-     "value": "24423 of 30973 MAP pairs",
+     "n": 24424,
+     "of": 30976,
+     "value": "24424 of 30976 MAP pairs",
      "met": false
     },
     {
      "label": "Pairs still differing from ACE's text or missing it",
      "metric": "cr_pairs_open",
-     "n": 6550,
+     "n": 6552,
      "of": null,
-     "value": "5504 differ from ACE’s text and 1046 have no ACE text on their exhibit",
+     "value": "5506 differ from ACE’s text and 1046 have no ACE text on their exhibit",
      "met": false
     }
    ],

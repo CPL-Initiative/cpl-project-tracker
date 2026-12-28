@@ -168,7 +168,27 @@ def retired_names(titles: set, root: str = REPO) -> dict:
     return out
 
 
-def to_row(rec: dict, generated_at: str | None, retired: list | None = None, giving: list | None = None) -> dict:
+def spellings_in_map(root: str = REPO) -> dict:
+    """title -> [its exhibits' titles as MAP spells them today], from MAP's own record (kb/exhibits_adoption.json).
+
+    The database finds an exhibit's credential by its title's text (public.map_exhibit_credential, in
+    kb/supabase_credential_volume.sql), and the college-entered variants are MAP's spellings of the day each title was
+    named. So once a title's spacing was corrected in MAP, its students counted under no credential (S880: 63 exhibits
+    by 2026-12-28). The daily build names a corrected title by its spacing (kb/_exhibit_title_spacing.py), so the record
+    holds it under its common name, and this table carries that spelling too.
+    """
+    with open(os.path.join(root, who_gives_credit.RECORD), encoding="utf-8") as fh:
+        record = json.load(fh)
+    return {title: sorted({x[1] for x in r.get("x") or [] if x[1]}) for title, r in record["credentials"].items()}
+
+
+def as_joined(title: str) -> str:
+    """A title as public.map_exhibit_credential compares it, lower(btrim(title)). btrim takes spaces off and no tab."""
+    return title.strip(" ").lower()
+
+
+def to_row(rec: dict, generated_at: str | None, retired: list | None = None, giving: list | None = None,
+           in_map: list | None = None) -> dict:
     adopters = sorted(giving or [])
     served = rec.get("students_served")
     variants = [v.get("r") for v in (rec.get("raw_variants") or []) if v.get("r")]
@@ -178,6 +198,11 @@ def to_row(rec: dict, generated_at: str | None, retired: list | None = None, giv
         if name.lower() not in have:
             have.add(name.lower())
             extra.append(name)
+    found = {as_joined(v) for v in variants + extra + [rec.get("ut") or ""]}
+    for title in in_map or []:
+        if as_joined(title) not in found:
+            found.add(as_joined(title))
+            extra.append(title)
     return {
         "unified_title": rec.get("ut"),
         "issuer": rec.get("issuer") or None,
@@ -213,7 +238,8 @@ def to_row(rec: dict, generated_at: str | None, retired: list | None = None, giv
         # Inherited from the published artifact — never recomputed here.
         "students_served": served if isinstance(served, int) else None,
         "served_suppressed": bool(rec.get("served_suppressed")),
-        # The college-entered variants, then the retired names (retired_names): Sierra's tiers 2 and 4 read this array.
+        # The college-entered variants, then the retired names (retired_names), then the spellings MAP carries today
+        # (spellings_in_map): Sierra's tiers 2 and 4 read this array, and so does public.map_exhibit_credential.
         "raw_variants": variants + extra,
         "search_text": search_text_for(rec, adopters, extra),
         "conf_title": rec.get("conf_title"),
@@ -223,7 +249,7 @@ def to_row(rec: dict, generated_at: str | None, retired: list | None = None, giv
     }
 
 
-def build_rows(doc: dict, retired: dict | None = None, giving: dict | None = None) -> list:
+def build_rows(doc: dict, retired: dict | None = None, giving: dict | None = None, in_map: dict | None = None) -> list:
     """One row per reference title. `retired` (title -> old names) defaults to retired_names() over this reference. A
     failure to read it adds no retired names (with a note) and still upserts every row; the ghost rows then stay, because
     kb/_chatbox_ghost_delete.py apply reads the aliases itself and holds each ghost whose successors' live
@@ -238,7 +264,9 @@ def build_rows(doc: dict, retired: dict | None = None, giving: dict | None = Non
             retired = {}
     if giving is None:
         giving = colleges_giving_credit(recs)
-    rows = [to_row(r, gen, retired.get(r["ut"]), giving.get(r["ut"])) for r in recs]
+    if in_map is None:
+        in_map = spellings_in_map()
+    rows = [to_row(r, gen, retired.get(r["ut"]), giving.get(r["ut"]), in_map.get(r["ut"])) for r in recs]
     # A duplicate title would silently drop rows on upsert; fail loudly instead.
     seen, dupes = set(), []
     for r in rows:
@@ -304,7 +332,8 @@ def main() -> int:
     print(f"  served suppressed : {suppressed}   exact: {exact}")
     college = sum(1 for x in doc.get("unified_titles") or [] if x.get("ut")
                   for v in (x.get("raw_variants") or []) if v.get("r"))
-    print(f"  retired names     : {sum(len(r['raw_variants']) for r in rows) - college} added to raw_variants")
+    print(f"  other names       : {sum(len(r['raw_variants']) for r in rows) - college} added to raw_variants "
+          "(retired names, and titles as MAP spells them today)")
     print(f"  source generated  : {doc.get('_generated_at')}")
 
     # The route this table was built for is CRED-STD; if no credential carries a

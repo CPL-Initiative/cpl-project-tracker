@@ -227,14 +227,31 @@ function pickRecord(w, root, title) {
     const root = w.document.getElementById("cpl-pathways-root");
     pickRecord(w, root, checkedFile.title);
     await settle();
-    const note = root.querySelector(".cplpy > .cplpy-note");
+    const note = root.querySelector(".cplpy > .cplpy-note"), CODES = /answered|\(|display build|[0-9a-f]{12}/;
     check("(d) with a file copy, the copy renders", onScreen(root).cards > 0, onScreen(root));
-    check("(d) and the note says the table failed and names the build", !!note && /table could not be read \(program_requirement_records answered 503\)/.test(note.textContent)
-      && /pilot file, display build/.test(note.textContent), note && note.textContent);
+    check("(d) and a visitor reads one plain sentence, with no error and no build", !!note && note.textContent === "The live record could not be read just now, so this is a saved copy.", note && note.textContent);
     pickRecord(w, root, "Table Program One");
     await settle();
-    check("(d) with no copy, the page says the read failed, and offers to try again", onScreen(root).title === "Table Program One" && /record could not be read just now \(program_requirement_records answered 503\)/.test(onScreen(root).main)
-      && !onScreen(root).cards && [...root.querySelectorAll(".cplpy-main button")].some((b) => b.textContent === "Try again"), onScreen(root));
+    const tried = (r) => [...r.querySelectorAll(".cplpy-main button")].some((b) => b.textContent === "Try again");
+    check("(d) with no copy, the page says the read failed, in plain words, and offers to try again", onScreen(root).title === "Table Program One" && /record could not be read just now\./.test(onScreen(root).main) && !CODES.test(onScreen(root).main)
+      && !onScreen(root).cards && tried(root), onScreen(root));
+    w.close();
+
+    // A signed-in reader keeps what failed, and the build the copy came from.
+    const session = { current: { email: "reviewer@example.org", access_token: "user-token" } };
+    const w2 = freshWindow(tableStub({ anonIndex: [fileRow, T1], reviewerIndex: [fileRow, T1], recordFail: true }), session);
+    w2.CPL_PATHWAYS_TAB.activate();
+    await settle();
+    const root2 = w2.document.getElementById("cpl-pathways-root");
+    pickRecord(w2, root2, checkedFile.title);
+    await settle();
+    const note2 = root2.querySelector(".cplpy > .cplpy-note");
+    check("(d) signed in, the note says the table failed and names the build", !!note2 && /table could not be read \(program_requirement_records answered 503\)/.test(note2.textContent)
+      && /pilot file, display build/.test(note2.textContent), note2 && note2.textContent);
+    pickRecord(w2, root2, "Table Program One");
+    await settle();
+    check("(d) signed in, and with no copy, the page says which read failed", /record could not be read just now \(program_requirement_records answered 503\)/.test(onScreen(root2).main) && tried(root2), onScreen(root2));
+    w2.close();
   }
 
   // ── (e) a failed list read ──

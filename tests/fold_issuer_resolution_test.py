@@ -29,6 +29,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
+import curator_label  # noqa: E402
 import fold_issuer as fi  # noqa: E402
 import _cred_rename_dryrun as dry  # noqa: E402
 import _cred_rename_apply as app  # noqa: E402
@@ -308,8 +309,9 @@ try:
           and not any("Chancellor" in i for i in issuers(c1, "Welding Cert")), str(issuers(c1, "Welding Cert")))
     rdir = env.receipt()
     md = open(os.path.join(rdir, "validation.md"), encoding="utf-8").read()
+    # it reads the served files, which name a person by the plain curator label (kb/curator_label.py)
     check("the receipt names the person-set row the fold reissued", "PERSON-SET record reissued" in md
-          and MAP in md)
+          and curator_label.LABEL in md and MAP not in md)
 
     # ── i1 / i2: a person's edit one second either side of decided_at ─────
     dec = "2026-11-11T16:00:00Z"

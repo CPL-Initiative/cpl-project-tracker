@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting — dashboard, Pages, scrape, and the stop-hook false positives
 created: 2026-08-19
-updated: 2026-08-19
+updated: 2026-12-28
 tags: [reference, troubleshooting, dashboard, pages, cron, scrape, stop-hook]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -22,6 +22,16 @@ related:
 2. Check `live_metrics.json` → `scraped_at` timestamp
 3. Check if commit was pushed (`git log origin/main -5`)
 4. If browser shows stale content, hard-refresh (Ctrl/Cmd+Shift+R)
+
+### The site build stays at "Commit and push to main"
+Another change merged while the build was publishing. The step's push is then refused, and it rebases. When the merge
+changed a file the build reads (anything outside `docs/` and `tests/`), the step builds once more from the new `main`,
+about ten minutes, and pushes again. It rebuilds at most once a run; a later merge costs a rebase and a push. On
+December 28 the step took 10 minutes 49 seconds that way (run 52263224865). The header of
+`.github/workflows/daily-dashboard.yml` names each case, and what ends a run red.
+1. Read the step's log first. Never start a second build beside it.
+2. **While a build runs, a finished low-risk pull request waits as a draft.** Mark it ready once *Daily dashboard update*
+   is on `main`.
 
 ### Pages deploy failed / site still stale after a merge
 1. The merge landed on `main` but Pages didn't publish → check the **"Deploy
@@ -226,3 +236,11 @@ the new data `live-data`:** its suite then reads the live data, so it can pass, 
 the pin (COBIx on #4596). After merge, start one Live data checks run by hand and confirm the tag
 `ci-pin-status-green` appears and a later suite run logs "held the data at pin".
 The pin step fails open: with no pin or any doubt it leaves the tree alone. The lints and the `fast` job do not pin.
+**A pull request's suite reads two figures for one thing, and the same test passes on your machine:** the pull request
+changed one file of a set that one job writes, and the pin put the others back. #5657 edited
+`kb/status/program-requirements.json` after a census had moved the count, and the Commons drew 15,844 in one place and
+15,841 in another. Naming that pair alone left the job's history file behind, and the next run failed on it (S880). List
+every file the job commits, and put on one line of `BUILT_SETS` in the script each one that a test compares with another;
+a set is held whole or left whole. Give it a case in `tests/pin_status_data_test.py`. Before the push, merge `main` in a
+scratch worktree, run the script and the suite's two build steps there, and run every test that reads one of the files;
+then once more with a commit of the day before as the pin.

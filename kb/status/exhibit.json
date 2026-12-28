@@ -83,7 +83,7 @@
     },
     {
       "title": "Which high school does Automotive Maintenance and Light Repair name?",
-      "text": "The Dec 5 title apply moved this exhibit's saved issuer onto a title that already had a saved issuer. The saved issuer said Santiago High School (map@rccd.edu, 2026-07-08 21:43:03Z); the new key's row says Summit High School (map@rccd.edu, 21:43:15Z, the later save), and the page now shows Summit.",
+      "text": "The Dec 5 title apply moved this exhibit's saved issuer onto a title that already had a saved issuer. The saved issuer said Santiago High School (a curator, 2026-07-08 21:43:03Z); the new key's row says Summit High School (a curator, 21:43:15Z, the later save), and the page now shows Summit.",
       "if_no_reply": "It shows Summit High School.",
       "view": {
         "href": "#commons/lists/exhibits",
@@ -99,13 +99,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T23:59:41Z",
+  "written_at": "2026-12-28T10:16:46Z",
   "project": "exhibit",
   "next_step": {
-    "title": "The count after the nightly, then the old list leaves",
-    "text": "The list of exhibit names not curated should fall from 235 to between 207 and 213 after the next nightly. The change that takes the old Exhibits list and its side panel out of the tab is built (pull request 5630, a draft) and waits for an answer on six kinds of save that leave with it."
+    "title": "The live count of names not curated",
+    "text": "The page should read about 210 exhibit names not curated, from 235. Six names wait for a person before the name check may pass them. Three files the old list read are still built each night, and no page reads them."
   },
   "changes": [
+    {
+      "at": "2026-12-28T01:53:00Z",
+      "text": "58 more exhibit names pass the name check, which took 25 names off the list of names not curated."
+    },
+    {
+      "at": "2026-12-28T00:46:00Z",
+      "text": "The old Exhibits list is off its tab, which opens on Rules. The titles are in College Collections, and an old link opens the matching title there (PRs 5630 and 5636)."
+    },
     {
       "at": "2026-12-27T21:31:00Z",
       "text": "Six exhibit names wait for a person before the name check may pass them: the level word on the wrong half of a title, a colon read as and, or a bare program name left when a school's name comes off (PR 5618). Of 683 names, 73 pass."

@@ -51,6 +51,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import exhibit_paths  # noqa: E402
+from _exhibit_title_spacing import find_title, title_lookup  # noqa: E402
 
 OUT_COURSES = "kb/side_by_side.json"
 OUT_EXHIBITS = "kb/exhibit_side_by_side.json"
@@ -279,7 +280,7 @@ def official_course(sys_, cid, titles):
 def build_exhibits():
     adopt = load("kb/exhibits_adoption.json")["credentials"]
     arts = load("kb/coci_articulations.json")["articulations"]
-    ut = load("kb/unified_titles.json")
+    named, _ = title_lookup(load("kb/unified_titles.json"))
     links = load("kb/exhibit_cert_links.json")
     review = load("kb/exhibits_review.json")
     minted = {}
@@ -339,7 +340,7 @@ def build_exhibits():
     out = {}
     for ex in sorted(rows):
         r = rows[ex]
-        canon = r["c"] or ((ut.get(r["l"]) or {}).get("unified_title") if isinstance(ut.get(r["l"]), dict) else "") or ""
+        canon = r["c"] or (find_title(named, r["l"]) or {}).get("unified_title") or ""
         p = exhibit_paths.path_of(ex)
         if ex in mtype:
             t, ts = mtype[ex], "map"

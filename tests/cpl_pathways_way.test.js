@@ -22,18 +22,7 @@ const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-/* ── Small records: one of each kind the page reads ── */
-const course = (code, units, more) => Object.assign({ code, units, units_max: null, alternatives: [] }, more);
-const all = (name, courses, more) => Object.assign({ name, rule: "all", minimum: null, option_group: null, stated: {}, courses }, more);
-const earns = (name, exhibit, type) => ({ credentials: [name], exhibits: [{ exhibit, title: name, credential: name, type: type || "Industry Certification", recs: [] }] });
-function record(college, control, title, award, blocks, courses, o) {
-  o = o || {};
-  const n = Object.keys(courses).length, here = Object.values(courses).filter((c) => c.here).length;
-  return { college, control_number: control, program_title: title, award, catalog_year: "2026-2027", source_url: "https://catalog.example.edu/" + control, measure: o.measure || "units", checked: false, plo: null,
-    record: { program: Object.assign({ outcomes: [], careers: [] }, o.program), blocks, course_outcomes: [] },
-    display: { figure: { up_to: o.up || 0, measure: o.measure || "units", total: { min: o.total || null, max: o.total || null } }, counts: o.uncounted ? null : { courses: n, here, adopt: 0, consider: 0 },
-      courses, checks: { confidence_bar: { value: 88 } }, map: { status: "none" }, gaps: [] } };
-}
+const { course, all, earns, record } = V;
 const NORCO = "Norco College", SANTA = "Santa Ana College", CERR = "Cerritos College";
 const DEGREE = "A.S. Degree", CERT = "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units";
 const WELD = {

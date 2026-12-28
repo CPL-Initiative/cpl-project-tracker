@@ -21,6 +21,10 @@ from openpyxl import load_workbook
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
+# The one lookup of a MAP exhibit title in kb/unified_titles.json, shared with the nightly auditor and the fold (S880).
+sys.path.append(os.path.join(SCRIPT_DIR, "kb"))
+from _exhibit_title_spacing import find_title, normalize_title, title_lookup  # noqa: E402
+
 
 def _js_safe_json(obj, indent=2):
     """json.dumps hardened for embedding inside an inline <script> element.
@@ -6882,11 +6886,12 @@ def _load_credential_kb():
     """Return (unified_lookup, issuer_pick).
 
     unified_lookup: raw_title → {unified_title, confidence_title, quality_flag, …}
-                    Keyed by both the exact KB key (un-stripped, as the classifier
-                    stored it) AND the stripped variant — the EACR generators
-                    historically `.strip()` raw titles, so the stripped key
-                    catches whitespace-variant cache hits the classifier
-                    persisted under their raw MAP form.
+                    An entry answers to the KB key as MAP spelled it the day it
+                    was named, then to that key trimmed, then to its
+                    normalize_title() spelling (title_lookup,
+                    kb/_exhibit_title_spacing.py), so an exhibit keeps its common
+                    name when its title's spacing is corrected in MAP (S880: 76
+                    exhibits had lost theirs). Read it with find_title().
     issuer_pick:    unified_title → highest-confidence credential record.
                     Vision §6.1's per-row issuer disambiguation (ICC vs NFPA
                     Fire Inspector I) requires row-level context not present
@@ -6915,12 +6920,7 @@ def _load_credential_kb():
         _CREDENTIAL_KB_CACHE = ({}, {})
         return _CREDENTIAL_KB_CACHE
 
-    unified_lookup = {}
-    for raw_key, entry in ut_raw.items():
-        unified_lookup[raw_key] = entry
-        stripped = raw_key.strip()
-        if stripped and stripped != raw_key and stripped not in unified_lookup:
-            unified_lookup[stripped] = entry
+    unified_lookup, clashes = title_lookup(ut_raw)
 
     issuer_pick = {}
     for ut, records in cr_raw.items():
@@ -6935,6 +6935,10 @@ def _load_credential_kb():
 
     print(f"  Credential KB loaded: {len(ut_raw):,} raw→unified entries, "
           f"{len(cr_raw):,} unified→issuer entries")
+    # Titles that differ by spacing alone and name different credentials: each keeps its own name, none shares one.
+    print(f"  Exhibit titles alike but for spacing and named differently: {len(clashes)}")
+    for keys in clashes.values():
+        print("    " + " | ".join(f"{k!r} → {ut_raw[k].get('unified_title')}" for k in keys))
     _CREDENTIAL_KB_CACHE = (unified_lookup, issuer_pick)
     return _CREDENTIAL_KB_CACHE
 
@@ -6953,12 +6957,8 @@ def _classify_exhibit(raw_title, unified_lookup=None, issuer_pick=None):
     if unified_lookup is None or issuer_pick is None:
         unified_lookup, issuer_pick = _load_credential_kb()
 
-    # Exact match (preserves whitespace as classifier stored it) → stripped fallback.
-    entry = unified_lookup.get(raw_title)
-    if entry is None:
-        stripped = (raw_title or "").strip()
-        if stripped:
-            entry = unified_lookup.get(stripped)
+    # As MAP has it (the classifier's own spelling), then trimmed, then with its spacing normalized.
+    entry = find_title(unified_lookup, raw_title)
 
     if entry is None:
         # Unclassified — keep raw title (stripped) as the group key.
@@ -8477,7 +8477,7 @@ def _credits_to_num(v):
 
 
 def _norm_title(s):
-    return re.sub(r"\s+", " ", str(s or "").strip().lower())
+    return normalize_title(str(s or "")).lower()
 
 
 def _rollup_exhibit_cr_catalog(reports, title_to_ut):
@@ -8567,20 +8567,14 @@ def _rollup_exhibit_cr_catalog(reports, title_to_ut):
     return out, diag
 
 
-# The public credential reference names who curated a row only by a cohort id
-# (`<lane>-s<N>@bot`) or the team mailbox. A reviewer signs in with a personal
-# address, and this file is public: 2026-10-27's run baked slee@cccco.edu into
-# 21 rows and tests/pii_guard.test.js failed every PR (the 2026-10-14 tabled-card
-# leak, again). A signed-in reader still sees who, from the live overlay
-# (credential_reference.js reads reviewed_by from Supabase).
-_PUBLIC_CURATORS = {"map@rccd.edu"}
+# Who curated a row, as the public credential reference carries it: a cohort's own id (`<lane>-s<N>@bot`) as it stands,
+# and a person as the plain curator label, one label for every person (kb/curator_label.py).
 def _public_curator(v):
-    v = str(v or "").strip()
-    if not v:
-        return v
-    if v.lower().endswith("@bot") or v.lower() in _PUBLIC_CURATORS:
-        return v
-    return "reviewer" if "@" in v else v
+    kb_dir = os.path.join(SCRIPT_DIR, "kb")
+    if kb_dir not in sys.path:
+        sys.path.insert(0, kb_dir)
+    from curator_label import label
+    return label(str(v or "").strip())
 
 
 # A unified-course row's reviewer credit (S809, 2026-12-14: no person's name or login on a public page). A cohort's

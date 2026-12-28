@@ -16,6 +16,12 @@ twenty publishes in an hour cost one read.
 
 One row: [college, control number, title, award, checked, CPL here, could adopt, for consideration, courses], the college
 and the award as places in their own lists; a program with no counts yet ends at `checked`.
+
+It also cuts unified_courses_members.js (14 MB, every college's course on each shared ID) into one small file per subject
+code, beside the list: shared_courses/INDT.json. A course page reads the one it needs for "the same course at other
+colleges" (cpl_pathways_course.js). An ID one college alone uses has no match and is left out; every subject still gets
+its file, so a file that is not there is a failed read and never "no match". The cut needs no database, so it is written
+first and a list that fails still leaves it. Never committed, like the list.
 """
 from __future__ import annotations
 
@@ -33,6 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE, KEEP_MINUTES = 500, 60
 SELECT = "college,control_number,program_title,award,checked,counts:display->counts"
 COUNTS = ("here", "adopt", "consider", "courses")
+MEMBERS = "unified_courses_members.js"
 
 
 def page_key(root: str = ROOT) -> tuple[str, str]:
@@ -105,11 +112,74 @@ def fresh(data, now: dt.datetime) -> bool:
         return False
 
 
+def read_members(root: str = ROOT) -> dict:
+    src = open(os.path.join(root, MEMBERS), encoding="utf-8").read()
+    return json.JSONDecoder().raw_decode(src, src.index("{", src.index("window.CPL_UC_MEMBERS =")))[0]
+
+
+def plain(v: str) -> str:
+    """One line, with a doubled encoding undone: CaÃ±ada is Cañada."""
+    v = " ".join(str(v or "").split())
+    try:
+        return v.encode("cp1252").decode("utf-8")
+    except UnicodeError:
+        return v
+
+
+def college_name(v: str) -> str:
+    """One college, one name: the state's list files some colleges' credit courses apart."""
+    return re.sub(r" Credit$", "", plain(v))
+
+
+def course_code(v: str) -> str:
+    """The code a student knows: "Ironworker Apprenticeship (IRON) 160" is IRON 160."""
+    return re.sub(r"^.*\(([A-Z&/ ]+)\)\s+", r"\1 ", plain(v))
+
+
+def shared(data: dict) -> dict[str, dict]:
+    """Each subject code with the shared IDs two or more colleges use: {id: [[college, code, title, units], ...]}, the
+    college as a place in the file's own list. No units on file reads null, never zero."""
+    names, out = [college_name(c) for c in data["colleges"]], {}
+    for sid, members in data["members"].items():
+        subject = out.setdefault(sid.split(" ")[0], {})
+        rows = {(names[m["c"]], course_code(m["n"])): (plain(m["t"]), m["u"] or None) for m in reversed(members)}
+        if len({c for c, _ in rows}) > 1:
+            subject[sid] = [[c, n, t, u] for (c, n), (t, u) in sorted(rows.items())]
+    for subject, courses in out.items():
+        used = sorted({r[0] for rows in courses.values() for r in rows})
+        place = {c: i for i, c in enumerate(used)}
+        out[subject] = {"at": data["generated_at"], "colleges": used,
+                        "courses": {k: [[place[r[0]]] + r[1:] for r in rows] for k, rows in courses.items()}}
+    return out
+
+
+def write_shared(folder: str) -> str:
+    """One file per subject. A subject whose name is no file name is not written, and is said."""
+    cut, odd, size = shared(read_members()), [], 0
+    os.makedirs(folder, exist_ok=True)
+    for subject, body in cut.items():
+        if not re.fullmatch(r"[A-Z0-9-]+", subject):
+            odd.append(subject)
+            continue
+        path = os.path.join(folder, subject + ".json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(body, f, ensure_ascii=False, separators=(",", ":"))
+        size = max(size, os.path.getsize(path))
+    return "cut %d shared courses at 2 or more colleges into %d subject files, the largest %d KB%s" % (
+        sum(len(b["courses"]) for b in cut.values()), len(cut) - len(odd), size // 1024,
+        "; no file for " + ", ".join(sorted(odd)) if odd else "")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--keep", default="")
     a = ap.parse_args(argv)
+    here = os.path.dirname(os.path.abspath(a.out))
+    try:
+        print(write_shared(os.path.join(here, "shared_courses")))
+    except (OSError, ValueError, KeyError) as e:   # the list is still published; a course page says its matches could not be read
+        print("::warning title=Shared courses not cut::%s: %s" % (type(e).__name__, e))
     now, data = dt.datetime.now(dt.timezone.utc), None
     if a.keep:
         try:
@@ -122,7 +192,7 @@ def main(argv: list[str] | None = None) -> int:
         get = reader(*page_key())
         rows = read_rows(get)
         data = pack(rows, get("/program_source_registry?select=college,catalog_platform")[0], now.strftime("%Y-%m-%dT%H:%M:%SZ"))
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    os.makedirs(here, exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     print("%s %d programs (%d with counts) at %d colleges, as of %s, %d KB" % (

@@ -358,6 +358,33 @@ async function seedWay(page, theme, what) {
   await page.waitForTimeout(400);
 }
 
+/* A course beside its program's page, Get credit below it, and the list to take along (cpl_pathways_course.js,
+   cpl_pathways_list.js), each at its own address on the Cerritos record. The sweep reads no table, so the course's outcomes
+   and the colleges on its shared ID are answered here, in the live reads' shape. ticked: the word that opens the part from
+   the list of what a student has, with two trainings ticked. */
+const cplpwPart = (rest) => cplpwCollege("Cerritos College", "record/42158/" + rest), CPLPW_COURSE = "course/IWAP%2040.63";
+async function seedPart(page, theme, rest, sel, ticked) {
+  const answer = (body) => (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(body) });
+  const read = (kind, outcomes) => ({ course_code: "IWAP 40.63", kind, heading: "", outcomes, fingerprint: kind, read_run: 1, source_kind: "course_outline", source_url: "https://example.org/outline", loaded_at: "2026-12-01T12:00:00Z" });
+  await page.route(/\/rest\/v1\/course_outcomes\?/, answer([read("slo", ["Identify lead on a job site.", "Choose the respirator the work asks for."]), read("objective", ["Describe the rule on lead in construction."])]));
+  await page.route(/\/shared_courses\/INDT\.json/, answer({ at: "2026-12-28", colleges: ["American River College", "San Jose City College"], courses: { "INDT M1149": [[0, "IW 160", "Lead Hazard", 2], [1, "IRON 160", "Lead Hazard, First Aid", 1.5]] } }));
+  // The sweep opens this address before it seeds, so what the page asked by then was refused: leave it, and come back.
+  await cplpwAt(page, "cpl-pathways");
+  await cplpwDrawn(page, ".cplpf-front");
+  await cplpwAt(page, ticked ? cplpwCollege("Cerritos College", "record/42158/public") : cplpwPart(rest));
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ticked ? ".cplpy-cards .cplpw-rtile" : sel);
+  await closeGreeting(page);
+  if (ticked) await page.evaluate((word) => {
+    const root = document.querySelector("#cpl-pathways-root");
+    root.querySelector(".cplpy-have .cplpf-word").click();
+    Array.from(root.querySelectorAll(".cplpy-ticks input")).slice(0, 2).forEach((b) => b.click());
+    Array.from(root.querySelectorAll(".cplpy-end button")).find((b) => b.textContent.indexOf(word) === 0).click();
+  }, ticked);
+  await cplpwDrawn(page, sel);
+  await page.waitForTimeout(400);
+}
+
 /* The pages a bachelor's stop opens where the degree's own record has not been read: a course map written by hand, or the
    degree's card in the bachelor's directory. Both end on the line of sources. */
 const CPLPW_MAP = cplpwCollege("Cerritos College", "pathway/cerritos-field-ironworker-bs"), CPLPW_CARD = cplpwCollege("Rio Hondo College", "pathway/0948-rio-hondo-automotive-technology");
@@ -5139,6 +5166,55 @@ module.exports = {
     routes: [{ hash: cplpwCollege("Riverside City College", "record/31456/public"), name: "way-bar-dark" }],
     widths: [390, 1440],
     seed: (page) => seedWay(page, "dark", "bar"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // A course beside its program's page, Get credit below it, and the list to take along (2026-12-27).
+  "cpl-pathways-course": {
+    file: "index.html",
+    title: "CPL Pathways: a course beside the page, as a student sees it",
+    routes: [{ hash: cplpwPart(CPLPW_COURSE + "/public"), name: "part-course" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedPart(page, "light", CPLPW_COURSE + "/public", ".cplpyc-side .cplpyc-plain"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-course-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a course beside the page, as a college sees it, dark",
+    routes: [{ hash: cplpwPart(CPLPW_COURSE), name: "part-course-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedPart(page, "dark", CPLPW_COURSE, ".cplpyc-side .could"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-credit": {
+    file: "index.html",
+    title: "CPL Pathways: Get credit for one course",
+    routes: [{ hash: cplpwPart(CPLPW_COURSE + "/credit/public"), name: "part-credit" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedPart(page, "light", CPLPW_COURSE + "/credit/public", ".cplpyc-bar .steps"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-credit-dark": {
+    file: "index.html",
+    title: "CPL Pathways: Get credit for the program, two trainings ticked, dark",
+    routes: [{ hash: cplpwPart("credit/public"), name: "part-credit-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedPart(page, "dark", "credit/public", ".cplpyc-bar .steps", "Get credit"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-list": {
+    file: "index.html",
+    title: "CPL Pathways: the list to take along, two trainings on it",
+    routes: [{ hash: cplpwPart("list/public"), name: "part-list" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedPart(page, "light", "list/public", ".cplpyl .sum", "Print"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-list-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the list to take along, as a college sees it, dark",
+    routes: [{ hash: cplpwPart("list"), name: "part-list-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedPart(page, "dark", "list", ".cplpyl tbody tr"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // The pages a bachelor's stop opens where the degree's own record has not been read (2026-12-27).

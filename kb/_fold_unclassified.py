@@ -35,9 +35,10 @@ re-pointed to the assigned title (confidence 1.0, curator provenance,
 source_exhibit_ids preserved). This also covers WHITESPACE-TWIN spellings —
 MAP data carries e.g. both "AUTO 600 Completion" and "AUTO 600 Completion "
 (trailing space); the audit lists the trimmed one as unclassified while the
-KB classified the padded one — every spelling whose .strip() matches the
-assigned raw is superseded together, so the credential row consolidates
-instead of splitting on invisible whitespace. Ripple handling for superseded
+KB classified the padded one — every spelling that reads like the assigned
+raw once its spacing is normalized (kb/_exhibit_title_spacing.py, S880; the
+ends alone until then) is superseded together, so the credential row
+consolidates instead of splitting on invisible whitespace. Ripple handling for superseded
 raws: their coci_articulations.json rows are re-pointed to the assigned title
 in the same apply (receipted) — that's methodology strategy 3
 (docs/kb-notes/methodology-cer-fold-articulation-ripple-sync.md) made
@@ -105,7 +106,9 @@ OUTDIR = os.path.join(HERE, "unclassified_fold", date.today().isoformat())
 CLASSIFIED_BY = "curator (CER unclassified-triage)"
 
 sys.path.insert(0, HERE)
+import curator_label  # noqa: E402
 import exhibit_ai_checked  # noqa: E402
+from _exhibit_title_spacing import keys_by_spelling, normalize_title  # noqa: E402
 
 
 def load(path):
@@ -133,13 +136,6 @@ def _draft_against(entry, rec):
     return exhibit_ai_checked.is_person(rec["reviewed_by"]) or (rec["reviewed_at"] or "") > _entry_ts(entry)
 
 
-def _spellings_of(raw, ut):
-    """Every unified_titles key that is this raw modulo surrounding whitespace
-    (the MAP data carries trailing-space twins of some titles)."""
-    want = raw.strip()
-    return [k for k in ut if k.strip() == want]
-
-
 def _entry_ts(entry):
     """Latest human/curation timestamp on a unified_titles entry (string compare
     is safe: ISO dates/datetimes)."""
@@ -164,6 +160,9 @@ def classify(assignments, ut, now=None, retired=frozenset()):
     now = now or (lambda t: t)
     clean, skip, supersede, stale, conflict = [], [], [], [], []
     revise = []
+    # Every key that is this raw but for its spacing: MAP carries spacing twins of some titles, and a title corrected
+    # in MAP keeps its entry under the old spelling.
+    twins = keys_by_spelling(ut)
     for raw, a in sorted(assignments.items()):
         assigned = now((a.get("unified_title") or "").strip())
         rec = {"raw": raw, "assigned": assigned, "issuer": (a.get("issuing_agency") or "").strip(),
@@ -171,7 +170,7 @@ def classify(assignments, ut, now=None, retired=frozenset()):
         if not assigned:
             conflict.append({**rec, "kind": "conflict", "why": "empty unified_title"})
             continue
-        spellings = _spellings_of(raw, ut)
+        spellings = twins.get(normalize_title(raw), [])
         if not spellings and raw.strip() in retired:
             skip.append({**rec, "why": "retired by Sam (#4519): the old title stays out of kb/unified_titles.json"})
             continue
@@ -212,12 +211,12 @@ def articulation_ripples(recs, art):
     raw (whitespace-insensitive) but whose inlined unified_title differs from the
     assignment."""
     rows = art.get("articulations", []) if isinstance(art, dict) else []
-    want = {r["raw"].strip(): r["assigned"] for r in recs}
+    want = {normalize_title(r["raw"]): r["assigned"] for r in recs}
     ripples = []
     for i, a in enumerate(rows):
         if not isinstance(a, dict):
             continue
-        ex = (a.get("exhibit_title") or "").strip()
+        ex = normalize_title(a.get("exhibit_title"))
         if ex in want and (a.get("unified_title") or "") != want[ex]:
             ripples.append({"idx": i, "raw": a.get("exhibit_title"), "has": a.get("unified_title"), "want": want[ex]})
     return ripples
@@ -250,16 +249,16 @@ def main():
     # displaced title is a machine draft, not a valid alternate spelling —
     # methodology strategy 3). A ripple on a CLEAN raw is the "two valid
     # spellings" case that needs the human call: that raw is HELD, by itself.
-    superseded_raws = {r["raw"].strip() for r in supersede + revise}
-    resolved_ripples = [x for x in ripples if (x["raw"] or "").strip() in superseded_raws]
-    blocking_ripples = [x for x in ripples if (x["raw"] or "").strip() not in superseded_raws]
-    rippled_raws = {(x["raw"] or "").strip() for x in blocking_ripples}
+    superseded_raws = {normalize_title(r["raw"]) for r in supersede + revise}
+    resolved_ripples = [x for x in ripples if normalize_title(x["raw"]) in superseded_raws]
+    blocking_ripples = [x for x in ripples if normalize_title(x["raw"]) not in superseded_raws]
+    rippled_raws = {normalize_title(x["raw"]) for x in blocking_ripples}
     held_ripple = [{**r, "kind": "ripple",
                     "why": "its articulation rows carry another unified title: "
                     + "; ".join(sorted({f"{x['has']!r}" for x in blocking_ripples
-                                        if (x["raw"] or "").strip() == r["raw"].strip()}))}
-                   for r in clean if r["raw"].strip() in rippled_raws]
-    clean = [r for r in clean if r["raw"].strip() not in rippled_raws]
+                                        if normalize_title(x["raw"]) == normalize_title(r["raw"])}))}
+                   for r in clean if normalize_title(r["raw"]) in rippled_raws]
+    clean = [r for r in clean if normalize_title(r["raw"]) not in rippled_raws]
     # Each held assignment holds only itself (Sheet 94 card 1).
     held = conflict + held_ripple
     fold_recs = clean + supersede + revise
@@ -515,14 +514,14 @@ def main():
                            f"classification {old.get('unified_title')!r} "
                            f"(conf {old.get('confidence_title')}).")
             ut[s] = e
-        # The trimmed spelling itself may be absent (only padded twins existed)
-        # — add it so the overlay-assigned key is a first-class entry.
+        # The assigned spelling itself may be absent (only its spacing twins
+        # existed) — add it so the overlay-assigned key is a first-class entry.
         if r["raw"] not in ut:
             ut[r["raw"]] = new_entry(r)
             supersede_adds += 1
     for r in revise:
         # Every disagreeing spelling takes the person's new title; each keeps its exhibits and says what it
-        # replaced. The trimmed spelling is always among them (a revise needs a standing entry).
+        # replaced. A revise needs a standing entry, so the title is always found through one of them.
         for s in r["disagreeing"]:
             old = ut[s]
             e = new_entry(r)
@@ -613,12 +612,13 @@ def main():
         with open(AUDIT_PATH, "w", encoding="utf-8") as f:
             json.dump(audit, f, ensure_ascii=False, separators=(",", ":"))
 
+    # Both served files carry the plain curator label (kb/curator_label.py), in the reviewer fields and in the notes.
     with open(UT_PATH, "w", encoding="utf-8") as f:
-        json.dump(ut, f, indent=2, ensure_ascii=False)
+        json.dump(curator_label.mend(ut), f, indent=2, ensure_ascii=False)
         f.write("\n")
     if cred_adds or issuer_fills or issuer_adds or cred_prunes or cred_moves or cred_retires:
         with open(CR_PATH, "w", encoding="utf-8") as f:
-            json.dump(cr, f, indent=2, ensure_ascii=False)
+            json.dump(curator_label.mend(cr), f, indent=2, ensure_ascii=False)
             f.write("\n")
 
     applied = {"folded": clean, "superseded": supersede, "revised": revise,

@@ -229,7 +229,7 @@ begin
         'open', coalesce(proc->'open', '[]'::jsonb) || jsonb_build_array(jsonb_build_object(
           'question', r.program_title || ' (' || r.control_number || '): a reviewer''s reading',
           'next', v_note,
-          'by', who,
+          'by', 'a curator',
           'on', to_char(vat at time zone 'America/Los_Angeles', 'YYYY-MM-DD'),
           'verdict', vid)));
       perform public.program_source_procedure_set(p_college, proc,

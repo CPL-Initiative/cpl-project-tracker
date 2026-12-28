@@ -1,7 +1,7 @@
 ---
 title: "Missing pieces run: catalogs, course outlines and written descriptions (plan)"
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [plan, commons, college-collections, harvest]
 kb-status: internal
 related:
@@ -18,26 +18,27 @@ pieces of our college collections next. Maybe there are untried options to get t
 data needed as well as new procedures to write all the synthetic disrupters still needed."* (By voice: *synthetic
 disrupters* are the synthesized descriptions.)
 
-**State (S880, December 27, 3:40 PM PT): eleven colleges are loaded, 8,305 outlines,** College of the Canyons among them
+**State (S880, December 28, 2:00 AM PT): eleven colleges are loaded, 8,305 outlines,** College of the Canyons among them
 (out of Step 2). San Diego Continuing Education's outlines print no course outcomes. Step 3 has put program outcomes on
-788 more records at four colleges, and thirteen more colleges are in work. Step 4 has its procedure and Sam's go, and
-its drafts are being written. The *Dec 27* columns below say what happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
+1,888 more records at 17 colleges, and it has a verdict for each of the 142 programs with no record at San Francisco and
+Skyline. Step 4 is live: 2,510 drafted descriptions, each labeled a draft. The *Dec 27* column of Step 1 says what
+happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
 outlines and [`commons`](../reference/lanes/commons.md) for the descriptions.
 
-The figures were read live on 2026-12-27 between 01:23Z and 01:30Z, for COCI's active programs and their courses. Count
-again once the loads have landed.
+Both columns count COCI's active programs and their courses, read live: *At the start* on 2026-12-27 between 01:23Z and
+01:30Z, *Now* on 2026-12-28 at 10:03Z (`kb/status/commons_data.json`, which each harvest census writes again).
 
 ## Counts
 
-| Piece | On file | Missing | The largest gaps |
-|---|---|---|---|
-| Catalog records of active programs | 18,450 of 20,282 | 1,832 | San Francisco 92, Skyline 50, Ohlone 48, Mt. San Antonio 45, then Glendale, Golden West, Los Angeles Southwest and San Diego Continuing Education with 41 each |
-| Program learning outcomes | 15,317 of 20,282 | 4,965 | 1,832 have no record; 3,133 have a record that holds no outcomes (Rio Hondo 295, Glendale 185, Victor Valley 173, El Camino 160, Mt. San Jacinto 108, San Diego Continuing Education 97, North Orange Continuing Education 79) |
-| Student learning outcomes of courses | 56,686 of 88,735 | 32,049 | 26 colleges hold none, 16,057 courses; the other 15,992 are at colleges that hold some |
-| Course objectives | 44,341 of 88,735 | 44,394 | not split by college yet |
-| Descriptions of common courses | 15,363 of 15,920 joined by two or more local courses | 557 | 14,871 of them show one college's own words; 2,769 of those join five or more local courses |
-| Descriptions of common subjects | 182 drafts of 247 | 65 | |
-| Descriptions of programs, exhibits, credentials | none found for programs; exhibits and credentials to be counted | | the detail panel says *No synthesized description is on file for this record* |
+| Piece | At the start | Now | Missing now | The largest gaps now |
+|---|---|---|---|---|
+| Catalog records of active programs | 18,450 of 20,282 | 18,450, before the eight of #5651 | 1,832 | San Francisco 92, Skyline 50, Ohlone 48, Mt. San Antonio 45, then Glendale, Golden West, Los Angeles Southwest and San Diego Continuing Education with 41 each |
+| Program learning outcomes | 15,317 of 20,282 | 17,003 (84%) | 3,279 | 1,832 have no record; 1,447 have a record that holds no outcomes (Victor Valley 173, El Camino 160, Mt. San Jacinto 108, Mt. San Antonio 96, Rio Hondo 83, North Orange Continuing Education 79, Sierra 73, Cañada 51) |
+| Student learning outcomes of courses | 56,686 of 88,735 | 70,079 (79%) | 18,656 | 15 colleges hold none, 9,750 courses (Fullerton 1,409, Santa Monica 1,343, Pasadena 1,318, Cypress 1,070, Citrus 1,007); the other 8,906 are at colleges that hold some (Cerritos 573, Mt. San Antonio 541, Santa Rosa 471, El Camino 443) |
+| Course objectives | 44,341 of 88,735 | 56,641 (64%) | 32,094 | not split by college yet |
+| Descriptions of common courses | 15,363 of 15,920 joined by two or more local courses | not counted again | 557 at the start | 14,871 of them showed one college's own words at the start. Since then 539 courses show the official text and 2,510 M-IDs show a labeled draft |
+| Descriptions of common subjects | 182 drafts of 247 | no change | 65 | |
+| Descriptions of programs, exhibits, credentials | none found for programs; exhibits and credentials to be counted | no change | | the detail panel says *No synthesized description is on file for this record* |
 
 ## Step 1. Leads a session can work now (5,907 courses at 13 colleges)
 
@@ -77,20 +78,24 @@ Three routes stay open, and none is on file as tried:
 
 Sam makes each ask; COBI drafts it and sends nothing.
 
-Steps 1 and 2 cover all 26 colleges with no outcomes (16,057 courses). The 15,992 courses at colleges that hold some
-stay in the outline queue (`python3 scripts/next_slo_colleges.py --all`); 36 colleges lack 200 or more, led by Cerritos
-573 and Mt. San Antonio 541.
+Steps 1 and 2 cover the 26 colleges that held no outcomes when the run began (16,057 courses); 15 still hold none. The
+courses at colleges that hold some, 8,906 now, stay in the outline queue (`python3 scripts/next_slo_colleges.py --all`),
+led by Cerritos 573 and Mt. San Antonio 541.
 
 ## Step 3. Catalogs and program outcomes
 
 1. List the 1,832 programs by the reason on file and open three real ones per reason. `collect_hunts.json` holds 25
    rows held for a person, 18 pages not found, 7 wrong sections and 6 tool gaps.
-2. Start with San Francisco (92) and Skyline (50).
+2. Start with San Francisco (92) and Skyline (50). **Done December 28:** each of the 142 has a verdict
+   (`kb/reference/programs/catalog_check_round_s880_2026-12-28.json`). 129 are not in the current catalog, 3 print under
+   a number that holds a record, and 10 print. Eight of the ten have a record in #5651, four at each college, and Sam
+   keeps the other two out (09178, 17952).
 3. For the 3,133 records with no outcomes, open two program pages at each college. Either the catalog prints none, or
    the reader misses the heading. A reader fix frees a whole college. **Found December 27** at 22 of the 25 colleges
    that lack the most, for 2,606 of 2,826 records: 15 print them on the record's own page, 7 on another page of theirs
-   (`kb/program_outcomes_leads.json`). **Live the same day** (#5621, #5626, #5627): 788 records, 2,451 outcomes, at
-   De Anza, Rio Hondo, Santiago Canyon and San Diego Continuing Education, all but 85 of the 873 they lacked.
+   (`kb/program_outcomes_leads.json`). **Live since the early morning of December 28:** 1,888 records and 6,822
+   outcomes at 17 colleges, in four rounds (#5621, #5626, #5627, #5633, #5637, #5648). 133 records have none printed for
+   the program itself and wait for the 2027-28 catalogs.
 4. Two records are ready once a listed host is settled: Monterey Peninsula's two chemistry programs (the lane's
    *Monterey Peninsula's catalog, corrected*).
 
@@ -128,13 +133,14 @@ only the sentences: about 9,300 tokens a course. Sam: *"Write the 2,514 drafts"*
 (`r-write-drafts-for-m-ids-with-five-texts-sam-2026-12-27`), for every M-ID with catalog texts from five or more
 colleges, 2,513 once counted again, at about $27. A topic stands in the main sentences when a third of the texts name it,
 no longer most of them (`sam-reverses-chosen-not-written-description-ruling-2026-09-10`). Each draft is labeled *Draft
-from N college catalog texts, for faculty to revise*, and a description a person saves always wins. **Left to do:** the
-drafts, being written on `claude/lean-descriptions-s880`; COBIx's review of the batch; then the page. An M-ID with fewer
+from N college catalog texts, for faculty to revise*, and a description a person saves always wins. **Live since
+December 27, 5:53 PM PT** (#5632): 2,510 drafts, and the course opens on its description with no raw codes (#5635). Three
+are held because the title and the texts disagree (PHIL M1056, FTVE M1060, PARA M1046). **Left to do:** an M-ID with fewer
 texts waits for outcomes to complete it (`sam-cor-description-from-slos-2026-11-13`), and a course one college teaches
 keeps that college's text.
 
 **Beside it:** Sam also wants the unique outcomes consolidated to *"their most basic forms."* The live lists hold
-274,352 SLO statements in 223,665 wordings and 62,470 PLO statements in 43,242. That needs its own plan on
+299,454 SLO statements in 243,469 wordings and 69,310 PLO statements in 47,516 (10:07Z, December 28). That needs its own plan on
 [#3358](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358) first.
 
 ## The order, and what is next
@@ -142,13 +148,16 @@ keeps that college's text.
 **Done on December 27 (S880):** the Ventura district read whole; Mendocino, Barstow, Woodland, Palo Verde, Imperial
 Valley, Madera, Yuba, College of the Canyons, Ventura, Moorpark and Oxnard live, with their receipts (#5616); San Diego
 Continuing Education answered; program outcomes found at 22 colleges and live at four; the test of 20 descriptions, with
-Sam's ruling on it.
+Sam's ruling on it; the 2,510 drafts live.
+
+**Done on December 28:** program outcomes live at thirteen more colleges; the count again (above); a verdict for each of
+the 142 programs at San Francisco and Skyline; the eight records of #5651 live, and read back at 2:27 AM PT with the last
+two rounds of outcomes on their receipts (#5658).
 
 **Next, in order:**
 
-1. Program outcomes (Step 3, item 3) at thirteen more colleges, 1,148 records, in work on
-   `claude/program-outcomes-2-s880`; then the five that print a set for a whole department, 585.
-2. Count again.
-3. The missing catalog records by reason (Step 3).
-4. The drafted descriptions (Step 4), being written on `claude/lean-descriptions-s880`.
-5. One card for Sam on the state copies, with the North Orange question.
+1. Program outcomes at the five colleges that print one set for a whole department, 585 records. In work since 5:33 AM PT,
+   December 28, on `claude/department-outcomes-s880`, by the rule San Diego Continuing Education's records follow.
+2. The missing catalog records at the next colleges, by the same check: Ohlone 48, Mt. San Antonio 45, then the four with
+   41 each.
+3. One card for Sam on the state copies, with the North Orange question.

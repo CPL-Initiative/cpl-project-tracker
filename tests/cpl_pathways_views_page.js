@@ -1,7 +1,6 @@
 // CPL Pathways as a reader meets it, front page and guide included, answered by small recorded replies: a published list
 // of twelve programs at five colleges, their ladder files, the state's bachelor's degrees and five credentials. Used by
-// tests/cpl_pathways_front.test.js, tests/cpl_pathways_guide.test.js and tests/cpl_pathways_way.test.js; not a test
-// itself (tests/run.js runs *.test.js).
+// tests/cpl_pathways_front.test.js, _guide, _way, _course and _list; not a test itself (tests/run.js runs *.test.js).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 const DRIVE = require("./cpl_pathways_drive.js");
@@ -55,6 +54,18 @@ const CREDENTIALS = {
     { t: "Awarded Nowhere Yet", i: "Someone", s: "46", p: 3, a: [], c: [[1, "CNST 9"]] }
   ]
 };
+/* ── Small records: one of each kind a program's page reads ── */
+const course = (code, units, more) => Object.assign({ code, units, units_max: null, alternatives: [] }, more);
+const all = (name, courses, more) => Object.assign({ name, rule: "all", minimum: null, option_group: null, stated: {}, courses }, more);
+const earns = (name, exhibit, type) => ({ credentials: [name], exhibits: [{ exhibit, title: name, credential: name, type: type || "Industry Certification", recs: [] }] });
+function record(college, control, title, award, blocks, courses, o) {
+  o = o || {};
+  const n = Object.keys(courses).length, here = Object.values(courses).filter((c) => c.here).length;
+  return { college, control_number: control, program_title: title, award, catalog_year: "2026-2027", source_url: "https://catalog.example.edu/" + control, measure: o.measure || "units", checked: false, plo: null,
+    record: { program: Object.assign({ outcomes: [], careers: [] }, o.program), blocks, course_outcomes: [] },
+    display: { figure: { up_to: o.up || 0, measure: o.measure || "units", total: { min: o.total || null, max: o.total || null } }, counts: o.uncounted ? null : { courses: n, here, adopt: 0, consider: 0 },
+      courses, checks: { confidence_bar: { value: 88 } }, map: { status: "none" }, gaps: [] } };
+}
 const STORIES = read("library/my-cpl-story/index.html");
 const tick = (ms) => new Promise((r) => setTimeout(r, ms || 0));
 const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
@@ -65,12 +76,16 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
    through its loader, and "none" when the two views' files never do. For a program's own page: records, whole records by
    "college|control number"; slowRecord, the one whose read waits for landRecord(); ladders, college files in place of
    those above; slow, the college files wait for landWays();
-   certs, the training and certification files; contacts, the colleges' contact rows, or "down"; shared, the credit on shared courses (prototype/ccr_cpl.json). */
+   certs, the training and certification files; contacts, the colleges' contact rows, or "down"; shared, the credit on shared courses (prototype/ccr_cpl.json).
+   For a course: outcomes, the table's rows of learning outcomes; elsewhere, the shared-course files by subject; official,
+   { ccn, cid }, the state's descriptions. Each may be "down", and `answer` holds them as the page reads them, to change
+   while it is up. sierra, her side bar stands in, and `chips` keeps what the tab asked of its floating button. kept, the
+   browser's own store as an earlier page left it ({ local, per }), for a reload. */
 async function open(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="main-container"><div id="tab-cpl-pathways"><div class="main-container"><div id="cpl-pathways-root"></div></div></div></div></body></html>',
     { url: "https://example.org/index.html" + (opts.hash || "#cpl-pathways"), runScripts: "outside-only", pretendToBeVisual: true });
-  const w = dom.window, local = {}, per = {}, asked = [], timers = [], errors = [];
+  const w = dom.window, local = Object.assign({}, (opts.kept || {}).local), per = Object.assign({}, (opts.kept || {}).per), asked = [], timers = [], errors = [];
   const bag = (o) => ({ getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } });
   Object.defineProperty(w, "localStorage", { value: bag(local), configurable: true });
   Object.defineProperty(w, "sessionStorage", { value: bag(per), configurable: true });
@@ -83,6 +98,7 @@ async function open(opts) {
   let land; const held = new Promise((r) => { land = r; });
   let landRecord; const late = new Promise((r) => { landRecord = r; });
   let landWays; const ways = opts.slow ? new Promise((r) => { landWays = r; }) : Promise.resolve();
+  const answer = { outcomes: opts.outcomes || [], elsewhere: opts.elsewhere || {}, official: opts.official || {} }, chips = [];
   const files = Object.assign({}, LADDERS, opts.ladders || {}), list = opts.rows ? Object.assign({}, LIST, { n: ROWS.length + opts.rows.length, rows: ROWS.concat(opts.rows) }) : LIST;
   // A read of one record, or of several programs' figures: the rows asked for, by the college and control numbers in it.
   function recordsAt(url) {
@@ -103,6 +119,12 @@ async function open(opts) {
     if (/map_college_contacts_pub/.test(url) && opts.contacts) return opts.contacts === "down" ? say(null, false) : say(opts.contacts);
     if (/ccr_cpl\.json/.test(url)) return opts.shared ? say(opts.shared) : say(null, false);
     if (/adopt_data\.json/.test(url)) return opts.noCredentials ? say(null, false) : say(CREDENTIALS);
+    if (/\/course_outcomes\?/.test(url)) {
+      const q = decodeURIComponent(url), rows = answer.outcomes, codes = (/course_code=in\.\(([^)]*)\)/.exec(q) || [])[1];
+      return rows === "down" ? say(null, false) : say(rows.filter((r) => !codes || codes.split(",").includes('"' + r.course_code + '"')));
+    }
+    if (/shared_courses\//.test(url)) { const f = answer.elsewhere, s = url.replace(/^.*\//, "").replace(/\.json.*$/, ""); return f === "down" ? say(null, false) : say(f[s] || { at: "", colleges: [], courses: {} }); }
+    if (/(ccn_courses|cid_descriptors)\.json/.test(url)) { const f = answer.official; return f === "down" ? say(null, false) : say(/ccn_/.test(url) ? { courses: f.ccn || [] } : { descriptors: f.cid || [] }); }
     if (/my-cpl-story\/index\.html/.test(url)) return opts.stories === false ? say("", false) : say(STORIES);
     return say([]);
   };
@@ -124,6 +146,10 @@ async function open(opts) {
     w.eval(read("cpl_pathways_data.js")); w.eval(read("cpl_pathways_roep_data.js")); w.CPL_BACCALAUREATES = JSON.parse(JSON.stringify(BACHELORS));
     w.eval(read("library/story_hero.js")); DRIVE.withList(w); DRIVE.withViews(w);
   }
+  if (opts.sierra) {
+    w.CPL_TABS.current = () => w.location.hash.replace(/^#/, "").split("/")[0];
+    w.CPL_SIERRA_BAR = { setChip: (on) => chips.push(on), ask() {}, isOpen: () => false, close() {} };
+  }
   w.eval(read("cpl_pathways.js"));
   w.CPL_PATHWAYS_TAB.activate();
   const root = w.document.getElementById("cpl-pathways-root");
@@ -131,7 +157,7 @@ async function open(opts) {
   const shown = (n) => { for (let x = n; x && x !== root; x = x.parentNode) if (x.hidden) return false; return true; };
   const buttons = () => [...root.querySelectorAll("button")].filter(shown);
   const p = {
-    w, dom, root, asked, local, per, timers, errors, queue, who, settle, shown, buttons, txt,
+    w, dom, root, asked, local, per, timers, errors, queue, who, settle, shown, buttons, txt, answer, chips,
     land: async () => { land(); await settle(); },
     landWays: async () => { landWays(); await settle(); },
     landRecord: async () => { landRecord(); await settle(); },
@@ -153,4 +179,4 @@ async function open(opts) {
   await settle();
   return p;
 }
-module.exports = { open, ROWS, COLLEGES, LIST, BACHELORS, CREDENTIALS, LADDERS, STORIES, txt, tick };
+module.exports = { open, course, all, earns, record, ROWS, COLLEGES, LIST, BACHELORS, CREDENTIALS, LADDERS, STORIES, txt, tick };

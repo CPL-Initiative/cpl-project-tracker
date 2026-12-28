@@ -32,6 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 os.environ.pop("COBI_AI_CHECKED_WEIGHT", None)
 import exhibit_ai_checked as A  # noqa: E402
+from curator_label import LABEL  # noqa: E402  (what the served file holds for a person)
 import _fold_unclassified as fu  # noqa: E402
 import _build_commons_status as B  # noqa: E402
 import _row_audit as RA  # noqa: E402
@@ -110,7 +111,7 @@ try:
           stamped == ["AWS CCP", "CompTIA A+ cert", "Serv Safe"], stamped)
     check("0.89, June, a person's stamp, a cohort's stamp, a title MAP no longer lists and a person-saved title stay as they were",
           ut["Just under"]["reviewed_at"] is None and ut["June title"]["reviewed_at"] is None
-          and ut["Person stamped"]["reviewed_by"] == PERSON and ut["Cohort stamped"]["reviewed_by"].startswith("cer-clep")
+          and ut["Person stamped"]["reviewed_by"] == LABEL and ut["Cohort stamped"]["reviewed_by"].startswith("cer-clep")
           and ut["Left MAP"]["reviewed_at"] is None and ut["Person saved"]["reviewed_at"] is None, ut)
     e = ut["Serv Safe"]
     check("the stamp writes the day, the cohort and the kind together",
@@ -138,8 +139,8 @@ try:
                         "reviewed_at": "2026-12-18T16:00:00+00:00"}}}, f)
     h = quiet(A.apply, tmp, NOW, names=False)
     ut = ut_of(tmp)
-    check("a person's same-title save takes the stamp over: their name and time, no AI-checked kind",
-          h["handed"] == 1 and ut["CompTIA A+ cert"]["reviewed_by"] == "jessica@example.edu"
+    check("a person's same-title save takes the stamp over: the curator label and the save's time, no AI-checked kind",
+          h["handed"] == 1 and ut["CompTIA A+ cert"]["reviewed_by"] == LABEL
           and ut["CompTIA A+ cert"]["reviewed_at"] == "2026-12-18T16:00:00+00:00"
           and "review_kind" not in ut["CompTIA A+ cert"], ut["CompTIA A+ cert"])
     check("a cohort's same-title save leaves the AI-checked stamp", A.is_ai_checked(ut["AWS CCP"]), ut["AWS CCP"])
@@ -173,7 +174,7 @@ try:
           u["unstamped"] == 2 and ut["Serv Safe"]["reviewed_at"] is None and ut["Serv Safe"]["reviewed_by"] is None
           and "review_kind" not in ut["Serv Safe"] and ut["AWS CCP"]["reviewed_at"] is None, u)
     check("undo keeps a person's takeover, a person's stamp and another cohort's stamp",
-          ut["CompTIA A+ cert"]["reviewed_by"] == "jessica@example.edu" and ut["Person stamped"]["reviewed_by"] == PERSON
+          ut["CompTIA A+ cert"]["reviewed_by"] == LABEL and ut["Person stamped"]["reviewed_by"] == LABEL
           and ut["Cohort stamped"]["reviewed_by"].startswith("cer-clep"), ut)
     check("undo writes its receipt and the hold", any(r.startswith("undo_") for r in receipts(tmp))
           and os.path.exists(os.path.join(tmp, A.HOLD_REL)))
