@@ -131,6 +131,9 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   await p.choose(p.root.querySelector(".cplpf-tools select"), NORCO);
   check("⭐ (d) another college opens its own page, with its own fold closed", p.at() === at(NORCO) && p.title() === NORCO && txt(p.root.querySelector("details.cplpw-mycollege summary")) === "My College: " + NORCO && !p.root.querySelector("details.cplpw-mycollege").open, [p.at(), p.title()]);
   check("(d) one with no credential to adopt first says nothing of them", !p.part("Credentials to adopt first") && /^2 of 3 programs|^3 of 3 programs|^All 3/.test(p.lead()), p.lead());
+  // jsdom lays nothing out: that no name is cut was measured in a browser over every college's name; this holds the rule it was measured on.
+  const menu = p.root.querySelector(".cplpf-tools select");
+  check("(d) the menu of colleges is as wide as the name it shows, so none is cut", menu.value === NORCO && menu.style.getPropertyValue("--cplpf-name") === String(NORCO.length) && /select \{ width:max\(250px, calc\(var\(--cplpf-name, 0\) \* \.54em \+ 48px\)\); max-width:100%;/.test(p.w.CPL_PATHWAYS_FRAME.CSS), [menu.value, menu.style.cssText]);
   await p.choose(p.root.querySelector(".cplpf-tools select"), "");
   check("(d) and Every college opens every program", p.at() === "#cpl-pathways/programs" && p.rows().length === V.ROWS.length, p.at());
   check("(d) the page threw nothing", !p.errors.length, p.errors);

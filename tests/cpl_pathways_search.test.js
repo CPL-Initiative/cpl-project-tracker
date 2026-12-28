@@ -196,6 +196,15 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   check("⭐ (k) credentials that land later leave the rows as they are, open and in hand", p.ways(box(p, 0)).length === 30 && p.w.document.activeElement === focus, p.ways(box(p, 0)).length);
   p.w.close();
 
+  // ── (k) rows with no credit yet ──
+  const plain = [[1, "60001", "Botany Basics", 3, 1, 0, 0, 0, 6], [1, "60002", "Botany for Gardens", 1, 1, 0, 4, 0, 17], [1, "60003", "Applied Botany", 2, 1, 1, 0, 0, 9], [1, "60004", "Botany Arts", 2, 0]];
+  p = await V.open({ hash: at("botany"), rows: plain });
+  const order = p.ways(box(p, 0)).join("|");
+  await p.press("College");
+  check("⭐ (k) where no course earns credit yet, the one with the most to open comes first, and one not counted comes last, on both sides", order === "Applied Botany|Botany for Gardens|Botany Basics|Botany Arts" && p.ways(box(p, 0)).join("|") === order, [order, p.ways(box(p, 0))]);
+  check("(k) programs that all stand alone are not said to be gathered", txt(p.root.querySelector(".cplps-foot")) === "See every program as a list", txt(p.root.querySelector(".cplps-foot")));
+  p.w.close();
+
   // ── (l) the look ──
   p = await V.open({ hash: at("ironworker"), list: marked });
   const src = fs.readFileSync("cpl_pathways_search.js", "utf8"), code = src.replace(/^\s*\/\/.*$|\/\*[^]*?\*\//gm, ""), words = txt(p.root);

@@ -36,7 +36,7 @@
     IN + " .cplps-rows > li:first-child { border-top:0; padding-top:2px; }",
     IN + " .cplps-rows > li:last-child { padding-bottom:0; }",
     IN + " .cplps-rows p { margin:0; overflow-wrap:anywhere; }",
-    IN + " .cplps-rows b { color:var(--text-strong); }",
+    IN + " .cplps-rows b { color:var(--text-strong); white-space:nowrap; }",
     IN + " .cplps-t { font-weight:700; font-size:1.08rem; color:var(--text-strong); overflow-wrap:anywhere; }",
     IN + " .cplps-t.cplpf-word { color:var(--cobalt); }",
     IN + " .cplps-rows > li > .cplpf-word { justify-self:end; font-weight:700; font-size:1.08rem; }",
@@ -110,10 +110,11 @@
     return (on.length ? on : all).slice().sort(function (a, b) { return b.courses - a.courses; })[0] || null;
   }
   function counts(p, key) { var r = figure(p, key); return r ? r[key] : 0; }
+  // Most first; of as many, the larger share of its courses. Where no course earns credit yet, the most another college credits.
   function most(key) {
     return function (a, b) {
       var x = figure(a, key), y = figure(b, key), n = x ? x[key] : -1, m = y ? y[key] : -1;
-      return m - n || (n > 0 ? m / y.courses - n / x.courses : 0) || a.title.localeCompare(b.title) || a.college.localeCompare(b.college);
+      return m - n || (n > 0 ? m / y.courses - n / x.courses : n < 0 || key === "adopt" ? 0 : counts(b, "adopt") - counts(a, "adopt")) || a.title.localeCompare(b.title) || a.college.localeCompare(b.college);
     };
   }
   function opens(p, key) {
@@ -313,8 +314,8 @@
       fill(host, [more ? heading("Pathways that name this work among their careers") : null, out.ul, out.left() ? out.more : null]);
     }
     if (got.named.length) list(V.box, got.named, FEW); else paintNone(ctx, creds);
-    // Its own words where every program of a pathway carries the name; else the number is of the programs that do.
-    fill(V.foot, [got.programs > 1 ? (got.programs === got.all ? "The catalogs print these as " + num(got.programs) + " separate programs. Each pathway gathers its own. " : "The catalogs print " + num(got.programs) + " programs by this name. Each pathway gathers its own. ") : null,
+    // Only where a pathway gathers several. Its own words where every one of them carries the name; else the number is of those that do.
+    fill(V.foot, [got.programs > 1 && got.all > got.named.length ? (got.programs === got.all ? "The catalogs print these as " + num(got.programs) + " separate programs. Each pathway gathers its own. " : "The catalogs print " + num(got.programs) + " programs by this name. Each pathway gathers its own. ") : null,
       F.word(every, function () { ctx.go(got.programs ? { college: ctx.college, words: ctx.words, list: true } : { college: ctx.college, list: true }); })]);
     if (got.work.length) list(V.work, got.work, FEW_CAREERS, function (p) { return "Careers: " + W.said(p.work.slice(0, 3)) + "."; }); else fill(V.work, []);
     var S = F.seek(ctx.words);

@@ -4874,6 +4874,7 @@
       tools.names = names;
     }
     if (tools.col.value !== pickedCollege) tools.col.value = pickedCollege;
+    tools.col.style.setProperty("--cplpf-name", String((pickedCollege || "Every college").length));
     tools.words.hidden = !(up === "college" && F.say.view === "college");
     tools.acts.sync();
     return tools.node;
