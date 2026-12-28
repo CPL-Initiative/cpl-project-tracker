@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 121 (Dec 28, 07:21Z by the clock)
+
+- **#5645 puts `main` back to green** (label `fixes-main`, draft, head `eecb2c961`, branch `claude/main-green-courses-s880`, worktree `links`; both halves joined). The joined run of eleven tests writes `$S/mv/green/sum.txt`. **Next:** read that file and the second worker's report; push anything it still adds; correct the pull request's text if its report differs; then mark it ready. The night run was asked to stop on the same fix (comment 8142717699).
+- Then #5637 and #5638 merge by themselves (both cleared by COBIx).
+
 ## NEWEST STATE, 120 (Dec 28, 07:20Z by the clock)
 
 - **First half of main's fix is done and read by me:** `claude/main-green-courses-s880` at `1256499bb` (two course-rule modules, four tests; merges cleanly). Root causes: rule M called a songwriting title Commercial Music where Sam ruled MUSI M1405 Music; the other three read today's pile, which the Dec 26 and 27 rulings moved.
