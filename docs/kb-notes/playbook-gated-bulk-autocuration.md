@@ -34,9 +34,11 @@ worklist groups / 5,838 `kb_curation` rows applied with zero conflicts.
 
 3. **Deterministic title pick, no research.** Official target → no title
    write (authoritative). Curator title on target → kept, never overwritten.
-   Else `normalize(longest member title)` + domain nit rules (Honors
-   de-dash/case). Per-group external research does not scale and the
-   second-look queue catches residue.
+   Else the title most of the member courses print (`kb/common_title.py`: one
+   vote per college course, a tie to the shorter). Until 2026-12-28 this step
+   took the longest member title, which gave a shared course one college's
+   added words; `kb/_mid_titles.py` corrects 379 of them. Per-group external
+   research does not scale and the second-look queue catches residue.
 
 4. **Write exactly what the human button writes.** Mirror the UI's save
    shape (`merge_into` per member + `unified_title` on non-official

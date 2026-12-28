@@ -398,6 +398,11 @@ jobs:
       - name: COCI description cleanup (no _x000D_, no mojibake in the shards)
         if: matrix.shard == 3
         run: python3 tests/coci_desc_clean_test.py
+      # A common course (M-ID) takes the title most of its courses use, never the longest one (S880; kb/common_title.py). The
+      # first round's plan and migration touch no C-ID, no common course number and no title a person saved.
+      - name: Common course titles (the most common member title)
+        if: matrix.shard == 3
+        run: python3 tests/mid_titles_test.py
       # The false Citrus copies of College of the Desert courses leave the COCI list ingest (COBIx, 2026-12-02; S767).
       - name: COCI list ingest drops the false Citrus / Desert rows
         if: matrix.shard == 3

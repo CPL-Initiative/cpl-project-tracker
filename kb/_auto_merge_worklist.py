@@ -27,12 +27,14 @@ GATES (a group failing any is bucketed for human review, never planned):
     noncredit 9xxx never auto-merge across; "bands never cross in merges")
   * the merge target is itself unconsumed (no merge_into row on it)
 
-TITLE RULE (deterministic — no per-group research):
+TITLE RULE (deterministic — no per-group research; the one rule is
+kb/common_title.py):
   * official C-ID/CCN target → NO title write (official title authoritative)
   * target already carries a curator unified_title → KEPT (never overwrite)
-  * else: normalize(longest member title) via kb/_normalize_common_titles
-    (mojibake → "(formerly …)" strip → romans→digits → Title Case) + the
-    Honors de-dash rule ("… - Honors"/"…: HONORS" → "… Honors")
+  * else: the title most of the merged card's college courses use, one vote
+    per course, a tie to the shorter. It was the LONGEST member title until
+    2026-12-28, which put one college's wording on hundreds of cards
+    (kb/_mid_titles.py lists them)
 
 WRITE SHAPE (mirrors unified_courses.js doConsolidate exactly):
   * each non-target member  → {course_id, field: merge_into,   value: target}
@@ -57,7 +59,6 @@ re-executes this planner against fresh state first:
 Run from repo root:  python3 kb/_auto_merge_worklist.py
 """
 import hashlib
-import importlib.util
 import json
 import os
 import random
@@ -69,15 +70,6 @@ from datetime import datetime as _dt
 SD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SD)
 
-_norm_spec = importlib.util.spec_from_file_location(
-    "norm", os.path.join(SD, "_normalize_common_titles.py"))
-norm = importlib.util.module_from_spec(_norm_spec)
-_argv = sys.argv
-sys.argv = ["x"]
-_norm_spec.spec = None
-_norm_spec.loader.exec_module(norm)
-sys.argv = _argv
-
 MARKER = "automerge-v1"
 PASS2_TITLE = "--pass2-title" in sys.argv   # pass 2: the 🏷 title-similarity lane
 if PASS2_TITLE:
@@ -85,9 +77,9 @@ if PASS2_TITLE:
 PRI = {"CCN-ID": 0, "C-ID": 1, "M-ID": 2, "Unified": 3}
 OFFICIAL = {"CCN-ID", "C-ID"}
 BAND_RE = re.compile(r"^[A-Z]{2,4} M(\d)")
-HONORS_RE = re.compile(r"\s*[-–—:,]+\s*(Honors)$", re.I)
 
 sys.path.insert(0, SD)
+from common_title import pick  # noqa: E402  (the one title rule, kb/common_title.py)
 from honors_of import honors_map, load_live_ids, without_honors_pairs  # noqa: E402  (the one rule, kb/honors_of.py)
 HONORS = {}
 
@@ -124,14 +116,20 @@ def load_overlay():
     return merged, titles, dismissed
 
 
-def regularize_title(t):
-    t2 = norm.normalize(t)
-    # Honors de-dash + force-case: "… - Honors"/"…: HONORS" → "… Honors".
-    # title_case preserves ALL-CAPS tokens in mixed-case titles (presumed
-    # acronyms) — HONORS never is one, so re-case it explicitly anywhere.
-    t2 = HONORS_RE.sub(" Honors", t2)
-    t2 = re.sub(r"\bHONORS\b", "Honors", t2)
-    return re.sub(r"\s{2,}", " ", t2).strip()
+def load_course_titles():
+    """{id: [the title of each of its college courses]}, from the page's own course list."""
+    s = open(os.path.join(ROOT, "unified_courses_members.js"), encoding="utf-8").read()
+    doc = json.loads(s[s.index("=", s.index("window.CPL_UC_MEMBERS")) + 1:].rstrip().rstrip(";"))
+    return {cid: [m.get("t") or "" for m in courses] for cid, courses in doc["members"].items()}
+
+
+def merged_title(members, course_titles):
+    """The title a merged card takes: the one most of its college courses use, never the longest one.
+
+    One vote per college course, so a card of fifty courses outweighs the one-course card merged into it. A card
+    that is not in the course list has one vote, its own title."""
+    picked = pick([t for m in members for t in course_titles.get(m["id"]) or [m.get("t") or ""]])
+    return picked.title if picked else ""
 
 
 def band_of(course_id):
@@ -142,6 +140,7 @@ def band_of(course_id):
 def main():
     payload = load_payload()
     merged, cur_titles, dismissed = load_overlay()
+    course_titles = load_course_titles()
     today = _dt.now().strftime("%Y-%m-%d")
     odir = os.path.join(SD, "automerge_out", today + ("-titlelane" if PASS2_TITLE else ""))
     os.makedirs(odir, exist_ok=True)
@@ -217,16 +216,16 @@ def main():
                     continue
             used_targets.add(target)
 
-            longest = max((m.get("t") or "" for m in mem), key=len)
             if target_kind in OFFICIAL:
                 title_action, title = "official (no title write)", None
             elif target in cur_titles:
                 title_action, title = "kept curator title", None
             else:
-                title = regularize_title(longest)
-                title_action = "regularized" if title != longest else "unchanged"
-                if title != longest:
-                    title_changes.append((longest, title))
+                title = merged_title(mem, course_titles)
+                title_action = "most common course title"
+                today_reads = next((m.get("t") or "" for m in mem if m["id"] == target), "a new card")
+                if title != today_reads:
+                    title_changes.append((today_reads, title))
 
             units = [m.get("u") for m in mem if isinstance(m.get("u"), (int, float))]
             spread = round(max(units) - min(units), 2) if len(units) >= 2 else 0.0
@@ -325,8 +324,8 @@ def main():
             for k in ["0 (uniform)", "≤1u", "≤2u", "≤4u", ">4u"] if hist.get(k)]
     rep += [
         "",
-        f"## Title regularizations ({len(title_changes)} of {len(plan)} planned groups)",
-        "", "First 25 (longest-member title → chosen unified title):", "",
+        f"## Titles that change ({len(title_changes)} of {len(plan)} planned groups)",
+        "", "First 25 (what the target reads today → the title most of its courses use):", "",
     ]
     for a, b in title_changes[:25]:
         rep.append(f"- `{a}` → **{b}**")
