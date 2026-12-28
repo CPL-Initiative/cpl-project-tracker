@@ -113,6 +113,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **MERGED: #5665** (CPL Pathways: a course, *Get credit*, the list to take along) **and #5657** (the checkpoint; `docs/session_881_handoff.md` on `main` is now its version). **Owed:** look at the course page live (`#cpl-pathways/college/Cerritos%20College/record/42158/course/IWAP%2040.63`, then `/credit`, then `.../list`), and show Sam `$S/step2_work/1_course_wide.png`.
 - **Step 3 of CPL Pathways (search and college) starts now** with a new helper: worktree `fold`, branch `claude/pathways-search-college-s880` at `aa10681bb`, briefs `$S/briefs/pathways_common.md` and `pathways_step3.md`.
+- **#5667 is read, ready, and the Ready line is posted** (13:2xZ, head `e342593b4`, `test` green). It merges on COBIx's verdict. Then ONE site build, a live look at *AP Human Geography* (Clovis), and #5666. Left by its helper: `kb/_build_roep_display.py` has the same fault (mend with #5666); the MAP correction list never shrinks (63 of 632 titles read clean already).
 - **SEEN LIVE at 13:17Z:** the course page, *Get credit* and the list all draw, no page error (from here they show the saved copy, because this container cannot reach the database). The picture beside the mock goes to Sam in this turn.
 - **Hold no low-risk merge back yet;** the site build comes after #5667 merges.
 
