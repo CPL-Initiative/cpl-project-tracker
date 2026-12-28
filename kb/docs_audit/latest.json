@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "thresholds": {
     "always_loaded": 60000,
     "kb_note": 40000,
@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1804,
-    "bytes": 22077680,
+    "bytes": 22080041,
     "over_budget": 8,
     "handoff_max": 881,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 200,
-        "bytes": 8203165,
+        "bytes": 8204630,
         "over": 4
       },
       "index": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 532392,
+        "bytes": 532383,
         "over": 2
       },
       "handoff": {
         "files": 830,
-        "bytes": 7152357,
+        "bytes": 7153262,
         "over": 1
       }
     },
@@ -63,7 +63,7 @@
     },
     "vault": {
       "files": 35920,
-      "bytes": 1828862431,
+      "bytes": 1828864937,
       "heavy_bytes": 1217771050,
       "heavy_share": 0.666,
       "ignore_filters": [
@@ -265,13 +265,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 299910,
+        "bytes": 300784,
         "limit": 150000,
         "lane": "other",
-        "over_by": 149910,
-        "ratio": 2.0
+        "over_by": 150784,
+        "ratio": 2.01
       },
-      "message": "299,910 B is 2.0× the other budget (150,000 B) — candidate for compaction",
+      "message": "300,784 B is 2.0× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/sam_rulings.md"
     },
     {
