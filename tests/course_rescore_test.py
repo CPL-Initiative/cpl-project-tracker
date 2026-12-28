@@ -166,6 +166,16 @@ check("⭐ an all cards row never becomes a card's entry: only the batch 1 row i
       sorted(cur6) == ["ZOOL M7"] and cur6["ZOOL M7"]["discipline"] == "Zoology Fixture", sorted(cur6))
 check("the all cards rows land beside the entries, a person's only, each with its value and stamp",
       sorted(bulk6) == ["ZOOL M4", "ZOOL M6", "ZOOL M8"] and bulk6["ZOOL M6"] == {"discipline": "Zoology Fixture", "at": STAMP}, bulk6)
+# S880: 2,780 all cards answers of December 26 and 27 were filed by two batches, and the fold read a person's account
+# alone, so none of them earned the partial credit. The batches are named one by one, each with the file that holds it.
+batch_rows = [dict(ROWS[0], course_id="ZOOL M1%d" % n, reviewer_email=who)
+              for n, who in enumerate(sorted(AC.RULED_BATCHES) + ["cohort-s1@bot", "cc-subjects-s881@bot", ""])]
+check("⭐ an all cards answer filed by a named batch counts; any other batch account decides nothing",
+      sorted(AC.fold_bulk_confirms(batch_rows)) == ["ZOOL M1%d" % n for n in range(len(AC.RULED_BATCHES))], batch_rows)
+filed = {who: sum(1 for line in open(os.path.join(ROOT, path), encoding="utf-8")
+                  if "'%s'" % AC.BULK_CONFIRM_FIELD in line and "'%s'" % who in line) for who, path in AC.RULED_BATCHES.items()}
+check("each named batch's file holds its all cards answers under that account", all(n >= 100 for n in filed.values()), filed)
+check("a named batch is no person: its rows never verify a card", not any(AC.is_person(who) for who in AC.RULED_BATCHES))
 check("with no all cards row the overlay is byte-identical to the fold before the field existed",
       AC.serialize(AC.overlay_doc(cur6, honors6, "x", AC.fold_bulk_confirms(ROWS[1:2]))) == AC.serialize(AC.overlay_doc(cur6, honors6, "x")))
 C6 = {k: {"discipline": "Zoology Fixture"} for k in ("ZOOL M4", "ZOOL M6", "ZOOL M7", "ZOOL M8")}
