@@ -149,9 +149,9 @@ function makeWin(opts) {
   const api = w.CPL_SIERRA_TRAINING_TAB;
   api.activate();
   const html = w.document.getElementById("sierra-training-root").innerHTML;
-  // Was: /Team &amp; RACI/. This tab's gate needs a reviewer sign-in for the
-  // rules pane, which now lives in the About menu.
-  check("gate: logged-out sees the sign-in gate", /About|in the header/i.test(html));
+  // Was: /Team &amp; RACI/, then the About menu. The reviewer sign-in the rules pane needs is at the top right of the page
+  // since COBI's front went on (December 28, 2026).
+  check("gate: logged-out sees the sign-in gate", /Sign in at the top right of the page \(<b>Account<\/b> on a phone\)/.test(html));
   check("gate: logged-out fetches NO gated data", w.__fetches.length === 0);
 })();
 (function (done) {

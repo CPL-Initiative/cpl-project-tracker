@@ -76,8 +76,8 @@ const FRESH = { access_token: "aaa.bbb.ccc", refresh_token: "r", email: "map@rcc
       && !/<b>Team &amp; RACI<\/b> tab using an address/.test(ADMIN));
     check("…and Admin offers the sign-in on its own signed-out screen",
       /adm-signin/.test(ADMIN) && /CPL_REVIEWER_SIGNIN\.mountInto/.test(ADMIN));
-    check("…naming About as the everywhere-route",
-      /About<\/b> in the header/.test(ADMIN));
+    check("…naming the page's own account control as the everywhere-route",
+      /at the top right of the page \(<b>Account<\/b> on a phone\)/.test(ADMIN));
     // raci.js kept a full magic-link implementation with no caller. Assert both
     // halves: the definition is gone AND nothing calls it.
     check("raci.js no longer defines a signIn() (it had no caller)",

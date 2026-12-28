@@ -56,8 +56,11 @@ const AFFORDANCE = [
   /data-signin/,
   /auth\/v1\/otp/,
 ];
-// Failing all of the above, at least SAY where the control is.
-const POINTER = [/in the header/i, /&#128274;/, /🔒/, /ℹ\s*About/, /About<\/b> in the header/];
+// Failing all of the above, at least SAY where the control is: at the top right of the page, or Account on a phone, since
+// COBI's front went on (December 28, 2026). A funding view keeps its own words for the same control.
+const POINTER = [/at the top right of the page \((?:<b>)?Account(?:<\/b>)? on a phone\)/, /the account control in the header/];
+// The places the front before it had. A reader sent to one finds nothing there.
+const GONE = /About menu|About(?:<\/b>)? in the header|lock button in the header|ℹ\s*About,|Sign in menu|Sign in, in the header|side menu|Site dropdown/i;
 
 // ⚠ STRIP COMMENTS BEFORE LOOKING FOR THE BOUNCE. The first run of this guard
 // flagged eleven files, including four that only ever mention "Team & RACI"
@@ -90,7 +93,7 @@ function scan(modules) {
     const raw = fs.readFileSync(m, "utf8");
     const s = raw;
     if (AFFORDANCE.some(function (re) { return re.test(s); })) affords = true;
-    if (POINTER.some(function (re) { return re.test(s); })) points = true;
+    if (POINTER.some(function (re) { return re.test(renderedText(raw)); })) points = true;
     // The bounce this whole line of work exists to end: sending someone to
     // another tab for a credential. RACI no longer offers a magic link at all,
     // so any copy still promising one there is doubly wrong.
@@ -142,6 +145,17 @@ check("no tab tells people to go sign in on Team & RACI"
     });
   check("…and no consumer JS anywhere still carries that copy"
     + (offenders.length ? " — " + offenders.join(", ") : ""), offenders.length === 0);
+}
+{
+  // ── Nor to a place the page no longer has. Every script the page can load, and the settings the Library reads its words
+  // from. The sweep's own settings (a11y.config.js) name the old front they open and are never served.
+  const said = [], WAITS = { "team_phrase.js": "the sign-in box's own two sentences change in their own commit" };
+  fs.readdirSync(".").filter(function (f) { return /\.js$/.test(f) && f !== "a11y.config.js"; })
+    .concat("kb/reference/library_replace_config.json").forEach(function (f) {
+      const hit = WAITS[f] ? null : renderedText(fs.readFileSync(f, "utf8")).match(GONE);
+      if (hit) said.push(f + ": " + hit[0]);
+    });
+  check("⭐ no page text sends a reader to a place COBI no longer has" + (said.length ? " — " + said.join(", ") : ""), !said.length);
 }
 
 // ── The shared component exists and behaves ──────────────────────────────

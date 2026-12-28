@@ -311,7 +311,7 @@
       if (R2 && R2.mountInto) {
         try { R2.mountInto(signHost, { title: "Send me a link" }); } catch (e) { /* leave the row honest */ }
       }
-      if (!signHost.firstChild) rRow.appendChild(el("div", "cobi-ident-sub", "The sign-in box is in the ℹ About menu."));
+      if (!signHost.firstChild) rRow.appendChild(el("div", "cobi-ident-sub", "The sign-in box could not load; reload COBI and try again."));
     }
     pane.appendChild(rRow);
 

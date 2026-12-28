@@ -1,5 +1,7 @@
 /* ===========================================================================
    COBI masthead — real-layout check across the widths browser ZOOM produces
+   THE HEADER OF THE OLD FRONT, so it opens COBI at ?front=old and goes when that front does; the front COBI opens with
+   (cobi_front.js, since December 28, 2026) is measured by `npm run a11y -- cobi-front`.
    ---------------------------------------------------------------------------
    Chromium, on demand. NOT in tests/ and NOT run by `npm test`, for the reason
    scripts/a11y.js, check_memory_briefing_layout.js and
@@ -82,7 +84,7 @@ function overlap(a, b) {
 
   for (const w of WIDTHS) {
     await page.setViewportSize({ width: w, height: 900 });
-    await page.goto("file://" + PAGE, { waitUntil: "domcontentloaded" });
+    await page.goto("file://" + PAGE + "?front=old", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(350);
 
     const m = await page.evaluate(() => {
@@ -129,7 +131,7 @@ function overlap(a, b) {
   // one of its forms live inside a popover, and a closed popover is a check
   // that passes by not looking.
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("file://" + PAGE, { waitUntil: "domcontentloaded" });
+  await page.goto("file://" + PAGE + "?front=old", { waitUntil: "domcontentloaded" });
   await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "x"); } catch (e) {} });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForTimeout(500);

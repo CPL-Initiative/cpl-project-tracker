@@ -722,7 +722,7 @@
         // worse than the copy this replaced, which at least named a tab.
         var p = document.createElement("p");
         p.setAttribute("data-tp-locked", "");
-        p.textContent = "You are not signed in. Unlock with the team phrase \u2014 the About menu in the header.";
+        p.textContent = "You are not signed in. Unlock with the team phrase, at the top right of the page (Account on a phone).";
         gate.appendChild(p);
       }
       return;

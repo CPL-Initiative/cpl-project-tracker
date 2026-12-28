@@ -98,13 +98,13 @@ function makeWin(opts) {
   const api = w.CPL_MAP_USERS_TAB;
   const empty = api._rosterHtml([]);
   check("rosterHtml empty: shows a gate message, no table",
-  /Sign in menu|no users/i.test(empty) && empty.indexOf("<table") < 0);
+  /sign in at the top right|no users/i.test(empty) && empty.indexOf("<table") < 0);
   // Signed out, the gated read returns no rows by design. "No roster rows
   // returned" read as "no records" (Sam, 2026-10-12, S371), so the signed-out
-  // line says why first and points at the header's Sign in menu.
+  // line says why first and points at the sign-in, at the top right of the page.
   check("rosterHtml empty, signed out: says sign in, never 'No roster rows returned'",
-    /show once you sign in/.test(empty) && /Sign in menu/.test(empty) && !/No roster rows returned/.test(empty)
-      && !/About menu/.test(empty));
+    /show once you sign in at the top right of the page \(Account on a phone\)/.test(empty) && !/No roster rows returned/.test(empty)
+      && !/About menu|Sign in menu/.test(empty));
   const filled = api._rosterHtml([{ first_name: "Ada", last_name: "<x>", email: "a@b.edu", role_name: "Faculty", username: "ada" }]);
   check("rosterHtml rows: renders a table with the email", filled.indexOf("a@b.edu") >= 0 && filled.indexOf("<table") >= 0);
   check("rosterHtml rows: escapes the name", filled.indexOf("&lt;x&gt;") >= 0 && filled.indexOf("Ada <x>") < 0);

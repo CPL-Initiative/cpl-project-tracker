@@ -26,7 +26,7 @@ Sam, December 28, 2026: *"I've never been happy with the cobi masthead/header or
 
 ## Approach
 
-One script, `cobi_front.js`, draws the new front over the old one behind a switch, so COBI never shows half of it. The old menu stays in the page, hidden, and the new menu reads it: the groups, a site's own filter, the Admin arrangement and each view's address keep working because their owner is unchanged. `?front=new` shows the new front before the switch; `?front=old` shows the old one after it.
+One script, `cobi_front.js`, draws the new front over the old one behind a switch, so COBI never shows half of it. The old menu stays in the page, hidden, and the new menu reads it: the groups, a site's own filter, the Admin arrangement and each view's address keep working because their owner is unchanged. The switch went on for everyone on December 28, 2026, after Sam saw pictures of the real page: *"Switch it on"*. `?front=old` shows the old front for a visit, for one week.
 
 | Today | In the new front |
 |---|---|
@@ -48,7 +48,7 @@ One script, `cobi_front.js`, draws the new front over the old one behind a switc
 
 ## As built
 
-- **The switch** is `ON`, near the top of `cobi_front.js`. It stays false until pull request 3 makes it true.
+- **The switch** is `ON`, near the top of `cobi_front.js`, true since December 28, 2026. `?front=old` holds for the visit and leaves the page exactly as the script found it; `?front=new` undoes it. A page framed by another keeps the old front.
 - **A new view** shows in the new menu by itself, by name. Its line goes in `LINES`. Admin's names, groups, order and hidden views hold; `WORDS` shortens the three longest group names.
 - **Growth** counts from the first day kept, April 14, 2026. The fall of August 6 and 7 was one college's records leaving the count, and they returned on December 20, so a count from any later day would read their return as growth. The changes over 1, 7 and 30 days are true counts too, and a college may load many records in one day; the page says so, and never calls a change a month's work.
 - **The names on the skyline** keep the whole place in a college's name (Napa Valley, not Napa). Only *College* and *Community College* are left out, and Los Angeles reads LA.
@@ -57,14 +57,16 @@ One script, `cobi_front.js`, draws the new front over the old one behind a switc
 - **The words over the sky** are measured from the page's own pixels in thirteen states (`tests/cobi_front_contrast.js`), as part of `npm run a11y -- cobi-front`.
 - **No funding figure**: the funding cards at the foot of the old Dashboard are hidden while the new front shows.
 - **A failure while drawing** puts back everything it moved, and the old front shows.
-- **Words to change with the switch**: about thirty lines in ten views send a reader to *the About menu in the header* for the team phrase or a sign-in (`team_phrase.js`, `sierra_training.js`, `cpl_stories.js`, `library.js`, `governance.js` and others). In the new front that place is *Sign in*, at the right of the header.
-- **Retiring the old side menu** needs one thing first: the new menu reads `nav.cpl-tabs`, so that list stays in the page, hidden, or moves to data.
+- **The way to the sign-in** reads *at the top right of the page (Account on a phone)* in every view that names it. The word there is *Sign in*, *Hi CPL team*, a name or *Signed in*, so a line that names the place holds in all four. `tests/team_phrase_affordance.test.js` names a line that sends a reader to a place the page no longer has. Two funding lines keep *the account control in the header*.
+- **A view has the whole width of the window**, 260 pixels more than beside the side menu. Activity cards are at least 320 pixels wide, so that each holds its own year table.
+- **Retiring the old front**, in one pull request: the old header, side menu and large cards; `ON` and `?front=old` in `cobi_front.js`; the `?front=old` checks in `tests/cobi_front.test.js`; the `cobi-old-front` target in `a11y.config.js`; `scripts/check_cobi_header_layout.js`; and the two `?front=old` addresses in `prototype/cobi_front/wall_pictures.js`. One thing comes first: the new menu reads `nav.cpl-tabs`, so that list stays in the page, hidden, or moves to data.
 
 ## Pull requests, in order
 
 1. The files and the daily week count.
 2. `cobi_front.js` behind the switch, its tests and its accessibility target.
-3. The switch, after Sam has seen pictures of the real thing. The old header and side menu are retired a week later, in their own pull request.
+3. The switch, on for everyone, on Sam's go of December 28, 2026.
+4. The old front retired, a week later, from January 4, 2027.
 
 ## Ship checks
 

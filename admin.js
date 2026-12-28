@@ -930,7 +930,7 @@
         + t.orgs.length + " site" + (t.orgs.length === 1 ? "" : "s") + "</span>";
     }
     if (t.pinned || (prot && t.tab === "admin")) {
-      h += '<span class="adm-g" title="Shows on every site. Picking a site in the Site dropdown '
+      h += '<span class="adm-g" title="Shows on every site. Picking a site at the top of the page '
         + 'cannot take it away.">All sites</span>';
     }
     /* Protection, on every row. Two different questions sit next to each other
@@ -1044,7 +1044,7 @@
           + "arrangement. It will not edit from a cached copy, because saving writes every setting back "
           + "and a stale copy would quietly undo whatever changed since.</span>"
         : "The menu could not be read for editing. The menu itself is unaffected — this is the editor, "
-          + "not the rail.") + "</div>";
+          + "not the menu.") + "</div>";
     }
     h += '<p class="adm-intro">Drag an item to move it up or down, or into another heading. Drag a heading '
       + "to move it and everything under it. <b>Nothing changes for anyone until you press Save.</b> "
@@ -1635,7 +1635,7 @@
     ensureCss();
     var h = '<div class="adm">';
     h += '<h2>Admin <span class="adm-chip">Reviewer only</span></h2>';
-    h += '<p class="adm-intro">One place to run the COBI side menu — what each item is called, where it sits, '
+    h += '<p class="adm-intro">One place to run COBI\'s menu — what each item is called, where it sits, '
       + "which sites show it, and who sees it. Beside all that, in the last column, is a separate question: "
       + "who can actually read the information behind it.</p>";
 
@@ -1657,8 +1657,8 @@
       // reachable from every tab, not only this one.
       h += '<div class="adm-empty"><b>Admin needs a personal sign-in.</b><br>The shared '
         + "team phrase does not open Admin — someone who could re-scope what other phrase holders see would be "
-        + "a wider power than the phrase is meant to carry. Sign in below, or from "
-        + "<b>About</b> in the header.<div class=\"adm-signin\"></div></div></div>";
+        + "a wider power than the phrase is meant to carry. Sign in below, or "
+        + "at the top right of the page (<b>Account</b> on a phone).<div class=\"adm-signin\"></div></div></div>";
       root.innerHTML = h;
       // Mount the SHARED control (reviewer_signin.js) rather than re-implementing
       // a second sign-in box that could drift from it.
@@ -1711,10 +1711,10 @@
       });
     }
     h += '<div class="adm-stat">'
-      + '<div class="box" title="How many items are in the side menu right now. Counted from the menu itself, '
-      + 'so it cannot go out of date."><div class="n">'
+      + '<div class="box" title="The items in the menu right now. Counted from the menu itself, '
+      + 'so the number cannot go out of date."><div class="n">'
       + items.length + '</div><div class="l">Menu items</div></div>'
-      + '<div class="box" title="How many sites are in the Site dropdown at the top. One menu item can appear '
+      + '<div class="box" title="The sites a person can pick at the top of the page. One menu item can appear '
       + 'on several of them."><div class="n">'
       + ((window.CPL_ORGS && window.CPL_ORGS.ORGS) ? window.CPL_ORGS.ORGS.length : "?") + '</div><div class="l">Sites</div></div>'
       + '<div class="box" title="How many tables of information the site keeps, each with its access rules '
@@ -1767,7 +1767,7 @@
       + "<colgroup><col style=\"width:24%\"><col style=\"width:17%\"><col style=\"width:22%\">"
       + "<col style=\"width:16%\"><col style=\"width:21%\"></colgroup>"
       + "<thead><tr>"
-      + '<th scope="col" title="What it is called in the side menu right now.">Menu item</th>'
+      + '<th scope="col" title="Its name in the menu right now.">Menu item</th>'
       + '<th scope="col" title="The heading it sits under, or Top level above the headings.">Heading</th>'
       + '<th scope="col" title="Which sites show it. This decides what people see, nothing more.">Shown on</th>'
       + '<th scope="col" title="How many tables of stored information this page uses.">Uses</th>'

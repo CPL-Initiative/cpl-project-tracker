@@ -411,7 +411,7 @@
         // worse than the copy this replaced, which at least named a tab.
         var p = document.createElement("p");
         p.setAttribute("data-tp-locked", "");
-        p.textContent = "You are not signed in. Unlock with the team phrase \u2014 the About menu in the header.";
+        p.textContent = "You are not signed in. Unlock with the team phrase, at the top right of the page (Account on a phone).";
         gate.appendChild(p);
       }
       return;
@@ -432,7 +432,7 @@
     if (state.ownersStale) {
       h += '<div class="gov-gate"><b>Could not read the assigned owners.</b> The owner column below may be '
         + "out of date, and the “no owner” count cannot be trusted until this loads. Re-open the tab, or "
-        + "renew your session from the About menu in the header.</div>";
+        + "renew your session at the top right of the page (Account on a phone).</div>";
     }
     h += '<p class="gov-intro">A starter register: <b>who decides what</b>, <b>how much we trust each input</b>, '
       + "and <b>which loops actually run</b>. Written after a session in which every problem turned out to be a "
@@ -618,7 +618,7 @@
       if (cell && cell.focus) cell.focus();
       saving.catch(function () {
         alert("Could not save that owner. Unlock with the team phrase "
-          + "(the About menu in the header) and try again.");
+          + "at the top right of the page (Account on a phone) and try again.");
         loadOwners().then(function () { render(root); });
       });
     }

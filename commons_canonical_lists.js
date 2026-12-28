@@ -4296,7 +4296,7 @@
   function lockNode() {
     if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") return CPL_TEAM_PHRASE.lockedBanner({
       what: "This list is team working material. A reviewer magic link also opens it. Each list" });
-    return el("p", { "data-tp-locked": "", text: "This list is team working material. Unlock it with the team phrase, or open a reviewer magic link. The About menu in the header holds the same box." });
+    return el("p", { "data-tp-locked": "", text: "This list is team working material. Unlock it with the team phrase or a reviewer magic link, at the top right of the page (Account on a phone)." });
   }
   function draw() {
     var host = state.host;

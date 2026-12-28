@@ -667,7 +667,7 @@
       // listener above already accepts a phrase entered anywhere, so the copy
       // was sending people to a tab they no longer needed to visit.
       wrap.appendChild(el("p", "nclp-locked",
-        "Unlock with the team phrase (Sign in, in the header) to add insight here."));
+        "Unlock with the team phrase, at the top right of the page (Account on a phone), to add insight here."));
     }
     return wrap;
   }

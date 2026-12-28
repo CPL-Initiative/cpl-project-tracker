@@ -64,7 +64,7 @@ async function behind(page, list) {
   }, [shot, list]);
 }
 
-/* page: a Playwright page already at the front (index.html?front=new). It is left at the last state. */
+/* page: a Playwright page already at the front (index.html). It is left at the last state. */
 async function measure(page, only) {
   const url = page.url().split("#")[0], out = [];
   await page.addInitScript(() => { try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* no storage: the greeting closes itself */ } });
@@ -97,7 +97,7 @@ if (require.main === module) (async function () {
   const here = "http://127.0.0.1:" + server.address().port, browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM || undefined });
   const page = await browser.newPage();
   await page.route((u) => !u.href.startsWith(here), (r) => r.abort());
-  await page.goto(here + "/index.html?front=new");
+  await page.goto(here + "/index.html");
   const out = await measure(page, process.argv[2]);
   out.forEach((k) => console.log((k.ok ? "ok   " : "FAIL ") + k.name + ": " + k.detail));
   await browser.close(); server.close();
