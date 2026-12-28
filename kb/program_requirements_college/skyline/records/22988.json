@@ -1,0 +1,242 @@
+{
+ "college": "Skyline College",
+ "control_number": "22988",
+ "shape": "certificate",
+ "title": "Child Development : Special Education",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-special-education-ca.php",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-28; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "CDEV901",
+    "CDEVC1000",
+    "ECE210",
+    "ECE211",
+    "ECE212",
+    "ECE260",
+    "ECE263",
+    "ECE333",
+    "ECE367",
+    "PSYC201"
+   ],
+   "flagged": [
+    "CDEV901",
+    "CDEVC1000",
+    "ECE210",
+    "ECE211",
+    "ECE212",
+    "ECE260",
+    "ECE263",
+    "ECE333",
+    "ECE367",
+    "PSYC201"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Early Childhood Special Education Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Analyze major developmental milestones and various theoretical frameworks that relate to early care and education to demonstrate an understanding of the importance of the early years as well as the many influences on development",
+    "Identify best teaching and care practices and the components of early childhood settings, curriculum, and teaching strategies to increase child growth and competence.",
+    "Assess the interrelationship of child, family, and community and how educational, political, socioeconomic factors directly impact the lives of children and families."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 24,
+     "max": 24
+    },
+    "courses": [
+     {
+      "code": "CDEV C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CDEV 901",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "ECE. 210",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 201",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 211",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 212",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 260",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 263",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 333",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 367",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints OR between CDEV C1000, CDEV 901 and ECE. 210, and PSYC 201 on a row of its own. The catalog says elsewhere that CDEV C1000 and CDEV 901 are the same course as PSYC 201, and its Early Childhood Education certificate requires ECE. 210 beside one of the three, so the OR may belong before PSYC 201. Recorded as printed: eight courses, 24 units either way."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261228",
+ "hand_filed": {
+  "batch": "hand_filed_20261228_missing",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-special-education-ca.php",
+  "retrieved": "2026-12-27 17:27 PT",
+  "match_confidence": 60,
+  "match_why": "same award (Certificate of Achievement) and the only special education certificate on both sides; the catalog's title is Early Childhood Special Education, the state's is Child Development : Special Education",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52198657499 (San Francisco), 52201743649 and 52202209105 (Skyline)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "4e34be065d0f6f80d065922547cddee20a33ac92398025b4d3642df127d661e6",
+  "parser_notes": [
+   "course titles, outcomes and total from the page's capture view; units from its table rows"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

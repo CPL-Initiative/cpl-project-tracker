@@ -1,0 +1,180 @@
+{
+ "college": "City College of San Francisco",
+ "control_number": "36964",
+ "shape": "noncredit",
+ "title": "ESL Beginning High Oral Communication Skills",
+ "award": "Noncredit program",
+ "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=162",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF's text, staged 2026-12-28; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 1,
+   "listed": 1,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "ESLN5184",
+    "ESLN5350"
+   ],
+   "flagged": [
+    "ESLN5184",
+    "ESLN5350"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    131.5,
+    175.0
+   ],
+   "stated": [
+    131.5,
+    175.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "ESL Beginning High Oral Communication Skills – Certificate of Competency",
+   "measure": "hours",
+   "total_units": {
+    "min": 131.5,
+    "max": 175
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify and respond to high-beginning oral interactions in English on a variety of familiar topics.",
+    "Use high-beginning grammar and vocabulary to communicate in conversational exchanges in comprehensible English on familiar topics."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 87.5,
+     "max": 87.5
+    },
+    "courses": [
+     {
+      "code": "ESLN 5375",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose one course from the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 44,
+     "max": 87.5
+    },
+    "courses": [
+     {
+      "code": "ESLN 5184",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESLN 5350",
+      "units": 44.0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The state's file lists this program's course under its earlier number, ESLF5345 Speaking and Listening - Beginning High. The catalog prints it as ESLN 5375 ESL Speaking and Listening - Beginning High."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261228",
+ "hand_filed": {
+  "batch": "hand_filed_20261228_missing",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=162",
+  "retrieved": "2026-12-27 16:58 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Certificate of Competency, noncredit)",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52198657499 (San Francisco), 52201743649 and 52202209105 (Skyline)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "4c7bb3525cb7c4e98e725e63f824f88672f44b648953a18a9b9cb0226ad4a287",
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (1 listed)"
+ }
+}

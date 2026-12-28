@@ -1,0 +1,292 @@
+{
+ "college": "Skyline College",
+ "control_number": "05821",
+ "shape": "degree",
+ "title": "Respiratory Therapy",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.skylinecollege.edu/current/programs/respiratory-care-as.php",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-28; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 15,
+   "codes": [
+    "RPTH410",
+    "RPTH415",
+    "RPTH420",
+    "RPTH430",
+    "RPTH438",
+    "RPTH445",
+    "RPTH448",
+    "RPTH450",
+    "RPTH458",
+    "RPTH460",
+    "RPTH480",
+    "RPTH485",
+    "RPTH488",
+    "RPTH490",
+    "RPTH495"
+   ],
+   "flagged": [
+    "RPTH410",
+    "RPTH415",
+    "RPTH420",
+    "RPTH430",
+    "RPTH438",
+    "RPTH445",
+    "RPTH448",
+    "RPTH450",
+    "RPTH458",
+    "RPTH460",
+    "RPTH480",
+    "RPTH485",
+    "RPTH488",
+    "RPTH490",
+    "RPTH495"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    46.0,
+    46.0
+   ],
+   "stated": [
+    46.0,
+    46.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Respiratory Care Associate in Science Degree Program",
+   "measure": "units",
+   "total_units": {
+    "min": 46,
+    "max": 46
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Obtain the RRT credential.",
+    "Obtain gainful employment as a Licensed Respiratory Care Practitioner (RCP).",
+    "Demonstrate competency in the cognitive, psychomotor, and affective domains when providing respiratory care."
+   ],
+   "careers": [
+    "Respiratory Care Practitioner"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "RPTH 410",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 415",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 420",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 430",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 438",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 445",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 448",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 450",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 458",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 460",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 480",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 485",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 488",
+      "units": 6.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 490",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RPTH 495",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page adds Chemistry, Human Anatomy, Human Physiology, Microbiology, general education and electives as needed to reach the 60 units of the associate degree. It names entrance courses and equivalents, and none is counted in the 46 major units."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261228",
+ "hand_filed": {
+  "batch": "hand_filed_20261228_missing",
+  "confidence": 65,
+  "public": false,
+  "source_url": "https://catalog.skylinecollege.edu/current/programs/respiratory-care-as.php",
+  "retrieved": "2026-12-27 17:27 PT",
+  "match_confidence": 65,
+  "match_why": "same award (A.S.) and the only respiratory associate degree on both sides; the catalog's title is Respiratory Care, the state's is Respiratory Therapy",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52198657499 (San Francisco), 52201743649 and 52202209105 (Skyline)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "c88cbe37a61a4369cc25607e98190f8eff981c265e782242974d34951ac21608",
+  "parser_notes": [
+   "course titles, outcomes and total from the page's capture view; units from its table rows"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

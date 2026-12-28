@@ -56,8 +56,12 @@ for g, score in (("pool_figure_not_read", 40), ("one_option_of_shared_page", 30)
 members = W.census_members(CENSUS_AT_PLAN)
 check(set(members) == set(ROWS) | HELD and len(members) == 26, "the fixture and S713's six give the 26 keys")
 pr = W.precision(CENSUS_AT_PLAN)
-check(pr["read"] == 26 and pr["right"] == 26 and not pr["wrong"] and pr["no_record_file"] == 5,
-      "precision 26 of 26: %s" % pr["wrong"])
+# S880 filed a record from the printed page for three of the five that had none (the batch hand_filed_20261228_missing);
+# the pile's reading names no gap on any of the three, so its 26 answers stand.
+S880_FILED = {"31602", "36964", "42318"}
+check(pr["read"] == 26 and pr["right"] == 26 and not pr["wrong"] and S880_FILED < HELD
+      and pr["no_record_file"] == 5 - len(S880_FILED),
+      "precision 26 of 26, two with no record file: %s" % pr)
 
 cc = W.claim_checks(CENSUS_AT_PLAN)
 check(cc["counts"] == {"stands": 17} and not cc["not_standing"], "17 claims stand")

@@ -1,0 +1,245 @@
+{
+ "college": "Skyline College",
+ "control_number": "31587",
+ "shape": "adt",
+ "title": "Physics",
+ "award": "A.S. T Degree",
+ "source_url": "https://catalog.skylinecollege.edu/current/programs/physics-for-transfer-2-0-as-t.php",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-28; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 6,
+   "listed": 6,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "CIS122",
+    "CIS250",
+    "CIS274",
+    "MATH270",
+    "MATH275"
+   ],
+   "flagged": [
+    "CIS122",
+    "CIS250",
+    "CIS274",
+    "MATH270",
+    "MATH275"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    37.0
+   ],
+   "stated": [
+    36.0,
+    37.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 5,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Physics for Transfer 2.0 Associate in Science Degree for Transfer",
+   "measure": "units",
+   "total_units": {
+    "min": 36,
+    "max": 37
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate a basic level of scientific literacy in physics, conceptual understanding of fundamental physics principles, awareness of different fields of physics and corresponding job opportunities.",
+    "Apply the scientific method, qualitative and quantitative reasoning, advanced mathematical and numerical techniques to find solutions to problems relevant to their future careers and current events.",
+    "Collaborate as part of a team to conduct lab experiments, measure real-world physical behavior, interpret experimental data using modern statistical tools, and communicate their findings effectively.",
+    "Critically evaluate the treatment of physics in media and public policy, and demonstrate a basic understanding of how to engage in physics in an ethical and socially responsible way."
+   ],
+   "careers": [
+    "STEM educator",
+    "physical science technician",
+    "research analyst",
+    "applications engineer",
+    "medical physicist"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "PHYS 250",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 260",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 270",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 122",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CIS 250",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "CIS 274",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH C2210",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH C2220",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 253",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 270",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 275",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page is the degree's 2.0 version. The state lists one physics transfer degree at the college, titled Physics, and every course on its list is printed here.",
+   "The page says the degree requires completion of 63-64 units and that up to 7 major units may count toward Cal-GETC. It prints no units for Cal-GETC, so degree_total is null."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261228",
+ "hand_filed": {
+  "batch": "hand_filed_20261228_missing",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.skylinecollege.edu/current/programs/physics-for-transfer-2-0-as-t.php",
+  "retrieved": "2026-12-27 17:27 PT",
+  "match_confidence": 75,
+  "match_why": "same award (A.S.-T) and the only physics degree on both sides; the catalog's title is Physics for Transfer 2.0, the state's is Physics",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52198657499 (San Francisco), 52201743649 and 52202209105 (Skyline)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "a02f53c3d7c59941178af4f9ac3393a20412ad20ac7b2f65bdccee7e6f8a162a",
+  "parser_notes": [
+   "course titles, outcomes and total from the page's capture view; units from its table rows"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
+}
