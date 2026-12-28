@@ -507,7 +507,6 @@ window.COBI_ADMIN_SURFACE = {
     },
     "exhibits": {
       "modules": [
-        "commons_list.js",
         "exhibits.js",
         "exhibits_cpl_ai.js"
       ],
@@ -519,8 +518,7 @@ window.COBI_ADMIN_SURFACE = {
         "kb_curation"
       ],
       "rpcs": [
-        "credential_submission_decide",
-        "exhibit_title_students"
+        "credential_submission_decide"
       ],
       "measured": true
     },
