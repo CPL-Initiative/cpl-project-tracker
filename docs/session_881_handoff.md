@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 238 (Dec 28, 19:59Z): SAM SAYS EVERYTHING LOOKS GOOD
+
+- **Sam, typed Dec 28, about 11:58 AM PT:** *"everything is looking good"*. It answers no open question: the front end's switch, the two-course cards, the old logs and the written name COBI or Cobi each still wait for their own yes.
+- **The accessibility check's mend is pushed** on `claude/a11y-reads-mixed-colors-s880`, no pull request yet. Next: read the sweep (`scratchpad/layout/a11y_all.log`, task `bh5ehhc08`), mend what it finds, then open the pull request.
+- **#5689** and **#5690** are in their tests; both merge by themselves.
+
 ## NEWEST STATE, 237 (Dec 28, 19:58Z): SKYVIEW'S MAP IS UP
 
 - **[#5690](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5690)**, head `78b7d7a01`, opened ready, low risk, merges by itself: SkyView's map rebuilt with today's titles and subjects. All 55 tests that read it pass; pictures in `scratchpad/layout/pics/`. After it merges: a live look (search a renamed course, such as *Badminton 2*, ATHL M1020), then word to Sam. A rebuild after each round of titles or rulings belongs in the closing checklist, because no job does it.
