@@ -503,6 +503,11 @@ function CONTRAST() {
      "College Collections" read 1.02:1). The dialog's words are measured here; the page's own are measured on the routes where they are live. */
   const modals = document.querySelectorAll("dialog:modal"), modal = modals[modals.length - 1] || null;
 
+  /* AN INERT LAYER TAKES NO HIT, so a page under two open panels could not tell that the upper one covers it (a record's split view under its
+     exhibits, 2026-12-28). The marks come off for the reading and go back in the same breath, before the page can paint. */
+  const inertNow = Array.from(document.querySelectorAll("[inert]"));
+  inertNow.forEach((n) => n.removeAttribute("inert"));
+
   document.querySelectorAll("body *").forEach((el) => {
     if (modal && !modal.contains(el)) return;
     // only elements painting their OWN text
@@ -589,6 +594,7 @@ function CONTRAST() {
     }
     results.push(found);
   });
+  inertNow.forEach((n) => n.setAttribute("inert", ""));
   return { results, unmeasurable, notPainted, covered, unread };
 }
 

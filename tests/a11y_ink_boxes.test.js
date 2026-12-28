@@ -32,7 +32,7 @@ const dom = new JSDOM(`<!doctype html><style>*{opacity:1;color:rgb(255,255,255);
 <u class="kind">Kind mostly hidden</u><u class="kind">Kind in the light</u><s class="most">Kind mostly shown</s><s class="most">Kind standing by</s>
 <em id="cap" style="text-transform:capitalize">aeon moon</em><em id="small">aeon noon</em><em id="fig">1,469</em>
 <i id="coming">Under a slide coming in</i><i id="going">Under a slide going out</i><b id="rise" style="opacity:.2">Rising word</b><b id="fall" style="opacity:.7">Falling word</b><i id="clear">Under a clear layer</i><i id="quiet" style="pointer-events:none">No pointer</i><label id="spoken" style="overflow:hidden">Search courses</label>
-</div><aside id="panel" style="background-color:rgb(255,255,255)"></aside><div id="glass"></div><iframe id="frame"></iframe>
+</div><aside id="panel" style="background-color:rgb(255,255,255)"></aside><div id="glass"></div><iframe id="frame" inert></iframe>
 <div id="tray" style="background-color:rgb(255,255,255)"><span id="lid"></span></div><div id="veil" style="background-color:rgb(0,47,109);opacity:.5"></div>
 <div id="slide" style="background-color:rgb(0,47,109);opacity:.4"></div><div id="leaving" style="background-color:rgb(0,47,109);opacity:.6"></div>`, { runScripts: "outside-only", pretendToBeVisual: true });
 const w = dom.window, d = w.document;
@@ -51,7 +51,8 @@ w.Range.prototype.getClientRects = function () { const t = this.startContainer, 
 // What stands at a point, topmost first, as the browser lists it: what lies over the band, the word whose line is there, then what holds it.
 const g = (id) => d.getElementById(id);
 const wordAt = (x, y) => [...d.querySelectorAll("#band *")].find((e) => [].concat(...(e.id === "ask" ? Object.values(LINES.ask) : [LINES[e.id] || LINES[e.textContent.trim()] || []])).some((b) => x >= b.left && x <= b.left + b.width && y >= b.top && y <= b.top + b.height));
-d.elementsFromPoint = (x, y) => { const word = wordAt(x, y), here = word ? [word, ...(word.parentElement.id === "band" ? [] : [word.parentElement])] : [], page = [g("band"), d.body, d.documentElement];
+const hits = [];   // how many inert marks stand while a point is read
+d.elementsFromPoint = (x, y) => { hits.push(d.querySelectorAll("[inert]").length); const word = wordAt(x, y), here = word ? [word, ...(word.parentElement.id === "band" ? [] : [word.parentElement])] : [], page = [g("band"), d.body, d.documentElement];
   if (x >= 700) return [g("panel"), ...(word && word.id === "quiet" ? [] : here), ...page];
   if (y >= 300 && y <= 330) return [g("glass"), ...here, ...page];
   if (y >= 360 && y <= 380) return [g("lid"), ...here, g("band"), g("tray"), d.body, d.documentElement];   // the tray's fill paints below the word, its clear child above
@@ -84,6 +85,7 @@ check("(3) ⭐ a word an open panel covers is not on screen", out.notPainted.inc
 check("(3) ⭐ the next word of its kind is still measured", read("b.lab-w").some((u) => u.text === "Region"), read("b.lab-w"));
 const half = boxes("i#half") || [[0, 0, 0, 0]];
 check("(7) ⭐ a word under a framed page is not on screen, though the frame names no color", out.notPainted.includes("i#framed") && !out.unmeasurable.concat(out.results).some((u) => u.text === "Under a framed page"), out.notPainted);
+check("(7) ⭐ an inert layer is hit while the words are read, and its mark goes back", hits.some((h) => h === 0) && !hits.some((h) => h > 0) && d.querySelectorAll("[inert]").length === 1, hits.slice(0, 4));
 check("(4) ⭐ a word half covered is read up to the panel's edge, never across it", half.length === 1 && half[0][0] === 640 && half[0][0] + half[0][2] <= 700 && half[0][2] >= 48, half);
 check("(5) a word under a clear layer is still measured", JSON.stringify(boxes("i#clear")) === "[[40,300,120,20]]", boxes("i#clear"));
 check("(5) a word that takes no pointer is still measured", JSON.stringify(boxes("i#quiet")) === "[[720,200,80,20]]", boxes("i#quiet"));
