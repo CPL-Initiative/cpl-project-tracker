@@ -71,6 +71,8 @@ m = b.pack(SEEN, [], "2026-12-28T14:00:00Z", [lost("05440", "Finance"), lost("45
 named = lambda k: [m["rows"][r[0] if isinstance(r, list) else r][1] for r in m[k]]
 check("⭐ San Francisco's Cal-GETC (45768) is marked a general education pattern", named("ge") == ["45768"], named("ge"))
 check("⭐ and its high school diploma (31602) is a program like any other", "31602" not in named("ge") and len(m["rows"]) == m["n"] == 6)
+check("⭐ so is a high school equivalency whose title says general education, as Pasadena's 33410 does", [t for t in (
+    "GENERAL EDUCATION DIPLOMA", "General Education Development (GED)", "CSU General Education Breadth", "IGETC") if b.ge_pattern(t)] == ["CSU General Education Breadth", "IGETC"])
 check("⭐ a record under the display build's own line for low confidence carries its bar and what its checks found", [[m["rows"][r[0]][1], r[1], [m["flags"][f] for f in r[2]]] for r in m["low"]]
       == [["45768", 60, ["Few of its courses match."]], ["45900", b.LOW_UNDER - 1, ["Low confidence.", "Few of its courses match."]], ["45902", 5, []]], m["low"])
 check("and the line is the display build's, where it stops calling a score low", m["low_under"] == b.LOW_UNDER and "low_confidence" in b.D.load_band_flags(b.LOW_UNDER - 1) and "low_confidence" not in b.D.load_band_flags(b.LOW_UNDER))

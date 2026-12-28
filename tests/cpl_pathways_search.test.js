@@ -36,6 +36,10 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   const every = S.rows.gather(S.waysIn(FILE, ""), rows, () => null), once = {}; let twice = 0;
   every.forEach((w) => w.stops.forEach((s) => { if (!s.row) return; const k = s.row.college + "|" + s.row.control; if (once[k]) twice++; once[k] = true; }));
   check("⭐ (a) on the real file, each program of each college is in one row, and none is lost", !twice && Object.keys(once).length === rows.length && rows.length > 15000, [twice, Object.keys(once).length, rows.length]);
+  // Two pathways of a college's own file can end in the same bachelor's degree.
+  const sole = (control, title, award) => ({ college: "X", control, title, award, here: 0, adopt: 0, courses: 3 }), to = (id, title) => ({ college: "X", id, title, stops: [{ level: "certificate", control: id, title }, { level: "bachelor", control: "9", title: "Fabrication" }] });
+  const both = S.rows.gather([to("1", "Welding"), to("2", "Machining")], [sole("1", "Welding", AWARD.certificate), sole("2", "Machining", AWARD.certificate), sole("9", "Fabrication", AWARD.bachelor)], () => null).map((w) => w.title + " " + w.stops.map((s) => s.control).join("+"));
+  check("⭐ (a) a degree that two pathways reach is in one row, never in both", both.join() === "Welding 1+9,Machining 2", both);
   check("(a) one the file does not hold yet stands alone", every.filter((w) => w.id === "99999").length === 1 && every.length === FILE.rows.length + 1, [every.length, FILE.rows.length]);
   const ctx = (words, college) => ({ words, college: college || "", rows: rows.filter((r) => !college || r.college === college), hand: () => null, find: (w) => { const k = F.seek(w); return (r) => k.finds({ words: F.wordsOf(r.title), whole: F.wordsOf(r.college + " " + r.control) }); } });
   // The check's own reading of the titles, by a plain rule: a word that starts with ironwork.
