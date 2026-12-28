@@ -65,7 +65,7 @@
   .op-herometa { margin-top:34px; display:flex; flex-wrap:wrap; gap:10px 30px; font-family:var(--op-mono); font-size:12px; letter-spacing:.05em; color:var(--op-ink-faint); }
   .op-herometa b { color:var(--op-amber); font-weight:600; }
   .op-altcard { margin-top:34px; display:inline-flex; align-items:center; gap:14px; padding:12px 18px; border:1px solid var(--op-line); border-radius:12px; background:color-mix(in srgb, var(--op-panel) 70%, transparent); font-family:var(--op-mono); font-size:12px; color:var(--op-ink-soft); letter-spacing:.03em; flex-wrap:wrap; }
-  .op-altcard .op-big { font-size:22px; color:var(--op-amber); font-family:var(--op-serif); }
+  .op-altcard .op-big { font-size:24px; color:var(--op-amber); font-family:var(--op-serif); }
   .op-altcard .op-arrow { color:var(--op-ink-faint); }
 
   .op-sechead { margin-bottom:40px; }
@@ -117,10 +117,10 @@
   .op-lane .op-flag { font-family:var(--op-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; margin-left:auto; padding:3px 8px; border-radius:5px; }
   .op-lane.op-auto { border-color:color-mix(in srgb, var(--op-teal) 45%, var(--op-line)); }
   .op-lane.op-auto .op-dot { background:var(--op-teal); }
-  .op-lane.op-auto .op-flag { color:var(--op-teal); background:color-mix(in srgb, var(--op-teal) 15%, transparent); }
+  .op-lane.op-auto .op-flag { color:var(--op-teal); background:color-mix(in srgb, var(--op-teal) 10%, transparent); }
   .op-lane.op-human { border-color:color-mix(in srgb, var(--op-coral) 45%, var(--op-line)); }
   .op-lane.op-human .op-dot { background:var(--op-coral); }
-  .op-lane.op-human .op-flag { color:var(--op-coral); background:color-mix(in srgb, var(--op-coral) 15%, transparent); }
+  .op-lane.op-human .op-flag { color:var(--op-coral); background:color-mix(in srgb, var(--op-coral) 10%, transparent); }
   .op-lane p { font-size:14.5px; margin:0 0 .7em; max-width:none; }
   .op-lane .op-chain { font-family:var(--op-mono); font-size:12px; color:var(--op-ink); letter-spacing:.01em; margin-top:12px; padding-top:12px; border-top:1px dashed var(--op-line-2); line-height:1.9; }
   .op-lane .op-chain .op-g { color:var(--op-ink-faint); }

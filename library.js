@@ -536,7 +536,7 @@
     "#lib-teamhero .lib-hero-pause{position:absolute;z-index:4;right:16px;bottom:16px;min-height:28px;padding:3px 12px;border:0;border-radius:999px;background:var(--lib-chip);color:var(--lib-sig-head);" +
       "font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
     "#lib-teamhero .lib-hero-pause:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
-    "#lib-teamhero .lib-sig{grid-area:sig;position:relative;z-index:1;align-self:end;justify-self:end;max-width:34rem;text-align:right;margin-right:clamp(-44px,-3vw,-18px);" +
+    "#lib-teamhero .lib-sig{grid-area:sig;position:relative;z-index:1;align-self:end;justify-self:end;max-width:34rem;text-align:right;margin-right:max(-44px,-4.4%);" +
       "padding:14px 0 40px clamp(16px,4vw,40px);display:grid;gap:4px;font-family:Georgia,'Times New Roman',serif;}",
     "#lib-teamhero .lib-sig p{margin:0;}",
     "#lib-teamhero .lib-sig .nm{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);font-weight:700;color:var(--lib-sig-name);line-height:1.05;}",

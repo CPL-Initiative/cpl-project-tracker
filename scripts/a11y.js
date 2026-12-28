@@ -182,7 +182,7 @@ async function readDrawnGrounds(page, words) {
       let worst = null;
       (w.boxes || []).forEach(([x, y, wide, tall]) => {
         const l = Math.max(0, Math.floor(x)), t = Math.max(0, Math.floor(y)), dx = Math.min(cv.width - l, Math.ceil(wide)), dy = Math.min(cv.height - t, Math.ceil(tall));
-        if (dx < 1 || dy < 1) return;
+        if (dx < 1 || dy < 1 || t + dy > 16000) return;   // past the largest picture the browser draws, a photograph is blank
         const d = g.getImageData(l, t, dx, dy).data;
         for (let i = 0; i < d.length; i += 4) {
           const over = [w.fg.r, w.fg.g, w.fg.b].map((v, k) => v * w.fg.a + d[i + k] * (1 - w.fg.a));
@@ -374,11 +374,25 @@ function MEASURE(cfg) {
 function CONTRAST() {
   const srgb = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
   const lum = (r, g, b) => 0.2126 * srgb(r) + 0.7152 * srgb(g) + 0.0722 * srgb(b);
+  /* color-mix() does not compute to rgb(): the browser hands back color(srgb 0.1 0.2 0.3 / 0.9), or oklab(). Until 2026-12-28 this read
+     rgb() alone, and a word in any other color was passed over without a line in the report. The browser itself now turns the rest into
+     red, green and blue; one it cannot turn is counted and named (unread), never passed over. */
+  const swatch = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
   const parse = (s) => {
-    const m = /rgba?\(([^)]+)\)/.exec(s || "");
-    if (!m) return null;
-    const p = m[1].split(",").map((x) => parseFloat(x));
-    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    const m = /^\s*rgba?\(([^)]+)\)/.exec(s || "");
+    if (m) {
+      const p = m[1].split(",").map((x) => parseFloat(x));
+      return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    }
+    const mix = /^\s*color\(srgb\s+([^)]+)\)/.exec(s || "");
+    if (mix) {
+      const [r, g, b, alpha] = mix[1].split(/[\s/]+/).map((x) => (x === "none" ? 0 : parseFloat(x))), of = (x) => Math.max(0, Math.min(255, x * 255));
+      return { r: of(r), g: of(g), b: of(b), a: alpha === undefined ? 1 : alpha };
+    }
+    if (!s || !CSS.supports("color", s)) return null;
+    swatch.clearRect(0, 0, 1, 1); swatch.fillStyle = s; swatch.fillRect(0, 0, 1, 1);
+    const d = swatch.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
   };
   /* ⭐ A RATIO WITHOUT ITS TWO COLORS IS NOT ACTIONABLE. The fix for a contrast
      fault is always "which token painted this", and the report used to name the
@@ -406,9 +420,13 @@ function CONTRAST() {
      an image (which we genuinely cannot read) stays unmeasurable. Doing this
      matters here: Sierra's entire header is a gradient, so "unmeasurable" would
      permanently excuse the h1, the role line and the only link above the fold. */
+  /* The stops say what a gradient holds, never where. A light in one corner of a header failed every white word at its other end (2026-12-28: 428 false
+     findings), and a stop that lets the ground through, or a picture beside the gradient, can pass a word that nobody can read. Those words are
+     read from their own pixels (readDrawnGrounds); a word with no box on the photograph keeps the answer of its worst stop. */
+  const asksPixels = (found, stops, bgImage) => !found.pass || stops.some((c) => c.a < 1) || /url\(/.test(bgImage);
   const gradientStops = (bgImage) => {
     if (!/gradient\(/.test(bgImage)) return null;
-    const stops = (bgImage.match(/rgba?\([^)]+\)/g) || []).map(parse).filter(Boolean);
+    const stops = (bgImage.match(/\b(?:rgba?|color|oklab|oklch|lab|lch)\([^)]+\)/g) || []).map(parse).filter(Boolean);
     return stops.length ? stops : null;
   };
 
@@ -436,7 +454,7 @@ function CONTRAST() {
      A word that takes no hit itself (scrolled out of its box, or inert behind an open panel) stands where its nearest listed parent stands. */
   const solidOver = (t, el) => {
     const c = parse(getComputedStyle(t).backgroundColor);
-    if (!c || c.a !== 1) return false;
+    if (t.tagName !== "IFRAME" && (!c || c.a !== 1)) return false;   // a framed page paints its own ground over what lies under it
     for (; t && !t.contains(el); t = t.parentElement) if (opacityOf(t) < 1) return false;   // a veil: the word shows through
     return true;
   };
@@ -478,12 +496,17 @@ function CONTRAST() {
     return { boxes: open.map((l) => [l.left + scrollX, l.top + scrollY, l.right - l.left, l.tall]), share: lines.length ? ink(open) / ink(lines) : 1, covered: lines.length > 0 && !open.length };
   };
 
-  const results = [], unmeasurable = [], notPainted = [], covered = [];
+  const results = [], unmeasurable = [], notPainted = [], covered = [], unread = [];
   const seen = new Set();
   /* THE PAGE BEHIND A NATIVE MODAL DIALOG IS NOT WHAT IS ON SCREEN. showModal() makes it inert without an [inert] mark and lays the dialog
      and its backdrop over it, so a word there was scored against the dialog's own pixels (College Collections' Vision Statement, 2026-12-26:
      "College Collections" read 1.02:1). The dialog's words are measured here; the page's own are measured on the routes where they are live. */
   const modals = document.querySelectorAll("dialog:modal"), modal = modals[modals.length - 1] || null;
+
+  /* AN INERT LAYER TAKES NO HIT, so a page under two open panels could not tell that the upper one covers it (a record's split view under its
+     exhibits, 2026-12-28). The marks come off for the reading and go back in the same breath, before the page can paint. */
+  const inertNow = Array.from(document.querySelectorAll("[inert]"));
+  inertNow.forEach((n) => n.removeAttribute("inert"));
 
   document.querySelectorAll("body *").forEach((el) => {
     if (modal && !modal.contains(el)) return;
@@ -498,7 +521,7 @@ function CONTRAST() {
     if (el.closest(".skip-link, .sr-only, .s-sr")) return;
 
     let fg = parse(cs.color);
-    if (!fg) return;
+    if (!fg) { unread.push(name(el) + " " + cs.color); return; }
     // element opacity multiplies the text's own alpha — a .75-opacity pill is
     // painting lighter text than its `color` claims
     let opacity = 1, p = el;
@@ -515,13 +538,13 @@ function CONTRAST() {
     fg = { r: fg.r, g: fg.g, b: fg.b, a: fg.a * opacity };
 
     // walk up for an opaque background, compositing translucent layers
-    let bg = null, stops = null, image = false, layers = [];
+    let bg = null, stops = null, image = false, layers = [], ground = "";
     let q = el;
     while (q) {
       const qs = getComputedStyle(q);
       if (qs.backgroundImage && qs.backgroundImage !== "none") {
         stops = gradientStops(qs.backgroundImage);
-        if (stops) break;
+        if (stops) { ground = qs.backgroundImage; break; }
         image = true; break;                       // a real image — we cannot read it
       }
       const c = parse(qs.backgroundColor);
@@ -557,12 +580,22 @@ function CONTRAST() {
       const r = ratio(composited, base);
       if (r < worst) { worst = r; worstBg = base; worstFg = composited; }
     });
-    results.push({ el: label, ratio: Math.round(worst * 100) / 100, need, pass: worst >= need - 0.005,
-                   size: Math.round(size * 10) / 10, text,
-                   fg: worstFg ? hex(worstFg) : null, bg: worstBg ? hex(worstBg) : null,
-                   over: stops ? `gradient (worst of ${candidates.length} stops)` : "solid" });
+    const found = { el: label, ratio: Math.round(worst * 100) / 100, need, pass: worst >= need - 0.005,
+                    size: Math.round(size * 10) / 10, text,
+                    fg: worstFg ? hex(worstFg) : null, bg: worstBg ? hex(worstBg) : null,
+                    over: stops ? `gradient (worst of ${candidates.length} stops)` : "solid" };
+    if (stops && asksPixels(found, stops, ground)) {
+      const ink = inkBoxes(el, cs);
+      if (ink.share < 0.5) seen.delete(label + "|" + cs.color);
+      if (ink.covered) covered.push({ el: label, text });
+      if (ink.covered || ink.spoken) { notPainted.push(label); return; }
+      unmeasurable.push({ el: label, color: cs.color, why: "a gradient", fg, need, size, text, boxes: ink.boxes, stop: found });
+      return;
+    }
+    results.push(found);
   });
-  return { results, unmeasurable, notPainted, covered };
+  inertNow.forEach((n) => n.setAttribute("inert", ""));
+  return { results, unmeasurable, notPainted, covered, unread };
 }
 
 /* THE WORDS A RUN LEFT OUT BECAUSE SOMETHING SOLID LIES OVER THEM, by name and on every run. A view that leaves a panel open over its header takes the
@@ -855,11 +888,13 @@ function MOTION(known) {
         if (width === widths[0]) {
           const c = await page.evaluate(CONTRAST);
           const drawn = c.unmeasurable.length ? await readDrawnGrounds(page, c.unmeasurable) : [];
-          c.unmeasurable = c.unmeasurable.filter((u, i) => !drawn[i]);
-          c.results.push(...drawn.filter(Boolean));
+          const unseen = c.unmeasurable.filter((u, i) => !drawn[i]);
+          c.unmeasurable = unseen.filter((u) => !u.stop);
+          c.results.push(...drawn.filter(Boolean), ...unseen.filter((u) => u.stop).map((u) => u.stop));
           const fails = c.results.filter((x) => !x.pass);
           fails.forEach((f) => note(route.name, `contrast  ${f.ratio}:1 (needs ${f.need}) ${f.fg || "?"} on ${f.bg || "?"} ${f.el} ${f.size}px [${f.over}] "${f.text}"`));
           c.unmeasurable.forEach((u) => note(route.name, `contrast  unmeasurable: ${u.el} ${u.color} — ${u.why}`));
+          c.unread.forEach((u) => note(route.name, `contrast  color not read: ${u}`));
           if (c.covered.length) console.log(coveredLine(route.name, c.covered));
           if (verbose) console.log(`   ${route.name || "(page)"}: ${c.results.length - fails.length}/${c.results.length} painted pairs meet AA` +
             (c.notPainted.length ? `; ${c.notPainted.length} not on screen (opacity 0, a scroll reveal; under an open panel; or for screen readers alone)` : ""));
