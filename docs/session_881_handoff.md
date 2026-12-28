@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 129 (Dec 28, 09:08Z by the clock)
+
+- **#5647 is open and ready** (`claude/column-grants-s880`, `1e4bf241237ab43a3aaa726f59ae29b8a6054d16`, `cobix-review`; worktree `links`): the page's key is granted eight tables' columns by name. I read the file and its rollback in full; 63/63 and 43/43 pass on the newest `main`; the five database searches and the one view that read as the visitor use only listed columns (read live). **Next:** `test` green, then the Ready line; after the merge, and with #5638 live on Pages, its own `.apply` pull request.
+- The due line is on #3358 (through three more compacts). Round 3's apply was still running at 09:07Z.
+
 ## NEWEST STATE, 128 (Dec 28, 09:06Z by the clock)
 
 - **`main` is green** (52250052158, attempt 2, 09:04Z). **#5638 merged 09:05:26Z** (`7afaf8b3a`), **#5637 merged 09:05:34Z** (`d23911970`); round 3's apply is run 52262539339.
