@@ -179,6 +179,32 @@ class RetiredNames(unittest.TestCase):
         self.assertEqual(len(sync.build_rows(doc, retired=self.retired())), len(self.titles))
 
 
+class SpellingsInMap(unittest.TestCase):
+    """The database finds an exhibit's credential by its title's text (public.map_exhibit_credential), so the table
+    carries each title as MAP spells it today beside the spelling it was named under (S880, 2026-12-28)."""
+
+    def test_the_spelling_map_carries_today_joins_the_variants_once(self):
+        r = rec(ut="AP Human Geography", raw_variants=[{"r": "AP:  Human Geography"}, {"r": "ap hug "}])
+        row = sync.to_row(r, None, in_map=["AP HUG", "AP Human Geography", "AP:  Human Geography", "AP: Human Geography"])
+        # The join takes the case and the outer spaces off, so only the corrected spelling is new to it.
+        self.assertEqual(row["raw_variants"], ["AP:  Human Geography", "ap hug ", "AP: Human Geography"])
+
+    def test_a_tab_at_an_end_is_another_text_to_the_join(self):
+        row = sync.to_row(rec(raw_variants=[{"r": "Welding\t"}]), None, in_map=["Welding"])
+        self.assertEqual(row["raw_variants"], ["Welding\t", "Welding"])
+
+    def test_the_spellings_come_from_maps_record(self):
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="spellings_in_map_") as root:
+            os.makedirs(os.path.join(root, "kb"))
+            with open(os.path.join(root, who_gives_credit.RECORD), "w", encoding="utf-8") as f:
+                json.dump({"colleges": [], "credentials": {
+                    "AP Human Geography": {"a": {}, "x": [["MAPSAS-AHG4-1-001", "AP: Human Geography", 3.0],
+                                                          ["MAPSAS-AHG4-2-001", "AP: Human Geography", 3.0]]},
+                    "No Exhibit": {"a": {}}}}, f)
+            self.assertEqual(sync.spellings_in_map(root), {"AP Human Geography": ["AP: Human Geography"], "No Exhibit": []})
+
+
 class AgainstTheRealArtifact(unittest.TestCase):
     """Skipped in a clean checkout; runs wherever the baked payload exists."""
 
@@ -260,6 +286,16 @@ class AgainstTheRealArtifact(unittest.TestCase):
         self.assertEqual(row["potential_colleges"], ["Cañada College"], "one college, however many spellings")
         row = sync.to_row({"ut": "T", "potential_colleges": ["CaÃ±ada College"]}, None, giving=["Cañada College"])
         self.assertEqual(row["potential_colleges"], [], "a college that gives credit leaves the list by either spelling")
+
+    def test_every_exhibit_in_maps_record_is_found_by_its_title(self):
+        # Red the morning after a title's spacing is corrected in MAP, if the table keeps the old spelling alone.
+        held = {r["unified_title"]: {sync.as_joined(v) for v in r["raw_variants"] + [r["unified_title"]]} for r in self.rows}
+        with open(os.path.join(sync.REPO, who_gives_credit.RECORD), encoding="utf-8") as fh:
+            record = json.load(fh)["credentials"]
+        exhibits = [(ut, x[0], x[1]) for ut, r in record.items() if ut in held for x in r.get("x") or []]
+        self.assertGreater(len(exhibits), 1000)
+        lost = [x for x in exhibits if sync.as_joined(x[2]) not in held[x[0]]]
+        self.assertEqual(lost[:5], [], f"{len(lost)} exhibit(s) whose students would count under no credential")
 
     def test_no_adopter_potential_overlap_anywhere(self):
         bad = [r["unified_title"] for r in self.rows

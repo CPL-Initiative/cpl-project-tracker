@@ -37,7 +37,8 @@ Options
 
 Idempotency / safety
 --------------------
-- A title already in kb/unified_titles.json is skipped unless --reclassify.
+- A title already in kb/unified_titles.json is skipped unless --reclassify. A title whose spacing was corrected in MAP
+  is already there under its old spelling (kb/_exhibit_title_spacing.py, title_lookup).
 - Human-reviewed entries (reviewed_at set) are never overwritten.
 - The KB is checkpointed after every chunk, so a crash or rate-limit stop loses
   at most one chunk and a re-run resumes.
@@ -55,6 +56,9 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from _exhibit_title_spacing import find_title, title_lookup  # noqa: E402
+
 SKILL_PATH = os.path.join(ROOT, ".claude", "skills", "exhibit-canonicalization", "SKILL.md")
 SOURCE = os.path.join(ROOT, "CustomReport_latest.json")
 UNIFIED = os.path.join(HERE, "unified_titles.json")
@@ -239,10 +243,11 @@ def merge_results(records, source, unified, creds, classified_by):
     """Write classification records into the in-memory KB dicts. Never clobber
     human-reviewed entries."""
     added_titles = 0
+    lookup, _ = title_lookup(unified)
     for rec in records:
         raw = rec["raw_title"]
         ut = rec["unified_title"]
-        existing = unified.get(raw)
+        existing = find_title(lookup, raw)
         if existing and existing.get("reviewed_at"):
             continue  # human-reviewed; leave alone
         unified[raw] = {
@@ -280,6 +285,12 @@ def merge_results(records, source, unified, creds, classified_by):
     return added_titles
 
 
+def unseen_titles(titles, unified):
+    """The MAP titles no kb/unified_titles.json entry answers to: what a run classifies."""
+    lookup, _ = title_lookup(unified)
+    return [t for t in titles if find_title(lookup, t) is None]
+
+
 def sort_kb(unified, creds):
     return ({k: unified[k] for k in sorted(unified)},
             {k: creds[k] for k in sorted(creds)})
@@ -304,17 +315,15 @@ def main():
     creds = load_json(CREDS, {})
 
     all_titles = sorted(source)
-    if args.reclassify:
-        todo = all_titles
-    else:
-        todo = [t for t in all_titles if t not in unified]
+    unseen = unseen_titles(all_titles, unified)
+    todo = all_titles if args.reclassify else unseen
     if args.limit:
         todo = todo[:args.limit]
 
     classified_by = f"{args.model} (Phase 3 batch classify)"
     batches = list(chunks(todo, args.chunk_size))
     print(f"distinct titles: {len(all_titles)} | already cached: "
-          f"{len(all_titles) - len([t for t in all_titles if t not in unified])} | "
+          f"{len(all_titles) - len(unseen)} | "
           f"to classify this run: {len(todo)} | chunks: {len(batches)}")
 
     system = build_system(args.model)

@@ -1,7 +1,7 @@
 ---
 title: A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
 created: 2026-09-17
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [methodology, testing, funding, daily-pipeline]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -20,6 +20,8 @@ artifacts:
   - tests/commons_phase1_widget.test.js
   - tests/commons_page_clarity.test.js
   - tests/priority_row_acts.test.js
+  - tests/ccr_rules_g_m_test.py
+  - tests/priority_order_of_operations.test.js
 ---
 
 # A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
@@ -194,3 +196,12 @@ the check failed on a correct filing. It now looks for the words of the line it 
 export*. Two fold tests failed in the same pull request because they assumed no ruling was on file, and they now start
 from a kept copy of the file as it stood. **A test that plants a row beside live rows looks for that row's own words,
 never for a name another row may carry** (`p-test-on-live-rulings-matches-its-own-planted-line-s880`).
+
+## A ninth instance: the day a person's rulings reach the build (2026-12-28, S880)
+
+The site build of 01:53Z carried Sam's Courses rulings into the published files, and eight test files turned `main` red for
+about seven hours. Each fit the figures of the day before. One named two cards, and a card leaves the pile when a person rules on
+it: BUSI M1137 failed on a right ruling, and BUSI M1035 passed with no row left to read. Two expected a gate to stand open
+on the day it was met. Two had never met a ruling on a whole common subject. #5645 mends each at its cause: named cards are
+read from a run with nobody's ruling in it, a gate's state is given to the check, and both states are tried. **Before
+rulings or loads reach the build, rehearse that build in a scratch copy and run the tests there** (#5646 did).

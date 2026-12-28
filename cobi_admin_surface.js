@@ -29,6 +29,7 @@ window.COBI_ADMIN_SURFACE = {
         "raci.js"
       ],
       "reads": [
+        "item_raci_names",
         "project_lifecycle"
       ],
       "writes": [
@@ -218,6 +219,7 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_pathways_front.js",
         "cpl_pathways_guide.js",
         "cpl_pathways_membership_data.js",
+        "cpl_pathways_way.js",
         "sierra/sidebar.js"
       ],
       "reads": [

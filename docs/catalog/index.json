@@ -5398,7 +5398,9 @@
       "tests/commons_front.test.js",
       "tests/commons_phase1_widget.test.js",
       "tests/commons_page_clarity.test.js",
-      "tests/priority_row_acts.test.js"
+      "tests/priority_row_acts.test.js",
+      "tests/ccr_rules_g_m_test.py",
+      "tests/priority_order_of_operations.test.js"
      ],
      "path": "docs/kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md",
      "status": "published",
@@ -5410,7 +5412,7 @@
      ],
      "title": "A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect",
      "type": "methodology",
-     "updated": "2026-12-27"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-08-07",
@@ -16576,7 +16578,7 @@
      ],
      "title": "Roadmap Archive, part 12",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-06-10",
@@ -17466,7 +17468,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-08-28",
@@ -17550,7 +17552,7 @@
      ],
      "title": "EACR \u2014 Exhibit & CR Adoption \u2014 lane state",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-08-28",
@@ -17727,7 +17729,7 @@
      ],
      "title": "My College (college action page) / MAP-team queue \u2014 lane state",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-12-12",
@@ -17808,7 +17810,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-08-28",
@@ -17951,7 +17953,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-08-28",
@@ -18410,7 +18412,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-10-04",
@@ -18548,7 +18550,7 @@
      ],
      "title": "Troubleshooting \u2014 dashboard, Pages, scrape, and the stop-hook false positives",
      "type": null,
-     "updated": "2026-08-19"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-12-19",
@@ -18600,7 +18602,7 @@
      ],
      "title": "Session 881 handoff (from Sky 880)",
      "type": null,
-     "updated": "2026-12-27"
+     "updated": "2026-12-28"
     },
     {
      "created": "2026-12-25",

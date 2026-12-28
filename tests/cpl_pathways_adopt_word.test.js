@@ -8,7 +8,7 @@
 //   (c) a card with nothing to adopt shows none;
 //   (d) the marks are the card's last line, and a card with none has no such line;
 //   (e) clicking Adopt opens the tab's side panel with that course's exhibits, and says it is open;
-//   (f) the full chip stays in the hidden region, which the course sidebar shows;
+//   (f) the full chip stays on the card, unseen, and the word reads its name from it;
 //   (g) a student sees no Adopt word on any card;
 //   (h) beside a CPL chip the word stands only where another credential could also earn the course, and it names that
 //       credential and a college (Sam, 2026-12-15: "There shouldn't be an Adopt chip beside a CPL chip unless there is
@@ -76,8 +76,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   check("(d) the word is blue with a 24px target, on tokens, with no underline until a pointer or the keyboard reaches it",
     /min-height:24px/.test(rest) && /color: var\(--cobalt\)/.test(rest) && /text-decoration:none/.test(rest) && !/#[0-9a-fA-F]{3,6}\b/.test(rest)
       && /text-decoration:underline/.test(hover) && /text-decoration:underline/.test(keys), [rest.slice(-300), hover.slice(-120), keys.slice(-120)]);
-  const full = ta.querySelector(".cplpw-rmore .cpladp-chip");
-  check("(f) the full chip stays in the card's hidden region for the sidebar", !!full && /give(s)? CPL for this course\.$|^Request Adopt/.test(full.textContent), full && full.textContent);
+  const full = ta.querySelector(":scope > .cplpw-radopts .cpladp-chip");
+  check("(f) the full chip stays on the card, unseen, for the word to read", !!full && !visible(full) && /give(s)? CPL for this course\.$|^Request Adopt/.test(full.textContent), full && full.textContent);
   check("(f) the word carries the full label as its tooltip", !!wa && !!full && wa.title === full.textContent);
 
   wa.dispatchEvent(new w.Event("click", { bubbles: true }));

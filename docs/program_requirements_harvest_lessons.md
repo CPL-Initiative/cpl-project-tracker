@@ -581,3 +581,18 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
   carries its own undo file. Both rounds read back exactly as declared, 688 records and 100.
 - **The leads file holds the count.** Working notes gave Glendale 180, Merced 144 and Contra Costa 56, the records a read
   already reaches. `kb/program_outcomes_leads.json` holds 191, 174 and 57, every record with none. A plan quotes the file.
+
+## S880, the night (2026-12-28): 1,100 more programs take their outcomes, and 142 programs with no record (#5633, #5651)
+
+- **Read whose outcomes a page prints before taking them.** 50 records stay empty in rounds 3 and 4, each with its reason
+  on the receipt. San Francisco's Biological Sciences (19037) and Economics (46360) and Reedley's Physics (32018) are three
+  of them: the catalog page their record points to belongs to another program.
+- **None printed is an answer, with a day to look again.** At nine colleges, 133 records have no outcomes printed for the
+  program itself. They stand in `rechecks` (`kb/program_outcomes_leads.json`) for the 2027-28 catalogs, so no session asks
+  the same pages again before then.
+- **A program with no record is most often a program the catalog does not print.** San Francisco and Skyline had the most,
+  142 between them. All 920 pages of San Francisco's 2026-2027 catalog were searched for their titles, and Skyline's whole
+  program list was read. Ten print, three print under another control number, and 129 are not in the catalog. The state
+  still lists those 129 as active, so reading alone cannot bring the count of programs with no record to zero.
+- **Join the rows again right before each apply.** Both rounds were built hours before they ran. Each apply read the live
+  rows by college and control number first and found every record still empty, 515 and then 585.

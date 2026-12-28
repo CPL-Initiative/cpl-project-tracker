@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-28_s880_matrix_read_rule.sql
-name=s880_matrix_read_rule
+file=kb/migrations/2026-12-28_s880_open_questions_plain_label.sql
+name=s880_open_questions_plain_label
