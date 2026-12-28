@@ -17,7 +17,17 @@
     "sql": "select count(*) from public.kb_curation k join (values ...) as m(course_id, new_title) on k.course_id = m.course_id and k.value = m.new_title where k.field = 'unified_title'",
     "expect": 284
   },
-  "applied": null,
+  "applied": {
+    "pull_request": 5680,
+    "run": 52349122369,
+    "runner_receipt": "kb/receipts/migration_s880_mid_titles_52349122369.json",
+    "backup": "public.kb_curation_backup_m20261228173824",
+    "live_read": {
+      "rows": 284,
+      "titles_that_match_this_receipt": 284,
+      "titles_md5": "3c4ee9121b65eeee8dc1c0440c357185"
+    }
+  },
   "before_and_after": [
     {"course": "ACCT M1112", "before": "Hospitality Managerial Accounting and Controls", "after": "Cost Accounting"},
     {"course": "ADDS M1011", "before": "Professional Skills for Addiction and Recovery Counselors", "after": "Group Skills for Addiction Counselors"},
