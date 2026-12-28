@@ -130,6 +130,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - The line on #3358 for the 15th compact is posted (16:23Z).
 
+## SAM, typed Dec 28 at about 8:43 AM PT (with a picture of the KPI Metrics view)
+
+- *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
+
+## NEWEST STATE, 192 (Dec 28, 16:46Z by the clock)
+
+- **COBIx's finding on #5666 is right and is being mended:** 27 of the 220 score 70 to 79 and the page marked low only under 70. Worktree `links`, branch `claude/low-mark-hand-filed-s880`: the published list hands the page `low_codes` beside `low_under`; `is_low()` in `kb/_build_pathways_index.py`, `readRoepChanges(…, codes)` in `cpl_pathways.js`, `lowLine(k)` in `cpl_pathways_way.js`, the shared bar's styles moved from the search file to `cpl_pathways_frame.js`. Tests written, green: index 35, published list 12, way 124.
+- **The titles' write is built** (`claude/m-id-titles-s880`, `ea17d3c34`, on `main`): 287 of 287 yeses carried, 284 rows in the migration, 29 in the catalog; `--check` clean, 79 checks. `check_generated.sh` running (log `$S/titles/gen.log`). Next: rulings row, lane line, PR with `cobix-review`.
+
 ## NEWEST STATE, 191 (Dec 28, 16:38Z by the clock)
 
 - **THE CREDIT FIGURES ARE LIVE AT EVERY COLLEGE** (run 52337541806, green; read back): 20,023 of 20,049 rows on `bf1edd7bd92c`, the 220 with their flag, 5,921 programs with credit at their own college; 18 rows keep an older build and 8 hold none (no usable record). Told to Sam in this turn's closing message. **Left:** look at one of the 220 on the site, the lane lines, the ruling row in `sam_rulings.md`.
