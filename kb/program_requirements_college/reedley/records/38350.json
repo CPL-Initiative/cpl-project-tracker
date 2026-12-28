@@ -128,7 +128,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand the basic concepts of music theory equivalent to the first two years of musical study at the college level",
+    "Perform with their voice or instrument of choice accurately and with the technical expertise expected by the end of two years of musical study at the college level",
+    "Perform successfully as part of a large performance ensemble such as a chorus, orchestra, or concert band",
+    "Identify the major time periods and relevant style periods in the history of music",
+    "Analyze and evaluate the major economic, social, political, and cultural developments in history and how they affected arts in general and music specifically",
+    "Identify important composers, events, and other factors influencing the direction of music history"
+   ],
    "careers": []
   },
   "blocks": [
@@ -268,5 +275,70 @@
    "Printed total of 24.0 recorded as total_units (major only)."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3377",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Music",
+   "printed_award": "Associate in Arts for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3377"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand the basic concepts of music theory equivalent to the first two years of musical study at the college level",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform with their voice or instrument of choice accurately and with the technical expertise expected by the end of two years of musical study at the college level",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform successfully as part of a large performance ensemble such as a chorus, orchestra, or concert band",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify the major time periods and relevant style periods in the history of music",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze and evaluate the major economic, social, political, and cultural developments in history and how they affected arts in general and music specifically",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Identify important composers, events, and other factors influencing the direction of music history",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

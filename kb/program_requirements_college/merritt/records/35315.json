@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify tissues as well as prepare tissue samples for analysis following ASCP/NAACLS guidelines.",
+    "Demonstrate good laboratory practices, as well as skilled handling of histotech, microscopy and genomics laboratory equipment, including trouble-shooting."
+   ],
    "careers": [
     "research",
     "private sector"
@@ -316,5 +319,42 @@
    "Careers 'research' and 'private sector' read from 'those interested in research and/or careers in the private sector'; reviewer may check whether 'research' should count as a career field."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48822",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Histotechnician",
+   "printed_award": "Certificate of Achievement - BIOSC",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48822"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify tissues as well as prepare tissue samples for analysis following ASCP/NAACLS guidelines.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate good laboratory practices, as well as skilled handling of histotech, microscopy and genomics laboratory equipment, including trouble-shooting.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

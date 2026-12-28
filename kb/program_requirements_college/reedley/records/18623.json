@@ -124,7 +124,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of the methodologies of each discipline within the natural and physical sciences.",
+    "Demonstrate an understanding of basic scientific principles, theories, and laws as well as an awareness of the changing nature of science."
+   ],
    "careers": []
   },
   "blocks": [
@@ -458,5 +461,42 @@
    "BIOL 13L and BIOL 11B are marked '( Draft )' in the catalog."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "38843477136",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3530/3344",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Liberal Arts & Sciences: Natural Sciences",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3344"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of the methodologies of each discipline within the natural and physical sciences.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of basic scientific principles, theories, and laws as well as an awareness of the changing nature of science.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

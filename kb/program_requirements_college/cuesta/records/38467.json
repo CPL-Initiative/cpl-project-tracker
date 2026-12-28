@@ -125,7 +125,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the basis of the scientific method as it is used in developing hypotheses and theories, then apply the scientific method-based research, such as in peer-reviewed intervention, epidemiological, lab, and case studies, to the critical evaluation of nutrition-related literature and media, thus differentiating between proven scientific based research and myth.",
+    "Develop a basic understanding of the basic chemical structure of the six classes of nutrients and the substances therein; their action, interaction, and balance in relation to health and disease; and the process by which the human body ingests, digests, absorbs, transports, utilizes and excretes food substances.",
+    "Judge the effect of nutrition, hydration, and lifestyle factors that contribute to chronic diseases (and leading causes of death in the United States), then establish goals and assess one’s own diet for nutritional adequacy, practically apply lifestyle changes, through food label-reading, food safety practices, and altered dietary choices, which are personalized for the individual’s nutrient and phytochemical needs based on health status, body weight differences and goals, optimal sports performance, differing lifecycle stages, and differing environmental conditions.",
+    "Evaluate food customs of a specific culture and incorporate sources based on reliability and credibility; Assess the stigmatization, prejudice and/or discrimination experienced by individuals or groups who choose to adhere to non Western and/or non dominant food practices and recommend strategies to facilitate their acceptance.",
+    "Evaluate and analyze the diets of peers and give thoughtful and practical advice for improvement."
+   ],
    "careers": [
     "nutritionists",
     "registered dietitians (RD)",
@@ -231,5 +237,63 @@
    "The Program Summary refers to a 'Nutrition certificate'; it is read as describing this award."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30217",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "NUTRITION EDUCATION/COACHING",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30217"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the basis of the scientific method as it is used in developing hypotheses and theories, then apply the scientific method-based research, such as in peer-reviewed intervention, epidemiological, lab, and case studies, to the critical evaluation of nutrition-related literature and media, thus differentiating between proven scientific based research and myth.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop a basic understanding of the basic chemical structure of the six classes of nutrients and the substances therein; their action, interaction, and balance in relation to health and disease; and the process by which the human body ingests, digests, absorbs, transports, utilizes and excretes food substances.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Judge the effect of nutrition, hydration, and lifestyle factors that contribute to chronic diseases (and leading causes of death in the United States), then establish goals and assess one’s own diet for nutritional adequacy, practically apply lifestyle changes, through food label-reading, food safety practices, and altered dietary choices, which are personalized for the individual’s nutrient and phytochemical needs based on health status, body weight differences and goals, optimal sports performance, differing lifecycle stages, and differing environmental conditions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate food customs of a specific culture and incorporate sources based on reliability and credibility; Assess the stigmatization, prejudice and/or discrimination experienced by individuals or groups who choose to adhere to non Western and/or non dominant food practices and recommend strategies to facilitate their acceptance.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Evaluate and analyze the diets of peers and give thoughtful and practical advice for improvement.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -75,6 +75,10 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | The Chancellor's Office's CCN templates, the official description of each common course number | Connected, by hand (2026-12-27) | Courses | Read a new number's template when COCI lists it: `python3 kb/_read_ccn_templates.py DIR --fetch` |
 | The MAP website's CPL Success Stories page | Connected, by hand (S822) | My CPL Stories | Kristen loads new stories in the manager first, so the page becomes a check, not a source |
 | The Ventura district's public course search | Connected, its three colleges read whole (S880, #5603) | Courses (outcomes, objectives) | Its three colleges are live |
+| Rio Hondo's program outcomes, section 11 of its catalog | Read once (S880) | Programs (outcomes) | Read it again with the 2027-28 catalog, for the records it leaves empty |
+| The public eLumen views of Merced, Glendale, Antelope Valley and Contra Costa | Read once (S880) | Programs (outcomes and state control numbers) | Read each again with the 2027-28 catalog, for the records it leaves empty |
+| City College of San Francisco's catalog PDFs, by page | Read in part (S880) | Programs (outcomes) | Read the 2027-28 PDF whole, so no list is cut at a page's end |
+| Program pages that print their outcomes away from their courses, eight colleges | Read once (S880) | Programs (outcomes) | Read Hartnell's and Foothill's pages again with the 2027-28 catalogs; the college reader now keeps the other colleges' outcomes with a page's text |
 | CSU San Bernardino's list of course outline sites | Connected, read once (S880) | Courses | Look a college up here before asking it where its outlines are |
 | Colleges' own CPL standing for each course | Found (S880) | Courses, CPL Pathways | Read Madera's report 511 whole, then show Sam what it would add |
 | San Diego College of Continuing Education's outcomes page | Read once (S880) | Programs (outcomes) | Match each department's outcomes to its programs, flagged as the department's |
@@ -378,6 +382,44 @@ the Academic Senate"* (the page's words): title, description, topics and objecti
 numbers COCI lists and 8 more. Plug-in: the official description of every CCN course, where the pages had shown one college's
 text. The topics and objectives are not read yet. Connection: none needed; `kb/_read_ccn_templates.py` reads the page by hand,
 and `--check` compares the file with the PDFs.
+
+### Rio Hondo's program outcomes, section 11 of its catalog
+Found by Sky 880, 2026-12-27. Holder: the college, in its public curriQunet catalog,
+https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22171. What it holds: every program's outcomes on one
+page, under a line for the program and its award (*ADMINISTRATION OF JUSTICE – AS DEGREE*). The program pages print
+none. Plug-in: 932 outcomes for 212 of the college's 295 program records, none of which held any (as of 2026-12-27, from
+the receipt); it prints none for the others, which stand in `rechecks` of `kb/program_outcomes_leads.json`. Connection:
+one page read through `kb/_college_page_read.py` (run 52159988192), filed by `kb/_program_outcomes_printed.py`. Lane:
+[`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### The public eLumen views of Merced, Glendale, Antelope Valley and Contra Costa
+Found by Sky 880, 2026-12-27. Holders: the colleges, each at its own address with no sign-in:
+https://mccd.elumenapp.com/public/ (Merced), https://glendale.elumenapp.com/public/, https://avc.elumenapp.com/public/
+(Antelope Valley) and https://ccc.elumenapp.com/public/ (Contra Costa). De Anza's (https://deanza.elumenapp.com/public/)
+and Santiago Canyon's (https://sccollege.elumenapp.com/public/) were read before them. What they hold: each program with
+its award, its state control number and its outcomes, so a set meets its record by number. Plug-in: 1703 outcomes for
+469 records of the four that held none (as of 2026-12-27, from the receipts): the outcomes themselves where the
+catalog's pages do not show them (Merced) or keep them on another tab (Glendale), and a second signal beside the
+catalog's own page at the other two. Connection: `kb/_elumen_guest_programs.py`, by hand; its `TENANTS` names the
+colleges. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### City College of San Francisco's catalog PDFs, by page
+Found by Sky 880, 2026-12-27. Holder: the college; the 2026-27 edition is
+https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf. What it holds: a list of learning
+outcomes above each program's courses, sometimes a page before the one a record names. Five programs stand in the
+2025-26 edition only. Plug-in: 209 outcomes for 46 records that held none (as of 2026-12-27, from the receipt).
+Connection: page reads through `kb/_college_page_read.py`, filed by `kb/_program_outcomes_printed.py`. Lane:
+[`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### Program pages that print their outcomes away from their courses
+Found by Sky 880, 2026-12-27. Holders: the colleges, in their own catalogs. Reedley, Merritt, Santa Ana, Cuesta, Irvine
+Valley and Feather River print a program's outcomes in its curriQunet entry, five of the six in a Summary tab, and Santa
+Ana's entries give the state control number too; Hartnell on the program's General tab; Foothill in one set above all of
+a program's awards. The college reader kept the text around the courses and lost them. Plug-in: 2459 outcomes for 585
+records that held none (as of 2026-12-27, from the receipts). Connection: one read of each page through
+`kb/_college_page_read.py` (`cq_outcomes` reads a curriQunet entry), filed by `kb/_program_outcomes_printed.py`.
+`kb/reference/college_collection_paths.json` names each college's page. Lane:
+[`program-requirements-harvest`](lanes/program-requirements-harvest.md).
 
 ### CSU San Bernardino's list of course outline sites
 Found by Sky 880 in a web search, 2026-12-27. Holder: the articulation office at California State University, San

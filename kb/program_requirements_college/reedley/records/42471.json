@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand the discipline and need for utility vegetation management.",
+    "Explain utility clearance process from pre-inspection inventory, tree/vegetation trimming and quality assurance/control inventory.",
+    "Knowledge of the identification, growth rates and disease types of native and ornamental trees and shrubs.",
+    "Explain the different proper utility trim types and tree species reactionary growth.",
+    "Ability to measure and assess tree and shrub resources, i.e. height, diameter, failure potential, distance from utility)."
+   ],
    "careers": []
   },
   "blocks": [
@@ -195,5 +201,63 @@
    "No program description, outcomes or careers appear in the extracted text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3322",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Utility Vegetation Management",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3322"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand the discipline and need for utility vegetation management.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain utility clearance process from pre-inspection inventory, tree/vegetation trimming and quality assurance/control inventory.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Knowledge of the identification, growth rates and disease types of native and ornamental trees and shrubs.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explain the different proper utility trim types and tree species reactionary growth.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Ability to measure and assess tree and shrub resources, i.e. height, diameter, failure potential, distance from utility).",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

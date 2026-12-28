@@ -33,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s739 as B  # noqa: E402
+import _program_requirements_college as PRC  # noqa: E402
 
 
 class Checks:
@@ -169,7 +170,7 @@ def run(W, *, rows: dict, held: dict, scores: dict, day: str, boundaries: int, p
     check(W.plan(write=False)["rows"] == [], "a second run plans none")
     images = NG._load_images({W.college})
     for r in rec["records"]:
-        img = images[(W.college, r["control_number"])]
+        img = PRC.before_plo_handover(W.college, images[(W.college, r["control_number"])])   # less a hand-over's added program outcomes (S880)
         if r["control_number"] in gone:
             # The later read's record: another record than the receipt's, passing, with no gap.
             check(img["record"] != r["before_image"]["record"] and not img["checks"].get("gaps")

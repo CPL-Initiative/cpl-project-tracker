@@ -125,7 +125,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the theory of operation of common machine systems found on agricultural and construction machinery.",
+    "Demonstrate the safe entry level repair and maintenance of agricultural and construction machinery.",
+    "Communicate effectively orally, and in technical writing.",
+    "Utilize resources such as electronic and print media and diagnostic software to diagnose, and repair machine systems.",
+    "Demonstrate a thorough understanding of workplace expectations, job preparedness and readiness.",
+    "Apply proper troubleshooting techniques to diagnose and repair agricultural and construction equipment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -164,5 +171,70 @@
    "MAG 21 is not in the closed list and is recorded as a catalog addition."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3362",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Equipment Technician Level I",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3362"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the theory of operation of common machine systems found on agricultural and construction machinery.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the safe entry level repair and maintenance of agricultural and construction machinery.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate effectively orally, and in technical writing.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Utilize resources such as electronic and print media and diagnostic software to diagnose, and repair machine systems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate a thorough understanding of workplace expectations, job preparedness and readiness.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Apply proper troubleshooting techniques to diagnose and repair agricultural and construction equipment.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

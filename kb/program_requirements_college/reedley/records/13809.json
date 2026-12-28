@@ -139,7 +139,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use application software to create and edit word processing documents.",
+    "Use application software to create and edit spreadsheets.",
+    "Manage a records system."
+   ],
    "careers": []
   },
   "blocks": [
@@ -254,5 +258,49 @@
    "Only OT 150, OT 151 and OT 152 are on the closed list; all other listed courses are recorded as catalog additions."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3536/3395",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Receptionist",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3395"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use application software to create and edit word processing documents.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use application software to create and edit spreadsheets.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Manage a records system.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

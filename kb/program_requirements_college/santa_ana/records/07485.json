@@ -132,7 +132,10 @@
     "max": 12
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Be prepared for employment as Occupational Therapy Assistants.",
+    "Pass the National Board for Certification in Occupational Therapy (NBCOT) certification examination for occupational therapy assistants within 1 year of graduation."
+   ],
    "careers": [
     "occupational therapy assistant"
    ]
@@ -477,5 +480,42 @@
   ]
  },
  "extracted_run": 45841675928,
- "read_run": "38843461766"
+ "read_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36143/35869",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Occupational Therapy Assistant",
+   "printed_award": "A.S. Degree",
+   "printed_control_number": "07485",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35869"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Be prepared for employment as Occupational Therapy Assistants.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Pass the National Board for Certification in Occupational Therapy (NBCOT) certification examination for occupational therapy assistants within 1 year of graduation.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

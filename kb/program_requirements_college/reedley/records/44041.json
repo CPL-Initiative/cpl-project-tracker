@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "utilize current technologies and online pedagogical strategies to create accessible and engaging learning environments and ensure effective course management.",
+    "synthesize inclusive teaching strategies, alternative grading practices, and educational technologies to design and deliver a curriculum that meets diverse learner needs and supports equity in educational outcomes."
+   ],
    "careers": []
   },
   "blocks": [
@@ -208,5 +211,42 @@
    "The text excerpt contains no program description, outcomes, or careers."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3710/3713",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Learning Design",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3713"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "utilize current technologies and online pedagogical strategies to create accessible and engaging learning environments and ensure effective course management.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "synthesize inclusive teaching strategies, alternative grading practices, and educational technologies to design and deliver a curriculum that meets diverse learner needs and supports equity in educational outcomes.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

@@ -125,7 +125,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply cannabis biology, physiology, and plant nutrition knowledge to cannabis cultivation practices.",
+    "Use various horticulture tools safely and properly sterilize tools.",
+    "Build healthy soil and mix organic container media optimized for cannabis production.",
+    "Propagate and maintain cannabis plants through vegetative growth and flowering.",
+    "Apply cannabis IPM treatments.",
+    "Apply harvesting and post-harvest handling best practices."
+   ],
    "careers": [
     "Grower/Horticulturist/Cultivation technician",
     "Propagator",
@@ -258,5 +265,70 @@
    "Careers are recorded as printed, both from the Program Description and the Career Opportunities section; slash-joined titles kept as single entries as printed."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48788",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Basic Cannabis Horticulture",
+   "printed_award": "Certificate of Achievement - LANHT",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48788"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply cannabis biology, physiology, and plant nutrition knowledge to cannabis cultivation practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use various horticulture tools safely and properly sterilize tools.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Build healthy soil and mix organic container media optimized for cannabis production.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Propagate and maintain cannabis plants through vegetative growth and flowering.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply cannabis IPM treatments.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Apply harvesting and post-harvest handling best practices.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

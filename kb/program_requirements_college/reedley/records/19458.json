@@ -121,7 +121,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Comprehension and identification of the structures and functions of plant cells, organelles, tissues, organs, and integrate important plant processes such as growth, photosynthesis, respiration, and translocation with plant management practices.",
+    "Experience with the physical, chemical, and biological properties of soils, and the incorporation of analytical testing procedures for nutrients, moisture, and physical characteristics with economical stewardship of soil management.",
+    "Developed awareness of theoretical and practical applications to orchard, vineyard, and vegetable production systems with emphasis on San Joaquin Valley specifics for irrigation, fertility, cultural, and pest managements.",
+    "Measurable knowledge and skills of irrigation science with its effects on plant growth and development, yield and profitability, soil properties and reclamation. Additional competence developed includes predictive models and scheduling; system design, operation, and evaluation; and historical, political, and societal interactions with irrigation.",
+    "Understanding of the principles of integrated pest management, including population dynamics and selection, and the use of biological, chemical, regulatory, genetic, cultural, and physical/mechanical control options in a systems approach that optimizes economics and minimizes environmental side effects.",
+    "Competency in quantitative and qualitative data analyses related to performance of crop variety, fertilizer treatments, cultural effects, and environmental stresses. Evaluation and establishment of laboratory, test plot, and field conditions to determine if significant differences exist and can be identified.",
+    "Proficiency in machinery management and operation of farm equipment.",
+    "Demonstrate a breath of knowledge in the agriculture industry which provides a base for effective decision making and credibility in personal interactions and career decisions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -263,5 +272,84 @@
    "Total : 14.0 printed; 5 required courses (11 units) + one 3-unit elective = 14, consistent."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3418",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Production Agriculture Technician",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3418"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Comprehension and identification of the structures and functions of plant cells, organelles, tissues, organs, and integrate important plant processes such as growth, photosynthesis, respiration, and translocation with plant management practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Experience with the physical, chemical, and biological properties of soils, and the incorporation of analytical testing procedures for nutrients, moisture, and physical characteristics with economical stewardship of soil management.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Developed awareness of theoretical and practical applications to orchard, vineyard, and vegetable production systems with emphasis on San Joaquin Valley specifics for irrigation, fertility, cultural, and pest managements.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Measurable knowledge and skills of irrigation science with its effects on plant growth and development, yield and profitability, soil properties and reclamation. Additional competence developed includes predictive models and scheduling; system design, operation, and evaluation; and historical, political, and societal interactions with irrigation.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Understanding of the principles of integrated pest management, including population dynamics and selection, and the use of biological, chemical, regulatory, genetic, cultural, and physical/mechanical control options in a systems approach that optimizes economics and minimizes environmental side effects.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Competency in quantitative and qualitative data analyses related to performance of crop variety, fertilizer treatments, cultural effects, and environmental stresses. Evaluation and establishment of laboratory, test plot, and field conditions to determine if significant differences exist and can be identified.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Proficiency in machinery management and operation of farm equipment.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Demonstrate a breath of knowledge in the agriculture industry which provides a base for effective decision making and credibility in personal interactions and career decisions.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

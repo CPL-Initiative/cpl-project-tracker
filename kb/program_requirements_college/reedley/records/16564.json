@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "integrate understanding of the needs, the characteristics and multiple influences on development of all children as related to high quality care and education of young children.",
+    "analyze, demonstrate and evaluate effective practice in working with young children.",
+    "design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for all young children.",
+    "apply effective guidance and interaction strategies that support all children’s social learning, identity and self-confidence.",
+    "apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to the Early Care and Education profession."
+   ],
    "careers": []
   },
   "blocks": [
@@ -243,5 +249,63 @@
    "No program learning outcomes or careers are printed in the extracted text."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "38843477136",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3271",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Child Care for School-Age Children: Teacher",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3271"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "integrate understanding of the needs, the characteristics and multiple influences on development of all children as related to high quality care and education of young children.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "analyze, demonstrate and evaluate effective practice in working with young children.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for all young children.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "apply effective guidance and interaction strategies that support all children’s social learning, identity and self-confidence.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to the Early Care and Education profession.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

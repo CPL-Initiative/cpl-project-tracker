@@ -125,7 +125,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply foundational knowledge and skills in electrical, mechanical, and fluid power systems to perform basic technical tasks in agricultural and industrial environments.",
+    "Assist in the operation, setup, and basic maintenance of mechatronic systems and components used in agricultural applications.",
+    "Interpret basic technical documentation and communicate effectively using written, oral, and graphical methods in technical settings.",
+    "Perform standard measurements and basic troubleshooting procedures to identify and resolve common issues in mechanical, electrical, and automation systems.",
+    "Demonstrate safe work practices and function effectively as a team member while supporting preventative maintenance and daily operational tasks."
+   ],
    "careers": []
   },
   "blocks": [
@@ -295,5 +301,63 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": "39895340003"
+ "read_run": "39895340003",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MECHA/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Foundations of Agricultural Mechatronics",
+   "printed_award": "CoA - CTE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "CT.MECHA"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply foundational knowledge and skills in electrical, mechanical, and fluid power systems to perform basic technical tasks in agricultural and industrial environments.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Assist in the operation, setup, and basic maintenance of mechatronic systems and components used in agricultural applications.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Interpret basic technical documentation and communicate effectively using written, oral, and graphical methods in technical settings.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Perform standard measurements and basic troubleshooting procedures to identify and resolve common issues in mechanical, electrical, and automation systems.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate safe work practices and function effectively as a team member while supporting preventative maintenance and daily operational tasks.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

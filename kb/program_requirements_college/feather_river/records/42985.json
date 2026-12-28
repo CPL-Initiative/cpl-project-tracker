@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate application of sustainable techniques specific to high altitude crop production.",
+    "Evaluate the complexities of managing a small farm, including product and market development, and appropriate technologies.",
+    "Analyze the food system and how small farms can be used as a tool for positive social, economic, and environmental change."
+   ],
    "careers": []
   },
   "blocks": [
@@ -246,5 +250,49 @@
    "Elective block printed as 'Select 4 - 5 units'; minimum recorded as 4."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1796",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Ecological Farming",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1796"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate application of sustainable techniques specific to high altitude crop production.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate the complexities of managing a small farm, including product and market development, and appropriate technologies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze the food system and how small farms can be used as a tool for positive social, economic, and environmental change.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

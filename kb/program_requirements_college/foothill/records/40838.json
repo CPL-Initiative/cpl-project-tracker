@@ -149,7 +149,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to gain advanced proficiency in comprehensive digital productivity tools, with a special focus on leveraging data management and spreadsheet software for educational management and decision-making.",
+    "Students will be able to develop expertise in collecting, analyzing, and reporting educational data to drive strategic decision-making and improve student outcomes and equity.",
+    "Students will be able to craft and enhance a personal brand, build a professional network, and effectively communicate one's vision and achievements to employers, investors, and stakeholders through various platforms including social media and professional networking events.",
+    "Students will be able to apply skills in digital and information design to create compelling, informative, and visually appealing communication materials that are accessible and relevant to a diverse audience.",
+    "Students will be able to deliver compelling presentations and workshops that are responsive to adult learning needs and cater to a diverse range of professional backgrounds, emphasizing best practices in education technology.",
+    "Students will be able to cultivate leadership and team management skills that foster an inclusive environment, promoting collaboration and respect for diverse viewpoints and approaches.",
+    "Students will be able to understand and apply new and emerging technologies in educational settings, preparing leaders to drive innovation and adapt to future technological advancements, and ensuring that the integration of these technologies is strategically aligned with research-based pedagogies.",
+    "Students will be able to embrace a forward-thinking approach to educational leadership, analyzing trends and predictions in educational technology to strategically position initiatives at the forefront of innovation and effectiveness, while championing adaptive and visionary strategies that promote diversity, inclusivity, and equitable learning opportunities."
+   ],
    "careers": []
   },
   "blocks": [
@@ -378,5 +387,84 @@
   ],
   "notes": []
  },
- "extracted_run": "39726637264"
+ "extracted_run": "39726637264",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Emerging Educational Technology Leadership",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "learning-in-new-media-classrooms: Emerging Educational Technology Leadership"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to gain advanced proficiency in comprehensive digital productivity tools, with a special focus on leveraging data management and spreadsheet software for educational management and decision-making.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to develop expertise in collecting, analyzing, and reporting educational data to drive strategic decision-making and improve student outcomes and equity.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to craft and enhance a personal brand, build a professional network, and effectively communicate one's vision and achievements to employers, investors, and stakeholders through various platforms including social media and professional networking events.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to apply skills in digital and information design to create compelling, informative, and visually appealing communication materials that are accessible and relevant to a diverse audience.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to deliver compelling presentations and workshops that are responsive to adult learning needs and cater to a diverse range of professional backgrounds, emphasizing best practices in education technology.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will be able to cultivate leadership and team management skills that foster an inclusive environment, promoting collaboration and respect for diverse viewpoints and approaches.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Students will be able to understand and apply new and emerging technologies in educational settings, preparing leaders to drive innovation and adapt to future technological advancements, and ensuring that the integration of these technologies is strategically aligned with research-based pedagogies.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Students will be able to embrace a forward-thinking approach to educational leadership, analyzing trends and predictions in educational technology to strategically position initiatives at the forefront of innovation and effectiveness, while championing adaptive and visionary strategies that promote diversity, inclusivity, and equitable learning opportunities.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

@@ -125,7 +125,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop critical thinking and ethical reasoning regarding criminal justice issues.",
+    "Evaluate career opportunities in the criminal justice field."
+   ],
    "careers": [
     "law enforcement",
     "probation",
@@ -354,5 +357,42 @@
    "Catalog text is cut off mid-sentence at the end ('If the course wa')."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36113/36002",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Administration of Justice",
+   "printed_award": "A.S.-T Degree for Transfer",
+   "printed_control_number": "32255",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36002"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop critical thinking and ethical reasoning regarding criminal justice issues.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate career opportunities in the criminal justice field.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

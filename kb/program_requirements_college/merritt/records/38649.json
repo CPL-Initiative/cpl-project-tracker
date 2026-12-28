@@ -139,7 +139,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Provide an overview of the form and function of local biodiversity (flora and fauna) and understand the ecological roles of these organisms.",
+    "Demonstrate an understanding of the various ecosystems and natural resources in the Bay Area and their importance.",
+    "Demonstrate practical skills, such as species identification, field documentation, and environmental impact report preparation, used by professionals in the field."
+   ],
    "careers": [
     "natural resources and the environment"
    ]
@@ -532,5 +536,49 @@
    "Text is cut off at 'Prepare for the following careers: Environm'; the career list is truncated and could not be recorded. Only 'natural resources and the environment' (field named in the description) recorded."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48836",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Natural History and Resources",
+   "printed_award": "Certificate of Achievement - BIOL",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48836"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Provide an overview of the form and function of local biodiversity (flora and fauna) and understand the ecological roles of these organisms.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of the various ecosystems and natural resources in the Bay Area and their importance.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate practical skills, such as species identification, field documentation, and environmental impact report preparation, used by professionals in the field.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

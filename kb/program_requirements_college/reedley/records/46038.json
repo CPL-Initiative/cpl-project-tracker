@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe the importance of workplace safety and how it affects employee health and well-being.",
+    "Demonstrate an understanding of how safe working conditions affect productivity and quality.",
+    "Identify workplace hazards and develop preventative measures to address each hazard.",
+    "Demonstrate an understanding of the 5S's by creating a checklist for workspace cleanliness and organization.",
+    "Implement a procedure to clean and organize an area of the lab space."
+   ],
    "careers": []
   },
   "blocks": [
@@ -163,5 +169,63 @@
    "The text prints no program outcomes and no careers."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3653",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Manufacturing Fundamentals, Level 1",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3653"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe the importance of workplace safety and how it affects employee health and well-being.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of how safe working conditions affect productivity and quality.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify workplace hazards and develop preventative measures to address each hazard.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate an understanding of the 5S's by creating a checklist for workspace cleanliness and organization.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Implement a procedure to clean and organize an area of the lab space.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -127,7 +127,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+    "Research and evaluate business plans that can be used for planning and financing.",
+    "Employ appropriate management, finance, accounting, and marketing techniques required to operate a business."
+   ],
    "careers": [
     "human resources management field",
     "entry-level support position in a human resources department"
@@ -272,5 +276,49 @@
    "Careers taken from the description: 'explore the human resources management field as a career choice and gain an entry-level support position in a human resources department'."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48795",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Business Management",
+   "printed_award": "Certificate of Achievement - BUS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48795"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Research and evaluate business plans that can be used for planning and financing.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Employ appropriate management, finance, accounting, and marketing techniques required to operate a business.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

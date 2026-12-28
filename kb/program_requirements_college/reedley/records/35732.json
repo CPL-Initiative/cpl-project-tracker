@@ -126,7 +126,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain, compare, and evaluate the role of ancient, medieval, modern, and contemporary thought in the development of a nation-state or international governmental organization and its institutions.",
+    "Identify and explain policy inputs, processes, and outputs for legislative, executive, and judicial institutions for a nation-state or international governmental organization.",
+    "Explain, compare, and evaluate the effects of political, cultural, and economic globalization on national sovereignty and citizens of a nation-state."
+   ],
    "careers": []
   },
   "blocks": [
@@ -225,5 +229,49 @@
    "The text begins mid-way through CSS styling; the page may contain a program description or outcomes that were not captured."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3421",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Political Science",
+   "printed_award": "Associate in Arts for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3421"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain, compare, and evaluate the role of ancient, medieval, modern, and contemporary thought in the development of a nation-state or international governmental organization and its institutions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and explain policy inputs, processes, and outputs for legislative, executive, and judicial institutions for a nation-state or international governmental organization.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain, compare, and evaluate the effects of political, cultural, and economic globalization on national sovereignty and citizens of a nation-state.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

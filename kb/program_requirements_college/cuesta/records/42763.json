@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Distinguish between verbal and nonverbal communication.",
+    "Apply communication theory to evaluate communication approaches.",
+    "Communicate and listen effectively in a variety of situational contexts.",
+    "Articulate communication’s role in society."
+   ],
    "careers": []
   },
   "blocks": [
@@ -271,5 +276,56 @@
    "Course status labels (Active, Historical, Draft) are printed beside courses; COMM 230, COMM 215 and COMM 280 are marked Historical and COMM 212 Draft, which a reviewer may want to check for the 2026-2027 year."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30113",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "COMMUNICATION STUDIES 2.0",
+   "printed_award": "Associate in Arts for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30113"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Distinguish between verbal and nonverbal communication.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply communication theory to evaluate communication approaches.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate and listen effectively in a variety of situational contexts.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Articulate communication’s role in society.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

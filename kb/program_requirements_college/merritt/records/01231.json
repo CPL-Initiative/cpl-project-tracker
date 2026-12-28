@@ -146,7 +146,16 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critical Thinking (Prepare) Students will be able to examine research, ideologies, issues and text from an African Centered point of view that illuminates the uniqueness of the Black experience in a wholistic and contextualized manner.",
+    "Organizing Ideologies and Tactics (Apply and Engage) Students will be able to compare, contrast and evaluate different philosophies and means for addressing issues of concern in the African world community. Students will engage in organizations and methods that empower African people.",
+    "Global Pan-African Perspective (Speak, Engage) Students will recognize and apply their identity and activism from a unified understanding of the race, culture and heritage of African people.",
+    "Cultural Pride and Racial Identity (Define and Maintain) Students will exhibit a positive self and collective awareness in their race and heritage.",
+    "African Centered Perspective in All Areas of Life and Work (Observe and Respond) Students will develop a perspective and behavior that incorporates African Centered thought into all areas of life; including family, work, community commitment and social justice activities.",
+    "College Level Performance in Writing and Reading (Prepare) Students will be able to read and write with intellectual integrity; accessing, critically evaluating and synthesizing information from scholarly resources and expressing them in written form.",
+    "Applying Knowledge to Advanced Study (Prepare) Students will be prepared to successfully complete academic work at the institution they transfer to.",
+    "Community Involvement and Activism (Contribute) Students will understand the role they must play in combating oppression in the African world community. They will have an enhanced self-awareness about the power of collective action and the role of the individual in collective justice."
+   ],
    "careers": []
   },
   "blocks": [
@@ -393,5 +402,84 @@
   ]
  },
  "extracted_run": "46373479335",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "African American Studies",
+   "printed_award": "A.A. Degree - AFRAM",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48780"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critical Thinking (Prepare) Students will be able to examine research, ideologies, issues and text from an African Centered point of view that illuminates the uniqueness of the Black experience in a wholistic and contextualized manner.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Organizing Ideologies and Tactics (Apply and Engage) Students will be able to compare, contrast and evaluate different philosophies and means for addressing issues of concern in the African world community. Students will engage in organizations and methods that empower African people.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Global Pan-African Perspective (Speak, Engage) Students will recognize and apply their identity and activism from a unified understanding of the race, culture and heritage of African people.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Cultural Pride and Racial Identity (Define and Maintain) Students will exhibit a positive self and collective awareness in their race and heritage.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "African Centered Perspective in All Areas of Life and Work (Observe and Respond) Students will develop a perspective and behavior that incorporates African Centered thought into all areas of life; including family, work, community commitment and social justice activities.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "College Level Performance in Writing and Reading (Prepare) Students will be able to read and write with intellectual integrity; accessing, critically evaluating and synthesizing information from scholarly resources and expressing them in written form.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Applying Knowledge to Advanced Study (Prepare) Students will be prepared to successfully complete academic work at the institution they transfer to.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Community Involvement and Activism (Contribute) Students will understand the role they must play in combating oppression in the African world community. They will have an enhanced self-awareness about the power of collective action and the role of the individual in collective justice.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

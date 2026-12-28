@@ -140,7 +140,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Global Engagement: Students will demonstrate global citizenship via knowledge of and interaction with civic participation, diverse cultures and people, and social justice advocacy.",
+    "Personal Growth: Students will demonstrate ethical decision making, goal setting, and positive lifestyle choices.",
+    "Aesthetic Analysis and Application: Students will analyze, conceptualize, evaluate, and/or synthesize creative and artistic expression as applied via contexts such as cultures and disciplines.",
+    "Communication: Students will effectively communicate to varied audiences via spoken, written, visual and other forms of communication.",
+    "Information Competency: Students will define information needs, utilizing appropriate technology and resources to access information efficiently and effectively, evaluate information critically, and use information ethically.",
+    "Inquiry and Reason: Students will use analytical, creative, and critical thinking to evaluate ideas, predict outcomes and form conclusions and solutions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1752,5 +1759,70 @@
   ]
  },
  "extracted_run": "46826368962",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CALGETC/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Calgetc",
+   "printed_award": "CoA - CTE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "CT.CALGETC"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Global Engagement: Students will demonstrate global citizenship via knowledge of and interaction with civic participation, diverse cultures and people, and social justice advocacy.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Personal Growth: Students will demonstrate ethical decision making, goal setting, and positive lifestyle choices.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Aesthetic Analysis and Application: Students will analyze, conceptualize, evaluate, and/or synthesize creative and artistic expression as applied via contexts such as cultures and disciplines.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Communication: Students will effectively communicate to varied audiences via spoken, written, visual and other forms of communication.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Information Competency: Students will define information needs, utilizing appropriate technology and resources to access information efficiently and effectively, evaluate information critically, and use information ethically.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Inquiry and Reason: Students will use analytical, creative, and critical thinking to evaluate ideas, predict outcomes and form conclusions and solutions.",
+    "lines": [
+     14
+    ]
+   }
+  ]
+ }
 }

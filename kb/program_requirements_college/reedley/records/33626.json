@@ -133,7 +133,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply knowledge of art historical terminology to the description of artwork.",
+    "Communicate effectively both verbally and in writing in order to describe and analyze the artistic contributions of diverse peoples.",
+    "Utilize critical thinking to discuss works of art in a personal, cultural, and global context.",
+    "Evaluate and analyze the strengths and weaknesses of an artworks effectiveness to visually communicate."
+   ],
    "careers": []
   },
   "blocks": [
@@ -476,5 +481,56 @@
    "No general education pattern or degree total is printed in the extracted text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3508/3221",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Art History",
+   "printed_award": "Associate in Arts for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3221"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge of art historical terminology to the description of artwork.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate effectively both verbally and in writing in order to describe and analyze the artistic contributions of diverse peoples.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize critical thinking to discuss works of art in a personal, cultural, and global context.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate and analyze the strengths and weaknesses of an artworks effectiveness to visually communicate.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

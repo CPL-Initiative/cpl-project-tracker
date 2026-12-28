@@ -130,7 +130,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop the ability to analyze data, solve problems, apply critical reading, writing, and oral language skills in agriculture business.",
+    "Explain the distinct functional areas of agriculture business and how they work together to create a sustainable organizational structure.",
+    "Demonstrate appropriate research skills by systematically collecting, organizing, and presenting appropriate data from a variety of sources including independent research, written journals and the internet.",
+    "Discuss the importance of ethics and social responsibility in an agriculture business context.",
+    "Develop skills that prepare them to gain employment in a field that pertains to agriculture business knowledge and skills or transfer to a college of agriculture at a four-year university."
+   ],
    "careers": []
   },
   "blocks": [
@@ -250,5 +256,63 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1774",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Agriculture Business",
+   "printed_award": "A.S.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1774"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop the ability to analyze data, solve problems, apply critical reading, writing, and oral language skills in agriculture business.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain the distinct functional areas of agriculture business and how they work together to create a sustainable organizational structure.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate appropriate research skills by systematically collecting, organizing, and presenting appropriate data from a variety of sources including independent research, written journals and the internet.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Discuss the importance of ethics and social responsibility in an agriculture business context.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop skills that prepare them to gain employment in a field that pertains to agriculture business knowledge and skills or transfer to a college of agriculture at a four-year university.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

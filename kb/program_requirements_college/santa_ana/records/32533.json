@@ -142,7 +142,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "In addition to transfer preparation, upon completion of this major students will be able to: Utilize the language for basic and advanced communication. Integrate grammatical structures in academic Spanish reading and writing. Understand the historical and cultural context of language development. Demonstrate knowledge of general social and economic factors affecting language development. Demonstrate familiarity with major contemporary dialectical diversity. Interpret literary historical periods and develop skills in literary analysis."
+   ],
    "careers": []
   },
   "blocks": [
@@ -492,5 +494,35 @@
   ]
  },
  "extracted_run": 45841675928,
- "read_run": "38843461766"
+ "read_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36175/36270",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Spanish",
+   "printed_award": "A.A.-T Degree for Transfer",
+   "printed_control_number": "32533",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36270"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "In addition to transfer preparation, upon completion of this major students will be able to: Utilize the language for basic and advanced communication. Integrate grammatical structures in academic Spanish reading and writing. Understand the historical and cultural context of language development. Demonstrate knowledge of general social and economic factors affecting language development. Demonstrate familiarity with major contemporary dialectical diversity. Interpret literary historical periods and develop skills in literary analysis.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

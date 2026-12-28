@@ -170,7 +170,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the scientific method to problem-solving, devising a research plan, and evaluating data and findings.",
+    "Demonstrate an understanding of environmental issues, their underlying causes, and potential solutions from an interdisciplinary perspective.",
+    "Analyze, interpret, and evaluate quantitative and qualitative evidence regarding the causes and consequences of human impacts on the environment."
+   ],
    "careers": [],
    "ge_overlap": true
   },
@@ -359,5 +363,49 @@
    "now": true,
    "words": "Students can double-count required courses and courses for General Education"
   }
- ]
+ ],
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Environmental Science for Transfer",
+   "printed_award": "A.S. - T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AST.ES"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the scientific method to problem-solving, devising a research plan, and evaluating data and findings.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of environmental issues, their underlying causes, and potential solutions from an interdisciplinary perspective.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze, interpret, and evaluate quantitative and qualitative evidence regarding the causes and consequences of human impacts on the environment.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

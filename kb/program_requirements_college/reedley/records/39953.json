@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Read and understand high-beginning-level texts.",
+    "Write sentences and basic paragraphs at the high-beginning level.",
+    "Communicate orally at the high-beginning level",
+    "Recognize and use high-beginning grammar structures."
+   ],
    "careers": []
   },
   "blocks": [
@@ -188,5 +193,56 @@
    "The text prints no program learning outcomes and no careers."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3522/3296",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Basic English as a Second Language",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3296"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Read and understand high-beginning-level texts.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Write sentences and basic paragraphs at the high-beginning level.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate orally at the high-beginning level",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Recognize and use high-beginning grammar structures.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

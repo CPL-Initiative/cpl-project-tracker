@@ -140,7 +140,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze human biological and cultural adaptations, including the different factors that have affected and continue to affect humans biologically and culturally.",
+    "Analyze the factors that cause modern human biological and cultural diversity and demonstrate an appreciation for, and sensitivity to, human biological and cultural diversity.",
+    "Understand and apply the scientific and methodological approaches necessary for conducting research in the interdisciplinary fields of anthropology."
+   ],
    "careers": []
   },
   "blocks": [
@@ -288,5 +292,49 @@
    "Several courses are marked '( Historical )' in the catalog (ANTHR 001, ANTHR 003, ANTHR 001L, GEOL 001, PSYCH 028, ANTHR 005); reviewer may wish to confirm they remain current for 2026-2027."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48781",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Anthropology",
+   "printed_award": "AA-T Degree - ANTHR",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48781"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze human biological and cultural adaptations, including the different factors that have affected and continue to affect humans biologically and culturally.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze the factors that cause modern human biological and cultural diversity and demonstrate an appreciation for, and sensitivity to, human biological and cultural diversity.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand and apply the scientific and methodological approaches necessary for conducting research in the interdisciplinary fields of anthropology.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

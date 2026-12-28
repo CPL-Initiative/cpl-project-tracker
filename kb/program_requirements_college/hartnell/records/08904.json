@@ -129,7 +129,12 @@
     "max": 23
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of Chicanx in the United States including an evaluation of the political experiences with respect to local and national leaders.",
+    "Apply critical thinking skills in reading, comprehending, and interpreting Chicanx studies scholarship including major contributors who have influenced the course of study, policy and or culture.",
+    "Demonstrate knowledge of Chicanx culture including an analysis in cultural expressions including but not limited to contemporary culture, literature or cinema.",
+    "Distinguish variations within the Chicanx community with respect to class, gender, ethnicity, race, and sexuality."
+   ],
    "careers": []
   },
   "blocks": [
@@ -328,5 +333,56 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.CHCX/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Chicanx Studies",
+   "printed_award": "A.A. Local Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AA.CHCX"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge of Chicanx in the United States including an evaluation of the political experiences with respect to local and national leaders.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply critical thinking skills in reading, comprehending, and interpreting Chicanx studies scholarship including major contributors who have influenced the course of study, policy and or culture.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate knowledge of Chicanx culture including an analysis in cultural expressions including but not limited to contemporary culture, literature or cinema.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Distinguish variations within the Chicanx community with respect to class, gender, ethnicity, race, and sexuality.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

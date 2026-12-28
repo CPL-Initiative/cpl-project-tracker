@@ -129,7 +129,11 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Converse and write in Spanish at the intermediate level with effective use of grammar, vocabulary, comprehensible pronunciation and syntax on a range of topics such as personal and family lives, school or work, and current events.",
+    "Read and understand authentic texts in Spanish such as letters, essays, newspaper articles, poems and/or short stories.",
+    "Describe and provide examples of the linguistic, literary, and cultural contributions of the Spanish speaking world."
+   ],
    "careers": []
   },
   "blocks": [
@@ -316,5 +320,49 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SPA/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Spanish for Transfer",
+   "printed_award": "A.A. - T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AAT.SPA"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Converse and write in Spanish at the intermediate level with effective use of grammar, vocabulary, comprehensible pronunciation and syntax on a range of topics such as personal and family lives, school or work, and current events.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Read and understand authentic texts in Spanish such as letters, essays, newspaper articles, poems and/or short stories.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe and provide examples of the linguistic, literary, and cultural contributions of the Spanish speaking world.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

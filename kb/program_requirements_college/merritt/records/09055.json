@@ -139,7 +139,11 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and clarify the key fundamental concepts of the natural sciences",
+    "Utilize the scientific method to address and solve problems",
+    "Develop critical thinking skills to evaluate scientific literature and assess the validity of scientific claims"
+   ],
    "careers": []
   },
   "blocks": [
@@ -404,5 +408,49 @@
    "The catalog text is cut off in the Program Description; no career opportunities or program learning outcomes appear in the supplied text, so outcomes and careers are empty."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48837",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Natural Sciences",
+   "printed_award": "A.S. Degree - PHYS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48837"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and clarify the key fundamental concepts of the natural sciences",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize the scientific method to address and solve problems",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop critical thinking skills to evaluate scientific literature and assess the validity of scientific claims",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

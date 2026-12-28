@@ -25,6 +25,7 @@ MIG = os.path.join(ROOT, "kb", "migrations", "2026-11-24_s720k_prreq_piles_%s.sq
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s720_contracosta as W  # noqa: E402
+import _program_requirements_college as PRC  # noqa: E402
 
 COLLEGE = 'Contra Costa College'
 ROWS = {'01381': 'degree_summary_ge_none', '01384': 'degree_summary_ge_none', '01387': 'degree_summary_ge_none', '01393': 'degree_summary_ge_none', '01408': 'degree_summary_ge_none', '01437': 'degree_summary_ge_none', '01443': 'degree_summary_ge_none', '01447': 'degree_summary_ge_none', '01448': 'degree_summary_ge_none', '07602': 'degree_summary_ge_none', '07614': 'degree_summary_ge_none', '07616': 'degree_summary_ge_none', '11702': 'degree_summary_ge_none', '18984': 'degree_summary_ge_none', '36158': 'lists_not_closed', '42085': 'lists_not_closed'}
@@ -87,7 +88,7 @@ for part in ("apply", "preread", "preread_md5", "rollback"):
 check(W.plan(write=False, census_path=CENSUS_AT_PLAN)["rows"] == [], "a second run plans none")
 images = NG._load_images({COLLEGE})
 for r in rec["records"]:
-    img = images[(COLLEGE, r["control_number"])]
+    img = PRC.before_plo_handover(COLLEGE, images[(COLLEGE, r["control_number"])])   # less a hand-over's added program outcomes (S880)
     check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s: the load posts the receipt's after-image" % r["control_number"])
     check(img["checks"].get("gaps") == [r["moves_to"]], "%s: the image carries its one gap" % r["control_number"])
     check(img["record"] == r["before_image"]["record"], "%s: the record is unchanged" % r["control_number"])

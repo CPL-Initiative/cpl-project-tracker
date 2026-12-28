@@ -159,7 +159,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate practical application and skills for successful horse training practices.",
+    "Develop an ability to analyze data and solve problems related to fundamentals in horse training skills."
+   ],
    "careers": []
   },
   "blocks": [
@@ -352,5 +355,43 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_printed_under_another_award",
+  "confidence": 60,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_other_award",
+  "why": "the page is headed Fundamentals of Horse Training Skills, a Certificate of Specialization of 15 units; the state lists a Certificate of Achievement of 18 units or more",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1783",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Fundamentals of Horse Training Skills",
+   "printed_award": "Certificate of Specialization",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1783"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate practical application and skills for successful horse training practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop an ability to analyze data and solve problems related to fundamentals in horse training skills.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

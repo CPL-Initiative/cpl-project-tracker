@@ -148,7 +148,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Leadership: Assess a group & situation to determine what is needed to reach goals while maintaining emotional & physical safety.",
+    "Communication: Demonstrate competence in speaking, writing, and use of computers that will lead to successful employment in an entry-level position.",
+    "Application: Actively apply knowledge & practiced skills in a variety of settings.",
+    "Knowledge: Demonstrate knowledge of concepts and theories in recreation.",
+    "Involvement: Demonstrate knowledge of issues related to the recreation field, develop opinions about them, and advocate for that position.",
+    "Environment: Develop a philosophy & life style that reflects an understanding of the effect humans have on the environment, trying to mediate the harmful consequences of human behavior."
+   ],
    "careers": []
   },
   "blocks": [
@@ -488,5 +495,70 @@
    "Several elective courses are marked Historical in the catalog (BUS 121-124, ORL 140, ORL 166) but are still listed."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1813",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Outdoor Recreation Leadership",
+   "printed_award": "A.A.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1813"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Leadership: Assess a group & situation to determine what is needed to reach goals while maintaining emotional & physical safety.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communication: Demonstrate competence in speaking, writing, and use of computers that will lead to successful employment in an entry-level position.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Application: Actively apply knowledge & practiced skills in a variety of settings.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Knowledge: Demonstrate knowledge of concepts and theories in recreation.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Involvement: Demonstrate knowledge of issues related to the recreation field, develop opinions about them, and advocate for that position.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Environment: Develop a philosophy & life style that reflects an understanding of the effect humans have on the environment, trying to mediate the harmful consequences of human behavior.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

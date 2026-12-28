@@ -10,11 +10,13 @@
  "read_date": "2026-12-27",
  "read_runs": [
   "52156407648",
-  "52177131289"
+  "52177131289",
+  "52179813313"
  ],
  "text_sha256": [
   "f9d60641e822579cc32a5583c10f208ea9007de37ed0f26a927f2287ea3b9741",
-  "b3821211d40a22520f5378834a64d8df90b89344191e9e396e62164cc82b7460"
+  "b3821211d40a22520f5378834a64d8df90b89344191e9e396e62164cc82b7460",
+  "01845851eab6beee14da54c45b24ef6a96cc4e95ea3b19763c4f8b4800552255"
  ],
  "lists_no_heading_names": [
   "2026-27 catalog, page 3, list 1",
@@ -53,10 +55,10 @@
   "2026-27 catalog, page 423, list 1"
  ],
  "counts": {
-  "programs": 309,
-  "with_outcomes": 305,
+  "programs": 312,
+  "with_outcomes": 308,
   "with_control_number": 0,
-  "outcomes": 1266
+  "outcomes": 1280
  },
  "programs": [
   {
@@ -291,6 +293,97 @@
    "page": 229
   },
   {
+   "key": "2025-2026 p.352 Data Journalism – Certificate of Achievement",
+   "title": "Data Journalism",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=352",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon completion of this program, students will be able to:",
+    "• Report, write, and edit news and feature stories for various",
+    "media outlets.",
+    "• Explain the changing skill demands of data journalists in a",
+    "modern society.",
+    "• Articulate career opportunities in data journalism.",
+    "• Create a professional portfolio of published journalistic",
+    "works."
+   ],
+   "outcomes": [
+    "Report, write, and edit news and feature stories for various media outlets.",
+    "Explain the changing skill demands of data journalists in a modern society.",
+    "Articulate career opportunities in data journalism.",
+    "Create a professional portfolio of published journalistic works."
+   ],
+   "edition": "2025-2026",
+   "page": 352
+  },
+  {
+   "key": "2025-2026 p.352 Editorial Management and Design – Certificate of Achievement",
+   "title": "Editorial Management and Design",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=352",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon completion of this program, students will be able to:",
+    "• Collaborate with editors in creating newspaper and/or magazine",
+    "typography.",
+    "• Assess and employ creative design techniques for newspapers",
+    "and magazines.",
+    "• Collaborate with printers in the production of newspapers and",
+    "magazines.",
+    "• Create a professional portfolio of published journalistic",
+    "work."
+   ],
+   "outcomes": [
+    "Collaborate with editors in creating newspaper and/or magazine typography.",
+    "Assess and employ creative design techniques for newspapers and magazines.",
+    "Collaborate with printers in the production of newspapers and magazines.",
+    "Create a professional portfolio of published journalistic work."
+   ],
+   "edition": "2025-2026",
+   "page": 352
+  },
+  {
+   "key": "2025-2026 p.352 Entrepreneurship and Innovation in Journalism – Certificate of Achievement",
+   "title": "Entrepreneurship and Innovation in Journalism",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=352",
+   "heading": "Learning Outcomes",
+   "lines": [
+    "Learning Outcomes",
+    "Upon completion of this program, students will be able to:",
+    "• Apply an entrepreneurial mindset that breeds creativity and",
+    "innovation in the field of journalism.",
+    "• Use terms and concepts related to functional areas of entrepre-",
+    "neurship necessary for startups.",
+    "• Analyze the marketing environment to identify entrepreneurial",
+    "opportunities and areas for growth and development.",
+    "• Develop an agile and lean business plan for a startup project/",
+    "enterprise that is ready for pitching.",
+    "• Compare different entrepreneurship pathways in relation to a",
+    "project or business idea.",
+    "• Optional areas of emphasis: freelancing and publishing."
+   ],
+   "outcomes": [
+    "Apply an entrepreneurial mindset that breeds creativity and innovation in the field of journalism.",
+    "Use terms and concepts related to functional areas of entrepreneurship necessary for startups.",
+    "Analyze the marketing environment to identify entrepreneurial opportunities and areas for growth and development.",
+    "Develop an agile and lean business plan for a startup project/enterprise that is ready for pitching.",
+    "Compare different entrepreneurship pathways in relation to a project or business idea.",
+    "Optional areas of emphasis: freelancing and publishing."
+   ],
+   "edition": "2025-2026",
+   "page": 352
+  },
+  {
    "key": "2025-2026 p.353 Photojournalism – Certificate of Achievement",
    "title": "Photojournalism",
    "award": "Certificate of Achievement",
@@ -375,7 +468,7 @@
     "Apply an entrepreneurial mindset that breeds creativity and innovation in the field of visual media design.",
     "Use terms and concepts related to functional areas of entrepreneurship necessary for startups.",
     "Analyze the marketing environment to identify entrepreneurial opportunities and areas for growth and development.",
-    "Develop an agile and lean business plan for startup project/ enterprise that is ready for pitching.",
+    "Develop an agile and lean business plan for startup project/enterprise that is ready for pitching.",
     "Compare different entrepreneurship pathways in relation to a project or business idea."
    ],
    "edition": "2025-2026",
@@ -5078,7 +5171,7 @@
    ],
    "outcomes": [
     "Develop and maintain web applications according to industry standards.",
-    "Apply techniques to add interactivity to web applications via scripting programs and/or use of libraries/ frameworks.",
+    "Apply techniques to add interactivity to web applications via scripting programs and/or use of libraries/frameworks.",
     "Select and apply current JavaScript libraries/frameworks to web application projects maintaining usability and accessibility. 3.0"
    ],
    "edition": "2026-27",

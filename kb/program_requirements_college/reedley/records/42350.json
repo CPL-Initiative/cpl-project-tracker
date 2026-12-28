@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "utilize the appropriate entrepreneurial mindset to create business ideas and goals.",
+    "create a business plan with the following components: the executive summary, the organization plan, the marketing plan, and the financial plan.",
+    "identify procedures used in controlling cash flow in a small business.",
+    "solve revenue, break-even analyses, and cost computational problems by reading, interpreting, and analyzing financial statements or by developing pro-forma financial statements."
+   ],
    "careers": []
   },
   "blocks": [
@@ -193,5 +198,56 @@
    "Hours are as printed in the HOURS column. The total is 216.0 hours."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3148",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Small Business",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3148"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "utilize the appropriate entrepreneurial mindset to create business ideas and goals.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "create a business plan with the following components: the executive summary, the organization plan, the marketing plan, and the financial plan.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "identify procedures used in controlling cash flow in a small business.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "solve revenue, break-even analyses, and cost computational problems by reading, interpreting, and analyzing financial statements or by developing pro-forma financial statements.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

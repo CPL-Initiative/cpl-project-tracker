@@ -121,7 +121,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "apply scientific knowledge in providing prehospital and emergency medical care.",
+    "use effective communication and interpersonal skills with patients and other healthcare workers.",
+    "operate within the role of an entry-level provider of care and contributor to the emergency medical 2 service profession.",
+    "demonstrate high prehospital and emergency medical practice standards in skill performance and patient advocacy.",
+    "provide competent and safe care in a variety of settings to a group of patients with diverse needs across the lifespan by demonstrating knowledgeable decision-making and judgment based on critical thinking, clinical competence, accountability, and collaboration with the patient and healthcare team.",
+    "promote each student's personal and professional growth, health, and success.",
+    "promote the concept of lifelong learning, including the pursuit of advanced degrees and advanced practice in the health field.",
+    "prepare graduates eligible to seek licensure as EMTs and meet emergency medical service professional expectations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -178,5 +187,85 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": "39895340003"
+ "read_run": "39895340003",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Emergency Medical Technician; its 12 units are the award's",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EMT/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Emergency Medical Technician",
+   "printed_award": "CoA - Local",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "CT.EMT"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "apply scientific knowledge in providing prehospital and emergency medical care.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "use effective communication and interpersonal skills with patients and other healthcare workers.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "operate within the role of an entry-level provider of care and contributor to the emergency medical 2 service profession.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "demonstrate high prehospital and emergency medical practice standards in skill performance and patient advocacy.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "provide competent and safe care in a variety of settings to a group of patients with diverse needs across the lifespan by demonstrating knowledgeable decision-making and judgment based on critical thinking, clinical competence, accountability, and collaboration with the patient and healthcare team.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "promote each student's personal and professional growth, health, and success.",
+    "lines": [
+     14
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "promote the concept of lifelong learning, including the pursuit of advanced degrees and advanced practice in the health field.",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "prepare graduates eligible to seek licensure as EMTs and meet emergency medical service professional expectations.",
+    "lines": [
+     18
+    ]
+   }
+  ]
+ }
 }

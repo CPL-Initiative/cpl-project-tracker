@@ -140,7 +140,12 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding and ability to analyze crime, policies, procedures, and the people that shape the justice system.",
+    "Bridge policies and procedures with practical knowledge and apply that knowledge to prospective careers in the criminal justice sector.",
+    "Demonstrate the critical thinking skills necessary to effectively evaluate problems in the criminal justice system and provide solutions to these problems nationally and locally.",
+    "Create and contribute to an environment conducive and accepting of in-depth analysis and critique of social policy and social justice issues as it relates to socioeconomic status, race, gender, ethnicity, and culture."
+   ],
    "careers": [
     "criminal justice"
    ]
@@ -278,5 +283,56 @@
    "Many courses are marked '( Historical )' in the catalog; reviewer may check currency for the 2026-2027 year."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48774",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Administration of Justice",
+   "printed_award": "AS-T Degree - ADJUS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48774"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding and ability to analyze crime, policies, procedures, and the people that shape the justice system.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Bridge policies and procedures with practical knowledge and apply that knowledge to prospective careers in the criminal justice sector.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the critical thinking skills necessary to effectively evaluate problems in the criminal justice system and provide solutions to these problems nationally and locally.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Create and contribute to an environment conducive and accepting of in-depth analysis and critique of social policy and social justice issues as it relates to socioeconomic status, race, gender, ethnicity, and culture.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

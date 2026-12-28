@@ -152,7 +152,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, encompassing academic proficiency, critical thinking, understanding of information literacy and intercultural understanding.",
+    "explore connections between different disciplines and demonstrate knowledge of the health sciences through oral and written academic work.",
+    "gain proficiency in foundational knowledge of human biology and physiology, efficiently access information, critically evaluate information, and ethically use information."
+   ],
    "careers": [],
    "ge_overlap": true
   },
@@ -498,5 +503,56 @@
    "words": "Complete a total of 18 units from List A, List B, and List C"
   }
  ],
- "read_run": 39966331452
+ "read_run": 39966331452,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.LPHS/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Liberal Arts: Pathway to Health Sciences",
+   "printed_award": "A.A. Local Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AA.LPHS"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "foster the ability to articulate thoughts and opinions clearly to varied audiences via spoken, written, visual and other forms of communication.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "develop proficiency in a diverse array of educational outcomes, encompassing advanced reasoning skills, comprehensive general education, foundational skills, encompassing academic proficiency, critical thinking, understanding of information literacy and intercultural understanding.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "explore connections between different disciplines and demonstrate knowledge of the health sciences through oral and written academic work.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "gain proficiency in foundational knowledge of human biology and physiology, efficiently access information, critically evaluate information, and ethically use information.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

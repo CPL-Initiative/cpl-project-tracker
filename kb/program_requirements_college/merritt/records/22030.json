@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recall, list, and define common terms used in the field of corrections",
+    "Compare and contrast the various historical efforts and contemporary trends in corrections as they apply to punishment and reduction of recidivism",
+    "Articulate the purposes and importance of the ethical application of laws, policies, procedures, and operational techniques to the investigation, detection, rehabilitation, or punishment of criminal offenders."
+   ],
    "careers": [
     "Correctional Officers",
     "Counselors",
@@ -345,5 +349,49 @@
    "Many listed courses are marked '( Historical )' on the catalog page; reviewer may want to confirm they remain current for 2026-2027."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48776",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Administration of Justice: Corrections",
+   "printed_award": "Certificate of Achievement - ADJUS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48776"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recall, list, and define common terms used in the field of corrections",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Compare and contrast the various historical efforts and contemporary trends in corrections as they apply to punishment and reduction of recidivism",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Articulate the purposes and importance of the ethical application of laws, policies, procedures, and operational techniques to the investigation, detection, rehabilitation, or punishment of criminal offenders.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

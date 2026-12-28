@@ -1,0 +1,1113 @@
+{
+ "_readme": "The learning outcomes Feather River College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Feather River College",
+ "slug": "feather_river",
+ "road": "catalog_page",
+ "source": "each empty record's own program in the catalog",
+ "read_date": "2026-12-27",
+ "read_runs": [
+  "52179813313"
+ ],
+ "pages_not_read": [],
+ "counts": {
+  "programs": 43,
+  "with_outcomes": 41,
+  "with_control_number": 0,
+  "outcomes": 184
+ },
+ "programs": [
+  {
+   "key": "1769",
+   "title": "General Studies: Arts and Humanities Emphasis",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1769",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify, describe, and analyze significant works, people, ideas, and events in their cultural contexts",
+    "Effectively communicate an understanding of culture as expressed in arts and letters in global and comparative perspectives",
+    "Critically analyze individual belief systems by comparing diverse perspectives and considering cultural and historical complexities."
+   ],
+   "outcomes": [
+    "Identify, describe, and analyze significant works, people, ideas, and events in their cultural contexts",
+    "Effectively communicate an understanding of culture as expressed in arts and letters in global and comparative perspectives",
+    "Critically analyze individual belief systems by comparing diverse perspectives and considering cultural and historical complexities."
+   ],
+   "entry": "General Studies: Arts and Humanities Emphasis - A.A.",
+   "headings": 1,
+   "page_sha256": "ff436625c7a462d3ffd65a84a174aaaecff9dbfff0f09352c61af506bf845604"
+  },
+  {
+   "key": "1770",
+   "title": "Hatchery Technician",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1770",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Proficiently manage fish health through feed control.",
+    "Spawn various species of fish for production.",
+    "Conduct minor facility construction or repair.",
+    "Make water quality measurements and make production decisions based on the collected data.",
+    "Maintain fish life support systems."
+   ],
+   "outcomes": [
+    "Proficiently manage fish health through feed control.",
+    "Spawn various species of fish for production.",
+    "Conduct minor facility construction or repair.",
+    "Make water quality measurements and make production decisions based on the collected data.",
+    "Maintain fish life support systems."
+   ],
+   "entry": "Hatchery Technician - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "862b07ee28946f5fa593b04a6df7eddde8becc403db49cd98652c1173caeca22"
+  },
+  {
+   "key": "1771",
+   "title": "CalGETC",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1771",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "CalGETC - Certificate of Achievement",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "1772",
+   "title": "Allied Health",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1772",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate effective written and oral communication in a culturally competent manner.",
+    "Apply knowledge of foundational scientific courses, including identifying and describing the structure and function of human body systems.",
+    "Demonstrate proficient laboratory techniques within a given Allied Health pathway.",
+    "Pursue further education opportunities in Allied Health career pathways."
+   ],
+   "outcomes": [
+    "Demonstrate effective written and oral communication in a culturally competent manner.",
+    "Apply knowledge of foundational scientific courses, including identifying and describing the structure and function of human body systems.",
+    "Demonstrate proficient laboratory techniques within a given Allied Health pathway.",
+    "Pursue further education opportunities in Allied Health career pathways."
+   ],
+   "entry": "Allied Health - A.S.",
+   "headings": 1,
+   "page_sha256": "50166fc06f7bbaaab959d02e056ca6b606c5e5f45c74428fc738dc2db97227f0"
+  },
+  {
+   "key": "1774",
+   "title": "Agriculture Business",
+   "award": "A.S.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1774",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Develop the ability to analyze data, solve problems, apply critical reading, writing, and oral language skills in agriculture business.",
+    "Explain the distinct functional areas of agriculture business and how they work together to create a sustainable organizational structure.",
+    "Demonstrate appropriate research skills by systematically collecting, organizing, and presenting appropriate data from a variety of sources including independent research, written journals and the internet.",
+    "Discuss the importance of ethics and social responsibility in an agriculture business context.",
+    "Develop skills that prepare them to gain employment in a field that pertains to agriculture business knowledge and skills or transfer to a college of agriculture at a four-year university."
+   ],
+   "outcomes": [
+    "Develop the ability to analyze data, solve problems, apply critical reading, writing, and oral language skills in agriculture business.",
+    "Explain the distinct functional areas of agriculture business and how they work together to create a sustainable organizational structure.",
+    "Demonstrate appropriate research skills by systematically collecting, organizing, and presenting appropriate data from a variety of sources including independent research, written journals and the internet.",
+    "Discuss the importance of ethics and social responsibility in an agriculture business context.",
+    "Develop skills that prepare them to gain employment in a field that pertains to agriculture business knowledge and skills or transfer to a college of agriculture at a four-year university."
+   ],
+   "entry": "Agriculture Business - A.S.-T",
+   "headings": 1,
+   "page_sha256": "c00eb12a9b460b7ffb0be08b695e96ef93773da505d8db32f59af6a3fbbee0e1"
+  },
+  {
+   "key": "1776",
+   "title": "Agricultural Studies",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1776",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate theoretical knowledge and practical experience in modern procedures reflecting the technology and science-based nature of agriculture and animal resource management.",
+    "Demonstrate knowledge of concepts and theories with a balance between production and protection of soil, plant, and animal resources.",
+    "Analyze data and solve problems related to the agricultural field utilizing the scientific method.",
+    "Think critically and develop reading, writing, and oral language skills in the agriculture occupational context.",
+    "Enter employment in a field of agriculture or advance to a bachelor's degree program in agriculture."
+   ],
+   "outcomes": [
+    "Demonstrate theoretical knowledge and practical experience in modern procedures reflecting the technology and science-based nature of agriculture and animal resource management.",
+    "Demonstrate knowledge of concepts and theories with a balance between production and protection of soil, plant, and animal resources.",
+    "Analyze data and solve problems related to the agricultural field utilizing the scientific method.",
+    "Think critically and develop reading, writing, and oral language skills in the agriculture occupational context.",
+    "Enter employment in a field of agriculture or advance to a bachelor's degree program in agriculture."
+   ],
+   "entry": "Agricultural Studies - A.S.",
+   "headings": 1,
+   "page_sha256": "3d1919a2c789b612f66a7d8d0433e3478b2015649a95e4af8d305503e353fd46"
+  },
+  {
+   "key": "1783",
+   "title": "Fundamentals of Horse Training Skills",
+   "award": "Certificate of Specialization",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1783",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate practical application and skills for successful horse training practices.",
+    "Develop an ability to analyze data and solve problems related to fundamentals in horse training skills."
+   ],
+   "outcomes": [
+    "Demonstrate practical application and skills for successful horse training practices.",
+    "Develop an ability to analyze data and solve problems related to fundamentals in horse training skills."
+   ],
+   "entry": "Fundamentals of Horse Training Skills - Certificate of Specialization",
+   "headings": 1,
+   "page_sha256": "2a844e57e219fe165140f7f19ae33c8f525e2a0bb539f5fe72a3c7adb2cd520a"
+  },
+  {
+   "key": "1784",
+   "title": "Forestry Technician",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1784",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate knowledge of plant and forest biology and ecology",
+    "Demonstrate knowledge about sustainable, multiple-use forest resource management",
+    "Demonstrate knowledge about forest management in the context of global climate change and with the goal of reducing wildfire risk",
+    "Achieve preparation for employment as a forestry or fuels technician at the GS-4 level for the USFS and in other related positions"
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of plant and forest biology and ecology",
+    "Demonstrate knowledge about sustainable, multiple-use forest resource management",
+    "Demonstrate knowledge about forest management in the context of global climate change and with the goal of reducing wildfire risk",
+    "Achieve preparation for employment as a forestry or fuels technician at the GS-4 level for the USFS and in other related positions"
+   ],
+   "entry": "Forestry Technician - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "b6be0fbd505fe90a9ff25d08ea9a2edb59da1ae95999ed4d1a4b3a9f3fbe87b7"
+  },
+  {
+   "key": "1785",
+   "title": "Forensic Crime Scene Investigation",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1785",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze the relationship of science and the law in the concept of justice.",
+    "Apply the principles of forensic science with crime scene investigation techniques.",
+    "Employ the tools and skills necessary to detect, collect, and preserve evidence, and crime scene security.",
+    "Examine the evidentiary value of serology, entomology, photography, questioned documents, latent fingerprint examination, blood stain patterns, and firearms."
+   ],
+   "outcomes": [
+    "Analyze the relationship of science and the law in the concept of justice.",
+    "Apply the principles of forensic science with crime scene investigation techniques.",
+    "Employ the tools and skills necessary to detect, collect, and preserve evidence, and crime scene security.",
+    "Examine the evidentiary value of serology, entomology, photography, questioned documents, latent fingerprint examination, blood stain patterns, and firearms."
+   ],
+   "entry": "Forensic Crime Scene Investigation - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "f1eb5358959a654ba6ad574103ab41990a5644cf34dc3260a978d9aa975ace5c"
+  },
+  {
+   "key": "1786",
+   "title": "Fire and Fuels Technician",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1786",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate knowledge of basic forestry and fire ecology principles.",
+    "Plan and utilize safe and effective practices for prescribed fire to achieve land management goals.",
+    "Demonstrate the knowledge necessary to receive NWCG certifications in basic firefighter training and beyond."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of basic forestry and fire ecology principles.",
+    "Plan and utilize safe and effective practices for prescribed fire to achieve land management goals.",
+    "Demonstrate the knowledge necessary to receive NWCG certifications in basic firefighter training and beyond."
+   ],
+   "entry": "Fire and Fuels Technician - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "6c2fcac6d543dd2075a35ad4bb8b94d7601dfc0d5ed97b61bd347556ec76331c"
+  },
+  {
+   "key": "1788",
+   "title": "Equine Studies",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1788",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate proficiency in practical application and skills for successful equine practices.",
+    "Demonstrate an understanding of the equine industry and knowledge of related vocabulary and terminology.",
+    "Integrate practical applications and skills to develop the relationship between horses and humans in a learning and changing environment.",
+    "Analyze data, solve problems, apply critical reading, writing, and oral language skills in the equine science occupational context.",
+    "Gain employment in a field that pertains to agriculture or equine science or transfer to a college of agriculture at a four-year university."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in practical application and skills for successful equine practices.",
+    "Demonstrate an understanding of the equine industry and knowledge of related vocabulary and terminology.",
+    "Integrate practical applications and skills to develop the relationship between horses and humans in a learning and changing environment.",
+    "Analyze data, solve problems, apply critical reading, writing, and oral language skills in the equine science occupational context.",
+    "Gain employment in a field that pertains to agriculture or equine science or transfer to a college of agriculture at a four-year university."
+   ],
+   "entry": "Equine Studies - A.S.",
+   "headings": 1,
+   "page_sha256": "e636b69ee4fc39cab3448f3c0a43c3027823672d2745d446f6d5ed2af2285efd"
+  },
+  {
+   "key": "1792",
+   "title": "Environmental Studies",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1792",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate a quantitative and qualitative understanding of the fundamentals of natural science and resource management that will provide a foundation for a career in natural resources or environmental management.",
+    "Use tools, applications, and programs that are appropriate to environmental measurement and analysis.",
+    "Communicate across various environmental disciplines using appropriate terms, ideas, and theories, allowing students to be competitive in an increasingly interrelated and demanding environmental job market.",
+    "Discuss and explain the importance of responsibly managing critical natural resources, including the historical context as well as laws and polices that influence modern resource management.",
+    "Develop an ecological identity, establish professional and educational goals, and identify a career track to help cement the student’s sense of place in the environmental fields and provide direction toward a constructive career in their chosen field.",
+    "Describe and explain concepts, ideas, theories, and research to a variety of audiences in written and verbal delivery.",
+    "Collaborate with groups of varying sizes to gather and analyze data and present information."
+   ],
+   "outcomes": [
+    "Demonstrate a quantitative and qualitative understanding of the fundamentals of natural science and resource management that will provide a foundation for a career in natural resources or environmental management.",
+    "Use tools, applications, and programs that are appropriate to environmental measurement and analysis.",
+    "Communicate across various environmental disciplines using appropriate terms, ideas, and theories, allowing students to be competitive in an increasingly interrelated and demanding environmental job market.",
+    "Discuss and explain the importance of responsibly managing critical natural resources, including the historical context as well as laws and polices that influence modern resource management.",
+    "Develop an ecological identity, establish professional and educational goals, and identify a career track to help cement the student’s sense of place in the environmental fields and provide direction toward a constructive career in their chosen field.",
+    "Describe and explain concepts, ideas, theories, and research to a variety of audiences in written and verbal delivery.",
+    "Collaborate with groups of varying sizes to gather and analyze data and present information."
+   ],
+   "entry": "Environmental Studies - A.S.",
+   "headings": 1,
+   "page_sha256": "812b01bb83a0d085e43816d19472746beed3e079d064593c403b805785da5794"
+  },
+  {
+   "key": "1793",
+   "title": "Environmental Science",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1793",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate a quantitative and qualitative understanding of the fundamentals of biological and physical science that will provide required knowledge to move forward in scientific disciplines.",
+    "Use tools, applications and programs that are appropriate to environmental measurement and analysis.",
+    "Communicate across various environmental disciplines using appropriate terms, ideas, and theories, allowing them to be competitive in an increasingly interrelated and competitive environmental job market.",
+    "Discuss and explain the importance of responsibly managing critical natural resources: striving toward a balance between meeting today’s needs while ensuring ecosystem health and resource plentitude for future generations.",
+    "Develop an ecological identity, establish professional and educational goals, and identify a career track to help cement the student’s sense of place in the environmental fields, and provide direction toward a constructive career in their chosen field.",
+    "Describe and explain concepts, ideas, theories, and research to a variety of audiences in written and verbal delivery.",
+    "Collaborate with groups of varying sizes to gather and analyze data and present information."
+   ],
+   "outcomes": [
+    "Demonstrate a quantitative and qualitative understanding of the fundamentals of biological and physical science that will provide required knowledge to move forward in scientific disciplines.",
+    "Use tools, applications and programs that are appropriate to environmental measurement and analysis.",
+    "Communicate across various environmental disciplines using appropriate terms, ideas, and theories, allowing them to be competitive in an increasingly interrelated and competitive environmental job market.",
+    "Discuss and explain the importance of responsibly managing critical natural resources: striving toward a balance between meeting today’s needs while ensuring ecosystem health and resource plentitude for future generations.",
+    "Develop an ecological identity, establish professional and educational goals, and identify a career track to help cement the student’s sense of place in the environmental fields, and provide direction toward a constructive career in their chosen field.",
+    "Describe and explain concepts, ideas, theories, and research to a variety of audiences in written and verbal delivery.",
+    "Collaborate with groups of varying sizes to gather and analyze data and present information."
+   ],
+   "entry": "Environmental Science - A.S.",
+   "headings": 1,
+   "page_sha256": "144e961ed1c42b5387e1288f4e1de83f17fb94d2928cbdb5a10d0dd37a7c1b73"
+  },
+  {
+   "key": "1796",
+   "title": "Ecological Farming",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1796",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate application of sustainable techniques specific to high altitude crop production.",
+    "Evaluate the complexities of managing a small farm, including product and market development, and appropriate technologies.",
+    "Analyze the food system and how small farms can be used as a tool for positive social, economic, and environmental change."
+   ],
+   "outcomes": [
+    "Demonstrate application of sustainable techniques specific to high altitude crop production.",
+    "Evaluate the complexities of managing a small farm, including product and market development, and appropriate technologies.",
+    "Analyze the food system and how small farms can be used as a tool for positive social, economic, and environmental change."
+   ],
+   "entry": "Ecological Farming - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "6f7a7d099c37f15039d878cdefd057e7d8359ad7c4a3a5126a8826c85f6655fc"
+  },
+  {
+   "key": "1797",
+   "title": "Early Childhood Education",
+   "award": "A.S.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1797",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+    "Establish and maintain safe and healthy learning environments for young children.",
+    "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environments and activities based on the developmental needs of children.",
+    "Apply effective guidance, problem solving and interaction strategies that support children’s social learning, identity and self-confidence.",
+    "Demonstrate linguistically and culturally relevant, inclusive and anti-bias practices in working with children and families.",
+    "Articulate the significance of promoting partnerships between programs, teachers, families and their communities.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "Students seeking a baccalaureate in a similar discipline will successfully complete the transfer process to a four year institution (As-T degree only)."
+   ],
+   "outcomes": [
+    "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+    "Establish and maintain safe and healthy learning environments for young children.",
+    "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environments and activities based on the developmental needs of children.",
+    "Apply effective guidance, problem solving and interaction strategies that support children’s social learning, identity and self-confidence.",
+    "Demonstrate linguistically and culturally relevant, inclusive and anti-bias practices in working with children and families.",
+    "Articulate the significance of promoting partnerships between programs, teachers, families and their communities.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "Students seeking a baccalaureate in a similar discipline will successfully complete the transfer process to a four year institution (As-T degree only)."
+   ],
+   "entry": "Early Childhood Education - A.S.-T",
+   "headings": 1,
+   "page_sha256": "65b295e1d20bebc91b2b5801f8d967e2f92d40cf19f7eb1351ead422d881950f"
+  },
+  {
+   "key": "1801",
+   "title": "Business",
+   "award": "A.S.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1801",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify the role of business in society from the local level to the diverse global economy.",
+    "Demonstrate analytical and critical thinking skills involved when making business decisions.",
+    "Apply effective interpersonal communication skills to build professional relationships and participate competently in work teams.",
+    "Explain the distinct functional areas of business and how they work together to create a sustainable organizational structure.",
+    "Employ technology as a tool to increase efficiency and productivity.",
+    "Discuss the importance of ethics and social responsibility in a business context."
+   ],
+   "outcomes": [
+    "Identify the role of business in society from the local level to the diverse global economy.",
+    "Demonstrate analytical and critical thinking skills involved when making business decisions.",
+    "Apply effective interpersonal communication skills to build professional relationships and participate competently in work teams.",
+    "Explain the distinct functional areas of business and how they work together to create a sustainable organizational structure.",
+    "Employ technology as a tool to increase efficiency and productivity.",
+    "Discuss the importance of ethics and social responsibility in a business context."
+   ],
+   "entry": "Business - A.S.-T",
+   "headings": 1,
+   "page_sha256": "d1d6c90ed82a3b3f73f0438e4c5f2c77a7fc45b000e88459919bd10be541068e"
+  },
+  {
+   "key": "1803",
+   "title": "Business",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1803",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify the role of business in society - from the local level to the diverse global economy.",
+    "Demonstrate analytical and critical thinking skills involved when making business decisions.",
+    "Apply effective interpersonal communication skills to build professional relationships and participate competently in work teams.",
+    "Explain the distinct functional areas of business and how they work together to create a sustainable organizational structure.",
+    "Employ technology as a tool to increase efficiency and productivity.",
+    "Discuss the importance of ethics and social responsibility in a business context."
+   ],
+   "outcomes": [
+    "Identify the role of business in society - from the local level to the diverse global economy.",
+    "Demonstrate analytical and critical thinking skills involved when making business decisions.",
+    "Apply effective interpersonal communication skills to build professional relationships and participate competently in work teams.",
+    "Explain the distinct functional areas of business and how they work together to create a sustainable organizational structure.",
+    "Employ technology as a tool to increase efficiency and productivity.",
+    "Discuss the importance of ethics and social responsibility in a business context."
+   ],
+   "entry": "Business - A.A.",
+   "headings": 1,
+   "page_sha256": "ef3a3485c0d6974508f0cea27c3556ce010186868e00c9c1d2ffb593dab329fe"
+  },
+  {
+   "key": "1804",
+   "title": "Biological Science Technician",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1804",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate knowledge of basic plant and animal biology and ecology",
+    "Demonstrate knowledge about wildlife research and management",
+    "Achieve preparation for employment as a biological science technician at the GS-4 level for the USFS and in other related positions"
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of basic plant and animal biology and ecology",
+    "Demonstrate knowledge about wildlife research and management",
+    "Achieve preparation for employment as a biological science technician at the GS-4 level for the USFS and in other related positions"
+   ],
+   "entry": "Biological Science Technician - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "38fdaa8dd877a1966f13c2765587a23a4a887ecc2f326113be35b93d47f1c8f3"
+  },
+  {
+   "key": "1808",
+   "title": "Administration of Justice",
+   "award": "A.S.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1808",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Communication: Written and oral communication skills in disciplines and professions related to the Criminal Justice System. This includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "Multidisciplinary perspective: The ability to speak the language of the various disciplines representing the Criminal Justice system keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "Knowledge: A quantitative and qualitative understanding of how the Criminal Justice System functions, how technology is used, how public policy drives the system, and how the various system components ensure safe and high-quality communities.",
+    "Application skills: Proficiency in disciplines related to the Criminal Justice System is an outcome of quality practice. Investigative skills are taught and practiced regularly at FRC, both in mock crime scenes and the classroom.",
+    "Professional ethics: Ethical considerations of all related Criminal Justice System disciplines will be the focal point of AJ students’ studies. Ethical considerations are the very core of decisions involving police powers. FRC students are encouraged to question the intended and unintended consequences of the Criminal Justice system.",
+    "Understanding multiculturalism: An appreciation for responsibly interacting and respecting the diverse populations of the community, understanding the tensions that may exist between minority communities and the police, striving toward a balance between meeting today’s needs for law enforcement and respecting human rights."
+   ],
+   "outcomes": [
+    "Communication: Written and oral communication skills in disciplines and professions related to the Criminal Justice System. This includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "Multidisciplinary perspective: The ability to speak the language of the various disciplines representing the Criminal Justice system keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "Knowledge: A quantitative and qualitative understanding of how the Criminal Justice System functions, how technology is used, how public policy drives the system, and how the various system components ensure safe and high-quality communities.",
+    "Application skills: Proficiency in disciplines related to the Criminal Justice System is an outcome of quality practice. Investigative skills are taught and practiced regularly at FRC, both in mock crime scenes and the classroom.",
+    "Professional ethics: Ethical considerations of all related Criminal Justice System disciplines will be the focal point of AJ students’ studies. Ethical considerations are the very core of decisions involving police powers. FRC students are encouraged to question the intended and unintended consequences of the Criminal Justice system.",
+    "Understanding multiculturalism: An appreciation for responsibly interacting and respecting the diverse populations of the community, understanding the tensions that may exist between minority communities and the police, striving toward a balance between meeting today’s needs for law enforcement and respecting human rights."
+   ],
+   "entry": "Administration of Justice - A.S.-T",
+   "headings": 1,
+   "page_sha256": "0382eb59173cfa2e687b04767ec7f0db3741e9ce1a6f579aae86a934b0281ebe"
+  },
+  {
+   "key": "1809",
+   "title": "Administration of Justice",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1809",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Communication: Written and oral communication skills in disciplines and professions related to the Criminal Justice System. This includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "Multidisciplinary perspective: The ability to speak the language of the various disciplines representing the Criminal Justice system keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "Knowledge: A quantitative and qualitative understanding of how the Criminal Justice System functions, how technology is used, how public policy drives the system, and how the various system components ensure safe and high-quality communities.",
+    "Application skills: Proficiency in disciplines related to the Criminal Justice System is an outcome of quality practice. Investigative skills are taught and practiced regularly at FRC, both in mock crime scenes and the classroom.",
+    "Professional ethics: Ethical considerations of all related Criminal Justice System disciplines will be the focal point of AJ students’ studies. Ethical considerations are the very core of decisions involving police powers. FRC students are encouraged to question the intended and unintended consequences of the Criminal Justice system.",
+    "Understanding multiculturalism: An appreciation for responsibly interacting and respecting the diverse populations of the community, understanding the tensions that may exist between minority communities and the police, striving toward a balance between meeting today’s needs for law enforcement and respecting human rights."
+   ],
+   "outcomes": [
+    "Communication: Written and oral communication skills in disciplines and professions related to the Criminal Justice System. This includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "Multidisciplinary perspective: The ability to speak the language of the various disciplines representing the Criminal Justice system keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "Knowledge: A quantitative and qualitative understanding of how the Criminal Justice System functions, how technology is used, how public policy drives the system, and how the various system components ensure safe and high-quality communities.",
+    "Application skills: Proficiency in disciplines related to the Criminal Justice System is an outcome of quality practice. Investigative skills are taught and practiced regularly at FRC, both in mock crime scenes and the classroom.",
+    "Professional ethics: Ethical considerations of all related Criminal Justice System disciplines will be the focal point of AJ students’ studies. Ethical considerations are the very core of decisions involving police powers. FRC students are encouraged to question the intended and unintended consequences of the Criminal Justice system.",
+    "Understanding multiculturalism: An appreciation for responsibly interacting and respecting the diverse populations of the community, understanding the tensions that may exist between minority communities and the police, striving toward a balance between meeting today’s needs for law enforcement and respecting human rights."
+   ],
+   "entry": "Administration of Justice - A.A.",
+   "headings": 1,
+   "page_sha256": "4b5dc565906578c92836d0f2254391f55ecc3f744f12376dd211ecd3e76772f7"
+  },
+  {
+   "key": "1813",
+   "title": "Outdoor Recreation Leadership",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1813",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Leadership: Assess a group & situation to determine what is needed to reach goals while maintaining emotional & physical safety.",
+    "Communication: Demonstrate competence in speaking, writing, and use of computers that will lead to successful employment in an entry-level position.",
+    "Application: Actively apply knowledge & practiced skills in a variety of settings.",
+    "Knowledge: Demonstrate knowledge of concepts and theories in recreation.",
+    "Involvement: Demonstrate knowledge of issues related to the recreation field, develop opinions about them, and advocate for that position.",
+    "Environment: Develop a philosophy & life style that reflects an understanding of the effect humans have on the environment, trying to mediate the harmful consequences of human behavior."
+   ],
+   "outcomes": [
+    "Leadership: Assess a group & situation to determine what is needed to reach goals while maintaining emotional & physical safety.",
+    "Communication: Demonstrate competence in speaking, writing, and use of computers that will lead to successful employment in an entry-level position.",
+    "Application: Actively apply knowledge & practiced skills in a variety of settings.",
+    "Knowledge: Demonstrate knowledge of concepts and theories in recreation.",
+    "Involvement: Demonstrate knowledge of issues related to the recreation field, develop opinions about them, and advocate for that position.",
+    "Environment: Develop a philosophy & life style that reflects an understanding of the effect humans have on the environment, trying to mediate the harmful consequences of human behavior."
+   ],
+   "entry": "Outdoor Recreation Leadership - A.A.",
+   "headings": 1,
+   "page_sha256": "45006641ddfc22de729acf6fae8a3fb64bd11c25b731e1bbeafa1d9c4ae4b500"
+  },
+  {
+   "key": "1814",
+   "title": "Social Work and Human Services",
+   "award": "A.A.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1814",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Define the functions of social service delivery systems.",
+    "Describe the ethical and legal issues confronted by social workers and social service providers.",
+    "Analyze public policy issues, complexities and controversies affecting social service agencies and their clients.",
+    "Analyze individual and collective behavior as related to social services using various theories, models, and perspectives.",
+    "Identify the community resources used in assisting clients.",
+    "Demonstrate effective individual and group setting interpersonal and social skills in interactions with a demographically diverse population."
+   ],
+   "outcomes": [
+    "Define the functions of social service delivery systems.",
+    "Describe the ethical and legal issues confronted by social workers and social service providers.",
+    "Analyze public policy issues, complexities and controversies affecting social service agencies and their clients.",
+    "Analyze individual and collective behavior as related to social services using various theories, models, and perspectives.",
+    "Identify the community resources used in assisting clients.",
+    "Demonstrate effective individual and group setting interpersonal and social skills in interactions with a demographically diverse population."
+   ],
+   "entry": "Social Work and Human Services - A.A.-T",
+   "headings": 1,
+   "page_sha256": "87cc9dcea1bcad376db9ffd0efb0959660a9d72c7641074d3e59927d7b26adec"
+  },
+  {
+   "key": "1817",
+   "title": "History",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1817",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify significant events, people, and places in history;",
+    "Comprehend the connections, contributions, and experiences of various regions, ethnicities, races and genders in the creation of the modern world.",
+    "Interpret and extract meaning from primary and secondary sources;",
+    "Appraise the connections between the past and the present through (written and orally) clearly and accurately about history."
+   ],
+   "outcomes": [
+    "Identify significant events, people, and places in history;",
+    "Comprehend the connections, contributions, and experiences of various regions, ethnicities, races and genders in the creation of the modern world.",
+    "Interpret and extract meaning from primary and secondary sources;",
+    "Appraise the connections between the past and the present through (written and orally) clearly and accurately about history."
+   ],
+   "entry": "History - A.A.",
+   "headings": 1,
+   "page_sha256": "49fa627e33743aae4f1233a35d071c826e38b5d8a5fd053c0681333c1249562c"
+  },
+  {
+   "key": "1818",
+   "title": "Geology",
+   "award": "A.S.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1818",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Understand and be able to recognize and explain basic Earth processes, materials, and hazards, etc.",
+    "Understand the scientific process and how scientific data is collected and analyzed",
+    "Possess the quantitative and physical science background to succeed in upper division geologic course work"
+   ],
+   "outcomes": [
+    "Understand and be able to recognize and explain basic Earth processes, materials, and hazards, etc.",
+    "Understand the scientific process and how scientific data is collected and analyzed",
+    "Possess the quantitative and physical science background to succeed in upper division geologic course work"
+   ],
+   "entry": "Geology - A.S.-T",
+   "headings": 1,
+   "page_sha256": "f42d3a4d89e486c0719234a69fb911fea44db971eeac26ce94075f5154ad8162"
+  },
+  {
+   "key": "1819",
+   "title": "Geology",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1819",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Understand and be able to recognize and explain basic Earth processes, materials, and hazards, etc.",
+    "Understand the scientific process and how scientific data is collected and analyzed",
+    "Possess the quantitative and physical science background to succeed in upper division geologic course work"
+   ],
+   "outcomes": [
+    "Understand and be able to recognize and explain basic Earth processes, materials, and hazards, etc.",
+    "Understand the scientific process and how scientific data is collected and analyzed",
+    "Possess the quantitative and physical science background to succeed in upper division geologic course work"
+   ],
+   "entry": "Geology - A.S.",
+   "headings": 1,
+   "page_sha256": "233ccc28a10e833b83ea73514a0180d64bea890b3b7919b2e44841ba6f373dea"
+  },
+  {
+   "key": "1820",
+   "title": "Geography",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1820",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Understand and be able to recognize and explain basic physical, biological, social and political Earth processes",
+    "Recognize spatial patterns of physical, biological, social and political phenomena on Earth",
+    "Understand how to read and make maps",
+    "Be able to use geographic information systems to answer geographic questions"
+   ],
+   "outcomes": [
+    "Understand and be able to recognize and explain basic physical, biological, social and political Earth processes",
+    "Recognize spatial patterns of physical, biological, social and political phenomena on Earth",
+    "Understand how to read and make maps",
+    "Be able to use geographic information systems to answer geographic questions"
+   ],
+   "entry": "Geography - A.A.",
+   "headings": 1,
+   "page_sha256": "633d6c2e19f2107cc004513d80554d6daeb29c55daed56d066df4950d29bc938"
+  },
+  {
+   "key": "1821",
+   "title": "General Studies: Social and Behavioral Sciences Emphasis",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1821",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify, describe, and recognize the use of methods, approaches, and assumptions within social science disciplines",
+    "Effectively communicate an understanding of the complexity and interrelatedness of social institutions and their evolution",
+    "Critically analyze and compare concepts of human behavior over time and across cultures, and disciplines"
+   ],
+   "outcomes": [
+    "Identify, describe, and recognize the use of methods, approaches, and assumptions within social science disciplines",
+    "Effectively communicate an understanding of the complexity and interrelatedness of social institutions and their evolution",
+    "Critically analyze and compare concepts of human behavior over time and across cultures, and disciplines"
+   ],
+   "entry": "General Studies: Social and Behavioral Sciences Emphasis - A.A.",
+   "headings": 1,
+   "page_sha256": "3f662ac8e78d5cc77752a24a5ba44fc292c3ed2d827a1b57ff0d5a9ce9ef186d"
+  },
+  {
+   "key": "1822",
+   "title": "English",
+   "award": "A.A.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1822",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Comprehend cultural and literary background of the English-speaking world.",
+    "In English, use written and verbal expression to communicate information factually, argumentatively, and creatively.",
+    "In English, read, comprehend, interpret, and respond to a wide variety of materials touching on literary knowledge, society, culture, the arts, history, gender, politics, and philosophy."
+   ],
+   "outcomes": [
+    "Comprehend cultural and literary background of the English-speaking world.",
+    "In English, use written and verbal expression to communicate information factually, argumentatively, and creatively.",
+    "In English, read, comprehend, interpret, and respond to a wide variety of materials touching on literary knowledge, society, culture, the arts, history, gender, politics, and philosophy."
+   ],
+   "entry": "English - A.A.-T",
+   "headings": 1,
+   "page_sha256": "d4adeef9d26abde6ef556303228ab08fbd844814897d1b8d21105a85c96c6039"
+  },
+  {
+   "key": "1826",
+   "title": "Mathematics",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1826",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "entry": "Mathematics - A.S.",
+   "headings": 0,
+   "page_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "key": "1827",
+   "title": "Anthropology",
+   "award": "A.A.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1827",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Describe the interrelated sub-disciplines of cultural anthropology, biological anthropology, linguistics, and archaeology.",
+    "Discuss the evolution of the human species and its antecedents and their relationships to other non-human primates.",
+    "Analyze the processes that lead to cross-cultural differences."
+   ],
+   "outcomes": [
+    "Describe the interrelated sub-disciplines of cultural anthropology, biological anthropology, linguistics, and archaeology.",
+    "Discuss the evolution of the human species and its antecedents and their relationships to other non-human primates.",
+    "Analyze the processes that lead to cross-cultural differences."
+   ],
+   "entry": "Anthropology - A.A.-T",
+   "headings": 1,
+   "page_sha256": "0b2314408ee94b547631f398fa93450526e455ea1f870d05733a92fa2d063789"
+  },
+  {
+   "key": "1830",
+   "title": "Studio Arts",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1830",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Synthesize and apply visual principles in creating works of art through one or more of the following sub-disciplines: a. Drawing b. Painting c. Photography d. Mixed Media e. Design",
+    "Have a basic understanding of Western and non-Western art history, aesthetics, and art criticism.",
+    "Have supplementary knowledge of current artistic trends and movements of Modern art.",
+    "Have a developed sense for creative expression, technical skill building, conceptual development, and visual analysis.",
+    "Demonstrate appropriate use of art tools, materials and processes.",
+    "Achieve greater awareness of global and cultural traditions.",
+    "Create a portfolio of fine art and design."
+   ],
+   "outcomes": [
+    "Synthesize and apply visual principles in creating works of art through one or more of the following sub-disciplines: a. Drawing b. Painting c. Photography d. Mixed Media e. Design",
+    "Have a basic understanding of Western and non-Western art history, aesthetics, and art criticism.",
+    "Have supplementary knowledge of current artistic trends and movements of Modern art.",
+    "Have a developed sense for creative expression, technical skill building, conceptual development, and visual analysis.",
+    "Demonstrate appropriate use of art tools, materials and processes.",
+    "Achieve greater awareness of global and cultural traditions.",
+    "Create a portfolio of fine art and design."
+   ],
+   "entry": "Studio Arts - A.A.",
+   "headings": 1,
+   "page_sha256": "8248c573853b311655ea4e92c09720912a857eb86c79cda44086c7056b6c0dc5"
+  },
+  {
+   "key": "1831",
+   "title": "Sociology",
+   "award": "A.A.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1831",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze the interrelationships of individuals, social groups, social institutions, culture and society.",
+    "Use social science research methods and major sociological perspectives to analyze social relationships and social issues."
+   ],
+   "outcomes": [
+    "Analyze the interrelationships of individuals, social groups, social institutions, culture and society.",
+    "Use social science research methods and major sociological perspectives to analyze social relationships and social issues."
+   ],
+   "entry": "Sociology - A.A.-T",
+   "headings": 1,
+   "page_sha256": "49dd9dc1608262a6aaa2d7ac8342a70e31431d764ae0b0adcea8ae076771639a"
+  },
+  {
+   "key": "1834",
+   "title": "Sociology",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1834",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze the interrelationships of individuals, social groups, social institutions, culture and society.",
+    "Use social science research methods and major sociological perspectives to analyze social relationships and social issues."
+   ],
+   "outcomes": [
+    "Analyze the interrelationships of individuals, social groups, social institutions, culture and society.",
+    "Use social science research methods and major sociological perspectives to analyze social relationships and social issues."
+   ],
+   "entry": "Sociology - A.A.",
+   "headings": 1,
+   "page_sha256": "c5ef5776eea0a555cd0f44f0be1636995c22ae6ec09448e4ad82a0016c873571"
+  },
+  {
+   "key": "1835",
+   "title": "Political Science",
+   "award": "A.A.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1835",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify and define the core concepts of political science and government that apply to the state, national, and international levels.",
+    "Apply research methods and major theoretical perspectives to analyze political behavior, and the role of structures and institutions of power and governance."
+   ],
+   "outcomes": [
+    "Identify and define the core concepts of political science and government that apply to the state, national, and international levels.",
+    "Apply research methods and major theoretical perspectives to analyze political behavior, and the role of structures and institutions of power and governance."
+   ],
+   "entry": "Political Science - A.A.-T",
+   "headings": 1,
+   "page_sha256": "116b68dd7063e23883e3cd16e15a260794c59a4ec340f70fc8ab311e0bda752e"
+  },
+  {
+   "key": "1840",
+   "title": "Licensed Vocational Nursing",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1840",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Discuss the principles of physical and mental health nursing care.",
+    "Describe specific disease conditions including prevention, treatment, nursing care, and rehabilitation.",
+    "Demonstrate technical competence with the ability to perform nursing skills, including patient care procedures and medication administration in a safe and competent manner.",
+    "Demonstrate understand of the role of the Licensed Vocational Nurse in problem solving and critical thinking skills in clinical practice and to promote the physical, mental, emotional, and spiritual well-being of each patient to the highest level of independence.",
+    "Perform the professional role of the Licensed Vocational Nurse as a member of the health care team, and also an individual and a member of the community."
+   ],
+   "outcomes": [
+    "Discuss the principles of physical and mental health nursing care.",
+    "Describe specific disease conditions including prevention, treatment, nursing care, and rehabilitation.",
+    "Demonstrate technical competence with the ability to perform nursing skills, including patient care procedures and medication administration in a safe and competent manner.",
+    "Demonstrate understand of the role of the Licensed Vocational Nurse in problem solving and critical thinking skills in clinical practice and to promote the physical, mental, emotional, and spiritual well-being of each patient to the highest level of independence.",
+    "Perform the professional role of the Licensed Vocational Nurse as a member of the health care team, and also an individual and a member of the community."
+   ],
+   "entry": "Licensed Vocational Nursing - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "8e8ba615bd8dc9b04295c892be1b68fad59480657a6ca94089380aca738283d9"
+  },
+  {
+   "key": "1842",
+   "title": "Kinesiology",
+   "award": "A.A.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1842",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Communication: Student will be able to effectively communicate using written and oral communication skills in disciplines and professions related to health and Exercise studies; this includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "Multidisciplinary Perspective: The ability to speak the language of the various disciplines in health and Exercise studies keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "Knowledge: A quantitative and qualitative understanding of physical activity in relation to: exercise and skill movement.",
+    "Application Skills: Proficiency in disciplines related to Health and Exercise Studies will be taught and practiced regularly at FRC, through practicum experiences with the head athletic trainer and coaches in the profession.",
+    "Career Responsibility: A developed professional identity, with established professional and educational goals, and an identified career track will cement the student’s sense of place in Health and Exercise Studies, and provide direction toward a constructive and ethical career in their chosen field."
+   ],
+   "outcomes": [
+    "Communication: Student will be able to effectively communicate using written and oral communication skills in disciplines and professions related to health and Exercise studies; this includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "Multidisciplinary Perspective: The ability to speak the language of the various disciplines in health and Exercise studies keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "Knowledge: A quantitative and qualitative understanding of physical activity in relation to: exercise and skill movement.",
+    "Application Skills: Proficiency in disciplines related to Health and Exercise Studies will be taught and practiced regularly at FRC, through practicum experiences with the head athletic trainer and coaches in the profession.",
+    "Career Responsibility: A developed professional identity, with established professional and educational goals, and an identified career track will cement the student’s sense of place in Health and Exercise Studies, and provide direction toward a constructive and ethical career in their chosen field."
+   ],
+   "entry": "Kinesiology - A.A.-T",
+   "headings": 1,
+   "page_sha256": "d484582ad385c9de9a238fd67095dd715304a12ceac0f38494cd06edbca0e0bc"
+  },
+  {
+   "key": "1844",
+   "title": "Hydrologic Technician",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1844",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate knowledge of hydrology and stream ecology.",
+    "Explain scientific concepts related to hydrology and watershed function and restoration.",
+    "Achieve preparation for employment as a hydrology technician at the GS-4 level for the USFS and in other related positions"
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of hydrology and stream ecology.",
+    "Explain scientific concepts related to hydrology and watershed function and restoration.",
+    "Achieve preparation for employment as a hydrology technician at the GS-4 level for the USFS and in other related positions"
+   ],
+   "entry": "Hydrologic Technician - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "f384665742328640a85e4a4cf9d5b60398df633c0bf77de170fd3142bd9ff571"
+  },
+  {
+   "key": "1851",
+   "title": "Teacher",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1851",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+    "Establish and maintain safe and healthy learning environments for young children.",
+    "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environment and activities based on the developmental needs of children.",
+    "Apply effective guidance, problem solving and interaction strategies that support children's social learning, identity and self-confidence.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "Students seeking a baccalaureate in similar discipline will successfully complete the transfer process to a four year institution (AS_T degree only)."
+   ],
+   "outcomes": [
+    "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+    "Establish and maintain safe and healthy learning environments for young children.",
+    "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environment and activities based on the developmental needs of children.",
+    "Apply effective guidance, problem solving and interaction strategies that support children's social learning, identity and self-confidence.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "Students seeking a baccalaureate in similar discipline will successfully complete the transfer process to a four year institution (AS_T degree only)."
+   ],
+   "entry": "Teacher - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "cea4c79d001c9090531596dde4c8b823e5b8d87296f9863832c5ce8ab01f17e9"
+  },
+  {
+   "key": "1856",
+   "title": "Office Technology",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1856",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Resources: Identifies, organizes, plans, and allocates resources of time, money, material and facilities, and human resources.",
+    "Interpersonal: Works well with others by participating as a member of a team, teaching others new skills, serving clients and customers, demonstration leadership, negotiating, and working with diversity.",
+    "Information: Acquires and uses information by evaluating, organizing, maintaining, interpreting, managing, and communicating and accounting for information as well as using computers to process information.",
+    "Systems: Understands complex inter-relationships that include the ability to understand systems, such as how social, organizational, financial, technological, and marketing systems work and be able to operate effectively with them; monitors and corrects performance such as distinguishing trends and predicting impacts on systems operations; improves and designs systems, such as suggesting modifications to existing systems.",
+    "Technology: Works with a variety of technologies that may include selecting, applying, and/or maintaining and trouble-shooting equipment."
+   ],
+   "outcomes": [
+    "Resources: Identifies, organizes, plans, and allocates resources of time, money, material and facilities, and human resources.",
+    "Interpersonal: Works well with others by participating as a member of a team, teaching others new skills, serving clients and customers, demonstration leadership, negotiating, and working with diversity.",
+    "Information: Acquires and uses information by evaluating, organizing, maintaining, interpreting, managing, and communicating and accounting for information as well as using computers to process information.",
+    "Systems: Understands complex inter-relationships that include the ability to understand systems, such as how social, organizational, financial, technological, and marketing systems work and be able to operate effectively with them; monitors and corrects performance such as distinguishing trends and predicting impacts on systems operations; improves and designs systems, such as suggesting modifications to existing systems.",
+    "Technology: Works with a variety of technologies that may include selecting, applying, and/or maintaining and trouble-shooting equipment."
+   ],
+   "entry": "Office Technology - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "aa5ec498685954a72f8ac24a245036b6428cac0f22a489edab27cba91e8bb306"
+  },
+  {
+   "key": "1857",
+   "title": "Office Technology",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1857",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate expertise in the use of a variety of office technology tools",
+    "Use office technology to organize, manage, and communicate information",
+    "Collaborate effectively in office technology settings",
+    "Analyze office technology materials and tools",
+    "Use office technology to enhance personal and professional development"
+   ],
+   "outcomes": [
+    "Demonstrate expertise in the use of a variety of office technology tools",
+    "Use office technology to organize, manage, and communicate information",
+    "Collaborate effectively in office technology settings",
+    "Analyze office technology materials and tools",
+    "Use office technology to enhance personal and professional development"
+   ],
+   "entry": "Office Technology - A.S.",
+   "headings": 1,
+   "page_sha256": "077515acd92a6181d048dc3c202328d3491b2a9c67384d2b49df4c13c04a957f"
+  },
+  {
+   "key": "1901",
+   "title": "Political Science",
+   "award": "A.A.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1901",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify and define the core concepts of political science and government that apply to the state, national, and international levels.",
+    "Apply research methods and major theoretical perspectives to analyze political behavior, and the role of structures and institutions of power and governance."
+   ],
+   "outcomes": [
+    "Identify and define the core concepts of political science and government that apply to the state, national, and international levels.",
+    "Apply research methods and major theoretical perspectives to analyze political behavior, and the role of structures and institutions of power and governance."
+   ],
+   "entry": "Political Science - A.A.",
+   "headings": 1,
+   "page_sha256": "731e04d26ef1db062bdf243af89ce4cba8f961b6dd8a4c7d4566833bf1918098"
+  },
+  {
+   "key": "1905",
+   "title": "Vocational Nursing",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1905",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Explain the principles of physical and mental health nursing care.",
+    "Apply an understanding of specific disease conditions including prevention, diagnosis, treatment, nursing care, and rehabilitation.",
+    "Perform technical competence with nursing skills, including patient assessments, patient care procedures, and medication administration, in a safe and competent manner.",
+    "Explain the role of the Licensed Vocational Nurse as a member of the healthcare team, and also as an individual and a lifelong learner in their community.",
+    "Evaluate the role of the Licensed Vocational Nurse in the use of problem-solving and critical thinking approaches as it applies to the nursing process, and in the promotion of the physical, mental, emotional, and spiritual well-being of the individuals they care for."
+   ],
+   "outcomes": [
+    "Explain the principles of physical and mental health nursing care.",
+    "Apply an understanding of specific disease conditions including prevention, diagnosis, treatment, nursing care, and rehabilitation.",
+    "Perform technical competence with nursing skills, including patient assessments, patient care procedures, and medication administration, in a safe and competent manner.",
+    "Explain the role of the Licensed Vocational Nurse as a member of the healthcare team, and also as an individual and a lifelong learner in their community.",
+    "Evaluate the role of the Licensed Vocational Nurse in the use of problem-solving and critical thinking approaches as it applies to the nursing process, and in the promotion of the physical, mental, emotional, and spiritual well-being of the individuals they care for."
+   ],
+   "entry": "Vocational Nursing - A.S.",
+   "headings": 1,
+   "page_sha256": "526c3d2018fa14dde72a326647ccb755c932a07215f229e4f63f2ab04b5717f1"
+  },
+  {
+   "key": "1909",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A. A.-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1909",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Think critically and explore the interrelationship of knowledge across multiple disciplines.",
+    "Demonstrate effective written and oral communication skills.",
+    "Synthesize information from various sources.",
+    "Formulate personal and professional goals for continued learning and teacher preparation.",
+    "Apply for transfer to complete a baccalaureate degree and teaching credential."
+   ],
+   "outcomes": [
+    "Think critically and explore the interrelationship of knowledge across multiple disciplines.",
+    "Demonstrate effective written and oral communication skills.",
+    "Synthesize information from various sources.",
+    "Formulate personal and professional goals for continued learning and teacher preparation.",
+    "Apply for transfer to complete a baccalaureate degree and teaching credential."
+   ],
+   "entry": "Elementary Teacher Education: Integrated Programs - A. A.-T",
+   "headings": 1,
+   "page_sha256": "bbfa08858f9503ec4c7a5b3fd4c49ce88d9c11385d61e98993a61f6126470057"
+  }
+ ]
+}

@@ -197,7 +197,10 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to interpret spatially distributed data and draw valid conclusions by using maps, graphs, and/or Geographic Information Systems (GIS).",
+    "Students will be able to evaluate core concepts in cultural and physical geography and apply them to contemporary events and issues."
+   ],
    "careers": [
     "geographers",
     "Geographic Information Systems (GIS)",
@@ -539,5 +542,42 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38675242638"
+ "extracted_run": "38675242638",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/geography/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Geography",
+   "printed_award": "AS = Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "geography"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to interpret spatially distributed data and draw valid conclusions by using maps, graphs, and/or Geographic Information Systems (GIS).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to evaluate core concepts in cultural and physical geography and apply them to contemporary events and issues.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

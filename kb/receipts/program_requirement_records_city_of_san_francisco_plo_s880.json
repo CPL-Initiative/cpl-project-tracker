@@ -13,12 +13,12 @@
  ],
  "counts": {
   "records": 323,
-  "programs_filled": 45,
-  "outcomes_added": 203,
+  "programs_filled": 46,
+  "outcomes_added": 209,
   "by_rule": {
    "own_page": {
-    "programs": 35,
-    "outcomes": 161,
+    "programs": 36,
+    "outcomes": 167,
     "flag": "outcomes_from_the_catalog_page",
     "confidence": 90,
     "rule": "the record's own catalog page prints the set; the page prints no control number"
@@ -32,10 +32,9 @@
    }
   },
   "kept_as_they_are": 275,
-  "left_with_none": 3,
+  "left_with_none": 2,
   "left_with_none_by_reason": {
    "the catalog section its record was read from is another program's (Liberal Arts and Sciences: Emphasis in Science and Mathematics, 17954), and the pages read print no outcomes under its own title": 1,
-   "its list stands on page 352 of the 2025-26 catalog, which was not read": 1,
    "the catalog section its record was read from is another program's (the A.A.-T in Economics, 32869), and the pages read print no outcomes under its own title": 1
   }
  },
@@ -1726,13 +1725,6 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "holds": 3,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
-  },
-  {
-   "control_number": "41353",
-   "title": "Entrepreneurship and Innovation in Journalism",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "holds": 0,
-   "why": "its list stands on page 352 of the 2025-26 catalog, which was not read"
   },
   {
    "control_number": "41354",
@@ -3648,7 +3640,7 @@
     },
     {
      "seq": 4,
-     "text": "Develop an agile and lean business plan for startup project/ enterprise that is ready for pitching.",
+     "text": "Develop an agile and lean business plan for startup project/enterprise that is ready for pitching.",
      "lines": [
       9,
       10
@@ -3967,6 +3959,66 @@
    ]
   },
   {
+   "control_number": "41353",
+   "title": "Entrepreneurship and Innovation in Journalism",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "2025-2026 p.352 Entrepreneurship and Innovation in Journalism – Certificate of Achievement",
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=352",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply an entrepreneurial mindset that breeds creativity and innovation in the field of journalism.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Use terms and concepts related to functional areas of entrepreneurship necessary for startups.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the marketing environment to identify entrepreneurial opportunities and areas for growth and development.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop an agile and lean business plan for a startup project/enterprise that is ready for pitching.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Compare different entrepreneurship pathways in relation to a project or business idea.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Optional areas of emphasis: freelancing and publishing.",
+     "lines": [
+      13
+     ]
+    }
+   ]
+  },
+  {
    "control_number": "41637",
    "title": "Social Justice Studies: African American Studies",
    "award": "A.A- T Degree",
@@ -4086,7 +4138,7 @@
    ]
   }
  ],
- "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_3_rollback.sql through kb/migrations/.apply: its City College of San Francisco statement empties the 45 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_city_of_san_francisco_20261227'.",
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_3_rollback.sql through kb/migrations/.apply: its City College of San Francisco statement empties the 46 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_city_of_san_francisco_20261227'.",
  "live_check_before": {
   "read_at": "2026-12-27T22:02Z",
   "rows_with_no_outcome": 48,
@@ -4095,9 +4147,9 @@
  },
  "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_city_of_san_francisco_20261227') group by college order by college;",
  "live_select_expected": {
-  "rows": 45,
-  "with_outcomes": 45,
-  "outcomes": 203
+  "rows": 46,
+  "with_outcomes": 46,
+  "outcomes": 209
  },
  "live_select_result": null
 }

@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply tree biology and physiology to arboriculture practices.",
+    "Operate equipment safely.",
+    "Conduct site assessments and assess trees to mitigate risks.",
+    "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+    "Apply tree health care treatments.",
+    "Apply aerial tree work skills."
+   ],
    "careers": [
     "arborist",
     "arboriculture",
@@ -367,5 +374,70 @@
    "The Career Opportunities list is cut off after item 1; further job titles may exist. No program learning outcomes appear in the text, which ends before any outcomes section."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48857",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Tree Climber Specialist",
+   "printed_award": "Certificate of Achievement - LANHT",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48857"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply tree biology and physiology to arboriculture practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Operate equipment safely.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Conduct site assessments and assess trees to mitigate risks.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply tree health care treatments.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Apply aerial tree work skills.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

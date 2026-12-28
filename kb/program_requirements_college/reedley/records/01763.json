@@ -126,7 +126,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critically evaluate scientific research and literature.",
+    "Apply the scientific method to obtain and interpret data.",
+    "Describe the levels of biological organization and understand the processes of each level",
+    "Explain the mechanisms of evolution and evaluate the scientific evidence to support it."
+   ],
    "careers": []
   },
   "blocks": [
@@ -305,5 +310,56 @@
    "No general education pattern or degree total is printed on this page."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3511/3232",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Biological Science",
+   "printed_award": "Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3232"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critically evaluate scientific research and literature.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply the scientific method to obtain and interpret data.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe the levels of biological organization and understand the processes of each level",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explain the mechanisms of evolution and evaluate the scientific evidence to support it.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

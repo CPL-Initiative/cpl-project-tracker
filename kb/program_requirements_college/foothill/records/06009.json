@@ -193,7 +193,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Graduates will demonstrate entry-level competency in the necessary knowledge, skills, and abilities required for the practice of veterinary technology in a wide range of practice settings.",
+    "Graduates will demonstrate entry-level clinical skills competency in accordance with accreditation requirements.",
+    "Graduates will demonstrate proficiency in critical skills including collaboration, professionalism, communication, and critical thinking.",
+    "Graduates will have a firm understanding of \"One Health,\" the veterinary nurse's role in the health of animals, humans, and the planet. They will also have an understanding and tools to support their own mental, physical, and emotional health through self-care and support systems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -475,5 +480,57 @@
    "No program learning outcomes or careers are printed in the provided text."
   ]
  },
- "extracted_run": "38675242638"
+ "extracted_run": "38675242638",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/veterinary-technology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Veterinary Technology",
+   "printed_award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "veterinary-technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Graduates will demonstrate entry-level competency in the necessary knowledge, skills, and abilities required for the practice of veterinary technology in a wide range of practice settings.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Graduates will demonstrate entry-level clinical skills competency in accordance with accreditation requirements.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Graduates will demonstrate proficiency in critical skills including collaboration, professionalism, communication, and critical thinking.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Graduates will have a firm understanding of \"One Health,\" the veterinary nurse's role in the health of animals, humans, and the planet. They will also have an understanding and tools to support their own mental, physical, and emotional health through self-care and support systems.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Draft various legal documents including motions, complaints, answers, discovery requests, declarations, legal forms, and other legal documents.",
+    "Conduct legal research using online research methods, such as Lexis and the Internet, as well as legal books.",
+    "Perform effective legal analysis and communicate effectively through oral communication and written documents.",
+    "Communicate effectively with attorneys, clients, and other persons, including but not limited to effectively interviewing clients and witnesses.",
+    "Assist attorneys in and demonstrate knowledge of particular areas of law, including criminal law, tort law, family law, business law and estate planning, and probate procedures."
+   ],
    "careers": [
     "Paralegal",
     "law"
@@ -320,5 +326,63 @@
    "The catalog text is cut off mid-sentence in the Program Description; any Career Opportunities or Program Learning Outcomes sections that follow are not in the text, so outcomes are empty and careers were taken only from the visible description."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48844",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Paralegal Studies",
+   "printed_award": "Certificate of Achievement - PARLG",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48844"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Draft various legal documents including motions, complaints, answers, discovery requests, declarations, legal forms, and other legal documents.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Conduct legal research using online research methods, such as Lexis and the Internet, as well as legal books.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform effective legal analysis and communicate effectively through oral communication and written documents.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Communicate effectively with attorneys, clients, and other persons, including but not limited to effectively interviewing clients and witnesses.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Assist attorneys in and demonstrate knowledge of particular areas of law, including criminal law, tort law, family law, business law and estate planning, and probate procedures.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -168,7 +168,10 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Graduates will be able to demonstrate entry-level competency skills mandated by the Commission on Dental Accreditation and the Dental Board of California.",
+    "Graduates will be able to demonstrate appropriate precautions for radiation safety and infection control for patients, themselves, and all others in the practice setting."
+   ],
    "careers": [
     "dental assistants",
     "receptionist",
@@ -360,5 +363,43 @@
    "Cal-GETC footnote notes students with earlier catalog rights may use IGETC or CSU GE Breadth."
   ]
  },
- "extracted_run": "39671107254"
+ "extracted_run": "39671107254",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/dental-assisting/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Dental Assisting",
+   "printed_award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "dental-assisting"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Graduates will be able to demonstrate entry-level competency skills mandated by the Commission on Dental Accreditation and the Dental Board of California.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Graduates will be able to demonstrate appropriate precautions for radiation safety and infection control for patients, themselves, and all others in the practice setting.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

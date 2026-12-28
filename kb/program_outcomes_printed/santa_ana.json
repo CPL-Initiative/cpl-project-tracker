@@ -1,0 +1,1542 @@
+{
+ "_readme": "The learning outcomes Santa Ana College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Santa Ana College",
+ "slug": "santa_ana",
+ "road": "catalog_page",
+ "source": "each empty record's own program in the catalog",
+ "read_date": "2026-12-27",
+ "read_runs": [
+  "52185535179"
+ ],
+ "pages_not_read": [],
+ "counts": {
+  "programs": 66,
+  "with_outcomes": 66,
+  "with_control_number": 66,
+  "outcomes": 200
+ },
+ "programs": [
+  {
+   "key": "29617",
+   "title": "Physics",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "32989",
+   "department": null,
+   "address": "https://sac.curriqunet.com/Catalog/archive/19/iq/28133/29912/29617",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will develop communication via coherent and succinct scientific writing, creative and critical thought for problem solving, and technological competence in the use of computerized sensors, software, and programming for scientific purposes."
+   ],
+   "outcomes": [
+    "Students will develop communication via coherent and succinct scientific writing, creative and critical thought for problem solving, and technological competence in the use of computerized sensors, software, and programming for scientific purposes."
+   ],
+   "entry": "Physics: A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "dea01233f25aad503619c05fac0c5702fdaf409032c2f456c21200f222f3a2ce"
+  },
+  {
+   "key": "29644",
+   "title": "Mathematics",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "32062",
+   "department": null,
+   "address": "https://sac.curriqunet.com/Catalog/archive/19/iq/28133/29901/29644",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will apply concepts and principles of Calculus to perform computations and solve problems.",
+    "Students will create, use and analyze graphical representations of mathematical relationships.",
+    "Students will communicate their mathematical knowledge and understanding of mathematical concepts."
+   ],
+   "outcomes": [
+    "Students will apply concepts and principles of Calculus to perform computations and solve problems.",
+    "Students will create, use and analyze graphical representations of mathematical relationships.",
+    "Students will communicate their mathematical knowledge and understanding of mathematical concepts."
+   ],
+   "entry": "Mathematics : A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "9607bbb97022dfef5840999bcbdf8f23bc1545d7f1b60e391634ae9ffef73936"
+  },
+  {
+   "key": "35543",
+   "title": "Paralegal Studies",
+   "award": "B.A Degree",
+   "control_number": "45342",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36144/35543",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will be able to critically analyze and evaluate legal systems and sources of law, apply advanced electronic research techniques, manage complex legal projects, and create comprehensive strategies for civil discovery processes.",
+    "Students will have technical and practical skills to evaluate, create, and safeguard information that is electronically created, stored, collected, reviewed, produced, and encountered in the criminal and civil litigation process, as part of transactional work, or within the legal profession.",
+    "Students will demonstrate advanced proficiency in paralegal roles and duties, including client communication and legal ethics as established by the California Business and Professions Code Section 6450 and the California Rules of Professional Conduct for Attorneys."
+   ],
+   "outcomes": [
+    "Students will be able to critically analyze and evaluate legal systems and sources of law, apply advanced electronic research techniques, manage complex legal projects, and create comprehensive strategies for civil discovery processes.",
+    "Students will have technical and practical skills to evaluate, create, and safeguard information that is electronically created, stored, collected, reviewed, produced, and encountered in the criminal and civil litigation process, as part of transactional work, or within the legal profession.",
+    "Students will demonstrate advanced proficiency in paralegal roles and duties, including client communication and legal ethics as established by the California Business and Professions Code Section 6450 and the California Rules of Professional Conduct for Attorneys."
+   ],
+   "entry": "Paralegal Studies: B.A Degree",
+   "headings": 1,
+   "page_sha256": "344c567de7cd702673a9d13dff5a21693154941c1746aa64e6f8b4ea8c5c0a90"
+  },
+  {
+   "key": "35574",
+   "title": "Child and Adolescent Development",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "45272",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/35574",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate an understanding of the perspectives, theories, research methods, and core concepts of child development as an area of scientific inquiry.",
+    "Analyze biological, psychological and environmental influences used to study child and adolescent development.",
+    "Evaluate different perspectives that affect the growth and socialization experiences of children and adolescents."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of the perspectives, theories, research methods, and core concepts of child development as an area of scientific inquiry.",
+    "Analyze biological, psychological and environmental influences used to study child and adolescent development.",
+    "Evaluate different perspectives that affect the growth and socialization experiences of children and adolescents."
+   ],
+   "entry": "Child and Adolescent Development: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "6622d3d566d25f3e10c0fb8d4f617e6fb9c3187dfe5f96a6349196e03a14814c"
+  },
+  {
+   "key": "35577",
+   "title": "Geology",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "32144",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36128/35577",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will demonstrate proficiency and knowledge with regards to the physical structure of the Earth and the materials that make up the Earth through the paradigm of plate tectonics."
+   ],
+   "outcomes": [
+    "Students will demonstrate proficiency and knowledge with regards to the physical structure of the Earth and the materials that make up the Earth through the paradigm of plate tectonics."
+   ],
+   "entry": "Geology: A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "85bc8c3897e0ae051134fbcca10590870afe3ede9c96423a498afbd847e3edfa"
+  },
+  {
+   "key": "35853",
+   "title": "Psychology",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "30670",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36150/35853",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate familiarity with the major concepts, theoretical perspectives, research methods, core empirical findings, career pathways, and historic trends in psychology.",
+    "Understand the impact of diversity on psychological research, theory and application, including (but not limited to): age, race, ethnicity, culture, gender, socio-economic status, disability, and sexual orientation.",
+    "Have an understanding of the relationship between biology and psychological processes as it relates to typical, atypical, and psychopathological behavior and mental processes.",
+    "Be able to think critically and objectively, problem-solve, and employ the scientific method of inquiry to address psychological questions.",
+    "Be able to conduct academic research, understand the logic of statistical methods, and determine the validity and relevance of the research literature.",
+    "Be able to conduct descriptive and inferential statistics on data sets, understand the logic of hypothesis testing and apply this logic to the evaluation and interpretation of research data and findings.",
+    "Have an understanding of the logic of hypothesis testing and apply this logic to the evaluation and interpretation of research data and findings",
+    "Be able adequately distinguishing between primary and secondary sources and communicate in writing using the standards and conventions of the American Psychological Association."
+   ],
+   "outcomes": [
+    "Demonstrate familiarity with the major concepts, theoretical perspectives, research methods, core empirical findings, career pathways, and historic trends in psychology.",
+    "Understand the impact of diversity on psychological research, theory and application, including (but not limited to): age, race, ethnicity, culture, gender, socio-economic status, disability, and sexual orientation.",
+    "Have an understanding of the relationship between biology and psychological processes as it relates to typical, atypical, and psychopathological behavior and mental processes.",
+    "Be able to think critically and objectively, problem-solve, and employ the scientific method of inquiry to address psychological questions.",
+    "Be able to conduct academic research, understand the logic of statistical methods, and determine the validity and relevance of the research literature.",
+    "Be able to conduct descriptive and inferential statistics on data sets, understand the logic of hypothesis testing and apply this logic to the evaluation and interpretation of research data and findings.",
+    "Have an understanding of the logic of hypothesis testing and apply this logic to the evaluation and interpretation of research data and findings",
+    "Be able adequately distinguishing between primary and secondary sources and communicate in writing using the standards and conventions of the American Psychological Association."
+   ],
+   "entry": "Psychology: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "407be3d1ab180f8aff3066c75bd27ccf8ce9d85c58477f673fe583d0d8562da1"
+  },
+  {
+   "key": "35855",
+   "title": "Political Science for Transfer",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "31859",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36149/35855",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students who complete an AA/AAT in Political Science will demonstrate an understanding of American and international political institutions"
+   ],
+   "outcomes": [
+    "Students who complete an AA/AAT in Political Science will demonstrate an understanding of American and international political institutions"
+   ],
+   "entry": "Political Science for Transfer: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "ec25aa171b74c224120d7f6a6ce55452890a790f8c0dfccb3ae5ae3643315dc5"
+  },
+  {
+   "key": "35866",
+   "title": "Pharmacy Technology Basic Option",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "18780",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36145/35866",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Construct an effectiveresume for Pharmacy Technician job interviews.",
+    "Apply forlicensing as a Pharmacy Technician withthe California Board of Pharmacy in a timely manner.",
+    "Apply for the Pharmacy Technician Certification Board Exam."
+   ],
+   "outcomes": [
+    "Construct an effectiveresume for Pharmacy Technician job interviews.",
+    "Apply forlicensing as a Pharmacy Technician withthe California Board of Pharmacy in a timely manner.",
+    "Apply for the Pharmacy Technician Certification Board Exam."
+   ],
+   "entry": "Pharmacy Technology Basic Option: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "b1bc09869766024c7f4e9dc78dcc69cf4d4dbf97582ead991eed756738c07914"
+  },
+  {
+   "key": "35869",
+   "title": "Occupational Therapy Assistant",
+   "award": "A.S. Degree",
+   "control_number": "07485",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36143/35869",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Be prepared for employment as Occupational Therapy Assistants.",
+    "Pass the National Board for Certification in Occupational Therapy (NBCOT) certification examination for occupational therapy assistants within 1 year of graduation."
+   ],
+   "outcomes": [
+    "Be prepared for employment as Occupational Therapy Assistants.",
+    "Pass the National Board for Certification in Occupational Therapy (NBCOT) certification examination for occupational therapy assistants within 1 year of graduation."
+   ],
+   "entry": "Occupational Therapy Assistant: A.S. Degree",
+   "headings": 1,
+   "page_sha256": "ab0a0cec4de1f98038f6c84455b1e01dc8a25cffe93a67756173bd10f0ee4efa"
+  },
+  {
+   "key": "35873",
+   "title": "Hospitality Management",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "40653",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35873",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+    "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+    "Identify and analyze credible research on nutrition-related topics."
+   ],
+   "outcomes": [
+    "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+    "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+    "Identify and analyze credible research on nutrition-related topics."
+   ],
+   "entry": "Hospitality Management : A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "3adf70d0fe29db34a8c38b7e03436c46bb482df67e1f3c321a38704e82c78515"
+  },
+  {
+   "key": "35875",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "35983",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35875",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+    "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+    "Identify and analyze credible research on nutrition-related topics."
+   ],
+   "outcomes": [
+    "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+    "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+    "Identify and analyze credible research on nutrition-related topics."
+   ],
+   "entry": "Nutrition and Dietetics: A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "3adf70d0fe29db34a8c38b7e03436c46bb482df67e1f3c321a38704e82c78515"
+  },
+  {
+   "key": "35877",
+   "title": "Nursing-Registered Nursing",
+   "award": "A.S. Degree",
+   "control_number": "04226",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36141/35877",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "The Program Learning Outcome is that graduates will function knowledgeably, safely, and effectively in nursing practice within a variety of health care settings and will be qualified for the Registered Nursing (RN) licensing examination.",
+    "The End-Of-Program Student Learning Outcomes - The student will: a. Modify the nursing process to meet the patient's needs b. Select theories for nursing practice to provide individualized care c. Design health care teaching d. Utilize effective verbal and non-verbal communication e. Delegate appropriately f. Practice accountability and responsibility g. Grow in professional development, and h. Operate as a patient advocate."
+   ],
+   "outcomes": [
+    "The Program Learning Outcome is that graduates will function knowledgeably, safely, and effectively in nursing practice within a variety of health care settings and will be qualified for the Registered Nursing (RN) licensing examination.",
+    "The End-Of-Program Student Learning Outcomes - The student will: a. Modify the nursing process to meet the patient's needs b. Select theories for nursing practice to provide individualized care c. Design health care teaching d. Utilize effective verbal and non-verbal communication e. Delegate appropriately f. Practice accountability and responsibility g. Grow in professional development, and h. Operate as a patient advocate."
+   ],
+   "entry": "Nursing-Registered Nursing: A.S. Degree",
+   "headings": 2,
+   "page_sha256": "409056100d493d0e9d006c6f7350dbec99367375da4ef875ef42a9f2862898cf"
+  },
+  {
+   "key": "35881",
+   "title": "Music",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "32050",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36140/35881",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Displaycompetency and artistry, throughexperience, in the creation and presentation of public performances of music.",
+    "Performproficiently (at the sophomore level)on their primary instrument in a 20-minute public recital. They will pass placement tests on their primary instrument, and be accepted at Cal State, UC, or other four-year institutions.",
+    "Demonstrate an understanding of music theory, piano, harmony and musicianship at thefinal level of a traditional lower division music sequence. They will pass placement tests in the areas of music theory and musicianship and be placed at the junior levelupon transfer to the Cal State, UC, or other four-year institutions.",
+    "Demonstrate, through public performance, a proficiency, at the sophomore level, on their primary instrument that allows them to perform, accurately and musically, within a large ensemble.",
+    "Demonstrate proficiency performing in a vocal, or instrumental ensemble, to be able to continue their involvement in music, in a performance ensemble, within the greater community."
+   ],
+   "outcomes": [
+    "Displaycompetency and artistry, throughexperience, in the creation and presentation of public performances of music.",
+    "Performproficiently (at the sophomore level)on their primary instrument in a 20-minute public recital. They will pass placement tests on their primary instrument, and be accepted at Cal State, UC, or other four-year institutions.",
+    "Demonstrate an understanding of music theory, piano, harmony and musicianship at thefinal level of a traditional lower division music sequence. They will pass placement tests in the areas of music theory and musicianship and be placed at the junior levelupon transfer to the Cal State, UC, or other four-year institutions.",
+    "Demonstrate, through public performance, a proficiency, at the sophomore level, on their primary instrument that allows them to perform, accurately and musically, within a large ensemble.",
+    "Demonstrate proficiency performing in a vocal, or instrumental ensemble, to be able to continue their involvement in music, in a performance ensemble, within the greater community."
+   ],
+   "entry": "Music : A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "764fcc155e5bfc17d8e3fcdb0ab32aa5786f93fa0c68d852599b021267ab2c2e"
+  },
+  {
+   "key": "35882",
+   "title": "Medical Assistant - Administrative / Clinical",
+   "award": "A.S. Degree",
+   "control_number": "04227",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36138/35882",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Upon completion of an Associate Degree of Science, graduates will demonstrate proficiency in speaking, reading, and writing when communicating with patients and healthcare team, critically think and adapt, and logically problem-solve administrative and clinical issues in healthcare settings, and exhibit workforce preparation as a Medical Assistant for an entry-level healthcare career. Communication Skills: Medical Assistant proficiency in speaking, reading, and writing communication for healthcare team, co-workers, and patients. Think and Reasoning: Medical Assistant logical problem-solving for administrative and clinical issues inthe health care environment, demonstrating professionalism, creativity, and equitableanalysis. Information Management: Medical Assistant positive adaptation to change and technology in healthcare systems and delivery of care. Diversity: Medical Assistant inter-relational model for themulticultural healthcare system with respect, compassion, and empathy in the provision ofservices for people of many cultures. Civic Responsibility: Medical Assistant engagement in activities that promote awareness, health, and safety, such as CPR and First Aid Training. Life Skills: Medical Assistant responsibility for personal health and well-being and ability to collaborate within the health / illness continuum effectively. Careers: Medical Assistant employability forentry-level Medical Assistant healthcare career upon completion of the certificate and/or degree option."
+   ],
+   "outcomes": [
+    "Upon completion of an Associate Degree of Science, graduates will demonstrate proficiency in speaking, reading, and writing when communicating with patients and healthcare team, critically think and adapt, and logically problem-solve administrative and clinical issues in healthcare settings, and exhibit workforce preparation as a Medical Assistant for an entry-level healthcare career. Communication Skills: Medical Assistant proficiency in speaking, reading, and writing communication for healthcare team, co-workers, and patients. Think and Reasoning: Medical Assistant logical problem-solving for administrative and clinical issues inthe health care environment, demonstrating professionalism, creativity, and equitableanalysis. Information Management: Medical Assistant positive adaptation to change and technology in healthcare systems and delivery of care. Diversity: Medical Assistant inter-relational model for themulticultural healthcare system with respect, compassion, and empathy in the provision ofservices for people of many cultures. Civic Responsibility: Medical Assistant engagement in activities that promote awareness, health, and safety, such as CPR and First Aid Training. Life Skills: Medical Assistant responsibility for personal health and well-being and ability to collaborate within the health / illness continuum effectively. Careers: Medical Assistant employability forentry-level Medical Assistant healthcare career upon completion of the certificate and/or degree option."
+   ],
+   "entry": "Medical Assistant - Administrative / Clinical: A.S. Degree",
+   "headings": 1,
+   "page_sha256": "382ba9a8ddc0e8954e2a0a8dffcfecdf9866829eb84de2ccad5dd4df1ee6daf1"
+  },
+  {
+   "key": "35883",
+   "title": "Medical Assistant - Administrative / Clinical",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "19447",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36138/35883",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Communication Skills:Medical Assistant proficiency in speaking, reading, and writing communication for healthcare team, co-workers, and patients.",
+    "Think and Reasoning: Medical Assistant logical problem-solving for administrative and clinical issues inthe health care environment, demonstrating professionalism, creativity, and equitableanalysis.",
+    "Information Management: Medical Assistant positive adaptation to change and technology in healthcare systems and delivery of care.",
+    "Diversity: Medical Assistant inter-relational model for themulticultural healthcare system with respect, compassion, and empathy in the provision ofservices for people of many cultures.",
+    "Civic Responsibility:Medical Assistant engagement in activities that promote awareness, health, and safety, such as CPR and First Aid Training.",
+    "Life Skills: Medical Assistant responsibility for personal health and well-being and ability to collaborate within the health / illness continuum effectively.",
+    "Careers: Medical Assistant employability forentry-level Medical Assistant healthcare career upon completion of the certificate and/or degree option."
+   ],
+   "outcomes": [
+    "Communication Skills:Medical Assistant proficiency in speaking, reading, and writing communication for healthcare team, co-workers, and patients.",
+    "Think and Reasoning: Medical Assistant logical problem-solving for administrative and clinical issues inthe health care environment, demonstrating professionalism, creativity, and equitableanalysis.",
+    "Information Management: Medical Assistant positive adaptation to change and technology in healthcare systems and delivery of care.",
+    "Diversity: Medical Assistant inter-relational model for themulticultural healthcare system with respect, compassion, and empathy in the provision ofservices for people of many cultures.",
+    "Civic Responsibility:Medical Assistant engagement in activities that promote awareness, health, and safety, such as CPR and First Aid Training.",
+    "Life Skills: Medical Assistant responsibility for personal health and well-being and ability to collaborate within the health / illness continuum effectively.",
+    "Careers: Medical Assistant employability forentry-level Medical Assistant healthcare career upon completion of the certificate and/or degree option."
+   ],
+   "entry": "Medical Assistant - Administrative / Clinical: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "174310ce06af58e689a0fa3f79cd43426362855f03db26af81d999d6e51cf8e2"
+  },
+  {
+   "key": "35912",
+   "title": "History",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "32395",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36129/35912",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "1. Students who participate in SAC?s history program will complete necessary requirements to complete their academic degrees or transfer to a 4-year institution, while simultaneously acquiring knowledge and skills that will help them participate more fully in their workplace and in their community.",
+    "2. Students in SAC?s History Program will gain an understanding of social, historical, and political situations of the past in order to place current local, national, and international events in an historical context.",
+    "3. Students in SAC?s History Program will apply critical thinking in the creation, analysis and interpretation of past and current events, and will demonstrate their thinking and reasoning skills by completing a variety of assigned exercises."
+   ],
+   "outcomes": [
+    "Students who participate in SAC?s history program will complete necessary requirements to complete their academic degrees or transfer to a 4-year institution, while simultaneously acquiring knowledge and skills that will help them participate more fully in their workplace and in their community.",
+    "Students in SAC?s History Program will gain an understanding of social, historical, and political situations of the past in order to place current local, national, and international events in an historical context.",
+    "Students in SAC?s History Program will apply critical thinking in the creation, analysis and interpretation of past and current events, and will demonstrate their thinking and reasoning skills by completing a variety of assigned exercises."
+   ],
+   "entry": "History: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "91a558f546dce178ee762728b6d79089fd78470861d62ff1fcffbc39123c0529"
+  },
+  {
+   "key": "35913",
+   "title": "Law, Public Policy and Society",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "39987",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36132/35913",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze social science concepts and theories",
+    "Evaluate diverse viewpoints related to the human experience",
+    "Produce evidence-based arguments"
+   ],
+   "outcomes": [
+    "Analyze social science concepts and theories",
+    "Evaluate diverse viewpoints related to the human experience",
+    "Produce evidence-based arguments"
+   ],
+   "entry": "Law, Public Policy and Society: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "73673057488a0c5934e97b587d2a2fee3efa95e6c38d798ee114a1d469a91852"
+  },
+  {
+   "key": "35919",
+   "title": "Kinesiology",
+   "award": "A.A. Degree",
+   "control_number": "04200",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35919",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will be able to describe the role of Kinesiology/Physical Education in health promotion and disease prevention.",
+    "Students will be able to demonstrate competence in several physical activities and proficiency in at least 1 physical activty.",
+    "Students will be able to examine personal health-related behavioral patterns, select goals, and formulate appropriate health and fitness strategies.",
+    "Students will be able to synthesize knowledge of the 6 dimensionsof well being to discriminate between healhy and detrimental lifestyle choices."
+   ],
+   "outcomes": [
+    "Students will be able to describe the role of Kinesiology/Physical Education in health promotion and disease prevention.",
+    "Students will be able to demonstrate competence in several physical activities and proficiency in at least 1 physical activty.",
+    "Students will be able to examine personal health-related behavioral patterns, select goals, and formulate appropriate health and fitness strategies.",
+    "Students will be able to synthesize knowledge of the 6 dimensionsof well being to discriminate between healhy and detrimental lifestyle choices."
+   ],
+   "entry": "Kinesiology : A.A. Degree",
+   "headings": 1,
+   "page_sha256": "41451dc925e4c5e1d6eec6b0fb206f9b379a6d06e1eda5252874b07cb9d761c4"
+  },
+  {
+   "key": "35920",
+   "title": "Kinesiology",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "32096",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35920",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will apply scientific foundations to understanding human movement.",
+    "Students will discuss the importance of physical activity in daily life and the implications for Kinesiology-related careers.",
+    "Students will demonstrate competence in 3 areas of physical activity experience.",
+    "Studentswillbeabletocompareandcontrastthemanysub-disciplinesofKinesiology.",
+    "StudentswillbeabletoexpressthenatureanddemandsofKinesiology-relatedoccupations."
+   ],
+   "outcomes": [
+    "Students will apply scientific foundations to understanding human movement.",
+    "Students will discuss the importance of physical activity in daily life and the implications for Kinesiology-related careers.",
+    "Students will demonstrate competence in 3 areas of physical activity experience.",
+    "Studentswillbeabletocompareandcontrastthemanysub-disciplinesofKinesiology.",
+    "StudentswillbeabletoexpressthenatureanddemandsofKinesiology-relatedoccupations."
+   ],
+   "entry": "Kinesiology : A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "ca5310f980c888276b499411f1f31af9ed3b5e5b4d326eb770bbc3a5571c30dd"
+  },
+  {
+   "key": "35923",
+   "title": "Geography",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "32343",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36127/35923",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will recognize the interrelatedness of the components of the earth system, processes, and human characteristics found on the planet and analyze these from a spatial perspective and through the use of the scientific method."
+   ],
+   "outcomes": [
+    "Students will recognize the interrelatedness of the components of the earth system, processes, and human characteristics found on the planet and analyze these from a spatial perspective and through the use of the scientific method."
+   ],
+   "entry": "Geography: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "f9ec1ee8640cd10b93909c3af63357476bc5db906bcebdfa1068f9d276c072db"
+  },
+  {
+   "key": "35925",
+   "title": "English",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "32436",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "demonstrate the ability to read and analyze a text, not limited to written fiction.",
+    "produce a college-level essay addressing the concerns of a given assignment.",
+    "use appropriately chosen research material that is documented and cited correctly in MLA format."
+   ],
+   "outcomes": [
+    "demonstrate the ability to read and analyze a text, not limited to written fiction.",
+    "produce a college-level essay addressing the concerns of a given assignment.",
+    "use appropriately chosen research material that is documented and cited correctly in MLA format."
+   ],
+   "entry": "English : A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "1133168e3b8342db49aa9b1b54210b2ada8294c38725580cc8a0339564cbc7fd"
+  },
+  {
+   "key": "35927",
+   "title": "Journalism",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "32148",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36130/35927",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "1. Students will apply the basic principles of journalism such as accuracy, fairness, and public service",
+    "2. Students will demonstrate an understanding of the history and role of professionals and institutions in shaping communications and be able to discuss the legal and ethical underpinnings of U.S. Mass Media",
+    "3. Students will research news stories using a variety of sources and evaluate the accuracy of information sources."
+   ],
+   "outcomes": [
+    "Students will apply the basic principles of journalism such as accuracy, fairness, and public service",
+    "Students will demonstrate an understanding of the history and role of professionals and institutions in shaping communications and be able to discuss the legal and ethical underpinnings of U.S. Mass Media",
+    "Students will research news stories using a variety of sources and evaluate the accuracy of information sources."
+   ],
+   "entry": "Journalism: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "b4b8ed220cec2b7a2a85c9306c29b2f4b0f8436ec4761d688b366e14f4b3570a"
+  },
+  {
+   "key": "35940",
+   "title": "Public Fire Service Option",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "21798",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36126/35940",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate the occupational knowledge and technical skills needed to perform the duties of a Fire Fighter I which is based upon NFPA 1001: Standard for Fire Fighter Professional Qualifications (2019) and California State Fire Training's Fire Fighter 1 (2019).",
+    "Demonstrate the occupational knowledge and technical skills required to carry out the duties of a Wildland Firefighter, based upon NFPA 1051: Standard for Wildland Firefighting Personnel Professional Qualifications (2016).",
+    "Demonstrate the occupational knowledge and technical skills needed to carry out the duties of Haz Mat/WMD Emergency Responder based upon NFPA 1072: Standard for Hazardous Materials/Weapons of Mass Destruction Emergency Response Personnel Professional Qualifications (2017)."
+   ],
+   "outcomes": [
+    "Demonstrate the occupational knowledge and technical skills needed to perform the duties of a Fire Fighter I which is based upon NFPA 1001: Standard for Fire Fighter Professional Qualifications (2019) and California State Fire Training's Fire Fighter 1 (2019).",
+    "Demonstrate the occupational knowledge and technical skills required to carry out the duties of a Wildland Firefighter, based upon NFPA 1051: Standard for Wildland Firefighting Personnel Professional Qualifications (2016).",
+    "Demonstrate the occupational knowledge and technical skills needed to carry out the duties of Haz Mat/WMD Emergency Responder based upon NFPA 1072: Standard for Hazardous Materials/Weapons of Mass Destruction Emergency Response Personnel Professional Qualifications (2017)."
+   ],
+   "entry": "Public Fire Service Option : Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "09e6ca6a8232c015ac903263ce17c802b0da8f0b7d2b2035e734f04d33edac7e"
+  },
+  {
+   "key": "35953",
+   "title": "Black Studies",
+   "award": "A.A. Degree",
+   "control_number": "08754",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35953",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will apply a trans-disciplinary approach to the study of African/Black Americans.",
+    "Students shall analyze and evaluate the social, cultural, and political concepts central to the experiences of African/Black Americans.",
+    "Students will assess the historical, literary, and artistic contributions of African/Black Americans to American society and culture.",
+    "Students shall compare and contrast the various approaches and methodologies employed to study the experiences of African/Black Americans.",
+    "Students will analyze the concepts of economic empowerment and self-determination in relation to the African/Black American community.",
+    "Students shall analyze the impact of public policy on the African/Black American family, past and present.",
+    "Students willexamine trends in the organization of Black Studies, patterns in courses on the Black experience, African American Studies, the African American experience, issues of Afro-centricity, Africology, Black Power, et cetera.",
+    "Students shall develop and foster research techniques founded on anti-oppressive,anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research within the African/Black American communities.",
+    "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within the African/Black American communities.",
+    "Students shall developan awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency, and self-affirmation."
+   ],
+   "outcomes": [
+    "Students will apply a trans-disciplinary approach to the study of African/Black Americans.",
+    "Students shall analyze and evaluate the social, cultural, and political concepts central to the experiences of African/Black Americans.",
+    "Students will assess the historical, literary, and artistic contributions of African/Black Americans to American society and culture.",
+    "Students shall compare and contrast the various approaches and methodologies employed to study the experiences of African/Black Americans.",
+    "Students will analyze the concepts of economic empowerment and self-determination in relation to the African/Black American community.",
+    "Students shall analyze the impact of public policy on the African/Black American family, past and present.",
+    "Students willexamine trends in the organization of Black Studies, patterns in courses on the Black experience, African American Studies, the African American experience, issues of Afro-centricity, Africology, Black Power, et cetera.",
+    "Students shall develop and foster research techniques founded on anti-oppressive,anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research within the African/Black American communities.",
+    "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within the African/Black American communities.",
+    "Students shall developan awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency, and self-affirmation."
+   ],
+   "entry": "Black Studies : A.A. Degree",
+   "headings": 1,
+   "page_sha256": "b297ddd77b43a4ae00e5323eeb3d0873aa5be14ec966b4d34b00b5f6e1d2a916"
+  },
+  {
+   "key": "35954",
+   "title": "Chicana/Chicano Studies",
+   "award": "A.A. Degree",
+   "control_number": "08755",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35954",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will apply a trans-disciplinaryapproach to the study of Chicana/Chicano communites.",
+    "Students shall demonstrate knowledge of the history and contemporary developments in the field of Chicana/Chicano Studies.",
+    "Students will compare and contrast the various approaches and methodologies employed to study the experiences ofthe Chicana/Chicano community to correlate shortcomings and successes.",
+    "Students shall learn key roles the Chicana/Chicano community has played in creating and shaping the United States from inception to present day.",
+    "Students will unpack, dissect, comprehend, and apply the differences between cultural identifiers (i.e., Chicana/Chicano, American Mexican, Mexican American, Hispanic, et cetera).",
+    "Students shall analyze the impact of public policy on the Chicana/Chicano family, past and present.",
+    "Students will analyze and evaluate the social, cultural, and political concepts central to the experiences of the Chicana/Chicano community.",
+    "Students shall develop and foster research techniques founded on anti-oppressive,anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research within Chicana/Chicano communities.",
+    "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within Chicana/Chicano communities.",
+    "Students shall developan awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency, and self-affirmation."
+   ],
+   "outcomes": [
+    "Students will apply a trans-disciplinaryapproach to the study of Chicana/Chicano communites.",
+    "Students shall demonstrate knowledge of the history and contemporary developments in the field of Chicana/Chicano Studies.",
+    "Students will compare and contrast the various approaches and methodologies employed to study the experiences ofthe Chicana/Chicano community to correlate shortcomings and successes.",
+    "Students shall learn key roles the Chicana/Chicano community has played in creating and shaping the United States from inception to present day.",
+    "Students will unpack, dissect, comprehend, and apply the differences between cultural identifiers (i.e., Chicana/Chicano, American Mexican, Mexican American, Hispanic, et cetera).",
+    "Students shall analyze the impact of public policy on the Chicana/Chicano family, past and present.",
+    "Students will analyze and evaluate the social, cultural, and political concepts central to the experiences of the Chicana/Chicano community.",
+    "Students shall develop and foster research techniques founded on anti-oppressive,anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research within Chicana/Chicano communities.",
+    "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within Chicana/Chicano communities.",
+    "Students shall developan awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency, and self-affirmation."
+   ],
+   "entry": "Chicana/Chicano Studies : A.A. Degree",
+   "headings": 1,
+   "page_sha256": "dc9d9b004db13c8e564b779fbd4357da2a1f23b16e9c07c90318b2d9871a8db1"
+  },
+  {
+   "key": "35955",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "control_number": "04255",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35955",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will gain the ability to work effectively with increasingly diverse populations.",
+    "Students shall learn to analyze the societal, institutional, and systemic racial impacts of law, politics, culture, and public policy.",
+    "Students will gain knowledge about diverse human behavior and communities.",
+    "Students shall develop cultural competency, central to living in and understanding the surrounding world.",
+    "Students will critically engage with the cultural and intellectual contributions of people of color.",
+    "Students shall actively critically analyze Ethnic Studies perspectives, theories, and themes.",
+    "Students will analyze and evaluate the social, cultural, and political concepts central to the experiences of communities of color.",
+    "Students shall develop and foster research techniques founded on anti-oppressive, anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research with communities of color.",
+    "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within communities of color.",
+    "Students shall develop an awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency and self-affirmation."
+   ],
+   "outcomes": [
+    "Students will gain the ability to work effectively with increasingly diverse populations.",
+    "Students shall learn to analyze the societal, institutional, and systemic racial impacts of law, politics, culture, and public policy.",
+    "Students will gain knowledge about diverse human behavior and communities.",
+    "Students shall develop cultural competency, central to living in and understanding the surrounding world.",
+    "Students will critically engage with the cultural and intellectual contributions of people of color.",
+    "Students shall actively critically analyze Ethnic Studies perspectives, theories, and themes.",
+    "Students will analyze and evaluate the social, cultural, and political concepts central to the experiences of communities of color.",
+    "Students shall develop and foster research techniques founded on anti-oppressive, anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research with communities of color.",
+    "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within communities of color.",
+    "Students shall develop an awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency and self-affirmation."
+   ],
+   "entry": "Ethnic Studies : A.A. Degree",
+   "headings": 1,
+   "page_sha256": "57c36cc5e35c3300712b56d1fdb8e9d1896d8e54458da1d53a06f34f298aba9e"
+  },
+  {
+   "key": "35975",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "46132",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/35975",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate proficiency in multiple content areas required for subject matter competency for elementary teachers.",
+    "Identify the different ways students learn and explore how educators and schools can support learning for every student."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in multiple content areas required for subject matter competency for elementary teachers.",
+    "Identify the different ways students learn and explore how educators and schools can support learning for every student."
+   ],
+   "entry": "Elementary Teacher Education: Integrated Programs : A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "a5d475eac552a0aaa87a4ad4537bd65b420c07d8613a2c9aa60c084ef5b084ec"
+  },
+  {
+   "key": "35977",
+   "title": "Economics",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "35555",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36119/35977",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students who complete an AAT in Economics will: Utilize microeconomic or macroeconomic theory to analyze a specific economic scenario. Utilize data to gain insight into a specific economic relationship. Utilize economic history and/or the history of economic ideas to inform a comprehensive understanding of a current economic perspective or event."
+   ],
+   "outcomes": [
+    "Students who complete an AAT in Economics will: Utilize microeconomic or macroeconomic theory to analyze a specific economic scenario. Utilize data to gain insight into a specific economic relationship. Utilize economic history and/or the history of economic ideas to inform a comprehensive understanding of a current economic perspective or event."
+   ],
+   "entry": "Economics : A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "911cc5c28bab8f9e5769d9d7c34b3e6ce2d0063c2b0d3ee51fed2807c38eb4ff"
+  },
+  {
+   "key": "35987",
+   "title": "Film, Television and Electronic Media",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "35698",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35987",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Upon completion of the AS-T in Film, Television and Electronic Media, students will demonstratethe various skills associatedwith the production, and post production of films, television and digitalmedia.",
+    "Students will acquire the knowledge and technical skills required for academic and professional success in related areas."
+   ],
+   "outcomes": [
+    "Upon completion of the AS-T in Film, Television and Electronic Media, students will demonstratethe various skills associatedwith the production, and post production of films, television and digitalmedia.",
+    "Students will acquire the knowledge and technical skills required for academic and professional success in related areas."
+   ],
+   "entry": "Film, Television and Electronic Media: A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "6f5ff977ce5a7f0625de35ffac0974995e2c5c1704d044951658db8e97db83e6"
+  },
+  {
+   "key": "36002",
+   "title": "Administration of Justice",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "32255",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36113/36002",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Develop critical thinking and ethical reasoning regarding criminal justice issues.",
+    "Evaluate career opportunities in the criminal justice field."
+   ],
+   "outcomes": [
+    "Develop critical thinking and ethical reasoning regarding criminal justice issues.",
+    "Evaluate career opportunities in the criminal justice field."
+   ],
+   "entry": "Administration of Justice : A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "4fad673202d6c3285a2709e08b7caddb81725c76f791ecee14df5db143552450"
+  },
+  {
+   "key": "36007",
+   "title": "Chemistry",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "35021",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36007",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will develop proficiency and knowledge of chemistry concepts, laboratory techniques and experimental data collection/analysis."
+   ],
+   "outcomes": [
+    "Students will develop proficiency and knowledge of chemistry concepts, laboratory techniques and experimental data collection/analysis."
+   ],
+   "entry": "Chemistry : A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "f76a39a47ec9637249b2ccd1f28b3d7967307a39b343de143d5ff4fd0af6bcab"
+  },
+  {
+   "key": "36011",
+   "title": "Communication Studies 2.0",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "43224",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36110/36011",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Use messages to generate meanings within and across various contexts.",
+    "Employ communication theories, perspectives, principles, and concepts.",
+    "Create messages appropriate to the audience, purpose, and context.",
+    "Demonstrate the ability to accomplish communicative goals.",
+    "Apply ethical communication principles and practices."
+   ],
+   "outcomes": [
+    "Use messages to generate meanings within and across various contexts.",
+    "Employ communication theories, perspectives, principles, and concepts.",
+    "Create messages appropriate to the audience, purpose, and context.",
+    "Demonstrate the ability to accomplish communicative goals.",
+    "Apply ethical communication principles and practices."
+   ],
+   "entry": "Communication Studies 2.0: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "de47277614e5fd53c651bb8373f764fe9a70b10b9960cc9e19aaf58beab72dbf"
+  },
+  {
+   "key": "36025",
+   "title": "Child Development - Emphasis in Early Childhood Education Teacher Preparation",
+   "award": "A.A. Degree",
+   "control_number": "04235",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36025",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate knowledge of early childhood curriculum, program practices, and the development of young children."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of early childhood curriculum, program practices, and the development of young children."
+   ],
+   "entry": "Child Development - Emphasis in Early Childhood Education Teacher Preparation: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "6436c880d97c55d6dbcc6c29dd8238ddd99b548b9b4c30061b6f122506a11536"
+  },
+  {
+   "key": "36026",
+   "title": "Child Development - Emphasis in Early Childhood and Elementary Teacher Preparation (Pre-Professional)",
+   "award": "A.A. Degree",
+   "control_number": "08743",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36026",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate knowledge of early childhood curriculum, program practices, and the development of young children."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of early childhood curriculum, program practices, and the development of young children."
+   ],
+   "entry": "Child Development - Emphasis in Early Childhood and Elementary Teacher Preparation (Pre-Professional): A.A. Degree",
+   "headings": 1,
+   "page_sha256": "6436c880d97c55d6dbcc6c29dd8238ddd99b548b9b4c30061b6f122506a11536"
+  },
+  {
+   "key": "36031",
+   "title": "Early Childhood Education",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "32063",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36031",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate a knowledge base of early childhood and development of young children 3-5 years old.",
+    "Apply the knowledge base of theory to practice through thoughtful reflections on classroom observations.",
+    "Evaluate main philosophical and sociological ideas and trends that have influenced education as well as be able to analyze their application and importance for teaching today."
+   ],
+   "outcomes": [
+    "Demonstrate a knowledge base of early childhood and development of young children 3-5 years old.",
+    "Apply the knowledge base of theory to practice through thoughtful reflections on classroom observations.",
+    "Evaluate main philosophical and sociological ideas and trends that have influenced education as well as be able to analyze their application and importance for teaching today."
+   ],
+   "entry": "Early Childhood Education : A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "811e4bc3173471ac5bd852b74a14bedf09ca384e62626ebeecc1c8af596bc8eb"
+  },
+  {
+   "key": "36039",
+   "title": "Biology",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "35134",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36039",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will successfully complete the sequence of biology courses needed for transfer (Biology 211 and 212, or Biology 211 and 214).",
+    "Students will successfully transfer to universities."
+   ],
+   "outcomes": [
+    "Students will successfully complete the sequence of biology courses needed for transfer (Biology 211 and 212, or Biology 211 and 214).",
+    "Students will successfully transfer to universities."
+   ],
+   "entry": "Biology : A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "0171d3bdfa5040f5ec5dae43e001451070f6596603d5c85db5f930294fbd74bc"
+  },
+  {
+   "key": "36040",
+   "title": "Biotechnology",
+   "award": "A.S. Degree",
+   "control_number": "33690",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36040",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will know how genetically engineer a gene, subclone and express it to obtain a purified sample of a genetically engineered protein."
+   ],
+   "outcomes": [
+    "Students will know how genetically engineer a gene, subclone and express it to obtain a purified sample of a genetically engineered protein."
+   ],
+   "entry": "Biotechnology: A.S. Degree",
+   "headings": 1,
+   "page_sha256": "469ee4a5028165a512fe0d4b276b1871edb4674a6355dd8472fcf46340683a7f"
+  },
+  {
+   "key": "36042",
+   "title": "Biotechnology Lab Assistant",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "41874",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36042",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Offer a Certificate of Achievement for a Biotechnology Lab Assistant at Santa Ana College (SAC) in collaboration with Santiago Canyon College (SCC) Fullerton College (FC), and Irvine Valley College (IVC)",
+    "Integrate existing courses (e.g. chemistry) with biotechnology courses to support the industry needs and provide students with entry level lab skills for employment opportunities or continued course work in academia."
+   ],
+   "outcomes": [
+    "Offer a Certificate of Achievement for a Biotechnology Lab Assistant at Santa Ana College (SAC) in collaboration with Santiago Canyon College (SCC) Fullerton College (FC), and Irvine Valley College (IVC)",
+    "Integrate existing courses (e.g. chemistry) with biotechnology courses to support the industry needs and provide students with entry level lab skills for employment opportunities or continued course work in academia."
+   ],
+   "entry": "Biotechnology Lab Assistant: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "6a07cc78850e0056c227ab561bca9328ec3ee9b8b2d7114fc3c568522682d906"
+  },
+  {
+   "key": "36043",
+   "title": "Biotechnology Laboratory Technician",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "32959",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36043",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Offer a Certificate of Achievement for a Biotechnology Lab Technician at Santa Ana College (SAC) in collaboration with Santiago Canyon College (SCC) Fullerton College (FC), and Irvine Valley College (IVC).",
+    "Develop further industry involvement and internship opportunities for students.",
+    "Have 10 student completers for Biotechnology Lab Technician Certificate by 2026."
+   ],
+   "outcomes": [
+    "Offer a Certificate of Achievement for a Biotechnology Lab Technician at Santa Ana College (SAC) in collaboration with Santiago Canyon College (SCC) Fullerton College (FC), and Irvine Valley College (IVC).",
+    "Develop further industry involvement and internship opportunities for students.",
+    "Have 10 student completers for Biotechnology Lab Technician Certificate by 2026."
+   ],
+   "entry": "Biotechnology Laboratory Technician: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "ecc6f538f7081c27adf3f4a07cb6968f7a34472a7b432211cb9329cc8461e6cb"
+  },
+  {
+   "key": "36050",
+   "title": "Digital Design for Business",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "41030",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36050",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Design and produce digital business and marketing projects using Adobe Photoshop and InDesign.",
+    "Apply creative, branding, and layout principles to develop professional print and digital marketing materials.",
+    "Integrate web, SEO, and social media tools to promote freelance or small business services.",
+    "Apply business and project management practices including pricing, contracts, and client communication.",
+    "Use AI-powered design tools within Adobe Creative Cloud applications to enhance creativity and improve workflow efficiency.",
+    "Prepare for Adobe Certified Professional (ACP) exams in Photoshop and InDesign."
+   ],
+   "outcomes": [
+    "Design and produce digital business and marketing projects using Adobe Photoshop and InDesign.",
+    "Apply creative, branding, and layout principles to develop professional print and digital marketing materials.",
+    "Integrate web, SEO, and social media tools to promote freelance or small business services.",
+    "Apply business and project management practices including pricing, contracts, and client communication.",
+    "Use AI-powered design tools within Adobe Creative Cloud applications to enhance creativity and improve workflow efficiency.",
+    "Prepare for Adobe Certified Professional (ACP) exams in Photoshop and InDesign."
+   ],
+   "entry": "Digital Design for Business: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "a714c7722d78e0c536c546a16de8ea41d2595abdc97fb106bdf795555120853b"
+  },
+  {
+   "key": "36051",
+   "title": "Digital Publishing",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "21755",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36051",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+    "Apply design principles and technical standards for print, web, and multimedia projects.",
+    "Integrate typography, graphics, and page layout to meet business and industry standards.",
+    "Use AI-powered Adobe tools such as Firefly and Express to enhance creativity, workflow, and design outcomes.",
+    "Prepare for Adobe Certified Professional (ACP) exams in Photoshop, Illustrator, InDesign, Dreamweaver, and Acrobat."
+   ],
+   "outcomes": [
+    "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+    "Apply design principles and technical standards for print, web, and multimedia projects.",
+    "Integrate typography, graphics, and page layout to meet business and industry standards.",
+    "Use AI-powered Adobe tools such as Firefly and Express to enhance creativity, workflow, and design outcomes.",
+    "Prepare for Adobe Certified Professional (ACP) exams in Photoshop, Illustrator, InDesign, Dreamweaver, and Acrobat."
+   ],
+   "entry": "Digital Publishing: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "ebc98664ad989618f8255d64f1a26a3f678c01accf578f1be376b8f17f0ee875"
+  },
+  {
+   "key": "36052",
+   "title": "Digital Publishing",
+   "award": "A.A. Degree",
+   "control_number": "08708",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36052",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+    "Apply design, typography, and layout principles to create projects for print, web, and multimedia.",
+    "Integrate Adobe Creative Cloud applications to produce cohesive digital publishing projects that meet business and industry standards.",
+    "Use AI tools such as Adobe Firefly and Adobe Express to enhance creativity, streamline workflow, and improve design efficiency.",
+    "Prepare for Adobe Certified Professional (ACP) exams to demonstrate advanced technical proficiency in multiple Adobe applications."
+   ],
+   "outcomes": [
+    "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+    "Apply design, typography, and layout principles to create projects for print, web, and multimedia.",
+    "Integrate Adobe Creative Cloud applications to produce cohesive digital publishing projects that meet business and industry standards.",
+    "Use AI tools such as Adobe Firefly and Adobe Express to enhance creativity, streamline workflow, and improve design efficiency.",
+    "Prepare for Adobe Certified Professional (ACP) exams to demonstrate advanced technical proficiency in multiple Adobe applications."
+   ],
+   "entry": "Digital Publishing: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "0061d2a6e5130cbb19f285a6413c0a0f4f965ccc05c956ebbd0f83c0cf034fb7"
+  },
+  {
+   "key": "36055",
+   "title": "Microsoft Office Professional",
+   "award": "A.A. Degree",
+   "control_number": "08709",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36055",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Create, manage, and present professional business documents, spreadsheets, presentations, and databases using Microsoft 365 applications.",
+    "Integrate advanced features of Word, Excel, PowerPoint, Outlook, Teams, and Access to complete comprehensive business and data projects.",
+    "Use AI tools such as Microsoft Copilot and ChatGPT to enhance productivity, analysis, and creative design in business documents and communication.",
+    "Apply advanced file management, data organization, and collaboration techniques using OneDrive, OneNote, Teams, and Adobe Acrobat.",
+    "Prepare for Microsoft Office Specialist (MOS) Expert-level and Adobe Certified Professional (ACP) certification exams in Acrobat to demonstrate advanced technical proficiency for administrative and business technology careers."
+   ],
+   "outcomes": [
+    "Create, manage, and present professional business documents, spreadsheets, presentations, and databases using Microsoft 365 applications.",
+    "Integrate advanced features of Word, Excel, PowerPoint, Outlook, Teams, and Access to complete comprehensive business and data projects.",
+    "Use AI tools such as Microsoft Copilot and ChatGPT to enhance productivity, analysis, and creative design in business documents and communication.",
+    "Apply advanced file management, data organization, and collaboration techniques using OneDrive, OneNote, Teams, and Adobe Acrobat.",
+    "Prepare for Microsoft Office Specialist (MOS) Expert-level and Adobe Certified Professional (ACP) certification exams in Acrobat to demonstrate advanced technical proficiency for administrative and business technology careers."
+   ],
+   "entry": "Microsoft Office Professional: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "ceda4eb87efd29be0b638d122b54a30dcee2d038f47097014743287713ce6747"
+  },
+  {
+   "key": "36081",
+   "title": "Art History",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "32146",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36081",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate a working knowledge of the vocabulary of art, its materials, tools, and techniques.",
+    "Demonstrate skills in formal analysis and comparison/contrast of art works, artistic theory and criticism in oral and written form.",
+    "Demonstrate a general knowledge of history, its themes and chronology that are reflected in world art of the various periods of time."
+   ],
+   "outcomes": [
+    "Demonstrate a working knowledge of the vocabulary of art, its materials, tools, and techniques.",
+    "Demonstrate skills in formal analysis and comparison/contrast of art works, artistic theory and criticism in oral and written form.",
+    "Demonstrate a general knowledge of history, its themes and chronology that are reflected in world art of the various periods of time."
+   ],
+   "entry": "Art History: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "3b4a00f5833920b7c0f9cc7f706753e7860fc2339022b781e4bb7577b33f7542"
+  },
+  {
+   "key": "36086",
+   "title": "Anthropology",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "33057",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36086",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will recognize and analyze the complex diversity of humans and their ancestors by examining our biological, cultural, and evolutionary adaptation utilizing the scientific method."
+   ],
+   "outcomes": [
+    "Students will recognize and analyze the complex diversity of humans and their ancestors by examining our biological, cultural, and evolutionary adaptation utilizing the scientific method."
+   ],
+   "entry": "Anthropology: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "5578e2d3434e8ab41bc1f5bbb71e7453338756612cc1e89e130ea793523f6f54"
+  },
+  {
+   "key": "36088",
+   "title": "Introduction to ASL-English Interpreting",
+   "award": "A.A. Degree",
+   "control_number": "42818",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36101/36088",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply receptive and expressive skills in maintaining an ongoing dialogue in American Sign Language with fluent users.",
+    "Identify and explain the Deaf experience from cultural, educational, linguistic, sociological, psychological, and multicultural perspectives.",
+    "Describe the requirements, roles, and responsibilities of an ASL/English interpreter for the deaf, the skills and further education and training necessary to be a member of the profession.",
+    "Interpret a brief passage in American Sign Language to English and in English to American Sign Language that accurately reflects the meaning of the passage."
+   ],
+   "outcomes": [
+    "Apply receptive and expressive skills in maintaining an ongoing dialogue in American Sign Language with fluent users.",
+    "Identify and explain the Deaf experience from cultural, educational, linguistic, sociological, psychological, and multicultural perspectives.",
+    "Describe the requirements, roles, and responsibilities of an ASL/English interpreter for the deaf, the skills and further education and training necessary to be a member of the profession.",
+    "Interpret a brief passage in American Sign Language to English and in English to American Sign Language that accurately reflects the meaning of the passage."
+   ],
+   "entry": "Introduction to ASL-English Interpreting: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "86e348f50963d4a63b4c6e14ad823591612e968bc9c9198378a3e2cfc3a1456c"
+  },
+  {
+   "key": "36093",
+   "title": "Certificate of Professional Accounting - Accounting Study & Ethics",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "35675",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36093",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate accounting and business concepts in the certificate classes through examination and practical exercises.",
+    "Prepare accounting and business reports based upon relevant accounting and business principles."
+   ],
+   "outcomes": [
+    "Demonstrate accounting and business concepts in the certificate classes through examination and practical exercises.",
+    "Prepare accounting and business reports based upon relevant accounting and business principles."
+   ],
+   "entry": "Certificate of Professional Accounting - Accounting Study & Ethics: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "9a38f487490bce225e67e2fd2e638b35a9a0b61c6ee6f826b45398294f933eab"
+  },
+  {
+   "key": "36094",
+   "title": "Certificate of Professional Accounting - Accounting Subjects",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "35674",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36094",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Illustrate understanding ofaccounting conceptsthrough examination and practical exercises.",
+    "Prepare accounting financials based upon accounting principles."
+   ],
+   "outcomes": [
+    "Illustrate understanding ofaccounting conceptsthrough examination and practical exercises.",
+    "Prepare accounting financials based upon accounting principles."
+   ],
+   "entry": "Certificate of Professional Accounting - Accounting Subjects: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "fde72ef7402e60c6c65719c56c356979a2d106928e682cfc15ac109dd53fbb04"
+  },
+  {
+   "key": "36095",
+   "title": "Certificate of Professional Accounting - Business Subjects",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "35703",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36095",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "illustrate their understanding ofbusiness conceptsthrough examination and practical exercises.",
+    "demonstrate the use of the Microsoft suite (Word, PowerPoint and Excel) in their completion of assignments."
+   ],
+   "outcomes": [
+    "illustrate their understanding ofbusiness conceptsthrough examination and practical exercises.",
+    "demonstrate the use of the Microsoft suite (Word, PowerPoint and Excel) in their completion of assignments."
+   ],
+   "entry": "Certificate of Professional Accounting - Business Subjects: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "9bb6ee8e6278138190a74409bae72a5c662f38d72ea965f8148e5e82f71898d3"
+  },
+  {
+   "key": "36210",
+   "title": "Speech-Language Pathology Assistant",
+   "award": "A.S. Degree",
+   "control_number": "12242",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36152/36210",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will be prepared for employment as Speech-Language Pathology Assistants.",
+    "Students will meet the State of California registration requirements for Speech-Language Pathology Assistant."
+   ],
+   "outcomes": [
+    "Students will be prepared for employment as Speech-Language Pathology Assistants.",
+    "Students will meet the State of California registration requirements for Speech-Language Pathology Assistant."
+   ],
+   "entry": "Speech-Language Pathology Assistant: A.S. Degree",
+   "headings": 1,
+   "page_sha256": "b84e41d30b451b5b7b52c0f397f6272a95ffd59602c143d35160362d9fe8c2da"
+  },
+  {
+   "key": "36211",
+   "title": "Sociology",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "30640",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36151/36211",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will identify, contrast and apply the methods and theoretical perspectives in sociology utilized to explain social interaction and social structure, including the analysis of social problems."
+   ],
+   "outcomes": [
+    "Students will identify, contrast and apply the methods and theoretical perspectives in sociology utilized to explain social interaction and social structure, including the analysis of social problems."
+   ],
+   "entry": "Sociology: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "ce4ecb7afab55b6a9cd13557b01bcd356ed3e54932a752654b0090e8a2b28a4b"
+  },
+  {
+   "key": "36222",
+   "title": "Theatre Arts",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "31137",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36222",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Pass the audition or interviewprocess in the areas of performance or technical theatre and be placed at the junior level upon transfer to California State University Fullerton, California State University Long Beach, orother four-year institutions.",
+    "Participate in the creation and presentation of public performances of theatre to gain an understanding of the processes and collaborative nature of the art form.",
+    "Develop an understanding of the interaction between script, actor, audience, and the areas of scenery, lighting, sound, and costuming."
+   ],
+   "outcomes": [
+    "Pass the audition or interviewprocess in the areas of performance or technical theatre and be placed at the junior level upon transfer to California State University Fullerton, California State University Long Beach, orother four-year institutions.",
+    "Participate in the creation and presentation of public performances of theatre to gain an understanding of the processes and collaborative nature of the art form.",
+    "Develop an understanding of the interaction between script, actor, audience, and the areas of scenery, lighting, sound, and costuming."
+   ],
+   "entry": "Theatre Arts : A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "a5c66d9229bf1b0c730b690d25aa26ccb3c38129aed9749a2478f88294c184f6"
+  },
+  {
+   "key": "36263",
+   "title": "Liberal Arts American Studies Emphasis",
+   "award": "A.A. Degree",
+   "control_number": "18580",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36263",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will study American culture as a whole from various perspectives.",
+    "Students will examine the formation of our country while recognizing the diversity of our culture."
+   ],
+   "outcomes": [
+    "Students will study American culture as a whole from various perspectives.",
+    "Students will examine the formation of our country while recognizing the diversity of our culture."
+   ],
+   "entry": "Liberal Arts American Studies Emphasis: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "d1f41525b1019c8a929b8657e766beaf0996465787f79097834c7c3c69d8b8b7"
+  },
+  {
+   "key": "36264",
+   "title": "Liberal Arts Arts, Humanities and Communications Emphasis",
+   "award": "A.A. Degree",
+   "control_number": "18581",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36264",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will evaluate and interpret the ways in which people through the ages and in different cultures have expressed their experiences and interpretations of the world around them through artistic and cultural creation.",
+    "Students will appraise aesthetic understanding and formulate these concepts when constructing value judgements."
+   ],
+   "outcomes": [
+    "Students will evaluate and interpret the ways in which people through the ages and in different cultures have expressed their experiences and interpretations of the world around them through artistic and cultural creation.",
+    "Students will appraise aesthetic understanding and formulate these concepts when constructing value judgements."
+   ],
+   "entry": "Liberal Arts Arts, Humanities and Communications Emphasis: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "a2067fdb44122e112723807f0900b4fc606dabae0dbe775f8ede7938c68ee4ac"
+  },
+  {
+   "key": "36265",
+   "title": "Liberal Arts Business and Technology Emphasis",
+   "award": "A.A. Degree",
+   "control_number": "18582",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36265",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will critique and analyze the place of business and technology within the global economy.",
+    "Students will examine the integration of theory and practice within the fields of business and technology."
+   ],
+   "outcomes": [
+    "Students will critique and analyze the place of business and technology within the global economy.",
+    "Students will examine the integration of theory and practice within the fields of business and technology."
+   ],
+   "entry": "Liberal Arts Business and Technology Emphasis: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "4659e8ab98145acefc0da8f9d7c813562586ff49ebd8b662b094aeca244e66fa"
+  },
+  {
+   "key": "36266",
+   "title": "Liberal Arts Kinesiology and Wellness Emphasis",
+   "award": "A.A. Degree",
+   "control_number": "19268",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36266",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will develop and demonstrate an understanding of the mechanics of the human body as it relates to the promotion of a healthy lifestyle.",
+    "Students will demonstrate knowledge of a range of physical activities."
+   ],
+   "outcomes": [
+    "Students will develop and demonstrate an understanding of the mechanics of the human body as it relates to the promotion of a healthy lifestyle.",
+    "Students will demonstrate knowledge of a range of physical activities."
+   ],
+   "entry": "Liberal Arts Kinesiology and Wellness Emphasis: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "ccc762a00eec563f2f3454fcc2d8fea7b9603ce5c521b3bbbd28c60c171932be"
+  },
+  {
+   "key": "36267",
+   "title": "Liberal Arts Mathematics and Science Emphasis",
+   "award": "A.A. Degree",
+   "control_number": "18583",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36267",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will express and manipulate quantitative information in verbal, numeric, graphic and symbolic form.",
+    "Students will understand the influence that the acquisition of scientific knowledge has on the development of the world's civilizations."
+   ],
+   "outcomes": [
+    "Students will express and manipulate quantitative information in verbal, numeric, graphic and symbolic form.",
+    "Students will understand the influence that the acquisition of scientific knowledge has on the development of the world's civilizations."
+   ],
+   "entry": "Liberal Arts Mathematics and Science Emphasis: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "9a3b706067d18992932c00544b0e96c6d32fcb6d049bbba48bcf20e5bf4fd20e"
+  },
+  {
+   "key": "36268",
+   "title": "Liberal Arts Social and Behavioral Sciences Emphasis",
+   "award": "A.A. Degree",
+   "control_number": "18584",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36268",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will evaluate how individuals, socities, and social subgroups operate.",
+    "Students will apply the principles, methodologies, value systems, ethics, and thought processes employed by human inquiry."
+   ],
+   "outcomes": [
+    "Students will evaluate how individuals, socities, and social subgroups operate.",
+    "Students will apply the principles, methodologies, value systems, ethics, and thought processes employed by human inquiry."
+   ],
+   "entry": "Liberal Arts Social and Behavioral Sciences Emphasis: A.A. Degree",
+   "headings": 1,
+   "page_sha256": "544eff23fa075cfa8ad7bed5415e6159c32af5c2b25028a3e4f04127ebfe2c4c"
+  },
+  {
+   "key": "36270",
+   "title": "Spanish",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "32533",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36175/36270",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "In addition to transfer preparation, upon completion of this major students will be able to: Utilize the language for basic and advanced communication. Integrate grammatical structures in academic Spanish reading and writing. Understand the historical and cultural context of language development. Demonstrate knowledge of general social and economic factors affecting language development. Demonstrate familiarity with major contemporary dialectical diversity. Interpret literary historical periods and develop skills in literary analysis."
+   ],
+   "outcomes": [
+    "In addition to transfer preparation, upon completion of this major students will be able to: Utilize the language for basic and advanced communication. Integrate grammatical structures in academic Spanish reading and writing. Understand the historical and cultural context of language development. Demonstrate knowledge of general social and economic factors affecting language development. Demonstrate familiarity with major contemporary dialectical diversity. Interpret literary historical periods and develop skills in literary analysis."
+   ],
+   "entry": "Spanish: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "47a0e458466282839c8f67f291495fbc511e052e745aea496a4f272a5e8e8a8a"
+  },
+  {
+   "key": "36282",
+   "title": "Business Administration 2.0",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "41816",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36106/36282",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "communicate business and financial information in a clear, concise, and well organized manner.",
+    "apply financial, accounting, and business knowledge to collaborate with others toward a common goal.",
+    "integrate core concepts and theories across functional areas of business."
+   ],
+   "outcomes": [
+    "communicate business and financial information in a clear, concise, and well organized manner.",
+    "apply financial, accounting, and business knowledge to collaborate with others toward a common goal.",
+    "integrate core concepts and theories across functional areas of business."
+   ],
+   "entry": "Business Administration 2.0: A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "8f978fee8d5504ef06835803687d009d2e5c7c61279e3b034ff0584882e022c8"
+  },
+  {
+   "key": "36342",
+   "title": "Physics 2.0",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "46226",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/36342",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will develop communication via coherent and succinct scientific writing, creative and critical thought for problem solving, and technological competence in the use of computerized sensors, software, and programming for scientific purposes."
+   ],
+   "outcomes": [
+    "Students will develop communication via coherent and succinct scientific writing, creative and critical thought for problem solving, and technological competence in the use of computerized sensors, software, and programming for scientific purposes."
+   ],
+   "entry": "Physics 2.0: A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "89b76b08b6c112ceb6df02391cc2942583dc7cd585caa5767bba4dd8609cf18b"
+  },
+  {
+   "key": "36346",
+   "title": "Mathematics 2.0",
+   "award": "A.S.-T Degree for Transfer",
+   "control_number": "46269",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36137/36346",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will apply concepts and principles of Calculus to perform computations and solve problems."
+   ],
+   "outcomes": [
+    "Students will apply concepts and principles of Calculus to perform computations and solve problems."
+   ],
+   "entry": "Mathematics 2.0: A.S.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "006dc55c26ea3ac0d0f70f45b81c7eae9eee7c85845418b2c063c6b6836fbcf6"
+  },
+  {
+   "key": "36408",
+   "title": "Commercial Art: Mural & Illustration",
+   "award": "Certificate of Achievement (Transcripted)",
+   "control_number": "35672",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36408",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Develop a portfolio of personal artwork work rooted in the creative career path that the student chooses",
+    "Create a unified composition with a clear understanding of the design elements (line, shape, texture, value, space, and color), The design principles (unity/variety, balance, emphasis/focal point) and the design devices (size, placement, and rhythm).",
+    "Increase and develop skills in both traditional and digital techniques including visual composition, mural painting, illustration, sign painting, and fine art painting while integrating historical, traditional and contemporary illustration and /or mural painting styles.",
+    "Apply the mural creation process, from concept and composition through drawing, transferring design to site-specific locations or portable panels, painting, and post-production.",
+    "Utilize training specific to mural painting including composing designs digitally for large application, how to prepare exterior walls for murals, specialized paints and protective coatings, safety measures and specialized equipment."
+   ],
+   "outcomes": [
+    "Develop a portfolio of personal artwork work rooted in the creative career path that the student chooses",
+    "Create a unified composition with a clear understanding of the design elements (line, shape, texture, value, space, and color), The design principles (unity/variety, balance, emphasis/focal point) and the design devices (size, placement, and rhythm).",
+    "Increase and develop skills in both traditional and digital techniques including visual composition, mural painting, illustration, sign painting, and fine art painting while integrating historical, traditional and contemporary illustration and /or mural painting styles.",
+    "Apply the mural creation process, from concept and composition through drawing, transferring design to site-specific locations or portable panels, painting, and post-production.",
+    "Utilize training specific to mural painting including composing designs digitally for large application, how to prepare exterior walls for murals, specialized paints and protective coatings, safety measures and specialized equipment."
+   ],
+   "entry": "Commercial Art: Mural & Illustration: Certificate of Achievement (Transcripted)",
+   "headings": 1,
+   "page_sha256": "130ca00488d4fa9d8b3f6ab957b05d52003e3f82edf4862032b8ab45ee3c2a5d"
+  },
+  {
+   "key": "36485",
+   "title": "Automotive Technology",
+   "award": "B.S. Degree",
+   "control_number": "46284",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36485",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will demonstrate proficient knowledge of advanced mechanical and electrical systems found on modern automobiles and other vehicles as designated by Automotive Service Excellence (ASE) standards and guidelines.",
+    "Students will demonstrate career and technical-based skills focused on advanced transportation technologies in preparation for employment at an original equipment manufacturer (OEM) facility or other transportation-related facility.",
+    "Students will explain the various career options found at original equipment manufacturers (OEMs), transportation repair facilities, or within education sectors and discuss the requirements and expectations needed for successful employment."
+   ],
+   "outcomes": [
+    "Students will demonstrate proficient knowledge of advanced mechanical and electrical systems found on modern automobiles and other vehicles as designated by Automotive Service Excellence (ASE) standards and guidelines.",
+    "Students will demonstrate career and technical-based skills focused on advanced transportation technologies in preparation for employment at an original equipment manufacturer (OEM) facility or other transportation-related facility.",
+    "Students will explain the various career options found at original equipment manufacturers (OEMs), transportation repair facilities, or within education sectors and discuss the requirements and expectations needed for successful employment."
+   ],
+   "entry": "Automotive Technology: B.S. Degree",
+   "headings": 1,
+   "page_sha256": "b11bfad7aadf0078084b176527e4397a23c6bf7e5e6edad66e6910baa6810626"
+  },
+  {
+   "key": "36502",
+   "title": "Occupational Studies",
+   "award": "B.S. Degree",
+   "control_number": "34014",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/35541/36502",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will demonstrate advanced mastery of occupational therapy assistant (OTA) clinical skills, including clinical reasoning, that follow the guidelines established in the Occupational Therapy Practice Framework: Domain and Process.",
+    "Students will relate theory and research to clinical practice areas.",
+    "Students will provide OTA services that meet the community needs of diverse populations demonstrating sensitivity and empathy.",
+    "Students will participate in advocacy for clients in clinical and community settings."
+   ],
+   "outcomes": [
+    "Students will demonstrate advanced mastery of occupational therapy assistant (OTA) clinical skills, including clinical reasoning, that follow the guidelines established in the Occupational Therapy Practice Framework: Domain and Process.",
+    "Students will relate theory and research to clinical practice areas.",
+    "Students will provide OTA services that meet the community needs of diverse populations demonstrating sensitivity and empathy.",
+    "Students will participate in advocacy for clients in clinical and community settings."
+   ],
+   "entry": "Occupational Studies: B.S. Degree",
+   "headings": 1,
+   "page_sha256": "2dee2a77bda90ac8b6b20b3a5fed8b1e0ae2f6284c66b971c0fe81f87dcf8509"
+  },
+  {
+   "key": "36952",
+   "title": "Elementary Teacher Education",
+   "award": "A.A.-T Degree for Transfer",
+   "control_number": "31887",
+   "department": null,
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/36952",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify elements of diversity and diverse learning styles in student populations and discover how teachers and schools can promote learning for all students.",
+    "Demonstrate proficiency in 14 content areas required for subject matter competency for elementary teachers."
+   ],
+   "outcomes": [
+    "Identify elements of diversity and diverse learning styles in student populations and discover how teachers and schools can promote learning for all students.",
+    "Demonstrate proficiency in 14 content areas required for subject matter competency for elementary teachers."
+   ],
+   "entry": "Elementary Teacher Education: A.A.-T Degree for Transfer",
+   "headings": 1,
+   "page_sha256": "e9b663c9e94a146208e1fba915856aca447922306b3ba7d09c2a5048d4f39502"
+  }
+ ]
+}

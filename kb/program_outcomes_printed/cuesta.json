@@ -1,0 +1,1361 @@
+{
+ "_readme": "The learning outcomes Cuesta College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Cuesta College",
+ "slug": "cuesta",
+ "road": "catalog_page",
+ "source": "each empty record's own program in the catalog",
+ "read_date": "2026-12-27",
+ "read_runs": [
+  "52183864056"
+ ],
+ "pages_not_read": [],
+ "counts": {
+  "programs": 51,
+  "with_outcomes": 51,
+  "with_control_number": 0,
+  "outcomes": 237
+ },
+ "programs": [
+  {
+   "key": "30075",
+   "title": "ADMINISTRATION OF JUSTICE",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30075",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify the objectives and components of the criminal justice system.",
+    "Describe the application of criminal laws in California.",
+    "Describe the application of the rules of criminal procedure and evidence in the administration of justice",
+    "Identify ethical and multicultural issues related to the criminal justice system",
+    "Understand and apply the basic principles of criminal investigation",
+    "Identify the objectives and components of the correctional system including types of post release supervision."
+   ],
+   "outcomes": [
+    "Identify the objectives and components of the criminal justice system.",
+    "Describe the application of criminal laws in California.",
+    "Describe the application of the rules of criminal procedure and evidence in the administration of justice",
+    "Identify ethical and multicultural issues related to the criminal justice system",
+    "Understand and apply the basic principles of criminal investigation",
+    "Identify the objectives and components of the correctional system including types of post release supervision."
+   ],
+   "entry": "ADMINISTRATION OF JUSTICE - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "56136f2958baf3bb5fc4259e9318fec8542911f76156d44d219f5908617b48ab"
+  },
+  {
+   "key": "30077",
+   "title": "AGRICULTURE BUSINESS",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30077",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Employ quantitative skills and critical thinking to prepare, analyze and interpret financial data that represent an agriculture business operation.",
+    "Demonstrate quantitative skills and critical thinking to evaluate and interpret economic data that represent and impact business decision-making.",
+    "Demonstrate communication and social (Business Etiquette) skills appropriate to a business environment.",
+    "Demonstrate awareness and use of technology appropriate to a business environment.",
+    "Demonstrate understanding of mathematical and chemical relationships within different types of agriculture business."
+   ],
+   "outcomes": [
+    "Employ quantitative skills and critical thinking to prepare, analyze and interpret financial data that represent an agriculture business operation.",
+    "Demonstrate quantitative skills and critical thinking to evaluate and interpret economic data that represent and impact business decision-making.",
+    "Demonstrate communication and social (Business Etiquette) skills appropriate to a business environment.",
+    "Demonstrate awareness and use of technology appropriate to a business environment.",
+    "Demonstrate understanding of mathematical and chemical relationships within different types of agriculture business."
+   ],
+   "entry": "AGRICULTURE BUSINESS - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "9b04bf2683941e46429d43d03791694b3e3a19f0c8defed908deaf1220eb260e"
+  },
+  {
+   "key": "30080",
+   "title": "ANTHROPOLOGY",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30080",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students who successfully complete a course of study in Anthropology at Cuesta College will have demonstrated: skills for critical thinking and perceptive reading.",
+    "Students who successfully complete a course of study in Anthropology at Cuesta College will have demonstrated: skills for Anthropological analysis in the study of culture, prehistory, and biological Anthropology.",
+    "Students who successfully complete a course of study in Anthropology at Cuesta College will have demonstrated: an acquisition of knowledge and skills required to succeed in the study of Anthropology."
+   ],
+   "outcomes": [
+    "Students who successfully complete a course of study in Anthropology at Cuesta College will have demonstrated: skills for critical thinking and perceptive reading.",
+    "Students who successfully complete a course of study in Anthropology at Cuesta College will have demonstrated: skills for Anthropological analysis in the study of culture, prehistory, and biological Anthropology.",
+    "Students who successfully complete a course of study in Anthropology at Cuesta College will have demonstrated: an acquisition of knowledge and skills required to succeed in the study of Anthropology."
+   ],
+   "entry": "ANTHROPOLOGY - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "b2195f7d348234d069270935606b2faa9f4a6baf29b6721cf36e23fc8ee73ff4"
+  },
+  {
+   "key": "30082",
+   "title": "ART HISTORY",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30082",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Recognize and describe major developments and representative works of art and architecture in western art from prehistory through contemporary periods.",
+    "Recognize and describe the artistic traditions and representative works of art and architecture in non-western art including India, Asia, Pre-Columbian America, and Africa.",
+    "Write about art historical movements and individual artists employing relevant terminology and vocabulary.",
+    "Analyze and differentiate works of art and architecture in terms of historical context, cultural values, visual language and aesthetic innovation.",
+    "Recognize and describe the formal and conceptual aspects of works of art, including the elements and principles of design and specific iconography."
+   ],
+   "outcomes": [
+    "Recognize and describe major developments and representative works of art and architecture in western art from prehistory through contemporary periods.",
+    "Recognize and describe the artistic traditions and representative works of art and architecture in non-western art including India, Asia, Pre-Columbian America, and Africa.",
+    "Write about art historical movements and individual artists employing relevant terminology and vocabulary.",
+    "Analyze and differentiate works of art and architecture in terms of historical context, cultural values, visual language and aesthetic innovation.",
+    "Recognize and describe the formal and conceptual aspects of works of art, including the elements and principles of design and specific iconography."
+   ],
+   "entry": "ART HISTORY - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "28f9fd6640807dcf5f8a1004595ed54920a8b7b620c54c938c30fb8defa6c9b7"
+  },
+  {
+   "key": "30094",
+   "title": "BIOLOGY",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30094",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply the Scientific Method, including developing the ability to design, implement, and critically evaluate a Scientific Study and a Controlled Experiment",
+    "Communicate the application of the steps of the scientific method using proper research paper format and language.",
+    "Use the metric system to make measurements of length, volume, and mass",
+    "Outline the metabolic reactions of living organisms",
+    "Explain the basic principles of anatomy and physiology of organisms, as outcomes of evolutionary processes",
+    "Outline the taxonomy and phylogenetic relationships of the major clades of organisms.",
+    "Apply evolutionary theory to the development of Biodiversity"
+   ],
+   "outcomes": [
+    "Apply the Scientific Method, including developing the ability to design, implement, and critically evaluate a Scientific Study and a Controlled Experiment",
+    "Communicate the application of the steps of the scientific method using proper research paper format and language.",
+    "Use the metric system to make measurements of length, volume, and mass",
+    "Outline the metabolic reactions of living organisms",
+    "Explain the basic principles of anatomy and physiology of organisms, as outcomes of evolutionary processes",
+    "Outline the taxonomy and phylogenetic relationships of the major clades of organisms.",
+    "Apply evolutionary theory to the development of Biodiversity"
+   ],
+   "entry": "BIOLOGY - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "e834932a7a76414f0a7ee05cbd3dde5c3f4b4cbdff135357882f759f81f22ab5"
+  },
+  {
+   "key": "30095",
+   "title": "BUSINESS ADMINISTRATION - CAREER TRACK",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30095",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Describe and explain the legal, ethical, and regulatory context in which the practice of business is conducted in the United States.",
+    "Demonstrate quantitative skills and critical thinking to prepare, analyze and interpret financial data that represent a business operation.",
+    "Demonstrate quantitative skills and critical thinking to evaluate and interpret economic data that represent and impact business decision-making.",
+    "Demonstrate interpersonal skills appropriate to a business environment."
+   ],
+   "outcomes": [
+    "Describe and explain the legal, ethical, and regulatory context in which the practice of business is conducted in the United States.",
+    "Demonstrate quantitative skills and critical thinking to prepare, analyze and interpret financial data that represent a business operation.",
+    "Demonstrate quantitative skills and critical thinking to evaluate and interpret economic data that represent and impact business decision-making.",
+    "Demonstrate interpersonal skills appropriate to a business environment."
+   ],
+   "entry": "BUSINESS ADMINISTRATION - CAREER TRACK - Associate in Arts",
+   "headings": 1,
+   "page_sha256": "a1b98c915e69443fdf7800ac0d9928adcee9aaf02e1d7f1d3e9ca71077bbb107"
+  },
+  {
+   "key": "30096",
+   "title": "BUSINESS ADMINISTRATION 2.0",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30096",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Describe and explain the legal, ethical, and regulatory context in which the practice of business is conducted in the United States.",
+    "Demonstrate quantitative skills and critical thinking to prepare, analyze and interpret financial data that represent a business operation.",
+    "Demonstrate quantitative skills and critical thinking to evaluate and interpret economic data that represent and impact business decision-making.",
+    "Demonstrate interpersonal skills appropriate to a business environment."
+   ],
+   "outcomes": [
+    "Describe and explain the legal, ethical, and regulatory context in which the practice of business is conducted in the United States.",
+    "Demonstrate quantitative skills and critical thinking to prepare, analyze and interpret financial data that represent a business operation.",
+    "Demonstrate quantitative skills and critical thinking to evaluate and interpret economic data that represent and impact business decision-making.",
+    "Demonstrate interpersonal skills appropriate to a business environment."
+   ],
+   "entry": "BUSINESS ADMINISTRATION 2.0 - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "43f0484f01f2b1670b75df54fc055c09cbdef554b115713f5d3125f7a0a387aa"
+  },
+  {
+   "key": "30104",
+   "title": "CHILD AND ADOLESCENT DEVELOPMENT",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30104",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify and discuss the various theories related to child and adolescent development",
+    "Synthesize and analyze research regarding social issues, developmental changes, and transitions that affect children, adolescents, and their families."
+   ],
+   "outcomes": [
+    "Identify and discuss the various theories related to child and adolescent development",
+    "Synthesize and analyze research regarding social issues, developmental changes, and transitions that affect children, adolescents, and their families."
+   ],
+   "entry": "CHILD AND ADOLESCENT DEVELOPMENT - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "c0f47c5700cf5cb2c994d211acaf8a442cb00289bf27932dfb3f556e8b1131bb"
+  },
+  {
+   "key": "30113",
+   "title": "COMMUNICATION STUDIES 2.0",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30113",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Distinguish between verbal and nonverbal communication.",
+    "Apply communication theory to evaluate communication approaches.",
+    "Communicate and listen effectively in a variety of situational contexts.",
+    "Articulate communication’s role in society."
+   ],
+   "outcomes": [
+    "Distinguish between verbal and nonverbal communication.",
+    "Apply communication theory to evaluate communication approaches.",
+    "Communicate and listen effectively in a variety of situational contexts.",
+    "Articulate communication’s role in society."
+   ],
+   "entry": "COMMUNICATION STUDIES 2.0 - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "e11906d39107413aa2676c23c90d4cd855ca7014c24cfed50f7390b8f889cb47"
+  },
+  {
+   "key": "30126",
+   "title": "EARLY CHILDHOOD EDUCATION",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30126",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate understanding of human development theory and the multiple interacting influences on a child’s development.",
+    "Demonstrate effective guidance and interaction strategies that support children’s social learning and promote positive and reciprocal relationships among culturally and linguistically diverse teachers, children, and their families.",
+    "Analyze and apply strategies that promote partnerships between teachers and families, identifying program and community resources that promote children’s health, development, and learning.",
+    "Identify and conduct themselves as a member of the Early Childhood field, employing work skills, ethics, and dispositions that support professionalism and continued professional development.",
+    "Develop and design curricula and environments that are healthy, respectful, supportive, and challenging for the children."
+   ],
+   "outcomes": [
+    "Demonstrate understanding of human development theory and the multiple interacting influences on a child’s development.",
+    "Demonstrate effective guidance and interaction strategies that support children’s social learning and promote positive and reciprocal relationships among culturally and linguistically diverse teachers, children, and their families.",
+    "Analyze and apply strategies that promote partnerships between teachers and families, identifying program and community resources that promote children’s health, development, and learning.",
+    "Identify and conduct themselves as a member of the Early Childhood field, employing work skills, ethics, and dispositions that support professionalism and continued professional development.",
+    "Develop and design curricula and environments that are healthy, respectful, supportive, and challenging for the children."
+   ],
+   "entry": "EARLY CHILDHOOD EDUCATION - Associate in Arts",
+   "headings": 1,
+   "page_sha256": "ae18e88beb1cf80be05f8405769d0aee5235fee7089f751700953192a9ed85e6"
+  },
+  {
+   "key": "30127",
+   "title": "EARLY CHILDHOOD EDUCATION",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30127",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate their understanding of human development theory and the multiple interacting influences on a child’s development and learning to create curricula and environments that are healthy, respectful, supportive, and challenging for the children.",
+    "Demonstrate effective guidance and interaction strategies that support children’s social learning and promote positive and reciprocal relationships among culturally and linguistically diverse teachers, children, and families.",
+    "Analyze and apply strategies that promote partnerships between teachers and families, identifying program and community resources that promote children’s health, development, and learning.",
+    "Identify and conduct themselves as a member of the Early Childhood field, employing work skills, ethics, and dispositions that support professionalism and continued professional development."
+   ],
+   "outcomes": [
+    "Demonstrate their understanding of human development theory and the multiple interacting influences on a child’s development and learning to create curricula and environments that are healthy, respectful, supportive, and challenging for the children.",
+    "Demonstrate effective guidance and interaction strategies that support children’s social learning and promote positive and reciprocal relationships among culturally and linguistically diverse teachers, children, and families.",
+    "Analyze and apply strategies that promote partnerships between teachers and families, identifying program and community resources that promote children’s health, development, and learning.",
+    "Identify and conduct themselves as a member of the Early Childhood field, employing work skills, ethics, and dispositions that support professionalism and continued professional development."
+   ],
+   "entry": "EARLY CHILDHOOD EDUCATION - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "f5c84745bb82d5a21998913ec58d083b755011129894b7c048fb9cef80eb023b"
+  },
+  {
+   "key": "30128",
+   "title": "ECONOMICS",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30128",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate knowledge of key terms and principle concepts of economics.",
+    "Analyze principle concepts and ideas of economics.",
+    "Critically evaluate and communicate relevant economic issues and arguments .",
+    "Demonstrate an awareness of the impact that social, cultural, political, and legal institutions have on the application of different economic theories within the framework of these institutions."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of key terms and principle concepts of economics.",
+    "Analyze principle concepts and ideas of economics.",
+    "Critically evaluate and communicate relevant economic issues and arguments .",
+    "Demonstrate an awareness of the impact that social, cultural, political, and legal institutions have on the application of different economic theories within the framework of these institutions."
+   ],
+   "entry": "ECONOMICS - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "69facaf7a9ac6592b5aeb541db1292a478b691ff4f3fcb645cbf913fa9f5649d"
+  },
+  {
+   "key": "30129",
+   "title": "ELECTRICAL TECHNOLOGY",
+   "award": "Associate in Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30129",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply fundamental principles of mathematics, physics and chemistry to electrical and mechanical theory and problem solving.",
+    "Develop broad based fundamental technical skill sets that will allow the electrical technician to adapt to many jobs and changing requirements of industry.",
+    "Utilize theory and basic skill sets for operating, maintaining, and troubleshooting relevant applications and specific technologies needed to support local industries."
+   ],
+   "outcomes": [
+    "Apply fundamental principles of mathematics, physics and chemistry to electrical and mechanical theory and problem solving.",
+    "Develop broad based fundamental technical skill sets that will allow the electrical technician to adapt to many jobs and changing requirements of industry.",
+    "Utilize theory and basic skill sets for operating, maintaining, and troubleshooting relevant applications and specific technologies needed to support local industries."
+   ],
+   "entry": "ELECTRICAL TECHNOLOGY - Associate in Science",
+   "headings": 1,
+   "page_sha256": "3ebc05492607093e361bead7a9fddb0db05e7a02844a3738d6bcfe28d1ac7eb9"
+  },
+  {
+   "key": "30130",
+   "title": "ELECTRONICS AND STATE ELECTRICIAN",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30130",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply fundamental principles of mathematics, physics and chemistry to electrical and mechanical theory and problem solving.",
+    "Utilize theory and basic skill sets for operating, maintaining, and troubleshooting relevant applications and specific technologies needed to support local industries.",
+    "Develop broad based fundamental technical skill sets that will allow the technician to adapt to many jobs and changing requirements of industry.",
+    "Display traits of hard work, self-motivation, personal integrity, and positive attitude that will contribute to the success of the project and the company, in addition demonstrate an effort to network with industry representatives.",
+    "Develop broad electrical and electronic technical skills and competencies as required by the State Electrician Certification \"crosswalk\" / statue."
+   ],
+   "outcomes": [
+    "Apply fundamental principles of mathematics, physics and chemistry to electrical and mechanical theory and problem solving.",
+    "Utilize theory and basic skill sets for operating, maintaining, and troubleshooting relevant applications and specific technologies needed to support local industries.",
+    "Develop broad based fundamental technical skill sets that will allow the technician to adapt to many jobs and changing requirements of industry.",
+    "Display traits of hard work, self-motivation, personal integrity, and positive attitude that will contribute to the success of the project and the company, in addition demonstrate an effort to network with industry representatives.",
+    "Develop broad electrical and electronic technical skills and competencies as required by the State Electrician Certification \"crosswalk\" / statue."
+   ],
+   "entry": "ELECTRONICS AND STATE ELECTRICIAN - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "9292fc24709006365567095770601aba7308dd2612d47434e2a11af92a7193e5"
+  },
+  {
+   "key": "30132",
+   "title": "ELEMENTARY TEACHER EDUCATION",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30132",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate the foundational skills and knowledge needed to teach elementary school students.",
+    "Perform fieldwork in public school elementary classrooms.",
+    "Describe the steps required to obtain a California Teaching Credential.",
+    "Complete introductory content area subject matter requirements for a multiple subject teaching credential program."
+   ],
+   "outcomes": [
+    "Demonstrate the foundational skills and knowledge needed to teach elementary school students.",
+    "Perform fieldwork in public school elementary classrooms.",
+    "Describe the steps required to obtain a California Teaching Credential.",
+    "Complete introductory content area subject matter requirements for a multiple subject teaching credential program."
+   ],
+   "entry": "ELEMENTARY TEACHER EDUCATION - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "37255b8bdaa22d5166ccf4121fa739bbd67ffc7c9ccc1e9a8de0ff8dc673558d"
+  },
+  {
+   "key": "30138",
+   "title": "ENGLISH",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30138",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate literary knowledge and recognize the value of great works of the human imagination;",
+    "Think critically about literature, language, and the world;",
+    "Analyze and interpret literature, using the conventions of academic discourse;",
+    "Write well-supported arguments about literature and social issues;",
+    "Employ an effective writing process to complete any written task;",
+    "Use correct grammar and effective sentence structure; and",
+    "Demonstrate information fluency."
+   ],
+   "outcomes": [
+    "Demonstrate literary knowledge and recognize the value of great works of the human imagination;",
+    "Think critically about literature, language, and the world;",
+    "Analyze and interpret literature, using the conventions of academic discourse;",
+    "Write well-supported arguments about literature and social issues;",
+    "Employ an effective writing process to complete any written task;",
+    "Use correct grammar and effective sentence structure; and",
+    "Demonstrate information fluency."
+   ],
+   "entry": "ENGLISH - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "b369cedfe18a4122e61dc4d2a9ae36ef84441facac8299afaaa984d0e995f923"
+  },
+  {
+   "key": "30139",
+   "title": "ENVIRONMENTAL SCIENCES",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30139",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Use the methodologies of the natural and physical sciences to formulate testable hypotheses concerning environmental problems and issues.",
+    "Analyze information on environmental problems and recommend appropriate solutions, with consideration for technical, political, or economic challenges.",
+    "Apply core concepts or methods from natural and physical sciences to environmental problem solving.",
+    "Describe the socioeconomic and equity-based impacts of environmental problems and solutions."
+   ],
+   "outcomes": [
+    "Use the methodologies of the natural and physical sciences to formulate testable hypotheses concerning environmental problems and issues.",
+    "Analyze information on environmental problems and recommend appropriate solutions, with consideration for technical, political, or economic challenges.",
+    "Apply core concepts or methods from natural and physical sciences to environmental problem solving.",
+    "Describe the socioeconomic and equity-based impacts of environmental problems and solutions."
+   ],
+   "entry": "ENVIRONMENTAL SCIENCES - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "1c76df748c6295f235d0047f2668f355484d5258f7d323b64f3246bed7392e53"
+  },
+  {
+   "key": "30147",
+   "title": "FILM, TELEVISION, AND ELECTRONIC MEDIA",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30147",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Practice technical competence through effective use of industry standard equipment.",
+    "Practice professional standards in a production environment.",
+    "Practice effective script standards under deadline for radio, television, and film.",
+    "Discuss the influence and significance of electronic media in contemporary society.",
+    "Identify various pieces of radio, television, and cinema production equipment, and explain how they are applied to various professional situations."
+   ],
+   "outcomes": [
+    "Practice technical competence through effective use of industry standard equipment.",
+    "Practice professional standards in a production environment.",
+    "Practice effective script standards under deadline for radio, television, and film.",
+    "Discuss the influence and significance of electronic media in contemporary society.",
+    "Identify various pieces of radio, television, and cinema production equipment, and explain how they are applied to various professional situations."
+   ],
+   "entry": "FILM, TELEVISION, AND ELECTRONIC MEDIA - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "e8054497be6dabf6b397750eca4fc9731aae656efbcbbfaa48137a5caf66e81a"
+  },
+  {
+   "key": "30152",
+   "title": "GEOLOGY",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30152",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Utilize the principles of the scientific method as it relates to modern Earth Science",
+    "Interpret aspects of global and California geology related to basic geologic principles of plate tectonics.",
+    "Describe the origin, distribution, and measurement of earthquakes and volcanoes.",
+    "Evaluate and assess mitigation strategies for geologic hazards.",
+    "Create, evaluate and interpret maps and other graphical representations",
+    "Describe physical and chemical earth processes.",
+    "Utilize and evaluate the evidence for Geologic Time and Earth’s evolution.",
+    "Differentiate between minerals, igneous, sedimentary and metamorphic rocks and understand basics of their distribution on the solid earth."
+   ],
+   "outcomes": [
+    "Utilize the principles of the scientific method as it relates to modern Earth Science",
+    "Interpret aspects of global and California geology related to basic geologic principles of plate tectonics.",
+    "Describe the origin, distribution, and measurement of earthquakes and volcanoes.",
+    "Evaluate and assess mitigation strategies for geologic hazards.",
+    "Create, evaluate and interpret maps and other graphical representations",
+    "Describe physical and chemical earth processes.",
+    "Utilize and evaluate the evidence for Geologic Time and Earth’s evolution.",
+    "Differentiate between minerals, igneous, sedimentary and metamorphic rocks and understand basics of their distribution on the solid earth."
+   ],
+   "entry": "GEOLOGY - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "e98e29d2c53239ec8c8c51acb54f9584e59e10597a98cc775b4de139d2927d97"
+  },
+  {
+   "key": "30153",
+   "title": "GLOBAL STUDIES",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30153",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify and describe major and emerging global issues and trends, and the definition of globalization.",
+    "Analyze the social, cultural, economic, political, and ecological dimensions of globalization, including controversies and problems associated with major global issues.",
+    "Analyze the interconnections between human activities, environmental and biological change in various regions of the world.",
+    "Describe and evaluate international approaches to solving problems related to global change."
+   ],
+   "outcomes": [
+    "Identify and describe major and emerging global issues and trends, and the definition of globalization.",
+    "Analyze the social, cultural, economic, political, and ecological dimensions of globalization, including controversies and problems associated with major global issues.",
+    "Analyze the interconnections between human activities, environmental and biological change in various regions of the world.",
+    "Describe and evaluate international approaches to solving problems related to global change."
+   ],
+   "entry": "GLOBAL STUDIES - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "5956483362273fac757f14a0a45493f3271f5782e209fa78ca859f5b5f3710c0"
+  },
+  {
+   "key": "30157",
+   "title": "HISTORY",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30157",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Prepare students to read and think critically, write clearly and persuasively, and be able to evaluate historical evidence.",
+    "Enable students to demonstrate awareness and appreciation of the diverse interpretations of the past and the complexity of the links between past and present.",
+    "Students will demonstrate an understanding of what historians do and the types of questions they pose.",
+    "Students will demonstrate an understanding of diverse cultures and political and social structures, and how these vary across time and place.",
+    "Prepare students to participate knowledgeably in the affairs of the world, drawing upon their understanding of the past."
+   ],
+   "outcomes": [
+    "Prepare students to read and think critically, write clearly and persuasively, and be able to evaluate historical evidence.",
+    "Enable students to demonstrate awareness and appreciation of the diverse interpretations of the past and the complexity of the links between past and present.",
+    "Students will demonstrate an understanding of what historians do and the types of questions they pose.",
+    "Students will demonstrate an understanding of diverse cultures and political and social structures, and how these vary across time and place.",
+    "Prepare students to participate knowledgeably in the affairs of the world, drawing upon their understanding of the past."
+   ],
+   "entry": "HISTORY - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "bef9f35d83b40478246e97048f2abdf5ab5ed5d42f27232072f26743774ed4b9"
+  },
+  {
+   "key": "30158",
+   "title": "HOSPITALITY MANAGEMENT",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30158",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply knowledge and skills imperative to achieve and exceed guest satisfaction.",
+    "Demonstrate leadership and teamwork to achieve common goals.",
+    "Apply knowledge and skills associated with problem solving, critical thinking, and decision making.",
+    "Demonstrate one’s self in a professional and ethical manner.",
+    "Demonstrate effective communication skills, including both written and verbal."
+   ],
+   "outcomes": [
+    "Apply knowledge and skills imperative to achieve and exceed guest satisfaction.",
+    "Demonstrate leadership and teamwork to achieve common goals.",
+    "Apply knowledge and skills associated with problem solving, critical thinking, and decision making.",
+    "Demonstrate one’s self in a professional and ethical manner.",
+    "Demonstrate effective communication skills, including both written and verbal."
+   ],
+   "entry": "HOSPITALITY MANAGEMENT - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "5dd44dfe460f4c405e4bc694d8a192b562a73b7ea5463cff59e307605382908e"
+  },
+  {
+   "key": "30167",
+   "title": "JOURNALISM",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30167",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Practice competency in professional writing standards on matters such as truth, accuracy, fairness, objectivity and meeting deadlines.",
+    "Demonstrate clear and accurate writing using established conventions in grammar, style, organization and communication formats.",
+    "Identify and practice the roles and principles of a free press in a participatory democracy.",
+    "Employ critical evaluation skills for accuracy, fairness, clarity, appropriate style and grammatical correctness.",
+    "Exercise news judgment in topic/story selection, information gathering, content development, writing and editing media copy for target audiences through the appropriate medium.",
+    "Demonstrate understanding of ethical principles in pursuit of truth, accuracy and fairness."
+   ],
+   "outcomes": [
+    "Practice competency in professional writing standards on matters such as truth, accuracy, fairness, objectivity and meeting deadlines.",
+    "Demonstrate clear and accurate writing using established conventions in grammar, style, organization and communication formats.",
+    "Identify and practice the roles and principles of a free press in a participatory democracy.",
+    "Employ critical evaluation skills for accuracy, fairness, clarity, appropriate style and grammatical correctness.",
+    "Exercise news judgment in topic/story selection, information gathering, content development, writing and editing media copy for target audiences through the appropriate medium.",
+    "Demonstrate understanding of ethical principles in pursuit of truth, accuracy and fairness."
+   ],
+   "entry": "JOURNALISM - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "2606b3d2194bea254a0c2b435ec808372116c42c294d01be73860144829a0bb1"
+  },
+  {
+   "key": "30169",
+   "title": "LAW, PUBLIC POLICY, AND SOCIETY",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30169",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Describe the framework that public policy and societal institutions play in the human experience.",
+    "Describe the ethical challenges faced by civic institutions.",
+    "Evaluate the role that diversity plays in the challenge of representative governance."
+   ],
+   "outcomes": [
+    "Describe the framework that public policy and societal institutions play in the human experience.",
+    "Describe the ethical challenges faced by civic institutions.",
+    "Evaluate the role that diversity plays in the challenge of representative governance."
+   ],
+   "entry": "LAW, PUBLIC POLICY, AND SOCIETY - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "5b3873870e8732dfb649708798ff560742f9654e50b1f5e68f08fed5ab3a0baa"
+  },
+  {
+   "key": "30170",
+   "title": "LEGAL STUDIES: BUSINESS OPTION",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30170",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify different sources and types of law and how law is created, changed, and classified.",
+    "Recognize different theoretical perspectives on the law and functions law serves in society.",
+    "Describe the legal decision-making process used to analyze and decide legal cases.",
+    "Recognize the impact that law and legal institutions have on political and governmental institutions.",
+    "Discuss the impact that law and legal institutions have on economic systems and business."
+   ],
+   "outcomes": [
+    "Identify different sources and types of law and how law is created, changed, and classified.",
+    "Recognize different theoretical perspectives on the law and functions law serves in society.",
+    "Describe the legal decision-making process used to analyze and decide legal cases.",
+    "Recognize the impact that law and legal institutions have on political and governmental institutions.",
+    "Discuss the impact that law and legal institutions have on economic systems and business."
+   ],
+   "entry": "LEGAL STUDIES: BUSINESS OPTION - Associate in Arts",
+   "headings": 1,
+   "page_sha256": "7bb57d6f5cb0d5674d35c73075874a2ba074615d6b5ed6cd58b4e17194b6ea6f"
+  },
+  {
+   "key": "30171",
+   "title": "LEGAL STUDIES: SOCIAL SCIENCE OPTION",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30171",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify different sources and types of law and how law is created, changed, and classified.",
+    "Recognize different theoretical perspectives on the law and functions law serves in society.",
+    "Describe the legal decision-making process used to analyze and decide legal cases.",
+    "Recognize the impact that law and legal institutions have on political and governmental institutions.",
+    "Discuss the impact that law and legal institutions have on different social groups and society as a whole"
+   ],
+   "outcomes": [
+    "Identify different sources and types of law and how law is created, changed, and classified.",
+    "Recognize different theoretical perspectives on the law and functions law serves in society.",
+    "Describe the legal decision-making process used to analyze and decide legal cases.",
+    "Recognize the impact that law and legal institutions have on political and governmental institutions.",
+    "Discuss the impact that law and legal institutions have on different social groups and society as a whole"
+   ],
+   "entry": "LEGAL STUDIES: SOCIAL SCIENCE OPTION - Associate in Arts",
+   "headings": 1,
+   "page_sha256": "4c992fa16a76d34e12c6cca6ee9b1533ebc3efc0ebdc250cc319761680898ff8"
+  },
+  {
+   "key": "30173",
+   "title": "LIBERAL ARTS: ARTS AND HUMANITIES",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30173",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Create, critique, or analyze key elements of artistic expression by individuals or cultures.",
+    "Interpret art forms and analyze humanistic texts in their historical and social contexts.",
+    "Explain or demonstrate the connections between language, communication, and culture."
+   ],
+   "outcomes": [
+    "Create, critique, or analyze key elements of artistic expression by individuals or cultures.",
+    "Interpret art forms and analyze humanistic texts in their historical and social contexts.",
+    "Explain or demonstrate the connections between language, communication, and culture."
+   ],
+   "entry": "LIBERAL ARTS: ARTS AND HUMANITIES - Associate in Arts",
+   "headings": 1,
+   "page_sha256": "b015a8fb2a631f53a68d23a47f1239e88767624ba29836986d4d4352905c9ac1"
+  },
+  {
+   "key": "30174",
+   "title": "LIBERAL ARTS: HEALTH AND WELLNESS",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30174",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Examine the effects of personal habits and the environment on the health and well-being of individuals, families and populations, leading to increased life expectancies, improved quality of life, and the reduction of diseases.",
+    "Examine disparities and social justice in health, nutrition, and/or wellness.",
+    "Investigate the impacts of the environment/climate on health.",
+    "Improve fitness, nutrition, mental health, or stress-reduction actions through practical application and personal assessment.",
+    "Advocate for healthful living.",
+    "Examine methodologies characteristic of the movement, health, and nutritional sciences."
+   ],
+   "outcomes": [
+    "Examine the effects of personal habits and the environment on the health and well-being of individuals, families and populations, leading to increased life expectancies, improved quality of life, and the reduction of diseases.",
+    "Examine disparities and social justice in health, nutrition, and/or wellness.",
+    "Investigate the impacts of the environment/climate on health.",
+    "Improve fitness, nutrition, mental health, or stress-reduction actions through practical application and personal assessment.",
+    "Advocate for healthful living.",
+    "Examine methodologies characteristic of the movement, health, and nutritional sciences."
+   ],
+   "entry": "LIBERAL ARTS: HEALTH AND WELLNESS - Associate in Arts",
+   "headings": 1,
+   "page_sha256": "cd64da1190a021c71ac95873cacc5b1a68e9cd22f73b23d3f61ac5b4bc54c16f"
+  },
+  {
+   "key": "30186",
+   "title": "MATHEMATICS",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30186",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Formulate and solve math problems using calculus and linear algebra.",
+    "Apply advanced mathematical methodsto solve problemsin STEM related fields.",
+    "Analyze and interpret mathematics using words, symbols, data, and graphs."
+   ],
+   "outcomes": [
+    "Formulate and solve math problems using calculus and linear algebra.",
+    "Apply advanced mathematical methodsto solve problemsin STEM related fields.",
+    "Analyze and interpret mathematics using words, symbols, data, and graphs."
+   ],
+   "entry": "MATHEMATICS - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "a99c8807c3342f159a19219faae7ea8c15d9979abb01a332233b35e1ab2051ec"
+  },
+  {
+   "key": "30192",
+   "title": "MUSIC",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30192",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Utilize the theoretical elements of music to improve performance.",
+    "Perform music with regard to good use of pitch, tone, ballance and expression.",
+    "Read and memorize music.",
+    "Improvise (as appropriate) and interpret music."
+   ],
+   "outcomes": [
+    "Utilize the theoretical elements of music to improve performance.",
+    "Perform music with regard to good use of pitch, tone, ballance and expression.",
+    "Read and memorize music.",
+    "Improvise (as appropriate) and interpret music."
+   ],
+   "entry": "MUSIC - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "1bb2c5fb8a356d31e6dbe1d42c25065fd5d1a00288d38185217db5277a5d9b13"
+  },
+  {
+   "key": "30216",
+   "title": "NUTRITION AND DIETETICS",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30216",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Explain the basis of the scientific method as it is used in developing hypotheses and theories, then apply the scientific method-based research, such as in peer-reviewed intervention, epidemiological, lab, and case studies, to the critical evaluation of nutrition-related literature and media, thus differentiating between proven scientific based research and myth.",
+    "Examine the basic chemical structures of the six classes of nutrients and the substances therein; their action, interaction, and balance in relation to health and disease.",
+    "Examine the process by which the human body ingests, digests, absorbs, transports, utilizes and excretes food substances.",
+    "Judge the effect of nutrition, hydration, and lifestyle factors that contribute to chronic diseases, assess one’s own diet for nutritional adequacy, and establish goals personally and practically to apply lifestyle changes, based on health status, body weight differences and goals, optimal sports performance, differing lifecycle stages, and differing environmental conditions.",
+    "Evaluate food customs of a specific culture and incorporate sources based on reliability and credibility; Assess the stigmatization, prejudice and/or discrimination experienced by individuals or groups who choose to adhere to non Western and/or non dominant food practices and recommend strategies to facilitate their acceptance."
+   ],
+   "outcomes": [
+    "Explain the basis of the scientific method as it is used in developing hypotheses and theories, then apply the scientific method-based research, such as in peer-reviewed intervention, epidemiological, lab, and case studies, to the critical evaluation of nutrition-related literature and media, thus differentiating between proven scientific based research and myth.",
+    "Examine the basic chemical structures of the six classes of nutrients and the substances therein; their action, interaction, and balance in relation to health and disease.",
+    "Examine the process by which the human body ingests, digests, absorbs, transports, utilizes and excretes food substances.",
+    "Judge the effect of nutrition, hydration, and lifestyle factors that contribute to chronic diseases, assess one’s own diet for nutritional adequacy, and establish goals personally and practically to apply lifestyle changes, based on health status, body weight differences and goals, optimal sports performance, differing lifecycle stages, and differing environmental conditions.",
+    "Evaluate food customs of a specific culture and incorporate sources based on reliability and credibility; Assess the stigmatization, prejudice and/or discrimination experienced by individuals or groups who choose to adhere to non Western and/or non dominant food practices and recommend strategies to facilitate their acceptance."
+   ],
+   "entry": "NUTRITION AND DIETETICS - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "35ae17e4cd68c6c9e650ed1dbd3614f087e1636260ffc50f3c9fda4c956ca0f9"
+  },
+  {
+   "key": "30217",
+   "title": "NUTRITION EDUCATION/COACHING",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30217",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Explain the basis of the scientific method as it is used in developing hypotheses and theories, then apply the scientific method-based research, such as in peer-reviewed intervention, epidemiological, lab, and case studies, to the critical evaluation of nutrition-related literature and media, thus differentiating between proven scientific based research and myth.",
+    "Develop a basic understanding of the basic chemical structure of the six classes of nutrients and the substances therein; their action, interaction, and balance in relation to health and disease; and the process by which the human body ingests, digests, absorbs, transports, utilizes and excretes food substances.",
+    "Judge the effect of nutrition, hydration, and lifestyle factors that contribute to chronic diseases (and leading causes of death in the United States), then establish goals and assess one’s own diet for nutritional adequacy, practically apply lifestyle changes, through food label-reading, food safety practices, and altered dietary choices, which are personalized for the individual’s nutrient and phytochemical needs based on health status, body weight differences and goals, optimal sports performance, differing lifecycle stages, and differing environmental conditions.",
+    "Evaluate food customs of a specific culture and incorporate sources based on reliability and credibility; Assess the stigmatization, prejudice and/or discrimination experienced by individuals or groups who choose to adhere to non Western and/or non dominant food practices and recommend strategies to facilitate their acceptance.",
+    "Evaluate and analyze the diets of peers and give thoughtful and practical advice for improvement."
+   ],
+   "outcomes": [
+    "Explain the basis of the scientific method as it is used in developing hypotheses and theories, then apply the scientific method-based research, such as in peer-reviewed intervention, epidemiological, lab, and case studies, to the critical evaluation of nutrition-related literature and media, thus differentiating between proven scientific based research and myth.",
+    "Develop a basic understanding of the basic chemical structure of the six classes of nutrients and the substances therein; their action, interaction, and balance in relation to health and disease; and the process by which the human body ingests, digests, absorbs, transports, utilizes and excretes food substances.",
+    "Judge the effect of nutrition, hydration, and lifestyle factors that contribute to chronic diseases (and leading causes of death in the United States), then establish goals and assess one’s own diet for nutritional adequacy, practically apply lifestyle changes, through food label-reading, food safety practices, and altered dietary choices, which are personalized for the individual’s nutrient and phytochemical needs based on health status, body weight differences and goals, optimal sports performance, differing lifecycle stages, and differing environmental conditions.",
+    "Evaluate food customs of a specific culture and incorporate sources based on reliability and credibility; Assess the stigmatization, prejudice and/or discrimination experienced by individuals or groups who choose to adhere to non Western and/or non dominant food practices and recommend strategies to facilitate their acceptance.",
+    "Evaluate and analyze the diets of peers and give thoughtful and practical advice for improvement."
+   ],
+   "entry": "NUTRITION EDUCATION/COACHING - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "8c71df5f3110643782d534b92c75c8707d3e521c8900da968f9b782d5883877c"
+  },
+  {
+   "key": "30218",
+   "title": "PARALEGAL",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30218",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will be able to perform different law office management functions such as utilization of legal software programs, correspondence, billing and financial management, file and record management, and library management.",
+    "Students will be able to prepare and interpret various legal documents and forms, including litigation, non-litigation, and transactional documents and forms.",
+    "Students will be able to conduct library and computerized legal research that involves the selection, compilation, and analysis of relevant reference materials.",
+    "Students will be able to discuss and explain the different subject areas of the law, including the substantive and procedural areas of civil and criminal law.",
+    "Students will be able to conduct themselves in a professional and ethical manner in the workplace environment, and interact and communicate effectively with attorneys, other staff, and clients."
+   ],
+   "outcomes": [
+    "Students will be able to perform different law office management functions such as utilization of legal software programs, correspondence, billing and financial management, file and record management, and library management.",
+    "Students will be able to prepare and interpret various legal documents and forms, including litigation, non-litigation, and transactional documents and forms.",
+    "Students will be able to conduct library and computerized legal research that involves the selection, compilation, and analysis of relevant reference materials.",
+    "Students will be able to discuss and explain the different subject areas of the law, including the substantive and procedural areas of civil and criminal law.",
+    "Students will be able to conduct themselves in a professional and ethical manner in the workplace environment, and interact and communicate effectively with attorneys, other staff, and clients."
+   ],
+   "entry": "PARALEGAL - Associate in Arts",
+   "headings": 1,
+   "page_sha256": "8a05ed9276fc299678fe6a5225ac85077be1d1339fd95e42e5cace9d107612b6"
+  },
+  {
+   "key": "30219",
+   "title": "PARALEGAL",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30219",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will be able to perform different law office management functions such as utilization of legal software programs, correspondence, billing and financial management, file and record management, and library management.",
+    "Students will be able to prepare and interpret various legal documents and forms, including litigation, non-litigation, and transactional documents and forms.",
+    "Students will be able to conduct library and computerized legal research that involves the selection, compilation, and analysis of relevant reference materials.",
+    "Students will be able to discuss and explain the different subject areas of the law, including the substantive and procedural areas of civil and criminal law.",
+    "Students will be able to conduct themselves in a professional and ethical manner in the workplace environment, and interact and communicate effectively with attorneys, other staff, and clients."
+   ],
+   "outcomes": [
+    "Students will be able to perform different law office management functions such as utilization of legal software programs, correspondence, billing and financial management, file and record management, and library management.",
+    "Students will be able to prepare and interpret various legal documents and forms, including litigation, non-litigation, and transactional documents and forms.",
+    "Students will be able to conduct library and computerized legal research that involves the selection, compilation, and analysis of relevant reference materials.",
+    "Students will be able to discuss and explain the different subject areas of the law, including the substantive and procedural areas of civil and criminal law.",
+    "Students will be able to conduct themselves in a professional and ethical manner in the workplace environment, and interact and communicate effectively with attorneys, other staff, and clients."
+   ],
+   "entry": "PARALEGAL - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "8a05ed9276fc299678fe6a5225ac85077be1d1339fd95e42e5cace9d107612b6"
+  },
+  {
+   "key": "30231",
+   "title": "PHYSICS",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30231",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply statics and dynamics principles in order to solve problems involving: a) motion of masses b) electric forces c) gravitational forces d) magnetic forces",
+    "Utilize the concept of conservation of energy in problems involving: a) motion of masses b) electric fields and potentials c) electric circuits d) gravitational fields",
+    "Apply conservation of momentum and the relationship between impulse and momentum in order to solve problems involving: a) general collisions b) forces applied over time c) perfectly elastic and inelastic collisions",
+    "Analyze systems where quantum effects and relativity are appropriate.",
+    "Safely perform laboratory experiments based on qualitative and quantitative analyses utilizing various apparatuses."
+   ],
+   "outcomes": [
+    "Apply statics and dynamics principles in order to solve problems involving: a) motion of masses b) electric forces c) gravitational forces d) magnetic forces",
+    "Utilize the concept of conservation of energy in problems involving: a) motion of masses b) electric fields and potentials c) electric circuits d) gravitational fields",
+    "Apply conservation of momentum and the relationship between impulse and momentum in order to solve problems involving: a) general collisions b) forces applied over time c) perfectly elastic and inelastic collisions",
+    "Analyze systems where quantum effects and relativity are appropriate.",
+    "Safely perform laboratory experiments based on qualitative and quantitative analyses utilizing various apparatuses."
+   ],
+   "entry": "PHYSICS - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "8b3cf7fcfd06d6c24947bb1cbfb40dbd69c24966bc36b8caf3021e1ba66d340d"
+  },
+  {
+   "key": "30235",
+   "title": "POLITICAL SCIENCE",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30235",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Define core terminology integral to the study of politics.",
+    "Analyze the roles of individuals, groups and institutions in political processes.",
+    "Explain the interrelationships among political processes.",
+    "Interpret empirical data and quantitative claims.",
+    "Evaluate the strengths and weaknesses of descriptive and normative theories about politics.",
+    "Formulate practical responses to political issues/problems.",
+    "Recognize the wide array of political experiences and perspectives.",
+    "Value the importance of increased knowledge of the political world."
+   ],
+   "outcomes": [
+    "Define core terminology integral to the study of politics.",
+    "Analyze the roles of individuals, groups and institutions in political processes.",
+    "Explain the interrelationships among political processes.",
+    "Interpret empirical data and quantitative claims.",
+    "Evaluate the strengths and weaknesses of descriptive and normative theories about politics.",
+    "Formulate practical responses to political issues/problems.",
+    "Recognize the wide array of political experiences and perspectives.",
+    "Value the importance of increased knowledge of the political world."
+   ],
+   "entry": "POLITICAL SCIENCE - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "3d7eab17b109fbe2f2bd88af2e688a72486911e0d9012150212539efb9bd7a13"
+  },
+  {
+   "key": "30237",
+   "title": "PREMEDICAL STUDIES",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30237",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Explain the relationship between structure and function at the molecular, cellular, and organismal levels.",
+    "Apply fundamental theories of physical and life sciences to explain the diversity of living things and modes of energy exchange.",
+    "Apply the scientific method to investigate fundamental and novel questions regarding natural phenomena.",
+    "Utilize technology to conduct experiments and collect, analyze, and communicate data.",
+    "Critically evaluate the internal and external validity of scientific studies to inform decisions.",
+    "Solve scientific problems and communicate scientific facts orally, visually, and in writing."
+   ],
+   "outcomes": [
+    "Explain the relationship between structure and function at the molecular, cellular, and organismal levels.",
+    "Apply fundamental theories of physical and life sciences to explain the diversity of living things and modes of energy exchange.",
+    "Apply the scientific method to investigate fundamental and novel questions regarding natural phenomena.",
+    "Utilize technology to conduct experiments and collect, analyze, and communicate data.",
+    "Critically evaluate the internal and external validity of scientific studies to inform decisions.",
+    "Solve scientific problems and communicate scientific facts orally, visually, and in writing."
+   ],
+   "entry": "PREMEDICAL STUDIES - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "31f2fbb391679db644f6df9b86245f29794b769d9de41117035a8ffa3765bdfc"
+  },
+  {
+   "key": "30239",
+   "title": "PSYCHIATRIC TECHNICIAN",
+   "award": "Associate in Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30239",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Implement procedures based on critical thinking and learned knowledge regarding the care, treatment and rehabilitation of the mentally ill, emotionally disturbed or developmentally disabled person.",
+    "Demonstrate skills and ability to practice safely within the legal, ethical and privacy issues through accurate documentation.",
+    "Demonstrate the ability to guide the client toward an optimal therapeutic regime by implementing appropriate treatment plans, medications and delivery of safe patient care."
+   ],
+   "outcomes": [
+    "Implement procedures based on critical thinking and learned knowledge regarding the care, treatment and rehabilitation of the mentally ill, emotionally disturbed or developmentally disabled person.",
+    "Demonstrate skills and ability to practice safely within the legal, ethical and privacy issues through accurate documentation.",
+    "Demonstrate the ability to guide the client toward an optimal therapeutic regime by implementing appropriate treatment plans, medications and delivery of safe patient care."
+   ],
+   "entry": "PSYCHIATRIC TECHNICIAN - Associate in Science",
+   "headings": 1,
+   "page_sha256": "6e3612f626c7c82887495ae51785a34e19f988cbae11c0797b925e5c615ac7f6"
+  },
+  {
+   "key": "30242",
+   "title": "PSYCHOLOGY",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30242",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Students will demonstrate understanding of the important concepts, historical approaches, theoretical perspectives, vocabulary, and research findings in the major areas of psychology: biological, behavioral, developmental, cognitive, personality, social and clinical/counseling.",
+    "Students will use critical thinking and a scientific approach to evaluate questions and conclusions related to behavior and mental processes, as well as apply basic research methods encompassing information technology, research design, data analysis and interpretation.",
+    "Students will apply psychological principles and methods to personal, social and organizational issues in ways that promote self-understanding, personal development and effective relationships, and that enable students to function as more effective members of society.",
+    "Students will describe and analyze the ambiguity, ethical issues and socio-cultural diversity inherent to the alternative theoretical perspectives of psychology."
+   ],
+   "outcomes": [
+    "Students will demonstrate understanding of the important concepts, historical approaches, theoretical perspectives, vocabulary, and research findings in the major areas of psychology: biological, behavioral, developmental, cognitive, personality, social and clinical/counseling.",
+    "Students will use critical thinking and a scientific approach to evaluate questions and conclusions related to behavior and mental processes, as well as apply basic research methods encompassing information technology, research design, data analysis and interpretation.",
+    "Students will apply psychological principles and methods to personal, social and organizational issues in ways that promote self-understanding, personal development and effective relationships, and that enable students to function as more effective members of society.",
+    "Students will describe and analyze the ambiguity, ethical issues and socio-cultural diversity inherent to the alternative theoretical perspectives of psychology."
+   ],
+   "entry": "PSYCHOLOGY - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "05eff30b2c4b2364443da5cb311633dbb631fd45a0f8ce478f4aa3c595684840"
+  },
+  {
+   "key": "30243",
+   "title": "PUBLIC HEALTH",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30243",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply a multi-dimensional approach to health that incorporates the study of social, behavioral and physiological sciences.",
+    "Identify risk factors for disease and disability.",
+    "Analyze the psychological, physical, social, sexual, and environmental influences on health and wellness.",
+    "Demonstrate behavior-changing techniques to maximize health and wellness.",
+    "Evaluate information and its sources by articulating and applying fundamental evaluation and selection criteria"
+   ],
+   "outcomes": [
+    "Apply a multi-dimensional approach to health that incorporates the study of social, behavioral and physiological sciences.",
+    "Identify risk factors for disease and disability.",
+    "Analyze the psychological, physical, social, sexual, and environmental influences on health and wellness.",
+    "Demonstrate behavior-changing techniques to maximize health and wellness.",
+    "Evaluate information and its sources by articulating and applying fundamental evaluation and selection criteria"
+   ],
+   "entry": "PUBLIC HEALTH - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "5e8ba5792e51818b50d9c919d0154894012bb92d22269a6f3a4032d94730ed68"
+  },
+  {
+   "key": "30249",
+   "title": "SOCIAL JUSTICE STUDIES",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30249",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify and analyze the ways injustices are institutionalized in social, political, economic, and interpersonal structures.",
+    "Articulate the ways individuals and institutions may be beneficiaries and/or victims of social injustices.",
+    "Identify and apply methods used to promote social justice at the local, national, and international levels."
+   ],
+   "outcomes": [
+    "Identify and analyze the ways injustices are institutionalized in social, political, economic, and interpersonal structures.",
+    "Articulate the ways individuals and institutions may be beneficiaries and/or victims of social injustices.",
+    "Identify and apply methods used to promote social justice at the local, national, and international levels."
+   ],
+   "entry": "SOCIAL JUSTICE STUDIES - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "7539d7208d7a7bc3b028c2596593d15718010fc3c798dfc8368add19ecce3ead"
+  },
+  {
+   "key": "30250",
+   "title": "SOCIAL WORK AND HUMAN SERVICES",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30250",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate a foundational understanding of social work and human services outlining the evolution of social welfare and human services in the U.S.",
+    "Identify the legal, ethical, and professional responsibilities associated with social welfare delivery and explain the current service delivery system in which social work and human service clients’ needs are met.",
+    "Demonstrate an understanding of cultural humility and systems of oppression/privilege using critical thinking skills to envision ways to collaborate, negotiate, and advocate with and within social welfare institutions and organizations."
+   ],
+   "outcomes": [
+    "Demonstrate a foundational understanding of social work and human services outlining the evolution of social welfare and human services in the U.S.",
+    "Identify the legal, ethical, and professional responsibilities associated with social welfare delivery and explain the current service delivery system in which social work and human service clients’ needs are met.",
+    "Demonstrate an understanding of cultural humility and systems of oppression/privilege using critical thinking skills to envision ways to collaborate, negotiate, and advocate with and within social welfare institutions and organizations."
+   ],
+   "entry": "SOCIAL WORK AND HUMAN SERVICES - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "6bb78e1d8a05ce3c203a417923d0f33f45f0f603b7de78359fe1340028c9958b"
+  },
+  {
+   "key": "30252",
+   "title": "SOCIOLOGY",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30252",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze the historical, political, cultural, and economic factors that shape contemporary social life",
+    "Understand and evaluate sociological theories",
+    "Understand the research methods used in sociology",
+    "Evaluate sociological data and research findings"
+   ],
+   "outcomes": [
+    "Analyze the historical, political, cultural, and economic factors that shape contemporary social life",
+    "Understand and evaluate sociological theories",
+    "Understand the research methods used in sociology",
+    "Evaluate sociological data and research findings"
+   ],
+   "entry": "SOCIOLOGY - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "9f519cef8fa61a86f6b55c91fc6cfbdf3e633a188654645f951f9cfe36b915d2"
+  },
+  {
+   "key": "30253",
+   "title": "SPANISH",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30253",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate receptive and expressive proficiency when engaging in interpersonal communication using idiomatic language (Interpersonal Communication) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204",
+    "Demonstrate receptive proficiency when interpreting recorded and live idiomatic language (Interpretive Listening) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204",
+    "Demonstrate reading proficiency when interpreting texts written in idiomatic language (Interpretive Reading) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204",
+    "Demonstrate writing proficiency when composing and revising idiomatic language (Presentational Communication – Writing) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204",
+    "Describe and discuss the relationship of selected practices, values, and attitudes found in the target culture and demonstrate awareness of the links between language and culture (Culture) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204"
+   ],
+   "outcomes": [
+    "Demonstrate receptive and expressive proficiency when engaging in interpersonal communication using idiomatic language (Interpersonal Communication) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204",
+    "Demonstrate receptive proficiency when interpreting recorded and live idiomatic language (Interpretive Listening) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204",
+    "Demonstrate reading proficiency when interpreting texts written in idiomatic language (Interpretive Reading) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204",
+    "Demonstrate writing proficiency when composing and revising idiomatic language (Presentational Communication – Writing) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204",
+    "Describe and discuss the relationship of selected practices, values, and attitudes found in the target culture and demonstrate awareness of the links between language and culture (Culture) in Spanish 201, Spanish 202, Spanish 203 and Spanish 204"
+   ],
+   "entry": "SPANISH - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "1f5f410bba6e6d03dacfa7c0f7196b05c68b650e4cb838d6cf1223760ab68c9c"
+  },
+  {
+   "key": "30255",
+   "title": "STUDIO ARTS",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30255",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply the abstract visual elements specific to art forms. Elements of Design: Color, Light & Value, Line, Mass, Pattern, Shape, Space, Texture, Time and Motion. Principles of Design: Balance, Proportion, Harmony/Repetition, Movement, Dominance/Emphasis, Economy, Variety/Contrast.",
+    "Integrate form and content at the appropriate lower division college level.",
+    "Demonstrate technical skill and creativity in manipulating basic 2D and 3D media.",
+    "Articulate concepts and processes of art at the college level utilizing relevant terminology and vocabulary."
+   ],
+   "outcomes": [
+    "Apply the abstract visual elements specific to art forms. Elements of Design: Color, Light & Value, Line, Mass, Pattern, Shape, Space, Texture, Time and Motion. Principles of Design: Balance, Proportion, Harmony/Repetition, Movement, Dominance/Emphasis, Economy, Variety/Contrast.",
+    "Integrate form and content at the appropriate lower division college level.",
+    "Demonstrate technical skill and creativity in manipulating basic 2D and 3D media.",
+    "Articulate concepts and processes of art at the college level utilizing relevant terminology and vocabulary."
+   ],
+   "entry": "STUDIO ARTS - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "258d588a8e479d46925d1105a5fbc41b4a863e7bb67fe976ad9faa9e62d1c809"
+  },
+  {
+   "key": "30257",
+   "title": "THEATRE ARTS",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30257",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate acting techniques in a performance setting.",
+    "Exhibit fundamental knowledge of play structure and analysis .",
+    "Demonstrate a fundamental knowledge in core theatre elements including Acting, Technical Theatre, and Theatre History."
+   ],
+   "outcomes": [
+    "Demonstrate acting techniques in a performance setting.",
+    "Exhibit fundamental knowledge of play structure and analysis .",
+    "Demonstrate a fundamental knowledge in core theatre elements including Acting, Technical Theatre, and Theatre History."
+   ],
+   "entry": "THEATRE ARTS - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "c6f0e752133e0d7d8adb73f4f173803058bafa1825bee742f95e61b33031e639"
+  },
+  {
+   "key": "32561",
+   "title": "SOCIAL JUSTICE: ETHNIC STUDIES",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32561",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Document and recall the social, political, cultural, and economic legacies of communities of color, including African Americans, Native Americans and Indigenous peoples, Latina/o/x peoples, and Asian and Pacific Islander Americans in the United States.",
+    "Present and explain the struggles faced by communities of color in the United States, including African Americans, Native Americans and Indigenous peoples, Latina/o/x peoples, and Asian and Pacific Islander Americans, with an emphasis on social movements and collective action.",
+    "Identify and articulate the lived experiences of four historically racialized core groups in the United States: Native Americans and Indigenous Peoples, African Americans, Asian Americans, and Latina/o/x Peoples.",
+    "Critically analyze the intersection of race, ethnicity, Indigeneity, gender, sexuality, class, immigration status, disability, and age.",
+    "Interpret primary and secondary sources using theories and concepts from the interdisciplinary field of Ethnic Studies.",
+    "Recognize the interdisciplinary nature of Ethnic Studies through the lenses of Chicana and Chicano Studies, Latina and Latino Studies, African-American Studies, Black Studies, Asian-American Studies, Native-American Studies, Africana Studies, Mexican-American Studies, Indigenous Studies, Filipino Studies, La Raza Studies, and Central American Studies.",
+    "Practice skills for action through meaningful collaborative relationships with campus and community organizations working toward positive social change."
+   ],
+   "outcomes": [
+    "Document and recall the social, political, cultural, and economic legacies of communities of color, including African Americans, Native Americans and Indigenous peoples, Latina/o/x peoples, and Asian and Pacific Islander Americans in the United States.",
+    "Present and explain the struggles faced by communities of color in the United States, including African Americans, Native Americans and Indigenous peoples, Latina/o/x peoples, and Asian and Pacific Islander Americans, with an emphasis on social movements and collective action.",
+    "Identify and articulate the lived experiences of four historically racialized core groups in the United States: Native Americans and Indigenous Peoples, African Americans, Asian Americans, and Latina/o/x Peoples.",
+    "Critically analyze the intersection of race, ethnicity, Indigeneity, gender, sexuality, class, immigration status, disability, and age.",
+    "Interpret primary and secondary sources using theories and concepts from the interdisciplinary field of Ethnic Studies.",
+    "Recognize the interdisciplinary nature of Ethnic Studies through the lenses of Chicana and Chicano Studies, Latina and Latino Studies, African-American Studies, Black Studies, Asian-American Studies, Native-American Studies, Africana Studies, Mexican-American Studies, Indigenous Studies, Filipino Studies, La Raza Studies, and Central American Studies.",
+    "Practice skills for action through meaningful collaborative relationships with campus and community organizations working toward positive social change."
+   ],
+   "entry": "SOCIAL JUSTICE: ETHNIC STUDIES - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "2a2b6e07bc13bcc7d3ccef550a12e570cf7cd7ad7f11a94c5856233f51df1b90"
+  },
+  {
+   "key": "32617",
+   "title": "SOCIAL JUSTICE: GENDER STUDIES",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32617",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Document and recall the social, political, cultural, and economic legacies of diverse gender communities, encompassing LGBTQ+ individuals, women, and non-binary and gender-diverse people, in the United States.",
+    "Interpret primary and secondary sources employing theories and concepts from the interdisciplinary field of Gender and Feminist Studies to gain insight into the complexities of gender and identity.",
+    "Identify and articulate the lived experiences of historically marginalized gender communities, recognizing the unique challenges and contributions of LGBTQ+, women, and non-binary and gender-diverse individuals.",
+    "Critically analyze the intersection of gender, sexuality, race, ethnicity, class, ability, and age to understand how these factors shape individuals' experiences and opportunities in society.",
+    "Develop practical skills for advocating social change by engaging in meaningful collaborations with campus and community organizations dedicated to advancing gender equity and gender-based social justice."
+   ],
+   "outcomes": [
+    "Document and recall the social, political, cultural, and economic legacies of diverse gender communities, encompassing LGBTQ+ individuals, women, and non-binary and gender-diverse people, in the United States.",
+    "Interpret primary and secondary sources employing theories and concepts from the interdisciplinary field of Gender and Feminist Studies to gain insight into the complexities of gender and identity.",
+    "Identify and articulate the lived experiences of historically marginalized gender communities, recognizing the unique challenges and contributions of LGBTQ+, women, and non-binary and gender-diverse individuals.",
+    "Critically analyze the intersection of gender, sexuality, race, ethnicity, class, ability, and age to understand how these factors shape individuals' experiences and opportunities in society.",
+    "Develop practical skills for advocating social change by engaging in meaningful collaborations with campus and community organizations dedicated to advancing gender equity and gender-based social justice."
+   ],
+   "entry": "SOCIAL JUSTICE: GENDER STUDIES - Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "a3bbe9b10c17894ad01aa013048eeea79834ad8fa30752f06b5436f5175336e1"
+  },
+  {
+   "key": "32618",
+   "title": "FOOD, NUTRITION, AND SYSTEMS STUDIES",
+   "award": "Associate in Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32618",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Solve complex problems in food and nutrition by integrating interdisciplinary knowledge to address current challenges in food, nutrition, and sustainability, employing research, communication, and critical thinking skills to propose innovative solutions.",
+    "Ensure food safety and quality by applying food safety, quality control, and regulatory standards in food processing and production, preparing for roles in quality assurance and food technology.",
+    "Demonstrate nutritional knowledge by explaining the role of nutrition in human health and wellness, with the ability to design dietary plans and health interventions that promote individual and community well-being.",
+    "Analyze food systems and sustainability by evaluating food production and distribution systems with an emphasis on sustainability, including the social, environmental, and economic factors that influence food policy and practice.",
+    "Apply scientific principles by demonstrating a foundational understanding of the biological, chemical, and social sciences as they relate to food, nutrition, and sustainable systems, and applying this knowledge to real-world food and health contexts."
+   ],
+   "outcomes": [
+    "Solve complex problems in food and nutrition by integrating interdisciplinary knowledge to address current challenges in food, nutrition, and sustainability, employing research, communication, and critical thinking skills to propose innovative solutions.",
+    "Ensure food safety and quality by applying food safety, quality control, and regulatory standards in food processing and production, preparing for roles in quality assurance and food technology.",
+    "Demonstrate nutritional knowledge by explaining the role of nutrition in human health and wellness, with the ability to design dietary plans and health interventions that promote individual and community well-being.",
+    "Analyze food systems and sustainability by evaluating food production and distribution systems with an emphasis on sustainability, including the social, environmental, and economic factors that influence food policy and practice.",
+    "Apply scientific principles by demonstrating a foundational understanding of the biological, chemical, and social sciences as they relate to food, nutrition, and sustainable systems, and applying this knowledge to real-world food and health contexts."
+   ],
+   "entry": "FOOD, NUTRITION, AND SYSTEMS STUDIES - Associate in Science",
+   "headings": 1,
+   "page_sha256": "3eddaa4014a0cac7b85ec9ef6a13960c1260229a8579750f4cf5e5538d1bd43e"
+  },
+  {
+   "key": "32673",
+   "title": "SOCIAL JUSTICE: CHICANO STUDIES",
+   "award": "Associate in Arts for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32673",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Cultivate critical thinking skills to analyze and critique social, political, and economic issues affecting Chicanx communities, both within the U.S. and globally.",
+    "Explore the intersectionality of Chicanx identities with regard to gender, sexuality, class, immigration status, Indigeneity, religion, disability, age, and other aspects, fostering an inclusive and holistic perspective.",
+    "Advocate for social justice and equity by understanding and addressing issues of racial and ethnic inequality, discrimination, and underrepresentation faced by Chicanx/a/x populations.",
+    "Examine the historical experiences and contributions of Chicanx/a/x individuals and communities, contextualizing their struggles and achievements within the broader narrative of the United States.",
+    "Develop a deep understanding of Chicanx cultures, including their histories, languages, art, music, and traditions, to appreciate the richness and diversity within the Chicanx community."
+   ],
+   "outcomes": [
+    "Cultivate critical thinking skills to analyze and critique social, political, and economic issues affecting Chicanx communities, both within the U.S. and globally.",
+    "Explore the intersectionality of Chicanx identities with regard to gender, sexuality, class, immigration status, Indigeneity, religion, disability, age, and other aspects, fostering an inclusive and holistic perspective.",
+    "Advocate for social justice and equity by understanding and addressing issues of racial and ethnic inequality, discrimination, and underrepresentation faced by Chicanx/a/x populations.",
+    "Examine the historical experiences and contributions of Chicanx/a/x individuals and communities, contextualizing their struggles and achievements within the broader narrative of the United States.",
+    "Develop a deep understanding of Chicanx cultures, including their histories, languages, art, music, and traditions, to appreciate the richness and diversity within the Chicanx community."
+   ],
+   "entry": "SOCIAL JUSTICE: CHICANO STUDIES – Associate in Arts for Transfer",
+   "headings": 1,
+   "page_sha256": "fbaee09c079abc9666dd3b0e48702a8c6b3ac769880200573d23d7bba61e3f43"
+  },
+  {
+   "key": "32751",
+   "title": "AGRICULTURE ANIMAL SCIENCES",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32751",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze and explain aspects of animal anatomy, physiology, genetics, and epidemiology.",
+    "Examine various livestock species, breeds of animal, and related terminology.",
+    "Identify the nutritive value of feedstuff as they relate to the formulation of livestock rations.",
+    "Analyze and explain the fundamentals of digestion and absorption in both ruminants and non-ruminants."
+   ],
+   "outcomes": [
+    "Analyze and explain aspects of animal anatomy, physiology, genetics, and epidemiology.",
+    "Examine various livestock species, breeds of animal, and related terminology.",
+    "Identify the nutritive value of feedstuff as they relate to the formulation of livestock rations.",
+    "Analyze and explain the fundamentals of digestion and absorption in both ruminants and non-ruminants."
+   ],
+   "entry": "AGRICULTURE ANIMAL SCIENCES - Associate in Science for Transfer",
+   "headings": 1,
+   "page_sha256": "a753f65135995031a0bfae05c6943a83a691a530b36cd5366b5b76af877bd78c"
+  }
+ ]
+}

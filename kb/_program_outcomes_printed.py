@@ -26,12 +26,19 @@ THE SOURCES, by --slug:
   city_of_san_francisco                    the catalog's PDF, by the pages a page read printed. --page names each read's saved
                                            text, in order. A list that runs on to a page no read printed keeps its row, with
                                            cut_after_page, and is never loaded.
+  reedley, merritt, santa_ana, cuesta, irvine_valley, feather_river
+                                           each empty record's own entry in the college's curriQunet catalog, by its data
+                                           calls: the entry's page, then its Summary tab. A runner reads them (a plan of
+                                           kb/college_reads with cq_outcomes) and --page names the read's saved text.
+  hartnell                                 each empty record's program in the Coursedog catalog, its General tab. --page again.
+  foothill                                 each empty record's program page, which prints one set above the program's awards.
   a college with a public eLumen view      kb/_elumen_guest_programs.py writes that file itself.
 
     python3 kb/_program_outcomes_printed.py --slug de_anza --pages DIR --read
     python3 kb/_program_outcomes_printed.py --slug rio_hondo --page FILE
     python3 kb/_program_outcomes_printed.py --slug san_diego_of_continuing_education --page FILE --catalog FILE FILE
     python3 kb/_program_outcomes_printed.py --slug city_of_san_francisco --page FILE FILE --run RUN RUN
+    python3 kb/_program_outcomes_printed.py --slug reedley --page FILE --run RUN
 Guard: tests/program_outcomes_add_test.py.
 """
 from __future__ import annotations
@@ -56,7 +63,11 @@ PRINTED = os.path.join(HERE, "program_outcomes_printed")
 COLLEGES = {"de_anza": "De Anza College", "antelope_valley": "Antelope Valley College",
             "contra_costa": "Contra Costa College", "rio_hondo": "Rio Hondo College",
             "san_diego_of_continuing_education": "San Diego College of Continuing Education",
-            "city_of_san_francisco": "City College of San Francisco"}
+            "city_of_san_francisco": "City College of San Francisco",
+            "reedley": "Reedley College", "merritt": "Merritt College", "santa_ana": "Santa Ana College",
+            "cuesta": "Cuesta College", "irvine_valley": "Irvine Valley College", "feather_river": "Feather River College",
+            "hartnell": "Hartnell College", "foothill": "Foothill College"}
+CURRIQUNET = ("reedley", "merritt", "santa_ana", "cuesta", "irvine_valley", "feather_river")
 EL_API = "https://api-prod.elumenapp.com"
 EL_DELAY = 2.5
 UA = "CPL-Initiative/1.0"
@@ -304,6 +315,8 @@ def sd_areas(text: str) -> list[dict]:
 SF_HEAD = re.compile(r"^(.+?)\s+[–-]\s+(A[AS](?:-T)? Degree|Certificate of (?:Achievement|Accomplishment|Completion|Competency)|"
                      r"High School Diploma)$")
 SF_FURNITURE = re.compile(r"(?:\(blank\)|CCSF Catalog - 20\d\d/\d\d|Page \d+|)$")
+# The 2025-26 edition's running head: the section and the page's number, then the college and the edition.
+SF_RUNNING = re.compile(r"City College of San Francisco 20\d\d[–-]20\d\d Catalog$")
 SF_ITEM = re.compile(r"^(?:\d{1,2}\.|•)\s+")
 SF_END = re.compile(r"Program Requirements and Completion Time$|The minimum time for completion|Courses Required for the ")
 # The 2025-26 edition names a program and its award under the list, where the 2026-27 edition heads the section with both.
@@ -319,13 +332,15 @@ def sf_pages(text: str) -> dict[str, dict[int, list[str]]]:
     for line in text.split("\n"):
         line = C.cq_line(line)
         m = re.match(r"^\[pdf page (\d+)\]$", line)
-        if line.startswith("##### PAGE"):
+        if line.startswith("##### PAGE") or line == READ_END:
             url = page = None
         elif url is None and line.startswith("url: "):
             url = line[5:]
         elif m:
             page = int(m.group(1))
             out.setdefault(url, {})[page] = []
+        elif page and SF_RUNNING.match(line) and len(out[url][page]) == 1:
+            out[url][page] = []
         elif page and not SF_FURNITURE.match(line):
             out[url][page] += [m.group(1), "Learning Outcomes:"] if (m := re.match(r"^(.*\S) ?Learning Outcomes:$", line)) else [line]
     return out
@@ -333,14 +348,14 @@ def sf_pages(text: str) -> dict[str, dict[int, list[str]]]:
 
 def joined(parts: list[str], words: set[str]) -> str:
     """The lines of one item as one text. A word the line's end breaks loses the hyphen when the catalog prints it whole
-    elsewhere (perfor-/mance), and keeps it when it does not (health-/related)."""
+    elsewhere (perfor-/mance), and keeps it when it does not (health-/related). A line that ends in a slash takes no space."""
     text = parts[0]
     for part in parts[1:]:
         a, b = re.search(r"(\w+)-$", text), re.match(r"\w+", part)
         if a and b:
             text = (text[:-1] if (a.group(1) + b.group()).lower() in words else text) + part
         else:
-            text += " " + part
+            text += ("" if text.endswith("/") else " ") + part
     return C.cq_line(text)
 
 
@@ -410,6 +425,177 @@ def sf_name(lines: list[tuple[int, str]], i: int, k: int, pieces: tuple | None) 
     return (m.group(2), m.group(1)) if m else None
 
 
+# ── a page read's saved text: one part a page ────────────────────────────────
+READ_PAGE = re.compile(r"(?m)^##### PAGE \d+\b.*\n")
+READ_END = "=== COLLEGE PAGE READ JSON BEGIN ==="
+READ_ENTRY = "--- the entry's program outcomes, one JSON line ---\n"
+READ_TEXT = "--- the capture's text, innerText+tabs, line for line ---\n"
+
+
+def read_parts(texts: list[str]) -> list[tuple[dict, str]]:
+    """(a page's facts: url, access, status, title; what the read printed under them), for each page of the reads."""
+    out = []
+    for t in texts:
+        for part in READ_PAGE.split(t)[1:]:
+            part = part.split(READ_END)[0]
+            out.append((dict(re.findall(r"(?m)^(url|access|status|title): (.*)$", part.split("\n---", 1)[0])), part))
+    return out
+
+
+def host(url: str) -> str:
+    return urllib.parse.urlparse(url or "").netloc.lower()
+
+
+def site_of(slug: str) -> str:
+    """The host of the college's catalog, from its own records."""
+    for f in sorted(glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json"))):
+        with open(f, encoding="utf-8") as fh:
+            at = host(json.load(fh).get("source_url"))
+        if at.endswith(".curriqunet.com"):
+            return at
+    raise SystemExit("no record of %s was read from a curriQunet catalog" % slug)
+
+
+# ── curriQunet: the record's own entry, its Summary tab ──────────────────────
+# An entry's title ends with its award, after a comma, a colon or a dash: "Literature, Certificate of Achievement".
+CQ_TITLE = re.compile(r"^(?P<title>\S.*?)\s*(?:,|:|\s[-–]|[-–]\s)\s*(?P<award>(?:Associate|Certificate|Cert\b|Noncredit|Non-Credit|"
+                      r"Bachelor|[AB]\.\s?[AS]\b|A[AS](?:-T)?\b|C[AN]\b).*)$", re.I)
+# Santa Ana prints the program's state number under its title.
+CQ_NUMBER = re.compile(r"^Program Control Number:\s*(\d{5})$")
+
+
+# What a college types under the heading while it has no outcomes to print: a dash, a period or a number, or a note to itself.
+NO_OUTCOME = re.compile(r"^[\W\d]*$|^\W*(?:(?:learning |program )*outcomes?(?:\(s\))? (?:need|to be|will be|not)\b.*|"
+                        r"to be (?:added|determined)|tb[ad]|n/?a|none|pending|coming soon)\W*$", re.I)
+
+
+ITEM_NUMBER = re.compile(r"^\d{1,2}[.)]\s+")
+
+
+def apart(item: str) -> list[str]:
+    """An item that holds several outcomes on one line, each after its number (1. ... 2. ... 3. ...) or a bullet, as one line
+    an outcome; any other item as it is."""
+    out, n = re.split(r"\s+•\s+", item), 2
+    while re.match(r"1[.)]\s", item) and (m := re.search(r"\s+(?=%d[.)]\s)" % n, out[-1])):
+        out[-1:] = [out[-1][:m.start()], out[-1][m.end():]]
+        n += 1
+    return out
+
+
+def cq_rows(texts: list[str], site: str) -> tuple[list[dict], list[str]]:
+    """(one row an entry read, the addresses that gave no entry). lines holds the heading and the list under it, and
+    outcomes the lines of it that say something, without a typed number. An address a later read answers is read."""
+    rows, unread = [], {}
+    for facts, part in read_parts(texts):
+        if host(facts.get("url")) != site:
+            continue
+        got = json.loads(part.split(READ_ENTRY, 1)[1].split("\n", 1)[0]) if READ_ENTRY in part else {}
+        if not got.get("title"):
+            unread[facts.get("url")] = "%s (%s)" % (facts.get("url"), got.get("error") or facts.get("access"))
+            continue
+        unread.pop(facts["url"], None)
+        text, items = C.cq_line(got["title"]), [x for o in got.get("outcomes") or [] for x in apart(o)]
+        m = CQ_TITLE.match(text)
+        number = next((n.group(1) for n in map(CQ_NUMBER.match, got.get("head") or []) if n), None)
+        rows.append(row(key=got["node"], title=m.group("title") if m else text, award=m.group("award").strip() if m else None,
+                        control_number=number, address=facts["url"], heading=got.get("heading"), lines=[got["heading"]] + items if items else [],
+                        outcomes=[ITEM_NUMBER.sub("", o) for o in items if not NO_OUTCOME.match(o)], entry=text, headings=got.get("headings") or 0,
+                        page_sha256=sha(got.get("html") or "")))
+    return rows, list(unread.values())
+
+
+# ── Hartnell: the program's General tab in its Coursedog catalog ─────────────
+# Its heading is the title, the award's letters and the program's code (Communication Studies 2.0 for Transfer Degree
+# (AA-T) - AAT.COM2); the award stands under Program Type (A.A. - T Degree; CoA - CTE is a Certificate of Achievement).
+HA_TITLE = re.compile(r"^(?P<title>\S.*?)\s+-\s+(?P<code>[A-Z0-9]+[.-][A-Z0-9.]+)$")
+HA_LETTERS = re.compile(r"(?:\s+Degree)?\s*\([A-Z]{2,4}(?:-[A-Z])?\)$")
+
+
+def captured(part: str) -> list[str]:
+    """The page's text as the read printed it, line for line, a blank line as an empty one."""
+    text = part.split(READ_TEXT, 1)[1].split("\n--- ", 1)[0] if READ_TEXT in part else ""
+    return ["" if x == "(blank)" else x for x in map(C.cq_line, text.split("\n"))]
+
+
+def ha_rows(texts: list[str]) -> tuple[list[dict], list[str]]:
+    """(one row a program, the addresses that gave no page). Each outcome stands under a line of its own, Outcome, and runs
+    to the next blank line: a note under it (a fee) is no part of it. The college's address ends the tab."""
+    rows, unread = [], []
+    for facts, part in read_parts(texts):
+        if host(facts.get("url")) != "hartnell.catalog.prod.coursedog.com":
+            continue
+        page = captured(part)
+        lines = [x for x in page if x]
+        head = next((HA_TITLE.match(x) for x in lines if HA_TITLE.match(x)), None)
+        if not head:
+            unread.append("%s (%s)" % (facts.get("url"), facts.get("access")))
+            continue
+        tab, items, item = page[page.index("Program Outcomes"):] if "Program Outcomes" in page else [], [], None
+        tab = tab[:tab.index("Hartnell College")] if "Hartnell College" in tab else tab
+        for x in tab:
+            if x == "Outcome":
+                item = []
+                items.append(item)
+            elif x and item is not None:
+                item.append(x)
+            elif item:
+                item = None
+        items = [" ".join(x) for x in items if x]
+        award = next((lines[i + 1] for i, x in enumerate(lines[:-1]) if x == "Program Type"), None)
+        rows.append(row(key=head.group("code"), title=HA_LETTERS.sub("", head.group("title")), award=award, address=facts["url"],
+                        entry=head.group("title"), heading="Program Outcomes" if items else None,
+                        lines=[x for x in tab if x] if items else [], outcomes=items, page_sha256=sha("\n".join(lines))))
+    return rows, unread
+
+
+# ── Foothill: one set above the program's awards ─────────────────────────────
+# One page prints a list for each of its certificates, under a line of its own: Certificate of Achievement in X:
+FH_AWARD_LINE = re.compile(r"^(Certificate of Achievement) in (.+):$")
+
+
+def fh_section(lines: list[str], menu: list[str], name: str) -> list[str]:
+    """The lines under a section's heading, up to the next heading the page's own menu names."""
+    at = next((i for i in range(len(lines) - 1, -1, -1) if lines[i] == name), None)
+    if at is None or name not in menu:
+        return []
+    ends = set(menu[menu.index(name) + 1:])
+    end = next((i for i in range(at + 1, len(lines)) if lines[i] in ends), len(lines))
+    return lines[at + 1:end]
+
+
+def fh_rows(texts: list[str]) -> tuple[list[dict], list[str]]:
+    """(one row a program page, or one a certificate where the page prints a list for each; the addresses that gave no
+    page). The page lists its headings under On This Page; the set stands under Program Learning Outcomes and the awards it
+    is for under Award Type(s). A line that ends in a colon leads into the list and is no outcome."""
+    rows, unread = [], []
+    for facts, part in read_parts(texts):
+        if host(facts.get("url")) != "catalog.foothill.edu":
+            continue
+        lines = [x for x in captured(part) if x]
+        top = next((i for i, x in enumerate(lines) if x == "On This Page"), None)
+        if not top:
+            unread.append("%s (%s)" % (facts.get("url"), facts.get("access")))
+            continue
+        title, menu = lines[top - 1], []
+        for x in lines[top + 1:]:
+            if x in menu:
+                break
+            menu.append(x)
+        body = lines[top + 1 + len(menu):]
+        got, name = fh_section(body, menu, "Program Learning Outcomes"), facts["url"].rstrip("/").rsplit("/", 1)[-1]
+        sets = [[name, title, "; ".join(fh_section(body, menu, "Award Type(s)")) or None, []]]
+        for x in got:
+            own = FH_AWARD_LINE.match(x)
+            if own:
+                sets.append(["%s: %s" % (name, own.group(2)), own.group(2), own.group(1), []])
+            sets[-1][3].append(x)
+        for key, of, award, lines_ in sets if len(sets) == 1 or sets[0][3] else sets[1:]:
+            rows.append(row(key=key, title=of, award=award, address=facts["url"], heading="Program Learning Outcomes" if lines_ else None,
+                            lines=["Program Learning Outcomes"] + lines_ if lines_ else [], outcomes=[x for x in lines_ if not x.endswith(":")],
+                            page_sha256=sha("\n".join(lines))))
+    return rows, unread
+
+
 # ── the file ─────────────────────────────────────────────────────────────────
 def rows_of(doc: dict) -> list[dict]:
     """The file's printed rows: programs, or departments where the college sets one list for each."""
@@ -439,7 +625,7 @@ def main(argv=None) -> int:
     ap.add_argument("--pages", help="eLumen colleges: the folder of saved answers")
     ap.add_argument("--read", action="store_true", help="eLumen colleges: ask for the pages the folder lacks")
     ap.add_argument("--page", nargs="+", help="rio_hondo: the section's saved answer; San Diego: the outcomes page's saved text; "
-                                              "San Francisco: the saved text of each page read, in order")
+                                              "the others: the saved text of each page read, in order")
     ap.add_argument("--catalog", nargs="+", help="San Diego: the catalog's saved text, one file a page read, in order")
     ap.add_argument("--catalog-read", nargs="+", metavar="DATE RUN",
                     help="San Diego: the day the catalog was read, then the number of each page read")
@@ -474,6 +660,15 @@ def main(argv=None) -> int:
         rows, unnamed = sf_rows(texts)
         source = {"road": "catalog_pdf", "source": sorted({r["address"].split("#")[0] for r in rows}, reverse=True), "read_date": a.date,
                   "read_runs": a.run, "text_sha256": [sha(t) for t in texts], "lists_no_heading_names": unnamed}
+    elif a.slug in CURRIQUNET + ("hartnell", "foothill"):
+        texts = []
+        for f in a.page:
+            with open(f, encoding="utf-8") as fh:
+                texts.append(fh.read())
+        rows, unread = ha_rows(texts) if a.slug == "hartnell" else fh_rows(texts) if a.slug == "foothill" else \
+            cq_rows(texts, site_of(a.slug))
+        source = {"road": "catalog_page", "source": "each empty record's own program in the catalog", "read_date": a.date, "read_runs": a.run,
+                  "pages_not_read": unread}
     else:
         if a.read:
             el_read(el_addresses(a.slug, empty=True), a.pages)

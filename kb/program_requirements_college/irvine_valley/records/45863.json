@@ -133,7 +133,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Knows and understands young children's characteristics and needs.",
+    "Use developmental knowledge to create healthy, respectful, supportive, and challenging learning environments.",
+    "Knows and understands the multiple influences on development and learning.",
+    "Knows about and understands family and community characteristics.",
+    "Support and engage families and communities through respectful, reciprocal relationships.",
+    "Understand the goals, benefits, and uses of assessment."
+   ],
    "careers": [
     "teachers",
     "aides",
@@ -273,5 +280,70 @@
   ]
  },
  "extracted_run": "46590378324",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51438",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Early Childhood Education for Transfer",
+   "printed_award": "AS-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51438"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Knows and understands young children's characteristics and needs.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use developmental knowledge to create healthy, respectful, supportive, and challenging learning environments.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Knows and understands the multiple influences on development and learning.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Knows about and understands family and community characteristics.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Support and engage families and communities through respectful, reciprocal relationships.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Understand the goals, benefits, and uses of assessment.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

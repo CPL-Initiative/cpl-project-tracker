@@ -129,7 +129,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply an entrepreneurial mindset that breeds creativity and innovation in the field of journalism.",
+    "Use terms and concepts related to functional areas of entrepreneurship necessary for startups.",
+    "Analyze the marketing environment to identify entrepreneurial opportunities and areas for growth and development.",
+    "Develop an agile and lean business plan for a startup project/enterprise that is ready for pitching.",
+    "Compare different entrepreneurship pathways in relation to a project or business idea.",
+    "Optional areas of emphasis: freelancing and publishing."
+   ],
    "careers": []
   },
   "blocks": [
@@ -257,5 +264,75 @@
   "JOUR37",
   "MRKT140"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_city_of_san_francisco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf#page=352",
+   "heading": "Learning Outcomes",
+   "printed_title": "Entrepreneurship and Innovation in Journalism",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2025-2026 p.352 Entrepreneurship and Innovation in Journalism – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply an entrepreneurial mindset that breeds creativity and innovation in the field of journalism.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use terms and concepts related to functional areas of entrepreneurship necessary for startups.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze the marketing environment to identify entrepreneurial opportunities and areas for growth and development.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop an agile and lean business plan for a startup project/enterprise that is ready for pitching.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Compare different entrepreneurship pathways in relation to a project or business idea.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Optional areas of emphasis: freelancing and publishing.",
+    "lines": [
+     13
+    ]
+   }
+  ]
+ }
 }

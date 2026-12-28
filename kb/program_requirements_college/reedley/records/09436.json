@@ -125,7 +125,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand the basic concepts of music theory and ear training equivalent to the first two years of musical study at the college level",
+    "Sing accurately and with the technical expertise and musical expression expected by the end of two years of musical study at the college level",
+    "Perform successfully as part of a large vocal ensemble",
+    "Identify the major time periods and relevant style periods in the history of music",
+    "Demonstrate proficiency in piano through performance, sight-reading, scales, and chords in all keys"
+   ],
    "careers": []
   },
   "blocks": [
@@ -348,5 +354,63 @@
    "Total printed as 'Total : 32.0- 44.0' recorded as total_units (major); no general education pattern or degree total is printed. No outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "38843477136",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3534/3376",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Music: Vocal",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3376"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand the basic concepts of music theory and ear training equivalent to the first two years of musical study at the college level",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Sing accurately and with the technical expertise and musical expression expected by the end of two years of musical study at the college level",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform successfully as part of a large vocal ensemble",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify the major time periods and relevant style periods in the history of music",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate proficiency in piano through performance, sight-reading, scales, and chords in all keys",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

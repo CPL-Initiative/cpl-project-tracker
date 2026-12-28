@@ -200,7 +200,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze concept in Law, Administration of Justice, Business, Communication, Economics, Political Science, Public Policy, and Diversity.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Create evidence-based arguments."
+   ],
    "careers": []
   },
   "blocks": [
@@ -919,5 +923,49 @@
    "No general education pattern, degree total, outcomes or careers appear in the text."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51381",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Law, Public Policy, and Society for Transfer",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51381"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze concept in Law, Administration of Justice, Business, Communication, Economics, Political Science, Public Policy, and Diversity.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate diverse viewpoints related to the human experience.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create evidence-based arguments.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

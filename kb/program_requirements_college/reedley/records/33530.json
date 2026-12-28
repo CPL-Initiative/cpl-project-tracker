@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate shop safety.",
+    "Demonstrate proficiency in electrical wiring and troubleshooting.",
+    "Describe hydraulic system operation.",
+    "Demonstrate basic precision measurement.",
+    "Interpret blueprints and shop drawings.",
+    "Differentiate industrial materials."
+   ],
    "careers": []
   },
   "blocks": [
@@ -274,5 +281,70 @@
    "No program learning outcomes or careers appear in the extracted text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3353",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Manufacturing Maintenance Mechanic",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3353"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate shop safety.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency in electrical wiring and troubleshooting.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe hydraulic system operation.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate basic precision measurement.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Interpret blueprints and shop drawings.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Differentiate industrial materials.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

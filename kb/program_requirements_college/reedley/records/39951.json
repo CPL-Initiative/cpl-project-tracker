@@ -127,7 +127,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Interpret, analyze and critique works in the Humanities.",
+    "Write multiple-draft, source-based essays of at least 1200 words with limited second-language errors.",
+    "Compose in-class timed essays with few second-language errors on an assigned topic related to class readings."
+   ],
    "careers": []
   },
   "blocks": [
@@ -207,5 +211,49 @@
    "The text prints no program learning outcomes and names no careers."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3522/3295",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Academic and Vocational English as a Second Language",
+   "printed_award": "Certificate of Competency",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3295"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Interpret, analyze and critique works in the Humanities.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Write multiple-draft, source-based essays of at least 1200 words with limited second-language errors.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Compose in-class timed essays with few second-language errors on an assigned topic related to class readings.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

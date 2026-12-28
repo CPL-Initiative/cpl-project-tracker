@@ -136,7 +136,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify the main characteristics, concepts, ideas, and theories of at least four social science disciplines including: Anthropology, Geography, History, Political Science, Psychology, and Sociology.",
+    "Use Social Science concepts to analyze cultural, global, political, psychological, and social issues."
+   ],
    "careers": []
   },
   "blocks": [
@@ -402,5 +405,42 @@
    "ECE 14 is printed as 'same as PSY 38'; recorded with PSYC 38 as its alternative."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3423",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Social Science",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3423"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify the main characteristics, concepts, ideas, and theories of at least four social science disciplines including: Anthropology, Geography, History, Political Science, Psychology, and Sociology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use Social Science concepts to analyze cultural, global, political, psychological, and social issues.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

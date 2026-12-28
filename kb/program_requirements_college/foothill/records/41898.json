@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to use standard software engineering tools to create reusable code.",
+    "Students will be able to design a large program that takes advantage of existing code libraries.",
+    "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+    "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+    "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet."
+   ],
    "careers": []
   },
   "blocks": [
@@ -168,5 +174,64 @@
    "The section prints no program learning outcomes and names no careers."
   ]
  },
- "extracted_run": "39671107254"
+ "extracted_run": "39671107254",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them; outcome 6 is left out, because its own words are for the Cybersecurity certificate",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/computer-science/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Computer Science",
+   "printed_award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "computer-science"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to use standard software engineering tools to create reusable code.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to design a large program that takes advantage of existing code libraries.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to organize a complex program in a logical way, enabling the extension of the program.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to comprehend user requirements and produce code and documentation in an industry-accepted style that satisfies those requirements.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to develop software that solves problems in a variety of fields, including math, physics, chemistry, biology, astronomy, business, and the internet.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

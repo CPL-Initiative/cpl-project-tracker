@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Formulate and understand grammatically correct and culturally appropriate American Sign Language concepts in spontaneous conversational settings",
+    "Synthesize aspects of American Sign Language syntax, pragmatics, and semantics to analyze and formulate a variety of sentences structures and communicate clearly and accurately in ASL.",
+    "Comprehend and implement appropriate cultural and linguistic practices based on the knowledge of preferences of the Deaf and Hard of Hearing community."
+   ],
    "careers": []
   },
   "blocks": [
@@ -190,5 +194,49 @@
    "The total of 22.0 is read as the major total. The text gives no degree total or GE units."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3506/3211",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "American Sign Language",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3211"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Formulate and understand grammatically correct and culturally appropriate American Sign Language concepts in spontaneous conversational settings",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Synthesize aspects of American Sign Language syntax, pragmatics, and semantics to analyze and formulate a variety of sentences structures and communicate clearly and accurately in ASL.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Comprehend and implement appropriate cultural and linguistic practices based on the knowledge of preferences of the Deaf and Hard of Hearing community.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

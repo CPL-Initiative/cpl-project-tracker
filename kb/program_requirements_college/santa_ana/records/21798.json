@@ -147,7 +147,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the occupational knowledge and technical skills needed to perform the duties of a Fire Fighter I which is based upon NFPA 1001: Standard for Fire Fighter Professional Qualifications (2019) and California State Fire Training's Fire Fighter 1 (2019).",
+    "Demonstrate the occupational knowledge and technical skills required to carry out the duties of a Wildland Firefighter, based upon NFPA 1051: Standard for Wildland Firefighting Personnel Professional Qualifications (2016).",
+    "Demonstrate the occupational knowledge and technical skills needed to carry out the duties of Haz Mat/WMD Emergency Responder based upon NFPA 1072: Standard for Hazardous Materials/Weapons of Mass Destruction Emergency Response Personnel Professional Qualifications (2017)."
+   ],
    "careers": [
     "volunteer, paid-on-call, part-time, or full-time firefighters"
    ]
@@ -292,5 +296,49 @@
    "Summary refers to 'Public Service Option Certificate' rather than 'Public Fire Service Option'."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36126/35940",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Public Fire Service Option",
+   "printed_award": "Certificate of Achievement (Transcripted)",
+   "printed_control_number": "21798",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35940"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the occupational knowledge and technical skills needed to perform the duties of a Fire Fighter I which is based upon NFPA 1001: Standard for Fire Fighter Professional Qualifications (2019) and California State Fire Training's Fire Fighter 1 (2019).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the occupational knowledge and technical skills required to carry out the duties of a Wildland Firefighter, based upon NFPA 1051: Standard for Wildland Firefighting Personnel Professional Qualifications (2016).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the occupational knowledge and technical skills needed to carry out the duties of Haz Mat/WMD Emergency Responder based upon NFPA 1072: Standard for Hazardous Materials/Weapons of Mass Destruction Emergency Response Personnel Professional Qualifications (2017).",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

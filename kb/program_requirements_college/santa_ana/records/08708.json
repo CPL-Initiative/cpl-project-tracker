@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+    "Apply design, typography, and layout principles to create projects for print, web, and multimedia.",
+    "Integrate Adobe Creative Cloud applications to produce cohesive digital publishing projects that meet business and industry standards.",
+    "Use AI tools such as Adobe Firefly and Adobe Express to enhance creativity, streamline workflow, and improve design efficiency.",
+    "Prepare for Adobe Certified Professional (ACP) exams to demonstrate advanced technical proficiency in multiple Adobe applications."
+   ],
    "careers": [
     "digital publishing",
     "digital design",
@@ -284,5 +290,63 @@
    "Elective block stated range 2.5-7.0 is as printed; BA 101 is variable 1-4 units."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36052",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Digital Publishing",
+   "printed_award": "A.A. Degree",
+   "printed_control_number": "08708",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36052"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply design, typography, and layout principles to create projects for print, web, and multimedia.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate Adobe Creative Cloud applications to produce cohesive digital publishing projects that meet business and industry standards.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use AI tools such as Adobe Firefly and Adobe Express to enhance creativity, streamline workflow, and improve design efficiency.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Prepare for Adobe Certified Professional (ACP) exams to demonstrate advanced technical proficiency in multiple Adobe applications.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

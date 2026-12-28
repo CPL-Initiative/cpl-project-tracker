@@ -134,7 +134,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will apply computing techniques to solve common business problems, to manipulate and interpret data, and to disseminate the data, methodology, analysis, and results.",
+    "Students will engage in critical thinking to manipulate the features and functions of common business applications to produce a variety of business documents.",
+    "Compose, criticize, evaluate, and revise the content and structure of written business communications."
+   ],
    "careers": [
     "Administrative Assistants",
     "Business Office/Information Specialists"
@@ -236,5 +240,49 @@
   ]
  },
  "extracted_run": "46590378324",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51496",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Administrative Assistant",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51496"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will apply computing techniques to solve common business problems, to manipulate and interpret data, and to disseminate the data, methodology, analysis, and results.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will engage in critical thinking to manipulate the features and functions of common business applications to produce a variety of business documents.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Compose, criticize, evaluate, and revise the content and structure of written business communications.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

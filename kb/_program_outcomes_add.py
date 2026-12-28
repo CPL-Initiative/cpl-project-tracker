@@ -100,6 +100,17 @@ RULES = {
     "own_page_set_of_the_program": ("outcomes_shared_by_the_programs_options", 75, "own_page",
                                     "the record's own catalog page prints one set for a program, and the record is one of "
                                     "the program's options"),
+    "own_page_title_spelled": ("outcomes_title_printed_differently", 80, "own_page",
+                               "the record's own catalog page spells or prefixes the title differently; the award is the same"),
+    "own_page_title_renamed": ("outcomes_title_printed_differently", 65, "own_page",
+                               "the record's catalog page carries another name for what looks like the same program"),
+    "own_page_other_award": ("outcomes_printed_under_another_award", 60, "own_page",
+                             "the record's catalog page prints the program under another award only"),
+    "own_page_of_two_versions": ("outcomes_of_the_programs_newer_version", 65, "own_page",
+                                 "the catalog prints one page for the program, and the state lists a newer version of it apart"),
+    "own_page_words_of_something_else": ("outcomes_worded_for_something_else", 50, "own_page",
+                                         "the record's own catalog page prints the set, and its words are the college's plans for the "
+                                         "program or another program's outcomes"),
     "own_page_other_number": ("page_prints_another_control_number", 85, "own_page",
                               "the page prints the record's own title and award, with a control number the state gives to "
                               "another program"),
@@ -163,11 +174,11 @@ BREAK = "\u00ad"        # stands for a hyphen at a line's end, which the word ke
 
 def run_at(want: str, lines: list[str], i: int) -> list[int]:
     """The 1-based numbers of the lines an outcome takes when it starts on line i (0-based), or none. A line that ends
-    in a hyphen joins the next one, with the hyphen or without it."""
-    got = ""
+    in a hyphen joins the next one, with the hyphen or without it, and one that ends in a slash with or without a space."""
+    got, want = "", want.replace("/ ", "/")
     for j in range(i, min(i + 12, len(lines))):
         got = squash(got if got.endswith(BREAK) else got + " ") + ("" if got.endswith(BREAK) or not got else " ") + squash(lines[j])
-        for t in (got, MARK.sub("", got, count=1)):
+        for t in (x.replace("/ ", "/") for x in (got, MARK.sub("", got, count=1))):
             if t == want or (BREAK in t and re.fullmatch(re.escape(t).replace(re.escape(BREAK), "-?"), want)):
                 return list(range(i + 1, j + 2))
         got = re.sub(r"(?<=\w)-$", BREAK, got)
@@ -485,6 +496,7 @@ PAGE_REVIEWED = {
 }
 PAGE_UNREAD, PAGE_EMPTY = "its catalog page was not read", "its catalog page prints no outcomes"
 PAGE_SHARED = "it shares its catalog page with another award, and nothing says which outcomes are its own"
+PAGE_BLANK = "its catalog page has the outcomes heading and no outcome under it"
 
 
 def match_own_page(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
@@ -529,6 +541,81 @@ def match_own_page(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
                 got[cn] = ("own_page_set_named_for_another", slug, r, "a set it prints is named %s" % " and ".join(other))
             else:
                 got[cn] = ("own_page", slug, r, None)
+    return got, skips
+
+
+# ── a page a runner read: by its address, then its own title and award ───────
+# The round 4 colleges publish no eLumen view. Santa Ana's pages print the program's control number, which says whose set it
+# is. The others print none, so the title and award a page prints say it. Where either differs from the record's, a session
+# read the two (PAIRS.PAGE); where nobody has, the record waits. Foothill prints one set above a program's awards.
+PAGE_KINDS = (("AS-T", r"\bA\.?\s?S\.?\s?-?\s?T\b|\bAssociate (?:in|of) Science(?: Degree)?s? for Transfer"),
+              ("AA-T", r"\bA\.?\s?A\.?\s?-?\s?T\b|\bAssociate (?:in|of) Arts(?: Degree)?s? for Transfer"),
+              ("AS", r"\bA\.?\s?S\b|\bAssociate (?:in|of) Science"), ("AA", r"\bA\.?\s?A\b|\bAssociate (?:in|of) Arts"),
+              ("BS", r"\bBachelor of Science|\bB\.?\s?S\b"), ("NONCREDIT", r"\bnon[- ]?credit\b|\bCertificate of (?:Completion|Competency)"),
+              ("CERTIFICATE", r"\bCertificate of Ach(?:ie|ei)vement|\bCoA\b"))
+PAGE_DIFFERS = ("its catalog page prints another title or another award, or a second record has the same ones, and nobody has read "
+                "the two side by side")
+
+
+def page_kinds(award: str | None, title: str = "") -> list[str]:
+    """The awards a page prints for its program, each as one short kind, or in the page's own words when it is none of
+    the state's (Certificate of Specialization). A title that ends in for Transfer makes its degree a transfer degree."""
+    kinds = [next((k for k, rx in PAGE_KINDS if re.search(rx, a, re.I)), squash(a).upper()) for a in (award or "").split("; ") if a]
+    return [k + "-T" if k in ("AA", "AS") and re.search(r"\bfor transfer\W*$", title, re.I) else k for k in kinds]
+
+
+def page_title(t: str | None) -> str:
+    """A program's title as a key: a transfer degree's page may add the words for Transfer to it, and Merritt's page of a
+    noncredit award the award's code (Research Skills - CP1)."""
+    return re.sub(r" (?:for )?transfer$", "", set_title(re.sub(r"\bfor transfer\b|\s-\sCP\d$", " ", t or "", flags=re.I)))
+
+
+def page_key(url: str | None) -> str:
+    """A program's page without its anchor, and without its tab where the catalog gives each tab an address (Hartnell)."""
+    return re.sub(r"(/programs/[^/]+)/[^/]+$", r"\1", (url or "").split("#")[0])
+
+
+def less_others(slug: str, cn: str, r: dict, why: str | None) -> tuple[dict, str | None]:
+    """A page's set without an outcome whose own words are for another award, or that the page prints cut short (PAIRS.ONLY,
+    CUT_SHORT), and the reason that says so."""
+    left = {t: "its own words are for " + whom for t in r["outcomes"] for words, whom, theirs in PAIRS.ONLY.get(slug, ())
+            if words in t and cn not in theirs}
+    left.update({t: "the page prints it cut short" for t in r["outcomes"] if t in PAIRS.CUT_SHORT.get(slug, ())})
+    said = ["outcome %d is left out, because %s" % (r["outcomes"].index(t) + 1, why_not) for t, why_not in left.items()]
+    return {**r, "outcomes": [t for t in r["outcomes"] if t not in left]}, "; ".join(([why] if why else []) + said) or None
+
+
+def match_page_read(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
+    def names(url, title, kind):
+        return page_key(url), page_title(title), kind
+    on_page = collections.defaultdict(list)
+    for r in printed(slug)["programs"]:
+        on_page[page_key(r["address"])].append(r)
+    twins = collections.Counter(names(r.get("source_url"), r.get("title"), award_kind(r.get("award"))) for r in recs.values())
+    got, skips = {}, {}
+    for cn, rec in recs.items():
+        here, me = on_page.get(page_key(rec.get("source_url")), []), names(rec.get("source_url"), rec.get("title"), award_kind(rec.get("award")))
+        named = [r for r in here if r["control_number"] == cn] or [
+            r for r in here if not r["control_number"] and page_title(r["title"]) == me[1]
+            and me[2] in page_kinds(r["award"], r["title"]) and twins[me] == 1]
+        r, rule, why = (named or here or [None])[0] if len(named or here) < 2 else None, None, None
+        if not here:
+            skips[cn] = PAGE_UNREAD
+        elif not any(x["outcomes"] for x in here):
+            skips[cn] = PAGE_BLANK if any(x["lines"] for x in here) else PAGE_EMPTY
+        elif cn in PAIRS.PAGE_LEFT.get(slug, {}):
+            skips[cn] = PAIRS.PAGE_LEFT[slug][cn]
+        elif cn in PAGE_REVIEWED.get(slug, {}):
+            rule, why = PAGE_REVIEWED[slug][cn]
+        elif r and len(page_kinds(r["award"])) > 1 and me[2] in page_kinds(r["award"]):
+            rule = "own_page_set_of_the_program"
+            why = "the page prints one set above its awards (%s), and this is one of them" % re.sub(r"\b[A-Z]{2} = ", "", r["award"])
+        elif named and r:
+            rule = "own_page_own_number" if r["control_number"] else "own_page"
+        else:
+            skips[cn] = PAGE_DIFFERS
+        if rule:
+            got[cn] = (rule, slug, *less_others(slug, cn, r, why))
     return got, skips
 
 
@@ -619,6 +706,7 @@ def match_department(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
 
 
 # ── the colleges, and the round that loads each ──────────────────────────────
+READ_BY_PAGE = ("reedley", "merritt", "santa_ana", "cuesta", "irvine_valley", "feather_river", "hartnell", "foothill")
 COLLEGES = {
     "de_anza": {"college": "De Anza College", "match": lambda recs: match_own_page("de_anza", recs)},
     "rio_hondo": {"college": "Rio Hondo College", "match": match_rio_hondo},
@@ -629,26 +717,31 @@ COLLEGES = {
     "merced": {"college": "Merced College", "match": lambda recs: match_public_view("merced", recs)},
     "glendale_community": {"college": "Glendale Community College", "match": lambda recs: match_public_view("glendale_community", recs)},
     SF: {"college": "City College of San Francisco", "match": lambda recs: match_catalog_pdf(SF, recs)},
+    **{s: {"college": P.COLLEGES[s], "match": lambda recs, s=s: match_page_read(s, recs)} for s in READ_BY_PAGE},
 }
 # One migration a round, because kb/migrations/.apply names one file. Each college keeps its own batch key and its own
 # undo statement.
 ROUNDS = {1: ("de_anza", "rio_hondo", "santiago_canyon"), 2: (SD,), 
-          3: ("antelope_valley", "contra_costa", "merced", "glendale_community", SF)}
+          3: ("antelope_valley", "contra_costa", "merced", "glendale_community", SF),
+          4: READ_BY_PAGE}
 # What a read-only SELECT said just before a round was handed over: the college's live rows with no outcome are the same
 # records as the committed ones (their control numbers, compared by md5), so every row of the batch is among them. Where
 # the two differ (PAIRS.LIVE_LACKS, PAIRS.LIVE_ONLY), the entry names the rows, and the md5 is of the committed records
 # with those rows taken out or put in.
 LIVE_CHECK = {
-    slug: {"read_at": "2026-12-27T%sZ" % at, "rows_with_no_outcome": n,
+    slug: {"read_at": "2026-12-%sZ" % at, "rows_with_no_outcome": n,
            "same_records_as_committed": not (slug in PAIRS.LIVE_LACKS or slug in PAIRS.LIVE_ONLY),
            **({"committed_with_no_live_row": sorted(PAIRS.LIVE_LACKS[slug])} if slug in PAIRS.LIVE_LACKS else {}),
            **({"live_with_no_committed_record": sorted(PAIRS.LIVE_ONLY[slug])} if slug in PAIRS.LIVE_ONLY else {}),
            "trial": "the statement's own expression as a SELECT on %s rows of the round: the list it leaves is the printed "
                     "set, nothing else in the record or in checks changes, and the undo gives back the row as it was" % rows}
-    for slug, n, at, rows in (("de_anza", 225, "19:59", "four"), ("rio_hondo", 295, "19:59", "four"),
-                              ("santiago_canyon", 253, "19:59", "four"), (SD, 100, "20:13", "four"),
-                              ("antelope_valley", 65, "22:02", "five"), ("contra_costa", 57, "22:02", "five"),
-                              ("merced", 174, "22:02", "five"), ("glendale_community", 191, "22:02", "five"), (SF, 48, "22:02", "five"))}
+    for slug, n, at, rows in (("de_anza", 225, "27T19:59", "four"), ("rio_hondo", 295, "27T19:59", "four"),
+                              ("santiago_canyon", 253, "27T19:59", "four"), (SD, 100, "27T20:13", "four"),
+                              ("antelope_valley", 65, "27T22:02", "five"), ("contra_costa", 57, "27T22:02", "five"),
+                              ("merced", 174, "27T22:02", "five"), ("glendale_community", 191, "27T22:02", "five"), (SF, 48, "27T22:02", "five"),
+                              ("reedley", 192, "28T00:01", "eight"), ("merritt", 70, "28T00:01", "eight"), ("santa_ana", 69, "28T00:01", "eight"),
+                              ("cuesta", 54, "28T00:01", "eight"), ("irvine_valley", 49, "28T00:01", "eight"),
+                              ("feather_river", 44, "28T00:01", "eight"), ("hartnell", 92, "28T00:01", "eight"), ("foothill", 43, "28T00:01", "eight"))}
 # After the load: the read-back's own answer for a college (rows, with_outcomes, outcomes), with read_at and apply_run.
 LIVE_RESULT: dict[str, dict] = {}
 
@@ -859,6 +952,8 @@ def recheck_reason(slug: str, cn: str, why: str) -> str | None:
     if why == NOT_LIVE:
         return None
     if slug == "rio_hondo" and cn in RH_NOT_THIS_AWARD:
+        return "only_another_programs_set_is_printed"
+    if "is another program's (" in why:
         return "only_another_programs_set_is_printed"
     return "outcomes_page_not_read" if why.endswith("was not read") else "college_prints_none"
 

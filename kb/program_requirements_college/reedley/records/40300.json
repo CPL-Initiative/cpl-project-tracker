@@ -131,7 +131,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the fundamental wildland fire principles surrounding safety, operational engagement and risk management.",
+    "Demonstrate safe efficient line construction tactics and knowledge of fundamental fire behavior factors including fuels,topography and weather.",
+    "Communicate effectively utilizing programmable radio systems, formalized briefings, and other non-verbal methods.",
+    "Demonstrate the use of the incident command structure to manage span of control and incident organization.",
+    "Demonstrate a working knowledge of the factors effecting human performance in high risk environments.",
+    "Apply appropriate use and maintenance of wildland fire hand tools and power tools.",
+    "Explain the fundamentals of prescribed fire and fuels reduction operations and the associated tactics and equipment.",
+    "Utilize chainsaws to cut trees, brush and other vegetation for fireline construction and fuels management projects."
+   ],
    "careers": []
   },
   "blocks": [
@@ -253,5 +262,84 @@
    "No program description, outcomes, or careers appear in the extracted text; the page may include them elsewhere."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "38843477136",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3316",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Forestry Technician: Fire Suppression",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3316"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the fundamental wildland fire principles surrounding safety, operational engagement and risk management.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate safe efficient line construction tactics and knowledge of fundamental fire behavior factors including fuels,topography and weather.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate effectively utilizing programmable radio systems, formalized briefings, and other non-verbal methods.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the use of the incident command structure to manage span of control and incident organization.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate a working knowledge of the factors effecting human performance in high risk environments.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Apply appropriate use and maintenance of wildland fire hand tools and power tools.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Explain the fundamentals of prescribed fire and fuels reduction operations and the associated tactics and equipment.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Utilize chainsaws to cut trees, brush and other vegetation for fireline construction and fuels management projects.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

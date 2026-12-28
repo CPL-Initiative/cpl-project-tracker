@@ -129,7 +129,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an ability to evaluate the governmental structures established by the Constitution of the United States of America and the California State Constitution.",
+    "Evaluate and differentiate the political systems of other countries and classify each to the types of government; parliamentary democracy, federal republic, and authoritarian regime.",
+    "Evaluate and interpret the global interaction of nations, intergovernmental organizations, non-governmental organizations, and multinational corporations in the international arena.",
+    "Employ political science research methods to address political questions using primary and secondary sources."
+   ],
    "careers": []
   },
   "blocks": [
@@ -290,5 +295,56 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.POL/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Political Science for Transfer",
+   "printed_award": "A.A. - T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AAT.POL"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an ability to evaluate the governmental structures established by the Constitution of the United States of America and the California State Constitution.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate and differentiate the political systems of other countries and classify each to the types of government; parliamentary democracy, federal republic, and authoritarian regime.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate and interpret the global interaction of nations, intergovernmental organizations, non-governmental organizations, and multinational corporations in the international arena.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Employ political science research methods to address political questions using primary and secondary sources.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

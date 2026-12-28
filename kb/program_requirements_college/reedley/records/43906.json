@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "exhibit employability skills, quantitative reasoning, and effective communication within an agricultural context.",
+    "select, effectively utilize, and identify faults with technologies for agricultural processes.",
+    "capably explain foundational agricultural concepts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -181,5 +185,49 @@
    "The table lists all five courses with no choice rule, so they are recorded as all required. The table total of 12.0 units is recorded as total_units."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3505/3207",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Agriculture Foundations",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3207"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "exhibit employability skills, quantitative reasoning, and effective communication within an agricultural context.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "select, effectively utilize, and identify faults with technologies for agricultural processes.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "capably explain foundational agricultural concepts.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

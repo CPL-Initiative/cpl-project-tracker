@@ -139,7 +139,12 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply knowledge of mental health/human service trends, issues and regulations to inpatient, outpatient and other programs within the human services delivery system.",
+    "Display appropriate communication and interpersonal skills through active listening, sensitivity and effective responses to both verbal and non-verbal behavior.",
+    "Demonstrate appropriate professional behavior (e.g. timeliness) and interpersonal skills such as teamwork, leadership, and cultural diversity.",
+    "Establish rapport with clients, gather information about the conditions that bring clients in for a service, and refer clients to appropriate resources."
+   ],
    "careers": [
     "social services",
     "human services"
@@ -288,5 +293,56 @@
    "The catalog text is cut off in the Program Description; no career opportunities or program learning outcomes sections appear in the provided text. Careers recorded from the description ('social services', 'other human services')."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48800",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Community Social Services/Substance Abuse",
+   "printed_award": "A.A. Degree - COSER",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48800"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply knowledge of mental health/human service trends, issues and regulations to inpatient, outpatient and other programs within the human services delivery system.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Display appropriate communication and interpersonal skills through active listening, sensitivity and effective responses to both verbal and non-verbal behavior.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate appropriate professional behavior (e.g. timeliness) and interpersonal skills such as teamwork, leadership, and cultural diversity.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Establish rapport with clients, gather information about the conditions that bring clients in for a service, and refer clients to appropriate resources.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

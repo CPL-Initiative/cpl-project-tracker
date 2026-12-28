@@ -143,7 +143,11 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design and build landscapes that provide basic human livability, meet client functional and financial needs, and support community health and well-being.",
+    "Build landscapes that support principles of sustainability and low impact design.",
+    "Communicate landscape design and building concepts to clients, contractors, and public agencies through electronic media, reports, graphic representation, and spoken presentations."
+   ],
    "careers": [
     "landscape design/build"
    ]
@@ -471,5 +475,49 @@
    "Catalog text is cut off in the Program Description; no Career Opportunities or Program Learning Outcomes sections appear in the provided text, so outcomes are empty."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48831",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Landscape Design and Construction",
+   "printed_award": "A.S. Degree - LANHT",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48831"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and build landscapes that provide basic human livability, meet client functional and financial needs, and support community health and well-being.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Build landscapes that support principles of sustainability and low impact design.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate landscape design and building concepts to clients, contractors, and public agencies through electronic media, reports, graphic representation, and spoken presentations.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate career acceptance preparation by applying industry standard concepts in investing in both stocks and cryptocurrency markets tools and technologies such as: Tradingview, Zivolve, finviz, and Yahoo finance.",
+    "Exhibits career readiness by building a investment portfolios consist of stocks and crtptocurrencies using core fundamnetals,news analysis, sentiment analysis technical analysis, risk management and monitoring, as well as applying stock and crypto currency picking research skillsets"
+   ],
    "careers": [
     "digital investments"
    ]
@@ -170,5 +173,42 @@
    "The only career entry, 'digital investments', is taken from the program description ('obtaining work in the fields of digital investments'). It is read as a career field; please verify."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48811",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Digital Investment",
+   "printed_award": "Certificate of Achievement - BUS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48811"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate career acceptance preparation by applying industry standard concepts in investing in both stocks and cryptocurrency markets tools and technologies such as: Tradingview, Zivolve, finviz, and Yahoo finance.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Exhibits career readiness by building a investment portfolios consist of stocks and crtptocurrencies using core fundamnetals,news analysis, sentiment analysis technical analysis, risk management and monitoring, as well as applying stock and crypto currency picking research skillsets",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

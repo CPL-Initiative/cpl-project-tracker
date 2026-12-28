@@ -129,7 +129,11 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Identify food and fiber crops and their economic importance to the local and state economy.",
+    "Understand the relationships between plant, soil, and water, and their impact on plant health, nutrition and the environment.",
+    "Identify common problems in crop production and provide recommendations to improve quality and yields."
+   ],
    "careers": []
   },
   "blocks": [
@@ -276,5 +280,49 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.APS/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Agriculture Plant Science for Transfer",
+   "printed_award": "A.S. - T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AST.APS"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify food and fiber crops and their economic importance to the local and state economy.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Understand the relationships between plant, soil, and water, and their impact on plant health, nutrition and the environment.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify common problems in crop production and provide recommendations to improve quality and yields.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

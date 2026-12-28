@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of the core Philosophies of Lean Manufacturing.",
+    "Identify and explain issues, analyze evidence, assess assumptions, define personal perspectives and positions, and evaluate the implications and consequences of conclusions",
+    "Demonstrate workplace practices aligned with Lean Manufacturing principles, including Kaizen, and standardized problem solving.",
+    "Apply critical and creative reasoning, including diverse perspectives, to address complex problems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -160,5 +165,56 @@
    "The table's column header reads HOURS, and the total is printed as 'Total : 27.0', recorded as 27 hours."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3649/3654",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Manufacturing Fundamentals, Level 2",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3654"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of the core Philosophies of Lean Manufacturing.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and explain issues, analyze evidence, assess assumptions, define personal perspectives and positions, and evaluate the implications and consequences of conclusions",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate workplace practices aligned with Lean Manufacturing principles, including Kaizen, and standardized problem solving.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply critical and creative reasoning, including diverse perspectives, to address complex problems.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

@@ -141,7 +141,12 @@
     "max": 23
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate proficiency in theatre, and/or film, television, and electronic media terminology and performance skills, its basic theories, history and techniques, culminating in a media production or live performance on stage.",
+    "conduct and apply analysis and research skills of dramatic texts and instructional materials.",
+    "work effectively as an ensemble member in a fully produced production formulating alternative solutions to theatrical production situations.",
+    "analyze, interpret, and evaluate their own and others’ work in theatre & cinema as a patron and participant."
+   ],
    "careers": []
   },
   "blocks": [
@@ -571,5 +576,58 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Theater Arts & Cinema",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AA.TAC/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Theater Arts & Cinema",
+   "printed_award": "A.A. Local Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AA.TAC"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate proficiency in theatre, and/or film, television, and electronic media terminology and performance skills, its basic theories, history and techniques, culminating in a media production or live performance on stage.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "conduct and apply analysis and research skills of dramatic texts and instructional materials.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "work effectively as an ensemble member in a fully produced production formulating alternative solutions to theatrical production situations.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "analyze, interpret, and evaluate their own and others’ work in theatre & cinema as a patron and participant.",
+    "lines": [
+     11
+    ]
+   }
+  ]
+ }
 }

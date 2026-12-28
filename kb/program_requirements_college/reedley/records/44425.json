@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "students will prepare and interpret simple financial statements.",
+    "identify the steps in the accounting cycle and use spreadsheets as they relate to worksheet manipulation and accounting principles.",
+    "students will solve managerial accounting problems with spreadsheet software.",
+    "students will process collections from customers and update accounts receivable."
+   ],
    "careers": []
   },
   "blocks": [
@@ -205,5 +210,56 @@
    "Printed total is 8.5 units, below the award's 8S-16S range label only in the sense of matching it (8.5 falls within 8 to fewer than 16)."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3634/3694",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "QuickBooks",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3694"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "students will prepare and interpret simple financial statements.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "identify the steps in the accounting cycle and use spreadsheets as they relate to worksheet manipulation and accounting principles.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "students will solve managerial accounting problems with spreadsheet software.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "students will process collections from customers and update accounts receivable.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

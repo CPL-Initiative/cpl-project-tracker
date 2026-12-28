@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply fundamental principles of mathematics, physics and chemistry to electrical and mechanical theory and problem solving.",
+    "Develop broad based fundamental technical skill sets that will allow the electrical technician to adapt to many jobs and changing requirements of industry.",
+    "Utilize theory and basic skill sets for operating, maintaining, and troubleshooting relevant applications and specific technologies needed to support local industries."
+   ],
    "careers": []
   },
   "blocks": [
@@ -223,5 +227,49 @@
    "No careers recorded: the summary refers to industries 'listed under \"career opportunities\"' but that list is not in the provided text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30129",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "ELECTRICAL TECHNOLOGY",
+   "printed_award": "Associate in Science",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30129"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply fundamental principles of mathematics, physics and chemistry to electrical and mechanical theory and problem solving.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop broad based fundamental technical skill sets that will allow the electrical technician to adapt to many jobs and changing requirements of industry.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize theory and basic skill sets for operating, maintaining, and troubleshooting relevant applications and specific technologies needed to support local industries.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

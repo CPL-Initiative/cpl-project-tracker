@@ -1,0 +1,1735 @@
+{
+ "_readme": "The learning outcomes Merritt College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Merritt College",
+ "slug": "merritt",
+ "road": "catalog_page",
+ "source": "each empty record's own program in the catalog",
+ "read_date": "2026-12-27",
+ "read_runs": [
+  "52181712267",
+  "52188340791"
+ ],
+ "pages_not_read": [],
+ "counts": {
+  "programs": 70,
+  "with_outcomes": 70,
+  "with_control_number": 0,
+  "outcomes": 262
+ },
+ "programs": [
+  {
+   "key": "48772",
+   "title": "Accounting",
+   "award": "A.A. Degree - BUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48772",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply knowledge of financial accounting, including content, concepts and structure of the various statements for internal and external use.",
+    "Understand and apply the generally accepted accounting principles to prepare financial statements.",
+    "Evaluate the process of identifying, gathering, measuring, summarizing, and analyzing financial data in business organizations.",
+    "Identify the basics of information technology and apply software applications to accounting transactions.",
+    "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages."
+   ],
+   "outcomes": [
+    "Apply knowledge of financial accounting, including content, concepts and structure of the various statements for internal and external use.",
+    "Understand and apply the generally accepted accounting principles to prepare financial statements.",
+    "Evaluate the process of identifying, gathering, measuring, summarizing, and analyzing financial data in business organizations.",
+    "Identify the basics of information technology and apply software applications to accounting transactions.",
+    "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages."
+   ],
+   "entry": "Accounting - A.A. Degree - BUS",
+   "headings": 1,
+   "page_sha256": "7cee79a2d63e96e405090ca7648e6ca9bf3d447e5392babbf416e934c6819dab"
+  },
+  {
+   "key": "48773",
+   "title": "Accounting",
+   "award": "Certificate of Achievement - BUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48773",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply knowledge of financial accounting, including content, concepts and structure of the various statements for internal and external use.",
+    "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+    "Evaluate the process of identifying, gathering, measuring, summarizing and analyzing financial data in business organizations.",
+    "Design and complete professional assignments using computer applications such as Microsoft Excel, QuickBooks, and general ledger software to summarize business transactions"
+   ],
+   "outcomes": [
+    "Apply knowledge of financial accounting, including content, concepts and structure of the various statements for internal and external use.",
+    "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+    "Evaluate the process of identifying, gathering, measuring, summarizing and analyzing financial data in business organizations.",
+    "Design and complete professional assignments using computer applications such as Microsoft Excel, QuickBooks, and general ledger software to summarize business transactions"
+   ],
+   "entry": "Accounting - Certificate of Achievement - BUS",
+   "headings": 1,
+   "page_sha256": "bae5d4cb54056225d0b85812dbc105e0063d89ad685c89fe8b9a8126a8f79215"
+  },
+  {
+   "key": "48774",
+   "title": "Administration of Justice",
+   "award": "AS-T Degree - ADJUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48774",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate an understanding and ability to analyze crime, policies, procedures, and the people that shape the justice system.",
+    "Bridge policies and procedures with practical knowledge and apply that knowledge to prospective careers in the criminal justice sector.",
+    "Demonstrate the critical thinking skills necessary to effectively evaluate problems in the criminal justice system and provide solutions to these problems nationally and locally.",
+    "Create and contribute to an environment conducive and accepting of in-depth analysis and critique of social policy and social justice issues as it relates to socioeconomic status, race, gender, ethnicity, and culture."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding and ability to analyze crime, policies, procedures, and the people that shape the justice system.",
+    "Bridge policies and procedures with practical knowledge and apply that knowledge to prospective careers in the criminal justice sector.",
+    "Demonstrate the critical thinking skills necessary to effectively evaluate problems in the criminal justice system and provide solutions to these problems nationally and locally.",
+    "Create and contribute to an environment conducive and accepting of in-depth analysis and critique of social policy and social justice issues as it relates to socioeconomic status, race, gender, ethnicity, and culture."
+   ],
+   "entry": "Administration of Justice - AS-T Degree - ADJUS",
+   "headings": 1,
+   "page_sha256": "735ac7ae764a4a0a4dc8646e0054b262fd3be3b3070a7d5978f04d4be4500530"
+  },
+  {
+   "key": "48775",
+   "title": "Administration of Justice: Corrections",
+   "award": "A.A. Degree - ADJUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48775",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Recall, list, and define common terms used in the field of corrections",
+    "Compare and contrast the various historical efforts and contemporary trends in corrections as they apply to punishment and reduction of recidivism",
+    "Articulate the purposes and importance of the ethical application of laws, policies, procedures, and operational techniques to the investigation, detection, rehabilitation, or punishment of criminal offenders."
+   ],
+   "outcomes": [
+    "Recall, list, and define common terms used in the field of corrections",
+    "Compare and contrast the various historical efforts and contemporary trends in corrections as they apply to punishment and reduction of recidivism",
+    "Articulate the purposes and importance of the ethical application of laws, policies, procedures, and operational techniques to the investigation, detection, rehabilitation, or punishment of criminal offenders."
+   ],
+   "entry": "Administration of Justice: Corrections - A.A. Degree - ADJUS",
+   "headings": 1,
+   "page_sha256": "f1e2c2c6a0df5b327c486ad98c78478ecb0a860d7afb8da74e6b60d2770de863"
+  },
+  {
+   "key": "48776",
+   "title": "Administration of Justice: Corrections",
+   "award": "Certificate of Achievement - ADJUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48776",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Recall, list, and define common terms used in the field of corrections",
+    "Compare and contrast the various historical efforts and contemporary trends in corrections as they apply to punishment and reduction of recidivism",
+    "Articulate the purposes and importance of the ethical application of laws, policies, procedures, and operational techniques to the investigation, detection, rehabilitation, or punishment of criminal offenders."
+   ],
+   "outcomes": [
+    "Recall, list, and define common terms used in the field of corrections",
+    "Compare and contrast the various historical efforts and contemporary trends in corrections as they apply to punishment and reduction of recidivism",
+    "Articulate the purposes and importance of the ethical application of laws, policies, procedures, and operational techniques to the investigation, detection, rehabilitation, or punishment of criminal offenders."
+   ],
+   "entry": "Administration of Justice: Corrections - Certificate of Achievement - ADJUS",
+   "headings": 1,
+   "page_sha256": "f1e2c2c6a0df5b327c486ad98c78478ecb0a860d7afb8da74e6b60d2770de863"
+  },
+  {
+   "key": "48777",
+   "title": "Administration of Justice: Police Science",
+   "award": "A.A. Degree - ADJUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48777",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify and summarize the Constitutional Amendments of Special Significance to the American System of Justice",
+    "Summarize the historical development of policing in America and the characteristics of each stage/era.",
+    "Explain and employ chain-of-command and paramilitary management structure.",
+    "Analyze the issues and challenges faced in policing including but not limited to police subculture, stressors, civil liability, professionalism, and ethics."
+   ],
+   "outcomes": [
+    "Identify and summarize the Constitutional Amendments of Special Significance to the American System of Justice",
+    "Summarize the historical development of policing in America and the characteristics of each stage/era.",
+    "Explain and employ chain-of-command and paramilitary management structure.",
+    "Analyze the issues and challenges faced in policing including but not limited to police subculture, stressors, civil liability, professionalism, and ethics."
+   ],
+   "entry": "Administration of Justice: Police Science - A.A. Degree - ADJUS",
+   "headings": 1,
+   "page_sha256": "ffaf7311e1eb52635823186194172d56722660c807ef965e0c52158c1104cb92"
+  },
+  {
+   "key": "48778",
+   "title": "Administration of Justice: Police Science",
+   "award": "Certificate of Achievement - ADJUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48778",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify and summarize the Constitutional Amendments of Special Significance to the American System of Justice",
+    "Summarize the historical development of policing in America and the characteristics of each stage/era.",
+    "Explain chain-of-command and paramilitary management structure.",
+    "Analyze the issues and challenges faced in policing including but not limited to police subculture, stressors, civil liability, professionalism, and ethics."
+   ],
+   "outcomes": [
+    "Identify and summarize the Constitutional Amendments of Special Significance to the American System of Justice",
+    "Summarize the historical development of policing in America and the characteristics of each stage/era.",
+    "Explain chain-of-command and paramilitary management structure.",
+    "Analyze the issues and challenges faced in policing including but not limited to police subculture, stressors, civil liability, professionalism, and ethics."
+   ],
+   "entry": "Administration of Justice: Police Science - Certificate of Achievement - ADJUS",
+   "headings": 1,
+   "page_sha256": "3dc71626f86ae7b8d1eae98a49f602ffdd4edf22df87b72aff47afd6eca58c4a"
+  },
+  {
+   "key": "48779",
+   "title": "Administrative Medical Assisting",
+   "award": "Certificate of Achievement - MEDAS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48779",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Clearly communicate through writing , speaking, listening, and reading in the Medical Assistant Program.",
+    "Reasoning Skills-Acquire, evaluate and interpret information during in the Medical Assistant Program. As a result, student will be able to solve problems relevant to the Medical Assistant Job Duties as outlined by community employers.",
+    "Professional Behavior- Demonstrate appropriate professional behavior such as timeliness and interpersonal skills such as teamwork and cultural diversity during the medical assistant program.",
+    "Technical Skills- Demonstrate technical skills appropriate to the medical assistant program with introduction to electronic health record charting and weekly online instruction."
+   ],
+   "outcomes": [
+    "Clearly communicate through writing , speaking, listening, and reading in the Medical Assistant Program.",
+    "Reasoning Skills-Acquire, evaluate and interpret information during in the Medical Assistant Program. As a result, student will be able to solve problems relevant to the Medical Assistant Job Duties as outlined by community employers.",
+    "Professional Behavior- Demonstrate appropriate professional behavior such as timeliness and interpersonal skills such as teamwork and cultural diversity during the medical assistant program.",
+    "Technical Skills- Demonstrate technical skills appropriate to the medical assistant program with introduction to electronic health record charting and weekly online instruction."
+   ],
+   "entry": "Administrative Medical Assisting - Certificate of Achievement - MEDAS",
+   "headings": 1,
+   "page_sha256": "de5aecbf4cf06e8a3080b68d51761bb2a55b8405e4c42d96512f015b42049070"
+  },
+  {
+   "key": "48780",
+   "title": "African American Studies",
+   "award": "A.A. Degree - AFRAM",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Critical Thinking (Prepare) Students will be able to examine research, ideologies, issues and text from an African Centered point of view that illuminates the uniqueness of the Black experience in a wholistic and contextualized manner.",
+    "Organizing Ideologies and Tactics (Apply and Engage) Students will be able to compare, contrast and evaluate different philosophies and means for addressing issues of concern in the African world community. Students will engage in organizations and methods that empower African people.",
+    "Global Pan-African Perspective (Speak, Engage) Students will recognize and apply their identity and activism from a unified understanding of the race, culture and heritage of African people.",
+    "Cultural Pride and Racial Identity (Define and Maintain) Students will exhibit a positive self and collective awareness in their race and heritage.",
+    "African Centered Perspective in All Areas of Life and Work (Observe and Respond) Students will develop a perspective and behavior that incorporates African Centered thought into all areas of life; including family, work, community commitment and social justice activities.",
+    "College Level Performance in Writing and Reading (Prepare) Students will be able to read and write with intellectual integrity; accessing, critically evaluating and synthesizing information from scholarly resources and expressing them in written form.",
+    "Applying Knowledge to Advanced Study (Prepare) Students will be prepared to successfully complete academic work at the institution they transfer to.",
+    "Community Involvement and Activism (Contribute) Students will understand the role they must play in combating oppression in the African world community. They will have an enhanced self-awareness about the power of collective action and the role of the individual in collective justice."
+   ],
+   "outcomes": [
+    "Critical Thinking (Prepare) Students will be able to examine research, ideologies, issues and text from an African Centered point of view that illuminates the uniqueness of the Black experience in a wholistic and contextualized manner.",
+    "Organizing Ideologies and Tactics (Apply and Engage) Students will be able to compare, contrast and evaluate different philosophies and means for addressing issues of concern in the African world community. Students will engage in organizations and methods that empower African people.",
+    "Global Pan-African Perspective (Speak, Engage) Students will recognize and apply their identity and activism from a unified understanding of the race, culture and heritage of African people.",
+    "Cultural Pride and Racial Identity (Define and Maintain) Students will exhibit a positive self and collective awareness in their race and heritage.",
+    "African Centered Perspective in All Areas of Life and Work (Observe and Respond) Students will develop a perspective and behavior that incorporates African Centered thought into all areas of life; including family, work, community commitment and social justice activities.",
+    "College Level Performance in Writing and Reading (Prepare) Students will be able to read and write with intellectual integrity; accessing, critically evaluating and synthesizing information from scholarly resources and expressing them in written form.",
+    "Applying Knowledge to Advanced Study (Prepare) Students will be prepared to successfully complete academic work at the institution they transfer to.",
+    "Community Involvement and Activism (Contribute) Students will understand the role they must play in combating oppression in the African world community. They will have an enhanced self-awareness about the power of collective action and the role of the individual in collective justice."
+   ],
+   "entry": "African American Studies - A.A. Degree - AFRAM",
+   "headings": 1,
+   "page_sha256": "957d9263bec5e5ef78c07c053b3c8503ccff03d2876c78c3ec5f31b20fef9086"
+  },
+  {
+   "key": "48781",
+   "title": "Anthropology",
+   "award": "AA-T Degree - ANTHR",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48781",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze human biological and cultural adaptations, including the different factors that have affected and continue to affect humans biologically and culturally.",
+    "Analyze the factors that cause modern human biological and cultural diversity and demonstrate an appreciation for, and sensitivity to, human biological and cultural diversity.",
+    "Understand and apply the scientific and methodological approaches necessary for conducting research in the interdisciplinary fields of anthropology."
+   ],
+   "outcomes": [
+    "Analyze human biological and cultural adaptations, including the different factors that have affected and continue to affect humans biologically and culturally.",
+    "Analyze the factors that cause modern human biological and cultural diversity and demonstrate an appreciation for, and sensitivity to, human biological and cultural diversity.",
+    "Understand and apply the scientific and methodological approaches necessary for conducting research in the interdisciplinary fields of anthropology."
+   ],
+   "entry": "Anthropology - AA-T Degree - ANTHR",
+   "headings": 1,
+   "page_sha256": "94c8ced49dc0c202f900a13768a87e9ffd0b0e2d2768d23db505391ed56625b1"
+  },
+  {
+   "key": "48782",
+   "title": "Applications Security",
+   "award": "A.S. Degree - CIS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48782",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Design and secure applications and services to protect critical assets.",
+    "Develop, test, and implement secure applications to safeguard critical information",
+    "Manage ongoing maintenance and updates to applications and services to respond to changing security threats"
+   ],
+   "outcomes": [
+    "Design and secure applications and services to protect critical assets.",
+    "Develop, test, and implement secure applications to safeguard critical information",
+    "Manage ongoing maintenance and updates to applications and services to respond to changing security threats"
+   ],
+   "entry": "Applications Security - A.S. Degree - CIS",
+   "headings": 1,
+   "page_sha256": "764f91a7c74df8eaca815d55306995748d393458e13d4240a5216d71246d316b"
+  },
+  {
+   "key": "48783",
+   "title": "Applications Security",
+   "award": "Certificate of Achievement - CIS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48783",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Design and secure applications and services to protect critical assets.",
+    "Develop, test, and implement secure applications to safeguard critical information.",
+    "Manage ongoing maintenance and updates to applications and services to respond to changing security threats."
+   ],
+   "outcomes": [
+    "Design and secure applications and services to protect critical assets.",
+    "Develop, test, and implement secure applications to safeguard critical information.",
+    "Manage ongoing maintenance and updates to applications and services to respond to changing security threats."
+   ],
+   "entry": "Applications Security - Certificate of Achievement - CIS",
+   "headings": 1,
+   "page_sha256": "7bf768f5b97ee2d1097ea5f14a229074accfe4adf434178dadb1660c7a432607"
+  },
+  {
+   "key": "48784",
+   "title": "Arboriculture",
+   "award": "A.S. Degree - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48784",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply tree biology and physiology to arboriculture practices.",
+    "Operate equipment safely.",
+    "Conduct site assessments and assess trees to mitigate risks.",
+    "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+    "Apply tree health care treatments.",
+    "Apply advanced aerial tree work."
+   ],
+   "outcomes": [
+    "Apply tree biology and physiology to arboriculture practices.",
+    "Operate equipment safely.",
+    "Conduct site assessments and assess trees to mitigate risks.",
+    "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+    "Apply tree health care treatments.",
+    "Apply advanced aerial tree work."
+   ],
+   "entry": "Arboriculture - A.S. Degree - LANHT",
+   "headings": 1,
+   "page_sha256": "9c8116a6a8458347fc352c3aa0fb348e40f9c05d47eb567fbef04a2ba3fd9af3"
+  },
+  {
+   "key": "48788",
+   "title": "Basic Cannabis Horticulture",
+   "award": "Certificate of Achievement - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48788",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply cannabis biology, physiology, and plant nutrition knowledge to cannabis cultivation practices.",
+    "Use various horticulture tools safely and properly sterilize tools.",
+    "Build healthy soil and mix organic container media optimized for cannabis production.",
+    "Propagate and maintain cannabis plants through vegetative growth and flowering.",
+    "Apply cannabis IPM treatments.",
+    "Apply harvesting and post-harvest handling best practices."
+   ],
+   "outcomes": [
+    "Apply cannabis biology, physiology, and plant nutrition knowledge to cannabis cultivation practices.",
+    "Use various horticulture tools safely and properly sterilize tools.",
+    "Build healthy soil and mix organic container media optimized for cannabis production.",
+    "Propagate and maintain cannabis plants through vegetative growth and flowering.",
+    "Apply cannabis IPM treatments.",
+    "Apply harvesting and post-harvest handling best practices."
+   ],
+   "entry": "Basic Cannabis Horticulture - Certificate of Achievement - LANHT",
+   "headings": 1,
+   "page_sha256": "7c9d00b1a0e59bb714676fdcf3308fa4194236da0f2c02d63e50050819baa74a"
+  },
+  {
+   "key": "48791",
+   "title": "Basic Landscape Horticulture",
+   "award": "Certificate of Achievement - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48791",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify and describe plant anatomical structures, life-cycles, and metabolic processes.",
+    "Demonstrate proper use of botanical nomenclature.",
+    "Demonstrate the ability to identify and correctly apply scientific names to a minimum of 20 commonly used plants in the landscape.",
+    "Demonstrate general horticultural maintenance skills, including the following: safe tool use, pruning, planting, pest and disease management, fertilizer needs and irrigation techniques using sustainable practices."
+   ],
+   "outcomes": [
+    "Identify and describe plant anatomical structures, life-cycles, and metabolic processes.",
+    "Demonstrate proper use of botanical nomenclature.",
+    "Demonstrate the ability to identify and correctly apply scientific names to a minimum of 20 commonly used plants in the landscape.",
+    "Demonstrate general horticultural maintenance skills, including the following: safe tool use, pruning, planting, pest and disease management, fertilizer needs and irrigation techniques using sustainable practices."
+   ],
+   "entry": "Basic Landscape Horticulture - Certificate of Achievement - LANHT",
+   "headings": 1,
+   "page_sha256": "16bed403dce9d2feaed4bb1f2959a29f9af5197678b764e552b48efaece6e2a8"
+  },
+  {
+   "key": "48792",
+   "title": "Botanical Illustration",
+   "award": "Certificate of Achievement - ART",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48792",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Create visually accurate renderings of diverse plant materials, demonstrating technical competence in both drawing and watercolor techniques.",
+    "Recognize, identify and illustrate basic plant structures relating to stems and their modifications,roots and their modifications, leaves and their modifications, flowers and their modifications, floral inflorescences and fruits.",
+    "Knowledge of the history of Botanical Illustration, contemporary Botanical artists and development of personal illustration style."
+   ],
+   "outcomes": [
+    "Create visually accurate renderings of diverse plant materials, demonstrating technical competence in both drawing and watercolor techniques.",
+    "Recognize, identify and illustrate basic plant structures relating to stems and their modifications,roots and their modifications, leaves and their modifications, flowers and their modifications, floral inflorescences and fruits.",
+    "Knowledge of the history of Botanical Illustration, contemporary Botanical artists and development of personal illustration style."
+   ],
+   "entry": "Botanical Illustration - Certificate of Achievement - ART",
+   "headings": 1,
+   "page_sha256": "c594936295687e6c715986737af26f6396ffc5800813dddfe56dd99a309bd919"
+  },
+  {
+   "key": "48793",
+   "title": "Bridge to Credit ESOL - CP1",
+   "award": "Certificate of Competency - ESOL",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48793",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Synthesize written information and technological skills to register for credit-level courses at an educational institution."
+   ],
+   "outcomes": [
+    "Synthesize written information and technological skills to register for credit-level courses at an educational institution."
+   ],
+   "entry": "Bridge to Credit ESOL - CP1: Certificate of Competency - ESOL",
+   "headings": 1,
+   "page_sha256": "ab10ec4fcce0c589f054fe4453c61c303bfccf6243d818e42fd8a81130e7a839"
+  },
+  {
+   "key": "48794",
+   "title": "Business Administration 2.0",
+   "award": "AS-T Degree - BUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48794",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Pursue and evaluate knowledge through the skills of inquiry, research, critical thinking and problem solving.",
+    "Identify and demonstrate accepted practices that show cultural sensitivity.",
+    "Communicate effectively in both speech and writing.",
+    "Write clear, concise and structured business plans with supportive documentation and data.",
+    "Understand and appreciate diversity and develop a worldview informed by multicultural and global perspectives."
+   ],
+   "outcomes": [
+    "Pursue and evaluate knowledge through the skills of inquiry, research, critical thinking and problem solving.",
+    "Identify and demonstrate accepted practices that show cultural sensitivity.",
+    "Communicate effectively in both speech and writing.",
+    "Write clear, concise and structured business plans with supportive documentation and data.",
+    "Understand and appreciate diversity and develop a worldview informed by multicultural and global perspectives."
+   ],
+   "entry": "Business Administration 2.0 - AS-T Degree - BUS",
+   "headings": 1,
+   "page_sha256": "3de2026d5c0b8771b7c4d6e2197fe793108cae03f478963fe9c9b817a7492663"
+  },
+  {
+   "key": "48795",
+   "title": "Business Management",
+   "award": "Certificate of Achievement - BUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48795",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+    "Research and evaluate business plans that can be used for planning and financing.",
+    "Employ appropriate management, finance, accounting, and marketing techniques required to operate a business."
+   ],
+   "outcomes": [
+    "Synthesize business communication techniques to create, revise and evaluate verbal and written business messages.",
+    "Research and evaluate business plans that can be used for planning and financing.",
+    "Employ appropriate management, finance, accounting, and marketing techniques required to operate a business."
+   ],
+   "entry": "Business Management - Certificate of Achievement - BUS",
+   "headings": 1,
+   "page_sha256": "0122397abdf411e3972c62b87f5e15bd740ed7391490f2980c764d76c91ee934"
+  },
+  {
+   "key": "48796",
+   "title": "Chief Fire Officer",
+   "award": "Certificate of Achievement - FISCI",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48796",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Describe the roles and responsibilities of a chief officer.",
+    "Discuss emerging issues in today's fire and EMS agencies.",
+    "Describe effective managerial and leadership principles for the chief fire officer."
+   ],
+   "outcomes": [
+    "Describe the roles and responsibilities of a chief officer.",
+    "Discuss emerging issues in today's fire and EMS agencies.",
+    "Describe effective managerial and leadership principles for the chief fire officer."
+   ],
+   "entry": "Chief Fire Officer - Certificate of Achievement - FISCI",
+   "headings": 1,
+   "page_sha256": "172781c9f4b83f595e2dbccf9818721d52c51ae37d69ea7d869f07fe8bbf28e9"
+  },
+  {
+   "key": "48797",
+   "title": "Child Development",
+   "award": "A.A. Degree - CHDEV",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48797",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate developmentally and culturally appropriate practice, including managing the physical, temporal and interpersonal environments",
+    "Assess the learning environment and the children, using standard assessment tools to form plans of action",
+    "Communicate effectively orally, and in writing, in a child care setting with children, families & co-workers",
+    "Work independently, and as a team member, in an effective manner while continuously strengthening leadership skills",
+    "Apply developmentally and culturally sensitive strategies to support social-emotional competence in early childhood settings."
+   ],
+   "outcomes": [
+    "Demonstrate developmentally and culturally appropriate practice, including managing the physical, temporal and interpersonal environments",
+    "Assess the learning environment and the children, using standard assessment tools to form plans of action",
+    "Communicate effectively orally, and in writing, in a child care setting with children, families & co-workers",
+    "Work independently, and as a team member, in an effective manner while continuously strengthening leadership skills",
+    "Apply developmentally and culturally sensitive strategies to support social-emotional competence in early childhood settings."
+   ],
+   "entry": "Child Development - A.A. Degree - CHDEV",
+   "headings": 1,
+   "page_sha256": "471f4bb46a1828a7a4cb9d1e67359c96fafef367c092b8c1ce4061ec98791092"
+  },
+  {
+   "key": "48798",
+   "title": "Clinical Medical Assisting",
+   "award": "Certificate of Achievement - MEDAS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48798",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Clearly communicate through writing , speaking, listening, and reading in the Medical Assistant Program.",
+    "Reasoning Skills-Acquire, evaluate and interpret information during in the Medical Assistant Program. As a result, student will be able to solve problems relevant to the Medical Assistant Job Duties as outlined by community employers.",
+    "Professional Behavior- Demonstrate appropriate professional behavior such as timeliness and interpersonal skills such as teamwork and cultural diversity during the medical assistant program.",
+    "Technical Skills- Demonstrate technical skills appropriate to the medical assistant program with introduction to electronic health record charting and weekly online instruction."
+   ],
+   "outcomes": [
+    "Clearly communicate through writing , speaking, listening, and reading in the Medical Assistant Program.",
+    "Reasoning Skills-Acquire, evaluate and interpret information during in the Medical Assistant Program. As a result, student will be able to solve problems relevant to the Medical Assistant Job Duties as outlined by community employers.",
+    "Professional Behavior- Demonstrate appropriate professional behavior such as timeliness and interpersonal skills such as teamwork and cultural diversity during the medical assistant program.",
+    "Technical Skills- Demonstrate technical skills appropriate to the medical assistant program with introduction to electronic health record charting and weekly online instruction."
+   ],
+   "entry": "Clinical Medical Assisting - Certificate of Achievement - MEDAS",
+   "headings": 1,
+   "page_sha256": "de5aecbf4cf06e8a3080b68d51761bb2a55b8405e4c42d96512f015b42049070"
+  },
+  {
+   "key": "48799",
+   "title": "Communication Studies 2.0",
+   "award": "AA-T Degree - COMM",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48799",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Critical Listening and Thinking- Speak, listen, and think critically, to set goals for effective communication, resolve conflict, and get your message across.",
+    "Public Speaking- Deliver presentations that are clear in message and voice, using appropriate nonverbal communication.",
+    "Group Cohesion- Strengthen group cohesion through shared vision creation and development.",
+    "Relationship between Mass Media and Face-to-Face Communication- Analyze the impact and influence that mass media and mediated communication have on face-to-face interactions.",
+    "Cultural Competency- Interact with people of different cultures in ways that result in shared understanding",
+    "Self-Awareness and Ethics- Know how your own upbringing and cultural background affect your perceptions of yourself and others and integrate ethics in your everyday communication interactions"
+   ],
+   "outcomes": [
+    "Critical Listening and Thinking- Speak, listen, and think critically, to set goals for effective communication, resolve conflict, and get your message across.",
+    "Public Speaking- Deliver presentations that are clear in message and voice, using appropriate nonverbal communication.",
+    "Group Cohesion- Strengthen group cohesion through shared vision creation and development.",
+    "Relationship between Mass Media and Face-to-Face Communication- Analyze the impact and influence that mass media and mediated communication have on face-to-face interactions.",
+    "Cultural Competency- Interact with people of different cultures in ways that result in shared understanding",
+    "Self-Awareness and Ethics- Know how your own upbringing and cultural background affect your perceptions of yourself and others and integrate ethics in your everyday communication interactions"
+   ],
+   "entry": "Communication Studies 2.0 - AA-T Degree - COMM",
+   "headings": 1,
+   "page_sha256": "1b0410ced32b79093a1c74dfbf705924c2300adf899cdb5f17fceb0c8f673845"
+  },
+  {
+   "key": "48800",
+   "title": "Community Social Services/Substance Abuse",
+   "award": "A.A. Degree - COSER",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48800",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply knowledge of mental health/human service trends, issues and regulations to inpatient, outpatient and other programs within the human services delivery system.",
+    "Display appropriate communication and interpersonal skills through active listening, sensitivity and effective responses to both verbal and non-verbal behavior.",
+    "Demonstrate appropriate professional behavior (e.g. timeliness) and interpersonal skills such as teamwork, leadership, and cultural diversity.",
+    "Establish rapport with clients, gather information about the conditions that bring clients in for a service, and refer clients to appropriate resources."
+   ],
+   "outcomes": [
+    "Apply knowledge of mental health/human service trends, issues and regulations to inpatient, outpatient and other programs within the human services delivery system.",
+    "Display appropriate communication and interpersonal skills through active listening, sensitivity and effective responses to both verbal and non-verbal behavior.",
+    "Demonstrate appropriate professional behavior (e.g. timeliness) and interpersonal skills such as teamwork, leadership, and cultural diversity.",
+    "Establish rapport with clients, gather information about the conditions that bring clients in for a service, and refer clients to appropriate resources."
+   ],
+   "entry": "Community Social Services/Substance Abuse - A.A. Degree - COSER",
+   "headings": 1,
+   "page_sha256": "f4b0503f7a863c85e58e44737c67e710c4e8faae10a046618c0ce2636f86a37b"
+  },
+  {
+   "key": "48801",
+   "title": "Community Social Services/Substance Abuse",
+   "award": "Certificate of Achievement - COSER",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48801",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply knowledge of mental health/human service trends, issues and regulations to inpatient, outpatient and other programs within the human services delivery system.",
+    "Display appropriate communication and interpersonal skills through active listening, sensitivity and effective responses to both verbal and non-verbal behavior",
+    "Demonstrate appropriate professional behavior (e.g. timeliness) and interpersonal skills such as teamwork, leadership, and cultural diversity.",
+    "Establish rapport with clients, gather information about the conditions that bring clients in for a service, and refer clients to appropriate resources."
+   ],
+   "outcomes": [
+    "Apply knowledge of mental health/human service trends, issues and regulations to inpatient, outpatient and other programs within the human services delivery system.",
+    "Display appropriate communication and interpersonal skills through active listening, sensitivity and effective responses to both verbal and non-verbal behavior",
+    "Demonstrate appropriate professional behavior (e.g. timeliness) and interpersonal skills such as teamwork, leadership, and cultural diversity.",
+    "Establish rapport with clients, gather information about the conditions that bring clients in for a service, and refer clients to appropriate resources."
+   ],
+   "entry": "Community Social Services/Substance Abuse - Certificate of Achievement - COSER",
+   "headings": 1,
+   "page_sha256": "f7bef1526d930894612643f77b3c1c3fd3af47422f1571195593bbdfa7bc8eeb"
+  },
+  {
+   "key": "48803",
+   "title": "Computer Science",
+   "award": "A.S. Degree - CS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48803",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Select the appropriate design and implementation to solve a problem within given constraints",
+    "Analyze computer architecture to formulate estimates of performance",
+    "Explain the fundamentals of problem solving and analysis",
+    "Analyze software design and/or implementation and make suggestions to improve security.",
+    "Design and Implement software to automate security operations."
+   ],
+   "outcomes": [
+    "Select the appropriate design and implementation to solve a problem within given constraints",
+    "Analyze computer architecture to formulate estimates of performance",
+    "Explain the fundamentals of problem solving and analysis",
+    "Analyze software design and/or implementation and make suggestions to improve security.",
+    "Design and Implement software to automate security operations."
+   ],
+   "entry": "Computer Science - A.S. Degree - CS",
+   "headings": 1,
+   "page_sha256": "b056b71301307d3205b88ad171f97bec176302b49ecac119a5d2aec05f963ca2"
+  },
+  {
+   "key": "48804",
+   "title": "Computer Science",
+   "award": "Certificate of Achievement - CS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48804",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Select the appropriate design and implementation to solve a problem within given constraints.",
+    "Analyze computer architecture to formulate estimates of performance",
+    "Explain the fundamentals of problem solving and analysis."
+   ],
+   "outcomes": [
+    "Select the appropriate design and implementation to solve a problem within given constraints.",
+    "Analyze computer architecture to formulate estimates of performance",
+    "Explain the fundamentals of problem solving and analysis."
+   ],
+   "entry": "Computer Science - Certificate of Achievement - CS",
+   "headings": 1,
+   "page_sha256": "d1788c5179dd4b98f88ca64e24c20307bd6d2b08b6284facbf80ebdc9f2be9f5"
+  },
+  {
+   "key": "48805",
+   "title": "Computer Science and Information Systems Career Readiness - CP2",
+   "award": "Certificate of Completion - CIS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48805",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Communicate their technical qualifications to potential employers and align them with business goals.",
+    "Use critical thinking skills to identify points of persuasion and facilitate concurrence in technical project decisions.",
+    "Summarize successful and non-successful projects in terms of building and communicating their knowledge, skills, and values in preparation for next steps in their technical career."
+   ],
+   "outcomes": [
+    "Communicate their technical qualifications to potential employers and align them with business goals.",
+    "Use critical thinking skills to identify points of persuasion and facilitate concurrence in technical project decisions.",
+    "Summarize successful and non-successful projects in terms of building and communicating their knowledge, skills, and values in preparation for next steps in their technical career."
+   ],
+   "entry": "Computer Science and Information Systems Career Readiness - CP2: Certificate of Completion - CIS",
+   "headings": 1,
+   "page_sha256": "e41c450661dddec4fcb3ce46d372519f21e6453d552526aa3e08f629c6cdb327"
+  },
+  {
+   "key": "48806",
+   "title": "Conservation and Resource Management",
+   "award": "Certificate of Achievement - ENVMT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/conservation-resource-mgmt",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Articulate the history of the conservation movement in the U.S. (with particular emphasis on California) and put the current state of natural resource management in its proper historical context.",
+    "Explain basic principles of ecology and how these principles are used in management and stewardship of natural spaces.",
+    "Demonstrate an understanding of how parks and other public natural spaces operate and function.",
+    "Demonstrate practical field skills used in the management and stewardship of natural resources."
+   ],
+   "outcomes": [
+    "Articulate the history of the conservation movement in the U.S. (with particular emphasis on California) and put the current state of natural resource management in its proper historical context.",
+    "Explain basic principles of ecology and how these principles are used in management and stewardship of natural spaces.",
+    "Demonstrate an understanding of how parks and other public natural spaces operate and function.",
+    "Demonstrate practical field skills used in the management and stewardship of natural resources."
+   ],
+   "entry": "Conservation and Resource Management - Certificate of Achievement - ENVMT",
+   "headings": 1,
+   "page_sha256": "6c4a4ba325a24723fe2932125864252e218460c34cf064271c84501e9b79d64c"
+  },
+  {
+   "key": "48807",
+   "title": "DevOps - Development and Operations Automation",
+   "award": "A.S. Degree - CIS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48807",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Plan control of IT Components using Application Programming Interface (API)",
+    "Select operations to automate in an IT project.",
+    "Design Operations information flow for operations automation monitoring",
+    "Select Key Performance Metrics and that define baselines and norms."
+   ],
+   "outcomes": [
+    "Plan control of IT Components using Application Programming Interface (API)",
+    "Select operations to automate in an IT project.",
+    "Design Operations information flow for operations automation monitoring",
+    "Select Key Performance Metrics and that define baselines and norms."
+   ],
+   "entry": "DevOps - Development and Operations Automation - A.S. Degree - CIS",
+   "headings": 1,
+   "page_sha256": "a23d397c71cb5f1a3a094d5a196f15199fa0796b9dfe8c6f83fb64cea5f4c3ea"
+  },
+  {
+   "key": "48808",
+   "title": "DevOps - Development and Operations Automation",
+   "award": "Certificate of Achievement - CIS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48808",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Plan control of IT Components using Application Programming Interface (API)",
+    "Select IT operations for automation",
+    "Design Operations information flow for operations automation monitoring",
+    "Select and communicate key performance metrics and that define utilization baselines and operational norms."
+   ],
+   "outcomes": [
+    "Plan control of IT Components using Application Programming Interface (API)",
+    "Select IT operations for automation",
+    "Design Operations information flow for operations automation monitoring",
+    "Select and communicate key performance metrics and that define utilization baselines and operational norms."
+   ],
+   "entry": "DevOps - Development and Operations Automation - Certificate of Achievement - CIS",
+   "headings": 1,
+   "page_sha256": "468be6b81f6fde245f6c21b21242d3d992af2c90770ef13d10aec1fa53487186"
+  },
+  {
+   "key": "48810",
+   "title": "Dietetic Technology",
+   "award": "A.S. Degree - NUTR",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48810",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+    "Effectively communicate within the professional environment utilizing various verbal, written methods and electronic based technology"
+   ],
+   "outcomes": [
+    "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+    "Effectively communicate within the professional environment utilizing various verbal, written methods and electronic based technology"
+   ],
+   "entry": "Dietetic Technology - A.S. Degree - NUTR",
+   "headings": 1,
+   "page_sha256": "3f5489888774cd290dd8737cb704121100f16299e2f460aed1def27ac568617b"
+  },
+  {
+   "key": "48811",
+   "title": "Digital Investment",
+   "award": "Certificate of Achievement - BUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48811",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate career acceptance preparation by applying industry standard concepts in investing in both stocks and cryptocurrency markets tools and technologies such as: Tradingview, Zivolve, finviz, and Yahoo finance.",
+    "Exhibits career readiness by building a investment portfolios consist of stocks and crtptocurrencies using core fundamnetals,news analysis, sentiment analysis technical analysis, risk management and monitoring, as well as applying stock and crypto currency picking research skillsets"
+   ],
+   "outcomes": [
+    "Demonstrate career acceptance preparation by applying industry standard concepts in investing in both stocks and cryptocurrency markets tools and technologies such as: Tradingview, Zivolve, finviz, and Yahoo finance.",
+    "Exhibits career readiness by building a investment portfolios consist of stocks and crtptocurrencies using core fundamnetals,news analysis, sentiment analysis technical analysis, risk management and monitoring, as well as applying stock and crypto currency picking research skillsets"
+   ],
+   "entry": "Digital Investment - Certificate of Achievement - BUS",
+   "headings": 1,
+   "page_sha256": "c6444858f4155bf6c7b595ec20c38b1bd544530a2803032c6d736cf8f1357ded"
+  },
+  {
+   "key": "48812",
+   "title": "Digital Marketing",
+   "award": "Certificate of Achievement - BUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48812",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate job readiness by using industry-standard marketing tools such as: Facebook Ads Manager, Google Analytics, Google Ads, Google Sheets, Google Slides, and Mailchimp.",
+    "Demonstrate job readiness by creating a comprehensive digital marketing plan using core frameworks, analyzing A/B test results and Google Analytics report data, executing an original ad for Facebook and Google Search and Display, and developing an email marketing campaign using Mailchimp."
+   ],
+   "outcomes": [
+    "Demonstrate job readiness by using industry-standard marketing tools such as: Facebook Ads Manager, Google Analytics, Google Ads, Google Sheets, Google Slides, and Mailchimp.",
+    "Demonstrate job readiness by creating a comprehensive digital marketing plan using core frameworks, analyzing A/B test results and Google Analytics report data, executing an original ad for Facebook and Google Search and Display, and developing an email marketing campaign using Mailchimp."
+   ],
+   "entry": "Digital Marketing - Certificate of Achievement - BUS",
+   "headings": 1,
+   "page_sha256": "8ccbedd90b8077d2d552543207f53157e5a2833e5c644f9075379894e489d329"
+  },
+  {
+   "key": "48813",
+   "title": "Early Childhood Education",
+   "award": "AS-T Degree - CHDEV",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48813",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate developmentally and culturally appropriate practice, including managing the physical, temporal and interpersonal environments",
+    "Assess the learning environment and the children using standard assessment tools to form plans of action.",
+    "Communicate effectively orally, and in writing, in a child care setting with children, families & co-workers",
+    "Work independently, and as a team member, in an effective manner while continuously strengthening leadership skills.",
+    "Advocate within the community for continued support of children and families"
+   ],
+   "outcomes": [
+    "Demonstrate developmentally and culturally appropriate practice, including managing the physical, temporal and interpersonal environments",
+    "Assess the learning environment and the children using standard assessment tools to form plans of action.",
+    "Communicate effectively orally, and in writing, in a child care setting with children, families & co-workers",
+    "Work independently, and as a team member, in an effective manner while continuously strengthening leadership skills.",
+    "Advocate within the community for continued support of children and families"
+   ],
+   "entry": "Early Childhood Education - AS-T Degree - CHDEV",
+   "headings": 1,
+   "page_sha256": "d78d609f8fcd25135d707954c5facafa93fb9de5edc6044532983fa7867cc198"
+  },
+  {
+   "key": "48814",
+   "title": "Economics",
+   "award": "AA-T Degree - ECON",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48814",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze the current economic conditions in the United States and identify appropriate fiscal and monetary policy options in relation to the US economy.",
+    "Apply fundamental economic concepts, including the construction of the primary economic models.",
+    "Evaluate complex social and economic problems using the theoretical tools and quantitative methods of economics."
+   ],
+   "outcomes": [
+    "Analyze the current economic conditions in the United States and identify appropriate fiscal and monetary policy options in relation to the US economy.",
+    "Apply fundamental economic concepts, including the construction of the primary economic models.",
+    "Evaluate complex social and economic problems using the theoretical tools and quantitative methods of economics."
+   ],
+   "entry": "Economics - AA-T Degree - ECON",
+   "headings": 1,
+   "page_sha256": "4ab739ada9de09a154a425066b7f42158ffbab7549f99b1ade99070b23cce557"
+  },
+  {
+   "key": "48817",
+   "title": "Fire Officer",
+   "award": "Certificate of Achievement - FISCI",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48817",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Describe emerging trends in fire service organizations for the fire officer.",
+    "Describe managerial and leadership traits for success as a fire officer."
+   ],
+   "outcomes": [
+    "Describe emerging trends in fire service organizations for the fire officer.",
+    "Describe managerial and leadership traits for success as a fire officer."
+   ],
+   "entry": "Fire Officer - Certificate of Achievement - FISCI",
+   "headings": 1,
+   "page_sha256": "aa04139c6887dfc725f0bd7b80bd0aa2a908f0712b0f36707f29ca813d5d27ea"
+  },
+  {
+   "key": "48818",
+   "title": "Fire Technology",
+   "award": "A.S. Degree - FISCI",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48818",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate the ability to perform the required skills of an emergency medical technician (EMT)",
+    "Demonstrate the ability to perform skills related to fire suppression.",
+    "Demonstrate leadership, teamwork and decision making in the management of multiple personnel on emergency scenes."
+   ],
+   "outcomes": [
+    "Demonstrate the ability to perform the required skills of an emergency medical technician (EMT)",
+    "Demonstrate the ability to perform skills related to fire suppression.",
+    "Demonstrate leadership, teamwork and decision making in the management of multiple personnel on emergency scenes."
+   ],
+   "entry": "Fire Technology - A.S. Degree - FISCI",
+   "headings": 1,
+   "page_sha256": "a9a825ef6fba7aa2d98358fe03dcc7a716526757f41c241e6266551428df6179"
+  },
+  {
+   "key": "48819",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement - FISCI",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48819",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate the ability to perform the required skills of an emergency medical technician (EMT)",
+    "Discuss the roles and responsibilities of a firefighter.",
+    "Discuss trends and best practices that enhance firefighter safety and well being."
+   ],
+   "outcomes": [
+    "Demonstrate the ability to perform the required skills of an emergency medical technician (EMT)",
+    "Discuss the roles and responsibilities of a firefighter.",
+    "Discuss trends and best practices that enhance firefighter safety and well being."
+   ],
+   "entry": "Fire Technology - Certificate of Achievement - FISCI",
+   "headings": 1,
+   "page_sha256": "eecd04773ef37c2ada977ad68d1f5021a9cbe0c211daacb53c632af590ed0a4c"
+  },
+  {
+   "key": "48821",
+   "title": "Health Sciences",
+   "award": "A.S. Degree - BIOSC",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48821",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Communicate and analyze issues affecting the health of humans that have been discovered by the scientific method of inquiry.",
+    "Demonstrate a proficiency of knowledge in biological processes related to the human body by using scientific terminology.",
+    "Demonstrate an understanding of chemical laws by solving quantitative problems and answering conceptual questions."
+   ],
+   "outcomes": [
+    "Communicate and analyze issues affecting the health of humans that have been discovered by the scientific method of inquiry.",
+    "Demonstrate a proficiency of knowledge in biological processes related to the human body by using scientific terminology.",
+    "Demonstrate an understanding of chemical laws by solving quantitative problems and answering conceptual questions."
+   ],
+   "entry": "Health Sciences - A.S. Degree - BIOSC",
+   "headings": 1,
+   "page_sha256": "81766f1930183278a39cfdbdb638e1dea0db84f02ef6664b56089dad6dde26f0"
+  },
+  {
+   "key": "48822",
+   "title": "Histotechnician",
+   "award": "Certificate of Achievement - BIOSC",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48822",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify tissues as well as prepare tissue samples for analysis following ASCP/NAACLS guidelines.",
+    "Demonstrate good laboratory practices, as well as skilled handling of histotech, microscopy and genomics laboratory equipment, including trouble-shooting."
+   ],
+   "outcomes": [
+    "Identify tissues as well as prepare tissue samples for analysis following ASCP/NAACLS guidelines.",
+    "Demonstrate good laboratory practices, as well as skilled handling of histotech, microscopy and genomics laboratory equipment, including trouble-shooting."
+   ],
+   "entry": "Histotechnician - Certificate of Achievement - BIOSC",
+   "headings": 1,
+   "page_sha256": "2e8901c9bc1c4ce5b1dffa3cb28f2aad33470b4163b33c929eb92e2aafa939c4"
+  },
+  {
+   "key": "48823",
+   "title": "Homeland Security",
+   "award": "Certificate of Achievement - ADJUS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48823",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Describe the history of terrorism and homeland security",
+    "Describe the roles and responsibilities of various homeland security agencies",
+    "Solve problems as an individual and in a coordinated team setting.",
+    "Demonstrate knowledge of the impact of technology on countering threats to security"
+   ],
+   "outcomes": [
+    "Describe the history of terrorism and homeland security",
+    "Describe the roles and responsibilities of various homeland security agencies",
+    "Solve problems as an individual and in a coordinated team setting.",
+    "Demonstrate knowledge of the impact of technology on countering threats to security"
+   ],
+   "entry": "Homeland Security - Certificate of Achievement - ADJUS",
+   "headings": 1,
+   "page_sha256": "0a39eb0a7dcbdb11c3ebf840330a4ec125086da2469161699547d066328a79da"
+  },
+  {
+   "key": "48826",
+   "title": "Infrastructure Security",
+   "award": "A.S. Degree - CIS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48826",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Install and configure infrastructure, software, and upgrades.",
+    "Install, configure, and test network devices, servers, and workstations.",
+    "Troubleshoot hardware, network, and security problems."
+   ],
+   "outcomes": [
+    "Install and configure infrastructure, software, and upgrades.",
+    "Install, configure, and test network devices, servers, and workstations.",
+    "Troubleshoot hardware, network, and security problems."
+   ],
+   "entry": "Infrastructure Security - A.S. Degree - CIS",
+   "headings": 1,
+   "page_sha256": "964e0032c46b222922808c6c2472b5640b65df5da460dc4819a5ebcb6a6175bb"
+  },
+  {
+   "key": "48827",
+   "title": "Infrastructure Security",
+   "award": "Certificate of Achievement - CIS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48827",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Install and configure infrastructure, software, and upgrades",
+    "Install, configure, and test network devices, servers, and workstations",
+    "Troubleshoot hardware, network, and security problems"
+   ],
+   "outcomes": [
+    "Install and configure infrastructure, software, and upgrades",
+    "Install, configure, and test network devices, servers, and workstations",
+    "Troubleshoot hardware, network, and security problems"
+   ],
+   "entry": "Infrastructure Security - Certificate of Achievement - CIS",
+   "headings": 1,
+   "page_sha256": "240e8dc519ddd43b0b918a51fbb813868728a500fe1823665624e22f2f186e13"
+  },
+  {
+   "key": "48828",
+   "title": "Landscape and Parks Maintenance",
+   "award": "A.S. Degree - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48828",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate sustainable management of parks and gardens including soil management, plant nutrition and tree care.",
+    "Demonstrate maintenance business practices utilizing state-of-the-art tools."
+   ],
+   "outcomes": [
+    "Demonstrate sustainable management of parks and gardens including soil management, plant nutrition and tree care.",
+    "Demonstrate maintenance business practices utilizing state-of-the-art tools."
+   ],
+   "entry": "Landscape and Parks Maintenance - A.S. Degree - LANHT",
+   "headings": 1,
+   "page_sha256": "cfd23528e37e5320b9a017da5899dd9426eaaa1e932beef9403e5bfc12a4fbe8"
+  },
+  {
+   "key": "48829",
+   "title": "Landscape and Parks Maintenance",
+   "award": "Certificate of Achievement - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48829",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate sustainable management of parks and gardens including soil management, plant nutrition and tree care.",
+    "Demonstrate maintenance business practices utilizing state-of-the-art tools."
+   ],
+   "outcomes": [
+    "Demonstrate sustainable management of parks and gardens including soil management, plant nutrition and tree care.",
+    "Demonstrate maintenance business practices utilizing state-of-the-art tools."
+   ],
+   "entry": "Landscape and Parks Maintenance - Certificate of Achievement - LANHT",
+   "headings": 1,
+   "page_sha256": "6ed0a888595743664dbe749385f47fb410d5afd878fcddad08d6041b4663af69"
+  },
+  {
+   "key": "48830",
+   "title": "Landscape Architecture",
+   "award": "A.A. Degree - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48830",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Design landscapes that provide basic human comfort and livability.",
+    "Design landscapes that respond to and support regional ecology.",
+    "Design landscapes that meet client functional and financial objectives."
+   ],
+   "outcomes": [
+    "Design landscapes that provide basic human comfort and livability.",
+    "Design landscapes that respond to and support regional ecology.",
+    "Design landscapes that meet client functional and financial objectives."
+   ],
+   "entry": "Landscape Architecture - A.A. Degree - LANHT",
+   "headings": 1,
+   "page_sha256": "296d313a073ef350acecd05bbc9451cf0e63e8759b6a48910b44d561043b9e4b"
+  },
+  {
+   "key": "48831",
+   "title": "Landscape Design and Construction",
+   "award": "A.S. Degree - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48831",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Design and build landscapes that provide basic human livability, meet client functional and financial needs, and support community health and well-being.",
+    "Build landscapes that support principles of sustainability and low impact design.",
+    "Communicate landscape design and building concepts to clients, contractors, and public agencies through electronic media, reports, graphic representation, and spoken presentations."
+   ],
+   "outcomes": [
+    "Design and build landscapes that provide basic human livability, meet client functional and financial needs, and support community health and well-being.",
+    "Build landscapes that support principles of sustainability and low impact design.",
+    "Communicate landscape design and building concepts to clients, contractors, and public agencies through electronic media, reports, graphic representation, and spoken presentations."
+   ],
+   "entry": "Landscape Design and Construction - A.S. Degree - LANHT",
+   "headings": 1,
+   "page_sha256": "94e59959517b9b429f03a7f443367bcb3da9aadd2fbe14e2e0b0f4f0be80fa1e"
+  },
+  {
+   "key": "48832",
+   "title": "Landscape Design and Construction",
+   "award": "Certificate of Achievement - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48832",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Design and build landscapes that provide basic human livability, meet client functional and financial needs, and support community health and well-being.",
+    "Build landscapes that support principles of sustainability and low impact design."
+   ],
+   "outcomes": [
+    "Design and build landscapes that provide basic human livability, meet client functional and financial needs, and support community health and well-being.",
+    "Build landscapes that support principles of sustainability and low impact design."
+   ],
+   "entry": "Landscape Design and Construction - Certificate of Achievement - LANHT",
+   "headings": 1,
+   "page_sha256": "3b6f507cbf6ea79b7abf72cf093dc8610d9ab0ad1dc108ad0fa90e2ff1a9b0cc"
+  },
+  {
+   "key": "48833",
+   "title": "Mathematics 2.0",
+   "award": "AS-T Degree - MATH",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/math2-ast",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Express mathematical concepts and techniques clearly and concisely using symbolic and ordinary language.",
+    "Use quantitative reasoning to solve a variety of mathematical problems in the workplace and in the home.",
+    "Demonstrate mastery of the various mathematical concepts and techniques needed to succeed in subsequent courses of increasing complexity."
+   ],
+   "outcomes": [
+    "Express mathematical concepts and techniques clearly and concisely using symbolic and ordinary language.",
+    "Use quantitative reasoning to solve a variety of mathematical problems in the workplace and in the home.",
+    "Demonstrate mastery of the various mathematical concepts and techniques needed to succeed in subsequent courses of increasing complexity."
+   ],
+   "entry": "Mathematics 2.0 - AS-T Degree - MATH",
+   "headings": 1,
+   "page_sha256": "1c28d1ad5f27d666c587d6dbcb6172aa3029046d580b894fabf992a0b59bb34e"
+  },
+  {
+   "key": "48836",
+   "title": "Natural History and Resources",
+   "award": "Certificate of Achievement - BIOL",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48836",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Provide an overview of the form and function of local biodiversity (flora and fauna) and understand the ecological roles of these organisms.",
+    "Demonstrate an understanding of the various ecosystems and natural resources in the Bay Area and their importance.",
+    "Demonstrate practical skills, such as species identification, field documentation, and environmental impact report preparation, used by professionals in the field."
+   ],
+   "outcomes": [
+    "Provide an overview of the form and function of local biodiversity (flora and fauna) and understand the ecological roles of these organisms.",
+    "Demonstrate an understanding of the various ecosystems and natural resources in the Bay Area and their importance.",
+    "Demonstrate practical skills, such as species identification, field documentation, and environmental impact report preparation, used by professionals in the field."
+   ],
+   "entry": "Natural History and Resources - Certificate of Achievement - BIOL",
+   "headings": 1,
+   "page_sha256": "b014cd3241be7400b7f8540039ce2dbf27cf12a93331a26f8dcfac0678a48df2"
+  },
+  {
+   "key": "48837",
+   "title": "Natural Sciences",
+   "award": "A.S. Degree - PHYS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48837",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Analyze and clarify the key fundamental concepts of the natural sciences",
+    "Utilize the scientific method to address and solve problems",
+    "Develop critical thinking skills to evaluate scientific literature and assess the validity of scientific claims"
+   ],
+   "outcomes": [
+    "Analyze and clarify the key fundamental concepts of the natural sciences",
+    "Utilize the scientific method to address and solve problems",
+    "Develop critical thinking skills to evaluate scientific literature and assess the validity of scientific claims"
+   ],
+   "entry": "Natural Sciences - A.S. Degree - PHYS",
+   "headings": 1,
+   "page_sha256": "266af7dc9690946e167b452bb7aed0df47d795732e95d98e72196836968935a4"
+  },
+  {
+   "key": "48838",
+   "title": "Nursery Management",
+   "award": "A.S. Degree - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48838",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Perform state-of-the-art sustainable operations of a professional nursery person in both wholesale and retail nursery operations.",
+    "Demonstrate ability to grow and/or maintain nursery stock including basic nursery propagation, soils, watering systems, fertilizers, pest and disease control, and plant evaluation.",
+    "Demonstrate knowledge of all aspects of nursery management including the basics of financial, site operations, personnel, and marketing aspects."
+   ],
+   "outcomes": [
+    "Perform state-of-the-art sustainable operations of a professional nursery person in both wholesale and retail nursery operations.",
+    "Demonstrate ability to grow and/or maintain nursery stock including basic nursery propagation, soils, watering systems, fertilizers, pest and disease control, and plant evaluation.",
+    "Demonstrate knowledge of all aspects of nursery management including the basics of financial, site operations, personnel, and marketing aspects."
+   ],
+   "entry": "Nursery Management - A.S. Degree - LANHT",
+   "headings": 1,
+   "page_sha256": "215e8d0bfa47c68f582c1155458260545dfcc63d643d23debdfd3d24ea9758d2"
+  },
+  {
+   "key": "48841",
+   "title": "Nutrition and Dietetics",
+   "award": "AS-T Degree - NUTR",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48841",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Provide and maintain the highest level of personal ethical behavior.",
+    "Communicate with clients and colleagues in a professional and culturally sensitive manner.",
+    "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+    "Communicate effectively orally, and in writing, in a health care or community nutrition environment, whether working with children, families or seniors.",
+    "Advocate within the community for continued support of health and nutrition."
+   ],
+   "outcomes": [
+    "Provide and maintain the highest level of personal ethical behavior.",
+    "Communicate with clients and colleagues in a professional and culturally sensitive manner.",
+    "Utilize up-to-date, evidence-based practices in the field of nutrition and dietetics",
+    "Communicate effectively orally, and in writing, in a health care or community nutrition environment, whether working with children, families or seniors.",
+    "Advocate within the community for continued support of health and nutrition."
+   ],
+   "entry": "Nutrition and Dietetics - AS-T Degree - NUTR",
+   "headings": 1,
+   "page_sha256": "cd00c8dd4741f5ba130946b9ac99fad406a316331906cafaa840ac6e8d3db3a0"
+  },
+  {
+   "key": "48843",
+   "title": "Paralegal Studies",
+   "award": "A.A. Degree - PARLG",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48843",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Draft various legal documents including motions, complaints, answers, discovery requests, declarations, legal forms, and other legal documents.",
+    "Conduct legal research using online research methods, such as Lexis and the Internet, as well as legal books.",
+    "Perform effective legal analysis and communicate effectively through oral communication and written documents.",
+    "Communicate effectively with attorneys, clients, and other persons, including but not limited to effectively interviewing clients and witnesses.",
+    "Assist attorneys in and demonstrate knowledge of particular areas of law, including criminal law, tort law, family law, business law and estate planning, and probate procedures."
+   ],
+   "outcomes": [
+    "Draft various legal documents including motions, complaints, answers, discovery requests, declarations, legal forms, and other legal documents.",
+    "Conduct legal research using online research methods, such as Lexis and the Internet, as well as legal books.",
+    "Perform effective legal analysis and communicate effectively through oral communication and written documents.",
+    "Communicate effectively with attorneys, clients, and other persons, including but not limited to effectively interviewing clients and witnesses.",
+    "Assist attorneys in and demonstrate knowledge of particular areas of law, including criminal law, tort law, family law, business law and estate planning, and probate procedures."
+   ],
+   "entry": "Paralegal Studies - A.A. Degree - PARLG",
+   "headings": 1,
+   "page_sha256": "4e82aa7d44abf4493bbb90db47532e4beaace0e2805b695fce42d805a25712bf"
+  },
+  {
+   "key": "48844",
+   "title": "Paralegal Studies",
+   "award": "Certificate of Achievement - PARLG",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48844",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Draft various legal documents including motions, complaints, answers, discovery requests, declarations, legal forms, and other legal documents.",
+    "Conduct legal research using online research methods, such as Lexis and the Internet, as well as legal books.",
+    "Perform effective legal analysis and communicate effectively through oral communication and written documents.",
+    "Communicate effectively with attorneys, clients, and other persons, including but not limited to effectively interviewing clients and witnesses.",
+    "Assist attorneys in and demonstrate knowledge of particular areas of law, including criminal law, tort law, family law, business law and estate planning, and probate procedures."
+   ],
+   "outcomes": [
+    "Draft various legal documents including motions, complaints, answers, discovery requests, declarations, legal forms, and other legal documents.",
+    "Conduct legal research using online research methods, such as Lexis and the Internet, as well as legal books.",
+    "Perform effective legal analysis and communicate effectively through oral communication and written documents.",
+    "Communicate effectively with attorneys, clients, and other persons, including but not limited to effectively interviewing clients and witnesses.",
+    "Assist attorneys in and demonstrate knowledge of particular areas of law, including criminal law, tort law, family law, business law and estate planning, and probate procedures."
+   ],
+   "entry": "Paralegal Studies - Certificate of Achievement - PARLG",
+   "headings": 1,
+   "page_sha256": "4e82aa7d44abf4493bbb90db47532e4beaace0e2805b695fce42d805a25712bf"
+  },
+  {
+   "key": "48847",
+   "title": "Radiologic Science",
+   "award": "A.S. Degree - RADSC",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48847",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Produce diagnostic quality medical images in a competent, safe, and compassionate manner for all basic radiography examinations in a hospital work environment.",
+    "Communicate effectively with patients by taking appropriate histories, giving clear instructions, and providing information as needed.",
+    "Exercise critical thinking and problem solving skills by adapting radiologic procedures to individual patient needs and conditions",
+    "Establish and maintain satisfactory professional relationships with other members of the health care team.",
+    "Function as an effective health care team member by providing services in a manner that complements those performed by other team members."
+   ],
+   "outcomes": [
+    "Produce diagnostic quality medical images in a competent, safe, and compassionate manner for all basic radiography examinations in a hospital work environment.",
+    "Communicate effectively with patients by taking appropriate histories, giving clear instructions, and providing information as needed.",
+    "Exercise critical thinking and problem solving skills by adapting radiologic procedures to individual patient needs and conditions",
+    "Establish and maintain satisfactory professional relationships with other members of the health care team.",
+    "Function as an effective health care team member by providing services in a manner that complements those performed by other team members."
+   ],
+   "entry": "Radiologic Science - A.S. Degree - RADSC",
+   "headings": 1,
+   "page_sha256": "05721854b474dde3de8359a67b91a6055c5cf0bf5c3681e5470824e73f2b2aec"
+  },
+  {
+   "key": "48848",
+   "title": "Radiologic Science",
+   "award": "Certificate of Achievement - RADSC",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48848",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Produce diagnostic quality medical images in a competent, safe, and compassionate manner for all basic radiography examinations in a hospital work environment.",
+    "Communicate effectively with patients by taking appropriate histories, giving clear instructions, and providing information as needed.",
+    "Exercise critical thinking and problem solving skills by adapting radiologic procedures to individual patient needs and conditions",
+    "Establish and maintain satisfactory professional relationships with other members of the health care team.",
+    "Function as an effective health care team member by providing services in a manner that complements those performed by other team members."
+   ],
+   "outcomes": [
+    "Produce diagnostic quality medical images in a competent, safe, and compassionate manner for all basic radiography examinations in a hospital work environment.",
+    "Communicate effectively with patients by taking appropriate histories, giving clear instructions, and providing information as needed.",
+    "Exercise critical thinking and problem solving skills by adapting radiologic procedures to individual patient needs and conditions",
+    "Establish and maintain satisfactory professional relationships with other members of the health care team.",
+    "Function as an effective health care team member by providing services in a manner that complements those performed by other team members."
+   ],
+   "entry": "Radiologic Science - Certificate of Achievement - RADSC",
+   "headings": 1,
+   "page_sha256": "05721854b474dde3de8359a67b91a6055c5cf0bf5c3681e5470824e73f2b2aec"
+  },
+  {
+   "key": "48849",
+   "title": "Real Estate",
+   "award": "A.A. Degree - RLEST",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48849",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Demonstrate and apply an in-depth knowledge of California Real Estate principles and laws to successfully complete licensure requirements for sales licensee and broker.",
+    "Apply a basic knowledge of the fundamental concepts of real estate.",
+    "Demonstrate the ability to communicate effectively and ethically with the principals involved in a real property transaction.",
+    "Interpret and apply California real estate laws to a variety of real property transactions.",
+    "Define the technical terminology involved in the real estate field."
+   ],
+   "outcomes": [
+    "Demonstrate and apply an in-depth knowledge of California Real Estate principles and laws to successfully complete licensure requirements for sales licensee and broker.",
+    "Apply a basic knowledge of the fundamental concepts of real estate.",
+    "Demonstrate the ability to communicate effectively and ethically with the principals involved in a real property transaction.",
+    "Interpret and apply California real estate laws to a variety of real property transactions.",
+    "Define the technical terminology involved in the real estate field."
+   ],
+   "entry": "Real Estate - A.A. Degree - RLEST",
+   "headings": 1,
+   "page_sha256": "67578dfa71a17ec42db5184cdd9d472772c01af0b9b004cb22617a0612e5a85d"
+  },
+  {
+   "key": "48850",
+   "title": "Real Estate Broker",
+   "award": "Certificate of Achievement - RLEST",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48850",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply real estate principles and California real estate law to analyze and complete transactions in compliance with regulations established by the California Department of Real Estate.",
+    "Demonstrate knowledge of real estate practices, contracts, and agency relationships used in residential and commercial transactions.",
+    "Evaluate real estate financing options and property value factors to support informed decision-making in real estate transactions.",
+    "Communicate effectively and professionally with clients, colleagues, and industry professionals, demonstrating ethical standards and fiduciary responsibilities.",
+    "Prepare for and successfully complete the California Real Estate Broker licensing exam through application of course content and exam-based knowledge.",
+    "Analyze real estate market conditions and trends to guide clients in buying, selling, or leasing property."
+   ],
+   "outcomes": [
+    "Apply real estate principles and California real estate law to analyze and complete transactions in compliance with regulations established by the California Department of Real Estate.",
+    "Demonstrate knowledge of real estate practices, contracts, and agency relationships used in residential and commercial transactions.",
+    "Evaluate real estate financing options and property value factors to support informed decision-making in real estate transactions.",
+    "Communicate effectively and professionally with clients, colleagues, and industry professionals, demonstrating ethical standards and fiduciary responsibilities.",
+    "Prepare for and successfully complete the California Real Estate Broker licensing exam through application of course content and exam-based knowledge.",
+    "Analyze real estate market conditions and trends to guide clients in buying, selling, or leasing property."
+   ],
+   "entry": "Real Estate Broker - Certificate of Achievement - RLEST",
+   "headings": 1,
+   "page_sha256": "912d7bfe9e81bc2eadcbeef766a6f474a5deb470b44a78a211ab15398271cdc9"
+  },
+  {
+   "key": "48851",
+   "title": "Research Skills - CP1",
+   "award": "Certificate of Competency - LIS",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48851",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply information literacy skills to academic, professional, and personal life.",
+    "Complete a basic research project from topic development to information source selection, evaluation, and citation.",
+    "Analyze, synthesize, and apply information practically and ethically."
+   ],
+   "outcomes": [
+    "Apply information literacy skills to academic, professional, and personal life.",
+    "Complete a basic research project from topic development to information source selection, evaluation, and citation.",
+    "Analyze, synthesize, and apply information practically and ethically."
+   ],
+   "entry": "Research Skills - CP1: Certificate of Competency - LIS",
+   "headings": 1,
+   "page_sha256": "62619d2b7807b8c1f6c7129f554516043792103dc277ea0a40f1c3a5ccdcbf1a"
+  },
+  {
+   "key": "48852",
+   "title": "Social and Behavioral Sciences",
+   "award": "A.A. Degree - SOC",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48852",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Implement core concepts, theories, skills, and perspectives from various disciplines within Social Sciences for personal and professional growth.",
+    "Critically evaluate the diversity of human behavior and experience in order to better understand cultures and society.",
+    "Critically analyze community and/or societal issues from varying perspectives to advance social, economic and/or environmental justice."
+   ],
+   "outcomes": [
+    "Implement core concepts, theories, skills, and perspectives from various disciplines within Social Sciences for personal and professional growth.",
+    "Critically evaluate the diversity of human behavior and experience in order to better understand cultures and society.",
+    "Critically analyze community and/or societal issues from varying perspectives to advance social, economic and/or environmental justice."
+   ],
+   "entry": "Social and Behavioral Sciences - A.A. Degree - SOC",
+   "headings": 1,
+   "page_sha256": "e697e359e9f9935ce97d3f988f0fb5ecde2a858086e890429fdf416d74c1e835"
+  },
+  {
+   "key": "48853",
+   "title": "Sociology",
+   "award": "AA-T Degree - SOC",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48853",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify relevant sociological theorists and their contributions to the discipline of sociology",
+    "Use sociological perspectives to analyze social issues and suggest solutions to social problems",
+    "Distinguish among various systems of social stratification and analyze ways that they create social inequality",
+    "Apply both qualitative and quantitative research to analyze social trends and evaluate relationships among entities in society"
+   ],
+   "outcomes": [
+    "Identify relevant sociological theorists and their contributions to the discipline of sociology",
+    "Use sociological perspectives to analyze social issues and suggest solutions to social problems",
+    "Distinguish among various systems of social stratification and analyze ways that they create social inequality",
+    "Apply both qualitative and quantitative research to analyze social trends and evaluate relationships among entities in society"
+   ],
+   "entry": "Sociology - AA-T Degree - SOC",
+   "headings": 1,
+   "page_sha256": "c993c0c85fcb420fd36844ee5bf2e5dfc7c5ddfae6e0c884275f8c2cd295b2da"
+  },
+  {
+   "key": "48854",
+   "title": "Teacher",
+   "award": "Certificate of Achievement - CHDEV",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48854",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify & evaluate developmentally and culturally appropriate practices in the physical, temporal and interpersonal environments.",
+    "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education",
+    "Work independently, and as a team member, in an effective manner."
+   ],
+   "outcomes": [
+    "Identify & evaluate developmentally and culturally appropriate practices in the physical, temporal and interpersonal environments.",
+    "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education",
+    "Work independently, and as a team member, in an effective manner."
+   ],
+   "entry": "Teacher - Certificate of Achievement - CHDEV",
+   "headings": 1,
+   "page_sha256": "26181a838a49c0d86d68b36c7598990dc1fc4efc5079df2fb8c821c9fd732859"
+  },
+  {
+   "key": "48855",
+   "title": "Transitional Kindergarten (TK)",
+   "award": "Certificate of Achievement - CHDEV",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48855",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Identify, evaluate and develop developmentally and culturally appropriate practices and curriculum for preschool aged children.",
+    "Expand on knowledge and ability to work with diverse children, families and communities",
+    "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education specific to preschool aged children."
+   ],
+   "outcomes": [
+    "Identify, evaluate and develop developmentally and culturally appropriate practices and curriculum for preschool aged children.",
+    "Expand on knowledge and ability to work with diverse children, families and communities",
+    "Communicate effectively orally, and in writing on relevant topics in the field of Early Care and Education specific to preschool aged children."
+   ],
+   "entry": "Transitional Kindergarten (TK) - Certificate of Achievement - CHDEV",
+   "headings": 1,
+   "page_sha256": "65c594b628e5c78fb61bda4a62c83d012d176487b69882c45ec40c75e4e8f185"
+  },
+  {
+   "key": "48856",
+   "title": "Tree Care Specialist",
+   "award": "Certificate of Achievement - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48856",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply tree biology and physiology to arboriculture practices.",
+    "Conduct site assessments and assess trees to mitigate risks.",
+    "Apply tree health care treatments.",
+    "Establish and maintain trees and shrubs safely."
+   ],
+   "outcomes": [
+    "Apply tree biology and physiology to arboriculture practices.",
+    "Conduct site assessments and assess trees to mitigate risks.",
+    "Apply tree health care treatments.",
+    "Establish and maintain trees and shrubs safely."
+   ],
+   "entry": "Tree Care Specialist - Certificate of Achievement - LANHT",
+   "headings": 1,
+   "page_sha256": "01debfcbbfe966fdbb4a93fc0adc454f5e6f744fe34cb52f7e08e7809dc87aee"
+  },
+  {
+   "key": "48857",
+   "title": "Tree Climber Specialist",
+   "award": "Certificate of Achievement - LANHT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48857",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Apply tree biology and physiology to arboriculture practices.",
+    "Operate equipment safely.",
+    "Conduct site assessments and assess trees to mitigate risks.",
+    "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+    "Apply tree health care treatments.",
+    "Apply aerial tree work skills."
+   ],
+   "outcomes": [
+    "Apply tree biology and physiology to arboriculture practices.",
+    "Operate equipment safely.",
+    "Conduct site assessments and assess trees to mitigate risks.",
+    "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+    "Apply tree health care treatments.",
+    "Apply aerial tree work skills."
+   ],
+   "entry": "Tree Climber Specialist - Certificate of Achievement - LANHT",
+   "headings": 1,
+   "page_sha256": "e867d7cfc9b0e9408aa00c22177cab9649b2a2ad90a6f5b38e20ec74b1f688d2"
+  },
+  {
+   "key": "48858",
+   "title": "Urban Agroecology",
+   "award": "Certificate of Achievement - ENVMT",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48858",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Contribute to the development of locally-owned enterprises based in the production, processing, distribution, and sale of fresh foods.",
+    "Develop and implement groundbreaking techniques for carrying out sustainable agriculture in conjunction with ecosystem restoration.",
+    "Serve as educators in their own communities, inspiring and enabling others to contribute to our cities' health and sustainability through personal choices.",
+    "Increase social equity by increasing employment, management, and ownership opportunities for the East Bay's most economically vulnerable residents."
+   ],
+   "outcomes": [
+    "Contribute to the development of locally-owned enterprises based in the production, processing, distribution, and sale of fresh foods.",
+    "Develop and implement groundbreaking techniques for carrying out sustainable agriculture in conjunction with ecosystem restoration.",
+    "Serve as educators in their own communities, inspiring and enabling others to contribute to our cities' health and sustainability through personal choices.",
+    "Increase social equity by increasing employment, management, and ownership opportunities for the East Bay's most economically vulnerable residents."
+   ],
+   "entry": "Urban Agroecology - Certificate of Achievement - ENVMT",
+   "headings": 1,
+   "page_sha256": "581c79f8e57c947b9dc61794652288be1ed63598f3ec70b8af58284f57f7cadc"
+  },
+  {
+   "key": "49657",
+   "title": "Permaculture Design",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/49657",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Design gardens that merge landscape design, sustainable agriculture and applied ecology for people and organisms.",
+    "Identify individual organisms and apply biological systems including plants, fungi, microorganisms, animals, and people to local gardens.",
+    "Manage the infrastructure web of social/ecological gardens, including people and plant communities, animal systems, soil generation, solar, and water systems."
+   ],
+   "outcomes": [
+    "Design gardens that merge landscape design, sustainable agriculture and applied ecology for people and organisms.",
+    "Identify individual organisms and apply biological systems including plants, fungi, microorganisms, animals, and people to local gardens.",
+    "Manage the infrastructure web of social/ecological gardens, including people and plant communities, animal systems, soil generation, solar, and water systems."
+   ],
+   "entry": "Permaculture Design - Certificate of Achievement",
+   "headings": 1,
+   "page_sha256": "63e9b19c60c0fe334b893cd9ab75fe22adace06ae138a38bdbf056015db8e831"
+  },
+  {
+   "key": "49733",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement - COUN",
+   "control_number": null,
+   "department": null,
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/49733",
+   "heading": "Learning Outcome(s)",
+   "lines": [
+    "Learning Outcome(s)",
+    "Express ideas clearly in both oral and written format.",
+    "Develop critical thinking skills to evaluate and produce academic and argumentative writing.",
+    "Utilize mathematical concepts to apply and interpret data.",
+    "Analyze and appreciate philosophical, historical works, aesthetic, and cultural importance.",
+    "Gain a basic knowledge of the cultural and social organizations from human societies, social organizations, and behavior.",
+    "Comprehend basic scientific concepts that emphasize experimental methodology, the testing of hypotheses, and the process of systematic questioning and assessment.",
+    "Apply theory and knowledge towards critically analyzing the intersection of race and racism."
+   ],
+   "outcomes": [
+    "Express ideas clearly in both oral and written format.",
+    "Develop critical thinking skills to evaluate and produce academic and argumentative writing.",
+    "Utilize mathematical concepts to apply and interpret data.",
+    "Analyze and appreciate philosophical, historical works, aesthetic, and cultural importance.",
+    "Gain a basic knowledge of the cultural and social organizations from human societies, social organizations, and behavior.",
+    "Comprehend basic scientific concepts that emphasize experimental methodology, the testing of hypotheses, and the process of systematic questioning and assessment.",
+    "Apply theory and knowledge towards critically analyzing the intersection of race and racism."
+   ],
+   "entry": "California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement - COUN",
+   "headings": 1,
+   "page_sha256": "1d399c350aa7288dae96a097b01b8760b0a802bcf1870be52498e3beaa02ee01"
+  }
+ ]
+}

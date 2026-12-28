@@ -139,7 +139,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Create, critique, or analyze key elements of artistic expression by individuals or cultures.",
+    "Interpret art forms and analyze humanistic texts in their historical and social contexts.",
+    "Explain or demonstrate the connections between language, communication, and culture."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1185,5 +1189,49 @@
    "No careers named in the text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30173",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "LIBERAL ARTS: ARTS AND HUMANITIES",
+   "printed_award": "Associate in Arts",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30173"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create, critique, or analyze key elements of artistic expression by individuals or cultures.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Interpret art forms and analyze humanistic texts in their historical and social contexts.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain or demonstrate the connections between language, communication, and culture.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

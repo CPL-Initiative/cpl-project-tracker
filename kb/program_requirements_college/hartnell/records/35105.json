@@ -129,7 +129,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Examine the various earth system components and their complex interaction through inquiry-based, interdisciplinary curricula in the physical sciences.",
+    "Use observing systems, geospatial technology, computers, information processing, and data analysis.",
+    "Explain the significance of geological resources and their economic and sustainable value for long-term habitation of the planet by humans.",
+    "Apply the scientific method to knowledge acquisition and transfer of information.",
+    "Demonstrate proficiency in the areas of graphical presentation, oral communication and scientific writing."
+   ],
    "careers": []
   },
   "blocks": [
@@ -234,5 +240,63 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.GEL/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Geology for Transfer",
+   "printed_award": "A.S. - T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AST.GEL"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Examine the various earth system components and their complex interaction through inquiry-based, interdisciplinary curricula in the physical sciences.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use observing systems, geospatial technology, computers, information processing, and data analysis.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain the significance of geological resources and their economic and sustainable value for long-term habitation of the planet by humans.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply the scientific method to knowledge acquisition and transfer of information.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate proficiency in the areas of graphical presentation, oral communication and scientific writing.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

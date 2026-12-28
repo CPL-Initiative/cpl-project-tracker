@@ -153,7 +153,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to produce images that demonstrate knowledge of photography's visual and expressive elements (light, color, and composition), using standard professional equipment and production processes.",
+    "Students will be able to analyze how images reflect and shape our culture and assess the contributions made in the field by people from diverse cultures and backgrounds."
+   ],
    "careers": [
     "art critic",
     "art documentation photographer",
@@ -525,5 +528,43 @@
    "No program learning outcomes printed in the text."
   ]
  },
- "extracted_run": "39671107254"
+ "extracted_run": "39671107254",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/photography/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Photography",
+   "printed_award": "AA = Associate in Arts Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "photography"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to produce images that demonstrate knowledge of photography's visual and expressive elements (light, color, and composition), using standard professional equipment and production processes.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to analyze how images reflect and shape our culture and assess the contributions made in the field by people from diverse cultures and backgrounds.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

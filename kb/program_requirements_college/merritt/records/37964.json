@@ -151,7 +151,13 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Select the appropriate design and implementation to solve a problem within given constraints",
+    "Analyze computer architecture to formulate estimates of performance",
+    "Explain the fundamentals of problem solving and analysis",
+    "Analyze software design and/or implementation and make suggestions to improve security.",
+    "Design and Implement software to automate security operations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -536,5 +542,63 @@
    "The text is cut off within the Program Description; no program learning outcomes or career opportunities section appears in the supplied text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48803",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Computer Science",
+   "printed_award": "A.S. Degree - CS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48803"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Select the appropriate design and implementation to solve a problem within given constraints",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze computer architecture to formulate estimates of performance",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain the fundamentals of problem solving and analysis",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze software design and/or implementation and make suggestions to improve security.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Design and Implement software to automate security operations.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

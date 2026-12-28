@@ -144,7 +144,14 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critical Listening and Thinking- Speak, listen, and think critically, to set goals for effective communication, resolve conflict, and get your message across.",
+    "Public Speaking- Deliver presentations that are clear in message and voice, using appropriate nonverbal communication.",
+    "Group Cohesion- Strengthen group cohesion through shared vision creation and development.",
+    "Relationship between Mass Media and Face-to-Face Communication- Analyze the impact and influence that mass media and mediated communication have on face-to-face interactions.",
+    "Cultural Competency- Interact with people of different cultures in ways that result in shared understanding",
+    "Self-Awareness and Ethics- Know how your own upbringing and cultural background affect your perceptions of yourself and others and integrate ethics in your everyday communication interactions"
+   ],
    "careers": []
   },
   "blocks": [
@@ -273,5 +280,70 @@
    "Catalog text is cut off in the Program Description; no career opportunities or program learning outcomes appear in the supplied text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48799",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Communication Studies 2.0",
+   "printed_award": "AA-T Degree - COMM",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48799"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critical Listening and Thinking- Speak, listen, and think critically, to set goals for effective communication, resolve conflict, and get your message across.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Public Speaking- Deliver presentations that are clear in message and voice, using appropriate nonverbal communication.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Group Cohesion- Strengthen group cohesion through shared vision creation and development.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Relationship between Mass Media and Face-to-Face Communication- Analyze the impact and influence that mass media and mediated communication have on face-to-face interactions.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Cultural Competency- Interact with people of different cultures in ways that result in shared understanding",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Self-Awareness and Ethics- Know how your own upbringing and cultural background affect your perceptions of yourself and others and integrate ethics in your everyday communication interactions",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

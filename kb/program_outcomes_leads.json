@@ -209,7 +209,18 @@
      "access": "ok",
      "read": "college-page-read run 52158277791",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3100",
+     "pages": 187,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52179908801",
+     "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/reedley.json"
    ]
   },
   {
@@ -533,7 +544,18 @@
      "access": "ok",
      "read": "college-page-read run 52158277791",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/",
+     "pages": 90,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52188340791",
+     "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/hartnell.json"
    ]
   },
   {
@@ -596,7 +618,26 @@
      "access": "ok",
      "read": "college-page-read run 52158277791",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://mc.curriqunet.com/catalog/iq/48767",
+     "pages": 68,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52181712267",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://mc.curriqunet.com/catalog/iq/48767",
+     "pages": 2,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52188340791",
+     "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/merritt.json"
    ]
   },
   {
@@ -624,7 +665,18 @@
      "access": "ok",
      "read": "college-page-read run 52156348010",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36562",
+     "pages": 66,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52185535179",
+     "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/santa_ana.json"
    ]
   },
   {
@@ -743,7 +795,18 @@
      "access": "ok",
      "read": "college-page-read run 52158277791",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://cuesta.curriqunet.com/catalog/iq/29951",
+     "pages": 51,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52183864056",
+     "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/cuesta.json"
    ]
   },
   {
@@ -848,7 +911,18 @@
      "access": "ok",
      "read": "college-page-read run 52158277791",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48953",
+     "pages": 47,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52183864056",
+     "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/irvine_valley.json"
    ]
   },
   {
@@ -882,6 +956,13 @@
      "status": 200,
      "access": "ok",
      "read": "college-page-read run 52177131289",
+     "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2025-2026.pdf",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52179813313",
      "date": "2026-12-27"
     }
    ],
@@ -942,7 +1023,18 @@
      "access": "ok",
      "read": "college-page-read run 52158277791",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464",
+     "pages": 43,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52179813313",
+     "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/feather_river.json"
    ]
   },
   {
@@ -970,14 +1062,24 @@
      "access": "ok",
      "read": "college-page-read run 52156348010",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/",
+     "pages": 22,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52179813313",
+     "date": "2026-12-27"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/foothill.json"
    ]
   }
  ],
  "rechecks_by_reason": {
-  "college_prints_none": 103,
-  "only_another_programs_set_is_printed": 2,
-  "outcomes_page_not_read": 1
+  "college_prints_none": 128,
+  "only_another_programs_set_is_printed": 5
  },
  "rechecks": [
   {
@@ -2119,19 +2221,8 @@
    "control_number": "19037",
    "title": "Biological Sciences",
    "award": "A.S. Degree",
-   "reason": "college_prints_none",
+   "reason": "only_another_programs_set_is_printed",
    "why": "the catalog section its record was read from is another program's (Liberal Arts and Sciences: Emphasis in Science and Mathematics, 17954), and the pages read print no outcomes under its own title",
-   "looked": "2026-12-27",
-   "look_again": "2027-28"
-  },
-  {
-   "college": "City College of San Francisco",
-   "slug": "city_of_san_francisco",
-   "control_number": "41353",
-   "title": "Entrepreneurship and Innovation in Journalism",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "reason": "outcomes_page_not_read",
-   "why": "its list stands on page 352 of the 2025-26 catalog, which was not read",
    "looked": "2026-12-27",
    "look_again": "2027-28"
   },
@@ -2141,8 +2232,316 @@
    "control_number": "46360",
    "title": "Economics",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "reason": "college_prints_none",
+   "reason": "only_another_programs_set_is_printed",
    "why": "the catalog section its record was read from is another program's (the A.A.-T in Economics, 32869), and the pages read print no outcomes under its own title",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "control_number": "13802",
+   "title": "Business Intern",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "control_number": "30465",
+   "title": "Early Childhood Education: Assistant Teacher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "control_number": "32018",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "reason": "only_another_programs_set_is_printed",
+   "why": "the catalog page its record was read from is another program's (Physical Science, 01787)",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "control_number": "32695",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "control_number": "33546",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "control_number": "33583",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "control_number": "35948",
+   "title": "Nursing Assistant Training",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "control_number": "43050",
+   "title": "Health Care Interpreter",
+   "award": "Noncredit program",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "04129",
+   "title": "Fine Arts",
+   "award": "A.A. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "04145",
+   "title": "American History",
+   "award": "A.A. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "04147",
+   "title": "Child Development",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "04157",
+   "title": "Supervision",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "04167",
+   "title": "Philosophy",
+   "award": "A.A. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "04171",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "10304",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "15520",
+   "title": "Design Model Making & Rapid Prototyping",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "18365",
+   "title": "Emphasis in Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "20822",
+   "title": "Supervision",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "20838",
+   "title": "Design Model Making & Rapid Prototyping",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "20843",
+   "title": "Child Development",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "30929",
+   "title": "Recycling and Resource Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "35184",
+   "title": "GLOBAL STUDIES",
+   "award": "A.A. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "46291",
+   "title": "Biotechnology Biomanufacturing Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "46292",
+   "title": "Biotechnology Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "college_prints_none",
+   "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "46366",
+   "title": "Kinesiology",
+   "award": "A.A. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "control_number": "46566",
+   "title": "Computer-Aided Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "control_number": "44522",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
+   "looked": "2026-12-27",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "control_number": "45095",
+   "title": "CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "college_prints_none",
+   "why": "its catalog page prints no outcomes",
    "looked": "2026-12-27",
    "look_again": "2027-28"
   }

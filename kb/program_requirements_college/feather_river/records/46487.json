@@ -132,7 +132,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Think critically and explore the interrelationship of knowledge across multiple disciplines.",
+    "Demonstrate effective written and oral communication skills.",
+    "Synthesize information from various sources.",
+    "Formulate personal and professional goals for continued learning and teacher preparation.",
+    "Apply for transfer to complete a baccalaureate degree and teaching credential."
+   ],
    "careers": []
   },
   "blocks": [
@@ -305,5 +311,63 @@
    "No GE pattern, degree total, outcomes or careers are printed in the extracted text."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1909",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Elementary Teacher Education: Integrated Programs",
+   "printed_award": "A. A.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1909"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Think critically and explore the interrelationship of knowledge across multiple disciplines.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate effective written and oral communication skills.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Synthesize information from various sources.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Formulate personal and professional goals for continued learning and teacher preparation.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply for transfer to complete a baccalaureate degree and teaching credential.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

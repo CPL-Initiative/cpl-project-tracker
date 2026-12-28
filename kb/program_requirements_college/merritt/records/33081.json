@@ -140,7 +140,13 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate developmentally and culturally appropriate practice, including managing the physical, temporal and interpersonal environments",
+    "Assess the learning environment and the children using standard assessment tools to form plans of action.",
+    "Communicate effectively orally, and in writing, in a child care setting with children, families & co-workers",
+    "Work independently, and as a team member, in an effective manner while continuously strengthening leadership skills.",
+    "Advocate within the community for continued support of children and families"
+   ],
    "careers": [
     "early childhood education"
    ]
@@ -225,5 +231,63 @@
    "Every course is labeled '( Historical )' on the page. A reviewer should confirm these listings are current for 2026-2027."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48813",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Early Childhood Education",
+   "printed_award": "AS-T Degree - CHDEV",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48813"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate developmentally and culturally appropriate practice, including managing the physical, temporal and interpersonal environments",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Assess the learning environment and the children using standard assessment tools to form plans of action.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate effectively orally, and in writing, in a child care setting with children, families & co-workers",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Work independently, and as a team member, in an effective manner while continuously strengthening leadership skills.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Advocate within the community for continued support of children and families",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -134,7 +134,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate effectively, including use of proper presentation and interpretative techniques to, the public and co-workers, using diverse media.",
+    "Utilize and apply digital/electronic technology and specialized software programs for forest mapping, inventorying, and communication",
+    "Demonstrate a breadth of knowledge of scientific, social, and political issues tied to the natural resources industry, providing a base for decision making and credibility in personal interactions and career decisions.",
+    "Perform technical skills important for entry level positions in the forestry and natural resources field.",
+    "Successfully secure and maintain seasonal employment in the forestry and natural resources field while demonstrating professional ethics.",
+    "Describe scientific concepts and processes which affect the sustainability of natural resources."
+   ],
    "careers": []
   },
   "blocks": [
@@ -436,5 +443,70 @@
    "WLF 3 and FOR 92 are not on the closed list and are marked as catalog additions."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3526/3320",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Natural Resources",
+   "printed_award": "Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3320"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate effectively, including use of proper presentation and interpretative techniques to, the public and co-workers, using diverse media.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize and apply digital/electronic technology and specialized software programs for forest mapping, inventorying, and communication",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate a breadth of knowledge of scientific, social, and political issues tied to the natural resources industry, providing a base for decision making and credibility in personal interactions and career decisions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Perform technical skills important for entry level positions in the forestry and natural resources field.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Successfully secure and maintain seasonal employment in the forestry and natural resources field while demonstrating professional ethics.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Describe scientific concepts and processes which affect the sustainability of natural resources.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

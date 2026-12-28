@@ -145,7 +145,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate literary knowledge and recognize the value of great works of the human imagination;",
+    "Think critically about literature, language, and the world;",
+    "Analyze and interpret literature, using the conventions of academic discourse;",
+    "Write well-supported arguments about literature and social issues;",
+    "Employ an effective writing process to complete any written task;",
+    "Use correct grammar and effective sentence structure; and",
+    "Demonstrate information fluency."
+   ],
    "careers": []
   },
   "blocks": [
@@ -403,5 +411,77 @@
    "No program learning outcomes or careers are printed in the visible text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30138",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "ENGLISH",
+   "printed_award": "Associate in Arts for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30138"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate literary knowledge and recognize the value of great works of the human imagination;",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Think critically about literature, language, and the world;",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and interpret literature, using the conventions of academic discourse;",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Write well-supported arguments about literature and social issues;",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Employ an effective writing process to complete any written task;",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Use correct grammar and effective sentence structure; and",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Demonstrate information fluency.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

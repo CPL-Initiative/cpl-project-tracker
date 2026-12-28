@@ -132,7 +132,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communication: Written and oral communication skills in disciplines and professions related to the Criminal Justice System. This includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "Multidisciplinary perspective: The ability to speak the language of the various disciplines representing the Criminal Justice system keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "Knowledge: A quantitative and qualitative understanding of how the Criminal Justice System functions, how technology is used, how public policy drives the system, and how the various system components ensure safe and high-quality communities.",
+    "Application skills: Proficiency in disciplines related to the Criminal Justice System is an outcome of quality practice. Investigative skills are taught and practiced regularly at FRC, both in mock crime scenes and the classroom.",
+    "Professional ethics: Ethical considerations of all related Criminal Justice System disciplines will be the focal point of AJ students’ studies. Ethical considerations are the very core of decisions involving police powers. FRC students are encouraged to question the intended and unintended consequences of the Criminal Justice system.",
+    "Understanding multiculturalism: An appreciation for responsibly interacting and respecting the diverse populations of the community, understanding the tensions that may exist between minority communities and the police, striving toward a balance between meeting today’s needs for law enforcement and respecting human rights."
+   ],
    "careers": []
   },
   "blocks": [
@@ -309,5 +316,70 @@
    "List A header text reads 'Electives (select 6 units from below)'."
   ]
  },
- "extracted_run": "38935127435"
+ "extracted_run": "38935127435",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_feather_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://frc.curriqunet.com/Catalog/iq/1464/1808",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Administration of Justice",
+   "printed_award": "A.S.-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/feather_river.json",
+   "key": "1808"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communication: Written and oral communication skills in disciplines and professions related to the Criminal Justice System. This includes the ability to convey information and work effectively with groups of varying sizes, as well as different audience levels.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Multidisciplinary perspective: The ability to speak the language of the various disciplines representing the Criminal Justice system keeps graduates competitive in an increasingly interrelated and competitive market.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Knowledge: A quantitative and qualitative understanding of how the Criminal Justice System functions, how technology is used, how public policy drives the system, and how the various system components ensure safe and high-quality communities.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Application skills: Proficiency in disciplines related to the Criminal Justice System is an outcome of quality practice. Investigative skills are taught and practiced regularly at FRC, both in mock crime scenes and the classroom.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Professional ethics: Ethical considerations of all related Criminal Justice System disciplines will be the focal point of AJ students’ studies. Ethical considerations are the very core of decisions involving police powers. FRC students are encouraged to question the intended and unintended consequences of the Criminal Justice system.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Understanding multiculturalism: An appreciation for responsibly interacting and respecting the diverse populations of the community, understanding the tensions that may exist between minority communities and the police, striving toward a balance between meeting today’s needs for law enforcement and respecting human rights.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

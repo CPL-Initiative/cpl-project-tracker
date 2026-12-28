@@ -124,7 +124,18 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will apply a trans-disciplinaryapproach to the study of Chicana/Chicano communites.",
+    "Students shall demonstrate knowledge of the history and contemporary developments in the field of Chicana/Chicano Studies.",
+    "Students will compare and contrast the various approaches and methodologies employed to study the experiences ofthe Chicana/Chicano community to correlate shortcomings and successes.",
+    "Students shall learn key roles the Chicana/Chicano community has played in creating and shaping the United States from inception to present day.",
+    "Students will unpack, dissect, comprehend, and apply the differences between cultural identifiers (i.e., Chicana/Chicano, American Mexican, Mexican American, Hispanic, et cetera).",
+    "Students shall analyze the impact of public policy on the Chicana/Chicano family, past and present.",
+    "Students will analyze and evaluate the social, cultural, and political concepts central to the experiences of the Chicana/Chicano community.",
+    "Students shall develop and foster research techniques founded on anti-oppressive,anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research within Chicana/Chicano communities.",
+    "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within Chicana/Chicano communities.",
+    "Students shall developan awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency, and self-affirmation."
+   ],
    "careers": []
   },
   "blocks": [
@@ -202,5 +213,98 @@
    "The page prints no general education pattern, degree total, program learning outcomes, or careers."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35954",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Chicana/Chicano Studies",
+   "printed_award": "A.A. Degree",
+   "printed_control_number": "08755",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35954"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will apply a trans-disciplinaryapproach to the study of Chicana/Chicano communites.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students shall demonstrate knowledge of the history and contemporary developments in the field of Chicana/Chicano Studies.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will compare and contrast the various approaches and methodologies employed to study the experiences ofthe Chicana/Chicano community to correlate shortcomings and successes.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students shall learn key roles the Chicana/Chicano community has played in creating and shaping the United States from inception to present day.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will unpack, dissect, comprehend, and apply the differences between cultural identifiers (i.e., Chicana/Chicano, American Mexican, Mexican American, Hispanic, et cetera).",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students shall analyze the impact of public policy on the Chicana/Chicano family, past and present.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Students will analyze and evaluate the social, cultural, and political concepts central to the experiences of the Chicana/Chicano community.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Students shall develop and foster research techniques founded on anti-oppressive,anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research within Chicana/Chicano communities.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within Chicana/Chicano communities.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Students shall developan awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency, and self-affirmation.",
+    "lines": [
+     11
+    ]
+   }
+  ]
+ }
 }

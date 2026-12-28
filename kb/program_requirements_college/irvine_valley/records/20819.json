@@ -162,7 +162,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of the complex nature of business in a diverse global economy by integrating knowledge of the elements of American business and economic principles including accounting, finance, management, marketing, and human relations in organizations;",
+    "Demonstrate the ability to apply theory, critical-thinking, and analytical skills to practical issues and problems that decision-makers in the field of business and management are likely to face;",
+    "Reflect appropriate leadership traits and teamwork skills during group activities and collaborative projects conducted and/or initiated by the instructor;",
+    "Demonstrate the ability to identify ethical issues in various business situations, and articulate a thoughtful position in response to those issues;",
+    "Be better trained and prepared to enter the workforce."
+   ],
    "careers": []
   },
   "blocks": [
@@ -387,5 +393,63 @@
    "No program learning outcomes or careers appear in the text."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51474",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Business Management",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51474"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of the complex nature of business in a diverse global economy by integrating knowledge of the elements of American business and economic principles including accounting, finance, management, marketing, and human relations in organizations;",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to apply theory, critical-thinking, and analytical skills to practical issues and problems that decision-makers in the field of business and management are likely to face;",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Reflect appropriate leadership traits and teamwork skills during group activities and collaborative projects conducted and/or initiated by the instructor;",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the ability to identify ethical issues in various business situations, and articulate a thoughtful position in response to those issues;",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Be better trained and prepared to enter the workforce.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

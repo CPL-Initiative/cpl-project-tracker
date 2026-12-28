@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate their understanding of human development theory and the multiple interacting influences on a child’s development and learning to create curricula and environments that are healthy, respectful, supportive, and challenging for the children.",
+    "Demonstrate effective guidance and interaction strategies that support children’s social learning and promote positive and reciprocal relationships among culturally and linguistically diverse teachers, children, and families.",
+    "Analyze and apply strategies that promote partnerships between teachers and families, identifying program and community resources that promote children’s health, development, and learning.",
+    "Identify and conduct themselves as a member of the Early Childhood field, employing work skills, ethics, and dispositions that support professionalism and continued professional development."
+   ],
    "careers": []
   },
   "blocks": [
@@ -206,5 +211,56 @@
    "No program learning outcomes or careers are printed in the provided text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30127",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "EARLY CHILDHOOD EDUCATION",
+   "printed_award": "Associate in Science for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30127"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate their understanding of human development theory and the multiple interacting influences on a child’s development and learning to create curricula and environments that are healthy, respectful, supportive, and challenging for the children.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate effective guidance and interaction strategies that support children’s social learning and promote positive and reciprocal relationships among culturally and linguistically diverse teachers, children, and families.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and apply strategies that promote partnerships between teachers and families, identifying program and community resources that promote children’s health, development, and learning.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify and conduct themselves as a member of the Early Childhood field, employing work skills, ethics, and dispositions that support professionalism and continued professional development.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

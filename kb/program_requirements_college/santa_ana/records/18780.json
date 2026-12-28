@@ -137,7 +137,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Construct an effectiveresume for Pharmacy Technician job interviews.",
+    "Apply forlicensing as a Pharmacy Technician withthe California Board of Pharmacy in a timely manner.",
+    "Apply for the Pharmacy Technician Certification Board Exam."
+   ],
    "careers": [
     "pharmacy technicians"
    ]
@@ -249,5 +253,49 @@
    "No program learning outcomes appear in the text; the catalog text is cut off at the end of the Summary."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36145/35866",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Pharmacy Technology Basic Option",
+   "printed_award": "Certificate of Achievement (Transcripted)",
+   "printed_control_number": "18780",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35866"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Construct an effectiveresume for Pharmacy Technician job interviews.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply forlicensing as a Pharmacy Technician withthe California Board of Pharmacy in a timely manner.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply for the Pharmacy Technician Certification Board Exam.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -129,7 +129,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "engage in conversation using Spanish in daily life situations.",
+    "read with a certain depth of comprehension magazine or newspaper articles, short stories and literary excerpts written in Spanish.",
+    "write at the intermediate level in Spanish in a variety of modalities including personal and professional letters, short narratives and descriptive essays.",
+    "recognize and understand cultural similarities and differences between U.S. culture and that of the Spanish speaking world. Distinguish simple behavioral patterns that represent these cultures and behave in culturally appropriate ways in specific situations."
+   ],
    "careers": []
   },
   "blocks": [
@@ -293,5 +298,56 @@
    "Total printed as 'Total : 23.0- 25.0'. No GE pattern, degree total, outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3542/3427",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Spanish",
+   "printed_award": "Associate in Arts for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3427"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "engage in conversation using Spanish in daily life situations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "read with a certain depth of comprehension magazine or newspaper articles, short stories and literary excerpts written in Spanish.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "write at the intermediate level in Spanish in a variety of modalities including personal and professional letters, short narratives and descriptive essays.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "recognize and understand cultural similarities and differences between U.S. culture and that of the Spanish speaking world. Distinguish simple behavioral patterns that represent these cultures and behave in culturally appropriate ways in specific situations.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

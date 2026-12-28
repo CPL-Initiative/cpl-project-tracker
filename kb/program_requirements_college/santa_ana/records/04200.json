@@ -143,7 +143,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to describe the role of Kinesiology/Physical Education in health promotion and disease prevention.",
+    "Students will be able to demonstrate competence in several physical activities and proficiency in at least 1 physical activty.",
+    "Students will be able to examine personal health-related behavioral patterns, select goals, and formulate appropriate health and fitness strategies.",
+    "Students will be able to synthesize knowledge of the 6 dimensionsof well being to discriminate between healhy and detrimental lifestyle choices."
+   ],
    "careers": [
     "entry-level health, sports, and fitness-related jobs"
    ]
@@ -348,5 +353,56 @@
    "Career entry copied as one phrase ('entry-level health, sports, and fitness-related jobs'); the summary also mentions degree areas (exercise science, sports medicine-athletic training, physical therapy, kinesiology, sports management, coaching) and 'allied health-related and fitness-related vocations', which a reviewer may consider careers."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35919",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Kinesiology",
+   "printed_award": "A.A. Degree",
+   "printed_control_number": "04200",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35919"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to describe the role of Kinesiology/Physical Education in health promotion and disease prevention.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to demonstrate competence in several physical activities and proficiency in at least 1 physical activty.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to examine personal health-related behavioral patterns, select goals, and formulate appropriate health and fitness strategies.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to synthesize knowledge of the 6 dimensionsof well being to discriminate between healhy and detrimental lifestyle choices.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

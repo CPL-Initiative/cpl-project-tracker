@@ -181,7 +181,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Graduates will demonstrate entry-level competency skills in accordance with national and state regulatory agencies.",
+    "Graduates will value and implement proper radiation safety for patients, self, and others."
+   ],
    "careers": []
   },
   "blocks": [
@@ -433,5 +436,42 @@
    "No program learning outcomes or careers are printed in the provided text; the text begins mid-sentence, so the program description may be cut off."
   ]
  },
- "extracted_run": "38675242638"
+ "extracted_run": "38675242638",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/radiologic-technology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Radiologic Technology",
+   "printed_award": "AS = Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "radiologic-technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Graduates will demonstrate entry-level competency skills in accordance with national and state regulatory agencies.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Graduates will value and implement proper radiation safety for patients, self, and others.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

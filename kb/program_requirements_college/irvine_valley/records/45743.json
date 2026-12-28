@@ -124,7 +124,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon completion of the music program, students will be able to demonstrate literacy both in music notation and discourse about music and develop an understanding of the historical and cultural context."
+   ],
    "careers": []
   },
   "blocks": [
@@ -287,5 +289,35 @@
    "Learning Outcome(s) heading is present but the text is cut off ('Upon completion of the music program, s'); no outcomes recorded."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "39539599944",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_irvine_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51372",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Music for Transfer",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/irvine_valley.json",
+   "key": "51372"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon completion of the music program, students will be able to demonstrate literacy both in music notation and discourse about music and develop an understanding of the historical and cultural context.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

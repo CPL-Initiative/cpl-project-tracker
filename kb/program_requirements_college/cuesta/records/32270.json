@@ -133,7 +133,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize and describe major developments and representative works of art and architecture in western art from prehistory through contemporary periods.",
+    "Recognize and describe the artistic traditions and representative works of art and architecture in non-western art including India, Asia, Pre-Columbian America, and Africa.",
+    "Write about art historical movements and individual artists employing relevant terminology and vocabulary.",
+    "Analyze and differentiate works of art and architecture in terms of historical context, cultural values, visual language and aesthetic innovation.",
+    "Recognize and describe the formal and conceptual aspects of works of art, including the elements and principles of design and specific iconography."
+   ],
    "careers": []
   },
   "blocks": [
@@ -425,5 +431,63 @@
    "No program learning outcomes or careers are printed in the visible text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30082",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "ART HISTORY",
+   "printed_award": "Associate in Arts for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30082"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize and describe major developments and representative works of art and architecture in western art from prehistory through contemporary periods.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize and describe the artistic traditions and representative works of art and architecture in non-western art including India, Asia, Pre-Columbian America, and Africa.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Write about art historical movements and individual artists employing relevant terminology and vocabulary.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze and differentiate works of art and architecture in terms of historical context, cultural values, visual language and aesthetic innovation.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Recognize and describe the formal and conceptual aspects of works of art, including the elements and principles of design and specific iconography.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

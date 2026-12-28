@@ -172,7 +172,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Graduates will become knowledgeable in multiple areas of anatomy and pathophysiology of various illness and injury, which will help the paramedic to provide competent patient care.",
+    "Graduates will have outstanding clinical assessment and skills.",
+    "Graduates will meet or exceed the requirements for state licensure in California."
+   ],
    "careers": [
     "fire service",
     "9-1-1 service"
@@ -286,5 +290,50 @@
    "No GE units are printed for either pattern. No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "39671107254"
+ "extracted_run": "39671107254",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_foothill_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Science Degree; Certificate of Achievement), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/paramedic/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Paramedic",
+   "printed_award": "AS = Associate in Science Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "paramedic"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Graduates will become knowledgeable in multiple areas of anatomy and pathophysiology of various illness and injury, which will help the paramedic to provide competent patient care.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Graduates will have outstanding clinical assessment and skills.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Graduates will meet or exceed the requirements for state licensure in California.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

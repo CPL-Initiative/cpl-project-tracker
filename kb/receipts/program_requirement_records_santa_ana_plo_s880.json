@@ -1,0 +1,4375 @@
+{
+ "session": "S880",
+ "college": "Santa Ana College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 4,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_4.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql",
+ "batch": "plo_santa_ana_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_santa_ana_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/santa_ana.json"
+ ],
+ "counts": {
+  "records": 351,
+  "programs_filled": 69,
+  "outcomes_added": 205,
+  "by_rule": {
+   "own_page_own_number": {
+    "programs": 63,
+    "outcomes": 192,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 95,
+    "rule": "the record's own catalog page prints the set, with the record's control number"
+   },
+   "own_page_other_award": {
+    "programs": 3,
+    "outcomes": 5,
+    "flag": "outcomes_printed_under_another_award",
+    "confidence": 60,
+    "rule": "the record's catalog page prints the program under another award only"
+   },
+   "own_page_words_of_something_else": {
+    "programs": 3,
+    "outcomes": 8,
+    "flag": "outcomes_worded_for_something_else",
+    "confidence": 50,
+    "rule": "the record's own catalog page prints the set, and its words are the college's plans for the program or another program's outcomes"
+   }
+  },
+  "kept_as_they_are": 282,
+  "left_with_none": 0,
+  "left_with_none_by_reason": {}
+ },
+ "skipped": [
+  {
+   "control_number": "04185",
+   "title": "Biological Science",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04187",
+   "title": "Accounting",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04188",
+   "title": "Management",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04189",
+   "title": "Office Management",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04190",
+   "title": "Marketing",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04193",
+   "title": "Business Applications and Technology",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04194",
+   "title": "Journalism and Media Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04196",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04201",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04202",
+   "title": "Engineering Civil Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04203",
+   "title": "Engineering Mechanical Drafting and Design",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04207",
+   "title": "Medium/Heavy Truck Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04209",
+   "title": "Automotive Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04212",
+   "title": "Engineering Civil Drafting and Design",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04213",
+   "title": "CNC Machine Set Up and Operation",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04214",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04218",
+   "title": "Art",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04219",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04220",
+   "title": "Theatre Arts - Theatre Performance",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04221",
+   "title": "Theatre Arts - Technical Theatre",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04222",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04224",
+   "title": "Photography",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04225",
+   "title": "Modern Languages",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04230",
+   "title": "Pharmacy Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04236",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04237",
+   "title": "Paralegal",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04239",
+   "title": "Communication Studies",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04240",
+   "title": "Philosophy",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04241",
+   "title": "Library Technology",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04242",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04246",
+   "title": "Geology",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04247",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04249",
+   "title": "Criminal Justice Option",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04250",
+   "title": "Child Development - Emphasis in Expanded Learning and Recreation",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04253",
+   "title": "Women's Studies",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04256",
+   "title": "Economics",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04257",
+   "title": "History",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04258",
+   "title": "Geography",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04259",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "04260",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08692",
+   "title": "Entrepreneurship and Small Business",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08710",
+   "title": "American Sign Language",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08711",
+   "title": "Engineering Mechatronics",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08712",
+   "title": "Electric Heavy-Duty Vehicles",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08713",
+   "title": "Chassis Service Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08714",
+   "title": "Engine Performance and Electrical Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08715",
+   "title": "Engine Service Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08720",
+   "title": "Engineering CAD Drafting",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08722",
+   "title": "Conventional Machining Option",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08734",
+   "title": "Animation for Commercial Applications",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08737",
+   "title": "Nursing Pre-Nursing for the Bachelor’s in Nursing",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08739",
+   "title": "Fashion Design",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08740",
+   "title": "Fashion Merchandising",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08742",
+   "title": "Apparel Product Development and Technical Design",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08745",
+   "title": "Culinary Arts Foundation",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08747",
+   "title": "Fire Administration Option",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08749",
+   "title": "Fire Prevention Officer",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08752",
+   "title": "Public Fire Service Option",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09209",
+   "title": "International Business",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10549",
+   "title": "Administrative Fire Services Chief Officer",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10565",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10629",
+   "title": "Paralegal",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10658",
+   "title": "Television Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10659",
+   "title": "Broadcast Journalism",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10660",
+   "title": "Screenwriting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10664",
+   "title": "CNC Programmer Mastercam",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10665",
+   "title": "Graphic Design",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10667",
+   "title": "Dressmaking and Alterations Option",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10668",
+   "title": "Hospitality Foundation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "13446",
+   "title": "QuickBooks Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "13462",
+   "title": "Engine Performance Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15242",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16525",
+   "title": "Retail Management",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16536",
+   "title": "Digital Music Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16538",
+   "title": "Lighting Design and Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16619",
+   "title": "CNC Lathe Set Up and Operation",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16621",
+   "title": "CNC Milling Machine Set Up and Operation",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16974",
+   "title": "Broadcast Journalism",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17343",
+   "title": "Drive Train Service Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17350",
+   "title": "Fire Prevention Officer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17761",
+   "title": "Elementary Teacher Preparation (Pre-Professional)",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19391",
+   "title": "QuickBooks Bookkeeping",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19448",
+   "title": "Welding Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21748",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21749",
+   "title": "Entrepreneurship and Small Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21750",
+   "title": "International Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21751",
+   "title": "Business Applications and Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21752",
+   "title": "Microsoft Office Professional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21753",
+   "title": "Journalism and Media Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21754",
+   "title": "Digital Media Arts - UX Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21756",
+   "title": "Digital Media Arts - Production Artist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21757",
+   "title": "Computer Information Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21758",
+   "title": "Computer Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21766",
+   "title": "Engineering Civil Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21770",
+   "title": "Electric Heavy-Duty Vehicle Service",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21772",
+   "title": "Medium/Heavy Truck Service",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21773",
+   "title": "Engineering CAD Drafting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21774",
+   "title": "Engineering Mechanical Drafting and Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21775",
+   "title": "Engineering Civil Drafting and Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21776",
+   "title": "Engineering Mechatronics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21778",
+   "title": "CNC Lathe Set Up & Operation",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21779",
+   "title": "CNC Machine Set Up & Operation",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21782",
+   "title": "CNC Milling Machine Set Up & Operation",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21783",
+   "title": "CNC Programmer Mastercam",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21784",
+   "title": "Conventional Machining",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21786",
+   "title": "Dance",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21787",
+   "title": "Commercial Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21789",
+   "title": "Pharmacy Technology Advanced Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21790",
+   "title": "Fashion Design",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21791",
+   "title": "Fashion Merchandising",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21792",
+   "title": "Apparel Product Development and Technical Design",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21793",
+   "title": "Early Childhood Education Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21794",
+   "title": "Infant and Toddler Education and Development",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21795",
+   "title": "Library Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21796",
+   "title": "Law Enforcement Option",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21797",
+   "title": "Fire Administration Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24264",
+   "title": "Secondary Education (High School Equivalency Test Preparation)",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24362",
+   "title": "Childcare Workers",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24364",
+   "title": "Customer Service Representative",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24365",
+   "title": "General Office Clerk",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24384",
+   "title": "Introduction to Information Technology (IT)",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "24390",
+   "title": "Secretary/Administrative Assistant",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30752",
+   "title": "Human Services",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31980",
+   "title": "Earth Science",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32272",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32538",
+   "title": "Welding Technology - Structural Steel",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32681",
+   "title": "Vocational Construction Technology",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32998",
+   "title": "Biotechnology Biomanufacturing Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32999",
+   "title": "QC/QA Microbiology Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33169",
+   "title": "Fitness Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33187",
+   "title": "Adult Basic Education/Adult Secondary Education Writing Proficiency",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33188",
+   "title": "Adult Basic Education/Adult Secondary Education Math Proficiency",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33189",
+   "title": "Adult Basic Education",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33220",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33333",
+   "title": "Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33452",
+   "title": "Adult Basic Education/Adult Secondary Education Reading Proficiency",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33855",
+   "title": "Pathway to Law School",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33958",
+   "title": "Alternative Welding Processes",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35673",
+   "title": "Legal Office Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35705",
+   "title": "Legal Office Interpreting Spanish",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36411",
+   "title": "Quality Control and Inspection",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36454",
+   "title": "Medical Device Quality Assurance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36618",
+   "title": "ESL Core Beginning",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36828",
+   "title": "ESL Core Intermediate",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36829",
+   "title": "ESL Core Advanced",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36835",
+   "title": "ESL Enhanced Writing Capstone",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36880",
+   "title": "ESL Core Capstone",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37093",
+   "title": "ESL Core Literacy",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37094",
+   "title": "ESL Enhanced Speaking Capstone",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37095",
+   "title": "ESL Enhanced Civics",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37198",
+   "title": "English for Work",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37200",
+   "title": "ESL Transition to Adult Secondary Education (ASE)",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37238",
+   "title": "Enhanced English for Work",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38160",
+   "title": "Screen Performance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38177",
+   "title": "Leadership Capstone",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38621",
+   "title": "Personal Caregiver/Care Aide",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38623",
+   "title": "Spanish Literacy Core Capstone",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38680",
+   "title": "Hospitality Services",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38684",
+   "title": "Introduction to Biotechnology",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38701",
+   "title": "Agency Film Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38771",
+   "title": "Introduction to Pharmacy Technology",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39456",
+   "title": "Digital Literacy for Office and Administrative Support Worker",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39571",
+   "title": "Electric/Hybrid Vehicle Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39572",
+   "title": "Digital Literacy for Academic and Professional Success I",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39573",
+   "title": "Digital Literacy for Academic and Professional Success II",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39745",
+   "title": "Heating/Ventilation/Air Conditioning/Refrigeration (HVAC-R) Technology",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39746",
+   "title": "Line Cook",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39747",
+   "title": "Introduction to Machining",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39748",
+   "title": "Nursing Assistant",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39836",
+   "title": "IT Network and Security Operations",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39839",
+   "title": "IT Support Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39840",
+   "title": "IT Desktop and Server Operations",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40382",
+   "title": "Communication Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40412",
+   "title": "Advanced Culinary Arts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40473",
+   "title": "21st Century Leadership",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40485",
+   "title": "Spanish / English Interpretation and Translation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40490",
+   "title": "Drone Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40501",
+   "title": "Spanish / English Interpretation and Translation",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40502",
+   "title": "Vietnamese / English Interpretation and Translation",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40503",
+   "title": "Banking & Finance",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40506",
+   "title": "Alternative Powertrain Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40514",
+   "title": "QuickBooks - Tier 1",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40515",
+   "title": "QuickBooks - Tier 2",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40518",
+   "title": "Introduction to Automotive Technology",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40519",
+   "title": "Introduction to Welding Technology",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40520",
+   "title": "Introduction to Small Business and Entrepreneurship",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40527",
+   "title": "3D Fashion Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40528",
+   "title": "Secondary Education (Pre-Professional)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40541",
+   "title": "Career & Professional Success",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40542",
+   "title": "Introduction to Theatre Arts",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40726",
+   "title": "Vietnamese / English Interpretation and Translation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40732",
+   "title": "Adobe Applications for Business",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40783",
+   "title": "College Readiness",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40815",
+   "title": "Basic Law Enforcement Academy",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40917",
+   "title": "Adobe Web Projects for Business",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40937",
+   "title": "Office Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40949",
+   "title": "Introduction to Diesel",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41031",
+   "title": "Computer Fundamentals for Business",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41236",
+   "title": "Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41535",
+   "title": "Writing for Media",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41536",
+   "title": "Public Relations",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41537",
+   "title": "Musical Theatre Teaching - Music Emphasis",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41538",
+   "title": "Musical Theatre Teaching - Acting Emphasis",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41539",
+   "title": "Media Theory",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41540",
+   "title": "Engineering STEM Core",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41541",
+   "title": "Screendance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41683",
+   "title": "Welding Technology - Pipe Welding",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41686",
+   "title": "Data Analytics",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41687",
+   "title": "Child Care Administration and Leadership",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41688",
+   "title": "Remote Technology for Virtual Professionals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41697",
+   "title": "Leadership",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41698",
+   "title": "Developmentally Appropriate Discipline & Behavior Guidance for Young Children",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41699",
+   "title": "Early Childhood Associate Teacher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41700",
+   "title": "Trauma Informed Practices in Education",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41701",
+   "title": "STEAM (Science, Technology, Engineering, Arts, Math) for Early Childhood Educators",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41703",
+   "title": "Support for Students with Disabilities or Delays",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41704",
+   "title": "Expanded Learning and Recreation Program Leader",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41746",
+   "title": "Drone Cinematography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41747",
+   "title": "Narrative Film Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41947",
+   "title": "ESL College Reading and Writing",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41952",
+   "title": "ESL Writing and Developing a School Publication",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41954",
+   "title": "Introduction to Baking & Pastry Tier 1",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41955",
+   "title": "Introduction to Baking & Pastry Tier 2",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41957",
+   "title": "ESL Grammar for Better Writing",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42660",
+   "title": "Performance Emphasis",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42661",
+   "title": "Technical Theatre",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42733",
+   "title": "Costume Design and Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42819",
+   "title": "Mopar Automotive Technician",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42830",
+   "title": "Mopar Service Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42831",
+   "title": "Mopar Mechanical Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42832",
+   "title": "Mopar Fundamentals",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42833",
+   "title": "Mopar Drivability Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42834",
+   "title": "Mopar Advanced Systems",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42840",
+   "title": "Gas Tungsten Arc Welding",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42867",
+   "title": "Digital Marketing Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42879",
+   "title": "Musical Theatre Teaching",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42880",
+   "title": "Musical Theatre Teaching - Dance Emphasis",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42941",
+   "title": "Introduction to Digital Media",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43223",
+   "title": "Bus Operator/Driver",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43234",
+   "title": "Introduction to Drone Pilot",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43235",
+   "title": "Introduction to Fashion Design & Merchandising",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43592",
+   "title": "Certified Global Business Professional (CGBP) Exam Preparation & Practice",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43593",
+   "title": "Introduction to Automotive Technology Systems & Engines",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43597",
+   "title": "Introduction to Automotive Technology Systems, Engines, & Transmissions",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43717",
+   "title": "Photojournalism",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43721",
+   "title": "Multimedia Journalism",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43764",
+   "title": "Information Technology (IT) Basics",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43816",
+   "title": "Automotive Essentials",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43991",
+   "title": "Legal Office Interpreting Vietnamese",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44403",
+   "title": "Backend Engineering",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44404",
+   "title": "Artificial Intelligence",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44529",
+   "title": "Culinary Nutrition",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44668",
+   "title": "Archives and Digital Collections",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44679",
+   "title": "Python Programming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44680",
+   "title": "Java Programming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44682",
+   "title": "Introduction to Commercial Dance - Level II Series",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44684",
+   "title": "Introduction to Commercial Dance - Level I Series",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44691",
+   "title": "Modern Policing",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44692",
+   "title": "Human Resources Management",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44796",
+   "title": "Archives and Digital Collections",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44923",
+   "title": "Survey of International Business",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44965",
+   "title": "Fullstack Web Developer",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44976",
+   "title": "Human Resources Management",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45019",
+   "title": "Database Management Systems",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45020",
+   "title": "Data Analytics",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45021",
+   "title": "Machine Learning",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45135",
+   "title": "Commercial Dance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45643",
+   "title": "Drone Technology",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45644",
+   "title": "Artificial Intelligence (AI) for Business",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45657",
+   "title": "Artificial Intelligence (AI) for Business",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45803",
+   "title": "Acute Care Nursing Assistant",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45888",
+   "title": "Introduction to Dance - Level II Series",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45904",
+   "title": "Human Resources Assistant",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45907",
+   "title": "Sexuality, Gender, and LGBTQ+ Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46082",
+   "title": "Introduction to Electric and Hybrid Vehicles",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46084",
+   "title": "Mental Health and Wellness Career Pathways",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46111",
+   "title": "Foundation of Commercial Dance – Level 1",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46112",
+   "title": "Foundation of Commercial Dance – Level 2",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46120",
+   "title": "Introduction to Dance - Level I Series",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46121",
+   "title": "Introduction to Dance - Level I Series",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46216",
+   "title": "Social Work and Human Services",
+   "award": "A.A- T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46373",
+   "title": "Banking & Finance",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "04200",
+   "title": "Kinesiology",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35919",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35919",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to describe the role of Kinesiology/Physical Education in health promotion and disease prevention.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to demonstrate competence in several physical activities and proficiency in at least 1 physical activty.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to examine personal health-related behavioral patterns, select goals, and formulate appropriate health and fitness strategies.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to synthesize knowledge of the 6 dimensionsof well being to discriminate between healhy and detrimental lifestyle choices.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04226",
+   "title": "Nursing-Registered Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35877",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36141/35877",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "The Program Learning Outcome is that graduates will function knowledgeably, safely, and effectively in nursing practice within a variety of health care settings and will be qualified for the Registered Nursing (RN) licensing examination.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "The End-Of-Program Student Learning Outcomes - The student will: a. Modify the nursing process to meet the patient's needs b. Select theories for nursing practice to provide individualized care c. Design health care teaching d. Utilize effective verbal and non-verbal communication e. Delegate appropriately f. Practice accountability and responsibility g. Grow in professional development, and h. Operate as a patient advocate.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04227",
+   "title": "Medical Assistant - Administrative / Clinical",
+   "award": "A.S. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35882",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36138/35882",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of an Associate Degree of Science, graduates will demonstrate proficiency in speaking, reading, and writing when communicating with patients and healthcare team, critically think and adapt, and logically problem-solve administrative and clinical issues in healthcare settings, and exhibit workforce preparation as a Medical Assistant for an entry-level healthcare career. Communication Skills: Medical Assistant proficiency in speaking, reading, and writing communication for healthcare team, co-workers, and patients. Think and Reasoning: Medical Assistant logical problem-solving for administrative and clinical issues inthe health care environment, demonstrating professionalism, creativity, and equitableanalysis. Information Management: Medical Assistant positive adaptation to change and technology in healthcare systems and delivery of care. Diversity: Medical Assistant inter-relational model for themulticultural healthcare system with respect, compassion, and empathy in the provision ofservices for people of many cultures. Civic Responsibility: Medical Assistant engagement in activities that promote awareness, health, and safety, such as CPR and First Aid Training. Life Skills: Medical Assistant responsibility for personal health and well-being and ability to collaborate within the health / illness continuum effectively. Careers: Medical Assistant employability forentry-level Medical Assistant healthcare career upon completion of the certificate and/or degree option.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04235",
+   "title": "Child Development - Emphasis in Early Childhood Education Teacher Preparation",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36025",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36025",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of early childhood curriculum, program practices, and the development of young children.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04238",
+   "title": "English",
+   "award": "A.A. Degree",
+   "rule": "own_page_other_award",
+   "flag": "outcomes_printed_under_another_award",
+   "confidence": 60,
+   "why": "the page is the transfer degree's, which the state lists apart (32436)",
+   "printed": "35925",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate the ability to read and analyze a text, not limited to written fiction.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "produce a college-level essay addressing the concerns of a given assignment.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "use appropriately chosen research material that is documented and cited correctly in MLA format.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04244",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "rule": "own_page_other_award",
+   "flag": "outcomes_printed_under_another_award",
+   "confidence": 60,
+   "why": "the page is the transfer degree's, Physics 2.0, which the state lists apart (46226)",
+   "printed": "36342",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/36342",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will develop communication via coherent and succinct scientific writing, creative and critical thought for problem solving, and technological competence in the use of computerized sensors, software, and programming for scientific purposes.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04245",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "rule": "own_page_other_award",
+   "flag": "outcomes_printed_under_another_award",
+   "confidence": 60,
+   "why": "the page is the transfer degree's, which the state lists apart (35021)",
+   "printed": "36007",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36007",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will develop proficiency and knowledge of chemistry concepts, laboratory techniques and experimental data collection/analysis.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04255",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35955",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35955",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will gain the ability to work effectively with increasingly diverse populations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students shall learn to analyze the societal, institutional, and systemic racial impacts of law, politics, culture, and public policy.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will gain knowledge about diverse human behavior and communities.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students shall develop cultural competency, central to living in and understanding the surrounding world.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will critically engage with the cultural and intellectual contributions of people of color.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students shall actively critically analyze Ethnic Studies perspectives, theories, and themes.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will analyze and evaluate the social, cultural, and political concepts central to the experiences of communities of color.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Students shall develop and foster research techniques founded on anti-oppressive, anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research with communities of color.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within communities of color.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Students shall develop an awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency and self-affirmation.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "07485",
+   "title": "Occupational Therapy Assistant",
+   "award": "A.S. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35869",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36143/35869",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Be prepared for employment as Occupational Therapy Assistants.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Pass the National Board for Certification in Occupational Therapy (NBCOT) certification examination for occupational therapy assistants within 1 year of graduation.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08708",
+   "title": "Digital Publishing",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36052",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36052",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply design, typography, and layout principles to create projects for print, web, and multimedia.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate Adobe Creative Cloud applications to produce cohesive digital publishing projects that meet business and industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use AI tools such as Adobe Firefly and Adobe Express to enhance creativity, streamline workflow, and improve design efficiency.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Prepare for Adobe Certified Professional (ACP) exams to demonstrate advanced technical proficiency in multiple Adobe applications.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08709",
+   "title": "Microsoft Office Professional",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36055",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36055",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create, manage, and present professional business documents, spreadsheets, presentations, and databases using Microsoft 365 applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Integrate advanced features of Word, Excel, PowerPoint, Outlook, Teams, and Access to complete comprehensive business and data projects.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use AI tools such as Microsoft Copilot and ChatGPT to enhance productivity, analysis, and creative design in business documents and communication.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply advanced file management, data organization, and collaboration techniques using OneDrive, OneNote, Teams, and Adobe Acrobat.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Prepare for Microsoft Office Specialist (MOS) Expert-level and Adobe Certified Professional (ACP) certification exams in Acrobat to demonstrate advanced technical proficiency for administrative and business technology careers.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08743",
+   "title": "Child Development - Emphasis in Early Childhood and Elementary Teacher Preparation  (Pre-Professional)",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36026",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36026",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of early childhood curriculum, program practices, and the development of young children.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08754",
+   "title": "Black Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35953",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35953",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will apply a trans-disciplinary approach to the study of African/Black Americans.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students shall analyze and evaluate the social, cultural, and political concepts central to the experiences of African/Black Americans.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will assess the historical, literary, and artistic contributions of African/Black Americans to American society and culture.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students shall compare and contrast the various approaches and methodologies employed to study the experiences of African/Black Americans.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will analyze the concepts of economic empowerment and self-determination in relation to the African/Black American community.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students shall analyze the impact of public policy on the African/Black American family, past and present.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students willexamine trends in the organization of Black Studies, patterns in courses on the Black experience, African American Studies, the African American experience, issues of Afro-centricity, Africology, Black Power, et cetera.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Students shall develop and foster research techniques founded on anti-oppressive,anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research within the African/Black American communities.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within the African/Black American communities.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Students shall developan awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency, and self-affirmation.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08755",
+   "title": "Chicana/Chicano Studies",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35954",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35954",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will apply a trans-disciplinaryapproach to the study of Chicana/Chicano communites.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students shall demonstrate knowledge of the history and contemporary developments in the field of Chicana/Chicano Studies.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will compare and contrast the various approaches and methodologies employed to study the experiences ofthe Chicana/Chicano community to correlate shortcomings and successes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students shall learn key roles the Chicana/Chicano community has played in creating and shaping the United States from inception to present day.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will unpack, dissect, comprehend, and apply the differences between cultural identifiers (i.e., Chicana/Chicano, American Mexican, Mexican American, Hispanic, et cetera).",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students shall analyze the impact of public policy on the Chicana/Chicano family, past and present.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will analyze and evaluate the social, cultural, and political concepts central to the experiences of the Chicana/Chicano community.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Students shall develop and foster research techniques founded on anti-oppressive,anti-racist, anti-colonial, anti-suppressive, and anti-repressive methodologies for participatory research within Chicana/Chicano communities.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Students will actively engage with anti-oppressive, anti-racist, anti-colonial, anti-suppressive, anti-repressive, self-determination, liberation, decolonization, sovereignty, and resiliency issues to create practices and movements founded on these ideals within Chicana/Chicano communities.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Students shall developan awareness of resistance, social justice, liberation, progression, evolution, healing, resiliency, emphasizing agency, and self-affirmation.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "12242",
+   "title": "Speech-Language Pathology Assistant",
+   "award": "A.S. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36210",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36152/36210",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be prepared for employment as Speech-Language Pathology Assistants.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will meet the State of California registration requirements for Speech-Language Pathology Assistant.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18580",
+   "title": "Liberal Arts American Studies Emphasis",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36263",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36263",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will study American culture as a whole from various perspectives.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will examine the formation of our country while recognizing the diversity of our culture.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18581",
+   "title": "Liberal Arts Arts, Humanities and Communications Emphasis",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36264",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36264",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will evaluate and interpret the ways in which people through the ages and in different cultures have expressed their experiences and interpretations of the world around them through artistic and cultural creation.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will appraise aesthetic understanding and formulate these concepts when constructing value judgements.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18582",
+   "title": "Liberal Arts Business and Technology Emphasis",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36265",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36265",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will critique and analyze the place of business and technology within the global economy.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will examine the integration of theory and practice within the fields of business and technology.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18583",
+   "title": "Liberal Arts Mathematics and Science Emphasis",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36267",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36267",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will express and manipulate quantitative information in verbal, numeric, graphic and symbolic form.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will understand the influence that the acquisition of scientific knowledge has on the development of the world's civilizations.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18584",
+   "title": "Liberal Arts Social and Behavioral Sciences Emphasis",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36268",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36268",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will evaluate how individuals, socities, and social subgroups operate.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will apply the principles, methodologies, value systems, ethics, and thought processes employed by human inquiry.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18780",
+   "title": "Pharmacy Technology Basic Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35866",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36145/35866",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Construct an effectiveresume for Pharmacy Technician job interviews.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply forlicensing as a Pharmacy Technician withthe California Board of Pharmacy in a timely manner.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply for the Pharmacy Technician Certification Board Exam.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19268",
+   "title": "Liberal Arts Kinesiology and Wellness Emphasis",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36266",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36266",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will develop and demonstrate an understanding of the mechanics of the human body as it relates to the promotion of a healthy lifestyle.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate knowledge of a range of physical activities.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19447",
+   "title": "Medical Assistant - Administrative / Clinical",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35883",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36138/35883",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communication Skills:Medical Assistant proficiency in speaking, reading, and writing communication for healthcare team, co-workers, and patients.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Think and Reasoning: Medical Assistant logical problem-solving for administrative and clinical issues inthe health care environment, demonstrating professionalism, creativity, and equitableanalysis.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Information Management: Medical Assistant positive adaptation to change and technology in healthcare systems and delivery of care.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Diversity: Medical Assistant inter-relational model for themulticultural healthcare system with respect, compassion, and empathy in the provision ofservices for people of many cultures.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Civic Responsibility:Medical Assistant engagement in activities that promote awareness, health, and safety, such as CPR and First Aid Training.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Life Skills: Medical Assistant responsibility for personal health and well-being and ability to collaborate within the health / illness continuum effectively.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Careers: Medical Assistant employability forentry-level Medical Assistant healthcare career upon completion of the certificate and/or degree option.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21755",
+   "title": "Digital Publishing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36051",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36051",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and produce professional publishing and marketing materials using Adobe Creative Cloud applications.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply design principles and technical standards for print, web, and multimedia projects.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate typography, graphics, and page layout to meet business and industry standards.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use AI-powered Adobe tools such as Firefly and Express to enhance creativity, workflow, and design outcomes.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Prepare for Adobe Certified Professional (ACP) exams in Photoshop, Illustrator, InDesign, Dreamweaver, and Acrobat.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21798",
+   "title": "Public Fire Service Option",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35940",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36126/35940",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the occupational knowledge and technical skills needed to perform the duties of a Fire Fighter I which is based upon NFPA 1001: Standard for Fire Fighter Professional Qualifications (2019) and California State Fire Training's Fire Fighter 1 (2019).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the occupational knowledge and technical skills required to carry out the duties of a Wildland Firefighter, based upon NFPA 1051: Standard for Wildland Firefighting Personnel Professional Qualifications (2016).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the occupational knowledge and technical skills needed to carry out the duties of Haz Mat/WMD Emergency Responder based upon NFPA 1072: Standard for Hazardous Materials/Weapons of Mass Destruction Emergency Response Personnel Professional Qualifications (2017).",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30640",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36211",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36151/36211",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will identify, contrast and apply the methods and theoretical perspectives in sociology utilized to explain social interaction and social structure, including the analysis of social problems.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30670",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35853",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36150/35853",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate familiarity with the major concepts, theoretical perspectives, research methods, core empirical findings, career pathways, and historic trends in psychology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand the impact of diversity on psychological research, theory and application, including (but not limited to): age, race, ethnicity, culture, gender, socio-economic status, disability, and sexual orientation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Have an understanding of the relationship between biology and psychological processes as it relates to typical, atypical, and psychopathological behavior and mental processes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Be able to think critically and objectively, problem-solve, and employ the scientific method of inquiry to address psychological questions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Be able to conduct academic research, understand the logic of statistical methods, and determine the validity and relevance of the research literature.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Be able to conduct descriptive and inferential statistics on data sets, understand the logic of hypothesis testing and apply this logic to the evaluation and interpretation of research data and findings.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Have an understanding of the logic of hypothesis testing and apply this logic to the evaluation and interpretation of research data and findings",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Be able adequately distinguishing between primary and secondary sources and communicate in writing using the standards and conventions of the American Psychological Association.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31137",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36222",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36222",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Pass the audition or interviewprocess in the areas of performance or technical theatre and be placed at the junior level upon transfer to California State University Fullerton, California State University Long Beach, orother four-year institutions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Participate in the creation and presentation of public performances of theatre to gain an understanding of the processes and collaborative nature of the art form.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop an understanding of the interaction between script, actor, audience, and the areas of scenery, lighting, sound, and costuming.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31859",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35855",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36149/35855",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who complete an AA/AAT in Political Science will demonstrate an understanding of American and international political institutions",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31887",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36952",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/36952",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify elements of diversity and diverse learning styles in student populations and discover how teachers and schools can promote learning for all students.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency in 14 content areas required for subject matter competency for elementary teachers.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32050",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35881",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36140/35881",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Displaycompetency and artistry, throughexperience, in the creation and presentation of public performances of music.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Performproficiently (at the sophomore level)on their primary instrument in a 20-minute public recital. They will pass placement tests on their primary instrument, and be accepted at Cal State, UC, or other four-year institutions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of music theory, piano, harmony and musicianship at thefinal level of a traditional lower division music sequence. They will pass placement tests in the areas of music theory and musicianship and be placed at the junior levelupon transfer to the Cal State, UC, or other four-year institutions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate, through public performance, a proficiency, at the sophomore level, on their primary instrument that allows them to perform, accurately and musically, within a large ensemble.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate proficiency performing in a vocal, or instrumental ensemble, to be able to continue their involvement in music, in a performance ensemble, within the greater community.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32062",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "29644",
+   "address": "https://sac.curriqunet.com/Catalog/archive/19/iq/28133/29901/29644",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will apply concepts and principles of Calculus to perform computations and solve problems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will create, use and analyze graphical representations of mathematical relationships.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will communicate their mathematical knowledge and understanding of mathematical concepts.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32063",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36031",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36031",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a knowledge base of early childhood and development of young children 3-5 years old.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply the knowledge base of theory to practice through thoughtful reflections on classroom observations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate main philosophical and sociological ideas and trends that have influenced education as well as be able to analyze their application and importance for teaching today.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32096",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35920",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35920",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will apply scientific foundations to understanding human movement.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will discuss the importance of physical activity in daily life and the implications for Kinesiology-related careers.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate competence in 3 areas of physical activity experience.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Studentswillbeabletocompareandcontrastthemanysub-disciplinesofKinesiology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "StudentswillbeabletoexpressthenatureanddemandsofKinesiology-relatedoccupations.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32144",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35577",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36128/35577",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate proficiency and knowledge with regards to the physical structure of the Earth and the materials that make up the Earth through the paradigm of plate tectonics.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32146",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36081",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36081",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a working knowledge of the vocabulary of art, its materials, tools, and techniques.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate skills in formal analysis and comparison/contrast of art works, artistic theory and criticism in oral and written form.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate a general knowledge of history, its themes and chronology that are reflected in world art of the various periods of time.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32148",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35927",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36130/35927",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will apply the basic principles of journalism such as accuracy, fairness, and public service",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate an understanding of the history and role of professionals and institutions in shaping communications and be able to discuss the legal and ethical underpinnings of U.S. Mass Media",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will research news stories using a variety of sources and evaluate the accuracy of information sources.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32255",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36002",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36113/36002",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop critical thinking and ethical reasoning regarding criminal justice issues.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate career opportunities in the criminal justice field.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32343",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35923",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36127/35923",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will recognize the interrelatedness of the components of the earth system, processes, and human characteristics found on the planet and analyze these from a spatial perspective and through the use of the scientific method.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32395",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35912",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36129/35912",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who participate in SAC?s history program will complete necessary requirements to complete their academic degrees or transfer to a 4-year institution, while simultaneously acquiring knowledge and skills that will help them participate more fully in their workplace and in their community.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students in SAC?s History Program will gain an understanding of social, historical, and political situations of the past in order to place current local, national, and international events in an historical context.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students in SAC?s History Program will apply critical thinking in the creation, analysis and interpretation of past and current events, and will demonstrate their thinking and reasoning skills by completing a variety of assigned exercises.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32436",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35925",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "demonstrate the ability to read and analyze a text, not limited to written fiction.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "produce a college-level essay addressing the concerns of a given assignment.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "use appropriately chosen research material that is documented and cited correctly in MLA format.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32533",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36270",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36175/36270",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "In addition to transfer preparation, upon completion of this major students will be able to: Utilize the language for basic and advanced communication. Integrate grammatical structures in academic Spanish reading and writing. Understand the historical and cultural context of language development. Demonstrate knowledge of general social and economic factors affecting language development. Demonstrate familiarity with major contemporary dialectical diversity. Interpret literary historical periods and develop skills in literary analysis.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32959",
+   "title": "Biotechnology Laboratory Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_words_of_something_else",
+   "flag": "outcomes_worded_for_something_else",
+   "confidence": 50,
+   "why": "its lines are the college's plans, such as 10 students completing by 2026",
+   "printed": "36043",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36043",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Offer a Certificate of Achievement for a Biotechnology Lab Technician at Santa Ana College (SAC) in collaboration with Santiago Canyon College (SCC) Fullerton College (FC), and Irvine Valley College (IVC).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop further industry involvement and internship opportunities for students.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Have 10 student completers for Biotechnology Lab Technician Certificate by 2026.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32989",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "29617",
+   "address": "https://sac.curriqunet.com/Catalog/archive/19/iq/28133/29912/29617",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will develop communication via coherent and succinct scientific writing, creative and critical thought for problem solving, and technological competence in the use of computerized sensors, software, and programming for scientific purposes.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33057",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36086",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36086",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will recognize and analyze the complex diversity of humans and their ancestors by examining our biological, cultural, and evolutionary adaptation utilizing the scientific method.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33690",
+   "title": "Biotechnology",
+   "award": "A.S. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36040",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36040",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will know how genetically engineer a gene, subclone and express it to obtain a purified sample of a genetically engineered protein.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "34014",
+   "title": "Occupational Studies",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36502",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/35541/36502",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate advanced mastery of occupational therapy assistant (OTA) clinical skills, including clinical reasoning, that follow the guidelines established in the Occupational Therapy Practice Framework: Domain and Process.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will relate theory and research to clinical practice areas.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will provide OTA services that meet the community needs of diverse populations demonstrating sensitivity and empathy.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will participate in advocacy for clients in clinical and community settings.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35021",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36007",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36007",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will develop proficiency and knowledge of chemistry concepts, laboratory techniques and experimental data collection/analysis.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35134",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36039",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36039",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will successfully complete the sequence of biology courses needed for transfer (Biology 211 and 212, or Biology 211 and 214).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will successfully transfer to universities.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35555",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35977",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36119/35977",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students who complete an AAT in Economics will: Utilize microeconomic or macroeconomic theory to analyze a specific economic scenario. Utilize data to gain insight into a specific economic relationship. Utilize economic history and/or the history of economic ideas to inform a comprehensive understanding of a current economic perspective or event.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35672",
+   "title": "Commercial Art: Mural & Illustration",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36408",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36408",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop a portfolio of personal artwork work rooted in the creative career path that the student chooses",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create a unified composition with a clear understanding of the design elements (line, shape, texture, value, space, and color), The design principles (unity/variety, balance, emphasis/focal point) and the design devices (size, placement, and rhythm).",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Increase and develop skills in both traditional and digital techniques including visual composition, mural painting, illustration, sign painting, and fine art painting while integrating historical, traditional and contemporary illustration and /or mural painting styles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply the mural creation process, from concept and composition through drawing, transferring design to site-specific locations or portable panels, painting, and post-production.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Utilize training specific to mural painting including composing designs digitally for large application, how to prepare exterior walls for murals, specialized paints and protective coatings, safety measures and specialized equipment.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35674",
+   "title": "CPA - Accounting Subjects",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36094",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36094",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Illustrate understanding ofaccounting conceptsthrough examination and practical exercises.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prepare accounting financials based upon accounting principles.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35675",
+   "title": "CPA - Accounting Study & Ethics",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36093",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36093",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate accounting and business concepts in the certificate classes through examination and practical exercises.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Prepare accounting and business reports based upon relevant accounting and business principles.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35698",
+   "title": "Film, Television and Electronic Media",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35987",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35987",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of the AS-T in Film, Television and Electronic Media, students will demonstratethe various skills associatedwith the production, and post production of films, television and digitalmedia.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will acquire the knowledge and technical skills required for academic and professional success in related areas.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35703",
+   "title": "CPA - Business Subjects",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36095",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36095",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "illustrate their understanding ofbusiness conceptsthrough examination and practical exercises.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate the use of the Microsoft suite (Word, PowerPoint and Excel) in their completion of assignments.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35983",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35875",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35875",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and analyze credible research on nutrition-related topics.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39987",
+   "title": "Law, Public Policy and Society",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35913",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36132/35913",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze social science concepts and theories",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate diverse viewpoints related to the human experience",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Produce evidence-based arguments",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40653",
+   "title": "Hospitality Management",
+   "award": "A.S. T Degree",
+   "rule": "own_page_words_of_something_else",
+   "flag": "outcomes_worded_for_something_else",
+   "confidence": 50,
+   "why": "its lines are those of Nutrition and Dietetics (35983), word for word",
+   "printed": "35873",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35873",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify components of a healthy diet and lifestyle that lead to optimal health and chronic disease prevention.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze an individual’s nutritional status and make appropriate dietary recommendations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and analyze credible research on nutrition-related topics.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41030",
+   "title": "Digital Design for Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36050",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36050",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design and produce digital business and marketing projects using Adobe Photoshop and InDesign.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply creative, branding, and layout principles to develop professional print and digital marketing materials.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate web, SEO, and social media tools to promote freelance or small business services.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply business and project management practices including pricing, contracts, and client communication.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use AI-powered design tools within Adobe Creative Cloud applications to enhance creativity and improve workflow efficiency.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Prepare for Adobe Certified Professional (ACP) exams in Photoshop and InDesign.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41816",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36282",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36106/36282",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "communicate business and financial information in a clear, concise, and well organized manner.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "apply financial, accounting, and business knowledge to collaborate with others toward a common goal.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "integrate core concepts and theories across functional areas of business.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41874",
+   "title": "Biotechnology Lab Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "own_page_words_of_something_else",
+   "flag": "outcomes_worded_for_something_else",
+   "confidence": 50,
+   "why": "its lines are the college's plans, such as offering the certificate with three other colleges",
+   "printed": "36042",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36042",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Offer a Certificate of Achievement for a Biotechnology Lab Assistant at Santa Ana College (SAC) in collaboration with Santiago Canyon College (SCC) Fullerton College (FC), and Irvine Valley College (IVC)",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Integrate existing courses (e.g. chemistry) with biotechnology courses to support the industry needs and provide students with entry level lab skills for employment opportunities or continued course work in academia.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42818",
+   "title": "Introduction to ASL-English Interpreting",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36088",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36101/36088",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply receptive and expressive skills in maintaining an ongoing dialogue in American Sign Language with fluent users.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify and explain the Deaf experience from cultural, educational, linguistic, sociological, psychological, and multicultural perspectives.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe the requirements, roles, and responsibilities of an ASL/English interpreter for the deaf, the skills and further education and training necessary to be a member of the profession.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Interpret a brief passage in American Sign Language to English and in English to American Sign Language that accurately reflects the meaning of the passage.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43224",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36011",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36110/36011",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use messages to generate meanings within and across various contexts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Employ communication theories, perspectives, principles, and concepts.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Create messages appropriate to the audience, purpose, and context.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to accomplish communicative goals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply ethical communication principles and practices.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45272",
+   "title": "Child and Adolescent Development",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35574",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/35574",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the perspectives, theories, research methods, and core concepts of child development as an area of scientific inquiry.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze biological, psychological and environmental influences used to study child and adolescent development.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate different perspectives that affect the growth and socialization experiences of children and adolescents.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45342",
+   "title": "Paralegal Studies",
+   "award": "Baccalaureate of Arts (B.A.) Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35543",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36144/35543",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to critically analyze and evaluate legal systems and sources of law, apply advanced electronic research techniques, manage complex legal projects, and create comprehensive strategies for civil discovery processes.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will have technical and practical skills to evaluate, create, and safeguard information that is electronically created, stored, collected, reviewed, produced, and encountered in the criminal and civil litigation process, as part of transactional work, or within the legal profession.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate advanced proficiency in paralegal roles and duties, including client communication and legal ethics as established by the California Business and Professions Code Section 6450 and the California Rules of Professional Conduct for Attorneys.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46132",
+   "title": "Elementary Teacher Education:  Integrated Programs",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "35975",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/35975",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in multiple content areas required for subject matter competency for elementary teachers.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify the different ways students learn and explore how educators and schools can support learning for every student.",
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46226",
+   "title": "Physics 2.0",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36342",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/36342",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will develop communication via coherent and succinct scientific writing, creative and critical thought for problem solving, and technological competence in the use of computerized sensors, software, and programming for scientific purposes.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46269",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36346",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36137/36346",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will apply concepts and principles of Calculus to perform computations and solve problems.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46284",
+   "title": "Automotive Technology",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "36485",
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36485",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate proficient knowledge of advanced mechanical and electrical systems found on modern automobiles and other vehicles as designated by Automotive Service Excellence (ASE) standards and guidelines.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate career and technical-based skills focused on advanced transportation technologies in preparation for employment at an original equipment manufacturer (OEM) facility or other transportation-related facility.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will explain the various career options found at original equipment manufacturers (OEMs), transportation repair facilities, or within education sectors and discuss the requirements and expectations needed for successful employment.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_4_rollback.sql through kb/migrations/.apply: its Santa Ana College statement empties the 69 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_santa_ana_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-28T00:01Z",
+  "rows_with_no_outcome": 69,
+  "same_records_as_committed": true,
+  "trial": "the statement's own expression as a SELECT on eight rows of the round: the list it leaves is the printed set, nothing else in the record or in checks changes, and the undo gives back the row as it was"
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_santa_ana_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 69,
+  "with_outcomes": 69,
+  "outcomes": 205
+ },
+ "live_select_result": null
+}

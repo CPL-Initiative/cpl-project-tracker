@@ -129,7 +129,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Design and assess health promotion and disease prevention strategies, creating evidence-based treatment plans for conditions like substance abuse and chronic diseases, with a focus on biological and behavioral interventions.",
+    "Apply basic epidemiological principles to study disease patterns, assess health data, and formulate evidence-based solutions for diverse populations.",
+    "Demonstrate effective communication, critical thinking, and problem-solving skills essential for addressing contemporary public health challenges and improving health outcomes.",
+    "Integrate insights of cellular and physiological processes, chemical reactions, and anatomical structures to interpret health data and inform clinical decisions.",
+    "Explain and apply how social, political, behavioral, cultural, environmental, and economic factors impact public health, the health status of individuals and populations, and the healthcare delivery systems in the United States."
+   ],
    "careers": []
   },
   "blocks": [
@@ -389,5 +395,64 @@
    "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
   }
  ],
- "read_run": 39931703521
+ "read_run": 39931703521,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_hartnell_20261227",
+  "flag": "outcomes_of_the_programs_newer_version",
+  "confidence": 65,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_of_two_versions",
+  "why": "the page is the newer version's (Public Health, 44729), which the state lists as active",
+  "source": {
+   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/general-aoYks",
+   "heading": "Program Outcomes",
+   "printed_title": "Public Health for Transfer",
+   "printed_award": "A.S. - T Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/hartnell.json",
+   "key": "AST.PH2"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and assess health promotion and disease prevention strategies, creating evidence-based treatment plans for conditions like substance abuse and chronic diseases, with a focus on biological and behavioral interventions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply basic epidemiological principles to study disease patterns, assess health data, and formulate evidence-based solutions for diverse populations.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate effective communication, critical thinking, and problem-solving skills essential for addressing contemporary public health challenges and improving health outcomes.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Integrate insights of cellular and physiological processes, chemical reactions, and anatomical structures to interpret health data and inform clinical decisions.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Explain and apply how social, political, behavioral, cultural, environmental, and economic factors impact public health, the health status of individuals and populations, and the healthcare delivery systems in the United States.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

@@ -139,7 +139,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate shop safety.",
+    "operate turning and milling machines proficiently.",
+    "operate computer numerical control machines.",
+    "demonstrate basic precision measurement.",
+    "interpret blueprints and shop drawings.",
+    "differentiate industrial materials."
+   ],
    "careers": []
   },
   "blocks": [
@@ -307,5 +314,70 @@
    "Section heading is inferred from the program title and award; no heading is printed in the extracted text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3349",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Machine Tool Technology",
+   "printed_award": "Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3349"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate shop safety.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "operate turning and milling machines proficiently.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "operate computer numerical control machines.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "demonstrate basic precision measurement.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "interpret blueprints and shop drawings.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "differentiate industrial materials.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

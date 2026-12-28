@@ -163,7 +163,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate the ability to read and analyze a text, not limited to written fiction.",
+    "produce a college-level essay addressing the concerns of a given assignment.",
+    "use appropriately chosen research material that is documented and cited correctly in MLA format."
+   ],
    "careers": []
   },
   "blocks": [
@@ -439,5 +443,50 @@
    "No total for the major, no degree total, no GE pattern, no outcomes and no careers appear in the provided text (possibly due to truncation)."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_printed_under_another_award",
+  "confidence": 60,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_other_award",
+  "why": "the page is the transfer degree's, which the state lists apart (32436)",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "English",
+   "printed_award": "A.A.-T Degree for Transfer",
+   "printed_control_number": "32436",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35925"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate the ability to read and analyze a text, not limited to written fiction.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "produce a college-level essay addressing the concerns of a given assignment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "use appropriately chosen research material that is documented and cited correctly in MLA format.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

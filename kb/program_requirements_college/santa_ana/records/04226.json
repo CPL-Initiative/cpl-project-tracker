@@ -124,7 +124,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "The Program Learning Outcome is that graduates will function knowledgeably, safely, and effectively in nursing practice within a variety of health care settings and will be qualified for the Registered Nursing (RN) licensing examination.",
+    "The End-Of-Program Student Learning Outcomes - The student will: a. Modify the nursing process to meet the patient's needs b. Select theories for nursing practice to provide individualized care c. Design health care teaching d. Utilize effective verbal and non-verbal communication e. Delegate appropriately f. Practice accountability and responsibility g. Grow in professional development, and h. Operate as a patient advocate."
+   ],
    "careers": [
     "Registered Nurse (RN)"
    ]
@@ -427,5 +430,42 @@
    "No program learning outcomes printed in the text. Catalog text is truncated at the end of the Summary."
   ]
  },
- "extracted_run": "38843461766"
+ "extracted_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36141/35877",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Nursing-Registered Nursing",
+   "printed_award": "A.S. Degree",
+   "printed_control_number": "04226",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "35877"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "The Program Learning Outcome is that graduates will function knowledgeably, safely, and effectively in nursing practice within a variety of health care settings and will be qualified for the Registered Nursing (RN) licensing examination.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "The End-Of-Program Student Learning Outcomes - The student will: a. Modify the nursing process to meet the patient's needs b. Select theories for nursing practice to provide individualized care c. Design health care teaching d. Utilize effective verbal and non-verbal communication e. Delegate appropriately f. Practice accountability and responsibility g. Grow in professional development, and h. Operate as a patient advocate.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

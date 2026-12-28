@@ -179,7 +179,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will evaluate and interpret the ways in which people through the ages and in different cultures have expressed their experiences and interpretations of the world around them through artistic and cultural creation.",
+    "Students will appraise aesthetic understanding and formulate these concepts when constructing value judgements."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1255,5 +1258,42 @@
    "words": "Complete a minimum of 18 units from a single Area of Emphasis"
   }
  ],
- "read_run": "38843461766"
+ "read_run": "38843461766",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_ana_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36264",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Liberal Arts Arts, Humanities and Communications Emphasis",
+   "printed_award": "A.A. Degree",
+   "printed_control_number": "18581",
+   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
+   "key": "36264"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will evaluate and interpret the ways in which people through the ages and in different cultures have expressed their experiences and interpretations of the world around them through artistic and cultural creation.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will appraise aesthetic understanding and formulate these concepts when constructing value judgements.",
+    "lines": [
+     3
+    ]
+   }
+  ]
+ }
 }

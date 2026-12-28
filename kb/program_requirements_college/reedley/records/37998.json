@@ -133,7 +133,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Prepare students with the knowledge and skills required to succeed in the study of sociology.",
+    "Provide students with the skills for critical thinking and perceptive reading.",
+    "Provide students with the skills for sociological analysis."
+   ],
    "careers": []
   },
   "blocks": [
@@ -287,5 +291,49 @@
    "No general education pattern, degree total, outcomes, or careers are printed in the extracted text."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "39616074283",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_reedley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3541/3424",
+   "heading": "Program Learning Outcome(s)",
+   "printed_title": "Sociology",
+   "printed_award": "Associate in Arts for Transfer Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/reedley.json",
+   "key": "3424"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Prepare students with the knowledge and skills required to succeed in the study of sociology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Provide students with the skills for critical thinking and perceptive reading.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Provide students with the skills for sociological analysis.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

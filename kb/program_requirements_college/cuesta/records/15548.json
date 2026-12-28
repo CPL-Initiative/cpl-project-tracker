@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify different sources and types of law and how law is created, changed, and classified.",
+    "Recognize different theoretical perspectives on the law and functions law serves in society.",
+    "Describe the legal decision-making process used to analyze and decide legal cases.",
+    "Recognize the impact that law and legal institutions have on political and governmental institutions.",
+    "Discuss the impact that law and legal institutions have on different social groups and society as a whole"
+   ],
    "careers": [
     "law"
    ]
@@ -298,5 +304,63 @@
    "No program learning outcomes are printed in the provided text."
   ]
  },
- "extracted_run": "39063368678"
+ "extracted_run": "39063368678",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cuesta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30171",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "LEGAL STUDIES: SOCIAL SCIENCE OPTION",
+   "printed_award": "Associate in Arts",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cuesta.json",
+   "key": "30171"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify different sources and types of law and how law is created, changed, and classified.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize different theoretical perspectives on the law and functions law serves in society.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe the legal decision-making process used to analyze and decide legal cases.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Recognize the impact that law and legal institutions have on political and governmental institutions.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Discuss the impact that law and legal institutions have on different social groups and society as a whole",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

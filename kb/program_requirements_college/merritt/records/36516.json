@@ -139,7 +139,14 @@
     "max": 21
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply tree biology and physiology to arboriculture practices.",
+    "Operate equipment safely.",
+    "Conduct site assessments and assess trees to mitigate risks.",
+    "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+    "Apply tree health care treatments.",
+    "Apply advanced aerial tree work."
+   ],
    "careers": [
     "urban forestry related occupations",
     "arborist",
@@ -381,5 +388,70 @@
    "Catalog text is truncated after the program description; no program learning outcomes appear in the supplied text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/48784",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Arboriculture",
+   "printed_award": "A.S. Degree - LANHT",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "48784"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply tree biology and physiology to arboriculture practices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Operate equipment safely.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Conduct site assessments and assess trees to mitigate risks.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Establish and maintain trees and shrubs safely; remove trees and shrubs safely.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Apply tree health care treatments.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Apply advanced aerial tree work.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

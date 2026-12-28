@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design gardens that merge landscape design, sustainable agriculture and applied ecology for people and organisms.",
+    "Identify individual organisms and apply biological systems including plants, fungi, microorganisms, animals, and people to local gardens.",
+    "Manage the infrastructure web of social/ecological gardens, including people and plant communities, animal systems, soil generation, solar, and water systems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -303,5 +307,49 @@
    "Text is cut off at 'Career Opportuni' so no careers or program learning outcomes could be read; both left empty."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "38935152199",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_merritt_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://mc.curriqunet.com/catalog/iq/48441/48770/49657",
+   "heading": "Learning Outcome(s)",
+   "printed_title": "Permaculture Design",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/merritt.json",
+   "key": "49657"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design gardens that merge landscape design, sustainable agriculture and applied ecology for people and organisms.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify individual organisms and apply biological systems including plants, fungi, microorganisms, animals, and people to local gardens.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Manage the infrastructure web of social/ecological gardens, including people and plant communities, animal systems, soil generation, solar, and water systems.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }
