@@ -301,17 +301,10 @@ async function cplpwAt(page, at) {
 /* A college's page, or a program in it. A target's route is the address its seed ends on: the sweep moves to the route before
    it measures, and since 2026-12-27 every address of this tab opens its own view. */
 const cplpwCollege = (name, rest) => "cpl-pathways/college/" + encodeURIComponent(name) + (rest ? "/" + rest : "");
-/* CPL Pathways in its new format: choose the college, wait for its List (commons_list.js loads on the tab's boot), press
-   the program's title. It opens on the student's side; the address without /public is the college's. */
+/* A program pressed in its college's List (commons_list.js loads on the tab's boot). It opens on the student's side; the
+   address without /public is the college's. */
 async function cplpwOpen(page, college, title) {
-  await page.waitForFunction((c) => {
-    const s = document.querySelector("#cpl-pathways-root select.cplpw-colsel");
-    return s && Array.from(s.options).some((o) => o.value === c);
-  }, college, { timeout: 60000 });
-  await page.evaluate((c) => {
-    const s = document.querySelector("#cpl-pathways-root select.cplpw-colsel");
-    if (s.value !== c) { s.value = c; s.dispatchEvent(new Event("change", { bubbles: true })); }
-  }, college);
+  await cplpwAt(page, cplpwCollege(college, "programs"));
   await page.waitForFunction((src) => {
     const re = new RegExp(src);
     return Array.from(document.querySelectorAll("#cplpw-list button.cplpwl-open")).some((b) => re.test(b.textContent));
@@ -328,7 +321,7 @@ async function seedRoepRecord(page, theme, side) {
   // The motion pass loads the page without a route, so open the tab here too.
   await cplpwAt(page, "cpl-pathways/programs");
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  // A college first, then its List (Sam, 2026-11-06: "Require college first"): Cerritos, then the record's title.
+  // The college's List, then the record's title.
   if (side === "term") { await cplpwOpen(page, "Irvine Valley College", /^Art$/); await cplpwAt(page, cplpwCollege("Irvine Valley College", "record/10265/term")); }
   else {
     await cplpwOpen(page, "Cerritos College", /^Apprenticeship: Field Ironworkers$/);
@@ -461,43 +454,58 @@ async function seedRoepTable(page, theme, which) {
   await page.waitForTimeout(400);
 }
 
-// Narrows CPL Pathways to one college through its College select (Sam, 2026-10-08): its cards, line and List (2026-11-06).
-async function seedCollegeSelect(page, theme) {
-  /* The college's program-data line (Sam, 2026-10-21) reads four public tables; the sweep blocks
-     the database, so they answer here with a few rows and the line paints its three figures. */
-  const PASS = { coverage: true, invented: true, arithmetic: "equal" };
-  const ROWS = {
-    coci_college_programs: [{ control_number: "A1" }, { control_number: "A2" }, { control_number: "A3" }],
-    program_requirement_records: [{ control_number: "A1", checks: PASS, loaded_at: "2026-10-21T08:00:00Z" },
-      { control_number: "A2", checks: { coverage: false, invented: true, arithmetic: "equal" }, loaded_at: "2026-10-20T08:00:00Z" }],
+/* A search and a college's page (Sam, 2026-12-27, on the mock of the nine views), each holding everything it can: pathways of
+   several programs, a low confidence bar, a general education pattern, a program the current catalog does not print, the
+   credentials. The pathways, the careers and the credentials are the repository's own files; the sweep reads no table, so
+   the rows are handed to the tab through its own landing path. at: the address. view: the side View as names. press: words
+   pressed in turn, or summaries opened. reviewer: signed in, the record checks answered here. */
+const CERT = "Certificate of Achievement", LOW_FLAG = "The program\u2019s units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet.";
+const FOUND_SEED = { rows: [["American River College", "12154", "Ironworkers Apprenticeship", "A.A. Degree", 17, 3, 18], ["American River College", "20126", "Ironworkers Apprenticeship", CERT, 17, 3, 18],
+    ["American River College", "40617", "Ironworkers Apprenticeship Level I", CERT, 17, 3, 18], ["American River College", "40618", "Ironworkers Apprenticeship Level II", CERT, 17, 3, 18],
+    ["Cerritos College", "42158", "Apprenticeship: Field Ironworkers", "A.S. Degree", 24, 3, 24], ["Cerritos College", "36002", "Apprenticeship: Field Ironworkers Reinforcing", CERT, 16, 2, 16],
+    ["Cerritos College", "36003", "Apprenticeship: Field Ironworkers Structural", CERT, 16, 2, 16], ["Cerritos College", "02219", "Physical Education", "A.A. Degree", 4, 15, 153, 50],
+    ["Cerritos College", "24102", "Pre-Apprenticeship", "Noncredit program", 4, 0, 4], ["Cerritos College", "18481", "Welding Technology: Welding Fabrication and Layout", CERT, 0, 4, 9, 17],
+    ["San Jose City College", "44925", "Ironworking", CERT, 0, 5, 8], ["Cerritos College", "99001", "Cal-GETC", CERT, 2, 5, 40, "pattern"]],
+  absent: [{ college: "Cerritos College", control: "99002", title: "Ironworker Welding, Second Year", award: CERT, bar: 20, says: ["A read of the college\u2019s whole catalog listing found no page for this program."] }] };
+async function seedFound(page, theme, at, view, press, reviewer) {
+  const PASS = { coverage: true, invented: true, arithmetic: "equal" }, answers = {
+    coci_college_programs: [{ control_number: "42158" }, { control_number: "02219" }, { control_number: "A3" }],
+    program_requirement_records: [{ control_number: "42158", checks: PASS, loaded_at: "2026-10-21T08:00:00Z" }, { control_number: "02219", checks: { coverage: false, invented: true, arithmetic: "equal" }, loaded_at: "2026-10-20T08:00:00Z" }],
     course_outcomes: [{ course_code: "FIRE 1", outcomes: ["a", "b"], source_kind: "course_outline" }],
-    coci_program_courses: [{ course_code: "FIRE 1" }, { course_code: "FIRE 2" }]
-  };
-  await page.route(/\/rest\/v1\/(coci_college_programs|program_requirement_records|course_outcomes|coci_program_courses)\?.*college=eq\./, (route) => {
-    const t = /\/rest\/v1\/([a-z_]+)\?/.exec(route.request().url())[1];
-    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ROWS[t] || []) });
-  });
-  await cplpwAt(page, "cpl-pathways/programs");
+    coci_program_courses: [{ course_code: "FIRE 1" }, { course_code: "FIRE 2" }] };
+  if (reviewer) await page.route(/\/rest\/v1\/(coci_college_programs|program_requirement_records|course_outcomes|coci_program_courses)\?.*college=eq\./, (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(answers[/\/rest\/v1\/([a-z_]+)\?/.exec(route.request().url())[1]] || []) }));
+  await cplpwAt(page, "cpl-pathways");
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForFunction(() => {
-    const s = document.querySelector("#cpl-pathways-root select.cplpw-colsel");
-    return s && Array.from(s.options).some((o) => o.value === "Mt. San Antonio College");
-  }, null, { timeout: 60000 });
-  await page.evaluate(() => {
-    const s = document.querySelector("#cpl-pathways-root select.cplpw-colsel");
-    s.value = "Mt. San Antonio College";
-    s.dispatchEvent(new Event("change", { bubbles: true }));
-  });
-  await page.waitForFunction(() => document.querySelectorAll("#cpl-pathways-root .cplpw-colstat button.go").length === 3
-    && !!document.querySelector("#cplpw-list button.cplpwl-open"), null, { timeout: 30000 });
+  await page.waitForFunction(() => window.CPL_PATHWAYS_TAB && window.CPL_PATHWAYS_COLLEGE && window.CPL_BACCALAUREATES && window.CPL_COMMONS_LIST && document.querySelector("#cpl-pathways-root .cplpf")
+    && (window.CPL_PATHWAYS_TAB._roepTable.error || window.CPL_PATHWAYS_TAB._roepTable.index), null, { timeout: 60000 });
   await closeGreeting(page);
-  await page.waitForTimeout(200);
+  await page.evaluate(({ seed, flag, reviewer }) => {
+    const T = window.CPL_PATHWAYS_TAB, R = T._roepTable, S = window.CPL_SESSION, who = { access_token: "seed", email: "reviewer@example.org", expires_at: 4102444800 };
+    if (reviewer && S) { S.get = () => who; S.isFresh = () => true; S.ensureFresh = () => Promise.resolve(who); }
+    R.index = seed.rows.map((r) => Object.assign({ college: r[0], control_number: r[1], program_title: r[2], award: r[3], checked: r[1] === "42158", counts: { here: r[4], adopt: r[5], consider: 0, courses: r[6] } },
+      r[7] === "pattern" ? { ge: true } : r[7] ? { low: { bar: r[7], says: r[7] === 50 ? [flag] : [] } } : {}));
+    R.absent = seed.absent; R.error = null; R.reading = false; R.counted = true;
+    T._roepIndexLanded();
+  }, { seed: FOUND_SEED, flag: LOW_FLAG, reviewer: !!reviewer });
+  await cplpwAt(page, at);
+  await cplpwDrawn(page, /\/programs$/.test(at) ? "#cplpw-list button.cplpwl-open" : ".cplps-rows > li, #cpl-pathways-root .cplps-again");
+  for (const w of [view].concat(press || [])) if (w) {
+    // A credential's words come with a file of their own.
+    await page.waitForFunction((w) => {
+      const b = Array.from(document.querySelectorAll("#cpl-pathways-root button, #cpl-pathways-root summary")).find((x) => x.offsetParent && x.textContent.trim().replace(/\s+/g, " ").indexOf(w) === 0);
+      if (b && b.getAttribute("aria-pressed") !== "true") b.click();
+      return !!b;
+    }, w, { timeout: 60000, polling: 200 });
+    if (w === "College") await page.waitForFunction(() => /Credentials (to adopt first|that earn credit)/.test(document.querySelector("#cpl-pathways-root").textContent), null, { timeout: 60000 });
+  }
+  await page.waitForTimeout(500);
 }
 
-// CPL Pathways' front page, Sierra's guide and a search (Sam, 2026-12-27). The published list is built at publish and the
+// CPL Pathways' front page and Sierra's guide (Sam, 2026-12-27). The published list is built at publish and the
 // sweep aborts the table's reads, so the seed hands the tab a short list with its counts, through the tab's own landing
-// path; the stories and the ladder files are the repository's own. what: "front", "guide" (its college step), "end" (its
-// suggestion) or "search" (a search's List with Sierra beside it); view, the side View as names.
+// path; the stories and the ladder files are the repository's own. what: "front", "guide" (its college step) or "end" (its
+// suggestion); view, the side View as names.
 const PATHWAYS_SEED = [["Cerritos College", "42158", "Apprenticeship: Field Ironworkers", "A.S. Degree", 24, 3, 0, 24],
   ["Cerritos College", "41982", "Community Health Worker", "Certificate of Achievement", 0, 2, 0, 9],
   ["Santa Ana College", "04207", "Automotive Technology", "A.S. Degree", 10, 4, 0, 12],
@@ -523,11 +531,6 @@ async function seedPathways(page, theme, what, view) {
   }, words);
   if (view) await press(view);
   if (what === "guide" || what === "end") for (const w of ["A student, or thinking about college", "A career", "Starting fresh"].concat(what === "end" ? ["Any college"] : [])) await press(w);
-  if (what === "search") {
-    await page.evaluate(() => { document.querySelector(".cplpf-front input").value = "ironworker"; });
-    await press("Find pathways");
-    await press("Ask Sierra to guide me");
-  }
   await page.waitForTimeout(400);
 }
 
@@ -5070,22 +5073,6 @@ module.exports = {
     seed: (page) => seedPathways(page, "dark", "end"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  "cpl-pathways-search": {
-    file: "index.html",
-    title: "CPL Pathways: a search's List, with Sierra beside it",
-    routes: [{ hash: "cpl-pathways/search/ironworker", name: "search" }],
-    widths: [320, 390, 768, 1440],
-    seed: (page) => seedPathways(page, "light", "search"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "cpl-pathways-search-dark": {
-    file: "index.html",
-    title: "CPL Pathways: a search's List, with Sierra beside it, dark",
-    routes: [{ hash: "cpl-pathways/search/ironworker", name: "search-dark" }],
-    widths: [390, 1440],
-    seed: (page) => seedPathways(page, "dark", "search"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
   "cpl-pathways-roep": {
     file: "index.html",
     title: "CPL Pathways: a program's page, viewed as a college",
@@ -5282,21 +5269,61 @@ module.exports = {
     seed: (page) => seedRoepTable(page, "dark", "failed"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  "cpl-pathways-college": {
+  /* ── A search, a college's page, and the List of each (Sam, 2026-12-27, on the mock of the nine views) ── */
+  "cpl-pathways-search": {
     file: "index.html",
-    title: "CPL Pathways: one college's cards and List",
-    routes: [{ hash: cplpwCollege("Mt. San Antonio College"), name: "college-select" }],
-    widths: [390, 768, 1440],
-    seed: (page) => seedCollegeSelect(page),
+    title: "CPL Pathways: a search, with Sierra beside it",
+    routes: [{ hash: "cpl-pathways/search/ironworker", name: "search" }],
+    widths: [320, 390, 768, 1024, 1440],
+    seed: (page) => seedFound(page, "light", "cpl-pathways/search/ironworker", "", ["Ask Sierra to guide me", "Not in a current catalog"]),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  // The college's cards and List in the new format, dark (Sam's call 2, 2026-11-06).
+  "cpl-pathways-search-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a search that finds credentials, one's colleges open, viewed as a college, dark",
+    routes: [{ hash: "cpl-pathways/search/welding", name: "search-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedFound(page, "dark", "cpl-pathways/search/welding", "College", ["See the colleges"]),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-nothing": {
+    file: "index.html",
+    title: "CPL Pathways: a search that finds no program, and its next step",
+    routes: [{ hash: "cpl-pathways/search/underwater%20ironworker", name: "search-nothing" }],
+    widths: [390, 1440],
+    seed: (page) => seedFound(page, "light", "cpl-pathways/search/underwater%20ironworker"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-college": {
+    file: "index.html",
+    title: "CPL Pathways: a college's page, viewed as a student",
+    routes: [{ hash: cplpwCollege("Cerritos College"), name: "college" }],
+    widths: [320, 390, 768, 1024, 1440],
+    seed: (page) => seedFound(page, "light", cplpwCollege("Cerritos College"), "Student", ["Not in the college\u2019s current catalog"]),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "cpl-pathways-college-dark": {
     file: "index.html",
-    title: "CPL Pathways: one college's cards and List, dark",
-    routes: [{ hash: cplpwCollege("Mt. San Antonio College"), name: "college-list-dark" }],
+    title: "CPL Pathways: a college's page, viewed as a college by a signed-in reviewer, dark",
+    routes: [{ hash: cplpwCollege("Cerritos College"), name: "college-dark" }],
+    widths: [390, 768, 1440],
+    seed: (page) => seedFound(page, "dark", cplpwCollege("Cerritos College"), "College", ["Not in the college\u2019s current catalog"], true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-programs": {
+    file: "index.html",
+    title: "CPL Pathways: a college's programs as a list",
+    routes: [{ hash: cplpwCollege("Cerritos College", "programs"), name: "college-list" }],
+    widths: [390, 768, 1440],
+    seed: (page) => seedFound(page, "light", cplpwCollege("Cerritos College", "programs")),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-programs-dark": {
+    file: "index.html",
+    title: "CPL Pathways: a search's programs as a list, dark",
+    routes: [{ hash: "cpl-pathways/search/ironworker/programs", name: "search-list-dark" }],
     widths: [390, 1440],
-    seed: (page) => seedCollegeSelect(page, "dark"),
+    seed: (page) => seedFound(page, "dark", "cpl-pathways/search/ironworker/programs"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── Program Requirements: the Progress view (S343) ─────────────────────

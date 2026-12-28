@@ -81,7 +81,7 @@
       var mine = rows.filter(test), all = mine.length || !at ? mine : programs("").filter(test), n = counts(all).length;
       all.forEach(function (r) { seen[r.col] = true; });
       return out((mine.length || !at ? "" : "No program at " + at + " is named an apprenticeship. ") + many(all.length, "apprenticeship program", "apprenticeship programs") + " at " + (mine.length && at ? at : many(Object.keys(seen).length, "college", "colleges")) + "." +
-        (n ? " Credit for prior learning already counts in " + (n < all.length ? num(n) + " of them." : n === 1 ? "it." : "all of them.") : ""), "See the programs", { college: mine.length ? at : "", words: "apprenticeship" });
+        (n ? " Credit for prior learning already counts in " + (n < all.length ? num(n) + " of them." : n === 1 ? "it." : "all of them.") : ""), "See the programs", { college: mine.length ? at : "", words: "apprenticeship", list: true });
     }
     // A pathway a person drew whole, from before college on (cpl_pathways_data.js, kind "ladder").
     function whole() {

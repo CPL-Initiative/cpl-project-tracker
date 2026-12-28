@@ -10,9 +10,9 @@ function withList(w) { if (!w.CPL_COMMONS_LIST) w.eval(LIST); }
 // these alone the tab opens on its List.
 const PAGE = ["cpl_pathways_frame.js", "cpl_pathways_way.js", "cpl_pathways_course.js", "cpl_pathways_list.js"];
 function withPage(w) { PAGE.forEach((f) => { w.eval(fs.readFileSync(f, "utf8")); }); }
-// The front page and Sierra's guide too, as the tab's boot loads them. A test that leaves them out sees the tab a
-// reader gets where they did not load.
-const VIEWS = PAGE.concat(["cpl_pathways_front.js", "cpl_pathways_guide.js"]);
+// The front page, Sierra's guide, the search and a college's page too, as the tab's boot loads them. A test that leaves
+// them out sees the tab a reader gets where they did not load.
+const VIEWS = PAGE.concat(["cpl_pathways_front.js", "cpl_pathways_guide.js", "cpl_pathways_search.js", "cpl_pathways_college.js"]);
 function withViews(w) { VIEWS.forEach((f) => { w.eval(fs.readFileSync(f, "utf8")); }); }
 // A program's page, by the parts a reader sees.
 const pageParts = (root) => ({

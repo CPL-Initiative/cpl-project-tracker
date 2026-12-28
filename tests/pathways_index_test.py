@@ -61,14 +61,44 @@ back = [{"college": p["colleges"][r[0]], "control_number": r[1], "program_title"
 check("⭐ the file gives back every row as the table held it", back == TABLE)
 check("a program with no counts says so, and is never shown as zero", p["counted"] == 1200 and [len(r) for r in p["rows"][:5]] == [9, 9, 9, 9, 5], p["counted"])
 
+# What no row can say, marked once at the publish (Sam, 2026-11-28), so no page holds a rule of its own.
+SF, thin, field = "City College of San Francisco", {"code": "low_course_match", "words": "Few of its courses  match."}, {"code": "low_confidence", "words": "Low confidence."}
+row = lambda n, t, **more: dict({"college": SF, "control_number": n, "program_title": t, "award": "Certificate", "checked": False, "counts": {"here": 0, "adopt": 1, "consider": 0, "courses": 4}}, **more)
+lost = lambda n, t, bar=20, award="A.A. Degree": {"college": SF, "control_number": n, "program_title": t, "award": award, "bar": bar, "words": "Not in the current catalog."}
+SEEN = [row("31602", "CCSF High School Diploma", bar=100, flags=[]), row("45768", "Cal-GETC: California General Education Transfer Curriculum", bar=60, flags=[thin]),
+        row("45900", "Welding", bar=b.LOW_UNDER - 1, flags=[field, thin]), row("45901", "Baking", bar=b.LOW_UNDER, flags=[thin]), row("45902", "Drafting", bar=5, flags=None), row("45903", "Not scored yet")]
+m = b.pack(SEEN, [], "2026-12-28T14:00:00Z", [lost("05440", "Finance"), lost("45900", "Welding"), lost("05441", ""), lost("05439", "Dance", 10, "")])
+named = lambda k: [m["rows"][r[0] if isinstance(r, list) else r][1] for r in m[k]]
+check("⭐ San Francisco's Cal-GETC (45768) is marked a general education pattern", named("ge") == ["45768"], named("ge"))
+check("⭐ and its high school diploma (31602) is a program like any other", "31602" not in named("ge") and len(m["rows"]) == m["n"] == 6)
+check("⭐ so is a high school equivalency whose title says general education, as Pasadena's 33410 does", [t for t in (
+    "GENERAL EDUCATION DIPLOMA", "General Education Development (GED)", "CSU General Education Breadth", "IGETC") if b.ge_pattern(t)] == ["CSU General Education Breadth", "IGETC"])
+check("⭐ a record under the display build's own line for low confidence carries its bar and what its checks found", [[m["rows"][r[0]][1], r[1], [m["flags"][f] for f in r[2]]] for r in m["low"]]
+      == [["45768", 60, ["Few of its courses match."]], ["45900", b.LOW_UNDER - 1, ["Low confidence.", "Few of its courses match."]], ["45902", 5, []]], m["low"])
+check("and the line is the display build's, where it stops calling a score low", m["low_under"] == b.LOW_UNDER and "low_confidence" in b.D.load_band_flags(b.LOW_UNDER - 1) and "low_confidence" not in b.D.load_band_flags(b.LOW_UNDER))
+check("⭐ a program its college's catalog does not print is listed with its bar and its flag, and is in no count", [[m["colleges"][r[0]], r[1], r[2], m["awards"][r[3]], r[4], m["flags"][r[5]]] for r in m["absent"]]
+      == [[SF, "05439", "Dance", "", 10, "Not in the current catalog."], [SF, "05440", "Finance", "A.A. Degree", 20, "Not in the current catalog."]] and m["counted"] == 6, m["absent"])
+gone = b.absent_programs()
+check("⭐ on the committed rounds: every one has a college, a low bar and a sentence that says why", len(gone) > 500 and all(g["college"] and g["control_number"] and 0 <= g["bar"] < b.LOW_UNDER and g["words"].endswith(".") for g in gone), len(gone))
+check("and none says it is taught out, or speaks of a count it is not in", not [g for g in gone if re.search(r"teach\s*-?out|in the count", g["words"], re.I)])
+letters = [v["recommendation"] for v in b.B.not_in_catalog_round().values()]
+twice = sum(x in b.B.DUPLICATE_LETTERS for x in letters)
+check("a second listing of a program already collected is not one of them", twice > 0 and len(gone) == len(letters) - twice, (twice, len(gone), len(letters)))
+
 now = dt.datetime(2026, 12, 27, 14, 30, tzinfo=dt.timezone.utc)
 check("the published copy is kept for an hour", b.fresh(p, now) and not b.fresh(p, now + dt.timedelta(minutes=31)))
 check("and never when it is broken, short or from the future", not any(b.fresh(x, now) for x in (None, {}, dict(p, n=9), dict(p, at="soon"), dict(p, at="2026-12-28T00:00:00Z"))))
+check("⭐ nor when it was written before the marks, so the first publish after they landed carries them", not any(b.fresh({k: v for k, v in p.items() if k != gone_key}, now) for gone_key in ("ge", "low", "absent", "flags")))
 
 url, key = b.page_key()
 js = open(os.path.join(ROOT, "cpl_pathways.js"), encoding="utf-8").read()
 check("it reads with the page's own public key", url.startswith("https://") and key in js)
 check("the page reads the row in the order the file writes it", "counts = { here: r[5], adopt: r[6], consider: r[7], courses: r[8] }" in js and b.COUNTS == ("here", "adopt", "consider", "courses"))
+check("⭐ and each list of marks, by its key and its own order", all(line in js for line in (
+    "(f.ge || []).forEach(function (i) { index[i].ge = true; });",
+    "(f.low || []).forEach(function (r) { index[r[0]].low = { bar: r[1], says: words(r[2]) }; });",
+    "under: f.low_under || 0",
+    'college: f.colleges[r[0]], control: r[1], title: r[2], award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]])')))
 yml = open(os.path.join(ROOT, ".github/workflows/pages.yml"), encoding="utf-8").read()
 line = next((x for x in yml.splitlines() if "_build_pathways_index.py --out" in x), "")
 check("⭐ a failed list never stops a publish", "_site/kb/status/pathways_index.json" in line and "|| echo" in line, line)

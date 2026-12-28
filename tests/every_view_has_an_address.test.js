@@ -28,7 +28,7 @@ const TABS = [
   ["letters", ["comms.js"]], ["implementation-funding", ["cpl_funding.js"]], ["csm-workspace", ["csm_workspace.js"]],
   ["tmc-builder", ["tmc_builder.js"]], ["exhibit-adoption", ["statewide_interactive.js"]], ["cip-crosswalk", ["cip_crosswalk.js"]],
   ["memory", ["cpl_memory.js"]], ["raci", ["raci.js"]], ["map-users", ["map_users.js"]], ["sierra-training", ["sierra_training.js"]],
-  ["college-briefing", ["college_briefing.js"]], ["cpl-pathways", ["cpl_pathways.js", "cpl_pathways_front.js", "cpl_pathways_guide.js", "cpl_pathways_way.js", "cpl_pathways_course.js", "cpl_pathways_list.js"]], ["cpl-news", ["cpl_news.js"]],
+  ["college-briefing", ["college_briefing.js"]], ["cpl-pathways", ["cpl_pathways.js", "cpl_pathways_front.js", "cpl_pathways_guide.js", "cpl_pathways_search.js", "cpl_pathways_college.js", "cpl_pathways_way.js", "cpl_pathways_course.js", "cpl_pathways_list.js"]], ["cpl-news", ["cpl_news.js"]],
   ["nc-learning-partners", ["nc_learning_partners.js"]], ["gr-priorities", ["gr_priorities.js"]], ["commons", ["commons.js"]],
   ["map-data-quality", ["map_data_quality.js", "map_cleanup_views.js"]], ["admin", ["admin.js"]],
   ["activities-projects", ["dashboard_filters.js"]], ["contracts", ["contracts.js"]], ["map-queue", ["map_team_queue.js"]],
@@ -65,14 +65,17 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "coci-lookup
       !/(local|session)Storage\.setItem\([^)]*(?:view_?addr|return_?view|cpl_view)/i.test(all));
   });
   // (E) CPL Pathways (Sam, 2026-12-27): the bare address is its front page, #cpl-pathways/guide is Sierra's guide, and each
-  // list of the whole state has its own. A program's page is at its control number, and each stop of its pathway without a
-  // record of its own adds its word (/before, /apprenticeship, /bachelor, /career). A course of it is /course/<code>, Get
-  // credit /credit after either, and the list to take along /list. The round trips are in
-  // tests/cpl_pathways_address.test.js, cpl_pathways_front.test.js, cpl_pathways_guide.test.js and cpl_pathways_way.test.js;
-  // the views write no address themselves, so there is one writer.
-  const PATHS = fs.readFileSync("cpl_pathways.js", "utf8"), PVIEWS = ["frame", "front", "guide", "way", "course", "list"].map((f) => fs.readFileSync("cpl_pathways_" + f + ".js", "utf8")).join("\n");
+  // list of the whole state has its own. A search is /search/<words> and a college's page /college/<name>, each with its
+  // List at /programs. A program's page is at its control number, and each stop of its pathway without a record of its own
+  // adds its word (/before, /apprenticeship, /bachelor, /career). A course of it is /course/<code>, Get credit /credit after
+  // either, and the list to take along /list. The round trips are in tests/cpl_pathways_address.test.js, _front, _guide,
+  // _search, _college and _way; the views write no address themselves, so there is one writer.
+  const PATHS = fs.readFileSync("cpl_pathways.js", "utf8"), PVIEWS = ["frame", "front", "guide", "search", "college", "way", "course", "list"].map((f) => fs.readFileSync("cpl_pathways_" + f + ".js", "utf8")).join("\n");
   check("(E) ⭐ cpl-pathways/guide opens from its arrival and reports its address",
-    /spot = plan\.words\.guide \? "guide" : any \? "list" : "front";/.test(PATHS) && /if \(viewUp\(\)\) return "cpl-pathways" \+ \(spot === "guide" \? "\/guide" : ""\);/.test(PATHS));
+    /spot = plan\.words\.guide \? "guide" : any \? "list" : "front";/.test(PATHS) && /if \(\/\^\(front\|guide\)\$\/\.test\(viewUp\(\)\)\) return "cpl-pathways" \+ \(spot === "guide" \? "\/guide" : ""\);/.test(PATHS));
+  check("(E) ⭐ a search, a college's page and the List of each open from their addresses and report themselves",
+    /pickedCollege = plan\.college \|\| "";/.test(PATHS) && /openList\(pickedCollege, \{ words: plan\.search, f: plan\.f, [^}]*list: !!plan\.words\.programs \}, true\);/.test(PATHS)
+    && /if \(pickedCollege\) p\.push\("college", pickedCollege\);/.test(PATHS) && /return \["search", q\]\.concat\([^;]*L\.list && viewOf\("search"\) \? \["programs"\] : \[\]\);/.test(PATHS));
   const WAYS = fs.readFileSync("cpl_pathways_way.js", "utf8");
   check("(E) ⭐ a stop of a pathway opens from its address and reports itself",
     /if \(\/\^\(before\|apprenticeship\|bachelor\|career\)\$\/\.test\(w\) && plan\.record\) plan\.at = w;/.test(PATHS) && /if \(wayAt\) p\.push\(wayAt\);/.test(PATHS)
