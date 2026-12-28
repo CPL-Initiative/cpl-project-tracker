@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 213 (Dec 28, 17:39Z): THE LIVE FRONT END IS BEING BUILT; TWO HELPERS AT WORK
+
+- **Sam, about 9:40 AM PT:** *"love cobi. if we ever use just the c version, put the yellow dot in the center of it"* (`r-cobi-letter-mark-gold-dot-in-the-center-sam-2026-12-28`). Done: `scratchpad/logo/cobi_tile.svg`; the vault's copy (`logo/cobi_tile.svg`, `logo/make_logo.py`) still holds the older tile: update it with the next vault pull request.
+- **Mock, version 4:** `1798479374-8a3d` (logo and *Initiative*). Vault 1128 merged.
+- **Live build:** plan `docs/plans/cobi_front_end_live_build.md` on branch `claude/cobi-front-live-s880` (worktree `front`), brief `scratchpad/briefs/front_live.md`, helper `ac2efbceaac1da660`. Pull request 1 is the files and the daily week count; pull request 2 is `cobi_front.js` behind the switch (`?front=new`); the switch comes after Sam sees pictures.
+- **Outcomes label fix:** helper `a1ee0af5e238e89b3`, branch `claude/department-outcomes-label-s880` (worktree `plo`), one draft with `cobix-review`; then the `.apply` for round 5 after #5680 has run.
+- **Request Adopt (#5677):** pictures in `scratchpad/step4_work/`; show Sam, then mark ready.
+
 ## NEWEST STATE, 212 (Dec 28, 17:36Z): SAM PICKED THE LOGO, TYPED ABOUT 9:35 AM PT
 
 - **Sam's words:** *"i like this one"*, with the picture of the third direction: *Cobi* in mixed case, Young Serif, a round gold dot on the *i*, *Credit for Prior Learning Initiative* beside it (`r-cobi-logo-young-serif-gold-dot-sam-2026-12-28`). The mountain-dot version is dropped. The written name stays COBI in text; changing it is Sam's call (the program's name or identity), ask once with a real example.
