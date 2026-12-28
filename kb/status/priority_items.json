@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-28T14:08:29Z",
- "head": "78eab9d8d47a15865bc480d44854c7b15faca6c5",
+ "generated_at": "2026-12-28T15:11:42Z",
+ "head": "c068e85990cb01679c291f74ed46e851cd8cd2d3",
  "items": [
   {
    "id": "skills",
@@ -5783,9 +5783,9 @@
     {
      "label": "Credit at one or more colleges",
      "metric": "credentials_with_credit",
-     "n": 2873,
+     "n": 2897,
      "of": 3192,
-     "value": "2873 of 3192 credentials",
+     "value": "2897 of 3192 credentials",
      "met": false
     },
     {
@@ -5807,7 +5807,7 @@
      "label": "Credit status on the CPL list",
      "metric": "credit_status_cpl",
      "of": null,
-     "value": "2873 articulated; 207 with a credit recommendation and no college yet; 112 potential",
+     "value": "2897 articulated; 195 with a credit recommendation and no college yet; 100 potential",
      "met": false
     },
     {
