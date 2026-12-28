@@ -287,11 +287,11 @@
 
     if (opts.reviewerOnly) {
       // No input here on purpose. The personal sign-in lives in ONE place
-      // (reviewer_signin.js, in the ℹ About menu); a second copy would be a
+      // (reviewer_signin.js, in the page's own account panel); a second copy would be a
       // second thing to drift, and this banner cannot mint a session anyway.
       var hint = document.createElement('div');
       hint.style.cssText = 'font-size:.8rem;color:var(--text-muted,#6b7280);';
-      hint.textContent = 'Open ℹ About in the header and ask for a sign-in link. Your address must be on the reviewer list.';
+      hint.textContent = 'Ask for a sign-in link at the top right of the page (Account on a phone). Your address must be on the reviewer list.';
       wrap.appendChild(hint);
       return wrap;
     }
@@ -317,7 +317,7 @@
     }));
     var alt = document.createElement('div');
     alt.style.cssText = 'font-size:.78rem;color:var(--text-muted,#6b7280);margin-top:.4rem;';
-    alt.textContent = 'The About menu in the header holds the same box, from any tab.';
+    alt.textContent = 'The same box is at the top right of the page (Account on a phone), from any view.';
     wrap.appendChild(alt);
     return wrap;
   }
