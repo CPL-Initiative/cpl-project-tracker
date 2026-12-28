@@ -116,6 +116,9 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 - **#5668** (one plain curator label) is read by me and right: every reader tests for a job's `@bot` ending, so *a curator* still counts as a person's save, in the pages too. Its helper has finished; `test` is green on `80903872c`. **It conflicts with #5667 in `kb/exhibit_repoint.py`** (checked with `git merge-tree`), so: #5667 merges, then merge `main` into #5668 once in `links`, keep both changes, run `tests/curator_label_test.py`, `tests/exhibit_names_survive_spacing_test.py` and `tests/exhibit_repoint_test.py`, push, ready, the Ready line. **One site build after both** publishes the names and the label together.
 - After #5668: the re-point list a person runs by hand holds 1,813 titles, up from 776, because every person's save is final there now, not one person's.
 - **Step 3 of CPL Pathways** is with `a61bc07279d1a79ef` in `fold`.
+- **Program outcomes, round 5, started 13:33Z** with `a1ee0af5e238e89b3` in `plo` (branch `claude/department-outcomes-s880`, brief `$S/briefs/department_outcomes.md`): Sierra 73, Mt. San Jacinto 114, Victor Valley 185, El Camino 162, Cañada 51, by the rule `department_set` that San Diego's records follow. Its draft pull request takes `cobix-review`; the apply is a second one.
+- **Two helpers are out, the most this machine holds.** The label's helper has reported and is done.
+- **The morning message to Sam** went out with this turn, with the one question on the 301 titles.
 
 ## NEWEST STATE, 173 (Dec 28, 13:14Z by the clock)
 
