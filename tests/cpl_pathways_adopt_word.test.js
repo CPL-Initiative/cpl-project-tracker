@@ -10,7 +10,7 @@
 //   (e) clicking Adopt opens Request Adopt beside the page (Sam, 2026-12-27, on the mock) with that course's exhibits,
 //       and says it is open;
 //   (f) the full chip stays on the card, unseen, and the word reads its name from it;
-//   (g) a student sees no Adopt word on any card;
+//   (g) a student sees the same Adopt words as a college (Sam, 2026-12-28);
 //   (h) beside a CPL chip the word stands only where another credential could also earn the course, and it names that
 //       credential and a college (Sam, 2026-12-15: "There shouldn't be an Adopt chip beside a CPL chip unless there is
 //       another credential that could potentially earn credit for the course").
@@ -90,11 +90,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   check("(e) it lists that course's exhibits", rows.length === info.adopt.credentials.length + (info.consider || []).length, rows.length);
   check("(e) it names the course, and its card is marked", !!panel && panel.querySelector(".cplpyc-sub").textContent.indexOf(adoptCode + ", ") === 0 && ta.classList.contains("open"), panel && panel.textContent.slice(0, 120));
 
-  // The Student or public viewer shows no Adopt word on any card (COBIx on #4022: adopting is a college action).
+  // Everyone sees what could be adopted (Sam, 2026-12-28), so the Student viewer shows the words the College viewer shows.
+  const inCollege = tiles.filter((t) => t.querySelector(".cplpw-rcadopt")).length;
   T._roepView.who = "public";
   T._renderRoepProgram(root, rec);
   await wait(40);
-  check("(g) a student sees no Adopt word on any card", DRIVE.allCards(w, root).length === tiles.length && DRIVE.allCards(w, root).every((t) => !t.querySelector(".cplpw-rcadopt")));
+  check("\u2b50 (g) a student sees the same Adopt words as a college", inCollege > 0 && DRIVE.allCards(w, root).length === tiles.length && DRIVE.allCards(w, root).filter((t) => t.querySelector(".cplpw-rcadopt")).length === inCollege, inCollege);
   T._roepView.who = "college";
 
   // Beside a CPL chip: nothing, unless the record holds another credential the college has not adopted for the course.

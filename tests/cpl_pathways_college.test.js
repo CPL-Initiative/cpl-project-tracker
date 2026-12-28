@@ -230,7 +230,8 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   p = await V.open({ hash: at(NORCO), ladders: WAYS });
   const li = [...p.root.querySelectorAll(".cplpc .cplps-rows > li")].map(txt);
   check("⭐ (i) a pathway's programs share a row, most credit first", li.length === 2 && /^Management for Welding Shops.*20 of 21 courses earn credit/.test(li[0]) && /^Construction TechnologyA certificate, an associate degree and a bachelor’s degree3 of 12 courses earn credit/.test(li[1]), li);
-  check("(i) and the first carries the page's one filled button", p.root.querySelectorAll(".cplpc .cplpf-go").length === 1 && txt(p.root.querySelector(".cplpc .cplpf-go")) === "Open the program", [...p.root.querySelectorAll(".cplpc .cplpf-go")].map(txt));
+  check("(i) and the first carries the page's one filled button", p.root.querySelectorAll(".cplpc .cplpf-go:not(.second)").length === 1 && txt(p.root.querySelector(".cplpc .cplpf-go")) === "Open the program", [...p.root.querySelectorAll(".cplpc .cplpf-go")].map(txt));
+  check("\u2b50 (i) every program is behind a button of its own, outlined beside the filled one (Sam, 2026-12-28)", [...p.root.querySelectorAll(".cplpc button.cplpf-go.second")].map(txt).join() === "See all 3 programs");
   await p.press("College");
   check("⭐ (i) as a college, the one with the most credit first, then the most courses to open, and the page says so", p.ways().join("|") === "Management for Welding Shops|Construction Technology" && /The one with the most credit comes first, then the most courses to open\./.test(txt(p.part("Programs with courses to open"))), [p.ways(), txt(p.part("Programs with courses to open"))]);
   p.w.close();

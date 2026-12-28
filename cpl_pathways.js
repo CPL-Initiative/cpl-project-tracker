@@ -2059,7 +2059,7 @@
     if (!cvc.eye) {
       cvc.eye = new window.IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          var ask = e.target._cvcAsk;
+          var ask = e.target && e.target._cvcAsk;
           if (!e.isIntersecting || !ask) return;
           e.target._cvcAsk = null;   // once for each card
           if (cvc.eye.unobserve) cvc.eye.unobserve(e.target);

@@ -19,7 +19,7 @@
 // (d) what comes next: the program's other courses to adopt, less those asked for, each opening its own form; the
 //     credentials to adopt first; the college's plan; the way back;
 // (e) its address opens it only in the visit that sent the request, and Back never stops on a form already sent;
-// (f) a student sees none of it;
+// (f) a student may ask too, at the same addresses (Sam, 2026-12-28);
 // (g) a request that fails, or saves after its reader has left the form, moves nobody;
 // (h) the look, the words and the files.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_sent.test.js`).
@@ -244,7 +244,7 @@ const ITEMS = [
     check("⭐ (c) once saved, Request recorded takes the place of the courses, at an address of its own", !!page(p) && !side(p) && p.title() === "Request recorded" && p.at() === at("/course/WELD%2020/sent") && [".cplpy-path", ".cplpy-main", ".cplpy-side"].every((s) => p.root.querySelector(s).hidden), [p.title(), p.at()]);
     check("(c) the reader starts at its title, and the trail leads back", p.w.document.activeElement === p.root.querySelector(".cplpf-title") && trail(p).slice(-3).join() === "Welding,WELD 20,Request recorded", trail(p));
     check("⭐ (c) it says what was asked, as it was sent", asked(p) === "Course: WELD 20, Welding Two | Exhibits: Certified Welder, Level I + Journeyman Welder | College: Cerritos College", asked(p));
-    check("⭐ (c) and that a person on the CPL team reads it", lead(p) === "Two exhibits for WELD 20 at Cerritos College. A person on the CPL team reads the request, then follows up with your curriculum office.", lead(p));
+    check("⭐ (c) and that a person on the CPL team reads it", lead(p) === "Two exhibits for WELD 20 at Cerritos College. A person on the CPL team reads the request, then follows up with the college’s curriculum office.", lead(p));
     const all_ = said(p.root) + " " + [...p.root.querySelectorAll("*")].map((n) => [...n.attributes].map((x) => x.value).join(" ")).join(" ");
     check("⭐ (c) nothing says a mail was sent", !/\bmail|e-?mail|inbox|confirmation/i.test(said(page(p)) + lead(p)), said(page(p)));
     check("⭐ (c) no contact detail is on it, in its address, in the history or in the browser's store", !TYPED_AT.test(all_ + decodeURIComponent(p.at()) + JSON.stringify([p.w.history.state, p.local, p.per, p.w.document.cookie])) && TYPED_AT.test(JSON.stringify(p.sent)));
@@ -318,14 +318,14 @@ const ITEMS = [
     // ── (f) as a student reads it ──
     let p = await visit("/course/WELD%2010/adopt/public");
     const words = () => [...p.root.querySelectorAll("button, a, h2, h3, p, li")].filter(p.shown).map(said).filter((x) => /adopt/i.test(x));
-    check("⭐ (f) a student at the form's address reads the course, with Get credit and no word of adopting", !form(p) && head(p) === "WELD 10" && p.at() === at("/course/WELD%2010/public") && !!word(side(p), "Get credit for this course") && !words().length, [p.at(), words()]);
+    check("⭐ (f) a student at the form's address reads the form", !!form(p) && p.at() === at("/course/WELD%2010/adopt/public"), [p.at(), words()]);
     await click(p, word(side(p), "Close"));
-    check("⭐ (f) and no word of it on the pathway or on a card", !words().length && !p.root.querySelector(".cplpw-rcadopt"), words());
+    check("⭐ (f) and the pathway's cards carry the Adopt word for a student", !!cardOf(p, "WELD 20").querySelector(".cplpw-rcadopt"), words());
     leave(p);
     p = await visit();
     await click(p, cardOf(p, "WELD 20").querySelector(".cplpw-rcadopt")); await send(p);
     await click(p, word(p.root.querySelector(".cplpf-as"), "Student"));
-    check("⭐ (f) View as Student leaves Request recorded for the pathway", !page(p) && p.at() === at("/public") && p.title() === "Welding", [p.at(), p.title()]);
+    check("⭐ (f) View as Student keeps Request recorded", !!page(p) && p.at() === at("/course/WELD%2020/sent/public"), [p.at(), p.title()]);
     leave(p);
   }
 
