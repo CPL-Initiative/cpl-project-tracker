@@ -1226,9 +1226,11 @@ def holders_of(path: str) -> dict:
 
 def bar_of_filed(path: str, filed: dict, row: dict | None = None) -> dict:
     """The record's confidence bar and flags (kb/_program_confidence_bar.py assess), from its sources.json entry. A
-    person's confirm on its row raises the bar and its absence never lowers it (S758; B.confirm_of, no address)."""
-    return B.assess(filed, source_of(path, filed), holders=holders_of(path),
-                    college=os.path.basename(os.path.dirname(os.path.dirname(path))), confirm=B.confirm_of(row))
+    record filed by hand shows its reader's own confidence (S880; B.with_reader). A person's confirm on its row raises
+    the bar and its absence never lowers it (S758; B.confirm_of, no address)."""
+    bar = B.assess(filed, source_of(path, filed), holders=holders_of(path),
+                   college=os.path.basename(os.path.dirname(os.path.dirname(path))))
+    return B.with_confirm(B.with_reader(bar, filed), B.confirm_of(row))
 
 
 # ── assemble ─────────────────────────────────────────────────────────────────────

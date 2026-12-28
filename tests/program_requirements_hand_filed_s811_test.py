@@ -5,7 +5,8 @@ Each section pins one failure mode of the S811 changes, on fixtures in a scratch
   1. the 102 hand-read records COBIx staged are filed as the manifest names them, and load_rows posts every one with
      its batch, confidence and public flag in checks (none is skipped, so none drops silently);
   2. a later extraction's filing keeps a hand-read record it did not file again, and replaces one it did;
-  3. a hand-read record under the public line is left out of the display build; one at or over it is shown;
+  3. a hand-read record under the public line is left out of the display build; one at or over it is shown, with its
+     reader's own confidence as its bar and the computed one kept beside it (S880);
   4. a set-aside program the catalog prints (ARC 40545) leaves the not-in-catalog rounds;
   5. curriQunet's "Cert of Completion" and "Cert of Competency" titles are program entries, noncredit;
   6. a PDF heading's level in Roman numerals or digits is one number, "&" reads as "and", an award-first ADT heading
@@ -82,7 +83,17 @@ finally:
 
 # ── 3. the display build leaves out a record under the public line ──────────
 import _build_roep_display as D  # noqa: E402
-shown = {k for k, *_ in D.college_records(set())}
+work = {k: (path, filed) for k, path, filed, _ in D.college_records(set())}
+shown = set(work)
+wrong = []
+for key, (path, filed) in work.items():
+    if isinstance(filed.get("hand_filed"), dict):
+        bar = D.bar_of_filed(path, filed)[B.BAR]
+        computed = B.assess(filed, D.source_of(path, filed), holders=D.holders_of(path), college=key.rsplit("_", 1)[0])
+        if not (bar["value"] == filed["hand_filed"]["confidence"]
+                and bar.get("machine_value", "none kept") == computed[B.BAR]["value"]):
+            wrong.append((key, filed["hand_filed"]["confidence"], bar))
+check(not wrong, "each hand-read record shows its reader's confidence, the computed one beside it: %r" % wrong[:3])
 for slug, col in man["colleges"].items():
     for r in col["records"]:
         key = "%s_%s" % (slug, r["control_number"])

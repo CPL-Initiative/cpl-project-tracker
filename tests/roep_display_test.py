@@ -329,6 +329,13 @@ check(len(sql) == len(progs) + len(phase2),
       "the receipt writes every program: the page's %d and %d full-college records (got %d)" % (len(progs), len(phase2), len(sql)))
 check(all(k in sql for k in pilot_keys) and all((f["college"], f["control_number"]) in sql for _, _, f, _ in phase2),
       "every program the page or a college folder files is in the receipt")
+# No person's name and no internal tool's in a note (Sam, 2026-12-14: public pages show no names in internal notes).
+# tests/public_pages_no_names_test.py reads the page's files; this reads every note the table's displays would serve.
+# Two Los Angeles Trade-Technical records carried a name in a reader's note until S880: fix the note where it is filed.
+NAMED = re.compile(r"\b(?:Sam|Sky|COBIx)\b")
+named = [(k, t[:160]) for k, d in sql.items()
+         for t in [g.get("text") or "" for g in d.get("gaps") or []] + [(d.get("map") or {}).get("text") or ""] if NAMED.search(t)]
+check(not named, "no display note names a person or an internal tool: %r" % named[:3])
 cer = sql.get(("Cerritos College", "02201")) or {}
 arch = (cer.get("courses") or {}).get("ARCH 110") or {}
 check(arch.get("title") and any(i["kind"] == "M-ID" and i["id"] and i.get("title") for i in arch.get("ids") or []),
