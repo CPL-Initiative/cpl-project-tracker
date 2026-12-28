@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 206 (Dec 28, 17:20Z): THE MOCK'S SECOND VERSION IS BUILT AND CHECKED
+
+- **Built** (`scratchpad/front_mock`: `python3 -I build.py`, `shot.js`, `axe.js`, `contrast.js`, `board.py`): three equal figures (students served, units of credit applied, units of credit transcribed), each with its place on the way to 2030; three ridges of real Sierra summits in green, brown and granite gold; the public header's own light and seal. Contrast passes in eight states, the accessibility check is clean in eight.
+- **Left on it:** the spacing in two labels, a bar for all three measures in the sample table, then the page (same slug, `base_version` 1798477414-e1da still the live one at 17:2xZ), the message to Sam with the question whether to build COBI's front end from it, and the source into the vault.
+- **To tell Sam:** the low mark is live on the 27 programs; applied credit has no 2030 goal in the workplan (the mock says *at least 750,000*, because every unit is applied before it is transcribed; that reading is mine).
+- **#5679** (the 287 titles): COBIx cleared `601e15580` at 17:06Z (8157925560); it merges by itself once its lints finish, then the `.apply` pull request, a site build and a live look. **#5674**: COBIx cleared `2e539903b` at 17:10Z (8158055384), still a draft with its worker. **#5677**: a draft with its worker.
+- After the 19th compact: re-read the rules, ten memories, the shared page, the rulings to Dec 28 and COBIx's comments.
+
 ## NEWEST STATE, 205 (Dec 28, 17:17Z): SAM ON THE HEADER AND THE COLORS, TYPED ABOUT 9:17 AM PT
 
 - **Sam's words:** *"can you use elements of our header with the downward light from upper left corner and the co ghosted seal? maybe the mountains should be shades of green and brown--the blue looks cool but a little arctic cool:)"*
