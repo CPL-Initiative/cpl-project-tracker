@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## SAM, typed Dec 28 at about 8:13 AM PT: *"Show the 220 programs"* → THE 220 PROGRAMS FILED BY HAND UNDER 80 SHOW THEIR COUNTS, EACH WITH ITS LOW BAR AND FLAG (it replaces the December 16 hold; the same words COBIx relayed at 16:04Z)
+
+- **Doing now (16:13Z):** the local build (stamp `bf1edd7bd92c`, branch `claude/display-220-local-s880`, worktree `synth`) is pushed to `claude/display-build-s880`; the comparison with the live build runs into `$S/display_work/compare_220.txt`. **Then:** new title and body for #5666 (no hold; the ruling quoted; figures from that file; 20,053 programs), `check_generated.sh`, green `test`, the Ready line on the new head. **Owed:** a `cpl_memory` row (decision, verified, his typed words; supersede the December 16 hold by saying so) and a line in `docs/reference/sam_rulings.md`.
+- **Batch 5 of the titles is the next question for him.**
+
 ## NEWEST STATE, 187 (Dec 28, 16:05Z by the clock)
 
 - **The fifth checkpoint is [#5676](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5676), ready since 16:06Z,** read by me (nothing that should not be public); merges by itself on green. Its helper has not reported yet; its memory rows are in `$S/cp5/memory_rows.json`.
