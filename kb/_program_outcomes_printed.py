@@ -751,7 +751,8 @@ def ec_list(body: list[str], words: set[str]) -> list[tuple[str | None, list[str
         if x.startswith("• "):
             items.append([x[2:]])
         elif not (x.endswith(":") and x[0].isupper()) and (items or not bullets):
-            items.append([]) if not items else None
+            if not items:
+                items.append([])
             items[-1].append(x)
     return [(name, lines, [joined(i, words) for i in items]) for name, lines, items in sets if items]
 
