@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 204 (Dec 28, 17:07Z): SAM ON THE MOUNTAINS, TYPED 9:07 AM PT
+
+- **Sam's words:** *"can you make the mountains follow the ridgelines of different sierra peaks?"*
+- **What it asks:** in the front-end mock, each college's mountain takes the skyline of a real Sierra Nevada peak; its height stays the college's figure. Draw the skylines from public elevation surveys, name the peak where the page names the college, and credit the survey.
+
 ## NEWEST STATE, 203 (Dec 28, 17:06Z): SAM ON THE MOCK, TYPED 9:06 AM PT
 
 - **Sam's words:** *"love the mocks! this year we are making a big push beyond basic students served to focus on applied and transcribed cre4dit equally. can you integrate those alongside students served?"*
