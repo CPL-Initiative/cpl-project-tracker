@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 165 (Dec 28, 11:38Z by the clock)
+
+- **COBIx cleared #5664** on `6edbc79d7` (11:37Z, comment 8148968723): it merges on green, and background job `b68si3cbz` reports the apply. Then the read-back in block 163, and tell Sam in one line.
+- **#5665 is step 2 of CPL Pathways** (a course, *Get credit*, the list to take along), a draft by its helper (`a8eae18d98c3d0f3e`, head `a9bd64541`, worktree `front`, 22 files). **Next for me:** wait for its report and four pictures; look at the pictures beside the mock; read the change; mark it ready (low risk: check with `high_risk_path`); after the merge look live, and show Sam one picture beside the mock. Then step 3 from the newest `main` (`$S/briefs/pathways_step3.md` with `pathways_common.md`).
+- **Still out:** the display build (`synth`), the plain label (`links`), the checkpoint's fix (`moves40`, #5657). Check-in armed for 12:05Z.
+- **Told to Sam at 11:37Z:** the follow-up is up and cleared; the 1,345 held courses are off the queue by his December 16 ruling. The question on the 301 titles waits for the morning message.
+
 ## NEWEST STATE, 164 (Dec 28, 11:37Z by the clock)
 
 - **The 1,345 held courses, counted by the kind of title** (`$S/mv/held_kinds2.py` over `kb/status/held_subject_codes.json` and the state's course list; every title found; 1,270 for credit). All are held for one reason: the title names no subject.
