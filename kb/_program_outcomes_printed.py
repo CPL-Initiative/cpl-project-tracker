@@ -9,7 +9,8 @@ kb/_program_outcomes_add.py adds it to the records.
 A ROW: key, title, award, control_number (as printed, or null), department, address (the page it is printed on),
 heading, lines (the printed lines: the heading, any lead-in, then the outcomes), outcomes. kb/_program_outcomes_add.py
 proves each outcome it adds against these lines, so a row holds nothing the page does not print. A page that prints no
-outcomes keeps its row, with none.
+outcomes keeps its row, with none. An outcome leaves out the words of the page's own control in front of it (CONTROL); its
+line keeps them.
 
 THE SOURCES, by --slug:
   de_anza, antelope_valley, contra_costa   each record's own page in the college's eLumen catalog, through the catalog's
@@ -911,7 +912,22 @@ def saved(files: list[str]) -> list[str]:
     return out
 
 
+# The words of a control that shows or hides a part of the page, where the page's text has them in front of an outcome
+# (Toggle the visibility of the item detail panel Analyze and apply ...): its verb, small words, the part it moves, and then
+# the outcome with a capital of its own. An outcome that only opens like one (Show discretion with and implement ...) is whole.
+CONTROL = re.compile(r"^(?:(?:Toggle|Show|Hide|Expand|Collapse|Open|Close)(?: (?:the|this|visibility|display|of|item|detail))*"
+                     r" (?:panel|section|menu|row|item|details?|description|content)|Show (?:more|less)|(?:Expand|Collapse) all)"
+                     r"(?:\s+(?=[A-Z])|$)")
+
+
+def less_controls(outcomes: list[str]) -> list[str]:
+    """The outcomes without a control's words in front of them. A line that holds nothing else is no outcome."""
+    return [t for t in (CONTROL.sub("", o) for o in outcomes) if t]
+
+
 def document(slug: str, rows: list[dict], source: dict) -> dict:
+    """The college's file. Every reader's rows pass here, so here each outcome loses a control's words."""
+    rows = [{**r, "outcomes": less_controls(r["outcomes"])} for r in rows]
     if source["road"] == "department_page":
         said = ("one row a department, and the catalog's lists that say which department a program is in; filed by "
                 "kb/_program_outcomes_printed.py. The college prints none for a single program.")

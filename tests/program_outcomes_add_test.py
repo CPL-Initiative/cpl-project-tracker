@@ -46,6 +46,10 @@ check(A.proof("Weld a health-related joint.", ["A. Weld a health-", "related joi
       and A.proof("Improve performance.", ["• Improve perfor-", "mance."]) == [1, 2]
       and A.proof("Improve perform-ance.", ["• Improve perfor-", "mance."]) == [],
       "a word a line's end breaks is proven with its hyphen or without it, at that break only; a letter or a bullet before it is aside")
+check(A.proof("Weld a joint.", ["PLOs", "Toggle the visibility of the item detail panel Weld a joint."]) == [2]
+      and A.proof("Weld a joint.", ["PLOs", "• Show details Weld a joint."]) == [2] and A.proof("Weld a joint.", ["PLOs", "Show details", "Weld a joint."]) == [3]
+      and A.proof("Weld a joint.", ["PLOs", "Show others how to Weld a joint."]) == [],
+      "the words of a page's own control before an outcome are aside too, and no other words are")
 check(A.unmarked(["A. Weld.", "B. Cut.", "Plan."]) == ["Weld.", "Cut.", "Plan."] and A.unmarked(["1. Weld.", "2. Cut."]) == ["Weld.", "Cut."]
       and A.unmarked(["2. Weld.", "3. Cut."]) == ["2. Weld.", "3. Cut."] and A.unmarked(["• Weld."]) == ["Weld."]
       and A.unmarked(["A. baumannii is named.", "Cut."]) == ["A. baumannii is named.", "Cut."],
@@ -659,6 +663,24 @@ check([(r["key"], r["title"], r["outcomes"], [(p["title"], p["award"]) for p in 
       == [("welding", "Welding", ["Weld a joint in any position.", "Read a plan."], [("Welding", "AS"), ("Pipe Welding", "Certificate of Achievement")], True)]
       and vv_seen["lines_no_rule_reads"] == ["welding: A line of no kind"] and len(vv_seen["program_pages_with_no_outcomes"]) == 1,
       "a department's page: a wrapped line is one outcome, the words that lead in are none, the programs under it, and a line no rule reads is named", (vv_got, vv_seen))
+# A control's words in front of an outcome, as Victor Valley's page has them once (S880), and on a line of their own.
+for label in ("Toggle the visibility of the item detail panel", "Show details", "Hide this section", "Collapse the menu", "Expand all", "Show more"):
+    page = VV.replace("Read a plan.\n", "%s Read a plan.\n%s\nShow discretion with and implement a law.\n" % (label, label))
+    doc = P.document("victor_valley", P.department_rows("victor_valley", [page])[0], {"road": "department_page"})
+    r = doc["departments"][0]
+    check(r["outcomes"] == ["Weld a joint in any position.", "Read a plan.", "Show discretion with and implement a law."] and doc["counts"]["outcomes"] == 3
+          and label + " Read a plan." in r["lines"] and all(A.proof(o, r["lines"]) for o in r["outcomes"]),
+          "%s: a control's words are no part of an outcome, the printed line keeps them, and the outcome is still proven on it" % label, (r["outcomes"], r["lines"]))
+own = ["Show discretion with and implement HIPPA laws for all patients.", "Expand on knowledge and ability to work with diverse children.",
+       "Show details of a plan to a client.", "Toggle between two applications.", "Open the menu of a program.", "Show all work in a proof."]
+check(P.less_controls(own) == own, "an outcome that only opens like a control's words stays whole", P.less_controls(own))
+lists = sorted(os.path.splitext(f)[0] for f in os.listdir(P.PRINTED) if f.endswith(".json"))
+labeled = [(name, r["key"], o[:80]) for name in lists for r in P.rows_of(A.printed(name)) for o in r["outcomes"] if P.CONTROL.match(o)]
+check(len(lists) >= 22 and not labeled, "no outcome in any college's printed list opens with a control's words", (len(lists), labeled[:5]))
+ems = {r["key"]: r for r in A.departments_of("victor_valley")}["emergency-medical-services"]
+at = [i for i, x in enumerate(ems["lines"], 1) if P.CONTROL.match(x)]
+check(len(at) == 1 and [a["text"].split(" to manage")[0] for a in got5["victor_valley"]["45880"]["added"] if a["lines"] == at]
+      == ["Analyze and apply pathophysiological principles"], "Victor Valley 45880: the outcome the page prints after its control's words holds none of them", at)
 EC = """##### PAGE 1 · answers: outcomes
 url: %s
 access: ok
