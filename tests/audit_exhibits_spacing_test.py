@@ -64,7 +64,11 @@ check("stats count one stale entry", out["stats"]["stale_kb_entries"] == 1, out[
 check("stale_kb_keys: key side normalized", A.stale_kb_keys(["X "], ["X"]) == set())
 check("stale_kb_keys: MAP side normalized", A.stale_kb_keys(["A B"], ["A\tB"]) == set())
 check("stale_kb_keys: absent stays stale", A.stale_kb_keys(["Gone"], ["Here"]) == {"Gone"})
-check("unclassified_map_titles: both sides normalized", A.unclassified_map_titles(["A\tB", "C"], ["A  B "]) == ["C"])
+check("unclassified_map_titles: both sides normalized", A.unclassified_map_titles(["A\tB", "C"], {"A  B ": {"unified_title": "X"}}) == ["C"])
+# Titles alike but for spacing that name different credentials share no name, so a third spelling is a title to name, as
+# it is on the site (S880).
+check("unclassified_map_titles: a spelling two names claim is listed",
+      A.unclassified_map_titles(["A B", "A  B"], {"A  B": {"unified_title": "X"}, "A\tB": {"unified_title": "Y"}}) == ["A B"])
 
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

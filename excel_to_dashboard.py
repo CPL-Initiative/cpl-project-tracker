@@ -21,6 +21,10 @@ from openpyxl import load_workbook
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
+# The one lookup of a MAP exhibit title in kb/unified_titles.json, shared with the nightly auditor and the fold (S880).
+sys.path.append(os.path.join(SCRIPT_DIR, "kb"))
+from _exhibit_title_spacing import find_title, normalize_title, title_lookup  # noqa: E402
+
 
 def _js_safe_json(obj, indent=2):
     """json.dumps hardened for embedding inside an inline <script> element.
@@ -6882,11 +6886,12 @@ def _load_credential_kb():
     """Return (unified_lookup, issuer_pick).
 
     unified_lookup: raw_title → {unified_title, confidence_title, quality_flag, …}
-                    Keyed by both the exact KB key (un-stripped, as the classifier
-                    stored it) AND the stripped variant — the EACR generators
-                    historically `.strip()` raw titles, so the stripped key
-                    catches whitespace-variant cache hits the classifier
-                    persisted under their raw MAP form.
+                    An entry answers to the KB key as MAP spelled it the day it
+                    was named, then to that key trimmed, then to its
+                    normalize_title() spelling (title_lookup,
+                    kb/_exhibit_title_spacing.py), so an exhibit keeps its common
+                    name when its title's spacing is corrected in MAP (S880: 76
+                    exhibits had lost theirs). Read it with find_title().
     issuer_pick:    unified_title → highest-confidence credential record.
                     Vision §6.1's per-row issuer disambiguation (ICC vs NFPA
                     Fire Inspector I) requires row-level context not present
@@ -6915,12 +6920,7 @@ def _load_credential_kb():
         _CREDENTIAL_KB_CACHE = ({}, {})
         return _CREDENTIAL_KB_CACHE
 
-    unified_lookup = {}
-    for raw_key, entry in ut_raw.items():
-        unified_lookup[raw_key] = entry
-        stripped = raw_key.strip()
-        if stripped and stripped != raw_key and stripped not in unified_lookup:
-            unified_lookup[stripped] = entry
+    unified_lookup, clashes = title_lookup(ut_raw)
 
     issuer_pick = {}
     for ut, records in cr_raw.items():
@@ -6935,6 +6935,10 @@ def _load_credential_kb():
 
     print(f"  Credential KB loaded: {len(ut_raw):,} raw→unified entries, "
           f"{len(cr_raw):,} unified→issuer entries")
+    # Titles that differ by spacing alone and name different credentials: each keeps its own name, none shares one.
+    print(f"  Exhibit titles alike but for spacing and named differently: {len(clashes)}")
+    for keys in clashes.values():
+        print("    " + " | ".join(f"{k!r} → {ut_raw[k].get('unified_title')}" for k in keys))
     _CREDENTIAL_KB_CACHE = (unified_lookup, issuer_pick)
     return _CREDENTIAL_KB_CACHE
 
@@ -6953,12 +6957,8 @@ def _classify_exhibit(raw_title, unified_lookup=None, issuer_pick=None):
     if unified_lookup is None or issuer_pick is None:
         unified_lookup, issuer_pick = _load_credential_kb()
 
-    # Exact match (preserves whitespace as classifier stored it) → stripped fallback.
-    entry = unified_lookup.get(raw_title)
-    if entry is None:
-        stripped = (raw_title or "").strip()
-        if stripped:
-            entry = unified_lookup.get(stripped)
+    # As MAP has it (the classifier's own spelling), then trimmed, then with its spacing normalized.
+    entry = find_title(unified_lookup, raw_title)
 
     if entry is None:
         # Unclassified — keep raw title (stripped) as the group key.
@@ -8477,7 +8477,7 @@ def _credits_to_num(v):
 
 
 def _norm_title(s):
-    return re.sub(r"\s+", " ", str(s or "").strip().lower())
+    return normalize_title(str(s or "")).lower()
 
 
 def _rollup_exhibit_cr_catalog(reports, title_to_ut):

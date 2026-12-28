@@ -92,6 +92,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import exhibit_ai_checked  # noqa: E402
+from _exhibit_title_spacing import normalize_title  # noqa: E402
 
 TABLE = "kb_curation"
 PREFIX = "_CREDENTIAL_REVIEW::"
@@ -333,7 +334,8 @@ def machine_draft_state(raw, draft, ut=None):
     if ut is None:
         with open(UT_PATH, encoding="utf-8") as fh:
             ut = json.load(fh)
-    spell = [k for k in ut if k.strip() == raw.strip()]
+    want = normalize_title(raw)
+    spell = [k for k in ut if normalize_title(k) == want]   # the spellings the fold re-points together
     if not spell:
         return "no kb/unified_titles.json entry holds %r" % raw
     for k in spell:

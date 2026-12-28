@@ -43,6 +43,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import exhibit_paths  # noqa: E402
 import slash_titles  # noqa: E402
+from _exhibit_title_spacing import find_title, normalize_title, shared_spellings  # noqa: E402
 
 LIST_PATH = os.path.join(HERE, "exhibit_repoint_list.json")
 COHORT = "exhibit-repoint-s678@bot"
@@ -88,7 +89,8 @@ def exhibit_type(exhibit_id, official_types):
 
 
 def norm(s):
-    return " ".join((s or "").split())
+    """A local title in the spelling the index finds it by, so its link and its articulations move together."""
+    return normalize_title(s)
 
 
 # ── the index: who carries which local title ──────────────────────────────────────────────────────────────────────
@@ -128,10 +130,12 @@ class Index:
     def __init__(self, ut, creds, arts, overlay=None, map_rows=None):
         self.ut, self.creds, self.arts = ut, creds, arts
         self.overlay = overlay or {}
-        self.key_of = {}  # stripped title -> unified_titles key
+        self.key_of = {}  # a title as spelled, trimmed, then with its spacing normalized -> unified_titles key
         for k in ut:
             self.key_of.setdefault(k, k)
             self.key_of.setdefault(k.strip(), k)
+        for spelling, k in shared_spellings(ut)[0].items():
+            self.key_of.setdefault(spelling, k)
         self.official = defaultdict(set)
         self.ids_of = defaultdict(set)  # unified_titles key -> exhibit ids that carry it
         self.arts_of = defaultdict(list)  # exhibit id -> articulation records
@@ -143,13 +147,13 @@ class Index:
             self.arts_of[e].append(a)
             if a.get("cpl_type_description"):
                 self.official[e].add(a["cpl_type_description"])
-            k = self.key_of.get(a.get("exhibit_title") or "") or self.key_of.get((a.get("exhibit_title") or "").strip())
+            k = find_title(self.key_of, a.get("exhibit_title") or "")
             if k:
                 self.ids_of[k].add(e)
         for e, t, ty in map_rows or []:
             if ty:
                 self.official[e].add(ty)
-            k = self.key_of.get(t) or self.key_of.get(t.strip())
+            k = find_title(self.key_of, t)
             if k and e:
                 self.ids_of[k].add(e)
         self.titles_of_canon = defaultdict(list)
@@ -238,7 +242,7 @@ def plan(rows, ut, creds, arts, with_exhibit_grain=False, slash_plan=None, no_co
     for r in live:
         k = _row_key(r)
         held = None
-        key = idx.key_of.get(r["local_title"]) or idx.key_of.get(r["local_title"].strip())
+        key = find_title(idx.key_of, r["local_title"])
         grain = ""
         if k in dupes:
             held = "the pair is on the list twice"
