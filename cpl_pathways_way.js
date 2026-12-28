@@ -373,7 +373,7 @@
       if (x && x.exhibit && g.exhibits.indexOf(x) < 0) g.exhibits.push(x);
       if (x && x.exhibit && !one.exhibits.some(function (y) { return y.exhibit === x.exhibit; })) one.exhibits.push(x);
     });
-    groups.forEach(function (g) { g.name = g.name.replace(/:\s+/, ", "); });
+    groups.forEach(function (g) { g.name = g.name.replace(/\s*(—|:)\s+/g, ", "); });
     groups.sort(function (a, b) { return b.codes.length - a.codes.length; });
     return { groups: groups, list: list };
   }

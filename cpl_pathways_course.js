@@ -177,7 +177,7 @@
     function row(e) {
       var li = t.el("li", null, [t.el("b", "t", plainName(X.name(e)))]), through = X.through(e), kind = X.type(e);
       if (!college) return li;
-      if (e.exhibit) li.appendChild(t.el("span", "k", (kind ? kind + " · " : "") + "MAP exhibit " + e.exhibit + (through ? ", through " + through + ", the credit version of this course" : "")));
+      if (kind || e.exhibit) li.appendChild(t.el("span", "k", [kind, e.exhibit && "MAP exhibit " + e.exhibit].filter(Boolean).join(" · ") + (through ? ", through " + through + ", the credit version of this course" : "")));
       if (!e.exhibit) return li;
       if (!X.opens(e)) { li.appendChild(t.el("span", "k", "Find it on the college’s credit page: MAP cannot open it by its code.")); return li; }
       var go = t.el("button", "cplpw-rgo", "Get credit on this exhibit");
