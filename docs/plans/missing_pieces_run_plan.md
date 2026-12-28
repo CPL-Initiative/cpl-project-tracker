@@ -152,12 +152,11 @@ Sam's ruling on it; the 2,510 drafts live.
 
 **Done on December 28:** program outcomes live at thirteen more colleges; the count again (above); a verdict for each of
 the 142 programs at San Francisco and Skyline; the eight records of #5651 live, and read back at 2:27 AM PT with the last
-two rounds of outcomes on their receipts (#5658).
+two rounds of outcomes on their receipts (#5658). Round 5 went live the same day: 549 records at the five colleges that
+print one set for a whole department, 2,666 outcomes (#5674, #5683; applied by #5686, read back 19:28Z).
 
 **Next, in order:**
 
-1. Program outcomes at the five colleges that print one set for a whole department, 585 records. Built December 28 in
-   [#5674](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5674) and merged, not applied: 549 records and 2,666 outcomes; [#5683](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5683), then its apply.
-2. The missing catalog records at the next colleges, by the same check: Ohlone 48, Mt. San Antonio 45, then the four with
+1. The missing catalog records at the next colleges, by the same check: Ohlone 48, Mt. San Antonio 45, then the four with
    41 each.
-3. One card for Sam on the state copies, with the North Orange question.
+2. One card for Sam on the state copies, with the North Orange question.
