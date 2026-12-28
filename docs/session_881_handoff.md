@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 274 (Dec 28, 22:09Z): THE CERTIFICATION CHIPS' PICTURES ARE READY; #5696 AND #5699 ARE IN
+
+- **#5696 merged 22:04Z, #5699 merged 22:04Z.** The helper `ac2efbceaac1da660` builds the switch from `main`.
+- **Certification chips** (helper `a25d2bb85b202377f`, branch `claude/pathways-could-be-requested-s880`, `a085ada38`, no pull request): pictures at double size in `scratchpad/req/`: `20261228_Could_be_requested_{header_medical_assisting,header_field_ironworkers,cards_cybersecurity,card_aj162,list_open,phone,phone_cards}.png`. **Look at them, send them to Sam, ask for the go; no pull request before that.**
+- **Answer the helper owes on:** the word *Adopt* stands 10 pixels left of the card's text: yes, add its rule (`.cplpw-rchips > .cplpw-rcadopt:first-child { margin-left: 10px; }`); keep the word (Sam: *make sure the Adopt chips are showing where needed*). Then its last checks, then the adult ed and noncredit brief.
+- **Mine:** its data is a folder, `library/adopt/fields` (21 files, 162 KB compressed): its own line `git add library/adopt/fields 2>/dev/null || true` after line 293 of `daily-dashboard.yml`, in its own small pull request (high-risk: COBIx).
+
 ## NEWEST STATE, 273 (Dec 28, 22:01Z): SAM'S GO TO SWITCH THE NEW FRONT PAGE ON
 
 - **Sam, typed Dec 28 about 2:01 PM PT:** *"Switch it on"*, on my question *Should I switch COBI's new front page on for everyone?*, after the four pictures of the real page. The go covers the switch for everyone. The written name stays COBI, the First Light greeting stays, the funding page is not touched.
