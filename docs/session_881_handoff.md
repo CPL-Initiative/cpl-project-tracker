@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 202 (Dec 28, 17:04Z)
+
+- **Sam has the mock** (closing message sent; the question open: build COBI's live front end from it?). Build nothing live before the typed yes.
+- **#5678 merged 16:58Z:** look at Allan Hancock 05862 on the site (bar 70, the flag's sentence) after the next publish.
+- **#5679: COBIx cleared `2cf978443`** (8157766566). One check was red: `kb/exhibit_side_by_side.json` had to be built again with the new titles; done, pushed as `601e15580`. When `test` is green: *Ready for COBIx review on 601e15580af2f983520686ab5e6bacc846973793* (one line on what changed since: that one built file).
+
 ## NEWEST STATE, 201 (Dec 28, 17:03Z): THE FRONT-END MOCK IS A PRIVATE PAGE; TELL SAM NOW
 
 - **Slug `22d041ff-4c48-4de4-976d-29e3ac2927ed`, version `1798477414-e1da`, private to Sam** (its link goes to Sam in chat only). A plain page: the Design type takes no script-built page, so it does not fit. A comment Sam sends to Claude on it wakes this chat.
