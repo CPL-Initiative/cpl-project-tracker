@@ -674,7 +674,9 @@ precedence above). Each value describes one common course:
   mirrors inherit their C-ID sibling's description. CCN and synthetic M-ID
   descriptions are `null` for now — M-ID synthesis is deferred to Phase 3.
   What a page shows for a C-ID or CCN is chosen by `official_descriptions.py`,
-  from the two reference files, never from this field.
+  from the two reference files, never from this field. An M-ID with catalog texts
+  from five or more colleges shows a labeled draft from `drafted_descriptions.json`
+  (`draft_descriptions.py`), unless a person saved a description.
 - `id_system` ∈ `{"CCN-ID", "C-ID", "M-ID"}`; `ccn_id` / `c_id` hold the
   official descriptor when matched, else `null`. For an `M-ID` entry both
   are `null` and the key carries the synthetic descriptor.
