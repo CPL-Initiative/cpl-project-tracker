@@ -112,6 +112,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 167 (Dec 28, 11:59Z by the clock)
 
 - **#5665 (a course, *Get credit*, the list): checks green on `a9bd64541`, still a draft.** I looked at its four pictures beside the mock (`$S/step2_work/1_course_wide.png`, `2_get_credit_wide.png`, `3_list_wide.png`, `4_phone.png`, each *Built* beside *Mock*; one sheet at `$S/step2_work/sheet.jpg`): they match. **Two checks sent to its helper** (`a8eae18d98c3d0f3e`): on a phone the course panel leaves a strip of the page at its left (it should cover the view below 900px), and the last stop reads *$27 to $48 an hour* where the mock says *$35 to $48*: which one the source prints. **When it answers:** read the change once, mark it ready, look live, show Sam `1_course_wide.png`.
+- **#5666 is up (12:03Z), a draft from another helper:** read its report first, then its change and proof.
 - If the pay figure is wrong it is live already on the pathway page (#5650): mend it first, and tell Sam.
 
 ## NEWEST STATE, 166 (Dec 28, 11:57Z by the clock)
