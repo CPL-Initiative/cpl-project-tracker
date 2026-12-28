@@ -2,8 +2,8 @@
 -- (tm_select, 2026-11-05_security_step2_phrase_lockout_orphans_team_members.sql). Every other reader's page shows the matrix by name from item_raci_names.
 -- A rule decides, and no grant moves: the team phrase arrives as a request header under the page's own key, so the role alone does not tell the two apart.
 -- ORDER. Last of three: 2026-12-28_s880_matrix_names_view.sql, then the pages that ask for the view, live on Pages, then this file. It stops when the view is
--- not there. Leave the pages a day first: a window opened before they changed asks the table alone and shows an empty matrix until it is reloaded. Ask
--- editors to reload before they save, so a save starts from the row as it stands.
+-- not there. The pages went first, by hours: a window opened before they changed asks the table alone and shows an empty matrix until it is reloaded, so an
+-- editor reloads before a save. The matrix was last edited on 2026-10-15, and the file goes in overnight, ahead of the team's day.
 -- The rule for saves (ir_write) and every row stay as they are. It may run twice.
 -- Rollback: 2026-12-28_s880_matrix_read_rule_rollback.sql
 do $$
