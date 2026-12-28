@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 230 (Dec 28, 19:09Z): ROUND 5'S APPLY IS OPEN; A HELPER READS THE TWO-COURSE CARDS
+
+- **[#5686](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5686)** applies round 5 (head `743ba343a`, opened ready, high-risk by its path). Live read of 19:08Z: all 549 records found, each passes the statement's own test, none handed over. When `test` is green, post *Ready for COBIx review on 743ba343ae0bf82e54f46a9bdf9029fced0cb410*. After the run: the read-back at the foot of the migration, then `LIVE_RESULT` for the five slugs in `kb/_program_outcomes_add.py` in a small pull request, then word to Sam.
+- **The 220 seen live, 19:12Z:** the site's list holds Allan Hancock 05862 with its counts, a bar of 70 and four flags; 27 records of 70 to 79 carry the mark, as ruled. The new pages draw it. The old table on a college's *See all programs* does not draw the mark, and its links are still underlined at rest: both go into CPL Pathways' next change (`r-links-carry-no-underline-sam-2026-12-27`).
+- **Two-course cards:** helper `a96a5ab767606f879` reads all 433 groups from `scratchpad/briefs/two_course_cards.md`; it hands back `scratchpad/twocourse/list.json` and `batch_1.md`. Check the first 30 by hand before Sam sees them.
+- **Helpers still at work:** `ac2efbceaac1da660` (front end, pull request 2), `a402d5d8e5cf03835` (SkyView's header).
+
 ## NEWEST STATE, 229 (Dec 28, 19:05Z): THE TITLES ARE LIVE; ROUND 5'S APPLY IS NEXT
 
 - **Titles live and told to Sam:** the site serves main's course file since 19:04Z, and all 284 approved titles match it (`scratchpad/titles/live_titles.py`, 7,354 cards). The other three of the 287 went in with #5679. Still owed: one look at the page itself, and one of the 220 programs (Allan Hancock 05862).
