@@ -321,7 +321,7 @@ def load_procedure(college: str) -> dict | None:
     a missing column or a failed read returns None and the read goes on."""
     from _program_requirements_pilot import _get, q
     try:
-        rows = _get("program_source_registry?select=procedure,procedure_by,procedure_at"
+        rows = _get("program_source_registry?select=procedure,procedure_at"
                     "&college=eq.%s" % q(college))
     except Exception as exc:
         print("procedure record: not read (%s)" % str(exc).splitlines()[0][:160])
@@ -331,9 +331,9 @@ def load_procedure(college: str) -> dict | None:
         print("procedure record: none on the registry row yet")
         return None
     proc = row["procedure"]
-    print("procedure record: %d hosts, %d steps, %d nuances; last changed %s by %s" % (
+    print("procedure record: %d hosts, %d steps, %d nuances; last changed %s" % (
         len(proc.get("hosts") or []), len(proc.get("steps") or []),
-        len(proc.get("nuances") or []), row.get("procedure_at"), row.get("procedure_by")))
+        len(proc.get("nuances") or []), row.get("procedure_at")))
     for h in proc.get("hosts") or []:
         print("  host %-34s %-10s %s" % (h.get("host"), h.get("access"), h.get("note") or ""))
     return proc
