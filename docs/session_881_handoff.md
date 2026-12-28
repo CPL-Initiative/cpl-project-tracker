@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 124 (Dec 28, 07:37Z by the clock)
+
+- **The 2,780 all cards rulings count on `claude/ruled-batches-count-s880`** (`32ce3e3c6`, worktree `official`, pushed, no pull request yet). `fold_bulk_confirms` takes a person's rows and two named batches (`RULED_BATCHES`). Measured (`$S/mv/scores/measure.py`): 2,641 cards up, none down; at 85 or better 10,278 of 15,996 (64%) becomes 12,111 (76%).
+- **Before its pull request:** wait for #5645, rebase onto `origin/main`, then **rehearse the next site build**: write the overlay with those rows in a scratch copy, rebuild the audit files, and run every test that reads them. The last time rulings reached the published files, `main` went red. Label it `cobix-review`, because it moves published scores.
+- **Tell Sam the before and after** (promised at 07:24Z).
+
 ## NEWEST STATE, 123 (Dec 28, 07:35Z by the clock)
 
 - **Both workers on main's red tests have reported.** #5645 holds both halves and its text is right (body updated 07:35Z). Small follow-up after it lands: `git diff 6c3ceba38 6cdb601ae` (four lines of `tests/commons_eta_one_unit.test.js`), and `$S/mg/showcase_small_screens.patch` (the innovation showcase's event line and QR code hide at 900px and under, which `npm run a11y` fails). The worker held that patch because `library_check.py` unlists a public page that changes after its first pass, and this page changes daily, so check the live Library record and `publish_target` first.
