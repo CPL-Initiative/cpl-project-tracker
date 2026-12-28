@@ -38,7 +38,7 @@ const ok = (name, cond, detail) => { assert.ok(cond, name + (detail ? " — " + 
 
 /* ── the statement exists, and says both halves ─────────────────────────── */
 ok("the read-only band is in the page", /id="u-ro-line"/.test(sv));
-const band = sv.slice(sv.indexOf('<p class="u-ro-line"'), sv.indexOf('</p>', sv.indexOf('<p class="u-ro-line"')));
+const band = sv.slice(sv.indexOf('<p class="u-ro-line'), sv.indexOf('</p>', sv.indexOf('<p class="u-ro-line')));
 ok("it leads with the two words that answer the question", /<strong>Read only\.<\/strong>/.test(band), band.slice(0, 120));
 ok("it says where a move goes: this browser alone", /stage in this browser alone/.test(band), band.slice(0, 200));
 ok("it names the way up: sign in", /Sign in to position courses and save merges/.test(band), band.slice(0, 220));

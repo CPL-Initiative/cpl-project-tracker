@@ -51,7 +51,8 @@ check("no component rule carries a raw hex (" + raw.length + (raw.length ? ": " 
 
 const ROLES = ["flag", "gen", "ok", "cid"];
 const block = (re) => { const m = css.match(re); return m ? m[1] : ""; };
-const light = rules.filter((r) => r.sel === ":root").map((r) => r.body).join(";");
+// The two light blocks name the map's blue header beside :root, so it keeps them by night (tests/public_band.test.js, 5).
+const light = rules.filter((r) => r.sel.split(",")[0].trim() === ":root").map((r) => r.body).join(";");
 const dark = block(/body\.u-dark\s*\{([^{}]*)\}/);
 for (const k of ROLES) {
   check(".chip." + k + " reads its ground and edge from tokens",
