@@ -11,10 +11,11 @@
 //   (O3) ⭐ the built list breaks neither rule: no item above a job that moves the unmet gate of a card its own card
 //        depends on, and no hopper item above one that is not (each list on its own: Sam's and COBI is working on);
 //   (O4) ⭐ a list with a deliberate break of each rule is caught, by name;
-//   (O5) ⭐ with today's files, Disciplines to confirm is job 1 and the second mapped remint follows it;
+//   (O5) ⭐ with both of their gates unmet, Disciplines to confirm is job 1 and the second mapped remint follows it;
 //   (O6) ⭐ a fault in the file fails loudly: a cycle, an unknown card, a stage that runs backward, an unknown metric;
-//   (O7) the order moves with the data: a met Disciplines gate lets the remint lead; a met Programs gate sends the
-//        programs tail to the hopper;
+//   (O7) the order moves with the data: a met gate lets the next one lead, in each of the four states the two gates can
+//        be in, and wherever the remint stands its line says it runs only when the CPL curator says go; a met Programs
+//        gate sends the programs tail to the hopper;
 //   (O8) every job in the built list names where the order puts it.
 // Run from repo root: `npm test` (or `node tests/priority_order_of_operations.test.js`).
 const fs = require("fs");
@@ -27,9 +28,17 @@ const GOALS = J("kb/reference/commons_card_goals.json");
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
 (async function () {
-  /* The Courses gate is given here, unmet: the live file met it on Dec 27, 2026 (526 of 2,650 below the text bar). */
-  const RD = Object.assign({}, J("kb/status/mapped_remint_readiness.json"), { pool: 2650, needs_text: 584 });
-  const doc = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/status/mapped_remint_readiness.json": RD } });
+  /* The gates of the disciplines and of the remint are given here, with the two jobs that move them, and never read from
+     the live files: rulings met the Courses gate on Dec 27, 2026 and the Disciplines gate the next day, and each time a
+     check that read the live gate turned main red. left: the batch 1 M-IDs still to confirm, met at 0. below: the pool's
+     M-IDs below the text bar, of 2,650, met at 530. */
+  const LEFT = 39, BELOW = 584, ABOVE = 526;
+  const READY = (below) => Object.assign({}, J("kb/status/mapped_remint_readiness.json"), { pool: 2650, needs_text: below, ready: 636, trigger: 300, trigger_met: true,
+    pinned: { on: "2026-12-09", count: 564, ready_not_pinned: 213, pinned_not_ready: 141, ready_not_pinned_ids: ["AAAA M1001", "BBBB M1002", "CCCC M1003"] } });
+  const CONFIRM = (left) => { const S = J("kb/status/commons.json"); Object.assign(S.rows.find((r) => r.key === "course").facts.to_confirm, { cards: 723, disciplines: 2, batch1: left, batch1_of: 640, lifts_to_ready: 690, pending: 0,
+    by_discipline: [{ discipline: "Business", code: "BUSI", cards: 213, batch1: left, pending: 0, first: "BUSI M1450" }, { discipline: "Art", code: "ARTS", cards: 510, batch1: 0, pending: 0, first: "ARTS M1336" }] }); return S; };
+  const state = (left, below) => B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/status/commons.json": CONFIRM(left), "kb/status/mapped_remint_readiness.json": READY(below) } });
+  const RD = READY(BELOW), doc = await state(LEFT, BELOW);
   const page = await B.loadPage({});
   const F = page.F, O = doc.order_of_operations, items = doc.items;
   const sam = items.filter((x) => x.list === "sam"), cobi = items.filter((x) => x.list === "cobi");
@@ -65,6 +74,8 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
     return Math.abs(v - g.value) < 0.0001 && g.met === (c.direction === "at_most" ? v <= c.threshold : v >= c.threshold) && g.threshold === c.threshold;
   }), Object.keys(G).map((k) => k + ":" + G[k].value + ":" + G[k].met));
   check("(O2) the Courses gate reads the remint pool's M-IDs below the text bar from the readiness file", G.courses.n === RD.needs_text && G.courses.of === RD.pool, [G.courses.n, G.courses.of]);
+  const liveT = J("kb/status/commons.json").rows.find((r) => r.key === "course").facts.to_confirm, liveG = F.gateOf(page.M, "subjects");
+  check("(O2) the Disciplines gate reads the batch 1 M-IDs still to confirm from the status file, given or live", G.subjects.n === LEFT && liveG.n === liveT.batch1 && liveG.met === (liveT.batch1 === 0), [G.subjects.n, liveG.n, liveT.batch1]);
   check("(O2) the Sources gate reads the catalogs collected, the Programs gate the offered programs collected",
     G.colleges.n === page.M.colleges.collected && G.colleges.of === page.M.colleges.total && G.programs.of === page.M.programs.target);
   check("(O2) each job's gate state on the page is the file's", items.every((x) => { const g = G[x.order.card]; return x.order.gate_met === (g ? g.met : null); }));
@@ -94,7 +105,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   check("(O4) a met gate holds nothing: the same list passes once Disciplines is met", B.orderViolations([good[1], good[0]], metO).length === 0);
   check("(O4) the two lists are checked apart: a COBI row never breaks Sam's list", B.orderViolations([good[1], Object.assign({}, good[0], { list: "cobi" })], FO).length === 0);
 
-  /* ── (O5) today ── */
+  /* ── (O5) both gates unmet ── */
   check("(O5) ⭐ Disciplines to confirm is job 1 and Next big move: the second mapped remint follows it",
     sam[0] && sam[0].id === "confirm" && sam[0].name === "Disciplines to confirm" && sam[1] && sam[1].id === "remint" && /^Next big move: the second mapped remint$/.test(sam[1].name), sam.slice(0, 3).map((x) => x.id));
   check("(O5) they lead because the Disciplines gate is unmet, upstream of the Courses gate", G.subjects.met === false && sam[0].order.tier === "gate" && sam[0].order.stage === 2 && sam[1].order.stage === 3);
@@ -123,16 +134,22 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
   check("(O6) a hand-grabbed item counts as collected on both collection gates (Sam, 2026-12-16)", GOALS.cards.colleges.gate.counts_manual_grabs === true && GOALS.cards.programs.gate.counts_manual_grabs === true);
 
   /* ── (O7) the order moves with the data ── */
-  const C = J("kb/status/commons.json"), met2 = clone(C);
-  (met2.rows || []).concat(met2.building || []).forEach((r) => { if (r && r.facts && r.facts.to_confirm) r.facts.to_confirm.batch1 = 0; });
-  const d2 = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/status/commons.json": met2, "kb/status/mapped_remint_readiness.json": RD } });
-  const s2 = d2.items.filter((x) => x.list === "sam"), c2 = s2.find((x) => x.id === "confirm");
-  check("(O7) ⭐ with every batch 1 M-ID confirmed the Disciplines gate is met and the remint leads", d2.order_of_operations.gates.subjects.met === true && s2[0] && s2[0].id === "remint" && (!c2 || c2.order.tier === "mission"),
-    [d2.order_of_operations.gates.subjects.n, s2.slice(0, 3).map((x) => x.id + ":" + x.order.tier)]);
-  const dc = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/status/mapped_remint_readiness.json": Object.assign({}, RD, { needs_text: 526 }) } });
-  const sc = dc.items.filter((x) => x.list === "sam"), rc = sc.findIndex((x) => x.id === "remint");
-  check("(O7) ⭐ with the Courses gate met, the remint leaves the gates and stands behind every gate still unmet", G.courses.met === false && dc.order_of_operations.gates.courses.met === true
-    && sc[0].id === "confirm" && (rc < 0 || (sc[rc].order.tier === "mission" && sc.slice(rc).every((x) => x.order.tier !== "gate"))), sc.slice(0, 4).map((x) => x.id + ":" + x.order.tier));
+  const samOf = (d) => d.items.filter((x) => x.list === "sam"), at = (d, id) => samOf(d).find((x) => x.id === id), say = (d) => samOf(d).slice(0, 4).map((x) => x.id + ":" + x.order.tier + ":" + x.order.stage);
+  /* The rule, worked out from the gates alone: the card whose unmet gate sits furthest upstream, among those a job on Sam's list moves. */
+  const leads = (d) => { const g = d.order_of_operations.gates; return Object.keys(g).filter((k) => !g[k].met && samOf(d).some((x) => !x.order.hopper && g[k].jobs.indexOf(x.id) >= 0)).sort((p, q) => cards[p].stage - cards[q].stage)[0] || null; };
+  const dMet = await state(0, BELOW), cMet = await state(LEFT, ABOVE), both = await state(0, ABOVE), four = [doc, dMet, cMet, both];
+  check("(O7) ⭐ with every batch 1 M-ID confirmed the Disciplines gate is met and the remint leads", dMet.order_of_operations.gates.subjects.met === true && samOf(dMet)[0].id === "remint" && at(dMet, "confirm").order.tier === "mission", say(dMet));
+  check("(O7) ⭐ with the Courses gate met, the remint leaves the gates and stands behind every gate still unmet", G.courses.met === false && cMet.order_of_operations.gates.courses.met === true
+    && samOf(cMet)[0].id === "confirm" && at(cMet, "remint").order.tier === "mission" && samOf(cMet).slice(at(cMet, "remint").list_n).every((x) => x.order.tier !== "gate"), say(cMet));
+  check("(O7) ⭐ with both met neither leads by a gate: the two are the rest of their cards' work, disciplines above the remint, behind every gate still unmet",
+    both.order_of_operations.gates.subjects.met && both.order_of_operations.gates.courses.met && ["confirm", "remint"].every((id) => at(both, id).order.tier === "mission") && at(both, "confirm").list_n < at(both, "remint").list_n
+      && samOf(both).slice(at(both, "confirm").list_n).every((x) => x.order.tier !== "gate"), say(both));
+  check("(O7) ⭐ in every state the list opens on the unmet gate furthest upstream that a job on it moves, and on no gate where none is left",
+    four.every((d) => { const k = leads(d), x = samOf(d)[0].order; return k ? x.tier === "gate" && x.card === k : x.tier !== "gate"; }) && leads(doc) === "subjects" && leads(dMet) === "courses" && leads(cMet) === "subjects" && ["subjects", "courses"].indexOf(leads(both)) < 0,
+    four.map((d) => [leads(d), say(d)[0]]));
+  check("(O7) every one of the four lists keeps the order of operations", four.every((d) => B.orderViolations(d.items, d.order_of_operations).length === 0 && inOrder(samOf(d)) && inOrder(d.items.filter((x) => x.list === "cobi"))), four.map((d) => B.orderViolations(d.items, d.order_of_operations)));
+  check("(O7) ⭐ first or further down, the remint waits on a person: it stays on the ruling list and its line says it runs only when the CPL curator says go",
+    four.every((d) => { const x = at(d, "remint"); return x && x.needs_sam.awaiting === true && /; the remint runs only when the CPL curator says go$/.test(x.metric) && x.prompt.indexOf(x.metric) > 0; }), four.map((d) => at(d, "remint") && at(d, "remint").metric));
   const easy = clone(GOALS); easy.cards.programs.gate.threshold = 0.5;
   const d3 = await B.build({ now: "2026-12-16T00:00:00Z", head: "0".repeat(40), files: { "kb/reference/commons_card_goals.json": easy } });
   const p3 = d3.items.find((x) => x.id === "programs"), l3 = d3.items.filter((x) => p3 && x.list === p3.list);

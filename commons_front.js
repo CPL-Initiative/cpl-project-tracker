@@ -685,6 +685,7 @@
     "#commons/lists/exhibits/titles": "Held exhibit titles",
     "#commons/lists/exhibits/job/nosubj": "Credentials with no common subject code",
     "#commons/lists/subjects/job/codes": "Local subject codes with no curated common subject",
+    "#commons/lists/subjects/job/codenames": "Local subject codes whose name points to another common subject",
     "#collect/hunts": "Sources COBI cannot read"
   };
   function jobName(to, fallback) { return JOB_NAMES[to] || fallback; }
@@ -1053,13 +1054,14 @@
     /* Disciplines to confirm, and the subject rulings that hold some of them (Sam, 2026-12-16). */
     var TC = M.toConfirm;
     if (TC && TC.n > 0) {
-      var t0 = TC.by[0];
+      var t0 = TC.by[0], batchDone = TC.batch1 === 0;   /* batch 1 confirmed in full: none of it is left to list first */
       add({ key: "confirm", pillar: "Curate", n: TC.n, to: CONFIRM_TO,
         metric: plural(TC.n, "card", "cards") + " to confirm" + (TC.subjects ? " under " + plural(TC.subjects, "common subject", "common subjects") : "")
-          + (TC.batch1 != null ? "; " + fmt(TC.batch1) + " in batch 1 of the content remint, listed first" : "")
+          + (TC.batch1 == null ? "" : batchDone ? "; none left in batch 1 of the content remint" : "; " + fmt(TC.batch1) + " in batch 1 of the content remint, listed first")
           + (TC.lifts != null ? "; a confirm brings " + fmt(TC.lifts) + " to ready" : "")
           + (TC.pending ? "; " + fmt(TC.pending) + " wait on a statewide subject filing COBI owes" + (owedCheck(TC.rulings) ? ", recheck " + owedCheck(TC.rulings) : "") : ""),
-        sub: "One confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.",
+        sub: "One confirm is for one common subject: you see its cards and their count first. "
+          + (batchDone ? "An all cards confirm earns partial credit." : "A batch 1 confirm counts in full; an all cards confirm earns partial credit."),
         counted: "kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json"
           + (TC.batch1 != null ? ", batch 1 from " + (TC.batchSource || "the content remint's batch list") : "; batch 1 is ranked first once the content remint's batch list is on file"),
         first: t0 ? cap(commonSubj(t0.code, t0.discipline)) + ": " + plural(t0.cards, "card", "cards") + (t0.batch1 ? ", " + fmt(t0.batch1) + " in batch 1" : "") + (t0.first ? "; first card " + t0.first : "") + "."
@@ -1123,7 +1125,7 @@
     if (skillsLeft > 0) add({ key: "skills", pillar: "Collect", n: skillsLeft, to: "#commons/card/credentials", name: "Industry credentials with no issuer-published skills",
       metric: plural(skillsLeft, "credential", "credentials"),
       counted: "kb/reference/industry_credential_skills.json and library/adopt/credential_skills.json, via kb/status/commons.json (" + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " with skills)",
-      first: "The whole set.", rule: "Little to rule on; this is collection work for issuer skills.", holds: "Last in your Nov 20 curation order." });
+      first: "The whole set.", rule: "Little to rule on; this is collection work for issuer skills.", holds: "A skill is read from its issuer's own page. Faculty verify how it aligns with course outcomes." });
     /* The C-ID/CCN pattern folds (Sam, 2026-12-02 3:35 PM PT; kb/reference/cid_pattern_folds.json): an M-ID the folds
        left with no member is retired by a person, never deleted; a strong or likely fold a person flagged waits for a
        look. A fold is not a C-ID approval. */
@@ -1198,7 +1200,7 @@
       since: MP.on || null,   /* its current state began when the list was last pinned */
       name: "Next big move: the second mapped remint", owner: "CPL curator (pulls the trigger; COBI runs the re-mint playbook)",
       metric: fmt(MR.ready) + " M-IDs ready against the trigger of " + fmt(MR.trigger) + "; " + plural(MP.notPinned, "ready M-ID is", "ready M-IDs are")
-        + " not on the list pinned " + (MP.on ? longDay(MP.on) : "for the first remint") + ", and " + fmt(MP.notReady) + " of the " + fmt(MP.count) + " pinned no longer pass",
+        + " not on the list pinned " + (MP.on ? longDay(MP.on) : "for the first remint") + ", and " + fmt(MP.notReady) + " of the " + fmt(MP.count) + " pinned no longer pass; the remint runs only when the CPL curator says go",
       counted: "kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json",
       first: MP.ids.length ? MP.ids.slice(0, 3).join(", ") + "." : "The ready M-IDs off the pinned list.",
       rule: "Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.",
