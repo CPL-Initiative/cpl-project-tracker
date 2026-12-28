@@ -1,0 +1,686 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second round, read 3 at Mt. San Antonio College. The college prints the state's control number on a noncredit program's page ('Certificate of Completion', '#43777': run 46124279963, S748), so a program that prints under a new title can still be known by its number. This read prints each noncredit program page the repo already names, the 83 that hold a record among them, line for line, so the 27 noncredit programs with no record are looked for by number as well as by title. One load a page and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Mt. San Antonio College",
+ "questions": {
+  "number": "Which program each noncredit page prints: its title, its award and the state's control number beside it, and whether one of the 27 numbers prints anywhere."
+ },
+ "keywords": [
+  "#\\s?\\d{5}"
+ ],
+ "stop_on_refusal": true,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/esl/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-programs/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-programs/secondaryeducationtext/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/physical_therapy_aide/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-accounting/accounting-bookkeeping/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-accounting/accounting-computerized/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-accounting/accounting-payroll/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-accounting/general-accounting/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-accounting/payroll-tax-accounting/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-administrative-assistant-level-1/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-administrative-assistant-level-2/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-appliance-repair/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-architectural-design/architectural-design-concentration-level-1/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-architectural-design/architecture-foundational-skills/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-business-management-financial-systems/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-business-management/business-management-i/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-business-management/business-management-ii/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-business-management/business-management-iii/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-child-development/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-computer-networking-technology-fundamentals/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-computer-networking-technology-industry-certifications/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-computer-systems-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-criminal-justice/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-cybersecurity-essentials/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic-assembly-fabrication/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic_systems_technology_cabling_wiring/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronics-communications/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronics-computer-engineering/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronics-technology-level-1/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronics-technology-level-2/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-emergency-medical-technician/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-fashion-computer-aided-design/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-fashion-design-level-1/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-fashion-merchandising-level-1/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-floral-design/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-food-services/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-general-office-skills/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-graphic-design-basics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/care-coordinator-level-1/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/care-coordinator-level-2/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/certified-nursing-assistant/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/college-readiness-healthcare-programs/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/contact-tracer/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/medical-assistant/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/occupational-therapy-aide/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/personal-care-aide/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/pharmacy-technician/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/phlebotomy-technician/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/physical-therapy-aide/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/sports-medicine/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/surgical-technician/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/vocational-nursing/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-horse-ranch-management/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-hospitality/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-human-resource-management/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-interior-design/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-international-business/international-business--level-2/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-law-enforcement/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-livestock-production-management/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-logistics/logistics-analyst/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-logistics/logistics-operation-specialist/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-logistics/logistics-technician/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-manufacturing-electrical-systems/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-manufacturing-foundation/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-medical-secretary/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-nursery-management/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-ownership-services-technician/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-pet-science/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-photography/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-registered-behavior-technician/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-retail-management/retail-management-level-1/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-retail-management/retail-management-level-2/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-retail-management/retail-management-level-3/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-small-business-management/small-business-management-level-1/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-small-business-management/small-business-management-level-2/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-small-business-management/small-business-management-level-3/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-social-media-marketing/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-solar-panel/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-supply-chain-management/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-trades-preapprenticeships/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-tutor-training/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/basiccomputerpresentationandpublicationtext/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/basicexcelapplicationstext/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/microenterprisetext/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/officecomputerapplicationslevel1text/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/officecomputerapplicationslevel2text/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/sewingandtailoringtext/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-welding/automotive-welding/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-welding/gas-tungsten-arc/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-welding/licensed-welding/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-welding/semiautomatic-arc/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-welding/welding-basics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "number"
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-welding/welding/",
+   "capture_view": true
+  }
+ ]
+}
