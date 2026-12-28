@@ -115,11 +115,10 @@
   /* A CPL-AI college as MAP names it (the join file's crosswalk), or null. */
   function mapCollege(name) { return S.join && S.join.colleges ? S.join.colleges[name] || null : null; }
 
-  /* open(code) a certification; open(null) the list; open(null, null, q) the list searched to q (the Exhibits List's row
-     names an exhibit with several certifications this way; the list's search reads the exhibit names). */
-  function open(code, pairId, q) {
-    S.code = code || null; S.pair = pairId || null; S.shown = BATCH;
-    if (!code) { S.q = q || ""; S.college = ""; S.tiers = { "1": true, "2": true, "3": true }; S.has = ""; }
+  /* open(code) a certification; open(null) the list. */
+  function open(code) {
+    S.code = code || null; S.pair = null; S.shown = BATCH;
+    if (!code) { S.q = ""; S.college = ""; S.tiers = { "1": true, "2": true, "3": true }; S.has = ""; }
     if (code) { loadShard(code); var j = joinOf(code); if (j && j.kind !== "related") loadAdopt(); }
     changed();
   }
@@ -405,11 +404,12 @@
     ".cai-dl dt { color:var(--text-muted); font-size:.82rem; } .cai-dl dd { margin:0; color:var(--text-strong); font-weight:600; }",
     ".cai-dom { min-width:760px; } .cai-dom th[scope=row] { color:var(--text-strong); }",
     ".cai-ev, .cai-snap { margin:0; padding-left:1.1em; } .cai-ev li { margin-bottom:4px; }",
-    ".cai-more summary { cursor:pointer; color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; min-height:24px; }",
+    ".cai-more summary { cursor:pointer; color:var(--cobalt); text-underline-offset:3px; min-height:24px; }",
+    ".cai-more summary:is(:hover, :focus-visible) { text-decoration:underline; }",
     ".cai-exh { display:grid; gap:4px; padding:8px 12px; border-left:4px solid var(--seal-blue-text); background:var(--surface-subtle); border-radius:0 8px 8px 0; }",
     ".cai-exh p { margin:0; } .cai-leads { columns:2 260px; margin:4px 0 0; padding-left:1.1em; }",
     ".cai-prose { margin:0; max-width:var(--cpl-measure,none); color:var(--text-body); }",
-    "button.exh-w[aria-pressed=true] { color:var(--text-strong); font-weight:600; text-decoration-thickness:3px; text-decoration-color:var(--seal-blue-text); }",
+    "button.exh-w[aria-pressed=true] { color:var(--text-strong); font-weight:600; text-decoration:underline; text-decoration-thickness:3px; text-decoration-color:var(--seal-blue-text); }",
     "@media (max-width:560px) { .cai-bar { flex-direction:column; align-items:stretch; } }"
   ].join("\n");
   function ensureCss() {

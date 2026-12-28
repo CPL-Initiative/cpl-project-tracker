@@ -367,6 +367,7 @@
     // S708: the list is every exhibit in MAP's statewide data, not only the held cards (`no_cr`, written by the nightly
     // rebuild, one row per MAP id with the college MAP names as its owner); the held cards are the fallback until then.
     var noCrRows = src.review && src.review.no_cr && Array.isArray(src.review.no_cr.rows) ? src.review.no_cr.rows : null;
+    var TITLES = { tab: "commons", view: "lists/exhibits", label: "Exhibits, in College Collections" };
     if (noCrRows) {
       var byOwner = {}, NO_OWNER = "College not yet named in MAP's exhibit list";
       noCrRows.forEach(function (r) { var c = r.college || NO_OWNER; (byOwner[c] = byOwner[c] || []).push(r); });
@@ -388,10 +389,10 @@
         where: null });
     } else if (!src.review || !Array.isArray(src.review.held)) {
       unknown("exhibits-no-cr", "Exhibits with no credit recommendation", "The Exhibits review file could not be read.",
-        { tab: "exhibits", label: "Exhibits" });
+        TITLES);
     } else if (!src.review.held.some(function (h) { return Array.isArray(h.credit_recs); })) {
       unknown("exhibits-no-cr", "Exhibits with no credit recommendation", "The Exhibits review file predates the credit "
-        + "recommendation field; the nightly rebuild adds it.", { tab: "exhibits", label: "Exhibits" });
+        + "recommendation field; the nightly rebuild adds it.", TITLES);
     } else {
       var noCr = src.review.held.filter(function (h) { return Array.isArray(h.credit_recs) && !h.credit_recs.length && !(h.local_courses || []).length; });
       var cn = src.review.colleges || [];
@@ -401,7 +402,7 @@
         personWaiting: noCr.length > 0, since: noCr.length ? src.review.written_at || null : null,
         why: "An exhibit with no credit recommendation names no college course a student earns, so it is not a valid "
           + "exhibit; the MAP team follows up with the college that entered it. Read from kb/exhibits_review.json.",
-        where: { tab: "exhibits", label: "Exhibits" } });
+        where: TITLES });
     }
 
     // ── 8. The hand-tracked lane ───────────────────────────────────────────
@@ -641,8 +642,9 @@
         + (it.names.length > 8 ? " · +" + (it.names.length - 8) + " more" : "") + "</p>";
     }
     if (it.where && it.where.tab) {
-      h += '<p class="mtq-go"><a href="#' + esc(it.where.tab) + '" data-goto="' + esc(it.where.tab)
-        + '">Go to ' + esc(it.where.label) + "</a></p>";
+      var view = it.where.view || "";   // a view inside the tab, as its address names it
+      h += '<p class="mtq-go"><a href="#' + esc(it.where.tab + (view ? "/" + view : "")) + '" data-goto="' + esc(it.where.tab)
+        + '" data-view="' + esc(view) + '">Go to ' + esc(it.where.label) + "</a></p>";
     } else if (it.where && it.where.label) {
       h += '<p class="mtq-go">' + esc(it.where.label) + "</p>";
     }
@@ -793,11 +795,11 @@
     root.querySelectorAll("[data-goto]").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
-        var t = a.getAttribute("data-goto");
+        var t = a.getAttribute("data-goto"), v = a.getAttribute("data-view");
         // tabs.js exposes navigate(), not show() — a wrong name here fails
         // silently into the hash fallback, which half-works and hides the bug.
-        if (window.CPL_TABS && typeof window.CPL_TABS.navigate === "function") window.CPL_TABS.navigate(t);
-        else window.location.hash = t;
+        if (window.CPL_TABS && typeof window.CPL_TABS.navigate === "function") window.CPL_TABS.navigate(t, v);
+        else window.location.hash = t + (v ? "/" + v : "");
       });
     });
   }

@@ -2,13 +2,13 @@
 //
 // Asked in session, 2026-11-04 (SkyJujube): "make sure that the sign in link from the emails takes the user back to
 // the view they logged in from". Most Commons tabs switch views without writing the address, so the address alone
-// would send a person from Exhibits' List back to the tab's first view. Each such tab tells the keeper its view
+// would send a person from Exhibits' Requests back to the tab's first view. Each such tab tells the keeper its view
 // (cpl_session.js viewAddress), as the address its own routeFromHash opens.
 //
 // WHAT THIS GUARDS:
 //   (A) the keeper asks the tab's provider first, and the provider wins over a stale address;
 //   (B) a provider's answer outside its tab, or one that throws, falls back to the address, then the name;
-//   (C) ⭐ every Commons tab registers one, reading state.ls without listState() (which creates or consumes state);
+//   (C) ⭐ every Commons tab registers one, and one with a list reads state.ls without listState() (which creates or consumes state);
 //   (D) ⭐ end to end on COCI Lookup: the Courses List on a filter, then Progress, each stash the address that view
 //       opens from, and the address opens it again.
 //
@@ -36,18 +36,18 @@ function stashed(local) { return (json(local.cpl_sb_return_tab) || {}).tab; }
 (async function () {
   // ── (A) and (B): the keeper ──────────────────────────────────────────────
   {
-    const { w, local } = page("#exhibits/list/left");
+    const { w, local } = page("#exhibits/cpl-ai/ase4");
     w.eval(SESSION);
     w.CPL_SESSION.viewAddress("exhibits", () => "exhibits/rules");
     w.CPL_SESSION.stashReturnTab("exhibits");
     check("(A) ⭐ the tab's own view wins over a stale address", stashed(local) === "exhibits/rules", stashed(local));
   }
   {
-    const { w, local } = page("#exhibits/list/left");
+    const { w, local } = page("#exhibits/cpl-ai/ase4");
     w.eval(SESSION);
     w.CPL_SESSION.viewAddress("exhibits", () => "memory/elsewhere");
     w.CPL_SESSION.stashReturnTab("exhibits");
-    check("(B) an answer outside the tab is ignored; the address stands", stashed(local) === "exhibits/list/left", stashed(local));
+    check("(B) an answer outside the tab is ignored; the address stands", stashed(local) === "exhibits/cpl-ai/ase4", stashed(local));
   }
   {
     const { w, local } = page("");

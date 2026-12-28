@@ -1,13 +1,12 @@
 // The UI audit of 2026-12-16 on #commons and #exhibits/*, retracing exhibit-title curation. Guards:
-//   (2) ⭐ #exhibits/list reads in Pacific time: "Reference built" and the re-analysis's request carry PT and no UTC
-//       "Z" stamp; the re-analysis credits the nightly routine, never a session's working name (S821n); and the title
-//       decisions saved after its request (the 7:15 AM PT keeps) say they are not in it.
-//   (3) ⭐ while Jev's answers are not in the findings file, the re-analysis links the hunt row that says why, at its
-//       own address (#commons/bar/sources/<row key>), and that address opens the Sources tab with the row marked, first
-//       in its table and scrolled into sight.
+//   (1) ⭐ a ruling reads on the Pacific day of its save, not the UTC day.
+//   (3) ⭐ a hunt row has an address of its own (#commons/bar/sources/<row key>): it opens the Sources tab with the row marked,
+//       first in its table and scrolled into sight.
 //   (5) ⭐ an Exhibits address opened cold, with no Commons tab ever booted, carries Back to CPL Commons and Back to
 //       Priority List: the links come from commons_back.js, which both HTMLs load on every page (and Pages publishes),
 //       not from commons_front.js, which loads only with the Commons tab. Nothing is stored for them.
+// (2), the old List's stamps in Pacific time and its re-analysis panel, left with that List on 2026-12-27; the tab's own times
+// stay in Pacific time (tests/exhibits_rules.test.js).
 // Run from repo root: `npm test` (or `node tests/exhibits_ui_audit_followups.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -21,7 +20,6 @@ async function settle(n) { for (let i = 0; i < (n || 40); i++) await tick(); }
 
 const BACK_SRC = fs.readFileSync("commons_back.js", "utf8");
 const FRONT_SRC = fs.readFileSync("commons_front.js", "utf8");
-const EXH_SRC = fs.readFileSync("exhibits.js", "utf8");
 const JEV_KEY = "hunt-exhibits-reanalysis-jev-artifact-not-copied-test";
 const HUNTS = { _what: "", _rule: "", totals: { frees: 1 }, rows: [
   { area: "programs", id: "hunt-programs-other", key: "hunt-programs-other", kind: "programs_item1_pin_untried", college: "Statewide", reason: "Another row.", owner: "COBI (Programs)", found_on: "2026-12-04", recheck_on: "2026-12-08" },
@@ -69,35 +67,6 @@ function heights(w) {
   };
 }
 
-// ── the Exhibits List, as tests/exhibits_list_spacing.test.js loads it ──
-const CREDREF = { _generated_at: "2026-12-16T21:11:00Z", unified_titles: [
-  { ut: "MS Excel 1", issuer: "Microsoft", students_served: 3, raw_variants: [{ r: "An Introduction to Microsoft Excel" }], articulations: [], potential_colleges: [], cpl_types: [], raw_count: 1 }] };
-const RX = { request: "_EXHIBIT_REANALYSIS::2026-12-15T14:45:47.130Z-test", sent_at: "2026-12-15T14:45:47.130Z",
-  run: "S821n, the CPL Queue routine (night run, the 07:12Z firing), 2026-12-16", method: "code checks", summary: { credentials: 57, no_cpl_type: 3 },
-  for_sam: [], notes: [], findings: [], jev: { run: null, reading: "not yet run: the next firing copies the artifact here" } };
-const KEEPS = [{ field: "title_sweep_kept", reviewed_at: "2026-12-15T15:15:34.229Z" }, { field: "title_sweep_kept", reviewed_at: "2026-12-15T15:15:31.651Z" }];
-function loadExhibits(hash, opts) {
-  opts = opts || {};
-  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>', { url: "https://example.org/" + hash, runScripts: "dangerously" });
-  const w = dom.window, asked = [];
-  w.fetch = function (url) {
-    url = String(url); asked.push(decodeURIComponent(url));
-    const ok = (b) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(b))) });
-    if (url.indexOf("kb/exhibits_reanalysis/latest.json") === 0) return ok(opts.rx || RX);
-    if (url.indexOf("kb/status/collect_hunts.json") === 0) return ok(HUNTS);
-    if (/rest\/v1\/kb_curation/.test(url) && /reviewed_at=gt\./.test(url) && /title_sweep_kept/.test(url)) return ok(opts.after || KEEPS);
-    return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve({}) });
-  };
-  w.CPL_SESSION = { ensureFresh: () => Promise.resolve(null), authHeaders: () => ({ apikey: "anon" }) };
-  w.CPL_TABS = { loadScript: (s, name, cb) => {
-    if (s === "credential_reference_data.js") w[name] = JSON.parse(JSON.stringify(CREDREF));
-    if (s === "commons_list.js") { const e = w.document.createElement("script"); e.textContent = fs.readFileSync("commons_list.js", "utf8"); w.document.body.appendChild(e); }
-    setTimeout(cb, 0);
-  } };
-  const s = w.document.createElement("script"); s.textContent = EXH_SRC; w.document.body.appendChild(s);
-  return { w, d: w.document, M: w.CPL_EXHIBITS, asked };
-}
-
 (async function () {
   // ── (1) a job's act takes the Pacific day of the save ──
   const p = await require("../scripts/build_priority_items.js").loadPage({});
@@ -105,28 +74,7 @@ function loadExhibits(hash, opts) {
   const act = p.F.jobActs({ key: "exhibit" })[0];
   check("(1) ⭐ a ruling saved at 7:16 PM PT on Dec 15 (03:16 UTC Dec 16) reads Dec 15", act && act.date === "2026-12-15" && act.what === "kept MS EXCEL", JSON.stringify(act));
 
-  // ── (2) #exhibits/list in Pacific time, crediting the routine ──
-  const e1 = loadExhibits("#exhibits/list");
-  await e1.M.boot(); await settle(40);
-  const root = e1.d.getElementById("exhibits-root"), all = txt(root);
-  check("(2) ⭐ Reference built reads Pacific time", /Reference built Dec 16, 2026, 1:11\sPM PT/.test(all), (all.match(/Reference built[^.]{0,40}/) || [""])[0]);
-  check("(2) ⭐ no UTC stamp (HH:MMZ) anywhere on the view", !/\b\d\d:\d\dZ\b/.test(all), (all.match(/.{30}\d\d:\d\dZ.{10}/) || [""])[0]);
-  const head = txt(e1.d.querySelector("#exh-l-rx .exh-l-rxhead"));
-  check("(2) ⭐ the re-analysis names its request in Pacific time and credits the nightly routine, not S821n",
-    /^The last re-analysis \(6:45\sAM PT on December 15 request, run by the nightly CPL queue routine on December 16\)/.test(head) && !/S821n/.test(all), head);
-  const after = txt(e1.d.querySelector("#exh-l-rx .exh-l-rxafter"));
-  check("(2) ⭐ the 7:15 AM PT keeps, saved after the request, say they are not in it",
-    after === "Not in this re-analysis: 2 titles kept after its request, the latest at 7:15\u202fAM PT on December 15." || /^Not in this re-analysis: 2 titles kept after its request, the latest at 7:15\sAM PT on December 15\.$/.test(after), after);
-  const q = e1.asked.filter((u) => /reviewed_at=gt\./.test(u) && /title_sweep_kept/.test(u))[0] || "";
-  check("(2) the after-request read asks only for saves after the request", q.indexOf("reviewed_at=gt.2026-12-15T14:45:47.130Z") >= 0, q);
-
-  // ── (3) the Jev hunt row, linked by its own address ──
-  const link = e1.d.querySelector("#exh-l-rx .exh-l-rxjev a.exh-l-rxhunt");
-  check("(3) ⭐ the re-analysis links the hunt row that says why Jev's answers are missing",
-    link && link.getAttribute("href") === "#commons/bar/sources/" + JEV_KEY && /Jev's two questions: not in this file yet/.test(txt(link.parentNode)), link ? link.outerHTML : txt(e1.d.getElementById("exh-l-rx")));
-  const e2 = loadExhibits("#exhibits/list", { rx: Object.assign({}, RX, { jev: { run: "typesafe-smoke.yml run 2" } }) });
-  await e2.M.boot(); await settle(40);
-  check("(3) once Jev's answers are in, no hunt read and no link", !e2.d.querySelector(".exh-l-rxjev") && !e2.asked.some((u) => /collect_hunts/.test(u)));
+  // ── (3) a hunt row, opened by its own address ──
   const s1 = loadCommons("#commons/bar/sources/" + JEV_KEY, { files: { "kb/status/collect_hunts.json": HUNTS }, layout: heights });
   await s1.M.boot(); await settle(80);
   const tr = s1.d.querySelector('#cmf-cview-sources tr[data-hunt="' + JEV_KEY + '"]');
@@ -143,7 +91,7 @@ function loadExhibits(hash, opts) {
     && s1.d.activeElement === tr.querySelector("th"), s1.d.querySelector("#cmf-cview-sources .cmf-cview-scroll").scrollTop + " " + s1.d.activeElement.id);
 
   // ── (5) the way back on a cold Exhibits address, with no Commons script but commons_back.js ──
-  for (const hash of ["#exhibits/requests", "#exhibits/list"]) {
+  for (const hash of ["#exhibits/requests", "#exhibits/cpl-ai"]) {
     const dom = new JSDOM("<!doctype html><html><head></head><body>" + paneBody() + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously" });
     const w = dom.window, t = w.document.createElement("script");
     t.textContent = BACK_SRC; w.document.body.appendChild(t);

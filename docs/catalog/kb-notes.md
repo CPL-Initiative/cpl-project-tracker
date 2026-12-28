@@ -130,7 +130,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A grid past a few hundred thousand cells needs a window, not chunks](../kb-notes/methodology-a-grid-past-a-few-hundred-thousand-cells-needs-a-window-not-chunks.md) | methodology | internal | 2026-09-24 | 2026-09-24 |
 | [A group verdict needs a member check before a whole-group move](../kb-notes/methodology-a-group-verdict-needs-a-member-check.md) | methodology | published | 2026-12-19 | 2026-12-19 |
 | [A grouping key must come from the authoritative set, not from the rows being grouped](../kb-notes/methodology-a-grouping-key-must-come-from-the-authoritative-set.md) | methodology | published | 2026-08-13 | 2026-08-13 |
-| [A guard must fail closed when it cannot decide](../kb-notes/methodology-a-guard-must-fail-closed-when-it-cannot-decide.md) | methodology | published | 2026-11-18 | 2026-11-18 |
+| [A guard must fail closed when it cannot decide](../kb-notes/methodology-a-guard-must-fail-closed-when-it-cannot-decide.md) | methodology | published | 2026-11-18 | 2026-12-27 |
 | [A guard on generated output cannot see a regression staged in its source](../kb-notes/methodology-a-guard-on-generated-output-cannot-see-its-source.md) | methodology | published | 2026-09-10 | 2026-09-10 |
 | [A guard on the wrong generation of descendant is not a guard](../kb-notes/methodology-a-guard-on-the-wrong-generation-of-descendant-is-not-a-guard.md) | methodology | published | 2026-09-15 | 2026-09-15 |
 | [A guard test must not be able to fire the action it guards](../kb-notes/methodology-a-guard-test-must-not-be-able-to-fire-the-guarded-action.md) | methodology | published | 2026-08-19 | 2026-08-19 |
@@ -558,7 +558,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [When two implementations agree on your live data, your test is not distinguishing them](../kb-notes/methodology-when-two-implementations-agree-on-live-data-your-test-proves-nothing.md) | methodology | published | 2026-08-28 | 2026-08-28 |
 | [When two source tabs disagree, neither is authoritative — get the certified value](../kb-notes/methodology-conflicting-source-tabs-use-certified-value.md) | methodology | published | 2026-07-15 |  |
 | [When you can't verify an assumption, ship the oracle beside it](../kb-notes/methodology-ship-the-oracle-with-the-assumption.md) | methodology | published | 2026-07-31 | 2026-07-31 |
-| [Widen a field by saving its old reading beside it](../kb-notes/methodology-widen-a-field-by-saving-its-old-reading-beside-it.md) | methodology | published | 2026-10-31 | 2026-10-31 |
+| [Widen a field by saving its old reading beside it](../kb-notes/methodology-widen-a-field-by-saving-its-old-reading-beside-it.md) | methodology | published | 2026-10-31 | 2026-12-27 |
 | [Witness-kinship gate: historical receipts need a present-tense validity check](../kb-notes/methodology-witness-kinship-gate.md) | methodology | published | 2026-06-11 |  |
 | [Write a model's rule as the sentence you want the reader to leave with, because the model will say it](../kb-notes/methodology-write-the-rule-as-the-sentence-you-want-said.md) | methodology | published | 2026-10-03 | 2026-10-03 |
 | [Write the dependency-free output first](../kb-notes/methodology-write-the-dependency-free-output-first.md) | methodology | published | 2026-09-17 | 2026-09-17 |
@@ -636,7 +636,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Session 26 codebase audit — findings catalog](../kb-notes/reference-codebase-audit-2026-06-01.md) | reference | published | 2026-06-01 | 2026-06-01 |
 | [Statewide Collaborative (CCC) credit recommendations are not housed at one college](../kb-notes/reference-statewide-credit-recommendations.md) | reference | published | 2026-06-25 | 2026-06-25 |
 | [The articulated-and-waiting backlog is almost entirely basic military service credit](../kb-notes/reference-the-waiting-credit-backlog-is-basic-military-service.md) | reference | published | 2026-08-11 | 2026-08-11 |
-| [The authoritative statewide MAP exhibit is the raw row with Collaborative Type == "CCC](../kb-notes/reference-authoritative-statewide-exhibit-signal.md) | reference | published | 2026-06-28 | 2026-11-01 |
+| [The authoritative statewide MAP exhibit is the raw row with Collaborative Type == "CCC](../kb-notes/reference-authoritative-statewide-exhibit-signal.md) | reference | published | 2026-06-28 | 2026-12-27 |
 | [The Catalog Commons List norms, what every common reference's List shares and what stays different](../kb-notes/reference-catalog-commons-list-norms.md) | reference | published | 2026-11-01 | 2026-12-27 |
 | [The CCCCO house voice — how our outward writing should read](../kb-notes/reference-cccco-house-voice.md) | reference | internal | 2026-09-01 | 2026-10-26 |
 | [The CCCCO style guide and brand basics — the usage, names and colors our writing follows](../kb-notes/reference-cccco-style-guide.md) | reference | internal | 2026-09-30 | 2026-09-30 |

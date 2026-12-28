@@ -50,9 +50,11 @@ const SUBJECTS = { "": "subjects", "/all": "subjects", "/mq": "subjects", "/mq/c
   "/long_beach_city/GED/HSET": "local_codes/at/long_beach_city/GED/HSET" };
 Object.keys(SUBJECTS).forEach((k) => { STEP17["#commons/subjects" + k] = "#commons/lists/" + SUBJECTS[k]; });
 Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[h], land(h).hash === STEP17[h], land(h).hash));
-/* Retirement item 12: each filter of the old Exhibits list under its name in College Collections, and the whole list for a word with none.
-   The local-course lookup stays, so its own filters stay on it. */
-const X = "#commons/lists/exhibits", OLDLIST = { bare: X + "/nocredit", unreviewed: X + "/open", flagged: X + "/flagged", low: X + "/low", statewide: X + "/statewide", spacing: X + "/spacing", nosubj: X + "/job/nosubj", noissuer: X + "/noagency", mine: X, left: X };
+/* Retirement item 12: each filter of the old Exhibits list under its name in College Collections, the whole list for a filter with none there, and the
+   title editor for any other word, which is read as a title. tests/old_exhibits_list_gone.test.js opens each one on the page. The local-course lookup
+   stays, so its own filters stay on it. */
+const X = "#commons/lists/exhibits", OLDLIST = { bare: X + "/nocredit", unreviewed: X + "/open", flagged: X + "/flagged", low: X + "/low", statewide: X + "/statewide", spacing: X + "/spacing", nosubj: X + "/job/nosubj", noissuer: X + "/noagency", noagency: X + "/noagency", waiting: X + "/waiting",
+  mine: X, selected: X, changed: X, suggested: X, outcomes: X, local: X, left: X, cplai: "#exhibits/cpl-ai", "Food%20Handler": X + "/job/title/Food%20Handler" };
 /* The Exhibits tab's two pages given up on 2026-12-26 (retirement item 12d), named here so a row taken out of the table is seen. */
 ["#exhibits/queue", "#exhibits/progress"].forEach((h) => check("(L) ⭐ " + h + " lands on the Exhibits list", land(h).hash === "#commons/lists/exhibits", land(h).hash));
 Object.keys(OLDLIST).forEach((k) => check("(L) ⭐ #exhibits/list/" + k + " lands on " + OLDLIST[k], land("#exhibits/list/" + k).hash === OLDLIST[k], land("#exhibits/list/" + k).hash));

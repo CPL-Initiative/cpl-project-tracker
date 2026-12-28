@@ -2263,8 +2263,8 @@
     {
      "created": "2026-11-18",
      "governs": [
-      "exhibits.js",
-      "tests/exhibits_list_left.test.js"
+      "commons_jobs.js",
+      "tests/cc_title_editor.test.js"
      ],
      "path": "docs/kb-notes/methodology-a-guard-must-fail-closed-when-it-cannot-decide.md",
      "status": "published",
@@ -2277,7 +2277,7 @@
      ],
      "title": "A guard must fail closed when it cannot decide",
      "type": "methodology",
-     "updated": "2026-11-18"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-09-10",
@@ -10629,7 +10629,7 @@
     {
      "created": "2026-10-31",
      "governs": [
-      "exhibits.js",
+      "commons_jobs.js",
       "kb/_apply_credential_review.py",
       "tests/credential_review_sites_test.py"
      ],
@@ -10644,7 +10644,7 @@
      ],
      "title": "Widen a field by saving its old reading beside it",
      "type": "methodology",
-     "updated": "2026-10-31"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-06-11",
@@ -12266,13 +12266,12 @@
      ],
      "title": "The authoritative statewide MAP exhibit is the raw row with Collaborative Type == \"CCC",
      "type": "reference",
-     "updated": "2026-11-01"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-11-01",
      "governs": [
-      "commons_list.js",
-      "exhibits.js"
+      "commons_list.js"
      ],
      "path": "docs/kb-notes/reference-catalog-commons-list-norms.md",
      "status": "published",
@@ -17395,7 +17394,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-12-26"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-09-08",
@@ -17551,7 +17550,7 @@
      ],
      "title": "EACR \u2014 Exhibit & CR Adoption \u2014 lane state",
      "type": null,
-     "updated": "2026-11-13"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-08-28",
@@ -18090,7 +18089,7 @@
      ],
      "title": "Commons views retirement: the plan",
      "type": null,
-     "updated": "2026-12-19"
+     "updated": "2026-12-27"
     },
     {
      "created": "2026-11-11",

@@ -68,20 +68,11 @@ The whole ecosystem, end-to-end:
    confirm), **Procedures** (each rule in plain words, who set it and what it
    settled) and **Reference** (every credential and the industry credentials);
    the tab opens on Needs you when the run held titles), an **Exhibits** tab
-   (Sheet 147, 2026-10-31: one tab replacing the Common Exhibit Reference and
-   Exhibit Adoption as it grows; its **Review** queue first: each held title's
-   proposed canonical title, named by its aligned course where it has one,
-   saved with Keep Current Title or Change to Proposed Title, step tiles as
-   filters, and students per title for a reviewer; each card names the
-   statewide or most-used title of the same issuer where one leads, its
-   **Course details** open in the side panel, and the panel changes the
-   related titles that need it to a chosen title (the rename batch's own fold
-   rows); then **Credentials**, where
-   a credential's panel sets its issuer and its training sites, each with the
-   college it trains for; and **List**, every credential A to Z in a sortable,
-   filterable sheet with find and replace, an AI sort that groups like with
-   like and suggests folds, Edit every row, a Basis column (based on statewide
-   or local) and each credential's certs, by the industry catalog's ids), a
+   (**Rules**, each rule that names an exhibit title in plain words;
+   **Requests**, the credentials the public asks for; and the CPL-AI
+   recommendations; the exhibit titles are in College Collections,
+   `#commons/lists/exhibits`, where a person corrects a title, its issuer and
+   its training sites, or replaces words across titles), a
    **quick-start natural-language chat** widget on the first screen (Claude
    API classifies your prompt to one of the 11 tabs **and** can pre-pop the
    destination tab's filters — "review unclassified credentials" lands you

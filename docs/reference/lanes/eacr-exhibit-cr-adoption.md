@@ -1,7 +1,7 @@
 ---
 title: "EACR — Exhibit & CR Adoption — lane state"
 created: 2026-08-28
-updated: 2026-11-13
+updated: 2026-12-27
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -17,16 +17,16 @@ related:
 
 **What this lane is:** One place to see every exhibit, its credit recommendations, and the colleges that could adopt it.
 
-**Folding into the Exhibits tab (Sam, Open Asks Sheet 147 card 1, 2026-10-31).** The per-credential view lives in the
-Exhibits tab's credential panel since SkyBayberry's build (each college's credit lines and units, the course a
-could-adopt college already teaches, Request Quick Adopt; `kb/exhibits_adoption.json`; state in
-[`cer-procedures`](cer-procedures.md), *The redesign*). The public adoption page
+**Folding into the Exhibits tab (Sam, Open Asks Sheet 147 card 1, 2026-10-31).** The per-credential view (each
+college's credit lines and units, the course a could-adopt college already teaches, Request Quick Adopt) lived in the
+Exhibits tab's credential panel until that panel left (S880, 2026-12-27). It is here and on the public adoption page now;
+`kb/exhibits_adoption.json` is still built for the ASE page and the builders that read it. The public adoption page
 (`library/adopt/`, SkyTwinberry, 2026-10-31) now carries the college matrix, its statewide and college filters, the
 exports and Create Handout, named the Credential Catalog. The tab is retired (Sam, Open Asks Sheet 148 card 2): off the side
 menu since Sam hid its `cobi_nav` row at 23:51Z 2026-10-30, still open at `#exhibit-adoption`, its files kept. Its 2026-09-24
 ruling travels with the fold: no could-adopt list on any screen comes from `potential_names` (the TOP and C-ID overlap).
 
-**The Exhibits work of S647 (#3233 `d2d51532`, 2026-11-13).** The per-credential view lives in the Exhibits tab, so the fixes Sam asked for that afternoon land there: Review's side panel shows the aligned local course first and opens each MAP source id as a summary; Another look and the rename batch stop returning decided titles; a proposal takes an official credential name only on the industry-certification path and a course title only for credit by exam and noncredit (`d-exhibits-course-title-gate-s647`). S648 tightened the issuer-word test, coded an "or" between two tests as written, kept CompTIA exam series as aliases and added each proposal's name source; the Las Positas cards wait for Sam: state, decisions and NEXT in [`cer-procedures`](cer-procedures.md), *The #3223 and #3228 follow-ups*.
+**The Exhibits work of S647 (#3233 `d2d51532`, 2026-11-13).** The per-credential view lived in the Exhibits tab then, so the fixes Sam asked for that afternoon landed there: Review's side panel shows the aligned local course first and opens each MAP source id as a summary; Another look and the rename batch stop returning decided titles; a proposal takes an official credential name only on the industry-certification path and a course title only for credit by exam and noncredit (`d-exhibits-course-title-gate-s647`). S648 tightened the issuer-word test, coded an "or" between two tests as written, kept CompTIA exam series as aliases and added each proposal's name source; the Las Positas cards wait for Sam: state, decisions and NEXT in [`cer-procedures`](cer-procedures.md), *The #3223 and #3228 follow-ups*.
 
 **DECIDED (S838, 2026-12-18): the over_merged gate is gone (Sam).** Could-adopt is every college teaching a course in the M-ID; subject spread stays as a plain number for information; TOP/CIP never gate. The outcome-based check in `kb/_mid_mapped_readiness.py` (same college split across outline groups) is the replacement during the SLO/PLO remint. The same PR recomputes every M-ID record's `adoption_leverage` from `colleges_offering` minus `earned_by_colleges`, and `kb/_identities_rebuild.py` now refreshes it on every rebuild.
 
@@ -160,8 +160,7 @@ authoritative rec's exhibits (`eids`), `fact-sheet/_build_statewide_recs.py` kee
 lists, and the renderer takes the address from `map_links.js` (`CPL_MAP_LINKS.url`, the one builder). Until the
 daily run carries `eids`, only credentials with one exhibit link (277 of 419 recs). The workbook and Sierra's words
 now say Request Quick Adopt needs no sign-in. **NEXT:** the rest of the sweep of public views with no MAP link
-(Sam, 2026-10-28). Every COBI view builds the address through `CPL_MAP_LINKS.url`, the Exhibits tab included since
-SkyElderberry (2026-11-03); the public adopt page keeps a copy that `tests/public_adopt.test.js` holds equal.
+(Sam, 2026-10-28). Every COBI view builds the address through `CPL_MAP_LINKS.url`; the public adopt page keeps a copy that `tests/public_adopt.test.js` holds equal.
 
 **Standing rulings that survive:** brown is the PEER BENCHMARK, never
 `rec_units_total` · columns open on COLLEGES · brown on CREDIBLE cells only ·

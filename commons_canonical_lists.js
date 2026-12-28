@@ -615,9 +615,9 @@
      (group_key, decision, canonical, members, excluded, note). updated_by and updated_at are stamped
      by commons_save.js. A flag is a list_flag on the group's first wording, the old list's key.
      confirm(), edit(), aside(), and flag() never fetch and never open a dialog.
-     Wave 3 item 11: Exhibits saves the titles that wait for a person, with the rows the Exhibits tab writes
-     (exhibits.js saveAssignment, saveRevision, sweepRows), so kb/_fold_unclassified.py folds them unchanged. Only a
-     row carrying `pending` saves; a title already in the reference is renamed on the Exhibits tab until item 12.
+     Wave 3 item 11: Exhibits saves the titles that wait for a person, with the rows the Exhibits tab's Review wrote, so
+     kb/_fold_unclassified.py folds them unchanged. Only a row carrying `pending` saves here; a title already in the
+     reference is renamed, joined or given its agency and training sites in the title editor (commons_jobs.js, titles).
      The other tabs keep their in-page marks until their own retirement PR gives them an adapter. */
   var SUBJ4_RE = /^[A-Z]{4}$/;
   function otherOwners(code, discipline) {
@@ -642,8 +642,7 @@
      are the credential override the daily rename dry run reads, and the keep that takes it out of the next batch. */
   var CRED_PREFIX = "_CREDENTIAL_REVIEW::", CRED_TITLE = "unified_title_override", CRED_KEPT = "cert_rename_kept", CRED_JOIN = "unified_title_merge_confirm";
   var EXH_CONFLICT = "Conflict with the reference";
-  /* An ASE certification's title brings ASE as its issuer. The same two patterns as exhibits.js, which
-     tests/canonical_lists_exhibits.test.js holds equal; that copy goes when the Exhibits tab's Review does. */
+  /* An ASE certification's title brings ASE as its issuer: the two patterns kb/title_in_use.py reads too. */
   var ASE_ISSUER = "National Institute for Automotive Service Excellence (ASE)";
   var ASE_CERT_TITLE = /^\s*(?:ASE\b|Automotive Services? Excellence\b|National Institute for Automotive Service Excellence\b)/i;
   var ASE_CERT_FORM = /\(ASE\s+(?:[A-Z]\d|xEV)\)\s*$/;
@@ -668,7 +667,7 @@
     return "";
   }
   /* A rename needs a name of its own. One the reference holds, or one another title here was just given, would combine
-     two titles, which is the Exhibits tab's Related titles. */
+     two titles, which is a join, in the title editor. */
   function exhNameTaken(row, title) {
     var rows = (state.bags && state.bags.exhibits && state.bags.exhibits.rows) || [];
     return !!(state.exhTitles && state.exhTitles[title]) || rows.some(function (r) {
@@ -855,8 +854,7 @@
     return Promise.race([Promise.all(jobs), late]).then(function (parts) { clearTimeout(timer); return [].concat.apply([], parts); },
       function (e) { clearTimeout(timer); throw e; });
   }
-  /* A waiting title someone decided since the nightly files were built is decided here too: the same tests as
-     exhibits.js reconcileReview and reconcileSweep. */
+  /* A waiting title someone decided since the nightly files were built is decided here too. */
   function settleExhibits(rows, live) {
     var by = {};
     live.forEach(function (r) { by[r.course_id + "|" + r.field] = r; });

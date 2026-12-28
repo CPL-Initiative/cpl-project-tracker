@@ -1,9 +1,10 @@
-// Every kb/ file the Exhibits tab reads is on the deployed site (S650). Since #3278 and #3280 Pages publishes only from
-// .github/pages_allowlist.txt, and kb/*_dryrun is withheld, so the tab's two reads of kb/cred_rename_dryrun/
-// (alias_map.json, which says which titles a ruled plan or a saved rename holds, and collisions.json) answered 404
-// there with nothing red anywhere: the Related panel turned off every fold with "The ruled plans could not be read
-// (HTTP 404)". Both now have their own publish lines. This guard reads every quoted kb/ path in exhibits.js and
-// fails one that no publish or publish? line covers, withheld or simply unlisted.
+// Every kb/ file the Exhibits tab and the exhibit title editor read is on the deployed site (S650). Since #3278 and #3280
+// Pages publishes only from .github/pages_allowlist.txt, and kb/*_dryrun is withheld, so the tab's two reads of
+// kb/cred_rename_dryrun/ once answered 404 there with nothing red anywhere: every fold was off, with "The ruled plans
+// could not be read (HTTP 404)". The old List that read them left on December 27, 2026, and the whole folder is withheld
+// again. This guard reads every quoted kb/ path in exhibits.js, exhibits_cpl_ai.js and commons_jobs.js (the title
+// editor, whose joins wait on kb/exhibit_left_map.json) and fails one that no publish or publish? line covers, withheld or
+// simply unlisted.
 // The checker is tried first on a fixture allowlist, so a pass means it can fail.
 // Run from repo root: `npm test` (or `node tests/exhibits_served_paths.test.js`).
 const fs = require("fs");
@@ -49,20 +50,21 @@ check("fixture: a read under a withheld dry-run folder is named", fixBad.indexOf
 check("fixture: a read with no line at all is named", fixBad.indexOf("kb/new_file.json (no line)") >= 0);
 check("fixture: a file under a published folder, and one published from inside a withheld folder, pass", fixBad.length === 2);
 
-// The tab itself.
+// The tab itself, its CPL-AI view, and the title editor in College Collections.
 const list = parse(fs.readFileSync(".github/pages_allowlist.txt", "utf8"));
-const paths = kbPaths(fs.readFileSync("exhibits.js", "utf8"));
-check("exhibits.js names its kb/ reads (at least the review file and the dry run's collisions)",
-  ["kb/exhibits_review.json", "kb/cred_rename_dryrun/collisions.json"].every((p) => paths.indexOf(p) >= 0));
-const bad = unserved(list, paths);
-check("every kb/ file exhibits.js reads is published by the Pages allowlist", bad.length === 0, bad.join(", "));
-["kb/cred_rename_dryrun/alias_map.json", "kb/cred_rename_dryrun/collisions.json"].forEach((p) => {
-  check(p + " has its own publish line, inside the withheld kb/*_dryrun",
-    new RegExp("^publish\\?? " + p.replace(/[/.]/g, "\\$&") + "$", "m").test(fs.readFileSync(".github/pages_allowlist.txt", "utf8"))
-    && list.withhold.indexOf("kb/*_dryrun") >= 0);
+const READS = {
+  "exhibits.js": ["kb/exhibits_review.json", "kb/exhibits_sweep.json", "kb/cer_procedures.json", "kb/cer_procedures_out/latest.json"],
+  "exhibits_cpl_ai.js": ["kb/cpl_ai/exhibit_join.json"],
+  "commons_jobs.js": ["kb/exhibit_left_map.json"],
+};
+Object.keys(READS).forEach((src) => {
+  const paths = kbPaths(fs.readFileSync(src, "utf8")), lost = READS[src].filter((p) => paths.indexOf(p) < 0), bad = unserved(list, paths);
+  check(src + " names its kb/ reads (at least " + READS[src].join(", ") + ")", lost.length === 0, "not named: " + lost.join(", "));
+  check("every kb/ file " + src + " reads is published by the Pages allowlist", bad.length === 0, bad.join(", "));
 });
-// The rest of each dry-run folder stays withheld: a line names a file, never the folder.
-check("no publish line opens a whole kb/*_dryrun folder", !list.publish.some((p) => /^kb\/[^/]*_dryrun$/.test(p)));
+// Each dry-run folder stays withheld, whole: no page reads one since the old List left.
+check("no publish line opens a kb/*_dryrun folder or a file inside one", list.withhold.indexOf("kb/*_dryrun") >= 0
+  && !list.publish.some((p) => /^kb\/[^/]*_dryrun(\/|$)/.test(p)), list.publish.filter((p) => /_dryrun/.test(p)).join(", "));
 
 let failed = 0;
 results.forEach((r) => { if (!r[1]) failed++; console.log((r[1] ? "  ok  " : "  FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n       " + r[2])); });

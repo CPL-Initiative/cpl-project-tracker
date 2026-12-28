@@ -3,10 +3,10 @@
 // The engine alone, on a spec with four rows. Guards:
 //   (1) every filter word carries its count, the engine's own pass over every row (the finder and the column boxes
 //       aside), the current word included, and counting leaves the current filter where it was;
-//   (2) the counts follow the table: an accepted suggestion moves Suggested and Changed this visit, a tick moves
-//       Selected, and Selected (an engine id for every List) keeps the ticked rows;
-//   (3) counts() hands the tab's own (Program Requirements, Courses): an id it leaves out shows no count, and the ids
-//       the engine owns are still counted by the engine;
+//   (2) the counts follow the table: a save the tab makes moves its filters once it asks for a redraw, a tick moves
+//       Selected, and Selected (the engine's one id, on every List) keeps the ticked rows;
+//   (3) counts() hands the tab's own (Program Requirements, Courses): an id it leaves out shows no count, and Selected
+//       is still counted by the engine;
 //   (4) uncounted(id) shows no count while a filter's data is unread, never a 0 (S343); counts: false shows none;
 //   (5) the finder narrows the table, never the counts.
 // Run from repo root: `npm test` (or `node tests/commons_list_counts.test.js`).
@@ -20,7 +20,14 @@ const LIST_SRC = fs.readFileSync("commons_list.js", "utf8");
 const ROWS = [
   { ut: "Alpha", grp: "one" }, { ut: "Bravo", grp: "two" }, { ut: "Charlie", grp: "two" }, { ut: "Delta", grp: "three" }
 ];
-const FILTERS = [["", "All"], ["two", "Group two"], ["suggested", "Suggested"], ["selected", "Selected"], ["changed", "Changed this visit"]];
+const FILTERS = [["", "All"], ["two", "Group two"], ["waiting", "Waiting"], ["selected", "Selected"], ["done", "Answered"]];
+/* Two rows wait on an answer; a row the tab saves is answered. */
+function pass(r, L) {
+  if (L.f === "two") return r.grp === "two";
+  if (L.f === "waiting") return (r.ut === "Bravo" || r.ut === "Charlie") && !r.done;
+  if (L.f === "done") return !!r.done;
+  return true;
+}
 
 function boot(over) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="mount"></div></body></html>', { runScripts: "outside-only", pretendToBeVisual: true });
@@ -32,17 +39,11 @@ function boot(over) {
   const spec = Object.assign({
     state: () => state, rows: () => rows, render: render,
     cols: () => [{ h: "Name", w: 30, v: (r) => r.ut }, { h: "Group", w: 20, v: (r) => r.grp }],
-    filters: FILTERS,
-    filterPass: (r, L) => L.f !== "two" || r.grp === "two",
-    changed: true,
-    suggest: {
-      get: (r) => (r.ut === "Bravo" || r.ut === "Charlie") && !r.done ? { text: "fold into Delta" } : null,
-      accept: (r) => { r.done = true; return Promise.resolve({ ok: true, words: "Saved.", keys: ["Delta"] }); }
-    }
+    filters: FILTERS, filterPass: pass
   }, (over && over.spec) || {});
   api = w.CPL_COMMONS_LIST.create(spec);
   render();
-  return { w, d, api, state };
+  return { w, d, api, state, rows };
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 8; i++) await tick(); }
@@ -54,24 +55,24 @@ function words(d, t) { return Array.from(d.querySelectorAll("button")).find((b) 
 (async function () {
   // (1)
   const a = boot();
-  check("(1) ⭐ every filter word carries its count from the engine's own pass", bar(a.d) === "All (4)|Group two (2)|Suggested (2)|Selected (0)|Changed this visit (0)", bar(a.d));
+  check("(1) ⭐ every filter word carries its count from the engine's own pass", bar(a.d) === "All (4)|Group two (2)|Waiting (2)|Selected (0)|Answered (0)", bar(a.d));
   words(a.d, "Group two").click(); await settle();
   check("(1) the current word keeps its count, and counting leaves the filter where it was",
     txt(a.d.querySelector('#cl-filters [aria-current="true"]')) === "Group two (2)" && a.state.f === "two" && titles(a.d) === "Bravo|Charlie", titles(a.d));
 
   // (1b) filterGroups (Sam, 2026-11-09, issue 2997): the words in named groups, each group's own order, counts kept.
   {
-    const g = boot({ spec: { filterGroups: [{ label: "To do", ids: ["suggested", "two"] }, { label: "Browse", ids: ["", "selected"] }] } });
+    const g = boot({ spec: { filterGroups: [{ label: "To do", ids: ["waiting", "two"] }, { label: "Browse", ids: ["", "selected"] }] } });
     const groups = Array.from(g.d.querySelectorAll("#cl-filters > .cl-fgroup"));
     const inside = (el) => Array.from(el.children).map(txt).join("|");
     check("(1b) the groups draw in the order given, each with its label first and its words in the group's order",
-      groups.length === 2 && inside(groups[0]) === "To do|Suggested (2)|Group two (2)" && inside(groups[1]) === "Browse|All (4)|Selected (0)",
+      groups.length === 2 && inside(groups[0]) === "To do|Waiting (2)|Group two (2)" && inside(groups[1]) === "Browse|All (4)|Selected (0)",
       groups.map(inside).join(" / "));
     check("(1b) a group is a named group to a screen reader, and its label is text, never a control",
       groups[0].getAttribute("role") === "group" && groups[0].getAttribute("aria-label") === "To do" &&
       groups[0].firstElementChild.tagName === "SPAN" && !groups[0].firstElementChild.matches("button"));
     check("(1b) a word no group names still draws, after the groups",
-      txt(g.d.querySelector("#cl-filters").lastElementChild) === "Changed this visit (0)");
+      txt(g.d.querySelector("#cl-filters").lastElementChild) === "Answered (0)");
     words(g.d, "Group two").click(); await settle();
     check("(1b) a grouped word still filters, and reads current inside its group",
       g.state.f === "two" && titles(g.d) === "Bravo|Charlie" &&
@@ -94,9 +95,10 @@ function words(d, t) { return Array.from(d.querySelectorAll("button")).find((b) 
 
   // (2)
   const b = boot();
-  words(b.d, "Suggested").click(); await settle();
-  b.d.querySelector(".cl-sg button").click(); await settle();
-  check("(2) ⭐ an accepted suggestion moves Suggested and Changed this visit at once", bar(b.d) === "All (4)|Group two (2)|Suggested (1)|Selected (0)|Changed this visit (2)", bar(b.d));
+  words(b.d, "Waiting").click(); await settle();
+  b.rows.find((r) => r.ut === "Bravo").done = true; b.api.redraw(); await settle();
+  check("(2) ⭐ a save the tab makes moves its own filters' counts with the table", bar(b.d) === "All (4)|Group two (2)|Waiting (1)|Selected (0)|Answered (1)"
+    && titles(b.d) === "Charlie", bar(b.d) + " / " + titles(b.d));
   words(b.d, "All").click(); await settle();
   const box = b.d.querySelector('input[aria-label="Select Alpha"]');
   box.checked = true; box.dispatchEvent(new b.w.Event("change")); await settle();
@@ -106,25 +108,25 @@ function words(d, t) { return Array.from(d.querySelectorAll("button")).find((b) 
 
   // (3)
   const c = boot({ spec: { counts: () => ({ "": 99, two: 7 }) } });
-  check("(3) ⭐ counts() hands the tab's own; an id it leaves out shows none; the engine's ids stay the engine's",
-    bar(c.d) === "All (99)|Group two (7)|Suggested (2)|Selected (0)|Changed this visit (0)", bar(c.d));
+  check("(3) ⭐ counts() hands the tab's own; an id it leaves out shows none; Selected stays the engine's",
+    bar(c.d) === "All (99)|Group two (7)|Waiting|Selected (0)|Answered", bar(c.d));
   const c2 = boot({ spec: { counts: () => ({ two: 7 }) } });
   check("(3) a tab count left out reads the bare word", bar(c2.d).split("|")[0] === "All", bar(c2.d));
 
   // (4)
-  const u = boot({ spec: { uncounted: (id) => id === "suggested" } });
-  check("(4) ⭐ a filter whose data is unread shows no count, never a 0", bar(u.d) === "All (4)|Group two (2)|Suggested|Selected (0)|Changed this visit (0)", bar(u.d));
+  const u = boot({ spec: { uncounted: (id) => id === "waiting" } });
+  check("(4) ⭐ a filter whose data is unread shows no count, never a 0", bar(u.d) === "All (4)|Group two (2)|Waiting|Selected (0)|Answered (0)", bar(u.d));
   const n = boot({ spec: { counts: false } });
-  check("(4) counts: false shows none", bar(n.d) === "All|Group two|Suggested|Selected|Changed this visit", bar(n.d));
+  check("(4) counts: false shows none", bar(n.d) === "All|Group two|Waiting|Selected|Answered", bar(n.d));
 
   // (5)
   const f = boot();
   const q = f.d.getElementById("cl-find");
   q.value = "alpha"; q.dispatchEvent(new f.w.Event("input")); await settle();
-  check("(5) the finder narrows the table, never the counts", titles(f.d) === "Alpha" && bar(f.d) === "All (4)|Group two (2)|Suggested (2)|Selected (0)|Changed this visit (0)", bar(f.d));
+  check("(5) the finder narrows the table, never the counts", titles(f.d) === "Alpha" && bar(f.d) === "All (4)|Group two (2)|Waiting (2)|Selected (0)|Answered (0)", bar(f.d));
 
-  let pass = 0;
-  results.forEach(([nm, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + nm + (ok || !why ? "" : "\n     " + why)); if (ok) pass++; });
-  console.log("\n" + pass + "/" + results.length + " passed");
-  process.exit(pass === results.length ? 0 : 1);
+  let good = 0;
+  results.forEach(([nm, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + nm + (ok || !why ? "" : "\n     " + why)); if (ok) good++; });
+  console.log("\n" + good + "/" + results.length + " passed");
+  process.exit(good === results.length ? 0 : 1);
 })().catch((e) => { console.error(e); process.exit(1); });

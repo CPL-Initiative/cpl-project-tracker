@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -52,12 +52,12 @@ delta plan (#4234; `kb/cred_rename_out/2026-12-05-2/`); note 2, the common subje
 
 ## Titles that have left MAP (S678, 2026-11-17; nightly, Rename and Combine, the guard, S679)
 
-**LIVE (#3466 `a9f7eec2`, item 2):** on the Exhibits List a leftover title takes Keep, Move or Remove (`_LEFT_MAP::`
-rows, `left_map_decision`; a link only, nothing deleted), split and bulk, CPL type labels, and the graded and
-cert-based guard on Move and an accepted combine. `kb/_build_left_map.py` writes `kb/exhibit_left_map.json`;
+**#3466's buttons left with the old Exhibits List (S880).** A leftover title's Keep, Move or Remove is a `_LEFT_MAP::` row
+(`left_map_decision`). The saved ones stand, and no page takes a new one. `kb/_build_left_map.py` writes
+`kb/exhibit_left_map.json`;
 `kb/_apply_left_map.py` carries decisions out; `excel_to_dashboard.py` leaves a removed title out.
 
-**LIVE (S679, #3477):** the nightly applies the left-map decisions before the reference bake; the newest decision per title is in force (undo is a newer `keep` row); Move and Remove only on a title nothing uses; every fold goes through `foldWrite` or `foldGate`. Verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
+**LIVE (S679, #3477):** the nightly applies the left-map decisions before the reference bake; the newest decision per title is in force (undo is a newer `keep` row); Move and Remove only on a title nothing uses; the title editor never joins a graded title to a cert-based one. Verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 
 **RULED (Sam, 2026-12-15, relayed in session; `r-left-map-keep-all-374-sam-2026-12-15`): all 374 titles in `kb/exhibit_left_map.json` are kept under their current reference titles;** no local or reference title is edited; surfaces count only undecided titles and say *titles MAP no longer lists in this exact spelling*, with the still-used figure. **RULED (Sam, 2026-12-15; `r-local-exhibit-title-vs-canonical-cer-title-sam-2026-12-15`):** *"there has been confusion about the difference between the locally assigned exhibit titles, which should not be changed and the canonical CER title i assign, which sit above the local titles and allow us to see all the local titles that point to the canonical title"*; then *"all the local titles will still appear in the map custom reports, so they can be restored if needed"*. Not ruled: whether every surface must always label the two apart.
 
@@ -97,15 +97,15 @@ precedence) moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved
 - **The industry credential list (S823).** [#4953](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4953), merged: "Inc" with or without its period is one issuer; four duplicate pairs merge (`issuer_key_merges.json` 235 to 239; a local rebuild gave 7,491 rows from 7,495; main builds the catalog file). [#4950](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4950), open: the nightly credential catalog sync's peer-articulations check follows a renamed title through `kb/credential_aliases.py` (issue #4232, 12 nights red); a PR that reads rename maps itself fails `tests/credential_title_resolver_single_source_test.py`. [#4956](https://github.com/CPL-Initiative/cpl-project-tracker/pull/4956), open: `credential-link-check.yml` checks issuer links nightly on a runner (02:51 UTC, 1,500 of 4,777 URLs a night, never yet run there), the harvest restarted as step 10 of the scheduled queue session every night, eight Dec 9 hunt rows rechecked. **NEXT:** after #4950 merges, confirm the next nightly sync is green; read the first link-check run; COBIx's follow-up on #4956: the ask to allow academy.openai.com and academy.claude.com needs a hunt row so the Credentials card's *needs you* count shows it.
 - **The Review card's tools (S705, #3687; `r-exhibits-review-*-sam-2026-11-22`):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S766 checkpoint), the Review card's tools*.
 - Tests: `tests/credential_family_test.py`, `tests/credential_family_apply_test.py`,
-  `tests/cert_naming_test.py`, `tests/exhibits_related.test.js`, `tests/fold_issuer_resolution_test.py`,
+  `tests/cert_naming_test.py`, `tests/fold_issuer_resolution_test.py`,
   `tests/emptied_title_guard_test.py`, `tests/cer_decision_apply_test.py`, `tests/cer_decision_apply_retry_test.py`,
-  `tests/issuer_resolution_parity.test.js`, `tests/exhibit_progress.test.js`.
+  `tests/issuer_resolution_parity.test.js`.
 
 ## The redesign (2026-10-30, side session beside S531)
 
 The opening record (Sam's words of 2026-10-30, mock-up https://claude.ai/artifact/6fTBpjkrGseEb7h3gaPnSM, source `docs/visuals/2026-10-30-cer-exhibits-redesign-mockup.html`): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S808 checkpoint)*.
 
-**The List view** (S540, S541; live): its record moved verbatim to `docs/library_lessons.md` (*Moved from the lane, SkyFern*).
+**The List view** (S540, S541; gone since S880): its record moved verbatim to `docs/library_lessons.md` (*Moved from the lane, SkyFern*).
 
 **Re-analysis (S626) and its NEXT:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
 

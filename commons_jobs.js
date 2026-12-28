@@ -833,7 +833,7 @@
      "Keep Cx and portfolio together since they function the same and result in a letter grade", so a graded title never joins a cert-based one. */
   var REF_FILE = "credential_reference_data.js", TYPES_FILE = "kb/exhibit_left_map.json", REF = null;
   var EX = { name: "unified_title_override", join: "unified_title_merge_confirm", agency: "issuing_agency_override", more: "issuing_agency_additional_override", school: "training_agency_override", sites: "training_sites_override" };
-  var EX_ALL = Object.keys(EX).map(function (k) { return EX[k]; });
+  var EX_ALL = Object.keys(EX).map(function (k) { return EX[k]; }), COMBINED = "issuer_resolution", EX_READ = EX_ALL.concat(COMBINED);
   function tidy(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, " "); }
   function each(list) { return list.map(tidy).filter(function (x, i, all) { return x && all.indexOf(x) === i; }); }
   function split(v, by) { return each(String(v || "").split(by)); }
@@ -854,23 +854,44 @@
     return rows.filter(function (r) { return has(r.ut) || (r.display_title && has(r.display_title)) || (r.raw_variants || []).some(function (v) { return has(v.r); }); })
       .sort(function (p, q) { return (has(q.ut) ? 1 : 0) - (has(p.ut) ? 1 : 0) || p.ut.length - q.ut.length || (p.ut < q.ut ? -1 : 1); });
   }
-  /* Where it is taught: the saved list when it reads, else the one saved or filed name. A college a person saved with a site stays with it. */
-  function sitesOf(L, r) {
-    var got = null;
-    try { got = L[EX.sites] ? JSON.parse(L[EX.sites]) : null; } catch (e) { got = null; }
-    if (Array.isArray(got)) return got.filter(function (x) { return x && tidy(x.site); }).map(function (x) { return { site: tidy(x.site), college: x.college || "" }; });
-    return (L[EX.school] != null ? split(L[EX.school], ";") : each([r.trainer].concat(r.trainers || []))).map(function (n) { return { site: n, college: "" }; });
+  /* A saved field is its whole row, so it carries the time it was saved; a bare value counts as saved before any time. */
+  function savedValue(x) { return x && typeof x === "object" ? x.value : x; }
+  function savedWhen(x) { return (x && typeof x === "object" && x.reviewed_at) || ""; }
+  /* The training sites that stand: the saved list, unless a one-name save made after it says something else, as resolve_sites in
+     kb/_apply_credential_review.py decides each night. null when no list stands. A college a person saved with a site stays with it. */
+  function savedSites(S) {
+    var got = null, one = savedValue(S[EX.school]), seen = {};
+    try { got = JSON.parse(savedValue(S[EX.sites]) || ""); } catch (e) { got = null; }
+    if (!Array.isArray(got)) return null;
+    got = got.filter(function (x) { return x && typeof x === "object" && tidy(x.site); }).map(function (x) { return { site: tidy(x.site), college: tidy(x.college) }; })
+      .filter(function (x) { var k = x.site + "\u0000" + x.college, had = seen[k]; seen[k] = true; return !had; });
+    return one != null && tidy(one) !== each(got.map(function (x) { return x.site; })).join("; ") && savedWhen(S[EX.school]) > savedWhen(S[EX.sites]) ? null : got;
+  }
+  function sitesOf(S, r) {
+    var one = savedValue(S[EX.school]);
+    return savedSites(S) || (one != null ? split(one, ";") : each([r.trainer].concat(r.trainers || []))).map(function (n) { return { site: n, college: "" }; });
+  }
+  /* The issuing agencies that stand. Combining titles edits no row a person saved: it writes its own decision beside them, and
+     issuer_resolution.js, the one browser port of kb/fold_issuer.py, says which is the newer. main is null when no row names one. */
+  function issuedBy(S) {
+    var R = root && root.CPL_ISSUER_RESOLUTION, made = R ? R.parse(savedValue(S[COMBINED])) : null, main = savedValue(S[EX.agency]), more = savedValue(S[EX.more]), rows = {}, got;
+    if (!made) return { main: main, more: more || "" };
+    [EX.agency, EX.more].forEach(function (f) { rows[f] = { value: savedValue(S[f]) || "", at: savedWhen(S[f]) }; });
+    got = R.resolve(rows, made);
+    return { main: got.issuer || (main === "" ? "" : null), more: got.issuer2, made: got.fold };
   }
   function titleItem(r, live, ref) {
-    var L = live || {}, main = L[EX.agency] != null ? L[EX.agency] : r.issuer || "", sites = sitesOf(L, r), name = L[EX.name] || r.display_title || r.ut, first = main || L[EX.agency] === "" ? "name" : "agency";
-    return { key: r.ut, title: name, name: name, now: main, rec: r, was: L, ref: ref, sites: sites, reads: [], other: first, start: { ruling: first, to: [] },
-      lines: { agency: each([main].concat(split(L[EX.more], "|"))), school: sites.map(function (x) { return x.site; }) },
-      answers: [["name", "Correct its name"], ["agency", "Set its issuing agency"], L[EX.agency] === "" ? null : ["none", "It has no formal issuing agency"], ["school", "Set where it is taught"]].filter(Boolean) };
+    var S = live || {}, L = {}, by = issuedBy(S), main = by.main != null ? by.main : r.issuer || "", none = !main && by.main === "", sites = sitesOf(S, r);
+    EX_ALL.forEach(function (f) { if (savedValue(S[f]) != null) L[f] = savedValue(S[f]); });
+    var name = L[EX.name] || r.display_title || r.ut, first = main || none ? "name" : "agency";
+    return { key: r.ut, title: name, name: name, now: main, more: split(by.more, "|").join(" | "), made: by.made || null, rec: r, was: L, ref: ref, sites: sites, aside: savedValue(S[EX.sites]) != null && !savedSites(S), reads: [], other: first, start: { ruling: first, to: [] },
+      lines: { agency: each([main].concat(split(by.more, "|"))), school: sites.map(function (x) { return x.site; }) },
+      answers: [["name", "Correct its name"], ["agency", "Set its issuing agency"], none ? null : ["none", "It has no formal issuing agency"], ["school", "Set where it is taught"]].filter(Boolean) };
   }
   function titleFound(text) {
     return refFile().then(function (ref) {
       var hit = titleMatch(ref.rows, text), some = hit.slice(0, MOST);
-      return standing(some.map(function (r) { return CRED + r.ut; }), EX_ALL).then(function (live) { return { n: hit.length, items: some.map(function (r) { return titleItem(r, live[CRED + r.ut], ref); }) }; });
+      return standing(some.map(function (r) { return CRED + r.ut; }), EX_READ, true).then(function (live) { return { n: hit.length, items: some.map(function (r) { return titleItem(r, live[CRED + r.ut], ref); }) }; });
     });
   }
   /* The title a typed name already is, whatever its capitals, or null. */
@@ -892,9 +913,16 @@
     var r = item.rec, L = item.was, raws = (r.raw_variants || []).map(function (v) { return v.r; }), also = (r.issuers || []).filter(function (n) { return item.lines.agency.indexOf(n) < 0; });
     return [{ label: raws.length === 1 ? "The MAP title under it" : "The " + count(raws.length, "MAP title", "MAP titles") + " under it", named: true, lines: raws.slice(0, 12).concat(raws.length > 12 ? ["and " + (raws.length - 12) + " more"] : []) },
       { label: "", lines: [item.name !== r.ut ? "The reference still files it as " + r.ut + ". The daily update carries the new name." : "",
-        also.length ? "The reference also lists " + listed(also) + ". A save here adds an agency and takes none of those away." : "",
+        also.length ? "The reference also lists " + listed(also) + ". A save here adds an agency and takes none of those away." : "", combinedSaid(item.made),
         (r.cpl_types || []).length ? "CPL " + (r.cpl_types.length === 1 ? "type: " : "types: ") + listed(r.cpl_types) + "." : "No college has articulated it yet, so its CPL type is not recorded.",
         Object.keys(L).length ? "A person saved some of this after the reference was built." : r.curated_by ? "A person curated this title." : ""].filter(Boolean) }];
+  }
+  /* A combination that set the agency says so, with the saved agency it set aside. */
+  function dayOf(v) { var t = new Date(String(v || "").slice(0, 10) + "T00:00:00Z"); return isNaN(t) ? "" : " on " + t.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" }); }
+  function combinedSaid(made) {
+    var old = made ? made.superseded.filter(function (x) { return x.field === EX.agency; })[0] : null;
+    return !made || !(made.setByFold || old) ? "" : (made.setByFold ? "Combining titles set this issuing agency" : "Combining titles left it without its saved issuing agency") + dayOf(made.decidedAt) + "."
+      + (old ? " It set aside " + old.value + ", saved" + (dayOf(old.at) || " earlier") + "." : "") + " A save here is newer and stands.";
   }
   /* What a join joins it to, shown as the name is typed: a join is one press only after both titles are on the screen. */
   function titleReach(item, ans) {
@@ -948,8 +976,12 @@
       var kept = ans.sites || L.map(function (n) { return { site: n, college: (item.sites.filter(function (x) { return x.site === n; })[0] || {}).college || "" }; });
       /* The first agency and the others are two rows of one answer, so a title with no formal agency clears both. */
       var rows = ans.ruling === "name" ? [[EX.name, end]].concat(into ? [[EX.join, end]] : []) : ans.ruling === "school" ? [[EX.sites, JSON.stringify(kept)], [EX.school, L.join("; ")]]
-        : [[EX.agency, L[0] || ""]].concat(rest !== (now[EX.more] || "") ? [[EX.more, rest]] : []);
-      return { how: "put", to: end, rows: rows.map(function (p) { var w = { course_id: id, field: p[0], value: p[1], stamp: true }; return now[p[0]] != null ? Object.assign({ was: now[p[0]] }, w) : w; }) };
+        : [[EX.agency, L[0] || ""]].concat(rest !== (now[EX.more] || "") || rest !== item.more ? [[EX.more, rest]] : []);
+      /* Undo saves the earlier value again, as the newest, so it gives back what stood: never an agency or a site list that was set aside. */
+      var stood = {};
+      if (item.made) { stood[EX.agency] = item.now; stood[EX.more] = item.more; }
+      if (item.aside) { stood[EX.sites] = JSON.stringify(item.sites); stood[EX.school] = each(item.lines.school).join("; "); }
+      return { how: "put", to: end, rows: rows.map(function (p) { var f = p[0], w = { course_id: id, field: f, value: p[1], stamp: true }; return now[f] != null ? Object.assign({ was: stood[f] != null ? stood[f] : now[f] }, w) : w; }) };
     });
   }
   function titleAfter(x, ans, res, me, got) {
@@ -970,9 +1002,9 @@
     return v.replace(new RegExp(F.find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), F.mcase ? "g" : "gi"), function () { return F.rep; });
   }
   function swapItems(titles) {
-    return Promise.all([refFile(), curationRows("select=course_id,field,value&field=in.(" + EX_ALL.join(",") + ")&course_id=like." + encodeURIComponent(CRED + "*") + "&order=course_id.asc,field.asc")]).then(function (got) {
+    return Promise.all([refFile(), curationRows("select=course_id,field,value,reviewed_at&field=in.(" + EX_READ.join(",") + ")&course_id=like." + encodeURIComponent(CRED + "*") + "&order=course_id.asc,field.asc")]).then(function (got) {
       var live = {};
-      got[1].forEach(function (x) { (live[x.course_id] = live[x.course_id] || {})[x.field] = x.value; });
+      got[1].forEach(function (x) { (live[x.course_id] = live[x.course_id] || {})[x.field] = x; });
       return titles.filter(function (t) { return got[0].by[t]; }).map(function (t) { return titleItem(got[0].by[t], live[CRED + t], got[0]); });
     });
   }
@@ -1119,7 +1151,7 @@
 
   var api = { JOBS: JOBS, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
-    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, titles: { match: titleMatch, item: titleItem, swap: { items: swapItems, rows: swapRows, stands: titleStands, check: titleCheck, said: titleSaid } }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
+    rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, titles: { match: titleMatch, item: titleItem, sites: savedSites, apart: joinStop, swap: { items: swapItems, rows: swapRows, stands: titleStands, check: titleCheck, said: titleSaid } }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.CPL_COMMONS_JOBS = api;
 })(typeof window !== "undefined" ? window : null);

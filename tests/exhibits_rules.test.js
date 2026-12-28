@@ -3,11 +3,15 @@
 // row that the CPL queue routine builds switched off, dry-runs and returns for Turn on or Discard.
 // These checks pin:
 //   - the view: every procedure with its words, who set it and the last run's tallies; Another look's rules
-//     with their cards; the rules sent to the routine, each in its state; reachable from the views row, from
-//     Another look's rule filter and at #exhibits/rules;
+//     with their cards; the rules sent to the routine, each in its state; reachable from the views row and at
+//     #exhibits/rules, and the view a bare #exhibits opens on since the old List left (2026-12-27);
+//   - a rule's ruling and its notes, the paths numbered (Sam, 2026-11-11: "put this in the rule's notes, not on the
+//     card"), and the ASE procedure as he amended it;
+//   - a file on its way says so, and says it could not be read only once it failed;
 //   - the writes: Send to the routine writes one request row (cer_procedure_request, JSON); Turn on and Discard
 //     write the request's switch row, merging on its key; signed out, nothing is written;
 //   - Teach a rule is a form in this view, since the Review card that carried it retired;
+//   - the words on file print no internal tool's name;
 //   - the record around it: Governance maps the three fields to DR-07.
 //
 // Run from repo root: `npm test` (or `node tests/exhibits_rules.test.js`).
@@ -72,7 +76,7 @@ function rows() {
 function load(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
-    { url: "https://example.org/" + (opts.hash || "#exhibits/held"), runScripts: "dangerously" });
+    { url: "https://example.org/" + (opts.hash || "#exhibits"), runScripts: "dangerously" });
   const w = dom.window;
   const calls = [];
   w.fetch = function (url, init) {
@@ -81,10 +85,9 @@ function load(opts) {
     function ok(obj) { return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(JSON.parse(JSON.stringify(obj))); } }); }
     function bad(status) { return Promise.resolve({ ok: false, status: status, json: function () { return Promise.resolve({}); } }); }
     if (url === "kb/exhibits_review.json") return ok(REVIEW);
-    if (url === "kb/exhibits_sweep.json") return ok(SWEEP);
-    if (url === "kb/cer_procedures.json") return opts.noStore ? bad(404) : ok(STORE);
+    if (url === "kb/exhibits_sweep.json") return opts.noFiles ? bad(404) : ok(SWEEP);
+    if (url === "kb/cer_procedures.json") return opts.noFiles ? bad(404) : ok(opts.store || STORE);
     if (url === "kb/cer_procedures_out/latest.json") return ok(REPORT);
-    if (/\/rest\/v1\/rpc\/exhibit_title_students$/.test(url)) return ok([]);
     if (/\/rest\/v1\/kb_curation/.test(url) && (init.method || "GET") === "GET") return opts.rowsFail ? bad(503) : ok(opts.rows || rows());
     if (/\/rest\/v1\/kb_curation/.test(url)) return Promise.resolve({ ok: true, status: 201, json: function () { return Promise.resolve(null); } });
     return bad(404);
@@ -200,8 +203,45 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
   // ── a rule's cards open on the Commons Exhibits list ──
   t = load({ hash: "#exhibits/rules" });
   await t.M.boot(); await settle();
-  byText(t.d, "#exh-rules-sweep ~ .exh-rq-list button", "Open them").click(); await settle();
-  check("Open them opens Another look on the Commons Exhibits list", t.w.location.hash === "#commons/lists/exhibits/look", t.w.location.hash);
+  const openThem = byText(t.d, "#exh-rules-sweep ~ .exh-rq-list a", "Open them");
+  check("Open them is a link that opens Another look on the Commons Exhibits list", openThem && openThem.getAttribute("href") === "#commons/lists/exhibits/look");
+  openThem.click(); await settle();
+  check("pressed, it goes there", t.w.location.hash === "#commons/lists/exhibits/look", t.w.location.hash);
+
+  // ── a rule's ruling and its notes (from the related-titles test, whose List left on 2026-12-27) ──
+  t = load({ hash: "#exhibits/rules", signedIn: true });
+  await t.M.boot(); await settle();
+  t.M._state.sw.data = { rules: [{ id: "ase", label: "ASE", tip: "tip", ruling: { who: "Sam", date: "2026-11-11", words: "official name first" },
+    notes: ["Three paths.", "Credit by exam, mirrored.", "Credit by exam, not mirrored.", "Industry certification.", "All three point to the same title."] }], cards: [] };
+  t.M.render(); await settle();
+  const notes = t.d.querySelector(".exh-rule-notes");
+  check("the Rules view shows the ruling and the rule's notes, the three paths numbered",
+    notes && notes.querySelectorAll("ol li").length === 3 && /Ruling, 2026-11-11: “official name first”/.test(txt(t.d.getElementById("exhibits-root"))));
+  const store = JSON.parse(fs.readFileSync("kb/cer_procedures.json", "utf8")).procedures.find(function (p) { return p.id === "ase-paren"; });
+  check("the classifier's ASE guidance is the ruling, amended by Sam on 2026-11-11, with the notes",
+    /official name, then its code in parentheses/.test(store.rule) && store.amended[0].date === "2026-11-11" && store.notes.length === 5);
+
+  // ── the tab opens here, so a file on its way must not read as a failure ──
+  t = load({ hash: "#exhibits" });
+  const booting = t.M.boot();
+  check("a bare #exhibits opens on Rules", /^Rules/.test(txt(t.d.querySelector('.exh-views [aria-current="page"]'))));
+  check("while the files are on their way, the view says it is reading them",
+    /Reading the procedures…/.test(txt(t.d.getElementById("exhibits-root"))) && /Reading Another look's rules…/.test(txt(t.d.getElementById("exhibits-root")))
+    && !/could not be read/.test(txt(t.d.getElementById("exhibits-root"))));
+  await booting; await settle();
+  check("read, they are listed", t.d.querySelectorAll("#exh-rules-procs ~ .exh-rq-list h4").length === 5 && !/Reading (the procedures|Another look's rules)…/.test(txt(t.d.getElementById("exhibits-root"))));
+  t = load({ hash: "#exhibits", noFiles: true });
+  await t.M.boot(); await settle();
+  check("a rules file that fails says it could not be read",
+    /The procedures could not be read\./.test(txt(t.d.getElementById("exhibits-root"))) && /Another look's rules could not be read\./.test(txt(t.d.getElementById("exhibits-root"))));
+
+  // ── the words a reader sees: the names of the team's own tools stay off the page (Sam, 2026-11-24) ──
+  const REAL = JSON.parse(fs.readFileSync("kb/cer_procedures.json", "utf8"));
+  t = load({ hash: "#exhibits/rules", store: REAL });
+  await t.M.boot(); await settle();
+  const heads = Array.from(t.d.querySelectorAll("#exh-rules-procs ~ .exh-rq-list h4")).map(txt);
+  check("every procedure on file draws, and none prints the name of an internal tool",
+    REAL.procedures.every(function (p) { return heads.indexOf(p.name) >= 0; }) && !/\b(?:COBIx|Sky)\b/.test(txt(t.d.getElementById("exhibits-root"))));
 
   // ── rows that cannot be read ──
   t = load({ hash: "#exhibits/rules", rowsFail: true });

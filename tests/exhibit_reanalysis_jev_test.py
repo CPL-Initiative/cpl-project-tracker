@@ -11,10 +11,12 @@
   * The runner files its own answers (a session cannot download an artifact): under `jev` in
     the dated file and its latest.json copy, byte-identical to each other, and never a dry
     run's, another request's, or over another run's.
+  * latest.json is the newest dated findings file (from the old Exhibits List's panel test, 2026-12-27).
 
 Pure stdlib, no network: Jev is replaced by a recorder. Run: python3 tests/exhibit_reanalysis_jev_test.py
 """
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -140,6 +142,10 @@ check("its inputs reach the shell through the environment, never the command tex
       "${{ inputs." not in "".join(s.get("run", "") for s in filing["steps"]))
 check("it commits the two findings files and nothing else",
       "git add kb/exhibits_reanalysis/" in fsteps and "git add -A" not in fsteps and "git add ." not in fsteps)
+folder = os.path.join(ROOT, "kb", "exhibits_reanalysis")
+dated = sorted(f for f in os.listdir(folder) if re.fullmatch(r"\d{4}-\d\d-\d\d\.json", f))
+check("⭐ latest.json is the newest dated findings file", bool(dated) and open(os.path.join(folder, "latest.json"), encoding="utf-8").read()
+      == open(os.path.join(folder, dated[-1]), encoding="utf-8").read(), "copy %s to latest.json" % (dated[-1:] or ["nothing"])[0])
 asks = [s for s in smoke["steps"] if "_exhibit_reanalysis_jev.py" in s.get("run", "")]
 check("an earlier run's artifact is filed with no new call", len(asks) == 1 and "reanalysis_from_run == ''" in asks[0]["if"])
 

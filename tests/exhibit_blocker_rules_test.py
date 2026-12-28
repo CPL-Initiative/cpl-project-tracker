@@ -12,9 +12,9 @@ What this pins, each a way the rules could go wrong without an error:
               re-point and 8 stay, FTECH 317 (Firefighter 1) among the 8; Moorpark 4 re-point, all 4 held for exhibit
               grain; Cabrillo 3 re-point, 2 of them held; Pierce 32 keep and 3 stay; Chaffey 8 keep; Las Positas 10, 8.
   guard       0 graded pairs land in a cert-based group; every re-point is a cert-based pair going to a twin that
-              holds no graded exhibit; 0 pairs get two different targets from two rules; crosses_groups equals
-              exhibits.js crossesGroups on every input pair; no keep is the title that puts a second group on its
-              canonical.
+              holds no graded exhibit; 0 pairs get two different targets from two rules; the title editor
+              (commons_jobs.js joinStop) stops every join crosses_groups stops, and one with an unrecorded type as
+              well; no keep is the title that puts a second group on its canonical.
   never       no local title key changes, no canonical key disappears, a Sam-curated pair is never applied; the apply's
               undo puts every file back byte for byte.
   rules       small fixtures for each skip: a named credential, an outside issuer, AP typed cert-based, a twin that
@@ -169,26 +169,27 @@ def test_guard(doc, idx):
             check(r.get("already_mixed"), "a keep that puts a second group on its canonical: %r" % r["local_title"])
 
 
-def test_guard_matches_exhibits_js():
-    """crosses_groups is exhibits.js crossesGroups: run the JS function itself on every pair of group words."""
-    src = open(os.path.join(ROOT, "exhibits.js"), encoding="utf-8").read()
-    m = re.search(r"function crossesGroups\(a, b\) \{.*?\n  \}", src, re.S)
-    check(m is not None, "exhibits.js has no crossesGroups to compare against")
-    if not m:
-        return
+def test_guard_matches_the_title_editor():
+    """The title editor joins no pair crosses_groups would stop: run commons_jobs.js joinStop itself on every pair of
+    group words. It is stricter in one place, on purpose: a join waits until both titles have a type."""
     words = ["graded", "cert", "mixed", ""]
     cases = [[a, b] for a in words for b in words]
-    js = m.group(0) + "\nconsole.log(JSON.stringify(%s.map(function (c) { return crossesGroups(c[0] ? {group: c[0]} : null, " \
-        "c[1] ? {group: c[1]} : null); })));" % json.dumps(cases)
+    js = "const J = require(%s); console.log(JSON.stringify(%s.map(function (c) { return J.titles.apart({ key: 'A' }, " \
+        "['B'], { A: { group: c[0] }, B: { group: c[1] } }); })));" % (json.dumps(os.path.join(ROOT, "commons_jobs.js")), json.dumps(cases))
     try:
         out = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30, check=True).stdout
     except (OSError, subprocess.SubprocessError) as e:
-        check(False, "node could not run exhibits.js crossesGroups: %s" % e)
+        check(False, "node could not run commons_jobs.js joinStop: %s" % e)
         return
     got = json.loads(out)
-    for (a, b), j in zip(cases, got):
-        check(br.crosses_groups(a, b) == j, "crosses_groups(%r, %r) = %r, exhibits.js says %r"
-              % (a, b, br.crosses_groups(a, b), j))
+    for (a, b), stop in zip(cases, got):
+        if not a or not b:
+            check("no CPL type on file" in stop, "a join of %r into %r with a type unrecorded does not wait: %r" % (a, b, stop))
+        elif br.crosses_groups(a, b):
+            check("keeps graded and cert-based titles apart" in stop, "crosses_groups stops %r into %r, the title editor "
+                  "does not: %r" % (a, b, stop))
+        else:
+            check(stop == "", "the title editor stops %r into %r, which stay in one group: %r" % (a, b, stop))
 
 
 def test_never(doc, idx):
@@ -483,7 +484,7 @@ def main():
               "apply." % ", ".join(moved))
     test_guard(doc, idx)
     test_never(doc, idx)
-    test_guard_matches_exhibits_js()
+    test_guard_matches_the_title_editor()
     test_rule_fixtures()
     test_apply_refuses_a_stale_list(committed)
     test_apply_binds_to_the_reviewed_digest(doc)

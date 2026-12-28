@@ -301,7 +301,6 @@ const hidesServed = L.withhold.filter((w) => !OVERLAP_OK[w] && must.some((p) => 
 check("G no withhold line matches a path the served-path assertion names (outside OVERLAP_OK)", hidesServed.length === 0, hidesServed.join(", "));
 // A pattern listed here may overlap only the files it names, so a later publish line inside it still fails G.
 const OVERLAP_FILES = {
-  "kb/*_dryrun": ["kb/cred_rename_dryrun/alias_map.json", "kb/cred_rename_dryrun/collisions.json"],  // the Exhibits tab's two reads (S650)
   "kb/course_outcome*": ["kb/course_outcomes/queue.json"],  // the Commons' one read; the raw reads stay off Pages (#4533)
 };
 const overlaps = patternWh.filter((w) => !OVERLAP_OK[w]

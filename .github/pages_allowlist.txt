@@ -116,9 +116,7 @@ withhold kb/discipline_inference.json
 withhold kb/found_pages_wrong_verdicts_2026-11-28.json
 withhold kb/promotions.json
 # Re-mint, fold, dry-run and apply output (alias maps, collisions). kb/csr_out/latest.json and
-# kb/cer_procedures_out/latest.json are published by their own lines below, and so are the credential rename
-# dry run's alias_map.json and collisions.json, which the Exhibits tab reads (S650; their reviewer address is
-# already public in kb/credential_review_overlay.json).
+# kb/cer_procedures_out/latest.json are published by their own lines below.
 withhold kb/*_apply
 withhold kb/*_dryrun
 withhold kb/*_fold
@@ -126,8 +124,8 @@ withhold kb/*_out
 # The #4519 retire receipt (removed title entries and repointed listing rows); kb/retired_titles.py reads it, no page does.
 withhold kb/stale_title_retires
 # The leftover-title decisions in force (S814), written nightly by kb/_apply_left_map.py; the Commons status builder and the
-# #4519 retire guard read it at build time, no page does (the Exhibits List reads the decisions live). A pattern, not a
-# literal path, because the daily workflow stages it before it is tracked.
+# #4519 retire guard read it at build time, no page does. A pattern, not a literal path, because the daily workflow
+# stages it before it is tracked.
 withhold kb/left_map_decision*.json
 # The D13 AI-checked stamp's hold, written only by kb/exhibit_ai_checked.py --undo; the nightly reads it, no page does.
 # A pattern, not a literal path, because the daily workflow stages it before it is tracked.
@@ -139,8 +137,18 @@ withhold kb/subject_title_hunt
 # Audit provenance: only the slim latest.json summaries are served.
 withhold kb/exhibit_audit/*.md
 # The local exhibit titles with spacing to correct in MAP (S815), written nightly by kb/_exhibit_title_spacing.py for the
-# team; no page fetches it (the Exhibits List finds the same faults in the reference's own local titles).
+# team; no page fetches it (the Exhibits list in College Collections finds the same faults in the reference's own titles).
 withhold kb/exhibit_title_spacing.json
+# What only the Exhibits tab's old List and queue read (the List left on December 27, 2026): the certification links, the side
+# by side views, the outcomes hints, the sort groups, the re-analysis results, and the queue's course and subject lists.
+# Builders and the re-analysis pass still write and read them; no page does.
+withhold kb/exhibit_cert_links.json
+withhold kb/exhibit_side_by_side.json
+withhold kb/exhibit_slo_neighbors.json
+withhold kb/exhibits_ai_sort.json
+withhold kb/exhibits_reanalysis
+withhold kb/exhibits_review_courses.json
+withhold kb/exhibits_review_subjects.json
 # The pair-keyed re-point list (S678, #3472): the reviewed apply reads it; no page does.
 withhold kb/exhibit_repoint_list.json
 # The blocker round's rules 1 and 2 (S683, #3480): their scope and pair rows; the reviewed apply reads them; no page does.
@@ -484,8 +492,6 @@ publish kb/course_outline_census
 publish kb/course_outline_index
 publish kb/cpl_ai
 publish kb/cr_reference_worklist.json
-publish kb/cred_rename_dryrun/alias_map.json
-publish kb/cred_rename_dryrun/collisions.json
 publish kb/cred_rename_plans
 publish kb/credential_merges.json
 publish kb/credential_review_overlay.json
@@ -508,18 +514,11 @@ publish kb/docket
 publish kb/doctrine_questions.json
 publish kb/esl_fold_spotcheck
 publish kb/exhibit_audit/latest.json
-publish kb/exhibit_cert_links.json
 publish kb/exhibit_left_map.json
-publish kb/exhibit_side_by_side.json
-publish kb/exhibit_slo_neighbors.json
 publish kb/exhibit_subject_out/worklist.json
 publish kb/exhibits_adoption.json
-publish kb/exhibits_ai_sort.json
-publish kb/exhibits_reanalysis
 publish kb/exhibits_related.json
 publish kb/exhibits_review.json
-publish kb/exhibits_review_courses.json
-publish kb/exhibits_review_subjects.json
 publish kb/exhibits_sweep.json
 publish kb/fire_electrical_domain_map.json
 publish kb/foreign_language_subj4.json

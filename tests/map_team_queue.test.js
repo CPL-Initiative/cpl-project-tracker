@@ -418,7 +418,18 @@ function byId(items) {
   const q1 = byId(makeWin().CPL_MAP_QUEUE._buildQueue(Object.assign({}, FULL, { review: REV }), NOW));
   check("⭐ S705: an exhibit with no credit recommendation is counted on the MAP team's queue, named with its college and id",
     q1["exhibits-no-cr"] && q1["exhibits-no-cr"].count === 1 && /HS Articulation - Welding \(Las Positas College; MAPCXH-W-1-001\)/.test(q1["exhibits-no-cr"].detail)
-    && q1["exhibits-no-cr"].personWaiting === true && q1["exhibits-no-cr"].where.tab === "exhibits");
+    && q1["exhibits-no-cr"].personWaiting === true);
+  // The exhibit titles left the Exhibits tab for College Collections (2026-12-27), so the item's link goes there.
+  const w1 = makeWin({ teamPass: "p" }), go = w1.document.getElementById("map-queue-root");
+  w1.CPL_MAP_QUEUE._state.items = [q1["exhibits-no-cr"]];
+  const went = [];
+  w1.CPL_TABS = { navigate: function (tab, view) { went.push(tab + "/" + view); } };
+  w1.CPL_MAP_QUEUE.render(go);
+  const goLink = go.querySelector("[data-goto]");
+  check("its Go to link opens the Exhibits list in College Collections", goLink && goLink.getAttribute("href") === "#commons/lists/exhibits"
+    && goLink.textContent === "Go to Exhibits, in College Collections");
+  goLink.click();
+  check("pressed, it opens that list, not only the Commons", went.join("|") === "commons/lists/exhibits", went.join("|"));
   const old = { written_at: REV.written_at, colleges: REV.colleges, held: [{ raw: "Old card", ids: ["MAPX-1"] }] };
   const q2 = byId(makeWin().CPL_MAP_QUEUE._buildQueue(Object.assign({}, FULL, { review: old }), NOW));
   check("S705: a review file built before credit_recs reads unknown, never zero", q2["exhibits-no-cr"].state === "unknown" && q2["exhibits-no-cr"].count === null);

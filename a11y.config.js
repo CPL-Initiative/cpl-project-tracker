@@ -920,56 +920,6 @@ async function seedExhibitsCplAi(page, theme) {
   await page.waitForTimeout(300);
 }
 
-// Seeds the Exhibits tab's List view (Sam, 2026-11-01): every credential A to Z in small type, one row's
-// editor open, so the table, its sticky header and the editor's boxes are measured.
-/* The Exhibits List with a row's side panel open (2026-11-03): the first title pressed, its members table and the
-   folded rest opened (the issuer and training-site editor among it, one site row added), so the panel's bar, its sort
-   words, its MAP links, the editor's boxes and the title drawer it carries are measured. */
-async function seedExhibitsPanel(page, theme) {
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "exhibits/list") location.hash = "exhibits/list"; });
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForFunction(() => document.querySelector("#exhibits-root .exh-l-table tbody tr td.exh-l-title button.exh-l-open"), null, { timeout: 60000 });
-  await page.evaluate(() => { document.querySelector("#exhibits-root .exh-l-table tbody tr td.exh-l-title button.exh-l-open").click(); });
-  await page.waitForFunction(() => document.getElementById("exh-l-panel"), null, { timeout: 10000 });
-  await page.evaluate(() => { document.querySelectorAll("#exh-l-panel details.exh-l-pn-fold").forEach((d) => { d.open = true; }); });
-  // One training site row added, so its college select, site box and Remove are measured (the retired Credentials
-  // view's target measured them there).
-  await page.evaluate(() => { const a = document.getElementById("exh-pn-add"); if (a) a.click(); });
-  await page.waitForTimeout(400);
-  await page.evaluate(() => {
-    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
-    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
-    if (x) x.click();
-  });
-  await page.waitForTimeout(200);
-}
-
-async function seedExhibitsList(page, theme) {
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "exhibits") location.hash = "exhibits"; });
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForFunction(() => document.querySelector("#exhibits-root .exh-l-table tbody tr"), null, { timeout: 60000 });
-  await page.evaluate(() => {
-    const b = document.querySelector("#exhibits-root .exh-l-table button.exh-w");
-    if (b) b.click();
-  });
-  await page.waitForTimeout(300);
-  // Find and replace open with a preview (S541), so the panel, its checkboxes and the preview table are measured.
-  await page.waitForFunction(() => document.getElementById("exh-fr-open"), null, { timeout: 10000 });
-  await page.evaluate(() => { document.getElementById("exh-fr-open").click(); });
-  await page.waitForFunction(() => document.getElementById("exh-fr-find"), null, { timeout: 10000 });
-  await page.evaluate(() => {
-    const f = document.getElementById("exh-fr-find");
-    f.value = "College"; f.dispatchEvent(new Event("input"));
-    document.getElementById("exh-fr-prev").click();
-  });
-  await page.waitForFunction(() => document.querySelector("#exh-fr .exh-fr-table tbody tr, #exh-fr-count"), null, { timeout: 10000 });
-  // AI sort's group bands and Edit every row's boxes (S541), measured with the rest.
-  await page.evaluate(() => { document.getElementById("exh-l-ai").click(); });
-  await page.waitForFunction(() => document.querySelector("#exhibits-root .exh-l-band"), null, { timeout: 10000 });
-  await page.evaluate(() => { document.getElementById("exh-l-editall").click(); });
-  await page.waitForFunction(() => document.querySelector("#exhibits-root .exh-l-cellin"), null, { timeout: 10000 });
-}
-
 // Seeds the List with its first filter open (S391 UI pass; the dropdowns moved from Program records to the List, SkyLoquat 2026-11-04):
 // the dropdowns of PR 2121 (Sam, 2026-10-14) open a list of checkboxes no other target paints.
 async function seedFilterOpen(page, theme) {
@@ -5231,7 +5181,6 @@ module.exports = {
     seed: (page) => seedExhibitsRules(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  /* ── Exhibits: the rename batch (S637, Sam 2026-11-11) ── */
   "exhibits-requests": {
     file: "index.html",
     title: "Exhibits: Requests, the public's asks to prioritize a credential",
@@ -5262,38 +5211,6 @@ module.exports = {
     routes: [{ hash: "exhibits/cpl-ai/ase4", name: "cpl-ai-dark" }],
     widths: [390, 1440],
     seed: (page) => seedExhibitsCplAi(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "exhibits-list": {
-    file: "index.html",
-    title: "Exhibits: List, every credential A to Z, one editor open",
-    routes: [{ hash: "exhibits", name: "list" }],
-    widths: [390, 768, 1024, 1440],
-    seed: (page) => seedExhibitsList(page, "light"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "exhibits-list-dark": {
-    file: "index.html",
-    title: "Exhibits: List, dark",
-    routes: [{ hash: "exhibits", name: "list-dark" }],
-    widths: [390, 768, 1024, 1440],
-    seed: (page) => seedExhibitsList(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "exhibits-panel": {
-    file: "index.html",
-    title: "Exhibits: List with a credential's side panel open, its members and the rest unfolded",
-    routes: [{ hash: "exhibits/list", name: "panel" }],
-    widths: [390, 768, 1440],
-    seed: (page) => seedExhibitsPanel(page, "light"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "exhibits-panel-dark": {
-    file: "index.html",
-    title: "Exhibits: the side panel, dark",
-    routes: [{ hash: "exhibits/list", name: "panel-dark" }],
-    widths: [390, 1440],
-    seed: (page) => seedExhibitsPanel(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── Program Requirements: the exhibits view (S355) ─────────────────────

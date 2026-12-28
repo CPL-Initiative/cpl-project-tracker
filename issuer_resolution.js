@@ -4,7 +4,7 @@
    fold never updates or deletes an issuer row a person wrote; it writes one kb_curation row per folded target, field
    issuer_resolution, whose value names the rule, the winner, the issuers the fold dropped, the additional issuers it
    kept, and decided_at (when the fold read the rows it decided on). Every browser reader of a title's issuer rows
-   (exhibits.js, map_export.js) resolves them here:
+   (commons_jobs.js, the title editor, and map_export.js) resolves them here:
 
      an issuer row saved after decided_at wins, because it is a newer decision;
      otherwise the fold's winner stands, the dropped issuers are struck and the kept additional issuers stay,

@@ -27,9 +27,17 @@
     if (list && at[0] === "code") return "#commons/lists/" + (at[1] ? (p[0] === "mq" ? "subjects/" : "local_codes/under/") + at[1] : list);
     return "#commons/lists/" + (at.length ? "local_codes/at/" + at.join("/") : list || "subjects");
   }
-  /* The old Exhibits list's filters, each under its name in College Collections. A word with no filter there opens the whole list. */
-  var EXHIBIT_FILTERS = { bare: "nocredit", unreviewed: "open", flagged: "flagged", low: "low", statewide: "statewide", spacing: "spacing", noissuer: "noagency", noagency: "noagency" };
-  function exhibits(p) { return "#commons/lists/exhibits" + (EXHIBIT_FILTERS[p[0]] ? "/" + EXHIBIT_FILTERS[p[0]] : ""); }
+  /* The old Exhibits list, which left the Exhibits tab on 2026-12-27. Each filter opens under its name in College Collections, or the whole
+     list where College Collections has none (""). Any other word was no filter, so it is read as an exhibit title, and the title editor
+     opens on it. */
+  var EXHIBIT_FILTERS = { bare: "nocredit", unreviewed: "open", flagged: "flagged", low: "low", statewide: "statewide", spacing: "spacing", noissuer: "noagency", noagency: "noagency", waiting: "waiting",
+    mine: "", selected: "", changed: "", suggested: "", outcomes: "", local: "", left: "" };
+  function exhibits(p) {
+    var list = "#commons/lists/exhibits", known = Object.prototype.hasOwnProperty.call(EXHIBIT_FILTERS, p[0]);
+    if (p[0] === "cplai") return "#exhibits/cpl-ai";   /* the CPL-AI recommendations stay on the Exhibits tab */
+    if (known) return list + (EXHIBIT_FILTERS[p[0]] ? "/" + EXHIBIT_FILTERS[p[0]] : "");
+    return list + (p.length ? "/job/title/" + p.join("/") : "");
+  }
   /* The old Common Exhibit Reference tab, view by view. Its rules of the nightly read are the Exhibits tab's Rules. */
   var REFERENCE = { held: "exhibits/titles", unc: "exhibits/titles", noiss: "exhibits/noagency", merge: "exhibits/rename", industry: "credentials" };
   function reference(p) { return p[0] === "procs" ? "#exhibits/rules" : "#commons/lists/" + (REFERENCE[p[0]] || "exhibits"); }

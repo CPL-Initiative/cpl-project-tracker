@@ -1,7 +1,7 @@
 ---
 title: "Commons views retirement: the plan"
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-27
 status: locked
 tags: [reference, commons, retirement, plan, memory]
 ---
@@ -39,6 +39,8 @@ Ranked by what breaks first.
 6. **The "shared engines" serve the legacy views, and `#commons/lists` uses none of them.** It reads only
    `CPL_SESSION`, `CPL_TEAM_PHRASE` and `CPL_UC_DETAILS`. `commons_page.js` is loaded by five modules, one of them
    `program_requirements.js:2963`, which stays as a lean tool, so `commons_page.js` stays alive through every wave.
+   *Since item 12, part 4 (S880) `commons_list.js` draws four pages: the Courses List, the Programs List, the Library and CPL
+   Pathways. What only the old Lists used (editing in the table, find and replace, the flag, groups, suggestions) is out of it.*
 7. **Commons Subjects is tied to the front page in both directions.** `commons_front.js:2681-2789` embeds
    `CPL_COMMONS_SUBJECTS.embed*` and reads `.liveFigures` (:3699, 4141); `commons_subjects.js` reads
    `CPL_COMMONS_RULINGS`, defined in `commons_front.js:3706`. CSR's `/local` loads it too (`csr_local_subjects.js:244`).
@@ -59,6 +61,8 @@ Ranked by what breaks first.
     writer; check who else calls `docket-process` before touching the function.
 12. **`exhibits.js` reaches beyond its tab.** `commons.js:946` reads `CPL_EXHIBITS._state.sw.done`;
     `commons_back.js:38` `ALSO_JOBS`; `map_team_queue.js:391-404`; `commons_list.js:1831`'s arrival pattern.
+    *Since item 12, part 4 (S880) nothing outside the tab reads its state. The MAP team's list links to the Exhibits list, and
+    `ALSO_JOBS` still gives the tab's three views their way back to CPL Commons.*
 13. **The new home has no coverage to inherit.** `a11y.config.js` and `scripts/commons_clickthrough.js` have no
     `#commons/lists` entry; `kb_curation_no_anon_email` (a privacy test) has to cover the new writer.
 14. **Menu and router data name the tabs:** `nav_groups.js:47`, generated `cobi_admin_surface.js`
@@ -275,9 +279,12 @@ it touches writes, sign-in, workflows or pages.yml, which makes it high-risk and
     scripts and their 31 tests are gone, and its nine addresses land on the Exhibits list and its filters, the Credentials list, or the
     Exhibits tab's *Rules* for Procedures. Four files only it read left the site (`kb/cos_matches.json`, the two preseeds, the AI
     suggestions); their builders stay. 12d, in two parts: *Queue* and *Progress* are **done** (both addresses land on the Exhibits list, and
-    the shared progress renderer, `commons_page.js`, stays for Program Requirements and the COCI lookup). Of the old list, the download (on
-    every College Collections list) and *Combinations waiting* (a filter) are **done**; find and replace follows, then the list goes. The
-    Exhibits tab keeps *Rules*, *Requests* and *CPL-AI*. The fields no person ever saved are left out, and each pull request names them for Sam, who decides.
+    the shared progress renderer, `commons_page.js`, stays for Program Requirements and the COCI lookup). The old list's download
+    (on every College Collections list), *Combinations waiting* (a filter) and find and replace (`…/exhibits/job/replace`, #5610) came over
+    first. Part 4 is **done** (S880, 2026-12-27): the list and its side panel are gone, `#exhibits/list` and its filters land on the Exhibits
+    list, and `#exhibits` opens on *Rules*. The tab keeps *Rules*, *Requests* and *CPL-AI*. The fields no person ever saved are left out, and
+    each pull request names them for Sam, who decides. Left for a pull request of its own: the daily build still writes
+    `kb/exhibits_ai_sort.json`, `kb/exhibit_slo_neighbors.json` and `kb/exhibit_side_by_side.json`, and no page reads them.
 13. **Done with College Collections step 8 (S879).** The old front page went, and the Subjects embed with it. `CPL_COMMONS_RULINGS`
     went with item 14.
 14. **Done (S879), four PRs.** Commons Subjects retired into `#commons/lists/subjects`. Its list of every college's codes is
