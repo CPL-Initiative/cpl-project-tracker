@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 175 (Dec 28, 13:53Z by the clock)
+
+- **ASKED SAM at 5:35 AM PT, unanswered:** shall the 301 M-ID titles change to the plainer ones at least half of their courses already use? Change none before a typed yes. On a yes: worktree `ladders`, `claude/m-id-titles-s880`; rebuild the plan and the migration with the floor at half, merge, `.apply`, then a site build. The 78 under half stay.
+- **#5669** is documents only (ready, low risk, merges by itself): the CPL Pathways lane with #5665 live, the governance lane, the plan. Worktree `front`.
+- **#5667** still waits for COBIx's verdict at 13:53Z (Ready line 13:22Z). `main` is green on `c21b1c99c`.
+- **Check-in:** 15:03Z (`trig_01DFZV4FpLd5HPVe7Uppxksx`), with the request log's turn.
+
 ## NEWEST STATE, 174 (Dec 28, 13:32Z by the clock, after the 11th compact)
 
 - **Re-grounded:** rules, eight memories, the shared memory page, this week's rulings, COBIx's comments through #5664; no lane reread. The line on #3358 is posted (8151907915).
