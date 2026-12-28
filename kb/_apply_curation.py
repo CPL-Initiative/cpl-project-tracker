@@ -259,14 +259,26 @@ def hold_honors_pairs(curations, rows, live=None, maps=None):
 # An all-cards confirm by common subject (Courses List, #4923; Sam, 2026-12-16, 8:59 AM PT: partial credit, like the
 # Nov 24 bulk confirm). The page writes it under its own field, never `discipline`, so it is never folded into a
 # card's entry and never reads as a person's save of that card. It lands beside the entries, for the auditor
-# (kb/_row_audit.py BULK_CONFIRMS_KEY): {card id: {discipline, at}}, a person's rows only.
+# (kb/_row_audit.py BULK_CONFIRMS_KEY): {card id: {discipline, at}}, from a person's rows and from the batches below.
 BULK_CONFIRM_FIELD = "discipline_bulk_confirm"
+# The batches a session filed to carry a person's own all-cards answers, each named with the file that holds them: the
+# curator answered *all cards* by common subject on December 26 and 27, 2026 (S880; a batch the curator reviewed is
+# curated, r-curated-means-reviewed-batch-sam-2026-12-19). Any other batch account decides nothing here.
+RULED_BATCHES = {
+    "cc-subjects-s879" + BOT_SUFFIX: "kb/migrations/2026-12-26_s879_courses_rulings.sql",
+    "cc-subjects-s880" + BOT_SUFFIX: "kb/migrations/2026-12-27_s880_courses_rulings.sql",
+}
+
+
+def carries_a_ruling(account):
+    """A person's own account, or a batch filed to carry a person's answers (RULED_BATCHES)."""
+    return is_person(account) or (account or "").strip().lower() in RULED_BATCHES
 
 
 def fold_bulk_confirms(rows):
     out = {}
     for row in rows:
-        if (row.get("field") or "").strip() != BULK_CONFIRM_FIELD or not is_person(row.get("reviewer_email")):
+        if (row.get("field") or "").strip() != BULK_CONFIRM_FIELD or not carries_a_ruling(row.get("reviewer_email")):
             continue
         cid, val = row.get("course_id"), (row.get("value") or "").strip()
         if cid and val:
