@@ -1,7 +1,7 @@
 {
  "_about": "Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT). Written by kb/_mid_mapped_readiness.py from unified_courses_members.js, the newest MID outcomes compare and the committed reads under kb/course_outcomes/; no-write. Counts are M-IDs; an M-ID's members are its eligible courses (credit, no C-ID or CCN). The remint runs on #4419's pinned list (kb/reference/mapped_mids.json), not on this file's ready set. held_by.split includes split_pending: Sam's ruled splits whose remint has not run.",
- "members_generated_at": "2026-12-27 06:23",
- "compare": "kb/status/mid_outcomes_compare_2026-12-27.json.gz",
+ "members_generated_at": "2026-12-28 01:44",
+ "compare": "kb/status/mid_outcomes_compare_2026-12-28.json.gz",
  "bar": {
   "districts": 3,
   "coverage": 0.25,
@@ -16,19 +16,24 @@
  "needs_text": 503,
  "held": 1276,
  "held_by": {
-  "weak_agreement": 1116,
+  "weak_agreement": 1117,
   "over_merge": 51,
-  "split": 109
+  "split": 108
  },
  "on_the_bar": 142,
- "outlines_not_in_pairs": 4,
- "mids_with_outlines_not_in_pairs": 4,
- "ready_with_outlines_not_in_pairs": 2,
+ "outlines_not_in_pairs": 9,
+ "mids_with_outlines_not_in_pairs": 9,
+ "ready_with_outlines_not_in_pairs": 5,
  "needs_text_bar_only_with_unpaired": 0,
  "not_in_pairs_by_mid": {
   "BIOL M1122": 1,
   "ETHS M1221": 1,
   "ETHS M1239": 1,
+  "NRSR M1076": 1,
+  "NRSR M1077": 1,
+  "NRSR M1103": 1,
+  "NRSR M1110": 1,
+  "NRSR M1247": 1,
   "PHSC M1040": 1
  },
  "split_pending": [],
@@ -1959,6 +1964,7 @@
    "MUSI M1389",
    "MUSI M1407",
    "MUSI M1416",
+   "MUSI M1437",
    "MUSI M1439",
    "MUSI M1446",
    "MUSI M1458",
@@ -2299,7 +2305,6 @@
    "MANU M1078",
    "MGMT M9013",
    "MUSI M1406",
-   "MUSI M1437",
    "MUSI M1438",
    "MUSI M1484",
    "MUSI M1487",

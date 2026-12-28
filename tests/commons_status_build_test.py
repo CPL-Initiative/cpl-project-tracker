@@ -799,10 +799,17 @@ check("to confirm: the batch 1 list names the commit and file it was copied from
 check("to confirm: batch 1 is read from the remint's own file when it is in the tree, else from the committed list, and the block says which",
       _tc.get("batch_source") == (DC.BATCH if os.path.exists(os.path.join(ROOT, DC.BATCH)) else DC.BATCH_LIST)
       and _tc.get("batch1") == len(_tc.get("batch1_ids") or []), _tc.get("batch_source"))
-check("to confirm: batch 1 is not empty, and its overlap fits the Dec 16 list only when that list is the source",
-      (_tc.get("batch1") or 0) > 0 and 0 < _tc["batch1"] <= _tc["batch1_of"]
+# The Disciplines goal is met at 0 left, so a batch that reads as empty would read as a goal met. Batch 1 is found in the
+# audit whatever is left of it, and what is left is counted here again: its cards that still carry the auditor's tag.
+_seen = [r for r in _audit["rows"] if not r.get("nc")]
+_minted = json.load(open(os.path.join(ROOT, DC.COURSES), encoding="utf-8"))["courses"]
+_live_away = DC.ruled_elsewhere(ROOT, _minted)
+_b1 = set(DC.current_map(json.load(open(os.path.join(ROOT, _tc.get("batch_source") or DC.BATCH), encoding="utf-8"))["mids"], _minted).values())
+_b1_left = {r["id"] for r in _seen if r["id"] in _b1 and DC.TAG in (r.get("tags") or [])} - set(_live_away)
+check("to confirm ⭐: batch 1 is found in the audit, those left are its cards still tagged, 0 once each is confirmed, and its overlap fits the Dec 16 list only when that list is the source",
+      0 < (_tc.get("batch1_of") or 0) == len(_b1 & {r["id"] for r in _seen}) and set(_tc.get("batch1_ids") or []) == _b1_left and _tc.get("batch1") == len(_b1_left)
       and (_tc.get("batch_source") != DC.BATCH_LIST or _tc["batch1_of"] <= _bl["count"]),
-      (_tc.get("batch1"), _tc.get("batch1_of"), _bl["count"], _tc.get("batch_source")))
+      (_tc.get("batch1"), len(_b1_left), _tc.get("batch1_of"), _bl["count"], _tc.get("batch_source")))
 check("to confirm: KIN to KINE, ART to ARTS and CHICANO to ETHN are rulings made with the statewide filing owed, each with its owner, its recheck date and its cards counted from the data",
       [(r["local_code"], r["common_code"], r["common_subject"]) for r in _tc.get("filings_owed") or []][:3] == [("KIN", "KINE", "Kinesiology"), ("ART", "ARTS", "Art"), ("CHICANO", "ETHN", "Ethnic Studies")]
       and all(isinstance(r["cards"], int) and r["cards"] >= r["to_confirm"] >= 0 for r in _tc["filings_owed"])
@@ -814,8 +821,8 @@ check("to confirm: TOP never decides a common subject: the module reads no TOP f
 check("to confirm: a local subject code is its leading letters", DC.local_subject("kin 101a") == "KIN" and DC.local_subject("ART") == "ART" and DC.local_subject(None) == "")
 
 
-def _confirm_fixture(batch=True, filed=None, plan=True):
-    """A small tree: six tagged cards under three common subjects, one flagged out, one untagged."""
+def _confirm_fixture(batch=True, filed=None, plan=True, confirmed=()):
+    """A small tree: six tagged cards under three common subjects, one flagged out, one untagged; `confirmed` lose the tag."""
     tmp = tempfile.mkdtemp()
 
     def w(rel, doc, js=None):
@@ -828,6 +835,9 @@ def _confirm_fixture(batch=True, filed=None, plan=True):
         {"id": "ARTS M1", "fts": 0.79, "tags": tag}, {"id": "ARTS M2", "fts": 0.60, "tags": tag}, {"id": "ARTS M3", "fts": 0.70, "tags": tag},
         {"id": "BUSI M1", "fts": 0.72, "tags": tag}, {"id": "BUSI M2", "fts": 0.90, "tags": tag}, {"id": "KINE M1", "fts": 0.74, "tags": tag},
         {"id": "KINE M9", "fts": 0.74, "tags": tag, "nc": 1}, {"id": "ENGL M1", "fts": 0.95, "tags": []}]})
+    if confirmed:
+        A = json.load(open(os.path.join(tmp, DC.AUDIT), encoding="utf-8"))
+        w(DC.AUDIT, dict(A, rows=[dict(r, tags=[]) if r["id"] in confirmed else r for r in A["rows"]]))
     w("kb/coci_minted_courses.json", {"courses": {"ARTS M1": {"discipline": "Art"}, "ARTS M2": {"discipline": "Art"}, "ARTS M3": {"discipline": "Art"},
                                                    "BUSI M1": {"discipline": "Business"}, "BUSI M2": {"discipline": "Business"},
                                                    "KINE M1": {"discipline": "Kinesiology"}, "KINE M9": {"discipline": "Kinesiology"}, "ENGL M1": {"discipline": "English"}}})
@@ -877,7 +887,6 @@ check("to confirm (fixture) ⭐: a newer keep under a course's new number stands
 _r4 = _ruled([dict(_mv, mid="ARTS M0", at="2026-12-24T06:00:00-08:00"), dict(_mv, ruling="keep", to=None)])
 check("to confirm (fixture): and a newer move under the old number stands over an older keep", _r4[:3] == (_all6 - {"ARTS M1"}, 5, 1), _r4)
 DC.current_map = _was
-_live_away = DC.ruled_elsewhere(ROOT, json.load(open(os.path.join(ROOT, DC.COURSES), encoding="utf-8"))["courses"])
 check("to confirm ⭐: no list offers a course under a subject a person ruled it out of",
       not {m[1] for ms in _cs.values() for m in ms} & set(_live_away), sorted({m[1] for ms in _cs.values() for m in ms} & set(_live_away))[:5])
 check("to confirm (fixture): the counted, tagged cards alone: 6 under 3 common subjects; a flagged card and an untagged one stay out",
@@ -885,6 +894,11 @@ check("to confirm (fixture): the counted, tagged cards alone: 6 under 3 common s
 check("to confirm (fixture): batch 1 ranks first: Business (1 in batch 1) leads Art (3 cards, none), then Kinesiology",
       [r["discipline"] for r in _fx["by_discipline"]] == ["Business", "Art", "Kinesiology"] and _fx["by_discipline"][0]["first"] == "BUSI M1"
       and _fx["batch1"] == 1 and _fx["batch1_ids"] == ["BUSI M1"] and _fx["batch1_of"] == 2 and _fx["batch_source"] == DC.BATCH, _fx["by_discipline"])
+_dn = DC.build(_confirm_fixture(confirmed=("BUSI M1",)))
+check("to confirm (fixture) ⭐: with batch 1 confirmed in full it reads 0 of its 2 cards and an empty list, never unknown, and the rest rank by their cards",
+      (_dn["batch1"], _dn["batch1_ids"], _dn["batch1_of"], _dn["batch_source"]) == (0, [], 2, DC.BATCH) and _dn["cards"] == 5
+      and [(r["discipline"], r["batch1"]) for r in _dn["by_discipline"]] == [("Art", 0), ("Business", 0), ("Kinesiology", 0)],
+      (_dn["batch1"], _dn["batch1_ids"], _dn["batch1_of"], _dn["batch_source"], _dn["by_discipline"]))
 check("to confirm (fixture): each row carries its common subject code", [r["code"] for r in _fx["by_discipline"]] == ["BUSI", "ARTS", "KINE"])
 check("to confirm (fixture): a card holding a course under a local subject code whose statewide filing is owed waits: ART by its membership, KIN by today's List; ARTH and ARTS are other codes",
       {r["discipline"]: r["pending"] for r in _fx["by_discipline"]} == {"Business": 0, "Art": 1, "Kinesiology": 1} and _fx["pending"] == 2)
