@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order (the order of operations, then the rank; order_of_operations carries each gate as computed and each card's stage and edges, and each item's order says where it sits); card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-28T06:51:48Z",
- "head": "f5269270bcbbad8167770528673416ea9b66c6cc",
+ "generated_at": "2026-12-28T07:50:57Z",
+ "head": "938016346740adc4372c694c2d9c4388ea98653f",
  "items": [
   {
    "id": "skills",
@@ -292,7 +292,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 1 of 12 (skills) on CPL Commons (Collect).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,206 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: kb/reference/industry_credential_skills.json and library/adopt/credential_skills.json, via kb/status/commons.json (316 of 7,522 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 1 of 12 (skills) on CPL Commons (Collect).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,206 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: kb/reference/industry_credential_skills.json and library/adopt/credential_skills.json, via kb/status/commons.json (316 of 7,522 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: A skill is read from its issuer's own page. Faculty verify how it aligns with course outcomes.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": "COBI Credentials bot, sweep: job 1 of 12 on CPL Commons (Collect), Industry credentials with no issuer-published skills.\nState hash: 420b53803c2462c7e62cef976bae9995d3bcd95a556aff483b79a0e929b23bc6. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,206 credentials.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"420b53803c2462c7e62cef976bae9995d3bcd95a556aff483b79a0e929b23bc6\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Credentials",
@@ -485,7 +485,7 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "2,780 cards to confirm under 150 common subjects; 0 in batch 1 of the content remint, listed first; a confirm brings 2,652 to ready",
+   "metric": "2,780 cards to confirm under 150 common subjects; none left in batch 1 of the content remint; a confirm brings 2,652 to ready",
    "n": 2780,
    "list": "sam",
    "list_n": 4,
@@ -523,14 +523,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 4 of 12 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 2,780 cards to confirm under 150 common subjects; 0 in batch 1 of the content remint, listed first; a confirm brings 2,652 to ready.\nOne confirm is for one common subject: you see its cards and their count first. A batch 1 confirm counts in full; an all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject COMP Computer Science: 153 cards; first card COMP M9013.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 4 of 12 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 2,780 cards to confirm under 150 common subjects; none left in batch 1 of the content remint; a confirm brings 2,652 to ready.\nOne confirm is for one common subject: you see its cards and their count first. An all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject COMP Computer Science: 153 cards; first card COMP M9013.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "6fa3be3840dc6b6318d1605389bc6d074f25531a9bdbcb2614ae441d954f32da",
+   "state_hash": "d68a74c6fd701e410c1b6e4724f9d448de5314c129d3399b0adb870e4232d550",
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field discipline and discipline_bulk_confirm): an answered item leaves the round"
   },
   {
@@ -589,7 +589,7 @@
   },
   {
    "id": "codenames",
-   "name": "codenames",
+   "name": "Local subject codes whose name points to another common subject",
    "pillar": "Curate",
    "wave": false,
    "card": "subjects",
@@ -631,7 +631,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 6 of 12 (codenames) on CPL Commons (Curate).\nJob: codenames.\nMetric: 57 local codes at 96 college listings; an answer puts 858 credit courses under the right common subject; COBI is 90 or more sure of 28, listed first.\nOne statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codenames\nHow it was counted: kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject.\nStart with: PS, Political Science: Printed as Political Science at 8 colleges, 65 credit courses.\nI can rule on: The common subject for each of these codes: where its name points, or where it sits now.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 6 of 12 (codenames) on CPL Commons (Curate).\nJob: Local subject codes whose name points to another common subject.\nMetric: 57 local codes at 96 college listings; an answer puts 858 credit courses under the right common subject; COBI is 90 or more sure of 28, listed first.\nOne statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codenames\nHow it was counted: kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject.\nStart with: PS, Political Science: Printed as Political Science at 8 colleges, 65 credit courses.\nI can rule on: The common subject for each of these codes: where its name points, or where it sits now.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Subjects",
@@ -647,7 +647,7 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "864 M-IDs ready against the trigger of 300; 406 ready M-IDs are not on the list pinned Dec 9, 2026, and 106 of the 564 pinned no longer pass",
+   "metric": "864 M-IDs ready against the trigger of 300; 406 ready M-IDs are not on the list pinned Dec 9, 2026, and 106 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go",
    "n": 406,
    "list": "sam",
    "list_n": 7,
@@ -685,14 +685,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 7 of 12 (remint) on CPL Commons (Curate).\nJob: Next big move: the second mapped remint.\nMetric: 864 M-IDs ready against the trigger of 300; 406 ready M-IDs are not on the list pinned Dec 9, 2026, and 106 of the 564 pinned no longer pass.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 7 of 12 (remint) on CPL Commons (Curate).\nJob: Next big move: the second mapped remint.\nMetric: 864 M-IDs ready against the trigger of 300; 406 ready M-IDs are not on the list pinned Dec 9, 2026, and 106 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "f3fdb366dfecd121d1ba5e431f8ef9e2db8c830c2213fdb26162c2b8602af63f",
+   "state_hash": "1ec0f16681a48d1dfd634a75f9653206571738638842ac02d920c1e2d6b00278",
    "live_overlay": null
   },
   {
