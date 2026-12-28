@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 228 (Dec 28, 19:04Z): THE SITE BUILD PASSED; THE TITLES ARE GOING UP
+
+- **Site build 52360116808 passed** (`8efef1e01`, 18:59Z). The new titles stand in main's `unified_courses_data.js` (*Marine Biology*, *Business Etiquette*, *Real Estate Appraisal*). Background `b2706zet9` (`scratchpad/titles/live_titles.py`) waits until the site serves that file and compares all 284; then **tell Sam**.
+- **Merged 19:03Z:** #5685, the sixth checkpoint. The commit count for the next one starts there.
+- **Marked ready 19:02Z:** #5682 and #5683, both cleared by COBIx on their heads; they merge by themselves on a green `test`.
+- **After #5683 merges:** round 5's `.apply` pull request, from `main`, with `scratchpad/titles_receipt_applied.patch`. **After #5682 merges:** tell the front's helper (`ac2efbceaac1da660`) that main holds pull request 1.
+
 ## NEWEST STATE, 227 (Dec 28, 18:56Z): THE CHECKPOINT IS WRITTEN; BOTH COBIX REVIEWS ARE IN
 
 - **Sixth checkpoint (light): [#5685](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5685)**, draft, `50f1028e0`, docs only, green, read by me. Its four `cpl_memory` rows are filed. Mark it ready once site build 52360116808 ends. The closing checkpoint is a full one. The vault's session note is merged (1130, `8e50cb0d8`); refresh it at the close.
