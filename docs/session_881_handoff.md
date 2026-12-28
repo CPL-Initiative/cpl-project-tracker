@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 234 (Dec 28, 19:53Z): THE PROGRAM TABLE'S FIX IS UP
+
+- **[#5689](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5689)**, head `a9b747063`, opened ready, low risk, merges by itself: the full program table shows a low record's bar (and the spreadsheet says it in words), nothing in the three lists is underlined at rest but the list on screen, and the statewide table drops its always-empty Total column. 46 test files and the accessibility checks pass. The design of block 233 changed in one way: the shared table already had a `cell` hook, so only `out` was added. **After it merges:** a live look (`node scratchpad/live19/two.js`) at Allan Hancock's full list, then word to Sam.
+- **Re-grounded after the 24th compact** (19:46Z), the line posted on #3358 (comment 8162248240). No blocker from COBIx is open; no other pull request is open.
+- **Next in hand:** SkyView's map layout, so it shows the 287 new titles (`prototype/build_ccr_atlas.py` and its layout file `prototype/ccr_universe.json`); the Sign in panel and the other views' search at night; `scripts/a11y.js` counting and naming the words it cannot measure.
+- **Helpers at work:** `ac2efbceaac1da660` (front end), `a96a5ab767606f879` (two-course cards).
+
 ## NEWEST STATE, 233 (Dec 28, 19:43Z): SKYVIEW'S HEADER IS LIVE; THE PROGRAM TABLE'S FIX IS DRAWN UP
 
 - **SkyView's header is live and told to Sam** (19:41Z, pictures by night and by day sent). **#5688**, round 5's record, merged 19:42Z.
