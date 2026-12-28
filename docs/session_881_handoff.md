@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 128 (Dec 28, 09:06Z by the clock)
+
+- **`main` is green** (52250052158, attempt 2, 09:04Z). **#5638 merged 09:05:26Z** (`7afaf8b3a`), **#5637 merged 09:05:34Z** (`d23911970`); round 3's apply is run 52262539339.
+- **Now, in this order:** (1) `claude/column-grants-s880`, rebased onto `main` in worktree `links`, as its own pull request with `cobix-review`; its `.apply` pull request ten minutes after #5638 is live on Pages. (2) Read back round 3, post it on #5637, then round 4's `.apply` pull request. (3) `claude/matrix-names-s880` rebased onto `main`, one pull request a step. (4) The small follow-up to #5645. (5) The pathway page's pull request.
+- #5646 waits on COBIx's verdict.
+
 ## NEWEST STATE, 127 (Dec 28, 08:45Z by the clock)
 
 - **`main` still reads red for one reason:** in its run on #5645's merge (52250052158) every job passed but lints (3), whose checkout took over half an hour, so it reached its 60-minute limit and was canceled. Run again once at 08:45Z (attempt 2; no second re-run). When it is green, #5637 and #5638 merge by themselves.
