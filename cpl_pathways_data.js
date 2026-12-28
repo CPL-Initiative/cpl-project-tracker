@@ -75,7 +75,8 @@ window.CPL_PATHWAYS = {
               ["Fall 2026 classes", "Cerritos scheduled 22 of its ironworker courses this fall."],
             ],
             opening: "Cerritos’s 26 noncredit ironworker courses mirror its credit courses one for one. A noncredit agreement, as Santa Ana College has in MAP, would let each count toward its twin." },
-          associate: { strong: "60 units", text: "A.S. in Field Ironworkers, with a Reinforcing or a Structural certificate" },
+          associate: { strong: "60 units", text: "A.S. in Field Ironworkers, with a Reinforcing or a Structural certificate",
+            ge: "One course in each area of the Cerritos College General Education Curriculum (CGEC). Exams such as CLEP can meet some of them." },
           bachelor: { strong: "120 units", text: "B.S., Field Ironworker Supervisor, starting Spring 2027", credit: "The associate degree’s credit carries in",
             title: "Bachelor’s degree, Field Ironworker Supervisor",
             lead: "For journeyworkers moving into supervision. The associate degree’s 60 units carry in, and graduates of the apprenticeship can begin in Spring 2027.",
@@ -161,6 +162,7 @@ window.CPL_PATHWAYS = {
           what: "Centers of Excellence projections for 2024–2029, Los Angeles and Orange County regions.",
           points: [
             { t: "Structural iron and steel workers: median $35 an hour in Los Angeles and $37 in Orange County; about 130 and 80 openings a year.", s: "data" },
+            { t: "Reinforcing iron and rebar workers: median $27 an hour in Los Angeles and $30 in Orange County; about 30 and 10 openings a year.", s: "data" },
             { t: "First-line supervisors of construction trades: median $43 an hour in Los Angeles and $48 in Orange County; 1,130 and 680 openings a year.", s: "data" },
             { t: "Internships and employers recruiting from the program.", s: "confirm" },
           ],

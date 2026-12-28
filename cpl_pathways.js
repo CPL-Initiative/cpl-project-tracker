@@ -191,6 +191,7 @@
     ".cplpw-note { font-size:.78rem; color: var(--mustard-text, var(--yellow-warning)); margin: 6px 0; }",
     /* Dropdown selector (replaces the per-pathway chip row once the directory lands) */
     ".cplpw-selrow { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin: 14px 0 4px; }",
+    ".cplpw-selrow[hidden] { display:none; }",
     ".cplpw-sellabel { font-size:.82rem; font-weight:700; color: var(--text-muted); }",
     ".cplpw-selpair { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px 8px; min-width:0; max-width:100%; }",
     ".cplpw-colsel { font-family:inherit; font-size:.86rem; font-weight:600; color: var(--text-body); background: var(--surface-opaque); border:1px solid var(--border-strong); border-radius:8px; padding:7px 12px; max-width:100%; min-height:40px; cursor:pointer; }",
@@ -968,457 +969,42 @@
     root.appendChild(frag);
   }
 
-  // ── The pathway ladder ─────────────────────────────────────────────────────
-  // Sam, 2026-10-04, after mock-up 1: "port it to CPL Pathways. Add a simple
-  // graphical map summarizing the steps leading to career at the beginning.
-  // Allow a click through to the sections of the steps." A program with kind
-  // "ladder" (cpl_pathways_data.js) renders that step map, then one section per
-  // step. The associate degree's courses and figure, and the certificate
-  // figures, come from the display build (window.CPL_PATHWAYS_ROEP, written by
-  // kb/_build_roep_display.py), the same facts Sierra reads. Every other line is
-  // curated and labeled In our data or To confirm; a word carries the label,
-  // never color alone. The map's steps are buttons that scroll to their section:
-  // a #hash link would move this dashboard's tab router.
-  var LADDER_CSS_ID = "cplpw-ladder-css";
-  var LADDER_CSS = [
-    ".cplpw-ladder { display:grid; gap:18px; }",
-    ".cplpw-ladder .lhero h2 { margin:2px 0 6px; font-size:clamp(1.4rem, 1.2vw + 1rem, 2rem); color: var(--text-strong); }",
-    ".cplpw-ladder .lhero .college { font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color: var(--text-muted); }",
-    ".cplpw-ladder .lhero p { margin:0; color: var(--text-body); max-width: var(--cpl-measure, none); }",
-    ".cplpw-ladder .llegend { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px; font-size:.85rem; color: var(--text-muted); }",
-    ".cplpw-lchip { display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:1px 7px; border-radius:999px; border:1px solid var(--border-strong); color: var(--text-muted); white-space:nowrap; }",
-    ".cplpw-lchip.confirm { color: var(--mustard-text); border-color: var(--mustard-text); }",
-    /* the step map */
-    ".cplpw-lmap { background: var(--surface-opaque); border:1px solid var(--border); border-radius:14px; padding:14px 14px 10px; }",
-    ".cplpw-lmap h3 { margin:0 0 10px; font-size:1rem; color: var(--text-strong); }",
-    ".cplpw-lmap ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:8px; position:relative; }",
-    ".cplpw-lmap ol::before { content:''; position:absolute; left:7%; right:7%; top:13px; height:2px; background: var(--border-strong); }",
-    ".cplpw-lmap li { position:relative; min-width:0; }",
-    ".cplpw-lstep { display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; padding:0 4px 6px; border:0; border-radius:10px; background:transparent; color: var(--text-body); font:inherit; text-align:center; cursor:pointer; }",
-    ".cplpw-lstep:hover .name { color: var(--cobalt); text-decoration:underline; text-underline-offset:2px; }",
-    ".cplpw-lstep:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-lstep .dot { width:16px; height:16px; margin-top:6px; border-radius:50%; border:3px solid var(--border-strong); background: var(--surface-opaque); position:relative; }",
-    ".cplpw-lstep.has-cpl .dot { border-color: var(--text-strong); background: var(--text-strong); }",
-    ".cplpw-lstep .txt { display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; }",
-    ".cplpw-lstep .name { font-weight:700; font-size:.82rem; color: var(--text-strong); line-height:1.2; }",
-    ".cplpw-lstep .sub { font-size:.74rem; color: var(--text-muted); line-height:1.25; overflow-wrap:anywhere; }",
-    ".cplpw-lstep .cplw { font-size:.72rem; font-weight:700; color: var(--text-body); line-height:1.25; }",
-    "@media (max-width: 760px) { .cplpw-lmap ol { grid-template-columns:repeat(2, minmax(0, 1fr)); } .cplpw-lmap ol::before { display:none; } .cplpw-lstep { flex-direction:row; align-items:flex-start; text-align:left; gap:8px; padding:6px; } .cplpw-lstep .dot { flex:0 0 auto; margin-top:2px; } .cplpw-lstep .txt { align-items:flex-start; } }",
-    "@media (max-width: 420px) { .cplpw-lmap ol { grid-template-columns:minmax(0, 1fr); } }",
-    /* the step sections */
-    ".cplpw-lsteps { list-style:none; margin:0; padding:0; display:grid; gap:14px; }",
-    ".cplpw-lsec { background: var(--surface-opaque); border:1px solid var(--border); border-radius:14px; padding:16px 18px; min-width:0; scroll-margin-top:16px; }",
-    ".cplpw-lsec.anchor { border-color: var(--border-strong); }",
-    ".cplpw-lsec .stage { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color: var(--text-muted); }",
-    ".cplpw-lsec h3 { margin:4px 0 0; font-size:clamp(1.1rem, .8vw + .9rem, 1.35rem); color: var(--text-strong); }",
-    ".cplpw-lsec h3:focus { outline:none; }",
-    ".cplpw-lsec h3:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:3px; }",
-    ".cplpw-lsec .what { margin:6px 0 0; color: var(--text-body); }",
-    ".cplpw-lpoints { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px; }",
-    ".cplpw-lpoints li { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:4px 12px; align-items:baseline; padding-top:6px; border-top:1px solid var(--border); }",
-    ".cplpw-lpoints li > span:first-child { min-width:0; }",
-    "@media (max-width: 560px) { .cplpw-lpoints li { grid-template-columns:minmax(0, 1fr); } .cplpw-lpoints .cplpw-lchip { justify-self:start; } }",
-    ".cplpw-lcpl { margin:12px 0 0; padding:9px 12px; border-radius:10px; background: var(--surface-subtle); color: var(--text-body); }",
-    ".cplpw-lcpl strong { color: var(--text-strong); }",
-    ".cplpw-lopen { margin-top:10px; font:inherit; border:0; border-radius:2px; background:none; color: var(--cobalt); font-weight:600; padding:2px 0; min-height:24px; cursor:pointer; font-family:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
-    ".cplpw-lopen:hover { text-decoration-thickness:2px; }",
-    ".cplpw-lopen:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-lblocks { display:grid; grid-template-columns:minmax(0, 1fr); gap:14px; margin-top:12px; min-width:0; }",
-    ".cplpw-lblock { min-width:0; }",
-    ".cplpw-lblock .bh { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 12px; align-items:baseline; }",
-    ".cplpw-lblock h4 { margin:0; font-size:.98rem; color: var(--text-strong); }",
-    ".cplpw-lblock .bsum { font-size:.85rem; color: var(--text-muted); font-variant-numeric:tabular-nums; }",
-    ".cplpw-ltable { overflow-x:auto; margin-top:6px; border:1px solid var(--border); border-radius:10px; }",
-    ".cplpw-ltable table { width:100%; border-collapse:collapse; table-layout:fixed; background: var(--surface-opaque); }",
-    ".cplpw-ltable col.c1 { width:48%; } .cplpw-ltable col.c2 { width:12%; } .cplpw-ltable col.c3 { width:40%; }",
-    ".cplpw-ltable th, .cplpw-ltable td { text-align:left; padding:7px 10px; vertical-align:top; border-top:1px solid var(--border); font-size:.88rem; }",
-    ".cplpw-ltable thead th { border-top:0; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color: var(--text-muted); background: var(--surface-subtle); }",
-    ".cplpw-ltable tbody tr:nth-child(even) { background: var(--surface-subtle); }",
-    ".cplpw-ltable tbody th { font-weight:400; }",
-    ".cplpw-ltable .num { text-align:right; font-variant-numeric:tabular-nums; }",
-    ".cplpw-ltable .code { display:block; font-weight:700; color: var(--text-strong); }",
-    ".cplpw-ltable .ctitle, .cplpw-ltable .cred { display:block; color: var(--text-muted); overflow-wrap:anywhere; }",
-    ".cplpw-ltable .yes { display:block; font-weight:600; color: var(--text-strong); }",
-    ".cplpw-ltable .no { color: var(--text-muted); }",
-    "@media (max-width: 560px) { .cplpw-ltable table { min-width:440px; } }",
-    ".cplpw-lconfirm { background: var(--surface-opaque); border:1px solid var(--border); border-radius:14px; padding:14px 18px; }",
-    ".cplpw-lconfirm h3 { margin:0; font-size:1rem; color: var(--text-strong); }",
-    ".cplpw-lconfirm ol { margin:8px 0 0; padding-left:1.2em; display:grid; gap:4px; }",
-    ".cplpw-lconfirm p { margin:8px 0 0; font-size:.88rem; color: var(--text-muted); }",
-    "@media (prefers-reduced-motion: reduce) { .cplpw-lsec { scroll-margin-top:16px; } }",
-  ].join("\n");
-  function ensureLadderCss() {
-    if (document.getElementById(LADDER_CSS_ID)) return;
-    var s = document.createElement("style");
-    s.id = LADDER_CSS_ID;
-    s.textContent = LADDER_CSS;
-    document.head.appendChild(s);
-  }
-
-  function roepRecord(key) {
-    var d = window.CPL_PATHWAYS_ROEP;
-    var progs = (d && d.programs) || [];
-    for (var i = 0; i < progs.length; i++) if (progs[i] && progs[i].key === key) return progs[i];
-    return null;
-  }
-
-  // Each catalog block's units and its units with CPL articulated here, from the record.
-  function ladderBlocks(rec) {
-    var courses = (rec && rec.display && rec.display.courses) || {};
-    return (((rec && rec.record) || {}).blocks || []).map(function (b) {
-      var units = 0, cpl = 0;
-      var rows = (b.courses || []).map(function (c) {
-        var u = Number(c.units) || 0;
-        var info = courses[c.code] || {};
-        var here = info.here || null;
-        var creds = (here && here.credentials) || [];
-        units += u;
-        if (creds.length) cpl += u;
-        return { code: c.code, title: info.title || "", units: u, credentials: creds };
-      });
-      return { name: b.name || "", units: units, cpl: cpl, rows: rows };
-    });
-  }
-
-  // A certificate is the sum of the A.S. blocks it names (the core plus one option).
-  function certificateFigures(blocks, cert) {
-    var units = 0, cpl = 0;
-    (cert.blocks || []).forEach(function (i) {
-      var b = blocks[i];
-      if (b) { units += b.units; cpl += b.cpl; }
-    });
-    return { units: units, cpl: cpl };
-  }
-
-  function lchip(state) {
-    return state === "confirm" ? el("span", "cplpw-lchip confirm", "To confirm") : el("span", "cplpw-lchip", "In our data");
-  }
-
-  function blockLabel(name, i) {
-    if (i === 0) return "Core, every ironworker";
-    var m = /^Option\s+(\d+):\s*(.*?)(?:\s+Program)?$/i.exec(name || "");
-    return m ? "Option " + m[1] + ", " + m[2] : (name || "Option " + i);
-  }
-
-  function blockTable(b, i, college) {
-    var wrap = el("div", "cplpw-lblock");
-    var label = blockLabel(b.name, i);
-    var head = el("div", "bh");
-    head.appendChild(el("h4", null, label));
-    head.appendChild(el("span", "bsum", fmtU(b.cpl) + " of " + fmtU(b.units) + " units through CPL"));
-    wrap.appendChild(head);
-    var region = el("div", "cplpw-ltable");
-    region.setAttribute("role", "region");
-    region.setAttribute("aria-label", label + " courses");
-    region.setAttribute("tabindex", "0");
-    var table = document.createElement("table");
-    var cg = document.createElement("colgroup");
-    ["c1", "c2", "c3"].forEach(function (c) { var col = document.createElement("col"); col.className = c; cg.appendChild(col); });
-    table.appendChild(cg);
-    var thead = document.createElement("thead");
-    var hr = document.createElement("tr");
-    [["Course", ""], ["Units", "num"], ["CPL at " + "this college", ""]].forEach(function (h) {
-      var th = el("th", h[1] || null, h[0]);
-      th.setAttribute("scope", "col");
-      hr.appendChild(th);
-    });
-    thead.appendChild(hr);
-    table.appendChild(thead);
-    var tb = document.createElement("tbody");
-    b.rows.forEach(function (r) {
-      var tr = document.createElement("tr");
-      var th = el("th", null, [el("span", "code", r.code), el("span", "ctitle", r.title), outcomeSlot(college, r.code, r.title)]);
-      th.setAttribute("scope", "row");
-      tr.appendChild(th);
-      tr.appendChild(el("td", "num", fmtU(r.units)));
-      var cell = el("td");
-      if (r.credentials.length) {
-        cell.appendChild(el("span", "yes", "Credit by exam"));
-        cell.appendChild(el("span", "cred", String(r.credentials[0]).replace(/^Ironworker Apprenticeship\s+—\s+/, "")));
-      } else {
-        cell.appendChild(el("span", "no", "None yet"));
-      }
-      tr.appendChild(cell);
-      tb.appendChild(tr);
-    });
-    table.appendChild(tb);
-    region.appendChild(table);
-    wrap.appendChild(region);
-    return wrap;
-  }
-
-  // The figures each derived step shows, and the map's short CPL line for it.
-  function ladderModel(prog) {
-    var rec = roepRecord(prog.roep_key);
-    var blocks = rec ? ladderBlocks(rec) : [];
-    var fig = rec && rec.display && rec.display.figure;
-    var total = fig && fig.total;
-    var range = total ? (total.min === total.max ? fmtU(total.min) : fmtU(total.min) + "–" + fmtU(total.max)) : "";
-    return {
-      rec: rec, blocks: blocks, figure: fig, range: range,
-      catalogYear: rec ? rec.catalog_year : null,
-      build: rec && rec.display ? rec.display.build : null,
-    };
-  }
-
-  function stepMapLine(step, model) {
-    if (step.derive === "associate") return model.figure ? "Up to " + fmtU(model.figure.up_to) + " of " + model.range + " units" : "Record unavailable";
-    if (step.derive === "certificates") {
-      if (!model.blocks.length) return "Record unavailable";
-      var best = 0;
-      (step.certificates || []).forEach(function (c) { best = Math.max(best, certificateFigures(model.blocks, c).cpl); });
-      return "Up to " + fmtU(best) + " units through CPL";
-    }
-    return step.cpl_map || "";
-  }
-
-  function stepHasCpl(step, model) {
-    if (step.derive) return !!(model.figure && model.figure.up_to > 0);
-    return /credit by exam|carries/i.test(step.cpl_map || "");
-  }
-
-  function renderLadder(root, prog, liveNote, openById) {
-    ensureLadderCss();
-    var model = ladderModel(prog);
-    var steps = prog.steps || [];
-    var frag = document.createDocumentFragment();
-    var wrap = el("div", "cplpw-ladder");
-
-    var hero = el("div", "lhero");
-    hero.appendChild(el("div", "college", prog.college || ""));
-    hero.appendChild(el("h2", null, prog.title || prog.program || ""));
-    if (prog.blurb) hero.appendChild(el("p", null, prog.blurb));
-    var legend = el("div", "llegend");
-    legend.appendChild(el("span", null, [lchip("data"), document.createTextNode(" read from Cerritos's catalog and pages, the regional program record, a partner district's pages, COCI, MAP or the Centers of Excellence")]));
-    legend.appendChild(el("span", null, [lchip("confirm"), document.createTextNode(" found on a public web page; the next harvest reads it first")]));
-    hero.appendChild(legend);
-    wrap.appendChild(hero);
-    if (liveNote) wrap.appendChild(el("div", "cplpw-note", liveNote));
-
-    // The step map: every step, in order, each a button to its section.
-    var map = el("nav", "cplpw-lmap");
-    map.setAttribute("aria-label", "Steps from high school to career");
-    map.appendChild(el("h3", null, "The steps to a career"));
-    var ol = document.createElement("ol");
-    var sections = {};
-    steps.forEach(function (st, i) {
-      var li = document.createElement("li");
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "cplpw-lstep" + (stepHasCpl(st, model) ? " has-cpl" : "");
-      b.setAttribute("data-step", st.id);
-      b.setAttribute("aria-label", "Step " + (i + 1) + " of " + steps.length + ": " + st.stage + ". " + st.map + ". " + stepMapLine(st, model) + ". Go to this step.");
-      b.appendChild(el("span", "dot"));
-      b.appendChild(el("span", "txt", [
-        el("span", "name", st.stage),
-        el("span", "sub", st.map || ""),
-        el("span", "cplw", stepMapLine(st, model)),
-      ]));
-      b.addEventListener("click", function () {
-        var sec = sections[st.id];
-        if (!sec) return;
-        var reduce = false;
-        try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { reduce = false; }
-        if (typeof sec.scrollIntoView === "function") sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-        var h = sec.querySelector("h3");
-        if (h && typeof h.focus === "function") {
-          try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
-        }
-      });
-      li.appendChild(b);
-      ol.appendChild(li);
-    });
-    map.appendChild(ol);
-    wrap.appendChild(map);
-
-    // The sections, one per step.
-    var list = el("ol", "cplpw-lsteps");
-    list.setAttribute("aria-label", "The pathway, step by step");
-    steps.forEach(function (st) {
-      var li = document.createElement("li");
-      var sec = el("section", "cplpw-lsec" + (st.derive === "associate" ? " anchor" : ""));
-      sec.id = "cplpw-step-" + st.id;
-      sections[st.id] = sec;
-      var stage = el("div", "stage", st.stage);
-      if (st.derive) stage.appendChild(lchip("data"));
-      sec.appendChild(stage);
-      var h = el("h3", null, st.title || st.stage);
-      h.setAttribute("tabindex", "-1");
-      sec.appendChild(h);
-      var what = st.what || "";
-      if (st.derive === "associate" && model.catalogYear) what += " From the " + model.catalogYear.replace("-", "–") + " catalog.";
-      if (what) sec.appendChild(el("p", "what", what));
-
-      if (st.points && st.points.length) {
-        var ul = el("ul", "cplpw-lpoints");
-        st.points.forEach(function (p) { ul.appendChild(el("li", null, [el("span", null, p.t), lchip(p.s)])); });
-        sec.appendChild(ul);
-      }
-
-      if (st.derive === "certificates") {
-        var cl = el("ul", "cplpw-lpoints");
-        (st.certificates || []).forEach(function (c) {
-          var f = certificateFigures(model.blocks, c);
-          var line = model.blocks.length
-            ? c.name + " (control number " + c.control + "), " + fmtU(f.units) + " units: up to " + fmtU(f.cpl) + " through CPL."
-            : c.name + " (control number " + c.control + "): the A.S. record did not load.";
-          cl.appendChild(el("li", null, [el("span", null, line), lchip("data")]));
-        });
-        sec.appendChild(cl);
-      }
-
-      if (st.derive === "associate") {
-        if (model.figure) {
-          sec.appendChild(el("p", "cplpw-lcpl", [
-            el("strong", null, "CPL at this step: up to " + fmtU(model.figure.up_to) + " of the " + model.range + " major units"),
-            document.createTextNode(", articulated at " + (prog.college || "this college") + " as credit by exam."),
-          ]));
-          var bl = el("div", "cplpw-lblocks");
-          model.blocks.forEach(function (b, i) { bl.appendChild(blockTable(b, i, prog.college)); });
-          sec.appendChild(bl);
-        } else {
-          sec.appendChild(el("p", "cplpw-lcpl", "The A.S. record did not load, so its courses and CPL figure are not shown."));
-        }
-      } else if (st.cpl) {
-        sec.appendChild(el("p", "cplpw-lcpl", [el("strong", null, "CPL at this step: "), document.createTextNode(st.cpl)]));
-      }
-
-      if (st.open && typeof openById === "function") {
-        var ob = el("button", "cplpw-lopen", st.open.label || "Open");
-        ob.type = "button";
-        ob.addEventListener("click", function () { openById(st.open.id); });
-        sec.appendChild(ob);
-      }
-      li.appendChild(sec);
-      list.appendChild(li);
-    });
-    wrap.appendChild(list);
-
-    if (prog.confirm && prog.confirm.length) {
-      var cf = el("div", "cplpw-lconfirm");
-      cf.appendChild(el("h3", null, "Before this goes public"));
-      var col = document.createElement("ol");
-      prog.confirm.forEach(function (c) { col.appendChild(el("li", null, c)); });
-      cf.appendChild(col);
-      if (prog.confirm_note) cf.appendChild(el("p", null, prog.confirm_note));
-      wrap.appendChild(cf);
-    }
-
-    var foot = el("div", "cplpw-foot");
-    if (model.build) foot.appendChild(el("div", null, "CPL figures come from display build " + model.build + ", the same build Sierra reads."));
-    if (prog.sources && prog.sources.length) {
-      var srcRow = el("div", "cplpw-dsrc", "Sources: ");
-      prog.sources.forEach(function (s, i) {
-        if (i) srcRow.appendChild(document.createTextNode(" · "));
-        if (s.url) {
-          var a = document.createElement("a");
-          a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-          a.textContent = s.label || s.url;
-          srcRow.appendChild(a);
-        } else {
-          srcRow.appendChild(document.createTextNode(s.label || ""));
-        }
-      });
-      foot.appendChild(srcRow);
-    }
-    wrap.appendChild(foot);
-    frag.appendChild(wrap);
-
-    clearNode(root);
-    root.removeAttribute("style");
-    root.appendChild(frag);
-  }
-
-  // ── A harvested catalog record (ROEP), one program at a time ──────────────
+  // ── A program read from its college's catalog (ROEP), one at a time ───────
   // Sam, 2026-10-04 ~17:20Z: "we use the new tab based on mockup to manage the
   // ongoing process to harvest program ROE and Pathway data and CPL Pathways to
-  // show it graphically to the colleges and public." This ports the approved
-  // mock-up (docs/visuals/2026-10-04-cpl-pathways-roep-mockup.html, Sam: "mock
-  // up looks good"): every record the harvest holds, checked or not, each
-  // marked, laid out By requirement (the catalog's blocks as tiles, an option
-  // fork for one-of-several blocks) or By term (where the college's map
-  // stands; no term-by-term map has been read yet, so every course waits in the
-  // tray). Every figure, mark and gap is the display build's
-  // (window.CPL_PATHWAYS_ROEP, kb/_build_roep_display.py), the facts Sierra
-  // quotes; nothing here recomputes one. The gaps are read-only: a misread is
-  // filed against the college's reading procedure in the harvest tab, never
-  // from this page. Outcomes (record shape 3) show as the catalog prints them.
+  // show it graphically to the colleges and public." Since 2026-12-27 the page is
+  // cpl_pathways_way.js's, on the mock of the nine views; this file reads the
+  // record, keeps the addresses, and draws the parts the page is built from: the
+  // course card and its marks, the sidebar beside the courses, the bottom bar.
+  // Every figure, mark and gap is the display build's (kb/_build_roep_display.py),
+  // the facts Sierra quotes; nothing here recomputes one.
+  // THE LINK RULE (Sam, 2026-12-27: "take off the underlines on the links and just
+  // rely on the blue to indicate clickable"): blue, the underline on hover and focus.
   var ROEP_CSS_ID = "cplpw-roep-css";
+  var ROEP_WORDS = [".cplpw-rcadopt", ".cplpw-cvc", ".cplpw-rgo", ".cplpw-cside-close", ".cplpw-gbar-close", ".cplpw-outchip", ".cplpw-rcerts-open", ".cplpw-rassist", ".cplpw-assist-pop a", ".cplpw-certs a", ".cplpw-rhere .cpl-mapchip", ".cplpw-rhere .cpl-mapnear", ".cplpw-rstack a.st", ".cplpw-rstack button"];
+  function roepWords(tail) { return ROEP_WORDS.map(function (w) { return w + (tail || ""); }).join(", "); }
   var ROEP_CSS = [
-    ".cplpw-roep { display:grid; gap:16px; min-width:0; }",
-    ".cplpw-rloading { margin:12px 0; color: var(--text-muted); }",
-    ".cplpw-roep .rlede { margin:0; color: var(--text-body); max-width: var(--cpl-measure, none); }",
-    ".cplpw-roep .rdraft { display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 9px; border-radius:999px; border:1px solid var(--mustard-text); color: var(--mustard-text); }",
-    ".cplpw-rcontrols { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:end; }",
-    ".cplpw-rseglabel { display:grid; gap:4px; font-size:.8rem; font-weight:600; color: var(--text-muted); }",
-    /* Controls are underlined words (Sam, 2026-10-09): no border, no fill, 24px tall,
-       18px apart. In a toggle set the view in use is the word that is not a link:
-       weight and aria-pressed carry it, never a fill. */
-    ".cplpw-rseg { display:inline-flex; flex-wrap:wrap; column-gap:18px; }",
-    ".cplpw-rseg button { font:inherit; font-weight:600; color: var(--cobalt); background:none; border:0; border-radius:2px; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
-    ".cplpw-rseg button:hover { text-decoration-thickness:2px; }",
-    ".cplpw-rseg button[aria-pressed='true'] { color: var(--text-strong); font-weight:700; text-decoration:none; cursor:default; }",
-    ".cplpw-rseg button:focus-visible, .cplpw-rask:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-rask { display:inline-flex; align-items:center; font-weight:600; color: var(--cobalt); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; padding:2px 0; min-height:24px; }",
-    ".cplpw-rask:hover { text-decoration-thickness:2px; }",
-    /* the program card */
-    ".cplpw-rprog { background: var(--surface-opaque); border:1px solid var(--border); border-radius:12px; padding:16px 18px; display:grid; gap:12px; min-width:0; }",
-    ".cplpw-rprog .top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; align-items:baseline; }",
-    ".cplpw-rprog h2 { margin:0; font-size:clamp(1.2rem, 1vw + 1rem, 1.6rem); color: var(--text-strong); }",
-    ".cplpw-rprog .award { color: var(--text-muted); font-size:.94rem; }",
-    ".cplpw-rstatus { font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; border-radius:999px; padding:2px 10px; background: var(--surface-muted); color: var(--seal-blue-text); white-space:nowrap; }",
-    ".cplpw-rstatus.open { background:transparent; border:1px solid var(--mustard-text); color: var(--mustard-text); }",
-    ".cplpw-rprog .procline { margin:0; font-size:.88rem; color: var(--text-muted); }",
-    ".cplpw-rprog .procline a { color: var(--cobalt); }",
-    ".cplpw-rprog .procline a:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-rmeter { display:grid; gap:6px; }",
-    ".cplpw-rmeter .mlabel { font-size:.94rem; color: var(--text-body); }",
-    ".cplpw-rmeter .mlabel b { font-size:1.3rem; color: var(--text-strong); font-variant-numeric:tabular-nums; }",
-    ".cplpw-rbar { display:flex; height:16px; border-radius:4px; overflow:hidden; background: var(--surface-muted); border:1px solid var(--border-strong); }",
-    ".cplpw-rbar span { display:block; height:100%; background: var(--cobalt); }",
-    ".cplpw-rlegend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.8rem; color: var(--text-muted); }",
-    ".cplpw-rkey { display:inline-block; width:12px; height:12px; border-radius:2px; vertical-align:-1px; margin-right:6px; border:1px solid var(--border-strong); background: var(--surface-muted); }",
-    ".cplpw-rkey.cpl { background: var(--cobalt); border-color: var(--cobalt); }",
-    ".cplpw-rchecks { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px 16px; margin:0; }",
-    ".cplpw-rchecks div { min-width:0; font-size:.88rem; }",
-    ".cplpw-rchecks dt { font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color: var(--text-muted); }",
-    ".cplpw-rchecks dd { margin:0; color: var(--text-body); }",
-    ".cplpw-rchecks dd.miss { color: var(--mustard-text); font-weight:600; }",
-    ".cplpw-rcareers { margin:8px 0 0; font-size:.9rem; color: var(--text-body); }",
-    ".cplpw-rcareers b { margin-right:8px; color: var(--text-strong); }",
-    ".cplpw-routcomes summary { cursor:pointer; font-weight:600; color: var(--text-strong); }",
-    ".cplpw-routcomes summary:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
+    roepWords() + " { box-sizing:border-box; min-width:24px; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; font-weight:600; color: var(--cobalt); text-align:left; text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
+    roepWords(":hover") + ", " + roepWords(":focus-visible") + " { text-decoration:underline; }",
+    roepWords(":focus-visible") + ", .cplpw-rcpl:focus-visible, .cplpw-cside-grip:focus-visible, .cplpw-rgaps a:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; border-radius:4px; }",
+    /* what the catalog prints for the program's outcomes, and the record checks a reviewer sees */
     ".cplpw-routcomes ol { margin:8px 0 0; padding-left:1.3em; display:grid; gap:4px; color: var(--text-body); }",
-    ".cplpw-routcomes p { margin:6px 0 0; font-size:.85rem; color: var(--text-muted); }",
-    /* the map beside the gaps */
-    ".cplpw-rgrid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 320px); gap:18px; align-items:start; }",
-    ".cplpw-rgrid.public { grid-template-columns:minmax(0, 1fr); }",
-    "@media (max-width: 960px) { .cplpw-rgrid { grid-template-columns:minmax(0, 1fr); } }",
-    ".cplpw-rmap { min-width:0; }",
-    ".cplpw-rmap > h3, .cplpw-rgaps > h3 { margin:0 0 10px; font-size:1.1rem; color: var(--text-strong); }",
-    ".cplpw-rband { background: var(--surface-opaque); border:1px solid var(--border); border-radius:10px; margin-bottom:12px; min-width:0; }",
-    ".cplpw-rband > header { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; padding:10px 14px; border-bottom:1px solid var(--border); }",
-    ".cplpw-rband h4, .cplpw-rfork > header h4 { margin:0; font-size:1rem; color: var(--text-strong); min-width:0; flex:1 1 240px; }",
-    ".cplpw-rroe { font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color: var(--seal-blue-text); background: var(--surface-muted); border-radius:999px; padding:2px 9px; white-space:nowrap; }",
-    ".cplpw-rrule { font-size:.88rem; color: var(--text-muted); }",
-    ".cplpw-rbu { font-size:.88rem; font-weight:600; color: var(--text-strong); font-variant-numeric:tabular-nums; white-space:nowrap; }",
-    ".cplpw-rtiles { list-style:none; margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 232px), 1fr)); gap:12px; padding:12px; align-items:start; }",
-    /* The compact card (Sam, 2026-11-27): one size for every card, two rows. */
-    ".cplpw-rtile { position:relative; box-sizing:border-box; height:5.75rem; border:1px solid var(--border); border-radius:12px; padding:10px 14px; background: var(--surface-opaque); display:flex; flex-direction:column; gap:6px; min-width:0; }",
-    ".cplpw-rtile.here { border-color: var(--cobalt-on-dark); }",
-    ".cplpw-rtile.open { border:2px solid var(--seal-blue-text); padding:9px 13px; }",
-    "@media (prefers-reduced-motion: no-preference) { .cplpw-rtile { transition:box-shadow .15s ease; } }",
-    ".cplpw-rtile:hover { box-shadow:0 2px 10px color-mix(in srgb, var(--seal-blue-text) 12%, transparent); }",
-    ".cplpw-rtop { display:flex; flex-wrap:nowrap; justify-content:space-between; align-items:center; gap:8px; white-space:nowrap; min-width:0; }",
-    ".cplpw-rcode { font:inherit; background:none; border:0; padding:0; min-height:24px; cursor:pointer; display:flex; flex-wrap:nowrap; align-items:baseline; gap:8px; min-width:0; overflow:hidden; white-space:nowrap; text-align:left; color: var(--seal-blue-text); }",
-    ".cplpw-rcode .code { font-weight:700; font-size:16px; color: var(--seal-blue-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; font-variant-numeric:tabular-nums; flex:0 0 auto; }",
-    ".cplpw-rcode:hover .code { text-decoration-thickness:2px; }",
-    ".cplpw-rcode .u { font-size:13px; color: var(--text-muted); font-variant-numeric:tabular-nums; overflow:hidden; text-overflow:ellipsis; min-width:0; }",
-    ".cplpw-rtile .ttl { display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14px; line-height:1.3; color: var(--text-body); overflow-wrap:anywhere; }",
-    ".cplpw-rtile .ttl .or { color: var(--text-muted); }",
+    ".cplpw-routcomes p { margin:6px 0 0; font-size:.94rem; color: var(--text-muted); }",
+    ".cplpw-rchecks { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap:10px 24px; margin:0; }",
+    ".cplpw-rchecks div { min-width:0; }",
+    ".cplpw-rchecks dt { font-weight:700; color: var(--text-strong); }",
+    ".cplpw-rchecks dd { margin:0; color: var(--text-body); overflow-wrap:anywhere; }",
+    ".cplpw-rchecks dd.miss { color: var(--mustard-text); font-weight:600; }",
+    ".cplpw-rgaps ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }",
+    ".cplpw-rgap { border-top:1px solid var(--border); padding-top:10px; display:grid; gap:2px; }",
+    ".cplpw-rgap .kind { font-weight:700; color: var(--mustard-text); }",
+    ".cplpw-rgap .kind.note { color: var(--text-muted); }",
+    ".cplpw-rgap p { margin:0; color: var(--text-body); overflow-wrap:anywhere; }",
+    ".cplpw-rgap .trace, .cplpw-rfoot { font-size:.94rem; color: var(--text-muted); }",
+    ".cplpw-rfoot { margin:14px 0 0; }",
     /* The CPL chip (Sam, 2026-11-27): the word CPL and the MAP pointer on one white tile, no underline. The pointer
-       sits on the baseline of CPL, rises a little above it and nearly touches the L. A ruled exception to "controls
-       are underlined words". The button has no border, no underline and no fill; the tile is the .ul span. */
+       sits on the baseline of CPL, rises a little above it and nearly touches the L. The button has no border, no
+       underline and no fill; the tile is the .ul span. */
     ".cplpw-rcpl { flex:0 0 auto; box-sizing:border-box; min-height:24px; min-width:24px; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; font:inherit; font-size:16px; line-height:1; font-weight:400; letter-spacing:0; text-transform:uppercase; text-decoration:none; padding:0 0 0 10px; border:0; background:none; color: var(--seal-blue-text); cursor:pointer; }",
     ".cplpw-rcpl .ul { display:inline-flex; align-items:baseline; gap:0; line-height:1; background: var(--surface-opaque); padding:3px 6px 3px 7px; border-radius:5px; box-shadow:0 0 0 1px var(--border); }",
     ".cplpw-rcpl:hover .ul { box-shadow:0 0 0 1px var(--seal-blue-text); }",
@@ -1433,139 +1019,91 @@
     ".cplpw-rcpl[aria-expanded=\"true\"] .cplpw-mapptr { transform:translate(0.1em, 0.02em) rotate(150deg); }",
     ".cplpw-rcpl[aria-expanded=\"true\"][data-opens=\"side\"] .cplpw-mapptr { transform:translate(0.05em, 0.04em) rotate(60deg); }",
     "@media (prefers-reduced-motion: reduce) { .cplpw-rcpl .cplpw-mapptr { transition:none; } }",
-    /* The Adopt word (Sam, 2026-11-30): an underlined word, 24px tall, beside any CPL control. On a card that carries
-       it, the code keeps its full width and the units take what is left; a card too narrow for all three trims the
-       word last, never below its 24px target. */
-    ".cplpw-rcadopt { flex:0 1 auto; min-width:24px; overflow:hidden; margin-left:auto; min-height:24px; font:inherit; font-size:13px; font-weight:600; background:none; border:0; padding:0 2px; cursor:pointer; white-space:nowrap; color: var(--seal-blue-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
-    ".cplpw-rtop:has(> .cplpw-rcadopt) { gap:6px; }",
-    ".cplpw-rtop:has(> .cplpw-rcadopt) > .cplpw-rcode { flex:1 1 auto; min-width:min-content; gap:6px; }",
-    ".cplpw-rtop:has(> .cplpw-rcadopt) > .cplpw-rcode .u { contain:inline-size; flex:1 1 0; }",
-    ".cplpw-rcadopt + .cplpw-rcpl { padding-left:0; }",
-    /* A narrow card (a fork's side-by-side options): the code trims as it does on every narrow card, to its 24px. */
-    ".cplpw-rtile:has(> .cplpw-rtop > .cplpw-rcadopt) { container-type:inline-size; }",
-    "@container (max-width: 180px) { .cplpw-rtop:has(> .cplpw-rcadopt) > .cplpw-rcode { min-width:24px; } }",
-    ".cplpw-rcadopt:hover { text-decoration-thickness:2px; }",
-    /* Listed on CVC: an underlined word after the code, shown once CVC's search has answered for the card (hover,
-       focus or its sidebar). The units give way to it first; on a card too narrow it trims, never below 24px. */
+    /* CVC: one word after the code, shown once CVC's search has answered for the card (hover, focus or its sidebar). */
     ".cplpw-cvcslot { display:contents; }",
-    ".cplpw-cvc { flex:0 1 auto; min-width:24px; min-height:24px; display:inline-flex; align-items:center; overflow:hidden; white-space:nowrap; font-size:13px; font-weight:600; color: var(--seal-blue-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
-    ".cplpw-cvc:hover { text-decoration-thickness:2px; }",
-    ".cplpw-cvc:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-rtop:has(.cplpw-cvc) { gap:6px; }",
-    ".cplpw-rtop:has(.cplpw-cvc) > .cplpw-rcode { flex:1 1 auto; gap:6px; }",
-    ".cplpw-rtop:has(.cplpw-cvc) > .cplpw-rcode .u { contain:inline-size; flex:1 1 0; }",
-    /* A card too narrow for the three words says CVC (the link keeps its full name for a screen reader, and its
-       note says the rest) and its units wait in the sidebar; beside the Adopt word on such a card, and on a fork's narrow option, the words wait in
-       the sidebar. */
-    ".cplpw-cvc .short { display:none; }",
-    ".cplpw-rtile:has(.cplpw-cvc) { container-type:inline-size; }",
-    "@container (max-width: 259px) { .cplpw-cvc .full { display:none; } .cplpw-cvc .short { display:inline; } .cplpw-rtop:has(> .cplpw-rcadopt) .cplpw-cvc { display:none; } .cplpw-rtop:has(.cplpw-cvc .short) > .cplpw-rcode .u { display:none; } }",
-    "@container (max-width: 180px) { .cplpw-rtop .cplpw-cvc { display:none; } }",
+    ".cplpw-cvc { display:inline-flex; align-items:center; white-space:nowrap; }",
     ".cplpw-cside-body .cvc { display:grid; gap:2px; justify-items:start; }",
-    ".cplpw-cside-body .cvc .note { font-size:13px; color: var(--text-muted); }",
-    ".cplpw-rcode:focus-visible, .cplpw-rcadopt:focus-visible, .cplpw-rcpl:focus-visible, .cplpw-rgo:focus-visible, .cplpw-cside-close:focus-visible, .cplpw-gbar-close:focus-visible, .cplpw-cside-grip:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-rtip { pointer-events:none; position:absolute; z-index:4; top:2.6rem; left:12px; right:12px; background: var(--seal-blue); color: var(--on-seal-blue); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 6px 18px color-mix(in srgb, var(--seal-blue) 25%, transparent); display:flex; flex-direction:column; gap:4px; white-space:normal; }",
+    ".cplpw-cside-body .note { font-size:.92rem; color: var(--text-muted); }",
+    /* The note a CPL or a CVC word shows on hover and focus: under the card for CPL, whose word is the card's last. */
+    ".cplpw-rtip { pointer-events:none; position:absolute; z-index:6; top:calc(100% - 6px); left:12px; right:12px; background: var(--seal-blue); color: var(--on-seal-blue); border-radius:8px; padding:10px 12px; font-size:.88rem; line-height:1.4; box-shadow:0 6px 18px color-mix(in srgb, var(--seal-blue) 25%, transparent); display:flex; flex-direction:column; gap:4px; white-space:normal; overflow-wrap:anywhere; }",
+    ".cplpw-rtip.top { top:2.6rem; }",
     ".cplpw-rtip[hidden] { display:none; }",
     ".cplpw-rtip ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }",
-    ".cplpw-rtip .h, .cplpw-rtip .h2 { font-size:11px; letter-spacing:.06em; text-transform:uppercase; }",
-    ".cplpw-rtip .h2 { text-transform:none; letter-spacing:0; font-size:12px; }",
+    ".cplpw-rtip .h { font-weight:700; }",
     ".cplpw-rmore[hidden] { display:none; }",
     ".cplpw-rmore { display:grid; gap:10px; min-width:0; }",
-    ".cplpw-rmark { font-size:.85rem; color: var(--text-body); overflow-wrap:anywhere; }",
-    ".cplpw-rmark b { display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color: var(--seal-blue-text); margin-bottom:2px; }",
+    ".cplpw-rmark { color: var(--text-body); overflow-wrap:anywhere; }",
+    ".cplpw-rmark b { display:block; color: var(--text-strong); }",
     ".cplpw-rmark.lead b { color: var(--mustard-text); }",
-    ".cplpw-rhere h4, .cplpw-cside-body .desc h4 { margin:0 0 6px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color: var(--seal-blue-text); }",
-    ".cplpw-cside-body .desc h4 { color: var(--text-muted); }",
+    ".cplpw-cside-body h4, .cplpw-gbar-body h4 { margin:0 0 6px; font-size:1rem; font-weight:700; color: var(--text-strong); }",
     ".cplpw-rhere ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }",
-    ".cplpw-rhere li { display:flex; flex-direction:column; gap:2px; padding-bottom:10px; border-bottom:1px solid var(--border); }",
-    ".cplpw-rhere .k { font-size:13px; color: var(--text-muted); overflow-wrap:anywhere; }",
-    ".cplpw-rgo, .cplpw-cside-close, .cplpw-gbar-close { align-self:flex-start; font:inherit; font-size:14px; font-weight:600; background:none; border:0; padding:0; min-height:24px; color: var(--accent-link); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; cursor:pointer; text-align:left; }",
-    ".cplpw-cside-close, .cplpw-gbar-close { font-weight:400; flex:0 0 auto; }",
-    ".cplpw-rgo:hover, .cplpw-cside-close:hover, .cplpw-gbar-close:hover { text-decoration-thickness:2px; }",
-    /* The course sidebar, beside the view (Sam's sidebar rules, 2026-11-22 to 11-24). */
+    ".cplpw-rhere li { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding-bottom:10px; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }",
+    ".cplpw-rhere .t { font-weight:600; color: var(--text-strong); }",
+    ".cplpw-rhere .k { font-size:.92rem; color: var(--text-muted); overflow-wrap:anywhere; }",
+    ".cplpw-cside-close, .cplpw-gbar-close { flex:0 0 auto; }",
+    /* The ID a course shares with other colleges, and the two systems it transfers to. */
+    ".cplpw-cside-body .who { display:grid; gap:8px; }",
+    ".cplpw-cside-body .ttl { font-size:1.08rem; color: var(--text-strong); }",
+    ".cplpw-rto { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; }",
+    ".cplpw-rto b { padding:1px 8px; border:1px solid var(--border-strong); border-radius:6px; font-size:.92rem; color: var(--text-strong); }",
+    ".cplpw-rto .note { flex:1 1 100%; }",
+    /* The sidebar, beside the view (Sam's sidebar rules, 2026-11-22 to 11-24). */
     ".cplpw-rsplit { display:flex; gap:16px; align-items:flex-start; min-width:0; }",
     ".cplpw-rmain { flex:1 1 0; min-width:0; }",
-    ".cplpw-cside { position:sticky; top:8px; flex:0 0 auto; width:var(--cplpw-side-w, 400px); max-width:calc(100% - 376px); box-sizing:border-box; max-height:calc(100vh - 16px); display:flex; flex-direction:column; background: var(--surface-opaque); color: var(--text-body); border:1px solid var(--border); border-radius:12px; }",
+    ".cplpw-cside { position:sticky; top:8px; flex:0 0 auto; width:var(--cplpw-side-w, 348px); max-width:calc(100% - 376px); box-sizing:border-box; max-height:calc(100vh - 16px); display:flex; flex-direction:column; background: var(--surface-opaque); color: var(--text-body); border:1px solid var(--border); border-radius:12px; }",
     ".cplpw-cside-grip { position:absolute; left:-7px; top:0; bottom:0; width:12px; cursor:col-resize; touch-action:none; display:flex; align-items:center; justify-content:center; }",
     ".cplpw-cside-grip::after { content:''; width:4px; height:44px; border-radius:2px; background: var(--border-strong); }",
     ".cplpw-cside-head { flex:0 0 auto; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:14px 18px; border-bottom:1px solid var(--border); }",
     ".cplpw-cside-head .w { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline; min-width:0; }",
-    ".cplpw-cside-head h3 { margin:0; font-size:16px; font-weight:700; color: var(--seal-blue-text); }",
+    ".cplpw-cside-head h3 { margin:0; font-size:1.08rem; font-weight:700; color: var(--text-strong); }",
     ".cplpw-cside-head h3:focus { outline:none; }",
-    ".cplpw-cside-head .u { font-size:13px; color: var(--text-muted); }",
-    ".cplpw-cside-body { flex:1 1 auto; overflow-y:auto; padding:14px 18px 18px; display:grid; gap:16px; align-content:start; font-size:14px; line-height:1.45; }",
+    ".cplpw-cside-head .u { font-size:.92rem; color: var(--text-muted); }",
+    ".cplpw-cside-body { flex:1 1 auto; overflow-y:auto; padding:14px 18px 18px; display:grid; grid-template-columns:minmax(0, 1fr); gap:16px; align-content:start; font-size:.96rem; line-height:1.45; }",
     ".cplpw-cside-body p { margin:0; overflow-wrap:anywhere; }",
     ".cplpw-cside-body .grp { color: var(--text-muted); }",
-    "@media (max-width: 899px) { .cplpw-cside { position:fixed; z-index:9001; top:0; right:0; bottom:0; max-height:none; max-width:100vw; width:min(100vw, var(--cplpw-side-w, 400px)); border-radius:0; } .cplpw-cside-grip { left:0; } }",
+    "@media (max-width: 899px) { .cplpw-cside { position:fixed; z-index:9001; top:0; right:0; bottom:0; max-height:none; max-width:100vw; width:min(100vw, var(--cplpw-side-w, 348px)); border-radius:0; } .cplpw-cside-grip { left:0; } }",
     /* The bottom bar: the college's landing page in a frame, below the view (Sam, 2026-11-24 and 11-27). */
     /* The host sticks, so the bar stays at the bottom of the window; a bar stuck inside its own host sat at the end of
        the page, and opening it took the reader away from the course (2026-12-27). */
-    ".cplpw-gbar-host { position:sticky; bottom:0; z-index:5; align-self:end; min-width:0; }",
+    ".cplpw-gbar-host { position:sticky; bottom:0; z-index:8; align-self:end; min-width:0; }",
     ".cplpw-gbar { margin-top:16px; background: var(--surface-opaque); color: var(--text-body); border-top:2px solid var(--seal-blue-text); box-shadow:0 -6px 18px color-mix(in srgb, var(--seal-blue) 12%, transparent); display:flex; flex-direction:column; }",
     ".cplpw-gbar-top { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); }",
     ".cplpw-gbar-top .w { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; min-width:0; }",
-    ".cplpw-gbar-top h3 { margin:0; font-size:16px; font-weight:700; color: var(--seal-blue-text); }",
+    ".cplpw-gbar-top h3 { margin:0; font-size:1.08rem; font-weight:700; color: var(--text-strong); }",
     ".cplpw-gbar-top h3:focus { outline:none; }",
-    ".cplpw-gbar-top .what { font-size:14px; overflow-wrap:anywhere; }",
-    ".cplpw-gbar-top .via { font-size:13px; color: var(--text-muted); overflow-wrap:anywhere; }",
+    ".cplpw-gbar-top .what { overflow-wrap:anywhere; }",
+    ".cplpw-gbar-top .via { font-size:.92rem; color: var(--text-muted); overflow-wrap:anywhere; }",
     ".cplpw-gbar-body { height:clamp(280px, 55vh, 620px); box-sizing:border-box; padding:12px 16px; display:flex; flex-wrap:wrap; gap:16px; overflow-y:auto; background: var(--paper); }",
     ".cplpw-gbar-body .frame { flex:3 1 420px; min-width:0; min-height:240px; display:flex; }",
     ".cplpw-gbar-body iframe { flex:1 1 auto; width:100%; min-height:240px; border:1px solid var(--border); border-radius:8px; background: var(--surface-opaque); }",
-    ".cplpw-gbar-body .frame p { margin:0; align-self:flex-start; font-size:14px; }",
-    ".cplpw-gbar-body .list { flex:1 1 220px; min-width:0; font-size:14px; line-height:1.45; }",
-    ".cplpw-gbar-body .list h4 { margin:0 0 6px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color: var(--seal-blue-text); }",
+    ".cplpw-gbar-body .frame p { margin:0; align-self:flex-start; }",
+    ".cplpw-gbar-body .list { flex:1 1 220px; min-width:0; font-size:.96rem; line-height:1.45; }",
     ".cplpw-gbar-body .list ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }",
     ".cplpw-gbar-body .k { color: var(--text-muted); }",
     ".cplpw-gbar-body .cv { display:block; margin-top:2px; color: var(--text-body); }",
-    "@media (max-width: 560px) { .cplpw-rtiles { grid-template-columns:1fr; } .cplpw-gbar-body { height:70vh; } }",
+    "@media (max-width: 560px) { .cplpw-gbar-body { height:70vh; } }",
     "@media print { .cplpw-cside, .cplpw-gbar, .cplpw-rtip { display:none !important; } }",
-    ".cplpw-outchip { display:inline-block; margin-right:8px; border:0; background:none; padding:0; min-height:24px; font:inherit; font-size:.8rem; font-weight:600; color: var(--accent-link); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }",
-    ".cplpw-outinline { display:block; margin-top:6px; padding:8px 10px; border-top:1px dashed var(--border-strong); font-size:.85rem; min-width:0; overflow-wrap:anywhere; }",
-    ".cplpw-outinline .cplpw-outblock h3 { font-size:.9rem; margin:4px 0; }",
+    ".cplpw-outchip { display:inline-block; margin-right:8px; }",
+    ".cplpw-outinline { display:block; margin-top:6px; padding:8px 10px; border-top:1px dashed var(--border-strong); font-size:.94rem; min-width:0; overflow-wrap:anywhere; }",
+    ".cplpw-outinline .cplpw-outblock h3 { font-size:1rem; margin:4px 0; }",
     ".cplpw-radopts { display:block; min-width:0; overflow-wrap:anywhere; }",
     ".cpladp-panel .cpl-maplinks:empty, .cplpw-panel .cpl-maplinks:empty { display:none; }",
-    ".cplpw-rdiffer { margin:0 0 10px; font-size:.88rem; color: var(--text-body); }",
-    ".cplpw-rdiffer b { display:inline-block; margin-right:8px; padding:0 6px; border:1px solid var(--border-strong); border-radius:4px; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color: var(--text-muted); }",
-    ".cplpw-ralt { font-size:.8rem; color: var(--text-muted); border-top:1px dashed var(--border-strong); padding-top:4px; margin-top:2px; overflow-wrap:anywhere; }",
+    ".cplpw-rdiffer { margin:10px 0 0; color: var(--text-body); }",
+    ".cplpw-rdiffer b { color: var(--text-strong); }",
+    ".cplpw-ralt { font-size:.92rem; color: var(--text-muted); border-top:1px dashed var(--border-strong); padding-top:4px; margin-top:2px; overflow-wrap:anywhere; }",
     ".cplpw-ralt b { color: var(--text-strong); }",
-    ".cplpw-rfork { background: var(--surface-opaque); border:1px solid var(--border-strong); border-radius:10px; margin-bottom:12px; min-width:0; }",
-    ".cplpw-rfork > header { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; padding:10px 14px; border-bottom:1px solid var(--border); }",
-    ".cplpw-rlanes { display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); }",
-    ".cplpw-rlanes.many { grid-template-columns:minmax(0, 1fr); }",
-    ".cplpw-rlanes .cplpw-rband { border:0; border-radius:0; margin:0; }",
-    ".cplpw-ror { display:grid; place-items:center; padding:8px; font-weight:700; color: var(--text-muted); border-inline:1px dashed var(--border-strong); }",
-    "@media (max-width: 700px) { .cplpw-rlanes { grid-template-columns:minmax(0, 1fr); } .cplpw-ror { border-inline:0; border-block:1px dashed var(--border-strong); } }",
     /* by term */
-    ".cplpw-rseq { background: var(--surface-opaque); border:1px solid var(--border); border-left:4px solid var(--mustard-text); border-radius:10px; padding:12px 14px; margin-bottom:12px; display:grid; gap:6px; }",
-    ".cplpw-rseq p { margin:0; max-width: var(--cpl-measure, none); }",
-    ".cplpw-rterms { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }",
-    "@media (max-width: 700px) { .cplpw-rterms { grid-template-columns:repeat(2, minmax(0, 1fr)); } }",
-    ".cplpw-rterm { border:1px dashed var(--border-strong); border-radius:8px; min-height:96px; padding:10px; display:grid; align-content:start; gap:6px; }",
-    ".cplpw-rterm h4 { margin:0; font-size:.88rem; color: var(--text-muted); }",
-    ".cplpw-rterm p { margin:0; font-size:.8rem; color: var(--text-muted); }",
-    ".cplpw-rtray { background: var(--surface-opaque); border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:12px; }",
-    ".cplpw-rtray h4 { margin:0 0 8px; font-size:.94rem; color: var(--text-strong); }",
-    ".cplpw-rmini { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }",
-    ".cplpw-rmini li { font-size:.8rem; font-weight:600; border:1px solid var(--border); border-radius:4px; padding:2px 8px; background: var(--surface-subtle); color: var(--text-body); font-variant-numeric:tabular-nums; }",
-    ".cplpw-rmini li.here { border-color: var(--cobalt); background: var(--surface-opaque); }",
-    ".cplpw-rterm.placed { border-style:solid; }",
-    ".cplpw-rterm .cplpw-rmini { flex-direction:column; flex-wrap:nowrap; }",
-    ".cplpw-rmini li.slot { font-weight:400; border-style:dashed; color: var(--text-muted); }",
-    ".cplpw-rmini li.other { font-weight:400; }",
-    ".cplpw-routside { display:block; font-size:.75rem; font-weight:600; color: var(--text-muted); }",
-    ".cplpw-rseq a { color: var(--cobalt); }",
-    ".cplpw-rseq a:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    /* the gaps */
-    ".cplpw-rgaps { background: var(--surface-opaque); border:1px solid var(--border); border-radius:10px; padding:14px; display:grid; gap:10px; min-width:0; }",
-    ".cplpw-rgaps > p { margin:0; font-size:.88rem; color: var(--text-muted); }",
-    ".cplpw-rgaps ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }",
-    ".cplpw-rgap { border-top:1px solid var(--border); padding-top:10px; display:grid; gap:4px; }",
-    ".cplpw-rgap .kind { font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color: var(--mustard-text); }",
-    ".cplpw-rgap .kind.note { color: var(--text-muted); }",
-    ".cplpw-rgap p { margin:0; font-size:.88rem; color: var(--text-body); overflow-wrap:anywhere; }",
-    ".cplpw-rgap .trace { font-size:.8rem; color: var(--text-muted); }",
-    ".cplpw-rfoot { margin:0; font-size:.82rem; color: var(--text-muted); }",
-    ".cplpw-roep .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }",
+    ".cplpw-rmap > p { margin:8px 0 0; }",
+    ".cplpw-rterms { list-style:none; margin:12px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap:10px; }",
+    ".cplpw-rterm { border:1px solid var(--border); border-radius:12px; padding:10px 14px 12px; min-width:0; }",
+    ".cplpw-rterm h4, .cplpw-rtray h4 { margin:0 0 6px; font-size:1rem; color: var(--text-strong); }",
+    ".cplpw-rtray { margin-top:14px; }",
+    ".cplpw-rmini { list-style:none; margin:0; padding:0; display:grid; gap:4px; }",
+    ".cplpw-rtray .cplpw-rmini { display:flex; flex-wrap:wrap; gap:4px 14px; }",
+    ".cplpw-rmini li { overflow-wrap:anywhere; }",
+    ".cplpw-rmini .cpl { font-weight:600; color: var(--seal-blue-text); }",
+    ".cplpw-rmini li.slot, .cplpw-routside { color: var(--text-muted); }",
+    ".cplpw-routside { display:block; font-size:.92rem; }",
   ].join("\n");
   function ensureRoepCss() {
     if (document.getElementById(ROEP_CSS_ID)) return;
@@ -1846,60 +1384,56 @@
     });
   }
 
-  // Opens one catalog record: from memory or the file entry the selector holds, else
-  // read from the table. `token` lets a later pick win over a slower earlier read.
+  /* Opens one program: its record from memory or the file entry the selector holds, else read from the table, and with it
+     the college's pathways, what the pathway's other programs earn, and its training committees, so the page is drawn
+     once. Those three are the page's surroundings: after WAY_MS it is drawn without the ones still on the way, which join
+     it as they land. `token` lets a later pick win over a slower earlier read. */
   var roepOpening = 0;
+  var WAY_MS = 2500;
+  function inTime(read) {
+    return Promise.race([read.catch(function () { return null; }), new Promise(function (done) { setTimeout(done, WAY_MS); })]);
+  }
   function openRoepProgram(root, prog) {
-    var token = ++roepOpening;
-    if (prog && prog.record && prog.display) { renderRoepProgram(root, prog); return Promise.resolve(); }
-    var id = roepId(prog && prog.college, prog && prog.control_number);
-    if (roepTable.records[id]) { renderRoepProgram(root, roepTable.records[id]); return Promise.resolve(); }
-    ensureRoepCss();
-    clearNode(root);
-    root.appendChild(el("p", "cplpw-rloading", "Reading " + ((prog && prog.title) || "the program") + "’s record from the table…"));
+    var token = ++roepOpening, college = prog && prog.college, control = prog && prog.control_number, id = roepId(college, control);
+    var have = prog && prog.record && prog.display ? prog : roepTable.records[id];
+    if (have && stackCache.colleges[college] !== undefined && certCache.colleges[college] !== undefined) { renderRoepProgram(root, have); return Promise.resolve(); }
+    drawWay(root, prog, null);
     var path = "/program_requirement_records?select=" + ROEP_RECORD_SELECT +
-      "&college=eq." + encodeURIComponent(prog.college) + "&control_number=eq." + encodeURIComponent(prog.control_number);
-    return roepGet(path).then(function (rows) {
-      if (token !== roepOpening) return;
+      "&college=eq." + encodeURIComponent(college) + "&control_number=eq." + encodeURIComponent(control);
+    var record = have ? Promise.resolve(have) : roepGet(path).then(function (rows) {
       var row = (rows || [])[0];
       if (!row) throw new Error("the table holds no readable record for it");
-      var rec = roepFromRow(row);
-      roepTable.records[id] = rec;
-      renderRoepProgram(root, rec);
+      return (roepTable.records[id] = roepFromRow(row));
+    });
+    return Promise.all([record, inTime(stackFor(college).then(function () { return readWayFigures(college, control); })), inTime(certsFor(college))]).then(function (got) {
+      if (token === roepOpening) renderRoepProgram(root, got[0]);
     }).catch(function (e) {
       if (token !== roepOpening) return;
       var why = (e && e.message) || "the read failed";
       var file = roepFileFor(prog);
       if (file) { renderRoepProgram(root, file, "The table could not be read (" + why + "), so this is the record from the pilot file, display build " + ((file.display && file.display.build) || "") + "."); return; }
-      clearNode(root);
-      root.appendChild(el("div", "cplpw-note", "This program’s record could not be read just now (" + why + "). Choose it again to retry."));
+      drawWay(root, prog, null, { failed: "This program’s record could not be read just now (" + why + ")." });
     });
   }
   /* ── The stack: where a program leads and what it starts from (Sam, 2026-11-27) ──
      "is it feasible to add a section ... that could expand to show a program such as the field iron worker BS that the
-     AS feeds into?", and "would be nice to see a very compact set of cards in a top section of the pathway view showing
-     the stackable possibilities". kb/_build_program_ladders.py files one small file per college
-     (kb/status/program_ladders/<slug>.json, its index.json naming each college's slug); the record view reads the
-     one it needs. A row of same-size cards in stack order: the programs this one starts from, this program, then
-     where it leads (degrees, then bachelor's). A card opens that program here; a missing file draws nothing. */
+     AS feeds into?", and "would be nice to see a very compact set of cards ... showing the stackable possibilities".
+     kb/_build_program_ladders.py files one small file per college (kb/status/program_ladders/<slug>.json, its index.json
+     naming each college's slug), with the college's own pathways, whose stops head the page, and every program that
+     shares this one's courses. Those are a fold under the courses: the programs this one starts from, then where it
+     leads (degrees, then bachelor's), each opening its own page, with what its line rests on. A missing file draws nothing. */
   var STACK_DIR = "kb/status/program_ladders/";
   var STACK_SHOWN = 4;
   var STACK_CSS = [
-    ".cplpw-rstack { display:grid; gap:8px; min-width:0; }",
-    ".cplpw-rstack h3 { margin:0; font-size:.9rem; font-weight:700; color: var(--text-strong); }",
-    ".cplpw-rstack ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap:8px; }",
-    ".cplpw-rstack li { background: var(--surface-opaque); border:1px solid var(--border); border-radius:10px; padding:8px 10px; display:grid; gap:2px; align-content:start; min-width:0; }",
-    ".cplpw-rstack li.here { border-width:2px; border-color: var(--seal-blue-text); }",
-    ".cplpw-rstack .st { font-weight:700; font-size:.88rem; color: var(--text-strong); overflow-wrap:anywhere; }",
-    ".cplpw-rstack a.st { color: var(--cobalt); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
-    ".cplpw-rstack a.st:hover { text-decoration-thickness:2px; }",
-    ".cplpw-rstack .sa { font-size:.8rem; color: var(--text-muted); }",
-    ".cplpw-rstack .sk { font-size:.78rem; font-weight:600; color: var(--seal-blue-text); }",
-    ".cplpw-rstack .sw { font-size:.78rem; color: var(--text-body); margin:0; }",
-    ".cplpw-rstack button { font:inherit; font-size:.78rem; font-weight:600; color: var(--cobalt); background:none; border:0; padding:0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; justify-self:start; }",
-    ".cplpw-rstack button:hover { text-decoration-thickness:2px; }",
-    ".cplpw-rstack a.st:focus-visible, .cplpw-rstack button:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    "@media (max-width: 560px) { .cplpw-rstack ol { grid-template-columns:1fr; } }"
+    ".cplpw-rstack h4 { margin:12px 0 8px; font-size:1rem; font-weight:700; color: var(--text-strong); }",
+    ".cplpw-rstack ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 215px), 1fr)); gap:10px; }",
+    ".cplpw-rstack li { border:1px solid var(--border); border-radius:12px; padding:10px 14px 12px; display:grid; gap:2px; align-content:start; justify-items:start; min-width:0; }",
+    ".cplpw-rstack li[hidden] { display:none; }",   // display:grid above would show a card past the fourth
+    ".cplpw-rstack .st { font-weight:700; color: var(--text-strong); overflow-wrap:anywhere; }",
+    ".cplpw-rstack a.st { color: var(--cobalt); font-weight:700; }",
+    ".cplpw-rstack .sa { font-size:.92rem; color: var(--text-muted); }",
+    ".cplpw-rstack .sk { font-size:.92rem; font-weight:600; color: var(--seal-blue-text); }",
+    ".cplpw-rstack .sw { margin:0; font-size:.94rem; color: var(--text-body); }"
   ].join("\n");
   function ensureStackCss() {
     if (document.getElementById("cplpw-rstack-css")) return;
@@ -1956,7 +1490,7 @@
   function stackChip(e) {
     if (e.asks) return e.counts + " of " + e.asks + " courses count";
     if (e.kind === "contains") return e.listed ? "Every course is listed" : "Every course carries in";
-    if (e.kind === "mostly") return "Most courses " + (e.listed ? "are listed" : "carry in") + " · " + e.shared + " of " + e.of;
+    if (e.kind === "mostly") return "Most courses " + (e.listed ? "are listed" : "carry in") + ", " + e.shared + " of " + e.of;
     if (e.kind === "same_field") return "In the same field";
     if (e.kind === "curated") return "Planned";
     return "";
@@ -1990,12 +1524,13 @@
     if (href) t.href = href;
     li.appendChild(t);
     var u = stackUnits(e.units, unit);
-    li.appendChild(el("span", "sa", stackAward(e.award) + (u ? " · " + u : "")));
+    li.appendChild(el("span", "sa", stackAward(e.award) + (u ? ", " + u : "")));
     li.appendChild(el("span", "sk", stackChip(e)));
     var why = stackWhy(e, side);
     if (why) {
-      var b = el("button", null, "Why");
+      var b = el("button", null, "Details");
       b.type = "button";
+      b.setAttribute("aria-label", "Details for " + (e.title || "this program"));
       b.setAttribute("aria-expanded", "false");
       var p = el("p", "sw", why);
       p.hidden = true;
@@ -2009,56 +1544,38 @@
     }
     return li;
   }
-  function stackSide(ol, list, college, side, unit) {
+  /* The first four cards of a side, then the word that shows the rest. */
+  function stackSide(box, words, list, college, side, unit) {
+    if (!list.length) return;
+    box.appendChild(el("h4", null, words));
+    var ul = el("ul"), rest = [];
     list.forEach(function (e, i) {
       var li = stackCard(e, college, side, unit);
-      if (i >= STACK_SHOWN) { li.hidden = true; li.setAttribute("data-more", side); }
-      ol.appendChild(li);
+      if (i >= STACK_SHOWN) { li.hidden = true; rest.push(li); }
+      ul.appendChild(li);
     });
+    box.appendChild(ul);
+    if (!rest.length) return;
+    var more = el("button", null, "Show " + rest.length + " more");
+    more.type = "button";
+    more.addEventListener("click", function () {
+      rest.forEach(function (li) { li.hidden = false; });
+      box.removeChild(more);
+      var next = rest[0].querySelector("a, button");
+      if (next) next.focus();
+    });
+    box.appendChild(more);
   }
-  function drawStack(host, rec, ladder) {
-    var v = ladder && ladder[String(rec.control_number)];
-    var from = (v && v.comes_from) || [], to = (v && v.leads_to) || [];
-    clearNode(host);
-    if (!from.length && !to.length) { host.hidden = true; return; }
-    host.hidden = false;
-    var unit = roepMeasure(rec);
-    host.appendChild(el("h3", null, "Stackable programs"));
-    var ol = el("ol");
-    ol.setAttribute("aria-label", "Programs this one starts from, this program, and where it leads, in order");
-    stackSide(ol, from, rec.college, "from", unit);
-    var here = el("li", "here");
-    here.setAttribute("aria-current", "true");
-    here.appendChild(el("span", "st", rec.title || ""));
-    var tot = (rec.display && rec.display.figure && rec.display.figure.total) || {};
-    var u = tot.min != null ? roepAmt(tot.min, tot.max, unit) : "";
-    here.appendChild(el("span", "sa", stackAward(rec.award) + (u ? " · " + u : "")));
-    here.appendChild(el("span", "sk", "This program"));
-    ol.appendChild(here);
-    stackSide(ol, to, rec.college, "to", unit);
-    host.appendChild(ol);
-    var hidden = ol.querySelectorAll("li[data-more]").length;
-    if (hidden) {
-      var more = el("button", null, "Show " + hidden + " more");
-      more.type = "button";
-      more.setAttribute("aria-expanded", "false");
-      more.addEventListener("click", function () {
-        Array.prototype.forEach.call(ol.querySelectorAll("li[data-more]"), function (li) { li.hidden = false; });
-        more.parentNode.removeChild(more);
-      });
-      host.appendChild(more);
-    }
-  }
-  // The section's place in the view, drawn when the college's file is read (at once when it was read before).
+  // { n, box }: the college's other programs that share this one's courses, or null while its file is unread or names none.
   function roepStack(rec) {
+    var ladder = stackCache.colleges[rec.college], v = ladder && ladder[String(rec.control_number)];
+    var from = (v && v.comes_from) || [], to = (v && v.leads_to) || [];
+    if (!from.length && !to.length) return null;
     ensureStackCss();
-    var host = el("section", "cplpw-rstack");
-    host.setAttribute("aria-label", "Stackable programs");
-    host.hidden = true;
-    var have = stackCache.colleges[rec.college];
-    if (have !== undefined) { drawStack(host, rec, have); return host; }
-    stackFor(rec.college).then(function (ladder) { drawStack(host, rec, ladder); }, function () { host.hidden = true; });
-    return host;
+    var box = el("div", "cplpw-rstack");
+    stackSide(box, "Programs that lead here", from, rec.college, "from", roepMeasure(rec));
+    stackSide(box, "Programs this one leads to", to, rec.college, "to", roepMeasure(rec));
+    return { n: from.length + to.length, box: box };
   }
 
   function roepAward(rec) { return String(rec.award || "").replace(/ requiring.*$/i, ""); }
@@ -2089,7 +1606,7 @@
      is the only target, never the MAP dashboard; a college with no landing page on file says so, with no link in its
      place. The URLs come from map_college_contacts_pub. Since the compact cards (Sam, 2026-11-27: "all links to lp go
      to bottom bar iframe of the lp") the page opens in the bottom bar below the view (openGetCreditBar). */
-  var landingPages = { map: null, loading: null };
+  var landingPages = { map: null, mail: null, loading: null };
   /* MAP's own test for the parameter (its landing page bundle, read S744): a value that fails it, or any one of a
      comma list, makes the page drop the parameter, so a code holding "&", "--" or "(" is never sent. */
   var EXHIBIT_CODE = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+){2,}$/;
@@ -2112,13 +1629,23 @@
   function loadLandingPages() {
     if (landingPages.map) return Promise.resolve(landingPages.map);
     if (landingPages.loading) return landingPages.loading;
-    landingPages.loading = roepGet("/map_college_contacts_pub?select=college,landing_page_url", null).then(function (rows) {
-      var m = {};
-      (rows || []).forEach(function (r) { if (r && r.college) m[normCollege(r.college)] = String(r.landing_page_url || "").trim(); });
-      landingPages.map = m;
+    landingPages.loading = roepGet("/map_college_contacts_pub?select=college,landing_page_url,cpl_counselor_email,cpl_coordinator_email", null).then(function (rows) {
+      var m = {}, mail = {};
+      function said(v) { v = String(v || "").trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? v : ""; }
+      (rows || []).forEach(function (r) {
+        if (!r || !r.college) return;
+        m[normCollege(r.college)] = String(r.landing_page_url || "").trim();
+        mail[normCollege(r.college)] = { counselor: said(r.cpl_counselor_email), coordinator: said(r.cpl_coordinator_email) };
+      });
+      landingPages.map = m; landingPages.mail = mail;
       return m;
     }, function () { landingPages.loading = null; return null; });
     return landingPages.loading;
+  }
+
+  // A college's CPL counselor and coordinator, by position (Sam, 2026-12-14): { counselor, coordinator }, or null when the read failed.
+  function collegeContacts(college) {
+    return loadLandingPages().then(function () { return landingPages.mail ? landingPages.mail[normCollege(college)] || {} : null; });
   }
 
   /* An exhibit in words: its credential (or title), then its CPL type in sentence case. */
@@ -2190,9 +1717,10 @@
       getBar.quiet = null;
     }
   }
-  /* o: { college, what, exhibits, opener, via, listHead } — the bar opens on o.exhibits' passing codes; via says how
-     the page opened when no code passes, listHead (or listTitle) heads the exhibit list. With o.url the bar frames that
-     page instead (the Credential Catalog for a credential the college could add), under o.heading and o.via. */
+  /* o: { college, what, exhibits, opener, via, listHead, list } — the bar opens on o.exhibits' passing codes; via says how
+     the page opened when no code passes, listHead (or listTitle) heads the exhibit list, and list names the credentials
+     where they are more than MAP opens at once. With o.url the bar frames that page instead (the Credential Catalog for
+     a credential the college could add), under o.heading and o.via. */
   function openGetCreditBar(o) {
     var host = getBar.host;
     if (!host) return null;
@@ -2225,11 +1753,12 @@
     var frameBox = el("div", "frame");
     frameBox.appendChild(el("p", "wait", "Reading " + o.college + "’s landing page…"));
     body.appendChild(frameBox);
-    if ((o.exhibits || []).length) {
+    var named = (o.exhibits || []).length ? o.exhibits : o.list || [];
+    if (named.length) {
       var side = el("div", "list");
       side.appendChild(el("h4", null, o.listHead || o.listTitle || "CPL for this course"));
       var ul = el("ul");
-      o.exhibits.forEach(function (e) {
+      named.forEach(function (e) {
         var li = exhibitLine(e);
         creditVersionWords(e, o.college).forEach(function (s) { li.appendChild(el("span", "cv", s)); });
         ul.appendChild(li);
@@ -2273,7 +1802,8 @@
      marks, Could adopt, the SLOs word, its alternatives) live in the card's hidden region and move into the sidebar
      while it is open, so each keeps its own listeners; Close moves them back. */
   var SIDE_MIN = 320, SIDE_VIEW_MIN = 360, SIDE_STEP = 40;
-  var side = { w: 400, split: null, aside: null, opener: null, more: null, tile: null };
+  // 348 is the column the page keeps beside the courses, so a sidebar that opens there moves no card.
+  var side = { w: 348, split: null, aside: null, opener: null, more: null, tile: null, closed: null };
   function sideMax() {
     var s = side.split;
     var room = s && s.getBoundingClientRect ? Math.round(s.getBoundingClientRect().width) : 0;
@@ -2325,9 +1855,10 @@
     side.aside.parentNode.removeChild(side.aside);
     if (side.split) side.split.classList.remove("open");
     if (side.tile) side.tile.classList.remove("open");
-    var back = side.opener;
-    side.aside = null; side.more = null; side.assist = null; side.tile = null; side.opener = null;
+    var back = side.opener, then = side.closed;
+    side.aside = null; side.more = null; side.assist = null; side.tile = null; side.opener = null; side.closed = null;
     if (back) back.setAttribute("aria-expanded", "false");
+    if (then) then();
     if (!keepFocus && back && document.contains(back)) { try { back.focus(); } catch (e) { /* best effort */ } }
   }
   /* COCI's descriptions carry the spreadsheet's carriage returns (_x000D_) and text read as cp1252 once or twice;
@@ -2395,8 +1926,9 @@
      A lookup runs only when a course's sidebar opens or its card is hovered or focused, never as the page loads;
      one request is in flight at a time (the newest card asked goes next), an answer is kept for the visit, and a
      request ends at three seconds. A course counts as listed only when a result's code equals the course code
-     with spaces and punctuation removed. A match shows the words "Listed on CVC", linking to CVC's page for the
-     course; no match, a timeout or an error shows nothing. An error is not kept, so a later hover asks again. */
+     with spaces and punctuation removed. A match shows CVC on the card and "Listed on CVC" in the sidebar, linking to
+     CVC's page for the course; no match, a timeout or an error shows nothing. An error is not kept, so a later hover
+     asks again. */
   var CVC_IDS = "kb/reference/cvc_college_ids.json";
   var CVC_SEARCH = "https://search.cvc.edu/api/search.json";
   var CVC_COURSE = "https://search.cvc.edu/courses/";
@@ -2470,7 +2002,7 @@
     return p;
   }
   function cvcLink(hit, onCard) {
-    var a = el("a", "cplpw-cvc", onCard ? [el("span", "full", "Listed on CVC"), el("span", "short", "CVC")] : "Listed on CVC");
+    var a = el("a", "cplpw-cvc", onCard ? "CVC" : "Listed on CVC");
     if (onCard) a.setAttribute("aria-label", "Listed on CVC");
     a.href = hit.href;
     a.target = "_blank";
@@ -2482,7 +2014,7 @@
     var slot = tile && tile.querySelector(".cplpw-cvcslot");
     if (!slot || !hit || slot.firstChild) return;
     var a = cvcLink(hit, true);
-    var tip = el("div", "cplpw-rtip", CVC_TIP);
+    var tip = el("div", "cplpw-rtip top", CVC_TIP);
     tip.id = "cplpw-rtip-" + (++tipSeq);
     tip.setAttribute("role", "tooltip");
     tip.hidden = true;
@@ -2498,6 +2030,62 @@
     tile.addEventListener("mouseenter", function () { clearTimeout(timer); timer = setTimeout(ask, CVC_HOVER); });
     tile.addEventListener("mouseleave", function () { clearTimeout(timer); });
     tile.addEventListener("focusin", ask);
+  }
+  /* ── The course this one shares an ID with, and where it transfers ──
+     A course with an approved C-ID needs no second approval and says so. An M-ID says how many
+     other colleges have approved credit for prior learning on it, from prototype/ccr_cpl.json (kb/_build_ccr_cpl.py),
+     and says nothing where none has (Sam, 2026-12-27: "add in if there is approved CPL at one or more colleges"). CSU
+     and UC, the two words alone (Sam, 2026-12-08), are the Chancellor's Office course file's CB05. All are read when the
+     first course opens. */
+  var CCR_CPL = "prototype/ccr_cpl.json";
+  var ccrCpl = { data: null, reading: null };
+  function withCcrCpl() {
+    if (ccrCpl.data) return Promise.resolve(ccrCpl.data);
+    if (ccrCpl.reading) return ccrCpl.reading;
+    if (typeof window.fetch !== "function") return Promise.resolve(null);
+    ccrCpl.reading = Promise.resolve().then(function () { return window.fetch(CCR_CPL, { cache: "no-cache" }); })
+      .then(function (r) { return r && r.ok && typeof r.json === "function" ? r.json() : null; })
+      .then(function (d) { ccrCpl.data = d && d.by && Array.isArray(d.colleges) ? d : null; ccrCpl.reading = null; return ccrCpl.data; })
+      .catch(function () { ccrCpl.reading = null; return null; });
+    return ccrCpl.reading;
+  }
+  // The other colleges with approved credit for prior learning on a shared course.
+  function creditElsewhere(d, id, college) {
+    var at = {}, mine = -1;
+    d.colleges.forEach(function (c, i) { if (choiceKey(c) === choiceKey(college)) mine = i; });
+    ((Object.prototype.hasOwnProperty.call(d.by, id) && d.by[id]) || []).forEach(function (cred) {
+      (cred[1] || []).forEach(function (ex) { (ex[4] || []).forEach(function (i) { if (i !== mine) at[i] = 1; }); });
+    });
+    return Object.keys(at).length;
+  }
+  var KIND_ORDER = { CCN: 0, "C-ID": 1, "M-ID": 2 };
+  function sharedIds(rec, info, box) {
+    (info.ids || []).slice().sort(function (a, b) { return KIND_ORDER[a.kind] - KIND_ORDER[b.kind]; }).forEach(function (x) {
+      if (!x || !x.id) return;
+      var name = x.id + (x.title ? ", " + x.title : "");
+      if (x.kind === "CCN") box.appendChild(el("p", "sid", "Common course number " + name + ". California community colleges share it."));
+      else if (x.kind === "C-ID") box.appendChild(el("p", "sid", "C-ID " + name + ". It is approved statewide, so it needs no second approval."));
+      else if (x.kind === "M-ID") {
+        var line = el("p", "sid");
+        line.hidden = true;
+        box.appendChild(line);
+        withCcrCpl().then(function (d) {
+          var n = d ? creditElsewhere(d, x.id, rec.college) : 0;
+          if (!n) return;
+          line.textContent = "M-ID " + name + ". " + (n === 1 ? "One other college has" : statNum(n) + " other colleges have") + " approved credit for prior learning on it. A shared ID carries no transfer guarantee.";
+          line.hidden = false;
+        });
+      }
+    });
+  }
+  function transfersTo(college, code, box) {
+    assistLoadFile(ASSIST_CB05_SRC, "CPL_CB05_TRANSFER_STATUS", function () {
+      var at = assistCb05(college, code).status;
+      if (at !== "A" && at !== "B") return;
+      box.appendChild(el("p", "cplpw-rto", [el("b", null, "CSU"), at === "A" ? el("b", null, "UC") : null,
+        el("span", "note", "This course transfers to the California State University (CSU)" + (at === "A" ? " and the University of California (UC)" : "") +
+          ". This comes from the Chancellor’s Office course file (CB05 transfer status, fall 2025).")]));
+    });
   }
   /* o: { rec, code, info, units, group, tile, opener } */
   function openCourseSide(o) {
@@ -2525,6 +2113,8 @@
     var who = el("div", "who");
     if (o.info.title) who.appendChild(el("p", "ttl", o.info.title));
     if (o.group) who.appendChild(el("p", "grp", o.group));
+    sharedIds(o.rec, o.info, who);
+    transfersTo(o.rec.college, o.code, who);
     body.appendChild(who);
     cvcLookup(o.rec.college, o.code).then(function (hit) {
       if (!hit) return;
@@ -2566,19 +2156,15 @@
   var CERTS_DIR = "kb/status/program_certs/";
   var certCache = { index: undefined, colleges: {} };
   var CERTS_CSS = [
-    ".cplpw-rcerts { margin-top:10px; display:flex; flex-wrap:wrap; gap:4px 16px; }",
-    ".cplpw-rcerts-open { font:inherit; font-size:14px; font-weight:600; background:none; border:0; padding:0; min-height:24px; color: var(--accent-link); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; cursor:pointer; text-align:left; }",
-    ".cplpw-rcerts-open:hover { text-decoration-thickness:2px; }",
-    ".cplpw-rcerts-open:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-certs h4 { margin:0 0 6px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color: var(--seal-blue-text); }",
+    ".cplpw-rcerts { margin:0 0 6px; }",
+    ".cplpw-rcerts-open { display:block; font-weight:400; }",
+    ".cplpw-certs h4 { margin:0 0 6px; font-size:1rem; font-weight:700; color: var(--text-strong); }",
     ".cplpw-certs ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }",
-    ".cplpw-certs li { display:flex; flex-direction:column; gap:2px; padding-bottom:10px; border-bottom:1px solid var(--border); }",
-    ".cplpw-certs .t { font-weight:700; color: var(--text-strong); overflow-wrap:anywhere; }",
-    ".cplpw-certs .k { font-size:13px; color: var(--text-muted); overflow-wrap:anywhere; }",
-    ".cplpw-certs .both { font-size:13px; font-weight:600; color: var(--seal-blue-text); }",
-    ".cplpw-certs blockquote { margin:4px 0 0; padding:0 0 0 10px; border-left:3px solid var(--border-strong); font-size:13px; color: var(--text-body); overflow-wrap:anywhere; }",
-    ".cplpw-certs .lede { font-size:13px; color: var(--text-muted); }",
-    "@media (prefers-reduced-motion: reduce) { .cplpw-rcerts-open, .cplpw-certs * { transition:none !important; } }"
+    ".cplpw-certs li { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding-bottom:10px; border-bottom:1px solid var(--border); }",
+    ".cplpw-certs .t { font-weight:600; color: var(--text-strong); overflow-wrap:anywhere; }",
+    ".cplpw-certs .k, .cplpw-certs .lede { font-size:.92rem; color: var(--text-muted); overflow-wrap:anywhere; }",
+    ".cplpw-certs .both { font-weight:600; color: var(--seal-blue-text); }",
+    ".cplpw-certs blockquote { margin:4px 0 0; padding:0 0 0 10px; border-left:3px solid var(--border-strong); font-size:.94rem; color: var(--text-body); overflow-wrap:anywhere; }"
   ].join("\n");
   function ensureCertsCss() {
     if (document.getElementById("cplpw-certs-css")) return;
@@ -2724,8 +2310,9 @@
     }
     return openSideBody(rec, "Industry certs", "Resize the industry certs", body, opener);
   }
-  /* The sidebar beside the view with a heading, the program's title under it, Close, and the body given. */
-  function openSideBody(rec, heading, gripLabel, body, opener) {
+  /* The sidebar beside the view with a heading, the program's title under it, Close, and the body given. more: { close,
+     its closing word; closed, called once it has closed }. */
+  function openSideBody(rec, heading, gripLabel, body, opener, more) {
     if (!side.split) return null;
     var again = side.opener === opener;
     closeCourseSide(true);
@@ -2740,7 +2327,7 @@
     h.tabIndex = -1;
     var hw = el("div", "w", [h]);
     hw.appendChild(el("span", "u", rec.title || ""));
-    var close = el("button", "cplpw-cside-close", "Close");
+    var close = el("button", "cplpw-cside-close", (more && more.close) || "Close");
     close.type = "button";
     close.addEventListener("click", function () { closeCourseSide(); });
     head.appendChild(hw);
@@ -2750,10 +2337,10 @@
     aside.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCourseSide(); });
     side.split.appendChild(aside);
     side.split.classList.add("open");
-    side.aside = aside; side.tile = null; side.more = null; side.opener = opener;
+    side.aside = aside; side.tile = null; side.more = null; side.opener = opener; side.closed = (more && more.closed) || null;
     opener.setAttribute("aria-expanded", "true");
     sideSet(side.w);
-    /* The control sits on the program card above the split, so bring the sidebar into the window as it opens. */
+    /* Its opener can sit above the courses, so bring the sidebar into the window as it opens. */
     try { if (typeof aside.scrollIntoView === "function") aside.scrollIntoView({ block: "nearest" }); } catch (e) { /* best effort */ }
     try { h.focus(); } catch (e) { /* best effort */ }
     return aside;
@@ -3334,10 +2921,10 @@
     return box;
   }
 
-  /* The Adopt word on the card's top row (Sam, 2026-11-30: the chip goes back on the card, as #3412 item 4 had it).
-     The compact cards (2026-11-27) had moved the chip into the hidden region with no ruling. The word opens the same
-     adopt_panel.js side panel as the full chip, which stays in the course sidebar with its longer label. */
-  function roepAdoptWord(code, full) {
+  /* The Adopt word on the card (Sam, 2026-11-30: the chip goes back on the card, as #3412 item 4 had it). It opens the
+     same adopt_panel.js side panel as the full chip, which stays in the course sidebar with its longer label. Beside a
+     CPL mark, only where another credential could also earn the course, and its note says so (Sam, 2026-12-15). */
+  function roepAdoptWord(code, full, info) {
     var P = window.CPL_ADOPT_PANEL, c = full && full._cpladp;
     if (!P || !c) return null;
     var b = el("button", "cplpw-rcadopt", "Adopt");
@@ -3347,7 +2934,11 @@
     b.setAttribute("aria-controls", "cplpw-panel");
     // The full chip's label names a granting college once the Credential Catalog is read (relabelAll), so the word
     // takes its name and tooltip from it again whenever a reader reaches it.
-    function name() { b.setAttribute("aria-label", "Adopt CPL for " + code + ": " + full.textContent); b.title = full.textContent; }
+    var also = info && info.here && info.adopt && (info.adopt.credentials || [])[0];
+    function name() {
+      var words = also ? "Another credential could also earn this course: " + also.credential + ((also.colleges || []).length ? ", at " + also.colleges[0] : "") : full.textContent;
+      b.setAttribute("aria-label", "Adopt CPL for " + code + ": " + words); b.title = words;
+    }
     name();
     b.addEventListener("focus", name);
     b.addEventListener("mouseenter", name);
@@ -3516,16 +3107,12 @@
   var ASSIST_CSS = [
     ".cplpw-rassistbox[hidden] { display:none; }",
     ".cplpw-rassistbox { display:grid; gap:6px; justify-items:start; margin:6px 0; }",
-    ".cplpw-rassist { min-width:24px; min-height:24px; font:inherit; font-size:14px; font-weight:600; line-height:1.3; background:none; border:0; padding:0; cursor:pointer; white-space:normal; text-align:left; color: var(--seal-blue-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
-    ".cplpw-rassist:hover { text-decoration-thickness:2px; }",
-    ".cplpw-rassist:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-assist-pop { box-sizing:border-box; width:100%; max-height:24rem; overflow:auto; background: var(--surface-opaque); color: var(--text-body); border:1px solid var(--border-strong); border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 8px 24px color-mix(in srgb, var(--seal-blue) 22%, transparent); display:grid; gap:6px; white-space:normal; text-align:left; }",
+    ".cplpw-assist-pop { box-sizing:border-box; width:100%; max-height:24rem; overflow:auto; background: var(--surface-opaque); color: var(--text-body); border:1px solid var(--border-strong); border-radius:10px; padding:10px 12px; font-size:.94rem; line-height:1.45; box-shadow:0 8px 24px color-mix(in srgb, var(--seal-blue) 22%, transparent); display:grid; gap:6px; white-space:normal; text-align:left; }",
     ".cplpw-assist-pop[hidden] { display:none !important; }",
     ".cplpw-assist-pop p { margin:0; }",
     ".cplpw-assist-pop .note { color: var(--text-muted); }",
-    ".cplpw-assist-pop h5 { margin:4px 0 0; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color: var(--seal-blue-text); }",
+    ".cplpw-assist-pop h5 { margin:4px 0 0; font-size:.94rem; font-weight:700; color: var(--text-strong); }",
     ".cplpw-assist-pop ul { list-style:none; margin:2px 0 0; padding:0; display:grid; gap:2px; }",
-    ".cplpw-assist-pop a { color: var(--accent-link, var(--seal-blue-text)); }",
     ".cplpw-assist-toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:60; max-width:min(36rem, calc(100vw - 24px)); background: var(--text-strong, #1c1c1a); color: var(--surface-opaque, #fff); padding:8px 14px; border-radius:6px; font-size:14px; line-height:1.35; box-shadow:0 8px 24px rgba(0,0,0,.2); }",
     ".cplpw-assist-toast[hidden] { display:none !important; }"
   ].join("\n");
@@ -3646,10 +3233,11 @@
     return { chip: chip, pop: pop };
   }
 
-  /* A course card (Sam's compact cards, 2026-11-27: "OK, let's go with that"). Every card is one size and two rows:
-     the course code (a button that opens the course sidebar) with its units, the Adopt word on courses with something
-     to adopt, and the CPL control on courses with CPL here; then the title, clamped to two lines, with any
-     alternative's code after it. The card's other details sit in its hidden region (.cplpw-rmore), which moves into the sidebar while the sidebar is open. */
+  /* A course card (the mock's, Sam, 2026-12-27; his compact cards before it, 2026-11-27): its code, which opens the course
+     beside the page, and its units; its title, with the code of any course that may stand in for it; then the marks it
+     carries. CPL where a credential earns the course here; You have this, once a student says so; and Adopt, as a college
+     sees the page, where a credential could. The card's other details sit in its hidden region (.cplpw-rmore), which
+     moves into the sidebar while the sidebar is open. Its look is cpl_pathways_way.js's. */
   function roepTile(rec, c, b) {
     var courses = rec.display.courses || {};
     var m = roepMeasure(rec);
@@ -3659,37 +3247,42 @@
     if (pick) marks.push({ kind: "map", label: "On the college's map", text: pick });
     var li = el("li", "cplpw-rtile" + (info.here ? " here" : ""));
     li.setAttribute("data-code", c.code);
-    var u = c.units != null ? roepAmt(c.units, c.units_max, m) : (info.units_from_state_file != null ? roepAmt(info.units_from_state_file, null, m) + " (COCI)" : "");
+    var short = c.units != null ? roepAmt(c.units, c.units_max, m) : info.units_from_state_file != null ? roepAmt(info.units_from_state_file, null, m) : "";
+    var u = short + (short && c.units == null ? " (COCI)" : "");
     /* A noncredit course's hours as estimated equivalent units, from the display build (the lecture
        rate, 16-18 hours a unit; Sam, 2026-10-11: for estimating only, not awarded units). */
     var eq = m === "hours" && c.units != null ? (info.equivalent_units || [])[0] : null;
     if (u && eq) u += " (about " + roepAmt(eq, (info.equivalent_units || [])[1], "units") + ", estimated equivalent)";
 
     var top = el("div", "cplpw-rtop");
-    var open = el("button", "cplpw-rcode");
+    var open = el("button", "cplpw-rcode", c.code);
     open.type = "button";
     open.setAttribute("aria-controls", "cplpw-cside");
     open.setAttribute("aria-expanded", "false");
-    open.setAttribute("aria-label", "Course details for " + c.code + (info.title ? ", " + info.title : "") + ", beside the page");
-    open.appendChild(el("span", "code", c.code));
-    if (u) { var us = el("span", "u", u); us.title = u; open.appendChild(us); }
+    open.setAttribute("aria-label", c.code + (info.title ? ", " + info.title : "") + ": course details beside the page");
     top.appendChild(open);
     top.appendChild(el("span", "cplpw-cvcslot"));
+    if (short) top.appendChild(el("span", "u", short));
+    li.appendChild(top);
+    var alts = (c.alternatives || []).map(function (a) { return a && a.code; }).filter(Boolean);
+    // A course the state's file has no title for shows its shared course's.
+    var name = info.title || ((info.ids || []).filter(function (x) { return x && x.title; })[0] || {}).title || "";
+    var ttl = el("span", "ttl", name);
+    if (alts.length) ttl.appendChild(el("span", "or", (name ? ", " : "") + "or " + alts.join(", ")));
+    li.appendChild(ttl);
     var adoptChip = roepAdoptChip(rec, c.code, info);
-    /* Adopting is a college action (COBIx on #4022): the word shows in the College viewer only; the sidebar chip stays as it was. */
-    var adoptWord = adoptChip && roepView.who === "college" ? roepAdoptWord(c.code, adoptChip.firstChild) : null;
-    if (adoptWord) top.appendChild(adoptWord);
-    /* Check ASSIST sits in the card's details (the sidebar), not in row 1: in row 1 it squeezed the units to
-       nothing at desktop widths (checked in Chrome, 2026-12-07), and the compact card is ruled at two rows. */
     var assist = assistChip(rec, c.code);
     var cpl = info.here ? cplControl(rec, c.code, info, info.title) : null;
-    if (cpl) top.appendChild(cpl.button);
-    li.appendChild(top);
+    /* Adopting is a college action (COBIx on #4022): the word shows in the College view only; the sidebar's chip stays as it was. */
+    var word = adoptChip && roepView.who === "college" ? roepAdoptWord(c.code, adoptChip.firstChild, info) : null;
+    var chips = el("div", "cplpw-rchips"), mark = el("b", "cplpw-rgot", "You have this");
+    mark.hidden = true;
+    if (cpl) chips.appendChild(cpl.button);
+    chips.appendChild(mark);
+    if (word) chips.appendChild(word);
+    if (cpl || word) li.className += " chips"; else chips.hidden = true;
+    li.appendChild(chips);
     if (cpl) li.appendChild(cpl.tip);
-    var alts = (c.alternatives || []).map(function (a) { return a && a.code; }).filter(Boolean);
-    var ttl = el("span", "ttl", info.title || "");
-    if (alts.length) ttl.appendChild(el("span", "or", (info.title ? " · " : "") + "or " + alts.join(", ")));
-    li.appendChild(ttl);
     var assistBox = el("div", "cplpw-rassistbox");
     assistBox.hidden = true;
     assistBox.appendChild(assist.chip);
@@ -3751,72 +3344,26 @@
     return li;
   }
 
-  function roepBand(rec, b) {
-    var r = roepRoe(b, roepMeasure(rec));
-    var sec = el("section", "cplpw-rband");
-    sec.setAttribute("aria-label", (b.name || r.label) + ": " + r.rule);
-    var head = el("header");
-    head.appendChild(el("span", "cplpw-rroe", r.label));
-    head.appendChild(el("h4", null, b.name || r.label));
-    head.appendChild(el("span", "cplpw-rrule", r.rule));
-    if (b.stated && b.stated.min != null) head.appendChild(el("span", "cplpw-rbu", roepAmt(b.stated.min, b.stated.max, roepMeasure(rec))));
-    sec.appendChild(head);
-    var ul = el("ul", "cplpw-rtiles");
-    (b.courses || []).forEach(function (c) { ul.appendChild(roepTile(rec, c, b)); });
-    sec.appendChild(ul);
-    return sec;
-  }
-
-  function roepRequirementMap(rec) {
-    var box = el("section", "cplpw-rmap");
-    box.setAttribute("aria-label", "Program requirements");
-    box.appendChild(el("h3", null, "Requirements, as the catalog prints them"));
-    /* A unit difference is kept as printed and chipped (Sam, 2026-10-11: "Preserve the unit
-       difference and highlight with a chip"). */
-    /* Estimated equivalent units for a noncredit program (Sam, 2026-10-11): the display build's lecture
-       rate, 16-18 hours a unit in half units (Title 5 section 55002.5), for estimating only. */
-    var equiv = roepMeasure(rec) === "hours" ? (rec.display || {}).equivalent_units : null;
+  /* What the record says of its own units, under the page's sentence: a noncredit program's hours as estimated equivalent
+     units (Sam, 2026-10-11: the display build's lecture rate, 16-18 hours a unit in half units, Title 5 section 55002.5,
+     for estimating only), and a unit difference, kept as printed (Sam, 2026-10-11: "Preserve the unit difference"). */
+  function roepUnitNotes(rec) {
+    var notes = document.createDocumentFragment(), disp = rec.display || {};
+    var equiv = roepMeasure(rec) === "hours" ? disp.equivalent_units : null;
     if (equiv && equiv.total && equiv.total.min != null) {
-      var ft = ((rec.display || {}).figure || {}).total || {};
-      box.appendChild(el("p", "cplpw-rdiffer cplpw-requiv", [el("b", null, "Estimated equivalent units"),
+      var ft = (disp.figure || {}).total || {};
+      notes.appendChild(el("p", "cplpw-rdiffer cplpw-requiv", [el("b", null, "Estimated equivalent units."), " " +
         roepAmt(ft.min, ft.max, "hours") + " is about " + roepAmt(equiv.total.min, equiv.total.max, "units") +
         " at the lecture rate, " + (equiv.hours_per_unit || []).join("–") + " hours a unit (Title 5 section 55002.5). " +
         "For estimating only: equivalents, not awarded units."]));
     }
-    var differ = ((rec.display || {}).checks || {}).units_differ;
+    var differ = (disp.checks || {}).units_differ;
     if (differ) {
       var dm = roepMeasure(rec);
-      box.appendChild(el("p", "cplpw-rdiffer", [el("b", null, "Units differ"),
-        "The blocks add to " + roepAmt(differ.blocks[0], differ.blocks[1], dm) + "; the catalog prints " +
-        roepAmt(differ.printed[0], differ.printed[1], dm) + ". The record keeps both as printed."]));
+      notes.appendChild(el("p", "cplpw-rdiffer", [el("b", null, "Units differ."), " The blocks add to " + roepAmt(differ.blocks[0], differ.blocks[1], dm) +
+        "; the catalog prints " + roepAmt(differ.printed[0], differ.printed[1], dm) + ". The record keeps both as printed."]));
     }
-    var blocks = rec.record.blocks || [];
-    var done = {};
-    blocks.forEach(function (b) {
-      if (!b.option_group) { box.appendChild(roepBand(rec, b)); return; }
-      if (done[b.option_group]) return;
-      done[b.option_group] = true;
-      var lanes = blocks.filter(function (x) { return x.option_group === b.option_group; });
-      var fork = el("section", "cplpw-rfork");
-      var head = el("header");
-      head.appendChild(el("span", "cplpw-rroe", "Required: one option"));
-      head.appendChild(el("h4", null, "Complete one of these " + lanes.length + " options"));
-      head.appendChild(el("span", "cplpw-rrule", b.option_group));
-      fork.appendChild(head);
-      var wrap = el("div", "cplpw-rlanes" + (lanes.length === 2 ? "" : " many"));
-      lanes.forEach(function (l, i) {
-        if (i > 0 && lanes.length === 2) {
-          var or = el("div", "cplpw-ror", "or");
-          or.setAttribute("aria-hidden", "true");
-          wrap.appendChild(or);
-        }
-        wrap.appendChild(roepBand(rec, l));
-      });
-      fork.appendChild(wrap);
-      box.appendChild(fork);
-    });
-    if (!blocks.length) box.appendChild(el("p", null, "The record holds no requirement blocks."));
-    return box;
+    return notes.firstChild ? notes : null;
   }
 
   // A read map (S340): the terms as the college prints them, each of the record's
@@ -3829,7 +3376,7 @@
       var code = it.codes[0], c = courses[code];
       var li = el("li", c.here ? "here" : null, code + (c.title ? " " + c.title : "") + (it.units ? " · " + it.units + " " + rec.measure : ""));
       li.setAttribute("data-code", code);
-      if (c.here) li.appendChild(el("span", "sr", " (CPL here)"));
+      if (c.here) li.appendChild(el("b", "cpl", " CPL"));
       return li;
     }
     if (it.codes.length > 1) {
@@ -3837,7 +3384,7 @@
       var here = mine.filter(function (k) { return courses[k].here; });
       var ch = el("li", here.length ? "here" : null, plain + ": one or more of " + it.codes.join(", "));
       ch.setAttribute("data-codes", it.codes.join(","));
-      if (here.length) ch.appendChild(el("span", "sr", " (CPL here on " + here.join(", ") + ")"));
+      if (here.length) ch.appendChild(el("b", "cpl", " CPL on " + here.join(", ")));
       return ch;
     }
     if (it.off_list && it.off_list.length) {
@@ -3850,115 +3397,80 @@
     return el("li", it.codes.length ? "other" : "slot", plain);
   }
 
-  function roepReadMap(rec, box) {
-    var map = rec.display.map;
-    var note = el("div", "cplpw-rseq");
-    note.appendChild(el("b", null, "The college's map, term by term"));
-    var p = el("p", null, map.text + " ");
+  /* The college's own map, term by term: { box, open, toggled } for the page's fold, or null for a program whose map has
+     not been read. The address keeps the fold open (/term). */
+  function roepReadMap(rec) {
+    var map = rec.display.map || {};
+    if (map.status !== "read") return null;
+    var box = el("div", "cplpw-rmap"), fig = rec.display.figure || {}, m = roepMeasure(rec);
+    var said = el("p", null, "Each course sits in the term the college’s map gives it. ");
     if (map.url) {
-      var a = el("a", null, "Open the college's map");
-      a.href = map.url; a.target = "_blank"; a.rel = "noopener";
-      p.appendChild(a);
+      var a = el("a", "cplpf-word", "Open the college’s map");
+      a.href = map.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      said.appendChild(a);
     }
-    note.appendChild(p);
-    note.appendChild(el("p", null, "The catalog keeps the rule and the map names the pick: each course of the record sits in the term the map gives it."));
+    box.appendChild(said);
+    // The figure along the map (Sam, open-asks sheet 47 card 9): the display build follows the map's picks.
+    if (Number(fig.up_to) && fig.path != null) box.appendChild(el("p", null, "Along this map, " + roepAmt(Number(fig.path) || 0, null, m) + " can come from credit for prior learning."));
     var outside = [];
     (map.terms || []).forEach(function (t) {
       (t.items || []).forEach(function (it) { (it.off_list || []).forEach(function (c) { if (outside.indexOf(c) < 0) outside.push(c); }); });
     });
-    if (outside.length) note.appendChild(el("p", null, "The map also names " + outside.length + " course" + (outside.length === 1 ? "" : "s") +
+    if (outside.length) box.appendChild(el("p", null, "The map also names " + outside.length + " course" + (outside.length === 1 ? "" : "s") +
       " the program does not list (" + outside.join(", ") + "); the college recommends " + (outside.length === 1 ? "it" : "them") +
-      " beside the program's own courses."));
-    (map.notes || []).forEach(function (n) { note.appendChild(el("p", null, n)); });
-    box.appendChild(note);
+      " beside the program’s own courses."));
+    (map.notes || []).forEach(function (n) { box.appendChild(el("p", null, n)); });
     var terms = el("ol", "cplpw-rterms");
     terms.setAttribute("aria-label", "Terms");
     (map.terms || []).forEach(function (t) {
       var li = el("li", "cplpw-rterm placed");
-      li.appendChild(el("h4", null, t.label + (t.units ? " · " + t.units + " " + rec.measure : "")));
+      li.appendChild(el("h4", null, t.label + (t.units ? ", " + t.units + " " + rec.measure : "")));
       var ul = el("ul", "cplpw-rmini");
       t.items.forEach(function (it) { ul.appendChild(roepMapItem(rec, it)); });
       li.appendChild(ul);
       terms.appendChild(li);
     });
     box.appendChild(terms);
-    var courses = rec.display.courses || {};
-    var left = map.not_placed || [];
+    var courses = rec.display.courses || {}, left = map.not_placed || [];
     var tray = el("div", "cplpw-rtray");
-    tray.appendChild(el("h4", null, left.length
-      ? "Not on the college's map: " + left.length + " course" + (left.length === 1 ? "" : "s")
-      : "Every course in the record sits in a term."));
+    tray.appendChild(el("h4", null, left.length ? "Not on the college’s map: " + left.length + " course" + (left.length === 1 ? "" : "s") : "Every course in the record sits in a term."));
     if (left.length) {
-      var mini = el("ul", "cplpw-rmini");
-      left.forEach(function (code) {
+      tray.appendChild(el("ul", "cplpw-rmini", left.map(function (code) {
         var here = !!(courses[code] && courses[code].here);
-        var li = el("li", here ? "here" : null, code);
-        if (here) li.appendChild(el("span", "sr", " (CPL here)"));
-        mini.appendChild(li);
-      });
-      tray.appendChild(mini);
+        return el("li", here ? "here" : null, [code, here ? el("b", "cpl", " CPL") : null]);
+      })));
     }
     box.appendChild(tray);
-    return box;
+    return { box: box, open: roepView.lay === "term", toggled: function (on) { roepView.lay = on ? "term" : "req"; writeAddress(); } };
   }
 
-  function roepTermMap(rec) {
-    var box = el("section", "cplpw-rmap");
-    box.setAttribute("aria-label", "Pathway, term by term");
-    box.appendChild(el("h3", null, "Pathway, term by term"));
-    var map = rec.display.map || {};
-    if (map.status === "read") return roepReadMap(rec, box);
-    var note = el("div", "cplpw-rseq");
-    note.appendChild(el("b", null, map.status === "refused" ? "The college's map host refused the reader"
-      : map.status === "open" ? "A map is on record and has not been read yet"
-      : map.status === "not_read" ? "A map is linked and has not been read yet" : "No published map found yet"));
-    note.appendChild(el("p", null, map.text || "No term-by-term map source is on record for this college."));
-    note.appendChild(el("p", null, "When a map is read, each course below moves into its term, and the courses the college recommends inside each choice carry On the college's map. The catalog keeps the rule itself."));
-    box.appendChild(note);
-    var terms = el("ol", "cplpw-rterms");
-    terms.setAttribute("aria-label", "Terms");
-    [1, 2, 3, 4].forEach(function (t) {
-      var li = el("li", "cplpw-rterm");
-      li.appendChild(el("h4", null, "Term " + t));
-      li.appendChild(el("p", null, "No courses placed"));
-      terms.appendChild(li);
-    });
-    box.appendChild(terms);
-    var courses = rec.display.courses || {};
-    var all = [], seen = {};
-    (rec.record.blocks || []).forEach(function (b) {
-      (b.courses || []).forEach(function (c) { if (!seen[c.code]) { seen[c.code] = true; all.push(c.code); } });
-    });
-    var tray = el("div", "cplpw-rtray");
-    tray.appendChild(el("h4", null, "Not yet placed in a term: " + all.length + " course" + (all.length === 1 ? "" : "s")));
-    var mini = el("ul", "cplpw-rmini");
-    all.forEach(function (code) {
-      var here = !!(courses[code] && courses[code].here);
-      var li = el("li", here ? "here" : null, code);
-      if (here) li.appendChild(el("span", "sr", " (CPL here)"));
-      mini.appendChild(li);
-    });
-    tray.appendChild(mini);
-    box.appendChild(tray);
-    return box;
-  }
-
-  function roepGaps(rec) {
-    var gaps = rec.display.gaps || [];
-    var box = el("aside", "cplpw-rgaps");
-    box.setAttribute("aria-label", "Gaps and misreads");
-    box.appendChild(el("h3", null, "Gaps and misreads"));
-    box.appendChild(el("p", null, "A misread traces to the college's reading procedure, and the MAP team files it there, never against this record. A place where the catalog and the state's file disagree goes to the college."));
-    if (!gaps.length) { box.appendChild(el("p", null, "Nothing flagged for this program.")); return box; }
-    var ul = el("ul");
-    gaps.forEach(function (g) {
-      var li = el("li", "cplpw-rgap");
-      li.appendChild(el("span", "kind" + (/note/i.test(g.kind || "") ? " note" : ""), g.kind || ""));
-      li.appendChild(el("p", null, g.text || ""));
-      if (g.where) li.appendChild(el("span", "trace", "Traces to: " + g.where));
-      ul.appendChild(li);
-    });
-    box.appendChild(ul);
+  /* The record's own checks, for a signed-in reviewer: how the catalog, the state's file and the printed totals agree,
+     what the build flagged, and where the college's map stands. */
+  function roepChecks(rec) {
+    var disp = rec.display, checks = disp.checks || {}, cov = checks.coverage || {}, map = disp.map || {}, gaps = disp.gaps || [];
+    var hasTot = ((disp.figure || {}).total || {}).min != null, byDegree = checks.against === "degree";
+    var box = el("div", "cplpw-rgaps"), dl = el("dl", "cplpw-rchecks"), d = window.CPL_PATHWAYS_ROEP || {};
+    function row(dt, dd, miss) { dl.appendChild(el("div", null, [el("dt", null, dt), el("dd", miss ? "miss" : null, dd)])); }
+    row("Courses the state lists", (cov.placed != null ? cov.placed + " of " + cov.listed + " placed" : "Not measured")
+      + (cov.placed < cov.listed ? "; " + (cov.listed - cov.placed) + " the catalog does not require, each explained" : ""));
+    row("Catalog additions", checks.additions ? checks.additions + " printed in the catalog, not in the state's file" : "None");
+    row("Units", checks.arithmetic === "equal" ? (byDegree ? "With general education, add up to the degree total the catalog prints" : "Add up to the printed total")
+      : checks.arithmetic === "unstated" ? "The catalog prints no figure to check"
+      : byDegree ? "With general education, do not add up to the degree total the catalog prints"
+      : hasTot ? "Do not add up to the printed total" : "No printed total to check", checks.arithmetic !== "equal" && checks.arithmetic !== "unstated");
+    row("A person's reading", checks.reviewer === "ok" ? "Matches the catalog" : checks.reviewer === "fix" ? "Fixed by a procedure rerun" : "Not yet read");
+    row("The college's map", map.status === "read" ? "Read" : map.status === "refused" ? "The map's host refused the reader" : map.status === "open" || map.status === "not_read" ? "On record and not read yet" : "None found yet");
+    row("Read by", (ROEP_PLATFORM[rec.platform] || rec.platform || "The catalog") + " reading procedure");
+    box.appendChild(dl);
+    if (map.text) box.appendChild(el("p", "cplpw-rfoot", map.text));
+    box.appendChild(el("h4", "cplpf-h3", "Gaps and misreads"));
+    box.appendChild(el("p", null, gaps.length ? "A misread traces to the college's reading procedure, and the MAP team files it there, never against this record. A place where the catalog and the state's file disagree goes to the college." : "Nothing flagged for this program."));
+    if (gaps.length) {
+      box.appendChild(el("ul", null, gaps.map(function (g) {
+        return el("li", "cplpw-rgap", [el("span", "kind" + (/note/i.test(g.kind || "") ? " note" : ""), g.kind || ""), el("p", null, g.text || ""), g.where ? el("span", "trace", "Traces to: " + g.where) : null]);
+      })));
+    }
+    box.appendChild(el("p", "cplpw-rfoot", "Display build " + (disp.build || d.build || "") + ", read " + (disp.built || d.built || "") + "."));
     return box;
   }
 
@@ -3987,164 +3499,15 @@
     return d;
   }
 
-  function roepProgramCard(rec) {
-    var disp = rec.display, fig = disp.figure || {}, checks = disp.checks || {};
-    var m = roepMeasure(rec), tot = fig.total || {}, hasTot = tot.min != null;
-    // The degree total a page prints with general education where it prints no major total
-    // (record shape 5, Sam's Open Asks Sheet 78 card 2). The page names it and adds nothing.
-    var deg = (!hasTot && fig.degree && fig.degree.total && fig.degree.total.min != null) ? fig.degree : null;
-    var degWords = deg ? "the catalog prints no major total; the degree takes " + roepAmt(deg.total.min, deg.total.max, m)
-      + " with general education" + (deg.ge ? " (" + (deg.ge_pattern ? deg.ge_pattern + ", " : "") + roepAmt(deg.ge.min, deg.ge.max, m) + ")" : "") : "";
-    var card = el("section", "cplpw-rprog");
-    card.setAttribute("aria-label", rec.title + ", " + roepAward(rec));
-    var top = el("div", "top");
-    top.appendChild(el("div", null, [el("h2", null, rec.title || ""), el("div", "award", roepAward(rec) + " · " + rec.college)]));
-    /* Provenance only when a person has confirmed the record; otherwise the machine's 0-100 confidence, and no
-       not-yet line (Sam, 2026-11-30, 11:59 AM PT, call 3, which replaces Sheet 65 for the public card; S758). */
-    var cbar = checks.confidence_bar && typeof checks.confidence_bar.value === "number" ? checks.confidence_bar.value : null;
-    if (checks.checked) top.appendChild(el("span", "cplpw-rstatus", "Checked record"));
-    else if (cbar != null) top.appendChild(el("span", "cplpw-rstatus open", "Confidence " + cbar + " of 100"));
-    card.appendChild(top);
-    var proc = el("p", "procline");
-    proc.appendChild(document.createTextNode("Read from the "));
-    var catName = (rec.catalog_year ? rec.catalog_year + " " : "") + "catalog";
-    if (/^https:\/\//.test(rec.source_url || "")) {
-      // Never a bare "#": this dashboard routes its tabs on location.hash.
-      var a = el("a", null, catName);
-      a.href = rec.source_url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      proc.appendChild(a);
-    } else {
-      proc.appendChild(document.createTextNode(catName));
-    }
-    proc.appendChild(document.createTextNode(roepView.who === "college"
-      ? " by " + rec.college + "'s " + (ROEP_PLATFORM[rec.platform] || rec.platform || "catalog") + " reading procedure. Control number " + rec.control_number + "."
-      : ". Beta draft: confirm your plan with a counselor."));
-    card.appendChild(proc);
-
-    var meter = el("div", "cplpw-rmeter");
-    var label = el("div", "mlabel");
-    var upTo = Number(fig.up_to) || 0;
-    if (!upTo) {
-      label.appendChild(document.createTextNode("No course in this program can be earned through CPL at this college yet" + (hasTot ? "; the catalog prints " + roepAmt(tot.min, tot.max, m) : deg ? "; " + degWords : "") + "."));
-    } else if (hasTot) {
-      label.appendChild(document.createTextNode("Up to "));
-      label.appendChild(el("b", null, roepAmt(upTo, null, m)));
-      label.appendChild(document.createTextNode(" of the " + roepAmt(tot.min, tot.max, m) + " the catalog prints can be met through CPL."));
-    } else {
-      label.appendChild(document.createTextNode(deg ? degWords.charAt(0).toUpperCase() + degWords.slice(1) + "; " : "The catalog prints no program total; "));
-      label.appendChild(el("b", null, roepAmt(upTo, null, m)));
-      label.appendChild(document.createTextNode(" of the listed courses can be earned through CPL."));
-    }
-    meter.appendChild(label);
-    // The figure along a read map (Sam, open-asks sheet 47 card 9, as proposed): the display
-    // build follows the map's picks; the page states it and computes nothing.
-    var map = rec.display.map || {};
-    if (upTo && fig.path != null && map.status === "read") {
-      var along = el("div", "mlabel");
-      along.appendChild(document.createTextNode("Along the college's map: "));
-      along.appendChild(el("b", null, roepAmt(Number(fig.path) || 0, null, m)));
-      along.appendChild(document.createTextNode((hasTot ? " of the " + roepAmt(tot.min, tot.max, m) : "")
-        + ", taking the course the map names inside a choice and the CPL course where it leaves one open."));
-      meter.appendChild(along);
-    }
-    if (hasTot) {
-      var maxT = tot.max || tot.min;
-      var pct = maxT ? Math.min(100, (upTo / maxT) * 100) : 0;
-      var bar = el("div", "cplpw-rbar");
-      bar.setAttribute("role", "img");
-      bar.setAttribute("aria-label", roepAmt(upTo, null, m) + " of " + roepAmt(tot.min, tot.max, m) + " met through CPL");
-      var fill = el("span");
-      fill.style.width = pct.toFixed(1) + "%";
-      bar.appendChild(fill);
-      meter.appendChild(bar);
-      meter.appendChild(el("div", "cplpw-rlegend", [
-        el("span", null, [el("i", "cplpw-rkey cpl"), "Met through CPL, taking the CPL course wherever the catalog offers a choice"]),
-        el("span", null, [el("i", "cplpw-rkey"), "Taken in class"]),
-      ]));
-    }
-    card.appendChild(meter);
-
-    if (roepView.who === "college") {
-      var cov = checks.coverage || {};
-      var dl = el("dl", "cplpw-rchecks");
-      function row(dt, dd, miss) { dl.appendChild(el("div", null, [el("dt", null, dt), el("dd", miss ? "miss" : null, dd)])); }
-      row("Courses the state lists", (cov.placed != null ? cov.placed + " of " + cov.listed + " placed" : "Not measured")
-        + (cov.placed < cov.listed ? "; " + (cov.listed - cov.placed) + " the catalog does not require, each explained" : ""));
-      row("Catalog additions", checks.additions ? checks.additions + " printed in the catalog, not in the state's file" : "None");
-      var byDegree = checks.against === "degree";
-      row("Units", checks.arithmetic === "equal" ? (byDegree ? "With general education, add up to the degree total the catalog prints" : "Add up to the printed total")
-        : checks.arithmetic === "unstated" ? "The catalog prints no figure to check"
-        : byDegree ? "With general education, do not add up to the degree total the catalog prints"
-        : hasTot ? "Do not add up to the printed total" : "No printed total to check", checks.arithmetic !== "equal" && checks.arithmetic !== "unstated");
-      row("A person's reading", checks.reviewer === "ok" ? "Matches the catalog" : checks.reviewer === "fix" ? "Fixed by a procedure rerun" : "Not yet read");
-      card.appendChild(dl);
-    }
-    var careers = (rec.record.program || {}).careers || [];
-    if (careers.length) {
-      /* The careers the catalog names (Sam's rule 5, 2026-10-11: "our goal is to close the loop
-         on academic pathways to have them result in career opportunities") */
-      card.appendChild(el("p", "cplpw-rcareers", [el("b", null, "Careers the catalog names"), careers.join("; ") + "."]));
-    }
-    var outs = roepOutcomes(rec);
-    if (outs) card.appendChild(outs);
-    return card;
-  }
-
-  function roepSeg(labelText, id, options, current, onPick) {
-    var lab = el("div", "cplpw-rseglabel");
-    var lid = "cplpw-rseg-" + id;
-    var name = el("span", null, labelText);
-    name.id = lid;
-    lab.appendChild(name);
-    var seg = el("div", "cplpw-rseg");
-    seg.setAttribute("role", "group");
-    seg.setAttribute("aria-labelledby", lid);
-    options.forEach(function (o) {
-      var b = el("button", null, o[1]);
-      b.type = "button";
-      b.setAttribute("data-value", o[0]);
-      b.setAttribute("aria-pressed", String(o[0] === current));
-      b.addEventListener("click", function () { onPick(o[0]); });
-      seg.appendChild(b);
-    });
-    lab.appendChild(seg);
-    return lab;
-  }
-
-  function renderRoepProgram(root, rec, note) {
-    ensureRoepCss();
-    var wrap = el("div", "cplpw-roep");
-    if (!rec || !rec.display || !rec.record) {
-      wrap.appendChild(el("div", "cplpw-note", "This program's catalog record is unavailable; the display build did not load."));
-      clearNode(root);
-      root.appendChild(wrap);
-      return;
-    }
-    if (note) wrap.appendChild(el("div", "cplpw-note", note));
-    var lede = el("p", "rlede");
-    lede.appendChild(el("span", "rdraft", "Beta draft"));
-    lede.appendChild(document.createTextNode(" The program's requirements read from the college's own catalog (its program record), with the courses a learner can clear through credit for prior learning."));
-    wrap.appendChild(lede);
-
-    var controls = el("div", "cplpw-rcontrols");
-    controls.appendChild(roepSeg("Lay out", "lay", [["req", "By requirement"], ["term", "By term"]], roepView.lay,
-      function (v) { roepView.lay = v; renderRoepProgram(root, rec, note); }));
-    controls.appendChild(roepSeg("Viewer", "who", [["college", "College"], ["public", "Student or public"]], roepView.who,
-      function (v) {
-        roepView.who = v;
-        if (frame()) frame().say.view = v === "public" ? "student" : "college";   // one choice with View as
-        renderRoepProgram(root, rec, note);
-        sierraBeside();
-      }));
-    var ask = el("a", "cplpw-rask", "Ask Sierra");
+  /* The question Sierra is asked about this program: beside the page, in her side bar, when the bar has loaded; her own
+     page in a new tab only when it has not. */
+  function askAbout(rec) {
     var question = "What does the " + rec.title + " (" + roepAward(rec) + ") at " + rec.college
       + " require, and which of its courses can a learner clear through credit for prior learning?";
+    var ask = el("a", "cplpf-word cplpw-rask", "Ask Sierra about this program");
     ask.href = "sierra/?ask=" + encodeURIComponent(question);
     ask.target = "_blank";
     ask.rel = "noopener";
-    // Beside the page, in her side bar, when the bar has loaded; her own page in a new tab only when it has not.
     ask.setAttribute("aria-haspopup", "dialog");
     ask.addEventListener("click", function (e) {
       var B = window.CPL_SIERRA_BAR;
@@ -4153,34 +3516,137 @@
       closePanel();
       B.ask(question, ask);
     });
-    controls.appendChild(ask);
-    wrap.appendChild(controls);
+    return ask;
+  }
 
-    var progCard = roepProgramCard(rec);
-    progCard.appendChild(roepCerts(rec));
-    wrap.appendChild(progCard);
-    wrap.appendChild(roepStack(rec));
-    var grid = el("div", "cplpw-rgrid" + (roepView.who === "college" ? "" : " public"));
-    grid.appendChild(roepView.lay === "term" ? roepTermMap(rec) : roepRequirementMap(rec));
-    if (roepView.who === "college") grid.appendChild(roepGaps(rec));
-    /* The view and the course sidebar side by side, so the sidebar opens beside the view (openCourseSide). */
-    closeCourseSide(true);
-    getBar.opener = null;
-    var split = el("div", "cplpw-rsplit");
-    split.style.setProperty("--cplpw-side-w", side.w + "px");
-    split.appendChild(el("div", "cplpw-rmain", [grid]));
-    side.split = split;
-    wrap.appendChild(split);
-    var d = window.CPL_PATHWAYS_ROEP || {};
-    wrap.appendChild(el("p", "cplpw-rfoot", "Display build " + (rec.display.build || d.build || "") + ", read " + (rec.display.built || d.built || "")
-      + ". Every figure comes from the college's public catalog and the public MAP platform, the same facts Sierra quotes."));
-    clearNode(root);
-    root.removeAttribute("style");
-    /* The bottom bar's place: the last thing in the view, so it stays at the bottom of the window (openGetCreditBar). */
-    var barHost = el("div", "cplpw-gbar-host");
-    wrap.appendChild(barHost);
-    getBar.host = barHost;
-    root.appendChild(wrap);
+  /* ── The page itself, drawn by cpl_pathways_way.js: a pathway, or a program that stands alone ──
+     page: what is on screen. host, the holder it draws in; prog, the program asked for; rec, its record once read; more,
+     what the page says besides (a note, a failed read). wayAt names a stop with no record of its own (before,
+     apprenticeship, bachelor, career), as the address does. */
+  var page = { host: null, prog: null, rec: null, more: null, reviewer: false };
+  var wayAt = "";
+  var wayFigures = {};
+  var PARTS = {
+    tile: roepTile, equivalent: roepUnitNotes, outcomes: roepOutcomes, termMap: roepReadMap, stack: roepStack, certs: roepCerts,
+    checks: roepChecks, side: openSideBody, bar: openGetCreditBar, contacts: collegeContacts, online: cvcLookup,
+    mapLinks: function (name, college) { return mapLinksNode(name, college); },
+    // The bar and the sidebar belong to the page on screen; what an earlier one had open goes with it.
+    seat: function (split, bar) {
+      closeCourseSide(true);
+      getBar.opener = null; getBar.host = bar;
+      split.style.setProperty("--cplpw-side-w", side.w + "px");
+      side.split = split;
+    },
+    adopt: function (rec, code, info, opener) {
+      var full = roepAdoptChip(rec, code, info), c = full && full.firstChild._cpladp;
+      if (c) window.CPL_ADOPT_PANEL.open(opener, c.m, c.opts);
+    },
+    transfer: function (a, college) {
+      a.href = assistSendingUrl(college);
+      assistLoadFile(ASSIST_IDS_SRC, "CPL_ASSIST_INSTITUTIONS", function () { a.href = assistSendingUrl(college); });
+    }
+  };
+  function wayPage() { return frame() && window.CPL_PATHWAYS_WAY || null; }
+  function wayUp() { return !!(page.host && page.host.isConnected && wayPage() && shownIdent !== "none"); }
+  // What is written by hand for a program's pathway (cpl_pathways_data.js, `way`): on its degree, and on the certificates inside it.
+  function handFor(college, control) {
+    return ((window.CPL_PATHWAYS && window.CPL_PATHWAYS.programs) || []).filter(function (p) {
+      return p.way && choiceKey(p.college) === choiceKey(college) && [p.way.control].concat(p.way.fold || []).map(String).indexOf(String(control)) >= 0;
+    })[0] || null;
+  }
+  /* The college's pathway a program stands in (its file's `pathways`), or null: the one it heads, then the one with a
+     bachelor's, then the longest. */
+  function wayWith(college, control) {
+    var c = String(control);
+    function worth(w) { return (w.id === c ? 4 : 0) + (w.stops.some(function (s) { return s.level === "bachelor"; }) ? 2 : 0) + w.stops.length / 1000; }
+    return (stackCache.ways[college] || []).filter(function (w) { return (w.stops || []).some(function (s) { return String(s.control_number) === c; }); })
+      .sort(function (a, b) { return worth(b) - worth(a); })[0] || null;
+  }
+  /* What the lists say of another program of the pathway: its open record, else what was read for the pathway, else the
+     index's counts. null: the list holds no record of it, so its stop opens nothing. */
+  function wayFacts(college, control) {
+    var id = roepId(college, control), r = roepTable.records[id];
+    if (r) return { figure: r.display.figure, counts: r.display.counts, program: r.record.program, blocks: r.record.blocks };
+    var row = null;
+    if (roepTable.index) {
+      row = roepTable.index.filter(function (x) { return String(x.control_number) === String(control) && x.college === college; })[0];
+      if (!row) return null;
+    }
+    return wayFigures[id] || (row && row.counts ? { counts: row.counts } : {});
+  }
+  // The other programs of the pathway, in one read: their totals, the credit on them and the careers their catalogs name.
+  function readWayFigures(college, control) {
+    var w = wayWith(college, control);
+    var ask = (w ? w.stops : []).filter(function (s) {
+      var id = roepId(college, s.control_number);
+      return s.control_number && s.record !== false && String(s.control_number) !== String(control) && !wayFigures[id] && !roepTable.records[id];
+    }).map(function (s) { return String(s.control_number); });
+    if (!ask.length) return Promise.resolve(false);
+    return roepGet("/program_requirement_records?select=control_number,figure:display->figure,counts:display->counts,careers:record->program->careers,degree_total:record->program->degree_total&college=eq." +
+      encodeURIComponent(college) + "&control_number=in." + encodeURIComponent("(" + ask.map(roepQ).join(",") + ")")).then(function (rows) {
+      (rows || []).forEach(function (r) {
+        if (r && r.control_number) wayFigures[roepId(college, r.control_number)] = { figure: r.figure || {}, counts: r.counts || null, program: { careers: r.careers || [], degree_total: r.degree_total || null } };
+      });
+      return true;
+    }).catch(function () { return false; });
+  }
+  function wayK() {
+    var rec = page.rec, prog = rec || page.prog || {}, college = prog.college || "", control = String(prog.control_number || ""), hand = handFor(college, control), more = page.more || {};
+    var L = lastRender, home = !!(L && L.header && L.root && L.root.contains(page.host));
+    var bs = hand && hand.way.bachelor && window.CPL_PATHWAYS.programs.filter(function (p) { return p.id === hand.way.bachelor; })[0];
+    return {
+      rec: rec, college: college, control: control, title: prog.title || "", award: prog.award || "", way: wayWith(college, control), at: wayAt, hand: hand && hand.way, entry: hand, bs: bs || null,
+      facts: function (c) { return wayFacts(college, c); }, trained: rec ? certGroups(rec, certCache.colleges[college]).trained : [],
+      student: roepView.who === "public", reviewer: !!roepSession(), note: more.note || "", failed: more.failed || "",
+      again: function () { openRoepProgram(page.host, page.prog); }, bare: !home, open: openStop, P: PARTS, said: sierraBeside,
+      ask: function () { return askAbout(rec); },
+      others: roepPrograms().some(function (p) { var c = p.display && p.display.counts; return c && c.here > 0 && p.college === college; }) ? function () { goTo({ college: college, f: "here" }); } : null
+    };
+  }
+  /* Another stop: the page stays where it is, the press keeps the keyboard's place, and the stop has its own address. A
+     degree whose page is drawn by hand opens there. */
+  function openStop(to) {
+    var L = lastRender, college = (page.rec || page.prog || {}).college, control = to.control || String((page.rec || page.prog || {}).control_number || "");
+    if (to.id) { goTo({ college: college, id: to.id }); return; }
+    if (L && L.stay && L.stay(control, to.stop || "")) { writeAddress(false, true); return; }
+    goTo({ college: college, control: control, at: to.stop || "" });
+  }
+  function drawWay(root, prog, rec, more) {
+    var W = wayPage();
+    ensureRoepCss();
+    page = { host: root, prog: prog || rec, rec: rec || null, more: more || null, reviewer: !!roepSession() };
+    if (!W) {   // the page's own files did not load: what the program is, and its catalog
+      clearNode(root);
+      var href = rec && /^https:\/\//.test(rec.source_url || "") ? el("a", "cplpw-rgo", "Open its catalog page") : null;
+      if (href) { href.href = rec.source_url; href.target = "_blank"; href.rel = "noopener noreferrer"; }
+      root.appendChild(el("div", "cplpw-note", [((rec || prog || {}).title || "This program") + "’s page could not be drawn just now. Reload the page to try again. ", href]));
+      return;
+    }
+    var k = wayK();
+    if (!k.bare) lastRender.header();
+    W.draw(root, k);
+    if (!k.bare) sierraBeside();
+  }
+  function redrawWay() { drawWay(page.host, page.prog, page.rec, page.more); }
+  // A file that landed after the page was drawn changes the header, the stops and the fold of programs, and nothing a reader has open.
+  function refreshWay() {
+    var W = wayPage(), k;
+    if (!wayUp() || !page.rec) return;
+    k = wayK();
+    if (!k.bare) lastRender.header();
+    W.refresh(k);
+  }
+  function renderRoepProgram(root, rec, note) {
+    if (!rec || !rec.display || !rec.record) {
+      drawWay(root, rec || {}, null, { failed: "This program’s catalog record is unavailable; the display build did not load." });
+      return;
+    }
+    var college = rec.college, late = stackCache.colleges[college] === undefined || certCache.colleges[college] === undefined;
+    drawWay(root, rec, rec, note ? { note: note } : null);
+    var token = roepOpening;
+    function landed() { if (token === roepOpening && page.rec === rec) refreshWay(); }
+    if (late) { stackFor(college).then(function () { return readWayFigures(college, rec.control_number); }).then(landed); certsFor(college).then(landed); }
+    else readWayFigures(college, rec.control_number).then(function (any) { if (any) landed(); });
   }
 
   // ── Directory card renderer ───────────────────────────────────────────────
@@ -5226,6 +4692,7 @@
     spot = to.view || "list";
     if (spot === "front" && F) F.say.guided = false;
     pickedCollege = to.college || "";
+    wayAt = to.at || "";
     if (pickedCollege) shareChoice(pickedCollege);
     wantPath = to.id ? { id: to.id } : to.control ? { control: String(to.control) } : null;
     shownIdent = null; shownItem = null; mineOpen = false;
@@ -5250,7 +4717,12 @@
   function framePressed(what) {
     var F = frame(), L = lastRender;
     if (!L) return;
-    if (what === "view") { viewerAsSaid(); if (viewUp()) render(L.root, L.data, L.live, L.dir, L.liveNote); return; }
+    if (what === "view") {
+      viewerAsSaid();
+      if (viewUp()) render(L.root, L.data, L.live, L.dir, L.liveNote);
+      else if (wayUp()) redrawWay();
+      return;
+    }
     sierraBeside();
     var at = F.say.guided ? L.root.querySelector(".cplpf-guide") : F.parts().ask;
     if (at) at.focus({ preventScroll: true });
@@ -5265,13 +4737,8 @@
     if (!old) box.insertBefore(strip, box.firstChild);
   }
   function sierraLine(student) {
-    var L = listMem.L, it = shownIdent !== "none" ? shownItem : null, c = it && it.prog.display && it.prog.display.counts;
-    if (it && it.kind !== "roep") return "Each stop on this pathway shows the courses it asks for and the credit that counts.";
-    if (it) {
-      if (!student && c && c.adopt) return "Look for the word Adopt. Those courses could take one more credential.";
-      if (c && c.here) return student ? "The CPL mark shows each course your training can earn. Press one." : "The CPL mark shows each course that already earns credit here.";
-      return "Every course is listed under the requirement it meets.";
-    }
+    var L = listMem.L, it = shownIdent !== "none" ? shownItem : null;
+    if (it) return it.kind === "roep" && wayUp() ? wayPage().line(wayK()) : "Each stop on this pathway shows the courses it asks for and the credit that counts.";
     if (L.lens === "creds") return "Each row is one credential, with the credit a college awards for it.";
     if (L.lens === "colleges") return "Each row is one college. Open one to see its programs.";
     if (L.found) return "Each row is one program. The one with the most credit comes first.";
@@ -5287,11 +4754,12 @@
      reports it, so a sign-in link returns to it:
        #cpl-pathways, the front page; /guide, Sierra's guide; /programs[/<filter>], /credentials and /colleges, the
        lists of the whole state; /search/<words>[/credentials], a search;
-       /college/<name>[/pathway/<id> | /record/<control number> | /none | any list part above][/term][/public][/curate][/mine]
-     college: the College select. pathway: a featured map or a baccalaureate, by its id. record: a catalog record, by
-     its control number (at the named college when one is). none: No pathway chosen. term and public: a catalog
-     record's By term and Student or public. curate: the CCR and membership views' college side. mine: the My College
-     section open. */
+       /college/<name>[/pathway/<id> | /record/<control number>[/<stop>] | /none | any list part above][/term][/public][/curate][/mine]
+     college: the College select. pathway: a featured map or a baccalaureate, by its id; one whose stops are written by
+     hand on a record (cpl_pathways_data.js, `way`) opens that record's page. record: a catalog record, by its control
+     number (at the named college when one is). stop: a stop of its pathway with no record of its own, before,
+     apprenticeship, bachelor or career. none: No pathway chosen. term and public: a catalog record's map term by term
+     open, and the Student side. curate: the CCR and membership views' college side. mine: the My College section open. */
   function listParts() {
     var L = listMem.college === pickedCollege ? listMem.L : {}, q = L.found ? String(L.q || "").trim() : "";
     if (q) return ["search", q].concat(L.lens === "creds" ? ["credentials"] : []);
@@ -5308,7 +4776,7 @@
     if (viewOf("front") && (!shownItem || shownIdent === "none")) p = p.concat(listParts());
     // The List is the college's own view (#cpl-pathways/college/<name>); a pathway open on it adds its own part.
     if (shownIdent !== "none" && shownItem && shownItem.prog) {
-      if (shownItem.kind === "roep") p.push("record", shownItem.prog.control_number);
+      if (shownItem.kind === "roep") { p.push("record", shownItem.prog.control_number); if (wayAt) p.push(wayAt); }
       else if (shownItem.prog.id) p.push("pathway", shownItem.prog.id);
     }
     if (shownItem && shownItem.kind === "roep" && shownIdent !== "none") {
@@ -5323,8 +4791,8 @@
   /* The address bar names the view on screen, so a student or a counselor can copy a link to a pathway (2026-12-27).
      A list, a college or a pathway opened is a step, so the browser's Back returns to where it was opened from; a change
      of filter, layout, viewer or fold rewrites the step in hand, as rename does. opened: a press that opened a view, a
-     step even from one list to another (a search to every program). A pathway still waited for keeps the address it came
-     by. */
+     step even from one list to another (a search to every program), and so is another stop of a pathway. A pathway still
+     waited for keeps the address it came by. */
   function placeOf(h) {
     h = h.replace(/\/(none|term|public|curate|mine)(?=\/|$)/g, "").replace(/\/(search\/[^\/]+|programs(\/[^\/]+)?|credentials|colleges)(?=\/|$)/g, "/list");
     return h.replace(/(\/list)+$/, /\/college\//.test(h) ? "" : "/list");
@@ -5350,7 +4818,11 @@
   document.addEventListener("change", function (e) { if (e.target && e.target.closest && e.target.closest("#" + ROOT_ID)) setTimeout(writeAddress, 0); }, true);
   /* The pathway an address names, held until a render lists it: a catalog record can arrive with the table's list,
      after the first render. Any pick of the reader's drops it. */
-  var wantPath = null, arrivedCollege = false;
+  var wantPath = null, arrivedCollege = false, renamed = false;
+  // A pathway whose stops are written by hand on a record: its own id opens that record's page, under the record's address.
+  function handWay(id) {
+    return ((window.CPL_PATHWAYS && window.CPL_PATHWAYS.programs) || []).filter(function (p) { return p.id === id && p.way && p.way.control; })[0] || null;
+  }
   /* An arrival is read on a visit: the first, one after another tab, or a new address. The header's unlock re-fires
      cpl-tab-activated for the open tab; that is no visit, so a view switched to since stays. */
   var away = true, seenHash = null;
@@ -5364,6 +4836,7 @@
     for (var i = 0; a && i < a.length; i++) {
       var w = a[i], v = a[i + 1];
       if (/^(college|pathway|record|search)$/.test(w) && v) { plan[w] = v; any = true; i++; continue; }
+      if (/^(before|apprenticeship|bachelor|career)$/.test(w) && plan.record) plan.at = w;
       if (/^(guide|programs|credentials|colleges|none|term|public|curate|mine)$/.test(w)) { plan.words[w] = true; any = true; }
       if (w === "programs" && v && filterShown(v)) { plan.f = v; i++; }
     }
@@ -5374,7 +4847,7 @@
     // What the address names is the whole view: the rest takes its default, and a typed search starts fresh.
     shareSeen = window.CPL_COLLEGE_CHOICE; sharePending = false;   // the address wins over an older shared choice
     pickedCollege = plan.college || ""; arrivedCollege = !!plan.college;
-    pickedQuery = "";
+    pickedQuery = ""; wayAt = plan.at || "";
     shownIdent = null; shownItem = null;
     wantPath = plan.words.none ? { none: true } : plan.pathway ? { id: plan.pathway } : plan.record ? { control: plan.record } : null;
     if (!plan.words.guide) openList(pickedCollege, { words: plan.search, f: plan.f, lens: plan.words.credentials ? "creds" : plan.words.colleges ? "colleges" : "" }, true);
@@ -5388,8 +4861,9 @@
   }
   /* Resolves wantPath against this render's items; a catalog record not yet listed waits for the table's list. */
   function takeWant(items) {
-    var wp = wantPath;
+    var wp = wantPath, hand = wp && wp.id && handWay(wp.id);
     if (!wp) return;
+    if (hand) { wantPath = wp = { control: String(hand.way.control), of: hand }; pickedCollege = pickedCollege || hand.college; renamed = true; }
     var hit = null;
     if (wp.none) hit = "none";
     items.forEach(function (it, j) {
@@ -5623,10 +5097,22 @@
       if (listMem.college === "") add(q ? sentence(q) : everyOne(), { words: q, f: q ? "" : L.f, lens: L.lens });
       if (pickedCollege) add(pickedCollege, { college: pickedCollege });
       if (q && listMem.college && !it) add(sentence(q), {});
-      if (it && it.prog) add(it.prog.title || it.prog.program || "This pathway", {});
+      var up = it && it.kind === "roep" && wayPage(), head = up ? up.head(wayK()) : null;
+      if (it && it.prog) add(head ? head.title : it.prog.title || it.prog.program || "This pathway", {});
+      if (up) { F.set({ shape: "small", trail: trail, title: head.title, lead: head.lead, views: true, ask: true }); return; }
       F.set({ shape: title ? "flat" : "slim", trail: trail, title: title || "", lead: lead || "", views: false, ask: true });
       sierraBeside();
     }
+    lastRender.header = header;
+    // Another stop of the pathway on screen, drawn in its place: false when the list holds no record of it.
+    lastRender.stay = function (control, at) {
+      var j = -1;
+      items.forEach(function (it, n) { if (j < 0 && it.kind === "roep" && String(it.prog.control_number) === String(control) && choiceKey(it.prog.college) === choiceKey(pickedCollege)) j = n; });
+      if (j < 0 || !wayUp()) return false;
+      wayAt = at; shownIdent = itemIdent(items[j], j); shownItem = items[j];
+      openRoepProgram(page.host, items[j].prog);
+      return true;
+    };
     // The whole list on screen, by the name the trail gives it.
     function everyOne() { return { creds: "Every credential", colleges: "Every college" }[listMem.L.lens] || "Every program"; }
     function idxsFor(college) {
@@ -5660,15 +5146,22 @@
     function show(i) {
       if (i === -1 || !items[i]) { showList(); return; }
       var it = items[i];
+      if (it.prog.way && !single) {   // the featured row of a pathway drawn on its record opens that record's page
+        for (var r = 0; r < items.length; r++) {
+          if (items[r].kind === "roep" && String(items[r].prog.control_number) === String(it.prog.way.control) && choiceKey(items[r].prog.college) === choiceKey(it.prog.college)) { it = items[r]; i = r; break; }
+        }
+      }
       collegeOf(i);
       if (shownIdent === "none") viewerAsSaid();
       shownIdent = itemIdent(it, i); shownItem = it;
-      header();
+      var own = it.kind === "roep" && !!wayPage();   // it draws its own header, and its trail is the way back
+      if (!own) header();
+      picker.row.hidden = own;
       roepOpening++; // a record read still in flight no longer owns the view
       clearNode(body);
       var college = pickedCollege;
       var holder = el("div", "cplpw-path");
-      if (single) {
+      if (single || own) {
         body.appendChild(holder);
       } else {
       var back = document.createElement("button");
@@ -5687,11 +5180,12 @@
       }
       if (it.kind === "directory") renderDirectory(holder, it.prog, dir, directory, dir ? null : liveNote);
       else if (it.kind === "roep") openRoepProgram(holder, it.prog);
-      else if (it.prog.kind === "ladder") renderLadder(holder, it.prog, null, openById);
+      else if (it.prog.way) drawWay(holder, { title: it.prog.title, college: it.prog.college, control_number: it.prog.way.control }, null, { failed: "This pathway’s record could not be read just now." });
       else renderProgram(holder, it.prog, live, liveNote);
     }
     function showList() {
-      shownIdent = "none"; shownItem = null;
+      shownIdent = "none"; shownItem = null; wayAt = "";
+      picker.row.hidden = false;
       roepOpening++;
       clearNode(body);
       if (!pickedCollege) {
@@ -6073,6 +5567,7 @@
     var start = single ? 0 : -1;
     if (shownIdent && shownIdent !== "none") items.forEach(function (it, j) { if (itemIdent(it, j) === shownIdent) start = j; });
     show(start);
+    if (renamed && !wantPath) { renamed = false; if (!owed) writeAddress(true); }
     if (owed && !wantPath) { owed = false; writeAddress(); arrived(); }
   }
   // The note a failed list read leaves above the pathway: the catalog records shown
@@ -6094,6 +5589,8 @@
   function roepIndexLanded() {
     var L = lastRender;
     if (!L || !L.root || L.root.isConnected === false) return;
+    // A program on screen keeps what its reader has open: the list behind it is read again when they go back to it.
+    if (wayUp() && page.rec && page.reviewer === !!roepSession()) { refreshWay(); return; }
     render(L.root, L.data, L.live, L.dir, L.liveNote);
     nameHere();
   }
@@ -6215,7 +5712,7 @@
     // pathway waits for the files it is drawn from. A failed load leaves the tab opening on its List.
     function withViews(next) {
       if (viewOf("front") || !hasLoader()) { next(); return; }
-      var left = 3;
+      var left = 4;
       function landed() {
         if (--left) return;
         if (sideNamed) viewerAsSaid();
@@ -6225,6 +5722,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_frame.js", "CPL_PATHWAYS_FRAME", landed);
       window.CPL_TABS.loadScript("cpl_pathways_front.js", "CPL_PATHWAYS_FRONT", landed);
       window.CPL_TABS.loadScript("cpl_pathways_guide.js", "CPL_PATHWAYS_GUIDE", landed);
+      window.CPL_TABS.loadScript("cpl_pathways_way.js", "CPL_PATHWAYS_WAY", landed);
     }
     withViews(function () { withDirectory(function () { withRoep(function () { withList(withCer); }); }); });
   }
@@ -6245,7 +5743,6 @@
     _renderMembership: renderMembership,
     _memCourseRow: memCourseRow,
     _memQualCard: memQualCard,
-    _renderLadder: renderLadder,
     _renderRoepProgram: renderRoepProgram,
     _roepPrograms: roepPrograms,
     _openRoepProgram: openRoepProgram,
@@ -6258,8 +5755,6 @@
     _certCache: certCache,
     _cleanDesc: cleanDesc,
     _ccrWho: function () { return ccrWho; },
-    _ladderBlocks: ladderBlocks,
-    _certificateFigures: certificateFigures,
     _collegeStatus: collegeStatus,
     _paintCollegeStatus: paintCollegeStatus,
     _readCollegeStatus: readCollegeStatus,
