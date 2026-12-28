@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 198 (Dec 28, 16:54Z)
+
+- **Re-grounded after the 17th compact** (ten memories, shared memory page, rulings of Dec 26 to 28, COBIx's comments); its line on #3358 is posted (8157595241). COBIx had not answered on the front end at 16:54Z; I draw from the concept below and fold its ideas in when they come.
+- **#5677 (draft) is the Request Adopt helper's pull request.** It conflicts with `main` in one file, `tests/cpl_pathways_side_panels.test.js` (#5666 changed it too); the helper (`a7124ffda2cba038d`, worktree `fold`, still at work) is told to merge `main` in once and settle it.
+- **#5678 and #5679:** test runs in progress, nothing red so far.
+- **Building the mock now:** `$S/front_mock/` (`data.py` writes `data.json`; `page.html` is the page; `shot.js` takes the pictures). Look rules from the design skill: no capitals-only labels, no line of small facts joined by dots, no arrows on links, no row of identical cards; one bold thing (the ridge of colleges), all else quiet. Artifact: build the page self-contained first, then read `describe_type` of the Design type and choose it or a plain page.
+
 ## NEWEST STATE, 197 (Dec 28, 16:53Z): THE CONCEPT FOR THE FRONT-END MOCK (also `$S/front_mock/CONCEPT.md`)
 
 Job sentence: in one look, a Chancellor's Office leader can tell how far CPL has come toward 2030 and which colleges carried it, and open the one thing they came for.
