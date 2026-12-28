@@ -182,7 +182,7 @@ async function readDrawnGrounds(page, words) {
       let worst = null;
       (w.boxes || []).forEach(([x, y, wide, tall]) => {
         const l = Math.max(0, Math.floor(x)), t = Math.max(0, Math.floor(y)), dx = Math.min(cv.width - l, Math.ceil(wide)), dy = Math.min(cv.height - t, Math.ceil(tall));
-        if (dx < 1 || dy < 1) return;
+        if (dx < 1 || dy < 1 || t + dy > 16000) return;   // past the largest picture the browser draws, a photograph is blank
         const d = g.getImageData(l, t, dx, dy).data;
         for (let i = 0; i < d.length; i += 4) {
           const over = [w.fg.r, w.fg.g, w.fg.b].map((v, k) => v * w.fg.a + d[i + k] * (1 - w.fg.a));
@@ -420,6 +420,10 @@ function CONTRAST() {
      an image (which we genuinely cannot read) stays unmeasurable. Doing this
      matters here: Sierra's entire header is a gradient, so "unmeasurable" would
      permanently excuse the h1, the role line and the only link above the fold. */
+  /* The stops say what a gradient holds, never where. A light in one corner of a header failed every white word at its other end (2026-12-28: 428 false
+     findings), and a stop that lets the ground through, or a picture beside the gradient, can pass a word that nobody can read. Those words are
+     read from their own pixels (readDrawnGrounds); a word with no box on the photograph keeps the answer of its worst stop. */
+  const asksPixels = (found, stops, bgImage) => !found.pass || stops.some((c) => c.a < 1) || /url\(/.test(bgImage);
   const gradientStops = (bgImage) => {
     if (!/gradient\(/.test(bgImage)) return null;
     const stops = (bgImage.match(/\b(?:rgba?|color|oklab|oklch|lab|lch)\([^)]+\)/g) || []).map(parse).filter(Boolean);
@@ -529,13 +533,13 @@ function CONTRAST() {
     fg = { r: fg.r, g: fg.g, b: fg.b, a: fg.a * opacity };
 
     // walk up for an opaque background, compositing translucent layers
-    let bg = null, stops = null, image = false, layers = [];
+    let bg = null, stops = null, image = false, layers = [], ground = "";
     let q = el;
     while (q) {
       const qs = getComputedStyle(q);
       if (qs.backgroundImage && qs.backgroundImage !== "none") {
         stops = gradientStops(qs.backgroundImage);
-        if (stops) break;
+        if (stops) { ground = qs.backgroundImage; break; }
         image = true; break;                       // a real image — we cannot read it
       }
       const c = parse(qs.backgroundColor);
@@ -571,10 +575,19 @@ function CONTRAST() {
       const r = ratio(composited, base);
       if (r < worst) { worst = r; worstBg = base; worstFg = composited; }
     });
-    results.push({ el: label, ratio: Math.round(worst * 100) / 100, need, pass: worst >= need - 0.005,
-                   size: Math.round(size * 10) / 10, text,
-                   fg: worstFg ? hex(worstFg) : null, bg: worstBg ? hex(worstBg) : null,
-                   over: stops ? `gradient (worst of ${candidates.length} stops)` : "solid" });
+    const found = { el: label, ratio: Math.round(worst * 100) / 100, need, pass: worst >= need - 0.005,
+                    size: Math.round(size * 10) / 10, text,
+                    fg: worstFg ? hex(worstFg) : null, bg: worstBg ? hex(worstBg) : null,
+                    over: stops ? `gradient (worst of ${candidates.length} stops)` : "solid" };
+    if (stops && asksPixels(found, stops, ground)) {
+      const ink = inkBoxes(el, cs);
+      if (ink.share < 0.5) seen.delete(label + "|" + cs.color);
+      if (ink.covered) covered.push({ el: label, text });
+      if (ink.covered || ink.spoken) { notPainted.push(label); return; }
+      unmeasurable.push({ el: label, color: cs.color, why: "a gradient", fg, need, size, text, boxes: ink.boxes, stop: found });
+      return;
+    }
+    results.push(found);
   });
   return { results, unmeasurable, notPainted, covered, unread };
 }
@@ -869,8 +882,9 @@ function MOTION(known) {
         if (width === widths[0]) {
           const c = await page.evaluate(CONTRAST);
           const drawn = c.unmeasurable.length ? await readDrawnGrounds(page, c.unmeasurable) : [];
-          c.unmeasurable = c.unmeasurable.filter((u, i) => !drawn[i]);
-          c.results.push(...drawn.filter(Boolean));
+          const unseen = c.unmeasurable.filter((u, i) => !drawn[i]);
+          c.unmeasurable = unseen.filter((u) => !u.stop);
+          c.results.push(...drawn.filter(Boolean), ...unseen.filter((u) => u.stop).map((u) => u.stop));
           const fails = c.results.filter((x) => !x.pass);
           fails.forEach((f) => note(route.name, `contrast  ${f.ratio}:1 (needs ${f.need}) ${f.fg || "?"} on ${f.bg || "?"} ${f.el} ${f.size}px [${f.over}] "${f.text}"`));
           c.unmeasurable.forEach((u) => note(route.name, `contrast  unmeasurable: ${u.el} ${u.color} — ${u.why}`));

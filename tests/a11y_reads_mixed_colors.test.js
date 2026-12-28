@@ -4,7 +4,8 @@
 // another color without a line in the report, so a page could read "all pairs meet AA" with its palest words never looked at (found on SkyView's header, #5687).
 // Guards, on the check's own reader of a color, with the browser's canvas drawn by hand (jsdom has none):
 //   (1) rgb() and rgba() read as before; (2) color(srgb ...) reads to the same numbers; (3) any other color goes through the browser's canvas;
-//   (4) what no browser reads is null, and the word is counted and named as a finding, never passed over; (5) a gradient's stops in those colors count too.
+//   (4) what no browser reads is null, and the word is counted and named as a finding, never passed over; (5) a gradient's stops in those colors count too;
+//   (6) and (7) a word on a gradient is read from its own pixels where the stops cannot say.
 const fs = require("fs"), path = require("path");
 const SRC = fs.readFileSync(path.join(__dirname, "..", "scripts", "a11y.js"), "utf8");
 const results = [];
@@ -29,6 +30,16 @@ check("\u2b50 (4) a word whose color is not read is counted and named, never pas
 const stops = new RegExp(SRC.match(/bgImage\.match\(\/(.+?)\/g\)/)[1], "g");
 check("(5) a gradient's stops count in every color it can be written in",
   ("linear-gradient(90deg, color(srgb 0 0.1 0.2) 0%, rgb(1, 2, 3) 50%, oklab(0.5 0 0) 100%)".match(stops) || []).length === 3);
+
+// A gradient's stops say what it holds, never where, so the word's own pixels decide where the stops fail it or cannot be trusted (2026-12-28).
+const rule = SRC.match(/const asksPixels = (.+?);\n/);
+const asks = rule && new Function("return " + rule[1])();
+const solid = [{ a: 1 }, { a: 1 }];
+check("\u2b50 (6) a word its gradient's worst stop fails is read where it stands", asks && asks({ pass: false }, solid, "linear-gradient(red, blue)") === true);
+check("\u2b50 (6) so is a word on a stop that lets the ground through, or beside a picture", asks && asks({ pass: true }, [{ a: 1 }, { a: 0.4 }], "linear-gradient(red, blue)") === true && asks({ pass: true }, solid, 'url("a.png"), linear-gradient(red, blue)') === true);
+check("(6) a word every solid stop passes needs no photograph", asks && asks({ pass: true }, solid, "linear-gradient(red, blue)") === false);
+check("\u2b50 (7) a word with no box on the photograph keeps its worst stop's answer, and none is dropped",
+  /const unseen = c\.unmeasurable\.filter\(\(u, i\) => !drawn\[i\]\);/.test(SRC) && /unseen\.filter\(\(u\) => u\.stop\)\.map\(\(u\) => u\.stop\)/.test(SRC) && /c\.unmeasurable = unseen\.filter\(\(u\) => !u\.stop\);/.test(SRC));
 
 let bad = 0;
 for (const [n, ok, why] of results) if (!ok) { bad++; console.log("FAIL " + n + (why !== undefined ? "  [" + JSON.stringify(why).slice(0, 200) + "]" : "")); }
