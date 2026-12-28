@@ -49,7 +49,7 @@
     IN + " .cplpyc-bar { border:2px solid var(--seal-blue-text); border-radius:14px; overflow:hidden; }",
     IN + " .cplpyc-bar .cplpw-gbar-top { border-bottom:0; padding:16px 28px 4px; }",
     "#tab-cpl-pathways .cplpyc-bar .cplpw-gbar-top h3, " + IN + " .cplpyc-bar .what { font-size:1.2rem; font-weight:700; color: var(--text-strong); }",
-    IN + " .cplpyc-bar .cplpw-gbar-top .w { gap:0 .3em; }",
+    IN + " .cplpyc-bar .cplpw-gbar-top { flex-wrap:nowrap; } " + IN + " .cplpyc-bar .cplpw-gbar-top .w { gap:0 .3em; }",
     IN + " .cplpyc-bar .cplpw-gbar-body { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr) minmax(360px, 1.1fr); gap:28px; padding:12px 28px 24px; align-items:start; background: var(--surface-opaque); height:clamp(300px, 52vh, 560px); }",
     IN + " .cplpyc-bar .cplpw-gbar-body .list, " + IN + " .cplpyc-bar .page { min-width:0; font-size:1rem; }",
     IN + " .cplpyc-bar .page { display:flex; flex-direction:column; gap:6px; height:100%; min-height:300px; }",

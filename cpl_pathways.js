@@ -1030,7 +1030,7 @@
     ".cplpw-cside-body:focus-visible, .cplpw-gbar-body:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:-3px; }",
     ".cplpw-cside-body p { margin:0; overflow-wrap:anywhere; }",
     ".cplpw-cside-body .grp { color: var(--text-muted); }",
-    "@media (max-width: 899px) { .cplpw-cside { position:fixed; z-index:9001; top:0; right:0; bottom:0; max-height:none; max-width:100vw; width:min(100vw, var(--cplpw-side-w, 348px)); border-radius:0; } .cplpw-cside-grip { left:0; } #tab-cpl-pathways .cplpw.cplpw-sided { z-index:9001; } }",
+    "@media (max-width: 899px) { .cplpw-cside { position:fixed; z-index:9001; top:0; right:0; bottom:0; max-height:none; max-width:100vw; width:min(100vw, var(--cplpw-side-w, 348px)); border-radius:0; } .cplpw-cside-grip { left:0; } #tab-cpl-pathways #cpl-pathways-root .cplpw.cplpw-sided { z-index:9001; } }",
     /* The bottom bar: the college's landing page in a frame, below the view (Sam, 2026-11-24 and 11-27). */
     /* The host sticks, so the bar stays at the bottom of the window; a bar stuck inside its own host sat at the end of
        the page, and opening it took the reader away from the course (2026-12-27). */
