@@ -1,0 +1,472 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 5. The 60 department pages above the programs whose records hold no outcomes, each of which prints one list of outcomes in its Learning Outcomes tab and says it applies to every certificate and degree of the program (Criminal Justice, read on December 27, is read again because that read cut its list at 3,000 characters), and 5 program pages, to see whether a program prints outcomes of its own. Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Victor Valley College",
+ "questions": {
+  "outcomes": "The department's learning outcomes, under their heading, and the programs the page lists.",
+  "program": "Whether the program's own page prints outcomes of its own."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 6000,
+ "panel_chars": 20000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/3d-animation/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/adapted-physical-education/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/adult-home-economics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/agriculture-natural-resources/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/allied-health/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/american-sign-language/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/architecture/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/art-design/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/athletics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/automotive-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/aviation/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/biological-science/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/business-administration/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/business-education-technologies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/business-real-estate/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/calgetc/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/child-development/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/commercial-drivers-license/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/communication-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/computer-information-science/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/construction-manufacturing-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/cosmetology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/criminal-justice/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/emergency-medical-certification/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/emergency-medical-services/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/engineering/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/english-second-language/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/entrepreneurship/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/ethnic-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/fine-arts/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/fire-technology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/geography/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/global-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/guidance/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/health/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/history/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/human-services/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/kinesiology-dance/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/kinesiology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/liberal-arts/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/manufacturing-logistics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/math-science/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/mathematics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/nursing/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/paralegal-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/pharmacy-technician/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/philosophy/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/photography/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/physical-therapy-services/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/physics/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/political-science/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/psychology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/religious-studies/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/respiratory-therapy/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/restaurant-management/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/sociology/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/theater-arts/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/welding/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/work-force-preparation/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/nursing/nursing-as/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/automotive-technology/automotive-technology-as/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/cosmetology/manicuring-academy-ccn/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/respiratory-therapy/respiratory-therapy-ca/",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/business-administration/management-ca/",
+   "capture_view": true
+  }
+ ]
+}
