@@ -604,15 +604,25 @@ def capture_text(got: dict) -> str:
 
 
 DROPPED_CAP = 3000       # characters of each tab panel the capture leaves out, printed
+# A plan may raise it ("panel_chars"), as it may the caps above: Victor Valley's Criminal Justice page keeps 5,273
+# characters of outcomes in such a tab, and the read of 2026-12-27 lost the end of the list (S880).
+DROPPED_CAP_MAX = 40000
 
 
-def dropped_panels(got: dict) -> list[list]:
+def dropped_panels(got: dict, cap: int = DROPPED_CAP) -> list[list]:
     """The tab panels hidden_tabs_text() leaves out (no course named, or a course index),
     so a read shows what the capture never sees: MiraCosta's Computer Studies Degrees tab
-    (689 characters, S445) was one."""
+    (689 characters, S445) was one. A panel longer than `cap` says how many characters it left."""
     from _program_requirements_pilot import hidden_tabs_text
-    return [[(t.get("label") or t.get("id") or "")[:60], (t.get("text") or "")[:DROPPED_CAP]]
-            for t in got.get("tabPanels") or [] if not hidden_tabs_text({"tabPanels": [t]})]
+    out = []
+    for t in got.get("tabPanels") or []:
+        if hidden_tabs_text({"tabPanels": [t]}):
+            continue
+        text = t.get("text") or ""
+        if len(text) > cap:
+            text = "%s\n(%d more characters)" % (text[:cap], len(text) - cap)
+        out.append([(t.get("label") or t.get("id") or "")[:60], text])
+    return out
 
 
 def unfolded(text: str, cap: int = CAPTURE_LINES) -> str:
@@ -801,7 +811,7 @@ def cq_access(errors: list, answered: bool) -> str:
 def read_one(reader, url: str, pattern: re.Pattern, cache: dict, expand: bool = False,
              rows: str | None = None, network: bool = False, network_hosts: tuple = (),
              network_find: tuple = (), capture_view: bool = False, cq_catalog: int = 0,
-             selects: bool = False, cq_outcomes: bool = False) -> dict:
+             selects: bool = False, cq_outcomes: bool = False, panel_chars: int = DROPPED_CAP) -> dict:
     """One page through the census's Reader (or the pilot's PDF reader), with
     its text, its links and the excerpts around the plan's keywords."""
     from _program_requirements_pilot import read_pdf, pdfminer_pages
@@ -846,7 +856,7 @@ def read_one(reader, url: str, pattern: re.Pattern, cache: dict, expand: bool = 
                     out["h1"] = page.get("h1")   # the heading a site_pages pin binds on (S720)
                     out["tab_panels"] = [[(t.get("label") or t.get("id") or "")[:60], len(t.get("text") or "")]
                                          for t in page.get("tabPanels") or []]
-                    out["dropped_panels"] = dropped_panels(page)
+                    out["dropped_panels"] = dropped_panels(page, panel_chars)
                 else:
                     page = reader.page.evaluate(TEXT_JS)
                     out["text"] = page.get("text") or ""
@@ -1125,7 +1135,8 @@ def main(argv: list[str] | None = None) -> int:
                                    cq_catalog=int(target.get("cq_catalog") or 0)
                                    if (target.get("cq_view") or target.get("cq_outcomes")) and not parent else 0,
                                    cq_outcomes=bool(target.get("cq_outcomes")) and not parent,
-                                   selects=bool(target.get("selects")) and not parent)
+                                   selects=bool(target.get("selects")) and not parent,
+                                   panel_chars=plan_cap(plan, "panel_chars", DROPPED_CAP, DROPPED_CAP_MAX))
                 if target.get("frame_check") and not parent and rec.get("access") == "ok":
                     rec["frame"] = frame_headers(reader, rec.get("final_url") or url)
                 rec["answers"] = target.get("answers") or []

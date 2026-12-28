@@ -372,6 +372,12 @@ check("ACCT 1 · Accounting I · 3 Units" in _buf.getvalue(), "a plan without pd
 dp = cpr.dropped_panels(got)
 check([d[0] for d in dp] == ["Search"] and dp[0][1].startswith("Search the catalog"),
       "the capture view lists each tab panel the capture leaves out, with its text")
+_tab = {"tabPanels": [{"label": "LEARNING OUTCOMES", "text": "a" * 5273}]}
+check(cpr.dropped_panels(_tab)[0][1] == "a" * cpr.DROPPED_CAP + "\n(2273 more characters)",
+      "a left-out tab past the cap says how many characters it left (Victor Valley's Criminal Justice, 5,273)")
+check(cpr.dropped_panels(_tab, cpr.plan_cap({"panel_chars": 20000}, "panel_chars", cpr.DROPPED_CAP,
+                                            cpr.DROPPED_CAP_MAX))[0][1] == "a" * 5273,
+      "a plan raises the cap of a left-out tab, so its outcomes print whole")
 
 # ── network_find (S484): the stretch of a long body around each string the plan names ──
 body = "x" * 3000 + '"code":"ENGM 622","lectureHours":{"min":108}' + "y" * 3000 + '"lectureHours":0'
