@@ -27,6 +27,7 @@ S652's review rule: a new rule runs first against records whose answer is alread
   * a later plan's record is right in either state (p-test-asserts-other-pr-absent-s721): Long Beach City 41220 sat
     off the gap's shape as S703 read it, and S731's plan s731c rescored it and collected it with this gap, which adds
     one to stands and one to the recall's gap count; each state is pinned whole, and any other move fails;
+  * a record filed since that holds the gap is named here with its figures (S880: San Francisco's Cal-GETC 45768);
   * the s703w plan names only programs the committed census lists as units_unequal, none held out, and its
     pre-read, guarded UPDATE and rollback name exactly the plan's rows;
   * the colleges held from tonight's plan (lane 1's six, worker levers' five, worker peralta's four) and the parked
@@ -221,10 +222,20 @@ check(lp["hand_held"] == 29 and lp["hand_held_flagged_by_lists_claim"] == 28
       "lists_claim flags %d of the 29 hand-held records (%s)" % (lp["hand_held_flagged_by_lists_claim"],
                                                                 lp["hand_held_not_flagged"]))
 check(not any(m["college"] in HELD_S703 for m in res["moved"]), "the dry run moves no record at a held college")
+# S880 filed City College of San Francisco's Cal-GETC certificate 45768 (the batch hand_filed_20261228_missing). Its areas
+# print figures that add to its printed 34 units, and the one course of Area 1A carries 4 units where the area prints 3,
+# so it holds this gap with its claim standing: one more record in the recall, and none in the census the plan read.
+with open(os.path.join(ROOT, "kb", "program_requirements_college", "city_of_san_francisco", "records", "45768.json"),
+          encoding="utf-8") as fh:
+    calgetc = json.load(fh)
+check(NG.held_answer(calgetc) == GAP and NG.lists_claim(calgetc) == "stands"
+      and NG._lists_shape(calgetc) == ((35.0, 51.0), (34.0, 34.0), ["Area 1A: English Composition"]),
+      "San Francisco's Cal-GETC 45768 holds the gap: %s" % (NG._lists_shape(calgetc),))
+filed_since = 1
 rc = res["recall"]
-check(rc["wrong"] == 0 and rc["by_answer"].get(GAP, 0) == 21 + plus,
+check(rc["wrong"] == 0 and rc["by_answer"].get(GAP, 0) == 21 + plus + filed_since,
       "the plain recall with the new rule: right %d, wrong %d, the gap held on %d (%d)"
-      % (rc["right"], rc["wrong"], 21 + plus, rc["by_answer"].get(GAP, 0)))
+      % (rc["right"], rc["wrong"], 21 + plus + filed_since, rc["by_answer"].get(GAP, 0)))
 
 with open(os.path.join(ROOT, "kb", "receipts", "program_requirement_records_named_gaps_2026-11-22_s703w.json"),
           encoding="utf-8") as fh:
