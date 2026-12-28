@@ -1,5 +1,5 @@
 {
- "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt. rechecks holds one row a record that is still empty after its college's batch, written by kb/_program_outcomes_add.py from the receipts: reason says whether the college prints no outcomes for it (college_prints_none) or only another program's (only_another_programs_set_is_printed), and look_again names the catalog year to read next.",
+ "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt. rechecks holds one row a record that is still empty after its college's batch, written by kb/_program_outcomes_add.py from the receipts: reason says whether the college prints no outcomes for it (college_prints_none) or only another program's (only_another_programs_set_is_printed), or whether none of its pages that were read says which department the program is in (department_not_known), and look_again names the catalog year to read next.",
  "read_date": "2026-12-27",
  "colleges": 25,
  "records_with_no_outcomes": 2826,
@@ -293,7 +293,18 @@
      "access": "ok",
      "read": "college-page-read run 52156348010",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/",
+     "pages": 65,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52309505323",
+     "date": "2026-12-28"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/victor_valley.json"
    ]
   },
   {
@@ -408,7 +419,24 @@
      "access": "ok",
      "read": "college-page-read run 52161091538",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52311035822",
+     "date": "2026-12-28"
+    },
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879",
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52312957149",
+     "date": "2026-12-28"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/el_camino.json"
    ]
   },
   {
@@ -478,7 +506,18 @@
      "access": "ok",
      "read": "college-page-read run 52156348010",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/",
+     "pages": 64,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52307883873",
+     "date": "2026-12-28"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/mt_san_jacinto.json"
    ]
   },
   {
@@ -583,7 +622,26 @@
      "access": "ok",
      "read": "college-page-read run 52156348010",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/",
+     "pages": 30,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52307021836",
+     "date": "2026-12-28"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/",
+     "pages": 2,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52309505323",
+     "date": "2026-12-28"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/sierra.json"
    ]
   },
   {
@@ -876,7 +934,42 @@
      "access": "ok",
      "read": "college-page-read run 52159988192",
      "date": "2026-12-27"
+    },
+    {
+     "url": "https://canadacollege.edu/",
+     "pages": 1,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52307883873",
+     "date": "2026-12-28"
+    },
+    {
+     "url": "https://canadacollege.edu/",
+     "pages": 26,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52311035822",
+     "date": "2026-12-28"
+    },
+    {
+     "url": "https://canadacollege.edu/",
+     "pages": 24,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52312957149",
+     "date": "2026-12-28"
+    },
+    {
+     "url": "https://canadacollege.edu/",
+     "pages": 6,
+     "status": 200,
+     "access": "ok",
+     "read": "college-page-read run 52314258378",
+     "date": "2026-12-28"
     }
+   ],
+   "outcomes_read_to": [
+    "kb/program_outcomes_printed/ca_ada.json"
    ]
   },
   {
@@ -1078,8 +1171,9 @@
   }
  ],
  "rechecks_by_reason": {
-  "college_prints_none": 165,
-  "only_another_programs_set_is_printed": 5
+  "college_prints_none": 158,
+  "only_another_programs_set_is_printed": 8,
+  "department_not_known": 4
  },
  "rechecks": [
   {
@@ -2553,7 +2647,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2564,7 +2658,7 @@
    "award": "A.A. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2575,7 +2669,7 @@
    "award": "A.A. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2584,9 +2678,9 @@
    "control_number": "08688",
    "title": "Alcohol & Drug Studies",
    "award": "A.S. Degree",
-   "reason": "college_prints_none",
+   "reason": "department_not_known",
    "why": "the catalog has no page for its department, and its record was read from the general education requirements",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2597,7 +2691,7 @@
    "award": "A.A- T Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2606,9 +2700,9 @@
    "control_number": "02483",
    "title": "Business Administration",
    "award": "A.S. Degree",
-   "reason": "college_prints_none",
+   "reason": "department_not_known",
    "why": "the catalog lists no degree of this name; its record was read from the section of Business Office Administration",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2617,9 +2711,9 @@
    "control_number": "02489",
    "title": "Business Office Administration",
    "award": "A.S. Degree",
-   "reason": "college_prints_none",
+   "reason": "only_another_programs_set_is_printed",
    "why": "the college's list for Office Administration is by option (Management, Office Systems), and the catalog's degree has no options now",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2630,7 +2724,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for Physical Science, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2641,7 +2735,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for General Science, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2652,7 +2746,7 @@
    "award": "A.A. Degree",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for General Studies, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2661,9 +2755,9 @@
    "control_number": "31319",
    "title": "Commercial Music",
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "reason": "college_prints_none",
+   "reason": "only_another_programs_set_is_printed",
    "why": "the one outcome the college prints for Music is, in its own words, for the AA degree or transfer, not for a certificate",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2672,9 +2766,9 @@
    "control_number": "43815",
    "title": "Piano Teaching",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "reason": "college_prints_none",
+   "reason": "only_another_programs_set_is_printed",
    "why": "the one outcome the college prints for Music is, in its own words, for the AA degree or transfer, not for a certificate",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2685,7 +2779,7 @@
    "award": "Noncredit program",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for Allied Health, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2696,7 +2790,7 @@
    "award": "Noncredit program",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for Pathways to Academic Success, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2707,7 +2801,7 @@
    "award": "Noncredit program",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for Pathways to Academic Success, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2718,7 +2812,7 @@
    "award": "Noncredit program",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for Allied Health, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2729,7 +2823,7 @@
    "award": "Noncredit program",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for Allied Health, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2738,9 +2832,9 @@
    "control_number": "45290",
    "title": "Cal-GETC",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "reason": "college_prints_none",
+   "reason": "department_not_known",
    "why": "the catalog puts it under no department",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2751,7 +2845,7 @@
    "award": "Noncredit program",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for Adult High School Diploma, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2762,7 +2856,7 @@
    "award": "Noncredit program",
    "reason": "college_prints_none",
    "why": "the college's lists of outcomes have none for Pathways to Academic Success, the department the catalog puts it under",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2773,7 +2867,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes; the plan of 2021 to 2022 that it links sets the program's goals and reports each class's results",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2784,7 +2878,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2795,7 +2889,7 @@
    "award": "A.A. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2806,7 +2900,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2817,7 +2911,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2828,7 +2922,7 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2839,7 +2933,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2850,7 +2944,7 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2861,7 +2955,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2872,7 +2966,7 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2883,7 +2977,7 @@
    "award": "A.S. Degree",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2892,9 +2986,9 @@
    "control_number": "19708",
    "title": "Preparation for Academic Scholarship and Success (PASS)",
    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-   "reason": "college_prints_none",
+   "reason": "department_not_known",
    "why": "the college's list of degrees puts it under General Studies, which has no page of its own",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2905,7 +2999,7 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2916,7 +3010,7 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2927,7 +3021,7 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2938,7 +3032,7 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   },
   {
@@ -2949,7 +3043,7 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
-   "looked": "2026-12-27",
+   "looked": "2026-12-28",
    "look_again": "2027-28"
   }
  ]

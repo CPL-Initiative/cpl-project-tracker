@@ -851,6 +851,9 @@ LIVE_CHECK = {
                               ("reedley", 192, "28T00:01", "eight"), ("merritt", 70, "28T00:01", "eight"), ("santa_ana", 69, "28T00:01", "eight"),
                               ("cuesta", 54, "28T00:01", "eight"), ("irvine_valley", 49, "28T00:01", "eight"),
                               ("feather_river", 44, "28T00:01", "eight"), ("hartnell", 92, "28T00:01", "eight"), ("foothill", 43, "28T00:01", "eight"))}
+# Round 5 was checked by its control numbers alone; the statement's own expression was not tried on its rows.
+LIVE_CHECK.update({slug: {"read_at": "2026-12-28T14:39Z", "rows_with_no_outcome": n, "same_records_as_committed": True}
+                   for slug, n in (("sierra", 73), ("mt_san_jacinto", 114), ("victor_valley", 185), ("el_camino", 162), ("ca_ada", 51))})
 # After the load: the read-back's own answer for a college (rows, with_outcomes, outcomes), with read_at and apply_run.
 LIVE_RESULT: dict[str, dict] = {
     slug: {"rows": rows, "with_outcomes": rows, "outcomes": outcomes, "read_at": "2026-12-28T00:29Z", "apply_run": run}
@@ -1064,12 +1067,17 @@ def dump(obj) -> str:
 # ── the records still empty, for the next catalog year ───────────────────────
 LEADS = os.path.join(HERE, "program_outcomes_leads.json")
 NEXT_CATALOG = "2027-28"
+LOOKED = {slug: "2026-12-28" for slug in BY_DEPARTMENT}          # the day a college's pages were read, where it is not the first day
 
 
 def recheck_reason(slug: str, cn: str, why: str) -> str | None:
     """A bare name for why a record is left with none, or nothing for one a new catalog cannot fill (it has no live row)."""
     if why == NOT_LIVE:
         return None
+    if cn in PAIRS.DEPARTMENT_LEFT.get(slug, {}):
+        return PAIRS.DEPARTMENT_LEFT[slug][cn][0]
+    if why in (DEPARTMENT_UNKNOWN, DEPARTMENT_UNREAD):
+        return "department_not_known"
     if slug == "rio_hondo" and cn in RH_NOT_THIS_AWARD:
         return "only_another_programs_set_is_printed"
     if "is another program's (" in why:
@@ -1085,7 +1093,7 @@ def rechecks() -> list[dict]:
             reason = None if s["holds"] else recheck_reason(slug, s["control_number"], s["why"])
             if reason:
                 out.append({"college": COLLEGES[slug]["college"], "slug": slug, "control_number": s["control_number"], "title": s["title"],
-                            "award": s["award"], "reason": reason, "why": s["why"], "looked": DASHED, "look_again": NEXT_CATALOG})
+                            "award": s["award"], "reason": reason, "why": s["why"], "looked": LOOKED.get(slug, DASHED), "look_again": NEXT_CATALOG})
     return out
 
 

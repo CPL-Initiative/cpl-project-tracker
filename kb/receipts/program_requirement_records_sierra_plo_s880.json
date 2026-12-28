@@ -4158,7 +4158,11 @@
   }
  ],
  "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql through kb/migrations/.apply: its Sierra College statement empties the 70 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_sierra_20261227'.",
- "live_check_before": null,
+ "live_check_before": {
+  "read_at": "2026-12-28T14:39Z",
+  "rows_with_no_outcome": 73,
+  "same_records_as_committed": true
+ },
  "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_sierra_20261227') group by college order by college;",
  "live_select_expected": {
   "rows": 70,
