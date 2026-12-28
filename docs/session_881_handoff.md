@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 209 (Dec 28, 17:28Z): THE MOCK'S THIRD VERSION IS UP; THE TITLES MERGED
+
+- **The mock, version 3:** page version 1798478893-98d2 (17:28Z), all of Sam's four changes in, contrast and the accessibility check clean in eight states each. Its source: vault 1127 (open, merge it). Sam is told in this turn's closing message, with the question whether to build COBI's front end from it. Still no go.
+- **#5679 merged 17:25:31Z (`8c41cc8a6`).** Next, in this order: (1) the titles' `.apply` pull request, two lines: `file=kb/migrations/2026-12-28_s880_mid_titles.sql`, `name=s880_mid_titles`, after a fresh live read that the 284 rows still hold their before-values; it needs COBIx's look (`cobix-review`, a Ready line once `test` is green); (2) `scratchpad/docs_dec28.py` in the worktree `links` (add a row for Sam's words on the second version, `r-front-end-no-sun-gray-tone-topo-lines-lighter-sky-sam-2026-12-28`); (3) #5674's `.apply` only after the titles' has run; (4) a site build and a live look.
+
 ## NEWEST STATE, 208 (Dec 28, 17:26Z): SAM ON THE SECOND VERSION, TYPED ABOUT 9:26 AM PT
 
 - **Sam's words:** *"looks great! love the seal and downward light. take out the sun since we have the downward light and add a bit of gray tone to the mountains and faint topo map lines...maybe the sky gets just a touch lighter as it approaches the ridgeline..."* Praise and four changes; not yet a go to build COBI live.
