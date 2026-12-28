@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 182 (Dec 28, 15:19Z by the clock)
+
+- **M-ID titles, worktree `ladders`, branch `claude/m-id-titles-s880` (pushed, no PR):** the rules are in the code: no FIRE title (`plan()`), adaptive or adapted stays (`judge()`, reason `adaptive_stays`), and a new title that fewer than half of the courses use is held (`fewer_than_half_use_it`, the 78). **Owed once the last batch is answered:** `kb/mid_titles_out/2026-12-28/answers.json` (the yes ids, and the ones Sam keeps: 112 ENGL M1350 so far) read by `plan()`, so a change Sam kept or never answered is a hold; take out the three `2026-12-28_s880_mid_titles*` files and `plan.json`, rebuild with the tool, `--check`, tests for the three rules (each red when its rule is taken out), `check_generated.sh`, PR with `cobix-review`.
+- **Sam's rule is filed:** `cpl_memory` `r-m-id-titles-fire-and-adaptive-stay-sam-2026-12-28` (verified, his typed words), and the line for `docs/reference/sam_rulings.md` is owed with that PR.
+- **Look at with their batches:** 177, 178 and 300 are CRIM titles with *firearms* (no fire titles, so the rule does not cover them); 300 (CRIM M1097) would drop *Tactical Firearms*.
+- **#5666:** the build still runs at 15:19Z.
+
 ## NEWEST STATE, 181 (Dec 28, 15:15Z by the clock), after the 13th compact
 
 - **Batch 5 (122 to 152 without 136) is with Sam**, asked at 15:14Z. On the answer: `answers.json`, then `python3 $S/titles/batch.py next 30`.
