@@ -109,6 +109,8 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## SAM, typed Dec 28 at about 8:16 AM PT: *"Approve 153 to 182"* → BATCH 6 APPROVED, NONE LEFT OUT: 174 approved, 12 kept, 115 left; batch 7 shown next (`python3 $S/titles/batch.py next 30`)
+
 ## SAM, typed Dec 28 at about 8:15 AM PT: *"y all"* → BATCH 5 APPROVED (122 to 152 without 136, a fire title): 144 approved, 12 kept, 145 left; batch 6 shown next (`python3 $S/titles/batch.py next 30`)
 
 ## SAM, typed Dec 28 at about 8:13 AM PT: *"Show the 220 programs"* → THE 220 PROGRAMS FILED BY HAND UNDER 80 SHOW THEIR COUNTS, EACH WITH ITS LOW BAR AND FLAG (it replaces the December 16 hold; the same words COBIx relayed at 16:04Z)
