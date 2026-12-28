@@ -31,6 +31,7 @@ const URL_ = "https://cpl-initiative.github.io/cpl-project-tracker/";
 const GIVEN = {
   cobi_nav: "kind key label parent sort_order hidden orgs pinned audience updated_at".split(" "),
   item_raci: "item_type item_id raci scope updated_at".split(" "),
+  item_raci_names: "item_type item_id raci scope updated_at".split(" "),   // the same matrix by name (tests/matrix_names.test.js)
   item_updates: "id item_type item_id body raw scope created_at edited_at".split(" "),
   project_lifecycle: "project_id state reason updated_at".split(" "),
 };
@@ -40,6 +41,8 @@ const SEED = {
   team_members: [{ id: 1, name: "Responsible One", email: "", role: "Lead" }, { id: 2, name: "Accountable One", email: "", role: "Dean" }],
   item_raci: [{ item_type: "project", item_id: "1.1", raci: { R: [{ name: "Responsible One", email: "" }], A: [], C: [], I: [] },
     scope: "program", updated_at: "2026-10-01T10:00:00Z", updated_by: UNASKED }],
+  item_raci_names: [{ item_type: "project", item_id: "1.1", raci: { R: [{ name: "Responsible One" }], A: [], C: [], I: [] },
+    scope: "program", updated_at: "2026-10-01T10:00:00Z" }],
   item_updates: [
     { id: 11, item_type: "activity", item_id: "3", body: "The June summary.", raw: null, author: UNASKED, scope: "program", created_at: "2026-06-29T10:00:00Z", edited_at: null },
     { id: 21, item_type: "project", item_id: "1.1", body: "The older note.", raw: null, author: UNASKED, scope: "program", created_at: "2026-07-02T10:00:00Z", edited_at: null },

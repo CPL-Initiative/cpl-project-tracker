@@ -499,6 +499,7 @@
     "map_users_taxonomy.test.js": 28,
     "map_users_view_address.test.js": 13,
     "master_report.test.js": 29,
+    "matrix_names.test.js": 109,
     "military_partnerships_ui_pass.test.js": 6,
     "mission_control.test.js": 38,
     "mq_sections.test.js": null,
