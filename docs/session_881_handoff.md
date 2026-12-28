@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 216 (Dec 28, 17:45Z): A HINT OF YELLOW SUNLIGHT FROM THE CORNER
+
+- **Sam's words:** *"love it! i like the darker version. can you add just a hint of yellow sunlight coming down from the corner along with the white light?"* (`r-front-end-hint-of-yellow-sunlight-sam-2026-12-28`). Mock base version `1798479832-6ed6`. Add a faint warm layer to `.beam` in `front_mock/page.html` (light and dark), rerun contrast, axe and pictures, update the page, tell the front's helper (`ac2efbceaac1da660`). *Darker version* is read as the new deep blue sky; say so, and that COBI can open in its Dark setting if that is what was meant.
+
 ## NEWEST STATE, 215 (Dec 28, 17:43Z): ONE BLUE SKY ALL ACROSS (THE MOCK'S FIFTH VERSION)
 
 - **Sam, about 9:42 AM PT:** *"lets lose the sky drama on the right side of the view and stick with the left side blue sky all across. it lets the downward light do it's work and doesn't distract..."* (`r-front-end-plain-blue-sky-all-across-sam-2026-12-28`). Done: the painting shows only in the First Light greeting; every college name is white and stands in clear sky (`refine12.py` to `refine14.py`); contrast and accessibility pass in eight states. The front's helper was told at once.
