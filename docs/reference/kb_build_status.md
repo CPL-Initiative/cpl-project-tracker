@@ -310,6 +310,7 @@ Research Experience" listed every college's MATH 31 — Plane Trig, Precalc, etc
 
 **Descriptions.** ⓘ modal shows the full record + an **editable description**.
 A C-ID or CCN shows its official text, always (Sam, 2026-12-27; `kb/official_descriptions.py`).
+A college's text shows without its raw codes and opening lines (`kb/description_text.py`, S880).
 Elsewhere, precedence per id: curated (`kb_curation` field **`description`** — added to
 `_apply_curation.py` FIELDS) > existing layer (minted "representative/modal",
 synthesized cluster, C-ID/CCN reference) > **raw `CatalogDescription` fallback**.

@@ -16,9 +16,14 @@ text under the label "C-ID" until this rule.
 
 A row whose id carries two numbers ("CHEM 150, CHEM 160 S") shows both texts, each led by its number. A C-ID or CCN with no official text on
 file keeps the text it had and is labeled NO_OFFICIAL, never as official; the build prints those by name.
+
+A COLLEGE'S TEXT passes through kb/description_text.py on its way to the page: raw codes out, and the opening lines that are not the course
+(number and title, prerequisite, units, hours) taken off. The official text never does.
 """
 import json
 import os
+
+import description_text
 
 REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference")
 NUMBERED = ("C-ID", "CCN-ID")   # the id_system of a row that carries an official number
@@ -62,8 +67,12 @@ def official(course_id, table):
 
 
 def choose(course_id, id_system, table, fallback):
-    """What a course shows: the official text; else `fallback` ({"d", "s"} or None), relabeled when the course carries an official number."""
+    """What a course shows: the official text; else `fallback` ({"d", "s"} or None) with its codes and opening lines off, relabeled when the course
+    carries an official number."""
     said = official(course_id, table)
-    if said or not fallback or id_system not in NUMBERED:
-        return said or fallback
+    if said:
+        return said
+    fallback = description_text.show(course_id, fallback)
+    if not fallback or id_system not in NUMBERED:
+        return fallback
     return {"d": fallback["d"], "s": NO_OFFICIAL}

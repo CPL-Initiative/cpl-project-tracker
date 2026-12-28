@@ -3,7 +3,7 @@
 
 COCI's CatalogDescription carries Excel's escapes for control characters (_x000D_, about 78,800 in the Nov 2026
 extract) and UTF-8 text read as cp1252, some of it twice ("studentâ€™s", "Ã‚Â" before a no-break space).
-kb/_build_coci_lookup.py's clean_desc undoes both at the build.
+kb/_build_coci_lookup.py undoes both at the build with kb/description_text.py's clean_desc (S880), which also takes out web tags and entities.
 
   1. clean_desc repairs each shape seen in the extract and leaves real accented text alone.
   2. The committed shards (coci_lookup_desc_*.js) carry no Excel escape and no mojibake marker, so a rebuild
@@ -52,8 +52,10 @@ for name, raw, want in CASES:
     check("(1) " + name, got == want, (raw, got, want))
 
 SRC = open(os.path.join(ROOT, "kb", "_build_coci_lookup.py"), encoding="utf-8").read()
-check("(1) the builder uses the one repair module (kb/_text_repair.py), not a copy",
-      "from _text_repair import fix_moji, fix_moji_runs" in SRC and "def _unmoji" not in SRC and "def fix_moji" not in SRC)
+DT = open(os.path.join(ROOT, "kb", "description_text.py"), encoding="utf-8").read()
+check("(1) the builder uses the one cleaner (kb/description_text.py), and that the one repair module (kb/_text_repair.py), not a copy",
+      "from description_text import clean_desc" in SRC and "from _text_repair import fix_moji, fix_moji_runs" in DT
+      and not re.search(r"def (?:_unmoji|fix_moji|clean_desc)\b", SRC) and not re.search(r"def (?:_unmoji|fix_moji)\b", DT))
 
 ARTIFACT = re.compile(r"_x[0-9A-Fa-f]{4}_|â€|Ã[\x80-\xbf‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]|Â(?![^\W\d_])")
 shards = sorted(glob.glob(os.path.join(ROOT, "coci_lookup_desc_*.js")))
@@ -66,6 +68,9 @@ for path in shards:
 check("(2) no committed description carries an Excel escape or a mojibake marker", not hits, hits[:5])
 
 print("\n%d/%d checks passed" % (N[0] - len(FAILS), N[0]), flush=True)
-# The official text on a C-ID or CCN course (kb/official_descriptions.py) has its own test; run it from here so CI covers it.
-r = __import__("subprocess").run([sys.executable, os.path.join(ROOT, "tests", "official_descriptions_test.py")])
-sys.exit(1 if FAILS or r.returncode else 0)
+# The text a common course shows (kb/description_text.py) and the official text on a C-ID or CCN course (kb/official_descriptions.py) have their own
+# tests; run them from here so CI covers them.
+red = [t for t in ("description_text_test.py", "official_descriptions_test.py")
+       if __import__("subprocess").run([sys.executable, os.path.join(ROOT, "tests", t)]).returncode]
+print("red: " + ", ".join(red) if red else "both green")
+sys.exit(1 if FAILS or red else 0)
