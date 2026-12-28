@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 229 (Dec 28, 19:05Z): THE TITLES ARE LIVE; ROUND 5'S APPLY IS NEXT
+
+- **Titles live and told to Sam:** the site serves main's course file since 19:04Z, and all 284 approved titles match it (`scratchpad/titles/live_titles.py`, 7,354 cards). The other three of the 287 went in with #5679. Still owed: one look at the page itself, and one of the 220 programs (Allan Hancock 05862).
+- **Merged 19:04Z:** #5682 (the front end's first pull request, `c1d161af3`) and #5683 (`e8e3d5ec7`). The front's helper knows and works on pull request 2.
+- **Round 5's apply:** worktree `plo`, branch `claude/plo-round-5-apply-s880` from `main`. It points `kb/migrations/.apply` at `kb/migrations/2026-12-27_s880_plo_round_5.sql` (name `s880_plo_round_5`), and carries `scratchpad/titles_receipt_applied.patch`. The live read of 19:07Z still finds 73, 114, 185, 162 and 51 records with no outcome at the five colleges, as committed. After the merge: the run, one live read, `LIVE_RESULT` in `kb/_program_outcomes_add.py`, word to Sam.
+- **#3358:** the line for the 23rd compact is comment 8161154318.
+
 ## NEWEST STATE, 228 (Dec 28, 19:04Z): THE SITE BUILD PASSED; THE TITLES ARE GOING UP
 
 - **Site build 52360116808 passed** (`8efef1e01`, 18:59Z). The new titles stand in main's `unified_courses_data.js` (*Marine Biology*, *Business Etiquette*, *Real Estate Appraisal*). Background `b2706zet9` (`scratchpad/titles/live_titles.py`) waits until the site serves that file and compares all 284; then **tell Sam**.
