@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 284 (Dec 28, 23:36Z): FOUR PULL REQUESTS OPEN
+
+- **#5701** (the switch, draft): waits for the helper's three checks and `test`; then I mark it ready. **#5702** (two sentences that follow the switch; needs COBIx's review): when `test` is green, post *Ready for COBIx review on <full sha>*. **#5703** (`claude/cid-listed-once-s880`: a C-ID is listed once when a card is merged into it; it comes before the plan for the 278 courses): its text says whether it needs a review. **#5700** (the 93 programs, draft): two points to settle, block 281.
+
 ## NEWEST STATE, 283 (Dec 28, 23:31Z): THE PLAN FOR THE 278 APPROVED COURSES IS BUILT, NOT APPLIED
 
 - **Branch `claude/two-course-moves-s880`, `0c602b2ab`, pushed, no pull request** (helper `a9231ddf06216a6bf`, finished; worktree `verify`). A move is a `merge_into` row on `kb_curation`, the row a person's Move writes: no id changes, no mint, no retirement, one file undoes it all. **205 rows for all 91 numbers** (151 earlier cards re-pointed, 43 single courses, 4 folded cards standing again as the new cards, 3 emptied cards folded, 2 shared cards joined, 2 titles). Built pages put all 278 courses on their homes.
