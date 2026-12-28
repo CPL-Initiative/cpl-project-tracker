@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 241 (Dec 28, 20:27Z): SAM SAYS WHAT CPL PATHWAYS ARE
+
+- **Sam, typed Dec 28, about 12:27 PM PT:** *"cpl pathways are really all CCC pathways and any with cpl opportunities available or adoptable embedded on the course cards. should be an opportunity for everyone to see what's already approved and what could be adopted or requested. there are still hundreds of certifications out there that haven't been evaluated for credit and could be, and hundreds that are yet to be adopted at the colleges..."*
+- So every pathway counts, and each course card shows three things: what is approved, what could be adopted, what could be requested. Check the live pages against that and close the gaps.
+
 ## NEWEST STATE, 240 (Dec 28, 20:22Z): SAM ASKS FOR THE PATHWAYS WITH NO CREDIT YET
 
 - **Sam, typed Dec 28, about 12:10 PM PT:** *"cpl pathways look great. how do i see the pathways that don't yet earn any credit?"* No filter shows them today: the Programs list has *CPL here*, *Could adopt* and *For consideration*. Answer with what works now (sort by CPL here), then add a filter, *No credit yet*, to `CPLPW_FILTERS` in `cpl_pathways.js` (its rule in `cplpwFilterPass`), and to the search page if it holds one for credit.
