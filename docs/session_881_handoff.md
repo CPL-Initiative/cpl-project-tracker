@@ -109,6 +109,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## SAM, typed Dec 28 at about 8:22 AM PT: *"y all"* → BATCH 7 APPROVED (183 to 212), NONE LEFT OUT: 204 approved, 12 kept, 85 left; batch 8 shown next (`python3 $S/titles/batch.py next 30`)
+
+- **State at 16:22Z (15th compact, re-grounded):** the fifth checkpoint, #5676, merged 16:20Z; its helper is done, three memory drafts in `$S/cp5/memory_rows.json` (not filed yet). **#5666:** `test` is green on `f05a098da3b2018db80cd2fb6411b5349fc97af0` and every generated file is current; left: the new title and body (20,053 programs, the ruling quoted; counts from `$S/display_work/compare_220.txt` and `join_220.py`), then the Ready line on that head. **The Request Adopt helper started 16:25Z** (`a7124ffda2cba038d`, worktree `fold`, branch on `4fcb07438`). The outcomes helper (`a1ee0af5e238e89b3`, worktree `plo`, #5674) still runs. **19,992 is not on the site yet:** the published list was built at 15:33Z; look again after the deploy of `4fcb07438` (`node $S/live15/look.js`, last line).
+
 ## SAM, typed Dec 28 at about 8:16 AM PT: *"Approve 153 to 182"* → BATCH 6 APPROVED, NONE LEFT OUT: 174 approved, 12 kept, 115 left; batch 7 shown next (`python3 $S/titles/batch.py next 30`)
 
 ## SAM, typed Dec 28 at about 8:15 AM PT: *"y all"* → BATCH 5 APPROVED (122 to 152 without 136, a fire title): 144 approved, 12 kept, 145 left; batch 6 shown next (`python3 $S/titles/batch.py next 30`)
