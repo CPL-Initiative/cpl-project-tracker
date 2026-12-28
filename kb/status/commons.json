@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-28T19:23:24Z",
+ "written_at": "2026-12-28T20:19:09Z",
  "rows": [
   {
    "key": "requirements",
@@ -253,8 +253,8 @@
    ],
    "procedures": [
     {
-     "n": 16385,
-     "words": "identities and 33,377 stand-alone courses on the canvas (the 2026-12-09 layout); 33,399 stand-alone in today's build",
+     "n": 16474,
+     "words": "identities and 33,395 stand-alone courses on the canvas (the 2026-12-28 layout); 33,399 stand-alone in today's build",
      "open": "https://cpl-initiative.github.io/cpl-project-tracker/prototype/skyview.html",
      "error": null
     },
