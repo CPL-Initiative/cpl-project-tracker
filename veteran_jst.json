@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-28T09:14:02.100802+00:00",
+  "scraped_at": "2026-12-28T14:41:38.266481+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
@@ -345,6 +345,11 @@
       "jst": 186,
       "star": true
     },
+    "Los Angeles Southwest College": {
+      "vets": 67,
+      "jst": 62,
+      "star": true
+    },
     "College of San Mateo": {
       "vets": 181,
       "jst": 182,
@@ -535,11 +540,6 @@
       "jst": 86,
       "star": true
     },
-    "Los Angeles Southwest College": {
-      "vets": 67,
-      "jst": 62,
-      "star": true
-    },
     "College of the Siskiyous": {
       "vets": 65,
       "jst": 36,
@@ -555,15 +555,15 @@
       "jst": 14,
       "star": false
     },
-    "Feather River College": {
-      "vets": 12,
-      "jst": 12,
-      "star": true
-    },
     "Taft College": {
       "vets": 29,
       "jst": 12,
       "star": false
+    },
+    "Feather River College": {
+      "vets": 12,
+      "jst": 12,
+      "star": true
     },
     "Imperial Valley College": {
       "vets": 561,
@@ -575,6 +575,11 @@
       "jst": 1,
       "star": false
     },
+    "Palomar College": {
+      "vets": 1091,
+      "jst": 0,
+      "star": false
+    },
     "Folsom Lake College": {
       "vets": 80,
       "jst": 0,
@@ -582,11 +587,6 @@
     },
     "Cosumnes River College": {
       "vets": 138,
-      "jst": 0,
-      "star": false
-    },
-    "Palomar College": {
-      "vets": 1091,
       "jst": 0,
       "star": false
     }

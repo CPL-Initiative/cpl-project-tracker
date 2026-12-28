@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-28T09:34:06+00:00",
+  "audit": "2026-12-28T14:53:03+00:00",
   "unified_titles": 6292
  },
  "rule": {
@@ -23,10 +23,10 @@
   "credentials": 319,
   "nothing_points": 56,
   "still_used": 319,
-  "reviewed": 11,
+  "reviewed": 22,
   "nothing_points_with_twin": 1,
-  "nothing_points_no_twin": 55,
-  "nothing_points_no_twin_only_local": 45,
+  "nothing_points_no_twin": 52,
+  "nothing_points_no_twin_only_local": 44,
   "with_twin": 106
  },
  "titles": {
@@ -37,7 +37,7 @@
    "used": false,
    "where": [],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": true
   },
   "AB MILLER HIGH SCHOOL- Business and Finance": {
@@ -891,7 +891,7 @@
     "title": "Boatworks 101 Apprenticeship Industry Recognized Training",
     "how": "already under the same title"
    },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Boatworks 101 Yacht Propulsion Systems": {
@@ -1399,7 +1399,7 @@
    "used": false,
    "where": [],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Carpenter’s Training Center CTCNC CARP 110": {
@@ -1673,7 +1673,7 @@
    "used": false,
    "where": [],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Carpenter’s Training Center CTCNC CARP 285": {
@@ -2956,7 +2956,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Credit by Exam ESL 121A Intermediate Reading and Writing": {
@@ -2980,7 +2980,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Credit by Exam ESL 130A Beginning Grammar for Reading and Writing": {
@@ -3004,7 +3004,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Credit by Exam ESL 131A Beginning Reading and Writing": {
@@ -3028,7 +3028,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Credit by Exam JAMS 12 Introduction to Photojournalism": {
@@ -3163,7 +3163,7 @@
     "title": "Credit by Exam: Spanish 2 (SPA-2)",
     "how": "already under the same title"
    },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "Credit by Industry Certification AUTO SDR Specified Diagnostic and Repair": {
@@ -3452,7 +3452,7 @@
     "course-credit listing"
    ],
    "twin": null,
-   "reviewed": false,
+   "reviewed": true,
    "only_local": true
   },
   "FONTANA HIGH SCHOOL- Emergency Medical Responder": {
@@ -4270,7 +4270,7 @@
     "title": "Auto LMR I & II (UC) -Rancho Alamitos High School",
     "how": "already under the same title"
    },
-   "reviewed": false,
+   "reviewed": true,
    "only_local": false
   },
   "SUMMIT HIGH SCHOOL- Business and Finance": {

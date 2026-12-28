@@ -8,19 +8,19 @@ window.CPL_FUNDING_PERF = {
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 58156,
-  "pa": 52587,
-  "ppa": 127,
+  "pe": 58218,
+  "pa": 52649,
+  "ppa": 128,
   "p2": 6892,
   "p3": 23590,
   "pp": 7,
-  "ppe": 138,
+  "ppe": 139,
   "pac": 11013,
   "ptc": 10268,
-  "pe_u": 1798181.2,
-  "pa_u": 315456.4,
-  "ppa_u": 819.0,
-  "ppe_u": 7626.0,
+  "pe_u": 1800895.2,
+  "pa_u": 316014.4,
+  "ppa_u": 826.0,
+  "ppe_u": 7650.0,
   "pac_u": 94394.2,
   "ptc_u": 87951.95,
   "p3_u": 153844.15,
@@ -1190,6 +1190,30 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 62,
+   "nc_transition": 1,
+   "nc_transition_coci": 0
+  },
+  "LA Swest": {
+   "pe": 62,
+   "pe_u": 2714.0,
+   "pa": 62,
+   "pa_u": 558.0,
+   "ppa": 0,
+   "ppa_u": 0.0,
+   "p2": 0,
+   "p3": 0,
+   "p3_u": 0.0,
+   "pp": 0,
+   "pp_u": 0.0,
+   "ppe": 0,
+   "ppe_u": 0.0,
+   "pac": 0,
+   "pac_u": 0.0,
+   "ptc": 0,
+   "ptc_u": 0.0,
+   "nc_exh": 0,
+   "nc_course": 0,
+   "nc_cdcp": 37,
    "nc_transition": 1,
    "nc_transition_coci": 0
   },
@@ -2711,7 +2735,7 @@ window.CPL_FUNDING_PERF = {
    "pa_u": 9166.5,
    "ppa": null,
    "ppa_suppressed": true,
-   "ppa_u": 38.5,
+   "ppa_u": 45.5,
    "p2": 521,
    "p3": 606,
    "p3_u": 7958.0,
@@ -2720,7 +2744,7 @@ window.CPL_FUNDING_PERF = {
    "pp_u": 3.0,
    "ppe": null,
    "ppe_suppressed": true,
-   "ppe_u": 222.5,
+   "ppe_u": 246.5,
    "pac": 611,
    "pac_u": 8012.0,
    "ptc": 605,
@@ -2825,13 +2849,6 @@ window.CPL_FUNDING_PERF = {
    "nc_course": 0,
    "nc_cdcp": 28,
    "nc_transition": 0,
-   "nc_transition_coci": 0
-  },
-  "LA Swest": {
-   "nc_exh": 0,
-   "nc_course": 0,
-   "nc_cdcp": 37,
-   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Marin": {
@@ -3524,6 +3541,13 @@ window.CPL_FUNDING_PERF = {
     "pe": 2238,
     "pa": 2235,
     "p3": 2235
+   }
+  },
+  "LA Swest": {
+   "Military": {
+    "pe": 62,
+    "pa": 62,
+    "p3": 0
    }
   },
   "LA Trade": {
@@ -4920,8 +4944,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 34645,
-   "pa": 30658,
+   "pe": 34707,
+   "pa": 30720,
    "p3": 3129
   },
   "Military | Other": {
@@ -4977,13 +5001,13 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1798181.2,
-   "pa_u": 315456.4,
+   "pe_u": 1800895.2,
+   "pa_u": 316014.4,
    "p3_u": 153844.15
   },
   "map": {
-   "pe_u": 1805807.2,
-   "pa_u": 316275.4,
+   "pe_u": 1808545.2,
+   "pa_u": 316840.4,
    "p3_u": 153922.65
   },
   "ratio": {
@@ -5060,6 +5084,7 @@ window.CPL_FUNDING_PERF = {
   "LA Harbor": true,
   "Allan Hancock": false,
   "Diablo Valley": true,
+  "LA Swest": true,
   "San Mateo": true,
   "Reedley College": true,
   "West Valley": true,
@@ -5097,17 +5122,16 @@ window.CPL_FUNDING_PERF = {
   "Ohlone": true,
   "Sacramento City": false,
   "Santa Barbara": true,
-  "LA Swest": true,
   "Siskiyous": false,
   "Lake Tahoe": false,
   "Orange Coast": false,
-  "Feather River": true,
   "Taft": false,
+  "Feather River": true,
   "Imperial": false,
   "Marin": false,
+  "Palomar": false,
   "Folsom Lake": false,
-  "Cosumnes River": false,
-  "Palomar": false
+  "Cosumnes River": false
  },
  "vet_star_as_of": "2026-12-28",
  "vet_star_threshold": 0.75,
@@ -5448,6 +5472,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 186,
    "pct": 0.9688
   },
+  "LA Swest": {
+   "vets": 67,
+   "jst": 62,
+   "pct": 0.9254
+  },
   "San Mateo": {
    "vets": 181,
    "jst": 182,
@@ -5632,11 +5661,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 0,
    "jst": 86
   },
-  "LA Swest": {
-   "vets": 67,
-   "jst": 62,
-   "pct": 0.9254
-  },
   "Siskiyous": {
    "vets": 65,
    "jst": 36,
@@ -5652,15 +5676,15 @@ window.CPL_FUNDING_PERF = {
    "jst": 14,
    "pct": 0.0347
   },
-  "Feather River": {
-   "vets": 12,
-   "jst": 12,
-   "pct": 1.0
-  },
   "Taft": {
    "vets": 29,
    "jst": 12,
    "pct": 0.4138
+  },
+  "Feather River": {
+   "vets": 12,
+   "jst": 12,
+   "pct": 1.0
   },
   "Imperial": {
    "vets": 561,
@@ -5672,6 +5696,11 @@ window.CPL_FUNDING_PERF = {
    "jst": null,
    "jst_suppressed": true
   },
+  "Palomar": {
+   "vets": 1091,
+   "jst": 0,
+   "pct": 0.0
+  },
   "Folsom Lake": {
    "vets": 80,
    "jst": 0,
@@ -5679,11 +5708,6 @@ window.CPL_FUNDING_PERF = {
   },
   "Cosumnes River": {
    "vets": 138,
-   "jst": 0,
-   "pct": 0.0
-  },
-  "Palomar": {
-   "vets": 1091,
    "jst": 0,
    "pct": 0.0
   }

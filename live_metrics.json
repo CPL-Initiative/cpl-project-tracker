@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-28T09:14:01.807Z",
+  "scraped_at": "2026-12-28T14:41:37.847Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -79,9 +79,9 @@
         {
           "college": "West Los Angeles College",
           "students": 828,
-          "units": 9205,
-          "avgUnits": 11.117149758454106,
-          "transcriptionRate": 86.5,
+          "units": 9212,
+          "avgUnits": 11.1256038647343,
+          "transcriptionRate": 86.4,
           "avgTranscribed": 9.614734299516908,
           "criteriaMetCount": 5,
           "militaryStudents": 161,
@@ -169,17 +169,17 @@
         {
           "college": "San Diego Miramar College",
           "students": 3659,
-          "units": 13320.699999999993,
-          "avgUnits": 3.6405301995080603,
+          "units": 13320.700000000003,
+          "avgUnits": 3.640530199508063,
           "transcriptionRate": 47.3,
-          "avgTranscribed": 1.7225198141568738,
+          "avgTranscribed": 1.722519814156874,
           "criteriaMetCount": 3,
           "militaryStudents": 1744,
           "nonMilitaryStudents": 1922,
           "apprenticeStudents": 14,
           "savings": 18472388,
-          "yearImpact": 73797116.80000004,
-          "transcribedUnits": 6302.700000000002
+          "yearImpact": 73797116.79999998,
+          "transcribedUnits": 6302.700000000003
         },
         {
           "college": "Merced College",
@@ -528,7 +528,7 @@
           "nonMilitaryStudents": 259,
           "apprenticeStudents": 13,
           "savings": 3708191,
-          "yearImpact": 14283196.6,
+          "yearImpact": 14283196.600000001,
           "transcribedUnits": 514.2
         },
         {
@@ -905,6 +905,21 @@
           "savings": 1159700,
           "yearImpact": 4075093,
           "transcribedUnits": 6
+        },
+        {
+          "college": "Los Angeles Southwest College",
+          "students": 63,
+          "units": 558,
+          "avgUnits": 8.857142857142858,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 1,
+          "militaryStudents": 62,
+          "nonMilitaryStudents": 1,
+          "apprenticeStudents": 0,
+          "savings": 965340,
+          "yearImpact": 3385386,
+          "transcribedUnits": 0
         },
         {
           "college": "Berkeley City College",
@@ -1477,21 +1492,6 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Los Angeles Southwest College",
-          "students": 63,
-          "units": 0,
-          "avgUnits": 0,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 62,
-          "nonMilitaryStudents": 1,
-          "apprenticeStudents": 0,
-          "savings": 0,
-          "yearImpact": 0,
-          "transcribedUnits": 0
-        },
-        {
           "college": "Madera College",
           "students": 54,
           "units": 216,
@@ -1612,7 +1612,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Feather River College",
+          "college": "Taft College",
           "students": 12,
           "units": 0,
           "avgUnits": 0,
@@ -1627,7 +1627,7 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Taft College",
+          "college": "Feather River College",
           "students": 12,
           "units": 0,
           "avgUnits": 0,
@@ -1722,6 +1722,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Palomar College",
+          "students": 0,
+          "units": 0,
+          "avgUnits": 0,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 0,
+          "militaryStudents": 0,
+          "nonMilitaryStudents": 0,
+          "apprenticeStudents": 0,
+          "savings": 0,
+          "yearImpact": 0,
+          "transcribedUnits": 0
+        },
+        {
           "college": "Folsom Lake College",
           "students": 0,
           "units": 0,
@@ -1738,21 +1753,6 @@
         },
         {
           "college": "Cosumnes River College",
-          "students": 0,
-          "units": 0,
-          "avgUnits": 0,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 0,
-          "militaryStudents": 0,
-          "nonMilitaryStudents": 0,
-          "apprenticeStudents": 0,
-          "savings": 0,
-          "yearImpact": 0,
-          "transcribedUnits": 0
-        },
-        {
-          "college": "Palomar College",
           "students": 0,
           "units": 0,
           "avgUnits": 0,
@@ -1790,12 +1790,12 @@
     },
     {
       "title": "ELIGIBLE UNITS",
-      "value": "316k",
+      "value": "317k",
       "avg": "4.9 avg",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "165k"
+          "value": "166k"
         },
         {
           "label": "Workforce/Other",
@@ -1828,11 +1828,11 @@
     },
     {
       "title": "SAVINGS",
-      "value": "$485M",
+      "value": "$486M",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "$253M"
+          "value": "$254M"
         },
         {
           "label": "Workforce/Other",
@@ -1850,7 +1850,7 @@
       "breakdowns": [
         {
           "label": "Military",
-          "value": "$1.03B"
+          "value": "$1.04B"
         },
         {
           "label": "Workforce/Other",
@@ -1893,14 +1893,14 @@
   ],
   "raw": {
     "Students": 64874,
-    "Units": 316278.4,
-    "TranscribedUnits": 153922.65,
-    "Savings": 485211437.75,
-    "YearImpact": 1980748112.6499999,
+    "Units": 316843.4,
+    "TranscribedUnits": 153922.65000000002,
+    "Savings": 486176777.75,
+    "YearImpact": 1984133498.6499999,
     "MilitaryStudents": 35649,
     "NonMilitaryStudents": 29358,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.8752720658507265,
-    "TranscribedAverage": 2.372640040694269
+    "AverageUnits": 4.883981255973118,
+    "TranscribedAverage": 2.3726400406942694
   }
 }
