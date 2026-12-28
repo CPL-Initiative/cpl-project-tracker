@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-28_s880_matrix_names_view.sql",
+ "name": "s880_matrix_names_view",
+ "version": "20261228105408",
+ "sha256": "05b67c4b6c7b527fa412b8635cbdc4c27314895b40616caedfb87a96d1efb874",
+ "run": "52279700158",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.database_check_reviewed": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.database_check_reviewed": "public.database_check_reviewed_backup_m20261228105408"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"database_check_accept\":1}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
