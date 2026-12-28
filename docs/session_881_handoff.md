@@ -109,6 +109,16 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 143 (Dec 28, 10:29Z by the clock)
+
+- **The eight records are live:** Skyline's load (run 52275508554) finished at 10:26Z; all eight read back at 10:27Z, each unconfirmed, with its outcomes (San Francisco 7, 2, 2, 7; Skyline 05821 3, 07692 6, 22988 3, 31587 4). The table holds 20,049 records.
+- **`claude/outcomes-live-results-s880` is rebased on `0b61bcfac`** (`66a904ed8`, worktree `fold`, pushed). Still to do on it: `python3 kb/_program_outcomes_add.py --round 3`, `--round 4`, `--check`; the live read on the two load receipts (`program_requirement_records_college_city_of_san_francisco_52271903577.json`, `..._skyline_52275508554.json`, keys `live_select`, `live_check`); then its pull request.
+- **Found: Sam's ruling of November 28 on general education patterns is in no code** (`r-ge-patterns-off-program-count-sam-2026-11-28`: Cal-GETC, IGETC, CSU GE-Breadth and the UC pattern come out of the program count and show on a general education page). 57 pattern certificates at 46 colleges hold records, and CPL Pathways lists and counts each as a program. The one title rule is `GE_PATTERN_TITLE` / `NOT_GE_PATTERN_TITLE` in `kb/_harvest_gap_census.py`. **Carry it in step 3 (search and college):** out of the count and the list, under *General education patterns* on the college's page, with a test on San Francisco's 45768 (COBIx's follow-up on #5651).
+- **Found: no hand-filed record holds a `display` in the live table** (597 rows in four batches since December 14; 377 are at or over the public line and should show). CPL Pathways lists all 597 for every visitor, the 220 under the line too. Next: when did `step=display` last run for one of these colleges, what does a visitor see on opening one (San Francisco 31602, Skyline 31587), then mend: run the display step, and leave the 220 out of the visitor's list.
+- **#5657 (the checkpoint) was read whole: neutral words, nothing private.** It merges by itself. Its helper has not reported yet.
+- **`main`'s tests passed on `0a331bc86` (10:02Z run).** #5656 still has no verdict at 10:28Z.
+- **Due: the line on #3358 for the sixth compact.**
+
 ## NEWEST STATE, 142 (Dec 28, 10:03Z by the clock)
 
 - **#5651 merged at about 10:03Z; its load is running:** `program-requirements-college.yml`, `step=load`, City College of San Francisco, `only=31602,36964,42318,45768`, dispatched 10:03Z. When it has finished: Skyline College, `only=31587,07692,05821,22988`. Then read the eight rows live (`checks->'hand_filed'->>'batch' = 'hand_filed_20261228_missing'`) and open the follow-up pull request from `claude/outcomes-live-results-s880` (block 140).
