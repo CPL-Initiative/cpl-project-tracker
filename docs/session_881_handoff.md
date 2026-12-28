@@ -128,6 +128,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - The line on #3358 for the 15th compact is posted (16:23Z).
 
+## NEWEST STATE, 190 (Dec 28, 16:31Z by the clock)
+
+- **Skyline is live and read back** (run 52336748821): 92 of 92 rows on `bf1edd7bd92c`, no other college touched, 31587 *Physics* with 9 to adopt, a bar of 75 and its flags. **THE WHOLE BUILD IS BEING WRITTEN: run 52337541806** (`display_college` empty). Do not dispatch it again. **Then:** read back (expect about 20,023 rows on `bf1edd7bd92c`), look at one of the 220 on the site, tell Sam; the lane lines, the ruling row for *"Show the 220 programs"*, tasks 5.
+- **Titles: batch 10, the last (277 to 301, 25 rows), is shown to Sam.** I recommend all but 301 (ITIS M1090: five courses print *Computer Engines in Amazon Web Services*, a slip for *Compute Engines*; today's title reads right). **Found:** ASTR M1004 holds 25 courses, 14 of astronomy and 11 of physics (*Descriptive Physics* 7, *Descriptive Introduction to Physics* 4): the new title is right, the 11 belong elsewhere. For the next list to Sam, with REAL M1012 and the Programmable Logic Controllers.
+
 ## NEWEST STATE, 189 (Dec 28, 16:27Z by the clock)
 
 - **#5666 MERGED 16:24:54Z (`0c5800d6a`), cleared by COBIx. THE WRITE HAS BEGUN: Skyline first, run 52336748821** (`step=display`, `display_college=Skyline College`, `extract=0`). Before it: 20,049 rows, 19,214 with a display (19,182 of `ac531ae34270`, 15 of `bef8ef819af7`, 16 of `0874a3a15f22`, 1 of `4c57fd250cce`), Skyline 77 of 92, 33 checked. **Then:** read Skyline back (its build reads `bf1edd7bd92c`; 31587 shows 9 to adopt with a bar of 75), then the whole build with `display_college` empty, read back, tell Sam the live number. **30 of the build's 20,053 programs have no row,** so about 20,023 rows change; say that number to Sam, not 20,053.
