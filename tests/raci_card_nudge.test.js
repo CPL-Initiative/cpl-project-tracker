@@ -93,7 +93,7 @@ function makeDom(session) {
   check("anon: no per-row 📣 (edit-gated)", !adoc.querySelector(".raci-itemnudge-btn"));
   adom.window.sessionStorage.setItem("cpl_nudge_focus", "project:1.1");
   aT._consume();
-  check("anon: nudge deep-link still focuses the row (mailto works without sign-in)",
+  check("anon: nudge deep-link still focuses the row (its window asks for the team phrase)",
     !!adoc.querySelector('[data-raci-key="project:1.1"].raci-row-focus') ||
     !!adoc.querySelector('[data-raci-key="project:1.1"]') && /raci-row-focus/.test(adoc.querySelector('[data-raci-key="project:1.1"]').className));
 

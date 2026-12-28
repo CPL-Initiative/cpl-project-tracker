@@ -9,7 +9,7 @@
  * plus the LIVE overlays the card faces use:
  *
  *   - item_updates (RACI 📝 composer) — newest update per activity/project
- *   - item_raci — card Lead = Responsible → Accountable
+ *   - item_raci_names — card Lead = Responsible → Accountable
  *
  * so the document always carries the current updates and leads at click time.
  * The layout mirrors generate_reports.js's generateMasterReport() (the node
@@ -244,14 +244,15 @@
 
   // ── Live overlay fetch (anon reads; soft-fails; CPL_DATA fallback) ──────────
   function fetchLiveOverlay() {
-    function get(path) {
+    // `before` is what to ask while the database does not have the first (404).
+    function get(path, before) {
       return fetch(SUPABASE_URL + '/rest/v1/' + path, { headers: { apikey: SUPABASE_ANON } })
-        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (r) { return r.ok ? r.json() : r.status === 404 && before ? get(before) : []; })
         .catch(function () { return []; });
     }
     return Promise.all([
       get('item_updates?select=item_type,item_id,body,created_at&order=created_at.desc'),
-      get('item_raci?select=item_type,item_id,raci'),
+      get('item_raci_names?select=item_type,item_id,raci', 'item_raci?select=item_type,item_id,raci'),   // a report names its leads, so the matrix by name
     ]).then(function (res) {
       var updates = latestByKey(res[0]);
       if (!Object.keys(updates).length && typeof window !== 'undefined'

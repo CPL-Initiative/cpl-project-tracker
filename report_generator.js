@@ -7,7 +7,7 @@
  *
  * Live wiring (Sam, 2026-07-02): before building the prompt, the generator
  * fetches the SAME live overlays the card faces use — the newest item_updates
- * row per activity/project (the RACI 📝 composer) and the item_raci roster
+ * row per activity/project (the RACI 📝 composer) and the item_raci_names roster
  * (lead = Responsible → Accountable) — so the report always carries the
  * current updates + leads, not the creation-era snapshot. Falls back to the
  * build-time CPL_DATA.live_updates map, then to the baked fields.
@@ -95,14 +95,15 @@
     // Fetch both overlays (anon read; each soft-fails to []). When item_updates
     // is unreachable, fall back to the build-time CPL_DATA.live_updates export.
     function fetchLiveOverlay() {
-        function get(path) {
+        // `before` is what to ask while the database does not have the first (404).
+        function get(path, before) {
             return fetch(SUPABASE_URL + '/rest/v1/' + path, { headers: { apikey: SUPABASE_ANON } })
-                .then(function (r) { return r.ok ? r.json() : []; })
+                .then(function (r) { return r.ok ? r.json() : r.status === 404 && before ? get(before) : []; })
                 .catch(function () { return []; });
         }
         return Promise.all([
             get('item_updates?select=item_type,item_id,body,created_at&order=created_at.desc'),
-            get('item_raci?select=item_type,item_id,raci'),
+            get('item_raci_names?select=item_type,item_id,raci', 'item_raci?select=item_type,item_id,raci'),   // a report names its leads, so the matrix by name
         ]).then(function (res) {
             var updates = latestByKey(res[0]);
             if (!Object.keys(updates).length && typeof window !== 'undefined'
