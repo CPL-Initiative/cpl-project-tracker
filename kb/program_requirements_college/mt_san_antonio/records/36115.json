@@ -1,0 +1,177 @@
+{
+ "college": "Mt. San Antonio College",
+ "control_number": "36115",
+ "shape": "noncredit",
+ "title": "Financial and Database Management",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-28; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 3,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 2,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Financial and Database Management",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will be able to manage bookkeeping software.",
+    "Students will be able to manage spreadsheet software in order to maintain financial records.",
+    "Students will be prepared for employment that requires management of Accounts Receivable and Accounts Payable."
+   ],
+   "careers": [
+    "bookkeepers",
+    "entry level database developers"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "VOC FDB1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VOC FDB2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Elective Course",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BS ABE05",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog heads a Units column and prints no units, no hours and no total for this program, so every unit field is null.",
+   "The page prints Career Development (BS ABE05) under 'Elective Course' with no number to take, and says 'Students must pass both core courses to earn the Financial and Database Management certificate', so it is recorded as recommended, not required.",
+   "The program is the ninth tab of the Adult Basic Education page."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261228",
+ "hand_filed": {
+  "batch": "hand_filed_20261228_missing_2",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+  "retrieved": "2026-12-28 13:58 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Certificate of Completion, noncredit), and the page prints the state's own control number, #36115",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-2-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52388462599 and 52390356886 (Ohlone and Mt. San Antonio), 52392929076 and 52394066414 (Mt. San Antonio)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "fa03b3fac8e41e18729bdfaaa1735ac776eb7406d830f29d6b733da3c3a37220",
+  "parser_notes": [
+   "courses, outcomes and careers from the page's own lines, read with its tabs opened"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (3 listed)"
+ }
+}

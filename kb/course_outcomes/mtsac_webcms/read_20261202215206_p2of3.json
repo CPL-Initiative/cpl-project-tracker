@@ -10902,7 +10902,9 @@
    "title": "Race and Racism in Education",
    "course_id": "37610",
    "report": "https://www.mtsac.edu/slo/index.html?course=ETHS%202",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",

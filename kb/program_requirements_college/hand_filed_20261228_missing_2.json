@@ -1,0 +1,133 @@
+{
+ "batch": "hand_filed_20261228_missing_2",
+ "extracted_run": "20261228",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-2-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52388462599 and 52390356886 (Ohlone and Mt. San Antonio), 52392929076 and 52394066414 (Mt. San Antonio)",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 8,
+ "public": 7,
+ "not_public": 1,
+ "refused": [],
+ "with_outcomes": 7,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261228_missing_2';",
+ "colleges": {
+  "mt_san_antonio": {
+   "college": "Mt. San Antonio College",
+   "records": [
+    {
+     "control_number": "18233",
+     "title": "Liberal Arts and Sciences: Business",
+     "award": "A.A. Degree",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.mtsac.edu/programs/programsaz/business/aa-liberal-arts-sciences-emphasis-business/",
+     "outcomes": 3,
+     "sha256": "f2b3e9b5eae44b11ae89efae3de3a964194dc42d5600eebeea0a57fbf9bad3b2"
+    },
+    {
+     "control_number": "36115",
+     "title": "Financial and Database Management",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+     "outcomes": 3,
+     "sha256": "fca3f37595ce2fb886cf718955bf307c781dddec70d23ce5772d760d9068bd6f"
+    },
+    {
+     "control_number": "36873",
+     "title": "HSE Social Studies",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/",
+     "outcomes": 10,
+     "sha256": "40f7272caca62f0b0462f1e49b74212ac67bc12d5fcac2873333489c8ae3371f"
+    },
+    {
+     "control_number": "36874",
+     "title": "HSE Science",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/",
+     "outcomes": 6,
+     "sha256": "1705b6ef5e164b6aef5008920a5070ee3872678e0af982515c09390baccfddf2"
+    },
+    {
+     "control_number": "43777",
+     "title": "Digital Media Specialist",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/digitalmediaspecialisttext/",
+     "outcomes": 6,
+     "sha256": "9a5f32409e3c710351e48ced9fac6c5d354654849216d0c3a1ef6de4fd7e5020"
+    },
+    {
+     "control_number": "43999",
+     "title": "Regenerative Communities",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/regenerativecommunitiestext/",
+     "outcomes": 3,
+     "sha256": "6a07227184ebcb3feb86c4457128c7161d00cf5c8657b62a87fa443ed2c86852"
+    },
+    {
+     "control_number": "45046",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.mtsac.edu/programs/programsaz/general-education/california-general-education-transfer-curriculum-certificate/",
+     "outcomes": 0,
+     "sha256": "32f89f441dcb0cde50f7aeca32243585f64cc3009316515987f670d62a4cf2b8"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Mt. San Antonio College\" -f only=18233,36115,36873,36874,43777,43999,45046"
+  },
+  "ohlone": {
+   "college": "Ohlone College",
+   "records": [
+    {
+     "control_number": "45900",
+     "title": "Cal-GETC Certification",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=16",
+     "outcomes": 5,
+     "sha256": "eaed2af65c44f82e71dd9eae0a050106c78f7e931a913b08af31da8e115b2ac3"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Ohlone College\" -f only=45900"
+  }
+ },
+ "at_or_over_public_line": 7,
+ "held_from_public_by_flag": 0
+}

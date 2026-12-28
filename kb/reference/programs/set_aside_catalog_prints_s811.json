@@ -3,7 +3,7 @@
  "ruling": "Sam, 2026-12-14: unblock the programs \"Not complete yet\" wherever possible (relayed by the S811 conductor).",
  "found_by": "COBIx's Programs bot, plain GETs of the live 2026-27 catalogs (handoff cobix/handoff-20261214, commit fae1860, report.md sections 4 and 9)",
  "filed_by": "S811 (SkyPlover's worker)",
- "added": "S880, 2026-12-28: City College of San Francisco 31602, 36964 and 42318, read from the college's 2026-27 catalog (catalog_check_round_s880_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing).",
+ "added": "S880, 2026-12-28: City College of San Francisco 31602, 36964 and 42318, read from the college's 2026-27 catalog (catalog_check_round_s880_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing). The same day, Mt. San Antonio College 36115, 36873, 36874, 43777 and 43999, read from the college's 2026-27 catalog (catalog_check_round_s880b_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing_2).",
  "rule": "Only a program whose hand-read record was staged at confidence 80 or more from the page named here. Barstow 39718 (staged at 30) stays set aside.",
  "programs": [
   {"slug": "american_river", "cn": "40545", "title": "Electrical Apprenticeship Level III", "letter": "D", "confidence": 90,
@@ -26,6 +26,21 @@
    "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=162"},
   {"slug": "city_of_san_francisco", "cn": "42318", "title": "ESL Intermediate High Oral Communication Skills", "letter": "D", "confidence": 90,
    "evidence": "exact title in the 2026-27 catalog PDF, p.167; the ESL department's list on p.439",
-   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=167"}
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=167"},
+  {"slug": "mt_san_antonio", "cn": "36115", "title": "Financial and Database Management", "letter": "D", "confidence": 90,
+   "evidence": "its title and the state's number, #36115, on the 2026-27 catalog's Adult Basic Education page (its ninth tab)",
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/"},
+  {"slug": "mt_san_antonio", "cn": "36873", "title": "HSE Social Studies", "letter": "D", "confidence": 90,
+   "evidence": "its title and the state's number, #36873, on the 2026-27 catalog's High School Equivalency GED page",
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/"},
+  {"slug": "mt_san_antonio", "cn": "36874", "title": "HSE Science", "letter": "D", "confidence": 90,
+   "evidence": "its title and the state's number, #36874, on the 2026-27 catalog's High School Equivalency GED page",
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/"},
+  {"slug": "mt_san_antonio", "cn": "43777", "title": "Digital Media Specialist", "letter": "D", "confidence": 90,
+   "evidence": "its title and the state's number, #43777, on its own page of the 2026-27 catalog",
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/digitalmediaspecialisttext/"},
+  {"slug": "mt_san_antonio", "cn": "43999", "title": "Regenerative Communities", "letter": "D", "confidence": 90,
+   "evidence": "its title and the state's number, #43999, on its own page of the 2026-27 catalog",
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/regenerativecommunitiestext/"}
  ]
 }

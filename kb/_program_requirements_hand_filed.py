@@ -44,6 +44,10 @@ four Skyline prints under a new one (flag close_match_verify, under the public l
 a low bar and their flags until a person confirms the match). All 142 programs of the two colleges carry their verdict in
 kb/reference/programs/catalog_check_round_s880_2026-12-28.json.
 
+A FOURTH BATCH (S880, the same ask at the next two colleges). MISSING_2 holds the programs of Ohlone (48) and Mt. San
+Antonio (45) that had no record and that the 2026-27 catalog prints. All 93 carry their verdict in
+kb/reference/programs/catalog_check_round_s880b_2026-12-28.json.
+
 TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_filed.filed_changes) and printed:
   bare alternatives   an alternative staged as a bare code ("MATH 1AH") is written as the record shape's object
                       ({"code", "units": null, "units_max": null}), the scorer's own reading of a bare code
@@ -59,7 +63,7 @@ TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_fil
     python3 kb/_program_requirements_hand_filed.py file --from DIR [--batch NAME]   # write the records and the manifest
     python3 kb/_program_requirements_hand_filed.py --check [--batch NAME]           # the records match the manifest
     python3 kb/_program_requirements_hand_filed.py --check --all                    # every batch
-Guards: tests/program_requirements_hand_filed_s811_test.py; the third batch, tests/catalog_check_round_s880_test.py.
+Guards: tests/program_requirements_hand_filed_s811_test.py; the third and fourth, tests/catalog_check_round_s880_test.py.
 """
 from __future__ import annotations
 
@@ -87,6 +91,8 @@ DROP = ("staging",)
 MATCHES = "hand_filed_20261215_matches"
 # The eight of San Francisco's 92 and Skyline's 50 missing programs whose current catalog prints them (S880).
 MISSING = "hand_filed_20261228_missing"
+# The ones of Ohlone's 48 and Mt. San Antonio's 45 missing programs whose current catalog prints them (S880).
+MISSING_2 = "hand_filed_20261228_missing_2"
 BATCHES = {
     BATCH: {"extracted_run": HAND_RUN, "handoff": HANDOFF, "summary": None},
     MATCHES: {
@@ -99,6 +105,13 @@ BATCHES = {
         "extracted_run": "20261228",
         "handoff": {"branch": "claude/missing-records-s880", "folder": "kb/college_reads",
                     "reads": "college-page-read runs 52198657499 (San Francisco), 52201743649 and 52202209105 (Skyline)",
+                    "by": "the missing-records worker (S880)", "filed_by": "the missing-records worker (S880)"},
+        "summary": None},
+    MISSING_2: {
+        "extracted_run": "20261228",
+        "handoff": {"branch": "claude/missing-records-2-s880", "folder": "kb/college_reads",
+                    "reads": "college-page-read runs 52388462599 and 52390356886 (Ohlone and Mt. San Antonio), "
+                             "52392929076 and 52394066414 (Mt. San Antonio)",
                     "by": "the missing-records worker (S880)", "filed_by": "the missing-records worker (S880)"},
         "summary": None},
 }

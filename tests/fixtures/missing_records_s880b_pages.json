@@ -1,0 +1,2068 @@
+{
+ "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261228_missing_2.json (run names the reader's run of 2026-12-28; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else. 45900 keeps the certificate (lines), the Cal-GETC pattern it refers to (pattern) and each course's entry in the catalog's Announcement of Courses (courses). Read by tests/catalog_check_round_s880_test.py.",
+ "programs": {
+  "18233": {
+   "slug": "mt_san_antonio",
+   "run": "52392929076",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/business/aa-liberal-arts-sciences-emphasis-business/",
+     "sha256": "435552b4eaae8f55"
+    }
+   ],
+   "lines": [
+    "Business Emphasis (AA Degree A8981)",
+    "Business Division",
+    "Business Administration Department",
+    "An emphasis in Business provides the student with an understanding of business and its role in society. Students will have knowledge of various business functions and economic analysis. Upon completion of this degree students will be prepared for an entry level job in the business world.",
+    "This degree requires the completion of General Education coursework plus the following:",
+    "Required Courses",
+    "Course List",
+    "Course Prefix\tCourse Name\tUnits",
+    "CISB 15\tMicrocomputer Applications\t3.5",
+    "or CISB 11\tComputer Information Systems",
+    "ECON C2001\tPrinciples of Microeconomics\t3",
+    "or ECON C2001H\tPrinciples of Microeconomics - Honors",
+    "ECON C2002\tPrinciples of Macroeconomics\t3",
+    "or ECON C2002H\tPrinciples of Macroeconomics - Honors",
+    "Choose a minimum of 3 courses from the following which should be selected in consultation with a counselor or educational advisor:\t9-13",
+    "BUSA 7",
+    "Principles of Accounting - Financial",
+    "BUSA 8",
+    "Principles of Accounting - Managerial",
+    "BUSL 18",
+    "Business Law",
+    "BUSM 20",
+    "Principles of Business",
+    "BUSO 25",
+    "Business Communications",
+    "ECON 17",
+    "Applied Business Statistics",
+    "Total Units\t18.5-22.5",
+    "--- a tab panel the capture leaves out: Outcomes ---",
+    "Program Learning Outcomes",
+    "Upon successful completion of this program, a student will be able to:",
+    "Describe the basic accounting system and how it is used to serve business needs.",
+    "List and explain the foundations upon which business is built and the economic challenges facing the United States.",
+    "Compose an appropriate, effective letter presenting good news, bad news, sales, or persuasive content.",
+    "Review Student Learning Outcomes (SLOs) for this program."
+   ]
+  },
+  "36115": {
+   "slug": "mt_san_antonio",
+   "run": "52394066414",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+     "sha256": "ca688063341932ab"
+    }
+   ],
+   "lines": [
+    "Financial and Database Management",
+    "Certificate of Completion",
+    "#36115",
+    "This short-term program is intended to prepare students to become bookkeepers and entry level database developers. Career development is also provided to increase employability and work skills. This program is specifically for noncredit students who are seeking training in business fields for immediate entry-level employment. Furthermore, this program will also provide foundational skills and training for students to enter into more advanced accounting and database development training programs. Students must pass both core courses to earn the Financial and Database Management certificate.",
+    "Program Learning Outcomes",
+    "Students will be able to manage bookkeeping software.",
+    "Students will be able to manage spreadsheet software in order to maintain financial records.",
+    "Students will be prepared for employment that requires management of Accounts Receivable and Accounts Payable.",
+    "Review Student Learning Outcomes (SLOs) for this program.",
+    "Required Courses",
+    "Course List",
+    "Course Prefix\tCourse Name\tUnits",
+    "VOC FDB1",
+    "Financial and Database Management 1",
+    "VOC FDB2",
+    "Financial and Database Management 2",
+    "Elective Course",
+    "Course List",
+    "Course Prefix\tCourse Name\tUnits",
+    "BS ABE05",
+    "Career Development"
+   ]
+  },
+  "36873": {
+   "slug": "mt_san_antonio",
+   "run": "52390356886",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/",
+     "sha256": "839983cacb888500"
+    }
+   ],
+   "lines": [
+    "HSE Social Studies",
+    "Certificate of Competency",
+    "#36873",
+    "This short-term program prepares students to successfully pass High School Equivalency (HSE) exams. Career development and academic counseling are also provided to increase employability, work skills and provide a pathway to community college courses. This program is designed to assist students in achieving the maximum score which allows for additional work opportunities and higher placement on college level placement exams. Students must pass both core courses to earn the HSE Social Studies Certificate.",
+    "Program Learning Outcomes",
+    "School Equivalency Certificate for Math, students will be prepared to:",
+    "Identify how the U.S. government is structured.",
+    "Identify the factors that led to the Constitutional Convention.",
+    "Summarize the effects of the Civil War.",
+    "Describe the events that led to the Great Depression.",
+    "Describe how the events since World War II have shaped the United States foreign policy.",
+    "Explain the new global culture and economy.",
+    "Define economic terms.",
+    "Explain how fiscal and monetary policies affect economies.",
+    "Explain how people change the Earth’s physical geography.",
+    "Analyze maps to understand boundaries and borders.",
+    "Review Student Learning Outcomes (SLOs) for this program.",
+    "Required Courses",
+    "Course List",
+    "Course Prefix",
+    "Course Name",
+    "Units",
+    "BS ABE02",
+    "Adult Basic Education",
+    "BS HSESS",
+    "HSE Preparation: Social Studies"
+   ]
+  },
+  "36874": {
+   "slug": "mt_san_antonio",
+   "run": "52390356886",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/",
+     "sha256": "839983cacb888500"
+    }
+   ],
+   "lines": [
+    "HSE Science",
+    "Certificate of Competency",
+    "#36874",
+    "This short-term program prepares students to successfully pass High School Equivalency (HSE) exams. Career development and academic counseling are also provided to increase employability, work skills and provide a pathway to community college courses. This program is designed to assist students in achieving the maximum score which allows for additional work opportunities and higher placement on college level placement exams. Students must pass both core courses to earn the HSE Science Certificate.",
+    "Program Learning Outcomes",
+    "School Equivalency Certificate for Math, students will be prepared to:",
+    "Identify skeletal, muscular, digestive, and respiratory systems.",
+    "Summarize ecosystems.",
+    "Identify chemical properties.",
+    "Evaluate the genetic code.",
+    "Explain work, motion, and force.",
+    "Compare and contrast animal and plant cells.",
+    "Review Student Learning Outcomes (SLOs) for this program.",
+    "Required Courses",
+    "Course List",
+    "Course Prefix",
+    "Course Name",
+    "Units",
+    "BS ABE02",
+    "Adult Basic Education",
+    "BS HSESC",
+    "HSE Preparation: Science"
+   ]
+  },
+  "43777": {
+   "slug": "mt_san_antonio",
+   "run": "52392929076",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/digitalmediaspecialisttext/",
+     "sha256": "9d2ecd0431997a1b"
+    }
+   ],
+   "lines": [
+    "Digital Media Specialist",
+    "Certificate of Completion",
+    "#43777",
+    "The Digital Media Specialist Certificate program is designed to provide students with a comprehensive foundation in digital media production and management. Through a combination of theoretical knowledge and practical hands-on experience, students will acquire the skills necessary to advance in their careers or transition into a new career as digital media specialists to succeed in today's fast-paced digital landscape.",
+    "Program Learning Outcomes",
+    "Required Courses",
+    "Course List",
+    "Course Prefix\tCourse Name\tUnits",
+    "VOC DCIS",
+    "Digital Citizenship - Internet Safety Course",
+    "VOC DMB",
+    "Digital Media Basics for the Workplace",
+    "or VOC CPNET",
+    "Internet Research - an Introduction",
+    "Recommended Electives",
+    "Course List",
+    "Course Prefix\tCourse Name\tUnits",
+    "VOC MIT",
+    "Mobile Information Technology for the Beginner",
+    "VOC BCDP",
+    "Basic Computing - Desktop Publishing",
+    "VOC OCBA",
+    "Introduction to Office Cloud-Based Applications",
+    "--- a tab panel the capture leaves out: Program Learning Outcomes ---",
+    "Students will be able to demonstrate proficiency in using digital media tools and software for content creation, editing, and production.",
+    "Students will be able to apply design principles and techniques to develop visually appealing and engaging digital media assets.",
+    "Students will be able to create and implement effective digital media strategies across various platforms, targeting specific audiences and goals.",
+    "Students will be able to utilize analytics tools to measure the performance and effectiveness of digital media campaigns and make data-driven decisions.",
+    "Students will be able to apply knowledge of copyright laws, intellectual property, and ethical guidelines in the creation and distribution of digital media content.",
+    "Students will be able to develop a professional portfolio showcasing their digital media projects and skills to enhance employment opportunities.",
+    "Review Student Learning Outcomes (SLOs) for this program."
+   ]
+  },
+  "43999": {
+   "slug": "mt_san_antonio",
+   "run": "52392929076",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/regenerativecommunitiestext/",
+     "sha256": "32d691787b404f9a"
+    }
+   ],
+   "lines": [
+    "Regenerative Communities",
+    "Certificate of Completion",
+    "#43999",
+    "This short-term program is intended to prepare students to become advocates for just, fair, and sustainable communities. This program is for students seeking to improve the resilience of their communities. This program provides foundational skills and training that can be applied to a broad selection of industries and jobs, as well as alternative food economies, with a particular focus on local food systems, regenerative agriculture, and sustainably meeting the needs of the community. Students must pass all required courses to earn the Regenerative Communities Certificate of Completion.",
+    "Program Learning Outcomes",
+    "Students will be able to gain entry-level employment in an organization connected to food systems, community sustainability, or environmental stewardship.",
+    "Students will be able to demonstrate the application of sustainable and regenerative principles to a broad range of industries and facets of the community.",
+    "Students will be able to become leaders for change, improving community resilience by implementing sustainable and regenerative practices in their chosen industry.",
+    "Review Student Learning Outcomes (SLOs) for this program.",
+    "Required Courses",
+    "Course List",
+    "Course Prefix\tCourse Name\tUnits",
+    "VOC RG",
+    "Regenerative Gardening",
+    "VOC FS",
+    "Fundamentals of Sustainability",
+    "Recommended Elective",
+    "Course List",
+    "Course Prefix\tCourse Name\tUnits",
+    "VOC LFC",
+    "Local Food Communities"
+   ]
+  },
+  "45046": {
+   "slug": "mt_san_antonio",
+   "run": "52392929076, 52394066414",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/california-general-education-transfer-curriculum-certificate/",
+     "sha256": "d3e42476a84a9168"
+    },
+    {
+     "url": "https://catalog.mtsac.edu/programs/transferring-to-4-year-institutions/cal-getc/",
+     "sha256": "143ae5b93520617f"
+    }
+   ],
+   "lines": [
+    "California General Education Transfer Curriculum (Cal-GETC) (Certificate T0975)",
+    "The California General Education Transfer Curriculum (Cal-GETC) Certificate is designed to certify a transfer student to a campus in either the University of California (UC) system or California State University (CSU) without the need, after transfer, to take additional lower-division general education courses to satisfy university general education requirements. It should be noted that completion of Cal-GETC is not an admission requirement for transfer to UC or CSU, nor it is the only way to full-fill the lower-division general education requirements of UC or CSU prior to transfer. A minimum of grade of \"C\" is required for all courses. (A grade of “C-\" is not acceptable.)",
+    "Cal-GETC link",
+    "- California General Education Transfer Curriculum (Cal-GETC) 2026-2027 -> https://catalog.mtsac.edu/programs/transferring-to-4-year-institutions/cal-getc/",
+    "[Tab: Area 1: English Communication]",
+    "Course List",
+    "Course Prefix",
+    "Course Name",
+    "Units",
+    "Choose one course from each group:\t9",
+    "Group A: English Composition",
+    "AMLA 1A",
+    "College Composition for Non-Native English Speakers",
+    "ENGL C1000",
+    "Academic Reading and Writing",
+    "ENGL C1000H",
+    "Academic Reading and Writing - Honors",
+    "Group B: Critical Thinking and Composition",
+    "ENGL C1001",
+    "Critical Thinking and Writing",
+    "ENGL C1001H",
+    "Critical Thinking and Writing - Honors",
+    "ENGR 1C",
+    "Engineering Critical Thinking",
+    "PHIL 9",
+    "Critical Thinking and Writing",
+    "PHIL 9H",
+    "Critical Thinking and Writing - Honors",
+    "Group C: Oral Communication",
+    "COMM C1000",
+    "Introduction to Public Speaking",
+    "COMM C1000H",
+    "Introduction to Public Speaking - Honors",
+    "[Tab: Area 2: Mathematical Concepts and Quantitative Reasoning]",
+    "Course List",
+    "Course Prefix",
+    "Course Name",
+    "Units",
+    "Choose one course from the following:\t3",
+    "ECON 17",
+    "Applied Business Statistics",
+    "ENGR 285",
+    "Differential Equations and Linear Algebra for Engineers",
+    "MATH 100",
+    "Survey of College Mathematics",
+    "MATH 120",
+    "Finite Mathematics",
+    "MATH 130",
+    "College Algebra",
+    "MATH 140",
+    "Calculus for Business",
+    "MATH 160",
+    "Precalculus Mathematics",
+    "MATH 180",
+    "Calculus and Analytic Geometry I",
+    "MATH 181",
+    "Calculus and Analytic Geometry II",
+    "MATH 260",
+    "Linear Algebra",
+    "MATH 280",
+    "Calculus and Analytic Geometry III",
+    "MATH 285",
+    "Linear Algebra and Differential Equations",
+    "MATH 290",
+    "Differential Equations",
+    "PSYC 10",
+    "Statistics for the Behavioral Sciences",
+    "SOC 23",
+    "Introduction to Statistics in Sociology and Social Sciences",
+    "STAT C1000",
+    "Introduction to Statistics",
+    "STAT C1000H",
+    "Introduction to Statistics - Honors",
+    "[Tab: Area 3: Arts and Humanities]",
+    "Course List",
+    "Course Prefix",
+    "Course Name",
+    "Units",
+    "Choose two courses minimum, at least one course from the Arts group and one course from the Humanities group:\t6",
+    "Arts Courses",
+    "ARCH 250",
+    "World Architecture: Prehistory to the Middle Ages",
+    "ARCH 251",
+    "World Architecture: Renaissance Through the Contemporary Era",
+    "ARTB 1",
+    "Introduction to the Visual Arts and Art History",
+    "or ARTH 1",
+    "Introduction to the Visual Arts and Art History",
+    "ARTH C1100",
+    "Survey of Art from Prehistory to the Medieval Era",
+    "ARTH C1100H",
+    "Survey of Art from Prehistory to the Medieval Era – Honors",
+    "ARTH C1200",
+    "Survey of Art from the Renaissance to Contemporary",
+    "ARTH C1200H",
+    "Survey of Art from the Renaissance to Contemporary - Honors",
+    "ARTH 3",
+    "History of Women and Gender in Art 1",
+    "ARTH 3H",
+    "History of Women and Gender in Art - Honors 1",
+    "ARTH 6",
+    "History of Modern Art",
+    "ARTH 6H",
+    "History of Modern Art - Honors",
+    "ARTH 7",
+    "Global Contemporary Visual Culture",
+    "ARTH 8",
+    "History of Medieval Art and Architecture",
+    "ARTH 9",
+    "History of Asian Art and Architecture 1",
+    "ARTH 10",
+    "A History of Greek and Roman Art and Architecture",
+    "ARTH 11",
+    "History of African, Oceanic, and Native American Art 1",
+    "ARTH 11H",
+    "History of African, Oceanic, and Native American Art - Honors 1",
+    "ARTH 12",
+    "History of Precolumbian Art and Architecture 1",
+    "ARTH 12H",
+    "History of Precolumbian Art and Architecture - Honors 1",
+    "ARTH 13",
+    "World Art and Visual Culture 1",
+    "ARTH 14",
+    "Rome: The Ancient City 1",
+    "ARTH 15",
+    "Culture and Art of Pompeii 1",
+    "ARTH 16",
+    "History of Latin American Art and Visual Culture",
+    "ARTH 16H",
+    "History of Latin American Art and Visual Culture - Honors",
+    "DN-T 20",
+    "History and Appreciation of Dance",
+    "MUS 12",
+    "History of Jazz",
+    "MUS 14A",
+    "World Music",
+    "MUS 14B",
+    "American Folk Music",
+    "MUS 14BH",
+    "American Folk Music - Honors",
+    "MUS 15",
+    "Rock Music History and Appreciation",
+    "MUS 15H",
+    "Rock Music History and Appreciation - Honors",
+    "MUS 100",
+    "Introduction to Western Classical Music",
+    "MUS 100H",
+    "Introduction to Western Classical Music - Honors",
+    "MUS 101",
+    "Women in Music",
+    "MUS 102",
+    "Film Music Appreciation",
+    "MUS 103",
+    "Music and Culture of Hip Hop",
+    "MUS 103H",
+    "Music and Culture of Hip-Hop - Honors",
+    "MUS 105",
+    "Western Music History I: Antiquity to 1750",
+    "MUS 106",
+    "Western Music History II: 1750 to Present",
+    "THTR 10",
+    "History of Theater Arts",
+    "Humanities Courses",
+    "CHIN 3",
+    "Intermediate Chinese",
+    "CHIN 4",
+    "Continuing Intermediate Chinese",
+    "ENGL C1002",
+    "Introduction to Literature",
+    "ENGL C1002H",
+    "Introduction to Literature - Honors",
+    "FASH 9",
+    "History of Western World Fashion",
+    "FRCH 3",
+    "Intermediate French",
+    "FRCH 4",
+    "Continuing Intermediate French",
+    "FRCH 60",
+    "French Culture Through Cinema",
+    "GERM 3",
+    "Intermediate German",
+    "GERM 60",
+    "German Culture Through Cinema",
+    "HIST C1001",
+    "United States History to 1877 1",
+    "HIST C1001H",
+    "United States History to 1877 - Honors 1",
+    "HIST C1002",
+    "United States History since 1865 1",
+    "HIST C1002H",
+    "United States History since 1865 - Honors 1",
+    "HIST 1",
+    "History of the United States 1",
+    "HIST 3",
+    "World History: Prehistoric to Early Modern 1",
+    "HIST 3H",
+    "World History: Prehistoric to Early Modern - Honors 1",
+    "HIST 4",
+    "World History: Early Modern to the Present 1",
+    "HIST 4H",
+    "World History: Early Modern to the Present - Honors 1",
+    "HIST 9",
+    "History of Asian Americans and Pacific Islanders 1",
+    "HIST 10",
+    "History of Asia from Pre-History to Early Modern 1",
+    "HIST 10H",
+    "History of Asia from Pre-History to Early Modern - Honors 1",
+    "HIST 11",
+    "History of Early Modern to Modern Asia 1",
+    "HIST 11H",
+    "History of Early Modern to Modern Asia - Honors 1",
+    "HIST 16",
+    "The Wild West - A History, 1800-1890 1",
+    "HIST 18",
+    "History of Latin America 1",
+    "HIST 19",
+    "History of Mexico 1",
+    "HIST 30",
+    "History of African Americans, 1619-1877 1",
+    "HIST 31",
+    "History of African Americans, 1877- Present 1",
+    "HIST 35",
+    "History of Africa 1",
+    "HIST 36",
+    "Women in American History 1",
+    "HIST 39",
+    "California History 1",
+    "HIST 40",
+    "History of Mexican Americans 1",
+    "HIST 44",
+    "History of Native Americans 1",
+    "HUMA 1",
+    "Humanities and the Human Experience",
+    "HUMA 1H",
+    "Humanities and the Human Experience - Honors",
+    "ITAL 3",
+    "Intermediate Italian",
+    "ITAL 4",
+    "Continuing Intermediate Italian",
+    "ITAL 60",
+    "Italian Culture Through Cinema",
+    "ITAL 61",
+    "Italian Culture Through Food",
+    "JAPN 3",
+    "Intermediate Japanese",
+    "JAPN 4",
+    "Continuing Intermediate Japanese",
+    "JAPN 5",
+    "Advanced Japanese",
+    "JAPN 62",
+    "Japanese Culture Through Anime and Manga",
+    "KORE 60",
+    "Korean Culture Through Cinema",
+    "LING 2",
+    "Languages, Gender, and Power",
+    "LING 3",
+    "Languages, Cultures, and Writing in East Asia",
+    "LING 4",
+    "Introduction to World Languages",
+    "LIT 1",
+    "Early American Literature",
+    "LIT 2",
+    "Modern American Literature",
+    "LIT 3",
+    "Multicultural American Literature",
+    "LIT 6A",
+    "Survey of English Literature up to 1800",
+    "LIT 6B",
+    "Survey of English Literature Since 1800",
+    "LIT 10",
+    "Survey of Shakespeare",
+    "LIT 11A",
+    "World Literature to 1650",
+    "LIT 11B",
+    "World Literature from 1650",
+    "LIT 14",
+    "Introduction to Modern Poetry",
+    "LIT 15",
+    "Introduction to Cinema",
+    "LIT 20",
+    "African American Literature",
+    "LIT 25",
+    "Contemporary Mexican American Literature",
+    "LIT 36",
+    "Introduction to Mythology",
+    "LIT 46",
+    "The Bible As Literature: Old Testament",
+    "LIT 47",
+    "The Bible As Literature: New Testament",
+    "PHIL 5",
+    "Introduction to Philosophy",
+    "PHIL 5H",
+    "Introduction to Philosophy - Honors",
+    "PHIL 12",
+    "Introduction to Ethics",
+    "PHIL 12H",
+    "Introduction to Ethics - Honors",
+    "PHIL 15",
+    "Major World Religions",
+    "PHIL 15H",
+    "Major World Religions - Honors",
+    "PHIL 16",
+    "Introduction to the Philosophy of Religion",
+    "PHIL 16H",
+    "Introduction to Philosophy of Religion - Honors",
+    "PHIL 20A",
+    "Introduction to Ancient Philosophy",
+    "PHIL 20AH",
+    "Introduction to Ancient Philosophy - Honors",
+    "PHIL 20B",
+    "Introduction to Modern Philosophy",
+    "PHIL 20BH",
+    "Introduction to Modern Philosophy - Honors",
+    "POLS 5",
+    "Political Theory I - Ancient to Contemporary 1",
+    "POLS 7",
+    "Political Theory II - Early Modern to Contemporary 1",
+    "PUBH 20",
+    "History of Western Medicine",
+    "SIGN 104",
+    "American Sign Language 4",
+    "SIGN 202",
+    "Cultures in the Deaf Community",
+    "SPAN 3",
+    "Intermediate Spanish",
+    "SPAN 4",
+    "Continuing Intermediate Spanish",
+    "SPAN 60",
+    "Latin American Culture Through Cinema",
+    "[Tab: Area 4: Social and Behavioral Sciences]",
+    "Course List",
+    "Course Prefix",
+    "Course Name",
+    "Units",
+    "Choose two courses from a minimum of two different subject areas:\t6",
+    "ANTH 4",
+    "Archaeology",
+    "ANTH 5",
+    "Cultural Anthropology",
+    "ANTH 5H",
+    "Cultural Anthropology - Honors",
+    "ANTH 6",
+    "Language and Culture: An Introduction to Linguistic Anthropology",
+    "ANTH 15",
+    "Peoples and Cultures of Latin America and the Caribbean",
+    "ANTH 16",
+    "Peoples and Cultures of South Asia",
+    "ANTH 17",
+    "Peoples and Cultures of the Middle East",
+    "ANTH 30",
+    "The Native American",
+    "ANTH 50",
+    "Introduction to Science, Technology, and Society",
+    "ARTH 3",
+    "History of Women and Gender in Art 1",
+    "ARTH 3H",
+    "History of Women and Gender in Art - Honors 1",
+    "ARTH 9",
+    "History of Asian Art and Architecture 1",
+    "ARTH 11",
+    "History of African, Oceanic, and Native American Art 1",
+    "ARTH 11H",
+    "History of African, Oceanic, and Native American Art - Honors 1",
+    "ARTH 12",
+    "History of Precolumbian Art and Architecture 1",
+    "ARTH 12H",
+    "History of Precolumbian Art and Architecture - Honors 1",
+    "ARTH 13",
+    "World Art and Visual Culture 1",
+    "ARTH 14",
+    "Rome: The Ancient City 1",
+    "ARTH 15",
+    "Culture and Art of Pompeii",
+    "BUSL 100",
+    "American Law and Democracy",
+    "COMM 7",
+    "Intercultural Communication",
+    "COMM 7H",
+    "Intercultural Communication - Honors",
+    "COMM 26",
+    "Interpersonal Communication",
+    "COMM 26H",
+    "Interpersonal Communication - Honors",
+    "COMM 30",
+    "Introduction to Communication Theory",
+    "COMM 30H",
+    "Introduction to Communication Theory - Honors",
+    "ECON C2001",
+    "Principles of Microeconomics",
+    "ECON C2001H",
+    "Principles of Microeconomics - Honors",
+    "ECON C2002",
+    "Principles of Macroeconomics",
+    "ECON C2002H",
+    "Principles of Macroeconomics - Honors",
+    "GEOG 2",
+    "Human Geography",
+    "GEOG 2H",
+    "Human Geography - Honors",
+    "GEOG 5",
+    "World Geography: Introduction to Global Studies",
+    "GEOG 8",
+    "Urban Geography",
+    "GEOG 30",
+    "California Geography",
+    "HIST C1001",
+    "United States History to 1877 1",
+    "HIST C1001H",
+    "United States History to 1877 - Honors 1",
+    "HIST C1002",
+    "United States History since 1865 1",
+    "HIST C1002H",
+    "United States History since 1865 - Honors 1",
+    "HIST 1",
+    "History of the United States 1",
+    "HIST 3",
+    "World History: Prehistoric to Early Modern 1",
+    "HIST 3H",
+    "World History: Prehistoric to Early Modern - Honors 1",
+    "HIST 4",
+    "World History: Early Modern to the Present 1",
+    "HIST 4H",
+    "World History: Early Modern to the Present - Honors 1",
+    "HIST 9",
+    "History of Asian Americans and Pacific Islanders 1",
+    "HIST 10",
+    "History of Asia from Pre-History to Early Modern 1",
+    "HIST 10H",
+    "History of Asia from Pre-History to Early Modern - Honors 1",
+    "HIST 11",
+    "History of Early Modern to Modern Asia 1",
+    "HIST 11H",
+    "History of Early Modern to Modern Asia - Honors 1",
+    "HIST 16",
+    "The Wild West - A History, 1800-1890 1",
+    "HIST 18",
+    "History of Latin America 1",
+    "HIST 19",
+    "History of Mexico 1",
+    "HIST 30",
+    "History of African Americans, 1619-1877 1",
+    "HIST 31",
+    "History of African Americans, 1877- Present 1",
+    "HIST 35",
+    "History of Africa 1",
+    "HIST 36",
+    "Women in American History 1",
+    "HIST 39",
+    "California History 1",
+    "HIST 40",
+    "History of Mexican Americans 1",
+    "HIST 44",
+    "History of Native Americans 1",
+    "NF 28",
+    "Cultural and Ethnic Foods",
+    "POLS C1000",
+    "American Government and Politics",
+    "POLS C1000H",
+    "American Government and Politics - Honors",
+    "POLS 2",
+    "Comparative Politics",
+    "POLS 5",
+    "Political Theory I - Ancient to Contemporary 1",
+    "POLS 7",
+    "Political Theory II - Early Modern to Contemporary 1",
+    "POLS 9",
+    "International Relations",
+    "POLS 10",
+    "Environmental Politics",
+    "POLS 25",
+    "Latino Politics in the United States",
+    "POLS 35",
+    "African American/Black Politics",
+    "PSYC C1000",
+    "Introduction to Psychology",
+    "PSYC C1000H",
+    "Introduction to Psychology - Honors",
+    "PSYC 14",
+    "Developmental Psychology",
+    "PSYC 14H",
+    "Developmental Psychology - Honors",
+    "PSYC 15",
+    "Introduction to Child Psychology",
+    "PSYC 19",
+    "Abnormal Psychology",
+    "PSYC 20",
+    "Introduction to Social Psychology",
+    "PSYC 25",
+    "The Psychology of Women",
+    "PUBH 25",
+    "Public Health and Social Justice",
+    "or SOC 160",
+    "Public Health and Social Justice",
+    "SOC 1",
+    "Introduction to Sociology",
+    "SOC 1H",
+    "Introduction to Sociology - Honors",
+    "SOC 2",
+    "Contemporary Social Problems",
+    "SOC 2H",
+    "Contemporary Social Problems - Honors",
+    "SOC 5",
+    "Introduction to Criminology",
+    "SOC 5H",
+    "Introduction to Criminology - Honors",
+    "SOC 12",
+    "Introduction to Research Methods in the Social Sciences",
+    "SOC 20",
+    "Introduction to Race and Ethnicity",
+    "SOC 20H",
+    "Introduction to Race and Ethnicity - Honors",
+    "SOC 40",
+    "Introduction to Sex and Gender Roles",
+    "SOC 110",
+    "Introduction to Social Justice",
+    "SOC 130",
+    "Introduction to LGBTQ Studies",
+    "1-Courses may not be double counted to satisfy more than one area, even if a course is listed in more than one area.",
+    "[Tab: Area 5: Physical and Biological Sciences]",
+    "Course List",
+    "Course Prefix",
+    "Course Name",
+    "Units",
+    "Choose two courses, one physical and one biological science; at least one must include a laboratory. Laboratory must be a corresponding section to the lecture course taken. 2\t7",
+    "Physical Science",
+    "ASTR 5",
+    "Introduction to Astronomy",
+    "ASTR 5H",
+    "Introduction to Astronomy - Honors",
+    "ASTR 5L",
+    "Astronomical Observing Laboratory 2",
+    "ASTR 7",
+    "Geology of the Solar System",
+    "ASTR 8",
+    "Introduction to Stars, Galaxies, and the Universe",
+    "CHEM 9",
+    "Chemistry of Everyday Life",
+    "CHEM 10",
+    "Chemistry for Allied Health Majors 2",
+    "CHEM 20",
+    "Introductory Organic and Biochemistry 2",
+    "CHEM 40",
+    "Introduction to General Chemistry 2",
+    "CHEM 50",
+    "General Chemistry I 2",
+    "CHEM 50H",
+    "General Chemistry I - Honors 2",
+    "CHEM 51",
+    "General Chemistry II 2",
+    "CHEM 51H",
+    "General Chemistry II - Honors 2",
+    "CHEM 55",
+    "Chemistry for Engineers 2",
+    "GEOG 1",
+    "Physical Geography",
+    "GEOG 1H",
+    "Physical Geography - Honors",
+    "GEOG 1L",
+    "Physical Geography Laboratory 2",
+    "GEOG 1LH",
+    "Physical Geography Laboratory - Honors 2",
+    "GEOL 1",
+    "Physical Geology 2",
+    "GEOL 2",
+    "Historical Geology 2",
+    "GEOL 7",
+    "Geology of California",
+    "GEOL 8",
+    "Earth Science",
+    "GEOL 8H",
+    "Earth Science - Honors",
+    "GEOL 8L",
+    "Earth Science Laboratory 2",
+    "GEOL 9",
+    "Environmental Geology",
+    "GEOL 9L",
+    "Environmental Geology Laboratory 2",
+    "GEOL 10",
+    "Natural Disasters",
+    "GEOL 30",
+    "Global Climate Change",
+    "METO 3",
+    "Weather and the Atmospheric Environment",
+    "METO 3L",
+    "Weather and Atmospheric Environment Laboratory 2",
+    "OCEA 10",
+    "Introduction to Oceanography",
+    "OCEA 10H",
+    "Introduction to Oceanography - Honors",
+    "OCEA 10L",
+    "Introduction to Oceanography Laboratory 2",
+    "PHSC 3",
+    "Energy Science 2",
+    "PHYS 1",
+    "Physics 2",
+    "PHYS 2AG",
+    "General Physics 2",
+    "PHYS 2BG",
+    "General Physics 2",
+    "PHYS 4A",
+    "Engineering Physics 2",
+    "PHYS 4B",
+    "Engineering Physics 2",
+    "PHYS 4C",
+    "Engineering Physics 2",
+    "Biological Science",
+    "ANAT 10A",
+    "Introductory Human Anatomy 2",
+    "ANAT 10B",
+    "Introductory Human Physiology 2",
+    "ANAT 35",
+    "Human Anatomy 2",
+    "ANAT 36",
+    "Human Physiology 2",
+    "ANTH 1",
+    "Biological Anthropology",
+    "ANTH 1H",
+    "Biological Anthropology - Honors",
+    "ANTH 1L",
+    "Biological Anthropology Laboratory 2",
+    "BIOL 1",
+    "General Biology 2",
+    "BIOL 2",
+    "Plant and Animal Biology 2",
+    "BIOL 3",
+    "Ecology and Field Biology 2",
+    "BIOL 4",
+    "Biology for Majors 2",
+    "BIOL 4H",
+    "Biology for Majors - Honors 2",
+    "BIOL 6",
+    "Humans and the Environment",
+    "BIOL 6L",
+    "Humans and the Environment Laboratory 2",
+    "BIOL 8",
+    "Cell and Molecular Biology 2",
+    "BIOL 20",
+    "Marine Biology",
+    "BIOL 21",
+    "Marine Biology Laboratory 2",
+    "BIOL 25",
+    "Conservation Biology",
+    "BIOL 34",
+    "Fundamentals of Genetics",
+    "BIOL 34L",
+    "Fundamentals of Genetics Laboratory 2",
+    "MICR 1",
+    "Medical Microbiology 2",
+    "MICR 22",
+    "Microbiology 2",
+    "NF 25",
+    "Introduction to Nutrition Science",
+    "NF 25H",
+    "Introduction to Nutrition Science - Honors",
+    "PSYC 1B",
+    "Biological Psychology",
+    "PSYC 1BH",
+    "Biological Psychology - Honors",
+    "ZOOL 3",
+    "Fundamentals of Zoology 2",
+    "[Tab: Area 6: Ethnic Studies]",
+    "Course List",
+    "Course Prefix",
+    "Course Name",
+    "Units",
+    "Choose one course\t3",
+    "AABS 1",
+    "Introduction to Black Studies",
+    "APIS 1",
+    "Introduction to Asian American Studies",
+    "ETHS 1",
+    "Introduction to Ethnic Studies",
+    "ETHS 2",
+    "Race and Racism in Education",
+    "LCAS 1",
+    "Introduction to Chicanx Studies",
+    "NAIS 1",
+    "Introduction to Native American Studies"
+   ]
+  },
+  "45900": {
+   "slug": "ohlone",
+   "run": "52388462599, 52390356886",
+   "pages": [
+    {
+     "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=16",
+     "sha256": "c7c407c4631a2906"
+    },
+    {
+     "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_6-degree_certificate_and_transfer_information.pdf#page=12",
+     "sha256": "c0aa5ba513d8a8f4"
+    },
+    {
+     "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_8-announcement_of_courses.pdf",
+     "sha256": "cd790af6e79aef34"
+    }
+   ],
+   "lines": [
+    "CAL-GETC CERTIFICATION",
+    "Certificate of Achievement in Cal-GETC Certification",
+    "INTEREST AREA:",
+    "HUMANITIES",
+    "This certificate is designed for students who intend to complete university",
+    "general education requirements prior to transfer to a California State University",
+    "(CSU) or University of California (UC) campus.",
+    "Completion of the California General Education Transfer Curriculum (Cal-GETC)",
+    "will permit a student to transfer from Ohlone College to a CSU or UC campus",
+    "generally without the need, after transfer, to take additional lower division,",
+    "general education courses to satisfy campus general education requirements.",
+    "In addition, students may have more flexibility in class selection at the",
+    "university and timely progress to degree completion.",
+    "REQUIREMENTS FOR CERTIFICATE OF ACHIEVEMENT",
+    "Complete at least six units at Ohlone College. a)",
+    "Complete all courses with a grade of C or better. b)",
+    "STUDENT LEARNING OUTCOMES",
+    "Apply what they have learned in college to become socially aware, culturally 1.",
+    "competent, and ethically engaged in local, national, and/or global affairs.",
+    "Demonstrate critical and creative thinking skills in problem solving across 2.",
+    "the disciplines and in daily life.",
+    "Communicate clearly, ethically, and responsibly while understanding 3.",
+    "information effectively.",
+    "Develop effective research strategies to locate, evaluate, and use information 4.",
+    "ethically and legally.",
+    "Employ practices that foster overall well-being and personal development. 5.",
+    "CAL-GETC AREA                                 UNITS",
+    "Area 1A English Composition                                                               4.0",
+    "Area 1B Critical Thinking and Composition                                        3.0",
+    "Area 1C Oral Communication                                                               3.0",
+    "Area 2 Mathematical Concepts and Quantitative Reasoning   3.0-5.0",
+    "Area 3A Arts                                                                                     3.0-4.0",
+    "Area 3B Humanities                                                                        3.0-4.0",
+    "Area 4 Social Sciences",
+    "(Two courses from two different disciplines)",
+    "6.0-7.0",
+    "(blank)",
+    "Area 5 Physical and Biological Sciences",
+    "(One Physical Science course and one Biological",
+    "Science course. One course must include a laboratory.)",
+    "Area 5A Physical Science                                                                3.0-5.0",
+    "Area 5B Biological Science                                                             3.0-5.0",
+    "Area 6                        Ethnic Studies                                                                       3.0",
+    "Total Required Units: 34.0-43.0",
+    "Please refer to the current Cal-GETC pattern in this catalog for specific courses in each Area."
+   ],
+   "pattern": [
+    "2026-2027 OHLONE COLLEGE CATALOG                                                                                                                                      61",
+    "6 | DEGREE, GENERAL EDUCATION, CERTIFICATE, AND TRANSFER INFORMATION",
+    "Cal-GETC (California General Education Transfer Curriculum)",
+    "Students can use this plan to fulfill lower division GE requirements for CSU, UC, some private/out-of-state universities;",
+    "and Ohlone College associate in arts or science degrees (AA, AS) and the associate degree for transfer (ADT).",
+    "Please note: ■ A letter grade of C or better must be earned in all Areas.",
+    "■ If a course is listed in more than one Area it may only be counted in one Area.",
+    "■ For a course to meet a Cal-GETC requirement, the course must be on the Cal-GETC pattern during the",
+    "academic year the course is taken.",
+    "Cal-GETC is not recommended for certain colleges and majors. Please see a counselor for more details.",
+    "AREA 1 ENGLISH COMMUNICATION (3 courses)",
+    "Complete three courses, one from 1A, one from 1B, and one from 1C.",
+    "1A ENGLISH COMPOSITION: ENGL C1000",
+    "1B CRITICAL THINKING AND COMPOSITION: COMM 114; ENGL C1001",
+    "1C ORAL COMMUNICATION: COMM C1000",
+    "AREA 2 MATHEMATICAL CONCEPTS AND QUANTITATIVE REASONING (1 course)",
+    "Complete one course from the following courses:",
+    "MATH 101A, 101B, 101C, 103, 104, 156, 166, 167; STAT C1000",
+    "AREA 3 ARTS AND HUMANITIES (2 courses)",
+    "Complete two courses; one course from 3A (Arts) and one course from 3B (Humanities).",
+    "3A ARTS: ART 101, 127, 131; ARTH 103C, 103D, 103E, C1100, C1200; DAID 100; ETHN 105; HIST 141, 142, 143; MUS 101, 102, 104, 110A, 122, 123,",
+    "125; TD 102, 105, 109, 110",
+    "3B HUMANITIES: ASL 103, 104, 142, 145; CHIN 102A, 102B; CHS 102A, 102B, 106; DAID 101; ENGL 104, 106, 107, 109, 112, 113, 114, 115, 118,",
+    "120A, 120B, 121, 125A, 125B, 130, C1002; ETHN 115, 117; HIST 102A, 102B, 104A, 104B, 105, 106A, 106B, 107, 109, 110, 113, 115, 116, 118,",
+    "119A, 119B, C1001, C1002; JPNS 102A; PHIL 100, 101, 102, 106, 114; SPAN 102A, 102B; TD 107; WS 115",
+    "AREA 4 SOCIAL AND BEHAVIORAL SCIENCES (2 courses)",
+    "Complete two courses from two different disciplines.",
+    "ANTH 101, 102, 103, 104, 106, 107, 108; ASL 140, 142, 145; BRDC 155; CHS 101, 102A, 102B; COMM 100, 115, 118, 122; DAID 102; DEAF 330;",
+    "ECON C2001, C2002; ECS 301; ENVS 103, 105, 107, 109, 112, 113; ETHN 100, 114A, 114B, 115, 116; GEOG 102, 104, 105, 106, 107, 108; HIST 102A,",
+    "102B, 105, 106A, 106B, 109, 110, 113, 114A, 114B, 115, 116, 119A, 119B, C1001, C1002; HLTH 102, 103, 160; JOUR 155; POLS 103, 104, 105, 106,",
+    "107, C1000; PSYC 102, 105, 106, 108, 112, 115, 120, C1000; SOC 101, 102, 105, 106, 108; WS 101, 108",
+    "AREA 5 PHYSICAL AND BIOLOGICAL SCIENCES (2 courses)",
+    "Complete one Physical Science course and one Biological Science course. One course must include a laboratory and laboratory courses are",
+    "underlined.",
+    "5A PHYSICAL SCIENCE (1 course)",
+    "Lab: ASTR 101A & 102, 101B & 102; CHEM 101A, 101B, 102, 109, 112A, 112B; GEOG 101; GEOL 101, 102 & 102L, 103 & 103L; 104 & 104L;",
+    "PHYS 120, 121, 140, 141, 142",
+    "Non-Lab: ASTR 101A, 101B; CHEM 108; ENVS 110; GEOL 102, 103, 104; PHYS 108",
+    "5B BIOLOGICAL SCIENCE (1 course)",
+    "Lab: ANTH 101; BIOL 101A, 101B, 102, 103A, 103B, 104, 106, 111, 112, 114, 130, 142; BIOT 114; ENVS 142",
+    "Non-Lab: BIOL 105, 109, 141; BIOT 100; ENVS 108",
+    "AREA 6 ETHNIC STUDIES (1 course) This course must be in ethnic studies or in a similar field, provided that the course is cross-listed with",
+    "ethnic studies.",
+    "Complete one course from the following courses:",
+    "CHS 101, 102A, 102B, 106, 112; ETHN 100, 114A, 114B, 115, 116, 117; HIST 102A, 102B, 114A, 114B, 115; SOC 106",
+    "(Optional) UC GRADUATION REQUIREMENT: LANGUAGE OTHER THAN ENGLISH (1 course)",
+    "Proficiency equivalent to two years of high school study in the same language OR take one course below OR see counselor for other options",
+    "that fulfill this requirement.",
+    "Not part of Cal-GETC. May be completed prior to transfer.",
+    "ARBC 101A, 101B; ASL 103, 104; CHIN 101A, 101B, 102A, 102B; FREN 101A, 101B; JPNS 101A, 101B, 102A; SPAN 101A, 101B, 102A",
+    "(Optional) CSU GRADUATION REQUIREMENT: US HISTORY, CONSTITUTION, AND AMERICAN IDEALS (2 courses)",
+    "Not part of Cal-GETC. May be completed prior to transfer.",
+    "Complete Option 1, Option 2, or Option 3 below:",
+    "1. HIST C1001 and one course from the following: HIST 105, POLS C1000",
+    "2. HIST C1002 and one course from the following: HIST 105, POLS C1000",
+    "3. POLS C1000 and one course from the following: CHS 102A, CHS 102B, ETHN 114A, ETHN 114B, ETHN 115, HIST 102A, HIST 102B, HIST 114A,",
+    "HIST 114B, HIST 115, HIST 119A, HIST 119B,  HIST C1001,  HIST C1002",
+    "Additional information:",
+    "Cal-GETC may not be advisable for all majors and is not a transfer requirement. Please see an Ohlone counselor for more information on which",
+    "CSU, UC, or private/out-of-state universities accept Cal-GETC.",
+    "AP (Advanced Placement) exams may be used to satisfy Cal-GETC Requirements; see an Ohlone counselor.",
+    "Completed",
+    "Need",
+    "In Progress"
+   ],
+   "courses": {
+    "ANTH 101": [
+     "ANTH-101",
+     "Biological Anthropology",
+     "Units: 4.00"
+    ],
+    "ANTH 102": [
+     "ANTH-102",
+     "Cultural Anthropology",
+     "Units: 3.00"
+    ],
+    "ANTH 103": [
+     "ANTH-103",
+     "Introduction to Archaeology",
+     "Units: 3.00"
+    ],
+    "ANTH 104": [
+     "ANTH-104",
+     "Survey of the Indigenous Cultures of North America",
+     "Units: 3.00"
+    ],
+    "ANTH 106": [
+     "ANTH-106",
+     "Magic, Witchcraft, and Religion",
+     "Units: 3.00"
+    ],
+    "ANTH 107": [
+     "ANTH-107",
+     "Introduction to Linguistic Anthropology",
+     "Units: 3.00"
+    ],
+    "ANTH 108": [
+     "ANTH-108",
+     "Introduction to Forensic Anthropology",
+     "Units: 3.00"
+    ],
+    "ART 101": [
+     "ART-101",
+     "Art Appreciation",
+     "Units: 3.00"
+    ],
+    "ART 127": [
+     "ART-127",
+     "Installation Art",
+     "Units: 3.00"
+    ],
+    "ART 131": [
+     "ART-131",
+     "History of Photography",
+     "Units: 3.00"
+    ],
+    "ARTH 103C": [
+     "ARTH-103C",
+     "Art History: A Global View",
+     "Units: 4.00"
+    ],
+    "ARTH 103D": [
+     "ARTH-103D",
+     "Asian Art History",
+     "Units: 3.00"
+    ],
+    "ARTH 103E": [
+     "ARTH-103E",
+     "Art History of the Americas",
+     "Units: 3.00"
+    ],
+    "ARTH C1100": [
+     "ARTH-C1100",
+     "Survey of Art from Prehistory to the Medieval Era",
+     "Units: 4.00"
+    ],
+    "ARTH C1200": [
+     "ARTH-C1200",
+     "Survey of Art from the Renaissance to Contemporary",
+     "Units: 4.00"
+    ],
+    "ASL 103": [
+     "ASL-103",
+     "Principles of American Sign Language III",
+     "Units: 4.00"
+    ],
+    "ASL 104": [
+     "ASL-104",
+     "Principles of American Sign Language IV",
+     "Units: 4.00"
+    ],
+    "ASL 140": [
+     "ASL-140",
+     "Deaf Education",
+     "Units: 3.00"
+    ],
+    "ASL 142": [
+     "ASL-142",
+     "Deaf Culture",
+     "Units: 3.00"
+    ],
+    "ASL 145": [
+     "ASL-145",
+     "Deaf History, Audism, and Social Justice",
+     "Units: 3.00"
+    ],
+    "ASTR 101A": [
+     "ASTR-101A",
+     "General Astronomy of the Solar System",
+     "Units: 3.00"
+    ],
+    "ASTR 101B": [
+     "ASTR-101B",
+     "General Astronomy Beyond the Solar System",
+     "Units: 3.00"
+    ],
+    "ASTR 102": [
+     "ASTR-102",
+     "General Astronomy Lab",
+     "Units: 1.00"
+    ],
+    "BIOL 101A": [
+     "BIOL-101A",
+     "Principles of Biology - Molecular and Cellular Biology",
+     "Units: 5.00"
+    ],
+    "BIOL 101B": [
+     "BIOL-101B",
+     "Principles of Biology - Organisms and Systems",
+     "Units: 5.00"
+    ],
+    "BIOL 102": [
+     "BIOL-102",
+     "Introduction to Biology for Health Sciences",
+     "Units: 4.00"
+    ],
+    "BIOL 103A": [
+     "BIOL-103A",
+     "Human Anatomy and Physiology",
+     "Units: 4.00"
+    ],
+    "BIOL 103B": [
+     "BIOL-103B",
+     "Human Anatomy and Physiology",
+     "Units: 4.00"
+    ],
+    "BIOL 104": [
+     "BIOL-104",
+     "Basic Human Anatomy and Physiology",
+     "Units: 4.00"
+    ],
+    "BIOL 105": [
+     "BIOL-105",
+     "Heredity, Evolution, and Society",
+     "Units: 3.00"
+    ],
+    "BIOL 106": [
+     "BIOL-106",
+     "Microbiology",
+     "Units: 5.00"
+    ],
+    "BIOL 109": [
+     "BIOL-109",
+     "Biology of Sexual Reproduction",
+     "Units: 3.00"
+    ],
+    "BIOL 111": [
+     "BIOL-111",
+     "Human Anatomy",
+     "Units: 4.00"
+    ],
+    "BIOL 112": [
+     "BIOL-112",
+     "Human Physiology",
+     "Units: 4.00"
+    ],
+    "BIOL 114": [
+     "BIOL-114",
+     "Introduction to Plant Biology",
+     "Units: 3.00"
+    ],
+    "BIOL 130": [
+     "BIOL-130",
+     "Biology in the Real World",
+     "Units: 4.00"
+    ],
+    "BIOL 141": [
+     "BIOL-141",
+     "Marine Biology",
+     "Units: 3.00"
+    ],
+    "BIOL 142": [
+     "BIOL-142",
+     "Environmental Biology",
+     "Units: 4.00"
+    ],
+    "BIOT 100": [
+     "BIOT-100",
+     "Biotechnology and Society",
+     "Units: 3.00"
+    ],
+    "BIOT 114": [
+     "BIOT-114",
+     "Introduction to Plant Biology",
+     "Units: 3.00"
+    ],
+    "BRDC 155": [
+     "BRDC-155",
+     "Mass Media and Society",
+     "Units: 3.00"
+    ],
+    "CHEM 101A": [
+     "CHEM-101A",
+     "General Chemistry",
+     "Units: 5.00"
+    ],
+    "CHEM 101B": [
+     "CHEM-101B",
+     "General Chemistry",
+     "Units: 5.00"
+    ],
+    "CHEM 102": [
+     "CHEM-102",
+     "Preparation for General Chemistry",
+     "Units: 4.00"
+    ],
+    "CHEM 108": [
+     "CHEM-108",
+     "Survey of Chemistry",
+     "Units: 3.00"
+    ],
+    "CHEM 109": [
+     "CHEM-109",
+     "Biochemistry for Health Science and Biotechnology",
+     "Units: 4.00"
+    ],
+    "CHEM 112A": [
+     "CHEM-112A",
+     "Organic Chemistry",
+     "Units: 5.00"
+    ],
+    "CHEM 112B": [
+     "CHEM-112B",
+     "Organic Chemistry",
+     "Units: 5.00"
+    ],
+    "CHIN 102A": [
+     "CHIN-102A",
+     "Intermediate Mandarin Chinese I",
+     "Units: 5.00"
+    ],
+    "CHIN 102B": [
+     "CHIN-102B",
+     "Intermediate Mandarin Chinese II",
+     "Units: 5.00"
+    ],
+    "CHS 101": [
+     "CHS-101",
+     "Chicanx/Latinx Culture",
+     "Units: 3.00"
+    ],
+    "CHS 102A": [
+     "CHS-102A",
+     "Chicanx/Latinx History I",
+     "Units: 3.00"
+    ],
+    "CHS 102B": [
+     "CHS-102B",
+     "Chicanx/Latinx History II",
+     "Units: 3.00"
+    ],
+    "CHS 106": [
+     "CHS-106",
+     "Chicanx/Latinx Literature",
+     "Units: 3.00"
+    ],
+    "CHS 112": [
+     "CHS-112",
+     "Contemporary Issues of Chicanas and Latinas",
+     "Units: 3.00"
+    ],
+    "COMM 100": [
+     "COMM-100",
+     "Introduction to Communication Theory",
+     "Units: 3.00"
+    ],
+    "COMM 114": [
+     "COMM-114",
+     "Critical Thinking/Persuasion",
+     "Units: 3.00"
+    ],
+    "COMM 115": [
+     "COMM-115",
+     "Intercultural Communication",
+     "Units: 3.00"
+    ],
+    "COMM 118": [
+     "COMM-118",
+     "Gender, Sexual Identity, and Communication",
+     "Units: 3.00"
+    ],
+    "COMM 122": [
+     "COMM-122",
+     "Family Communication",
+     "Units: 3.00"
+    ],
+    "COMM C1000": [
+     "COMM-C1000",
+     "Introduction to Public Speaking",
+     "Units: 3.00"
+    ],
+    "DAID 100": [
+     "DAID-100",
+     "History of Graphic Design",
+     "Units: 3.00"
+    ],
+    "DAID 101": [
+     "DAID-101",
+     "History and Theory of Media Technologies",
+     "Units: 3.00"
+    ],
+    "DAID 102": [
+     "DAID-102",
+     "History of Games and Play",
+     "Units: 3.00"
+    ],
+    "DEAF 330": [
+     "DEAF-330",
+     "Deaf Education",
+     "Units: 3.00"
+    ],
+    "ECON C2001": [
+     "ECON-C2001",
+     "Principles of Microeconomics",
+     "Units: 3.00"
+    ],
+    "ECON C2002": [
+     "ECON-C2002",
+     "Principles of Macroeconomics",
+     "Units: 3.00"
+    ],
+    "ECS 301": [
+     "ECS-301",
+     "Childhood Growth and Development",
+     "Units: 3.00"
+    ],
+    "ENGL 104": [
+     "ENGL-104",
+     "Short Story and Flash Short-Form Fiction",
+     "Units: 3.00"
+    ],
+    "ENGL 106": [
+     "ENGL-106",
+     "Reading Banned Books",
+     "Units: 3.00"
+    ],
+    "ENGL 107": [
+     "ENGL-107",
+     "Literature and Film",
+     "Units: 3.00"
+    ],
+    "ENGL 109": [
+     "ENGL-109",
+     "The Graphic Novel",
+     "Units: 3.00"
+    ],
+    "ENGL 112": [
+     "ENGL-112",
+     "Modern and Contemporary Fiction",
+     "Units: 3.00"
+    ],
+    "ENGL 113": [
+     "ENGL-113",
+     "Poetry",
+     "Units: 3.00"
+    ],
+    "ENGL 114": [
+     "ENGL-114",
+     "World Mythology",
+     "Units: 3.00"
+    ],
+    "ENGL 115": [
+     "ENGL-115",
+     "Women in Literature",
+     "Units: 3.00"
+    ],
+    "ENGL 118": [
+     "ENGL-118",
+     "No Fear Shakespeare",
+     "Units: 3.00"
+    ],
+    "ENGL 120A": [
+     "ENGL-120A",
+     "Survey of American Literature: Beginning to 1865",
+     "Units: 3.00"
+    ],
+    "ENGL 120B": [
+     "ENGL-120B",
+     "Survey of American Literature: 1865 to Present",
+     "Units: 3.00"
+    ],
+    "ENGL 121": [
+     "ENGL-121",
+     "The Mystery: Unlocking Its Secrets",
+     "Units: 3.00"
+    ],
+    "ENGL 125A": [
+     "ENGL-125A",
+     "British Literature: From the Middle Ages to the",
+     "Restoration/18th Century",
+     "Units: 3.00"
+    ],
+    "ENGL 125B": [
+     "ENGL-125B",
+     "British Literature: From Romanticism to Modernism",
+     "Units: 3.00"
+    ],
+    "ENGL 130": [
+     "ENGL-130",
+     "American Stories: Multicultural Autobiography and",
+     "Memoir",
+     "Units: 3.00"
+    ],
+    "ENGL C1000": [
+     "ENGL-C1000",
+     "Academic Reading and Writing",
+     "Units: 4.00"
+    ],
+    "ENGL C1001": [
+     "ENGL-C1001",
+     "Critical Thinking and Writing",
+     "Units: 3.00"
+    ],
+    "ENGL C1002": [
+     "ENGL-C1002",
+     "Introduction to Literature",
+     "Units: 4.00"
+    ],
+    "ENVS 103": [
+     "ENVS-103",
+     "The Environment and Human Health",
+     "Units: 3.00"
+    ],
+    "ENVS 105": [
+     "ENVS-105",
+     "Energy: The Environment, Humans, and Sustainability",
+     "Units: 3.00"
+    ],
+    "ENVS 107": [
+     "ENVS-107",
+     "Food, Culture, and the Environment",
+     "Units: 3.00"
+    ],
+    "ENVS 108": [
+     "ENVS-108",
+     "Introduction to the Environment",
+     "Units: 3.00"
+    ],
+    "ENVS 109": [
+     "ENVS-109",
+     "Sustainable Urban Design and the Environment",
+     "Units: 3.00"
+    ],
+    "ENVS 110": [
+     "ENVS-110",
+     "Climate Change: Science, the Environment, and Society",
+     "Units: 3.00"
+    ],
+    "ENVS 112": [
+     "ENVS-112",
+     "Environmental Racism and Social Justice",
+     "Units: 3.00"
+    ],
+    "ENVS 113": [
+     "ENVS-113",
+     "Public Policy and the Environment",
+     "Units: 3.00"
+    ],
+    "ENVS 142": [
+     "ENVS-142",
+     "Environmental Biology",
+     "Units: 4.00"
+    ],
+    "ETHN 100": [
+     "ETHN-100",
+     "Introduction to Ethnic Studies",
+     "Units: 3.00"
+    ],
+    "ETHN 105": [
+     "ETHN-105",
+     "Sounds of Resistance: Race, Rhythm, Rhyme, and",
+     "Revolution",
+     "54.00 hrs lecture",
+     "Units: 3.00"
+    ],
+    "ETHN 114A": [
+     "ETHN-114A",
+     "African American History 1619 to 1877",
+     "Units: 3.00"
+    ],
+    "ETHN 114B": [
+     "ETHN-114B",
+     "African American History 1877 to Present",
+     "Units: 3.00"
+    ],
+    "ETHN 115": [
+     "ETHN-115",
+     "Asian American History",
+     "Units: 3.00"
+    ],
+    "ETHN 116": [
+     "ETHN-116",
+     "Introduction to Asian American Studies",
+     "Units: 3.00"
+    ],
+    "ETHN 117": [
+     "ETHN-117",
+     "Survey of Asian American Literature",
+     "54.00 hrs lecture",
+     "Units: 3.00"
+    ],
+    "GEOG 101": [
+     "GEOG-101",
+     "Physical Geography",
+     "Units: 4.00"
+    ],
+    "GEOG 102": [
+     "GEOG-102",
+     "Cultural Geography",
+     "Units: 3.00"
+    ],
+    "GEOG 104": [
+     "GEOG-104",
+     "World Regional Geography",
+     "Units: 3.00"
+    ],
+    "GEOG 105": [
+     "GEOG-105",
+     "California Geography",
+     "Units: 3.00"
+    ],
+    "GEOG 106": [
+     "GEOG-106",
+     "Economic Geography: Resources and Society",
+     "Units: 3.00"
+    ],
+    "GEOG 107": [
+     "GEOG-107",
+     "Introduction to Global Studies",
+     "Units: 3.00"
+    ],
+    "GEOG 108": [
+     "GEOG-108",
+     "Global Problems and Issues",
+     "Units: 3.00"
+    ],
+    "GEOL 101": [
+     "GEOL-101",
+     "Introduction to Geology",
+     "Units: 4.00"
+    ],
+    "GEOL 102": [
+     "GEOL-102",
+     "Introduction to Oceanography",
+     "Units: 3.00"
+    ],
+    "GEOL 102L": [
+     "GEOL-102L",
+     "Oceanography Laboratory",
+     "Units: 1.00"
+    ],
+    "GEOL 103": [
+     "GEOL-103",
+     "Paleontology and Dinosaurs",
+     "Units: 3.00"
+    ],
+    "GEOL 103L": [
+     "GEOL-103L",
+     "Paleontology Laboratory",
+     "Units: 1.00"
+    ],
+    "GEOL 104": [
+     "GEOL-104",
+     "The Earth and Life Through Time",
+     "Units: 3.00"
+    ],
+    "GEOL 104L": [
+     "GEOL-104L",
+     "Historical Geology Laboratory",
+     "Units: 1.00"
+    ],
+    "HIST 102A": [
+     "HIST-102A",
+     "Chicanx/Latinx History I",
+     "Units: 3.00"
+    ],
+    "HIST 102B": [
+     "HIST-102B",
+     "Chicanx/Latinx History II",
+     "Units: 3.00"
+    ],
+    "HIST 104A": [
+     "HIST-104A",
+     "History of Europe and the Mediterranean World to 1600",
+     "Units: 3.00"
+    ],
+    "HIST 104B": [
+     "HIST-104B",
+     "History of Europe and the Mediterranean",
+     "World Since 1600",
+     "Units: 3.00"
+    ],
+    "HIST 105": [
+     "HIST-105",
+     "History of California",
+     "Units: 3.00"
+    ],
+    "HIST 106A": [
+     "HIST-106A",
+     "World History to 1500",
+     "Units: 3.00"
+    ],
+    "HIST 106B": [
+     "HIST-106B",
+     "World History Since 1500",
+     "Units: 3.00"
+    ],
+    "HIST 107": [
+     "HIST-107",
+     "History of Film",
+     "Units: 3.00"
+    ],
+    "HIST 109": [
+     "HIST-109",
+     "History of Modern East Asia",
+     "Units: 3.00"
+    ],
+    "HIST 110": [
+     "HIST-110",
+     "History of Modern Latin America",
+     "Units: 3.00"
+    ],
+    "HIST 113": [
+     "HIST-113",
+     "History of Modern Middle East",
+     "Units: 3.00"
+    ],
+    "HIST 114A": [
+     "HIST-114A",
+     "African American History 1619 to 1877",
+     "Units: 3.00"
+    ],
+    "HIST 114B": [
+     "HIST-114B",
+     "African American History 1877 to Present",
+     "Units: 3.00"
+    ],
+    "HIST 115": [
+     "HIST-115",
+     "Asian American History",
+     "Units: 3.00"
+    ],
+    "HIST 116": [
+     "HIST-116",
+     "Introduction to Lesbian, Gay, Bisexual, Transgender,",
+     "and Queer Studies",
+     "Units: 3.00"
+    ],
+    "HIST 118": [
+     "HIST-118",
+     "Contemporary American History: 1945 - Present",
+     "Units: 3.00"
+    ],
+    "HIST 119A": [
+     "HIST-119A",
+     "Bad Girls: Women in America Before 1890",
+     "Units: 3.00"
+    ],
+    "HIST 119B": [
+     "HIST-119B",
+     "Bad Girls: Women in America From 1890",
+     "Units: 3.00"
+    ],
+    "HIST 141": [
+     "HIST-141",
+     "History of Rock and Roll: Music and Culture of the 1950’s",
+     "Units: 3.00"
+    ],
+    "HIST 142": [
+     "HIST-142",
+     "History of Rock and Roll: Music and Culture of the 1960’s",
+     "Units: 3.00"
+    ],
+    "HIST 143": [
+     "HIST-143",
+     "History of Rock and Roll: Music and Culture Since 1970",
+     "Units: 3.00"
+    ],
+    "HIST C1001": [
+     "HIST-C1001",
+     "United States History to 1877",
+     "Units: 3.00"
+    ],
+    "HIST C1002": [
+     "HIST-C1002",
+     "United States History since 1865",
+     "Units: 3.00"
+    ],
+    "HLTH 102": [
+     "HLTH-102",
+     "Introduction to Public Health",
+     "Units: 3.00"
+    ],
+    "HLTH 103": [
+     "HLTH-103",
+     "Health and Social Justice",
+     "Units: 3.00"
+    ],
+    "HLTH 160": [
+     "HLTH-160",
+     "Introduction to Human Sexuality",
+     "Units: 3.00"
+    ],
+    "JOUR 155": [
+     "JOUR-155",
+     "Mass Media and Society",
+     "Units: 3.00"
+    ],
+    "JPNS 102A": [
+     "JPNS-102A",
+     "Intermediate Japanese",
+     "Units: 5.00"
+    ],
+    "MATH 101A": [
+     "MATH-101A",
+     "Calculus with Analytic Geometry",
+     "Units: 5.00"
+    ],
+    "MATH 101B": [
+     "MATH-101B",
+     "Calculus with Analytic Geometry",
+     "Units: 5.00"
+    ],
+    "MATH 101C": [
+     "MATH-101C",
+     "Calculus with Analytic Geometry",
+     "Units: 5.00"
+    ],
+    "MATH 103": [
+     "MATH-103",
+     "Introduction to Linear Algebra",
+     "Units: 3.00"
+    ],
+    "MATH 104": [
+     "MATH-104",
+     "Differential Equations",
+     "Units: 5.00"
+    ],
+    "MATH 156": [
+     "MATH-156",
+     "Math for Liberal Arts",
+     "Units: 3.00"
+    ],
+    "MATH 166": [
+     "MATH-166",
+     "Finite Mathematics",
+     "Units: 3.00"
+    ],
+    "MATH 167": [
+     "MATH-167",
+     "Calculus for Business and Social Science",
+     "Units: 5.00"
+    ],
+    "MUS 101": [
+     "MUS-101",
+     "Music Appreciation: Western Classical Music",
+     "Units: 3.00"
+    ],
+    "MUS 102": [
+     "MUS-102",
+     "Music Explorations",
+     "Units: 3.00"
+    ],
+    "MUS 104": [
+     "MUS-104",
+     "Music of World Cultures",
+     "Units: 3.00"
+    ],
+    "MUS 110A": [
+     "MUS-110A",
+     "Music Theory I",
+     "Units: 3.00"
+    ],
+    "MUS 122": [
+     "MUS-122",
+     "History of Rock and Roll: Music and Culture of the 1950’s",
+     "Units: 3.00"
+    ],
+    "MUS 123": [
+     "MUS-123",
+     "History of Rock and Roll: Music and Culture of the 1960’s",
+     "Units: 3.00"
+    ],
+    "MUS 125": [
+     "MUS-125",
+     "History of Rock and Roll: Music and Culture Since 1970",
+     "Units: 3.00"
+    ],
+    "PHIL 100": [
+     "PHIL-100",
+     "Introduction to Philosophy",
+     "Units: 3.00"
+    ],
+    "PHIL 101": [
+     "PHIL-101",
+     "Ancient Philosophy",
+     "Units: 3.00"
+    ],
+    "PHIL 102": [
+     "PHIL-102",
+     "Modern Philosophy",
+     "Units: 3.00"
+    ],
+    "PHIL 106": [
+     "PHIL-106",
+     "Ethics",
+     "Units: 3.00"
+    ],
+    "PHIL 114": [
+     "PHIL-114",
+     "Introduction to Islam",
+     "Units: 3.00"
+    ],
+    "PHYS 108": [
+     "PHYS-108",
+     "Survey of Physics",
+     "54.00 hrs lecture",
+     "Units: 3.00"
+    ],
+    "PHYS 120": [
+     "PHYS-120",
+     "Introduction to Physics I",
+     "Units: 4.00"
+    ],
+    "PHYS 121": [
+     "PHYS-121",
+     "Introduction to Physics II",
+     "Units: 4.00"
+    ],
+    "PHYS 140": [
+     "PHYS-140",
+     "Mechanics",
+     "Units: 4.00"
+    ],
+    "PHYS 141": [
+     "PHYS-141",
+     "Electricity and Magnetism",
+     "Units: 4.00"
+    ],
+    "PHYS 142": [
+     "PHYS-142",
+     "Optics, Heat, and Modern Physics",
+     "Units: 4.00"
+    ],
+    "POLS 103": [
+     "POLS-103",
+     "Introduction to International Relations",
+     "Units: 3.00"
+    ],
+    "POLS 104": [
+     "POLS-104",
+     "Introduction to Political Theory",
+     "Units: 3.00"
+    ],
+    "POLS 105": [
+     "POLS-105",
+     "Introduction to Comparative Politics",
+     "Units: 3.00"
+    ],
+    "POLS 106": [
+     "POLS-106",
+     "Constitutional Law and the United States",
+     "Units: 3.00"
+    ],
+    "POLS 107": [
+     "POLS-107",
+     "Introduction to the Politics of Race and Gender",
+     "Units: 3.00"
+    ],
+    "POLS C1000": [
+     "POLS-C1000",
+     "American Government and Politics",
+     "Units: 3.00"
+    ],
+    "PSYC 102": [
+     "PSYC-102",
+     "Research Methods in Psychology",
+     "Units: 3.00"
+    ],
+    "PSYC 105": [
+     "PSYC-105",
+     "Child Development",
+     "Units: 3.00"
+    ],
+    "PSYC 106": [
+     "PSYC-106",
+     "Adolescent and Emerging Adulthood Development",
+     "Units: 3.00"
+    ],
+    "PSYC 108": [
+     "PSYC-108",
+     "Lifespan Development",
+     "Units: 3.00"
+    ],
+    "PSYC 112": [
+     "PSYC-112",
+     "Social Psychology",
+     "Units: 3.00"
+    ],
+    "PSYC 115": [
+     "PSYC-115",
+     "Abnormal Psychology",
+     "Units: 3.00"
+    ],
+    "PSYC 120": [
+     "PSYC-120",
+     "Biological Psychology",
+     "Units: 3.00"
+    ],
+    "PSYC C1000": [
+     "PSYC-C1000",
+     "Introduction to Psychology",
+     "Units: 3.00"
+    ],
+    "SOC 101": [
+     "SOC-101",
+     "Introduction to Sociology",
+     "Units: 3.00"
+    ],
+    "SOC 102": [
+     "SOC-102",
+     "Social Problems",
+     "Units: 3.00"
+    ],
+    "SOC 105": [
+     "SOC-105",
+     "Marriage and Family",
+     "Units: 3.00"
+    ],
+    "SOC 106": [
+     "SOC-106",
+     "Chicanx/Latinx Culture",
+     "Units: 3.00"
+    ],
+    "SOC 108": [
+     "SOC-108",
+     "Social Inequalities",
+     "Units: 3.00"
+    ],
+    "SPAN 102A": [
+     "SPAN-102A",
+     "Intermediate Spanish",
+     "Units: 5.00"
+    ],
+    "SPAN 102B": [
+     "SPAN-102B",
+     "Intermediate Spanish",
+     "Units: 5.00"
+    ],
+    "STAT C1000": [
+     "STAT-C1000",
+     "Introduction to Statistics",
+     "Units: 5.00"
+    ],
+    "TD 102": [
+     "TD-102",
+     "Introduction to Theatre Appreciation",
+     "Units: 3.00"
+    ],
+    "TD 105": [
+     "TD-105",
+     "History of Dance",
+     "Units: 3.00"
+    ],
+    "TD 107": [
+     "TD-107",
+     "History of Film",
+     "Units: 3.00"
+    ],
+    "TD 109": [
+     "TD-109",
+     "Theatre for Today",
+     "Units: 3.00"
+    ],
+    "TD 110": [
+     "TD-110",
+     "Introduction to Acting",
+     "Units: 3.00"
+    ],
+    "WS 101": [
+     "WS-101",
+     "Introduction to Gender and Women’s Studies",
+     "Units: 3.00"
+    ],
+    "WS 108": [
+     "WS-108",
+     "Gender, Sexual Identity, and Communication",
+     "Units: 3.00"
+    ],
+    "WS 115": [
+     "WS-115",
+     "Women in Literature",
+     "Units: 3.00"
+    ]
+   }
+  }
+ }
+}
