@@ -177,6 +177,8 @@
     ".cplpw-foot { font-size:.74rem; color: var(--text-muted); margin: 12px 0 20px; line-height:1.55; }",
     ".cplpw-foot a { color: var(--accent-link); }",
     ".cplpw-note { font-size:.78rem; color: var(--mustard-text, var(--yellow-warning)); margin: 6px 0; }",
+    /* The pilot file's note stands on the blue band, in either theme. */
+    ".cplpw-rnote { color: var(--on-seal-blue, var(--white)); }",
     /* Dropdown selector (replaces the per-pathway chip row once the directory lands) */
     ".cplpw-selrow { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin: 14px 0 4px; }",
     ".cplpw-selrow[hidden] { display:none; }",

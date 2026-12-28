@@ -11,7 +11,7 @@
 //   (6) a label kept for screen readers alone puts no ink on screen (SkyView's search label read 2.91:1 on the header it is clipped from).
 // And from the review of #5609, where a real miss could still have hidden:
 //   (7) what covers a word follows the browser's paint order: a panel's clear child over it, while the panel's own fill paints below, leaves it on screen,
-//       as a veil at half strength does;
+//       as a veil at half strength does, and a framed page, which paints its own ground, covers it (Program Requirements, 2026-12-28);
 //   (8) a word less than half on screen is read on what shows, and the next word of its kind is read too; one mostly on screen stands for its kind;
 //   (9) the letters are read as they are drawn (capitals from text-transform, small capitals), in the word's own font even where its shorthand reads empty;
 //   (10) the words left out as covered are named on every run, with no --verbose;
@@ -28,18 +28,18 @@ const dom = new JSDOM(`<!doctype html><style>*{opacity:1;color:rgb(255,255,255);
 <h2 id="name">Valencia</h2>
 <p id="ask">Ask <a id="chip" style="background-color:rgb(255,255,255);color:rgb(0,47,109)">Sierra</a> about your credit</p>
 <span class="lab" id="a1"><b class="lab-w">Credit status</b></span><span class="lab" id="a2"><b class="lab-w">Region</b></span>
-<i id="half">How credit is given</i><i id="low">On the fill</i><i id="veiled">Through a veil</i>
+<i id="half">How credit is given</i><i id="low">On the fill</i><i id="veiled">Through a veil</i><i id="framed">Under a framed page</i>
 <u class="kind">Kind mostly hidden</u><u class="kind">Kind in the light</u><s class="most">Kind mostly shown</s><s class="most">Kind standing by</s>
 <em id="cap" style="text-transform:capitalize">aeon moon</em><em id="small">aeon noon</em><em id="fig">1,469</em>
 <i id="coming">Under a slide coming in</i><i id="going">Under a slide going out</i><b id="rise" style="opacity:.2">Rising word</b><b id="fall" style="opacity:.7">Falling word</b><i id="clear">Under a clear layer</i><i id="quiet" style="pointer-events:none">No pointer</i><label id="spoken" style="overflow:hidden">Search courses</label>
-</div><aside id="panel" style="background-color:rgb(255,255,255)"></aside><div id="glass"></div>
+</div><aside id="panel" style="background-color:rgb(255,255,255)"></aside><div id="glass"></div><iframe id="frame"></iframe>
 <div id="tray" style="background-color:rgb(255,255,255)"><span id="lid"></span></div><div id="veil" style="background-color:rgb(0,47,109);opacity:.5"></div>
 <div id="slide" style="background-color:rgb(0,47,109);opacity:.4"></div><div id="leaving" style="background-color:rgb(0,47,109);opacity:.6"></div>`, { runScripts: "outside-only", pretendToBeVisual: true });
 const w = dom.window, d = w.document;
 const box = (left, top, width, height) => ({ left, top, width, height });
 // Every word's line box; the band is 1000 wide, the panel stands over everything from x = 700, the glass over y 300 to 330.
 const LINES = { name: [box(40, 10, 400, 232)], ask: { "Ask ": [box(40, 260, 30, 20)], " about your credit": [box(130, 260, 160, 20)] }, "Credit status": [box(760, 100, 90, 20)], Region: [box(500, 100, 60, 20)],
-  half: [box(640, 140, 120, 20)], low: [box(40, 360, 100, 20)], veiled: [box(40, 400, 100, 20)], "Kind mostly hidden": [box(640, 440, 120, 20)], "Kind in the light": [box(40, 440, 120, 20)],
+  half: [box(640, 140, 120, 20)], low: [box(40, 360, 100, 20)], veiled: [box(40, 400, 100, 20)], framed: [box(40, 900, 120, 20)], "Kind mostly hidden": [box(640, 440, 120, 20)], "Kind in the light": [box(40, 440, 120, 20)],
   "Kind mostly shown": [box(600, 480, 120, 20)], "Kind standing by": [box(40, 480, 120, 20)], cap: [box(40, 520, 80, 20)], small: [box(40, 560, 80, 20)], fig: [box(40, 600, 80, 20)],
   coming: [box(40, 640, 100, 20)], going: [box(40, 680, 100, 20)], rise: [box(40, 720, 100, 20)], fall: [box(40, 760, 100, 20)], clear: [box(40, 300, 120, 20)], quiet: [box(720, 200, 80, 20)], spoken: [box(40, 340, 90, 20)] };
 w.Element.prototype.getBoundingClientRect = function () { return this.id === "spoken" ? box(40, 340, 1, 1) : box(0, 0, 100, 20); };
@@ -56,6 +56,7 @@ d.elementsFromPoint = (x, y) => { const word = wordAt(x, y), here = word ? [word
   if (y >= 300 && y <= 330) return [g("glass"), ...here, ...page];
   if (y >= 360 && y <= 380) return [g("lid"), ...here, g("band"), g("tray"), d.body, d.documentElement];   // the tray's fill paints below the word, its clear child above
   if (y >= 400 && y <= 420) return [g("veil"), ...here, ...page];
+  if (y >= 900 && y <= 920) return [g("frame"), ...here, ...page];
   if (y >= 640 && y <= 660) return [g("slide"), ...here, ...page];
   if (y >= 680 && y <= 700) return [g("leaving"), ...here, ...page];
   return [...here, ...page]; };
@@ -82,6 +83,7 @@ check("(2) the space beside the chip is left out", cut.some(([got]) => got === "
 check("(3) ⭐ a word an open panel covers is not on screen", out.notPainted.includes("b.lab-w") && !read("b.lab-w").some((u) => u.text === "Credit status"), out.notPainted);
 check("(3) ⭐ the next word of its kind is still measured", read("b.lab-w").some((u) => u.text === "Region"), read("b.lab-w"));
 const half = boxes("i#half") || [[0, 0, 0, 0]];
+check("(7) ⭐ a word under a framed page is not on screen, though the frame names no color", out.notPainted.includes("i#framed") && !out.unmeasurable.concat(out.results).some((u) => u.text === "Under a framed page"), out.notPainted);
 check("(4) ⭐ a word half covered is read up to the panel's edge, never across it", half.length === 1 && half[0][0] === 640 && half[0][0] + half[0][2] <= 700 && half[0][2] >= 48, half);
 check("(5) a word under a clear layer is still measured", JSON.stringify(boxes("i#clear")) === "[[40,300,120,20]]", boxes("i#clear"));
 check("(5) a word that takes no pointer is still measured", JSON.stringify(boxes("i#quiet")) === "[[720,200,80,20]]", boxes("i#quiet"));
@@ -95,7 +97,7 @@ const drew = (t) => pen.drew.find((x) => x.t === t) || {};
 check("(9) ⭐ a capitalized word is read from the top of its capitals", !!drew("Aeon Moon").t && !drew("aeon moon").t && JSON.stringify(boxes("em#cap")) === "[[40,522,80,14]]", [boxes("em#cap"), pen.drew.map((x) => x.t)]);
 check("(9) small capitals are read as small capitals", drew("aeon noon").caps === "small-caps" && JSON.stringify(boxes("em#small")) === "[[40,564,80,12]]", [boxes("em#small"), drew("aeon noon")]);
 check("(9) ⭐ a word whose font shorthand reads empty is read in its own font, and the setting does not stay on the pen", drew("1,469").font === "normal 700 40px Georgia" && drew("1,469").caps === "normal", drew("1,469"));
-check("(10) ⭐ a covered word is handed back by name; one kept for screen readers alone is not", JSON.stringify(out.covered.filter((c) => c.el !== "i#coming")) === '[{"el":"b.lab-w","text":"Credit status"}]', out.covered);
+check("(10) ⭐ a covered word is handed back by name; one kept for screen readers alone is not", JSON.stringify(out.covered.filter((c) => c.el !== "i#coming" && c.el !== "i#framed")) === '[{"el":"b.lab-w","text":"Credit status"}]', out.covered);
 const line = w.eval(src.slice(from, to) + "\ncoveredLine('home', " + JSON.stringify([{ el: "b.lab-w", text: "Credit status" }, { el: "h1", text: "Fact Sheet" }, { el: "b.lab-w", text: "Region" }]) + ")");
 check("(10) the run's line names the view, each kind, its words and how many", line === '   home: contrast  not on screen (covered), so not measured: b.lab-w x2 "Credit status" | h1 "Fact Sheet"', line);
 check("(10) ⭐ and it is printed on every run, not only with --verbose", /\n\s*if \(c\.covered\.length\) console\.log\(coveredLine\(route\.name, c\.covered\)\);/.test(src));

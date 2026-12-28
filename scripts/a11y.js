@@ -454,7 +454,7 @@ function CONTRAST() {
      A word that takes no hit itself (scrolled out of its box, or inert behind an open panel) stands where its nearest listed parent stands. */
   const solidOver = (t, el) => {
     const c = parse(getComputedStyle(t).backgroundColor);
-    if (!c || c.a !== 1) return false;
+    if (t.tagName !== "IFRAME" && (!c || c.a !== 1)) return false;   // a framed page paints its own ground over what lies under it
     for (; t && !t.contains(el); t = t.parentElement) if (opacityOf(t) < 1) return false;   // a veil: the word shows through
     return true;
   };
