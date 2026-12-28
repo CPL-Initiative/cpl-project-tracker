@@ -1,0 +1,421 @@
+{
+ "college": "Contra Costa College",
+ "homepage": "https://www.contracosta.edu/",
+ "read_at": "2026-12-28T06:20:17+00:00",
+ "pages": [
+  {
+   "url": "https://www.contracosta.edu/",
+   "final_url": "https://www.contracosta.edu/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Office of the President",
+     "position": "college_ceo",
+     "window": [
+      "Library",
+      "Make CCC Your Event or Filming Location",
+      "About Us▼",
+      "Office of the President",
+      "Foundation",
+      "College Plans",
+      "Institutional Effectiveness"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.contracosta.edu/academics/departments/",
+   "final_url": "https://www.contracosta.edu/academics/departments/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Office of the President",
+     "position": "college_ceo",
+     "window": [
+      "Library",
+      "Make CCC Your Event or Filming Location",
+      "About Us▼",
+      "Office of the President",
+      "Foundation",
+      "College Plans",
+      "Institutional Effectiveness"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.contracosta.edu/office-of-the-president/",
+   "final_url": "https://www.contracosta.edu/office-of-the-president/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Office of the President - Contra Costa College",
+     "position": "college_ceo",
+     "window": [
+      "Office of the President - Contra Costa College",
+      "Announcement",
+      "Skip to content",
+      "MENU"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Office of the President",
+     "position": "college_ceo",
+     "window": [
+      "Library",
+      "Make CCC Your Event or Filming Location",
+      "About Us▼",
+      "Office of the President",
+      "Foundation",
+      "College Plans",
+      "Institutional Effectiveness"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Home › Office of the President",
+     "position": "college_ceo",
+     "window": [
+      "Need Help or Have Questions?",
+      "Pathway landing",
+      "hello@rootid.com hello@rootid.com",
+      "Home › Office of the President",
+      "Welcome and thank you for your interest in Contra Costa College!",
+      "Goals",
+      "Organizational Chart"
+     ],
+     "emails": [
+      "hello@rootid.com"
+     ]
+    },
+    {
+     "line": "President",
+     "position": "college_ceo",
+     "window": [
+      "As a designated Asian American Native Hawaiian and Pacific Islander (AANHPI) Serving Institution, Hispanic-Serving Institution, and one of California’s first Black-Serving Institutions, CCC deeply values and celebrates the diversity of our community. We stand firmly with our Undocumented and Dreamer populations, our LGBTQIA+ community, and students from all walks of life. We are thrilled to welcome and serve everyone at Contra Costa College with pride, purpose, and dedication.",
+      "As you consider your future, remember that an affordable, award-winning education is waiting for you right here in San Pablo, CA. Let’s partner together on your educational journey—because it’s always a great day to be a Comet!",
+      "Kimberly R. Rogers, Ph.D.",
+      "President",
+      "Goals",
+      "Objective",
+      "Action(s)"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.4cd.edu/",
+   "final_url": "https://www.4cd.edu/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "About Us",
+      "Belonging at 4CD",
+      "Building Our Future",
+      "Chancellor's Office",
+      "Colleges",
+      "Community Relations",
+      "Consumer Information"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "Check E-Mail",
+      "District Office Departments",
+      "Administrative Services",
+      "Chancellor's Office",
+      "Educational Services",
+      "Facilities Planning",
+      "Finance Services"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "About Us",
+      "Belonging at 4CD",
+      "Building Our Future",
+      "Chancellor's Office",
+      "Colleges",
+      "Community Relations",
+      "Consumer Information"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "Check E-Mail",
+      "District Office Departments",
+      "Administrative Services",
+      "Chancellor's Office",
+      "Educational Services",
+      "Facilities Planning",
+      "Finance Services"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.contracosta.edu/academics/departments/administration-justice/",
+   "final_url": "https://www.contracosta.edu/academics/departments/administration-justice/",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Office of the President",
+     "position": "college_ceo",
+     "window": [
+      "Library",
+      "Make CCC Your Event or Filming Location",
+      "About Us▼",
+      "Office of the President",
+      "Foundation",
+      "College Plans",
+      "Institutional Effectiveness"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.4cd.edu/about/chancellors-office/index.html",
+   "final_url": "https://www.4cd.edu/about/chancellors-office/index.html",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "Chancellor's Office",
+      "Career Opportunities",
+      "Open Positions",
+      "Governing Board"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "About Us",
+      "Belonging at 4CD",
+      "Building Our Future",
+      "Chancellor's Office",
+      "Colleges",
+      "Community Relations",
+      "Consumer Information"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "Check E-Mail",
+      "District Office Departments",
+      "Administrative Services",
+      "Chancellor's Office",
+      "Educational Services",
+      "Facilities Planning",
+      "Finance Services"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "InSite",
+      "Check E-Mail",
+      "BoardDocs",
+      "Chancellor's Office",
+      "Dr. Micaela Ochoa",
+      "Dr. Micaela Ochoa currently serves as Interim Chancellor for the Contra Costa Community College District (4CD), where she provides leadership to advance student success, expand equitable access to educational opportunities, and ensure that district resources, programs, and services are aligned with the educational needs of students.",
+      "Dr. Ochoa first joined 4CD in 2022. In her most recent role as Executive Vice Chancellor, Administrative Services, she provided leadership and administrative oversight of financial services, procurement, payroll, risk management, human resources, and police services."
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Cabinet Purpose, Vision, and Values",
+     "position": "district_ceo",
+     "window": [
+      "Home",
+      "Governing Board Members",
+      "District Leadership Organization Chart",
+      "Chancellor's Cabinet Purpose, Vision, and Values",
+      "District Office Organization Chart",
+      "District Leadership History",
+      "Technology Use Policies | EEO Information | Legal Disclaimer | 4CD Confidential Hotline"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "About Us",
+      "Belonging at 4CD",
+      "Building Our Future",
+      "Chancellor's Office",
+      "Colleges",
+      "Community Relations",
+      "Consumer Information"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "Check E-Mail",
+      "District Office Departments",
+      "Administrative Services",
+      "Chancellor's Office",
+      "Educational Services",
+      "Facilities Planning",
+      "Finance Services"
+     ],
+     "emails": []
+    }
+   ]
+  },
+  {
+   "url": "https://mypath.contracosta.edu/pathway-embed/b2298d58-df39-4c8d-bfe7-42ccb2f1bfb1",
+   "status": 403
+  },
+  {
+   "url": "https://mypath.contracosta.edu/pathway-embed/ec437b69-6eaf-434c-ba61-874f56e88d84",
+   "status": 403
+  },
+  {
+   "url": "https://mypath.contracosta.edu/pathway-embed/10d61ea9-47d5-4d60-b1e0-8008b0bba417",
+   "status": 403
+  },
+  {
+   "url": "https://mypath.contracosta.edu/pathway-embed/d8759892-de35-407a-b53d-0444292750d9",
+   "status": 403
+  },
+  {
+   "url": "https://mypath.contracosta.edu/pathway-embed/dc7139c7-3e35-4e43-9cb0-a36a70b8dbf2",
+   "status": 403
+  },
+  {
+   "url": "https://www.4cd.edu/about/chancellors-office/purpose-vision-values.html",
+   "final_url": "https://www.4cd.edu/about/chancellors-office/purpose-vision-values.html",
+   "status": 200,
+   "excerpts": [
+    {
+     "line": "Chancellor's Cabinet Purpose, Vision, and Values",
+     "position": "district_ceo",
+     "window": [
+      "Chancellor's Cabinet Purpose, Vision, and Values",
+      "Career Opportunities",
+      "Open Positions",
+      "Governing Board"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "About Us",
+      "Belonging at 4CD",
+      "Building Our Future",
+      "Chancellor's Office",
+      "Colleges",
+      "Community Relations",
+      "Consumer Information"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "Check E-Mail",
+      "District Office Departments",
+      "Administrative Services",
+      "Chancellor's Office",
+      "Educational Services",
+      "Facilities Planning",
+      "Finance Services"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Cabinet Purpose, Vision, and Values",
+     "position": "district_ceo",
+     "window": [
+      "InSite",
+      "Check E-Mail",
+      "BoardDocs",
+      "Chancellor's Cabinet Purpose, Vision, and Values",
+      "Purpose",
+      "In alignment with the District’s Strategic Plan, Chancellor’s Cabinet ensures the sustainability of our District to educate all students effectively and equitably. Chancellor’s Cabinet members lead in empowering and meeting the needs of our diverse communities in partnership with classified professionals, faculty, and other managers as we achieve the mission of the 4CD.",
+      "Vision"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Cabinet Purpose, Vision, and Values",
+     "position": "district_ceo",
+     "window": [
+      "Home",
+      "Governing Board Members",
+      "District Leadership Organization Chart",
+      "Chancellor's Cabinet Purpose, Vision, and Values",
+      "District Office Organization Chart",
+      "District Leadership History",
+      "Technology Use Policies | EEO Information | Legal Disclaimer | 4CD Confidential Hotline"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "About Us",
+      "Belonging at 4CD",
+      "Building Our Future",
+      "Chancellor's Office",
+      "Colleges",
+      "Community Relations",
+      "Consumer Information"
+     ],
+     "emails": []
+    },
+    {
+     "line": "Chancellor's Office",
+     "position": "district_ceo",
+     "window": [
+      "Check E-Mail",
+      "District Office Departments",
+      "Administrative Services",
+      "Chancellor's Office",
+      "Educational Services",
+      "Facilities Planning",
+      "Finance Services"
+     ],
+     "emails": []
+    }
+   ]
+  }
+ ],
+ "unread_links": [],
+ "run": "52238261773"
+}
