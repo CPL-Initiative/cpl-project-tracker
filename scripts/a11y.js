@@ -608,6 +608,28 @@ function coveredLine(route, covered) {
     [...kinds].map(([el, texts]) => `${el}${texts.length > 1 ? ` x${texts.length}` : ""} "${texts[0]}"`).join(" | ");
 }
 
+/* axe, run in the page. It measures a control where the page stands, so one half under a bar pinned to the window's edge reads as too small there (the last
+   Commons card over its bottom bar, 2026-12-28: a fault only when several checks ran at once). Each small target is therefore measured once more in the
+   middle of the window, and what is still small there is the finding. Over 40 of them is a fault of the page itself and is reported as it stands. */
+async function AXE_RUN(o) {
+  const rules = {}, name = (x) => [].concat(x.target).join(" ");
+  o.off.forEach((id) => { rules[id] = { enabled: false }; });
+  const res = await window.axe.run(document, { runOnly: { type: "tag", values: o.tags }, rules, resultTypes: ["violations"] });
+  const small = res.violations.find((v) => v.id === "target-size");
+  if (small && small.nodes.length <= 40) {
+    const still = [];
+    for (const x of small.nodes) {
+      const el = [].concat(x.target).length === 1 ? document.querySelector(name(x)) : null;
+      if (el) el.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+      const again = el ? await window.axe.run(document, { runOnly: { type: "rule", values: ["target-size"] }, resultTypes: ["violations"] }) : null;
+      if (!again || again.violations.some((v) => v.nodes.some((y) => name(y) === name(x)))) still.push(x);
+    }
+    small.nodes = still;
+  }
+  window.scrollTo(0, 0);
+  return res.violations.filter((v) => v.nodes.length).map((v) => ({ id: v.id, impact: v.impact, help: v.help, n: v.nodes.length, where: v.nodes.slice(0, 3).map(name) }));
+}
+
 /* Every target-size exemption pays for itself: the control it names as the
    equivalent route must EXIST and must itself clear the 24px floor. An
    exemption whose equivalent has gone missing is a defect, not a licence — so
@@ -913,14 +935,7 @@ function MOTION(known) {
               if (!String(off[id] || "").trim()) note(route.name, `axe       rule ${id} turned off with no reason in axeDisable`);
             });
             if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: AXE_SOURCE });
-            const ax = await page.evaluate(async (o) => {
-              const rules = {};
-              o.off.forEach((id) => { rules[id] = { enabled: false }; });
-              const res = await window.axe.run(document, { runOnly: { type: "tag", values: o.tags }, rules, resultTypes: ["violations"] });
-              window.scrollTo(0, 0);
-              return res.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, n: v.nodes.length,
-                where: v.nodes.slice(0, 3).map((x) => [].concat(x.target).join(" ")) }));
-            }, { tags: AXE_TAGS, off: Object.keys(off) });
+            const ax = await page.evaluate(AXE_RUN, { tags: AXE_TAGS, off: Object.keys(off) });
             ax.forEach((v) => note(route.name, `axe       ${v.id} (${v.impact}) ${v.n} node(s): ${v.help} — ${v.where.join(" | ")}`));
           }
 
