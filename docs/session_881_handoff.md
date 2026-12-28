@@ -109,6 +109,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 159 (Dec 28, 11:13Z by the clock)
+
+- **COBIx cleared #5662** on `5ae5cc783`; `test` is still running (no failure). It merges by itself, `bt5uu883n` reports the apply, then the steps in block 156.
+- **The Courses score was seen on the live page** (`#coci-lookup/progress`): *12,111 of 15,996 common-course cards the auditor scores 0.85 or better*. Task 22 is done. `$S/mv/words_live.js "<#address>" "<words>" <out.png>` opens the live site and says where words stand.
+- **The header standard is written down** (`reference-ui-design-system.md` line 120, the CPL Pathways lane line 37). Task 12 is done.
+- **Three helpers at work:** step 2 of CPL Pathways (`front`), the display build (`synth`), the plain curator label (`links`); and the checkpoint's fix (`moves40`). No fifth until one has reported.
+- **Told to Sam at the end of this turn:** the third switch-on is live, the fourth is cleared, the curator label.
+
 ## NEWEST STATE, 158 (Dec 28, 11:12Z by the clock)
 
 - **#5657 is red a third time,** in suite (1): the step that holds status files still (`scripts/pin_status_data.sh`) keeps the newer census and puts `kb/status/commons_history.json` back, which the census job stamps in the same commit. The checkpoint helper (`a149bb474ddb8bbc8`) has it: one push that names the job's whole set and runs every test that reads one of the files, or, failing that, #5657 lands as documents only (no pin change, no status file) and the status file follows once the pin has moved past 10:09Z. **If it is red once more, take the second way at once.**
