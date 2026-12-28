@@ -266,6 +266,8 @@ function pickRecord(w, root, title) {
     const note = root.querySelector(".cplpw-rnote");
     check("(e) and the page says why", !!note && /pilot file for now: the table could not be read \(program_requirement_records answered 500\)/.test(note.textContent), note && note.textContent);
     check("(e) once", root.querySelectorAll(".cplpw-rnote").length === 1);
+    // One view sets the note on the blue band and another on white (2026-12-28: white words read 1.01:1 on the second), so it brings its ground along.
+    check("(e) \u2b50 the note names its own ground beside its color", /"\.cplpw-rnote \{ color: var\(--text-body\); background: var\(--surface-2\);/.test(SRC));
     // The note counts the pilot records shown for the picked college (#4391).
     const nCerritos = FILE.filter((p) => p.college === "Cerritos College").length;
     DRIVE.chooseCollege(w, root, "Cerritos College");
