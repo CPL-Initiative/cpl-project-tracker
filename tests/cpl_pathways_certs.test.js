@@ -4,7 +4,8 @@
 // everyone to see what's already approved and what could be adopted or requested".
 //
 // Guards the ways they could mislead:
-//   (a) a kind told by color alone; a class or a weak fit shown as a chip; a short name that says nothing to a reader;
+//   (a) a kind told by color alone; a class or a weak fit shown as a chip, or a doctors' board on an assistant's program;
+//       a short name that says nothing to a reader;
 //   (b) one the college approved, one its courses could adopt, or one its catalog prepares for, offered as one to request;
 //   (c) Request it opening another certification's request, or another issuer's;
 //   (d) a program with no field code, or a file nobody can read, leaving an empty section or no page at all;
@@ -216,6 +217,20 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   // A field with room to spare: the weak fits still wait in the list.
   p = await open("", { fields: { "index.json": INDEX, "51.json": Object.assign({}, HEALTH, { fields: { "51.0801": HEALTH.fields["51.0801"].slice(0, 2), "51.0802": HEALTH.fields["51.0802"].slice(0, 1) } }) } });
   check("⭐ (a) with chips to spare, a weak fit still waits in the list", groups(head(p))[2] === "Could request: CCMA" && rows(p).map(name).join() === "Certified Clinical Medical Assistant (CCMA),Clinical Laboratory Assistant,Medical Billing and Coding Specialist" && !!word(head(p), "See all 6"), [groups(head(p)), rows(p).map(name)]);
+  p.w.close();
+
+  // A board that certifies doctors, its words all in the program's title: last in the list, and no chip.
+  p = await open("", { fields: Object.assign({}, FILES, { "51.json": Object.assign({}, HEALTH, { issuers: HEALTH.issuers.concat([["American Board of Medical Assisting Physicians", "", 1]]),
+    fields: Object.assign({}, HEALTH.fields, { "51.0801": [["Board Certification in Medical Assisting", 6]].concat(HEALTH.fields["51.0801"].slice(0, 2)) }) }) }) });
+  check("⭐ (a) a board that certifies doctors is last in the list and never a chip, whatever its words say",
+    groups(head(p))[2] === "Could request: CCMA, Clinical Assistant" && rows(p).map(name).pop() === "Board Certification in Medical Assisting" && /34/.test(txt(rows(p).pop().querySelector(".cplpw-conf"))), [groups(head(p)), rows(p).map((li) => name(li) + " " + txt(li.querySelector(".cplpw-conf")))]);
+  p.w.close();
+
+  // Outside health and computing few people know a certification by its letters: CFA, a Certified Food Associate.
+  p = await open("", { fields: { "index.json": Object.assign({}, INDEX, { programs: { "12.0503": CONTROL } }), "12.json": { schema: 1, issuers: [[NHA, "NHA"], ["American Medical Technologists"]],
+    fields: { "12.0503": [["Medical Assistant", 1], ["Certified Medical Assistant", 1, "CMA"], ["Certified Clinical Assistant", 0, "CCA"]] } } } });
+  check("⭐ (a) in a field where few know the letters a chip gives the name, and one that says certified goes ahead of a job's name alone",
+    groups(head(p))[2] === "Could request: Certified Medical Assistant, NHA Certified Clinical Assistant, Medical Assistant" && rows(p).map(name).join() === "Certified Medical Assistant,Certified Clinical Assistant,Medical Assistant", [groups(head(p)), rows(p).map(name)]);
   p.w.close();
 
   // ── (d) nothing to request, and nothing to read ──

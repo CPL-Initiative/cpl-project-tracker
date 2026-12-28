@@ -222,14 +222,15 @@
       var where = f === code ? "same" : f.slice(0, 5) === code.slice(0, 5) ? "near" : "";
       if (!where) return;
       d.fields[f].forEach(function (x) {
-        var fit = fits(own(x[0]), titles), bar = index.confidence[where][fit[0]], by = d.issuers[x[1]] || [], it;
+        // A board that certifies doctors (its issuer's third mark) reads as the last kind of match, whatever its words say.
+        var by = d.issuers[x[1]] || [], fit = fits(own(x[0]), titles), kind = fit[0] && by[2] ? "one" : fit[0], bar = index.confidence[where][kind], it;
         if (!bar || had.some(function (h) { return same(known(x[0], by[0] || "", x[2] ? [x[2]] : []), h); })) return;
-        it = { kind: "request", name: x[0], issuer: by[0] || "", by: by[1] || "", short: x[2] || "", link: x[3] || "", card: x[4] || x[0], bar: bar, near: where === "near", share: fit[1], good: !!GOOD[where][fit[0]], n: out.length };
-        it.told = !!(it.by || it.short || label(it) !== it.name);
+        it = { kind: "request", name: x[0], issuer: by[0] || "", by: by[1] || "", short: LETTERS.test(f) ? x[2] || "" : "", link: x[3] || "", card: x[4] || x[0], bar: bar, near: where === "near", share: by[2] ? 0 : fit[1], good: !!GOOD[where][kind], n: out.length };
+        it.told = !!(it.by || it.short || label(it) !== it.name || /\b(certified|registered|licensed)\b/i.test(it.name));
         out.push(it);
       });
     });
-    // Best fit first; among equals, one whose chip says whose it is.
+    // Best fit first; among equals, one whose chip says that it is a certification, or whose it is.
     return out.sort(function (a, b) { return b.bar - a.bar || a.near - b.near || b.share - a.share || b.told - a.told || a.n - b.n; });
   }
   // The certifications CPL-AI rated against the college's own course, less what the course shows already. One that some
@@ -248,6 +249,9 @@
      Its words: the short form people know (OSHA 30, CCMA, CCST Networking), else the name less the word certification. One
      nobody has evaluated and whose name is a job's (Medical Assistant) takes its issuer's short name first. A trade's codes
      (H07/H47/H75/H77) stay in the panel the chip opens. */
+  // Letters alone are what people in health and computing call theirs (CCMA, SSCP). In another field the name says it: CFA is
+  // a Certified Food Associate there, and CPL a logistician.
+  var LETTERS = /^(11|51)\./;
   var CODES = /,\s*[A-Z]{0,3}\d[\w.]*(\s*[\/&+]\s*[A-Z]{0,3}\d[\w.]*)*$/;
   function lettered(n) {
     var m = /^(.+?)\s*\(([A-Z]{3,6})\)\s*(.*)$/.exec(n), w = m ? m[1].split(/\s+/) : [], i = w.length, k = m ? m[2].length : 0;
