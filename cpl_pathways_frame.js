@@ -120,10 +120,6 @@
     IN + " .cplpf-h3 { margin:24px 0 10px; font:700 1.02rem/1.5 " + SANS + "; color:var(--text-strong); }",
     IN + " .cplpf-big { margin:0; font-size:1.08rem; overflow-wrap:anywhere; }",
     IN + " .cplpf-quiet { margin:0 0 6px; font-size:.94rem; color:var(--text-muted); }",
-    /* The shared confidence bar (commons.js confBar) in the pages' own colors. */
-    IN + " .cmn-cbar { display:inline-flex; align-items:center; gap:6px; vertical-align:middle; font-variant-numeric:tabular-nums; color:var(--text-body); }",
-    IN + " .cmn-cbar-track { display:inline-block; width:64px; height:6px; border-radius:3px; background:var(--surface-subtle); border:1px solid var(--border-strong); overflow:hidden; }",
-    IN + " .cmn-cbar-fill { display:block; height:100%; background:var(--cobalt); }",
     IN + " .cplpf-three { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }",
     IN + " .cplpf-card { padding:14px 16px; border:1px solid var(--border); border-radius:12px; }",
     IN + " .cplpf-card p { margin:2px 0 0; }",
