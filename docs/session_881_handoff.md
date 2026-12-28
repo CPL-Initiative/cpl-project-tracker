@@ -111,7 +111,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 ## NEWEST STATE, 121 (Dec 28, 07:21Z by the clock)
 
-- **#5645 puts `main` back to green** (label `fixes-main`, draft, head `eecb2c961`, branch `claude/main-green-courses-s880`, worktree `links`; both halves joined). The joined run of eleven tests writes `$S/mv/green/sum.txt`. **Next:** read that file and the second worker's report; push anything it still adds; correct the pull request's text if its report differs; then mark it ready. The night run was asked to stop on the same fix (comment 8142717699).
+- **#5645 puts `main` back to green** (label `fixes-main`, draft, head `eecb2c961`, branch `claude/main-green-courses-s880`, worktree `links`; both halves joined). The joined run of eleven tests writes `$S/mv/green/sum.txt`. **At 07:24Z: all eleven pass on the joined branch, and it is marked ready.** **Next:** read the second worker's report; push anything it still adds; correct the pull request's text if its report differs; then mark it ready. The night run was asked to stop on the same fix (comment 8142717699).
 - Then #5637 and #5638 merge by themselves (both cleared by COBIx).
 
 ## NEWEST STATE, 120 (Dec 28, 07:20Z by the clock)
