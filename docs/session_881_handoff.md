@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 168 (Dec 28, 12:08Z by the clock)
+
+- **#5665's helper has reported** (`a8eae18d98c3d0f3e`, done). Head `34fd08ae28364b3b6a420d63216b2460b21a1c68`, tests running. **Phone strip:** mended at the shared sidebar, so course, contact and certification panels cover the page below 900px. **Pay:** the built *$27 to $48* is right by the Centers of Excellence file (reinforcing ironworkers, Los Angeles, $27; supervisors, Orange County, $48; each a median); the mock's $35 was structural ironworkers only. No change to the live page. **Next:** read the change once, mark it ready on green (low risk?), look live, show Sam `$S/step2_work/1_course_wide.png`; then step 3 from the newest `main`.
+- **#5657's fix is up** (`19442fc86`, the helper's own commit): six files of one census kept together; 205 tests passed before the push; full run in progress. It merges by itself on green. The checkpoint helper is done.
+- **Still out:** the display build's helper (`a19c4c9663d406989`, #5666 is a draft; see the claim to check) and the plain label's (`af2415f3f9c925f53`, branch at `5f8eba5ef`). Check-in 12:56Z (`trig_011qxxsG7qGvrqURpraHWBEL`).
+- **Told to Sam:** the two questions on the course page were open; tell him the pay figure is right, and why the mock differed.
+
 ## NEWEST STATE, 167 (Dec 28, 11:59Z by the clock)
 
 - **#5665 (a course, *Get credit*, the list): checks green on `a9bd64541`, still a draft.** I looked at its four pictures beside the mock (`$S/step2_work/1_course_wide.png`, `2_get_credit_wide.png`, `3_list_wide.png`, `4_phone.png`, each *Built* beside *Mock*; one sheet at `$S/step2_work/sheet.jpg`): they match. **Two checks sent to its helper** (`a8eae18d98c3d0f3e`): on a phone the course panel leaves a strip of the page at its left (it should cover the view below 900px), and the last stop reads *$27 to $48 an hour* where the mock says *$35 to $48*: which one the source prints. **When it answers:** read the change once, mark it ready, look live, show Sam `1_course_wide.png`.
