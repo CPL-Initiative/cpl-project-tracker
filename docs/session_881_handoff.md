@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 245 (Dec 28, 20:33Z): WHY THE CHIPS WERE HIDDEN, AND THE THREE MENDS
+
+- **CVC chip:** `cvcWatch` in `cpl_pathways.js` asks CVC only on hover or focus. Mend: ask for each card as it comes into view (IntersectionObserver), still one request at a time, nothing stored, the hovered card first, a card no longer on the page dropped. Where the browser has no observer, hover stays.
+- **Adopt chip:** `roepTile` draws it only when `roepView.who === "college"` (COBIx on #4022), so the Student view hides it. Sam now says everyone should see what could be adopted: show it in both views (check what `roepAdoptWord` opens for a student).
+- **See all N programs:** `cpl_pathways_college.js` line 107, `F.word` becomes `F.next` (the tab's filled button, class `cplpf-go`).
+- Work in worktree `fold`, new branch from `origin/main` once #5692 has merged (or beside it: the files overlap only in `cpl_pathways.js`).
+
 ## NEWEST STATE, 244 (Dec 28, 20:33Z): SAM'S THREE ASKS ON THE PATHWAY PAGES
 
 - **Sam, typed Dec 28, about 12:33 PM PT:** *"i see now how to see all programs. might make that look like a real button to give a bit more focus. note the cvc chips are not showing on the cards unless you hover over them. make sure the Adopt chips are showing where needed."*
