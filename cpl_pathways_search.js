@@ -54,10 +54,6 @@
     IN + " .cplps-gone > summary:hover, " + IN + " .cplps-gone > summary:focus-visible { text-decoration:underline; text-underline-offset:3px; }",
     IN + " .cplps-gone .cplps-rows { margin-top:8px; }",
     IN + " .cplps-gone .cplps-rows > li { grid-template-columns:minmax(0, 1fr); }",
-    /* The shared confidence bar (commons.js confBar) in this page's own colors. */
-    IN + " .cmn-cbar { display:inline-flex; align-items:center; gap:6px; vertical-align:middle; font-variant-numeric:tabular-nums; color:var(--text-body); }",
-    IN + " .cmn-cbar-track { display:inline-block; width:64px; height:6px; border-radius:3px; background:var(--surface-subtle); border:1px solid var(--border-strong); overflow:hidden; }",
-    IN + " .cmn-cbar-fill { display:block; height:100%; background:var(--cobalt); }",
     /* One column where the page is narrow, whatever the window, the row's control last. */
     "@container cplpf (max-width:760px) { " + IN + " .cplps-rows > li { grid-template-columns:minmax(0, 1fr); gap:6px; } " + IN + " .cplps-rows > li > .cplpf-word, " + IN + " .cplps-rows > li > .cplpf-go { justify-self:start; order:1; } " + IN + " .cplps-rows .cplps-names { order:2; } " + IN + " .cplps-rows > li > .cplpf-go { width:100%; } " + IN + " .cplps-again { grid-template-columns:minmax(0, 1fr); } }"
   ].join("\n");

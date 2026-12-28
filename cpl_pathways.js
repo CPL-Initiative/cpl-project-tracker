@@ -1236,15 +1236,15 @@
         function words(at) { return at.map(function (i) { return f.flags[i]; }); }
         (f.ge || []).forEach(function (i) { index[i].ge = true; });
         (f.low || []).forEach(function (r) { index[r[0]].low = { bar: r[1], says: words(r[2]) }; });
-        return { at: f.at, platforms: f.platforms || {}, index: index, under: f.low_under || 0, absent: (f.absent || []).map(function (r) {
+        return { at: f.at, platforms: f.platforms || {}, index: index, under: f.low_under || 0, codes: f.low_codes || [], absent: (f.absent || []).map(function (r) {
           return { college: f.colleges[r[0]], control: r[1], title: r[2], award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]]) };
         }) };
       }).catch(function () { return null; });
   }
-  /* The rows loaded or confirmed since the file was written, put in their places. Says whether anything changed. under:
-     the file's own line for a low bar, 0 when it marks none. A changed row keeps the publish's word on its title, and a
+  /* The rows loaded or confirmed since the file was written, put in their places. Says whether anything changed. under and
+     codes: the file's own line for a low bar, and the flags that make a record low whatever its bar. A changed row keeps the publish's word on its title, and a
      program loaded since waits for the next publish, within the hour, to be marked a general education pattern. */
-  function readRoepChanges(index, at, under) {
+  function readRoepChanges(index, at, under, codes) {
     var since = encodeURIComponent('"' + at + '"'), bars = under ? ",bar:display->checks->confidence_bar->value,flags:display->checks->flags" : "";
     return roepGet("/program_requirement_records?select=" + ROEP_INDEX_SELECT + ",counts:display->counts" + bars + "&or=(loaded_at.gte." + since +
       ",and(checked.is.true,checked_at.gte." + since + "))&order=college,control_number").then(function (rows) {
@@ -1254,7 +1254,7 @@
       (rows || []).forEach(function (r) {
         if (!r || !r.college || !r.control_number) return;
         var i = place[roepId(r.college, r.control_number)];
-        if (typeof r.bar === "number" && r.bar < under) r.low = { bar: r.bar, says: (r.flags || []).map(function (f) { return f && f.words; }).filter(Boolean) };
+        if (typeof r.bar === "number" && (r.bar < under || (r.flags || []).some(function (f) { return f && codes.indexOf(f.code) >= 0; }))) r.low = { bar: r.bar, says: (r.flags || []).map(function (f) { return f && f.words; }).filter(Boolean) };
         if (i !== undefined && index[i].ge) r.ge = true;
         if (i === undefined) { index.push(r); added++; }
         else if (says(index[i]) !== says(r)) { index[i] = r; changed++; }
@@ -1286,7 +1286,7 @@
         roepTable.error = null;
         roepTable.reading = false;
         roepTable.counted = true;
-        roepTable.counting = readRoepChanges(file.index, file.at, file.under).then(function (changed) {
+        roepTable.counting = readRoepChanges(file.index, file.at, file.under, file.codes).then(function (changed) {
           if (changed && token === roepReads && roepTable.index === file.index) roepIndexLanded();
         });
         return;

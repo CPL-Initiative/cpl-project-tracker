@@ -12,7 +12,8 @@
 //   (g) a file that lands late and moves what a reader has open;
 //   (h) the catalog's headings, garbled or shouted;
 //   (i) the look: a link underlined at rest, a raw color, a glyph for a word, a long title that cannot wrap;
-//   (j) a panel that scrolls and that a keyboard cannot reach.
+//   (j) a panel that scrolls and that a keyboard cannot reach;
+//   (k) a record marked low in the list that says nothing of it on its own page.
 // The Cerritos ironworkers' pathway, with its hand-written stops and its pay, is tests/cpl_pathways_ladder.test.js's.
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -92,6 +93,18 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   await p.back();
   check("(c) and Back from it is the stop", p.at() === at(NORCO, "50003") && names(p).length === 5, [p.at(), names(p)]);
   check("(a) none of it threw", !p.errors.length, p.errors);
+
+  // A record the list marks low says so on its own page, with its bar and what its checks found; the others keep the words.
+  const HAND = "This record was filed by hand from the college's catalog at a confidence of 75 of 100, so check it against the catalog.";
+  const asLow = { hash: at(NORCO, "50001"), records: RECORDS, ladders: WAY, list: (l) => { l.low_under = 70; l.low_codes = ["hand_filed_low_confidence"]; l.flags = [HAND]; l.low = [[3, 75, [0]]]; return l; } };
+  const low = (q) => q.root.querySelector(".cplpy-low"), source = (q) => txt(q.root.querySelector(".cplpy-source"));
+  let q = await V.open(asLow);
+  check("⭐ (k) a program filed by hand under 80 shows its low bar and its flag on its own page (Sam, 2026-12-28)", low(q) && txt(low(q)) === "Confidence 75 of 100. " + HAND && low(q).nextElementSibling === q.root.querySelector(".cplpy-source"), low(q) && txt(low(q)));
+  check("(k) and its confidence is said once", !/Confidence/.test(source(q)) && /control number 50001\. Confirm your plan/.test(source(q)), source(q));
+  q = await V.open(Object.assign({}, asLow, { hash: at(NORCO, "50003") }));
+  check("⭐ (k) one the list does not mark has no such line, and its source says its bar", !low(q) && /Confidence 88 of 100\./.test(source(q)), [low(q) && txt(low(q)), source(q)]);
+  q = await V.open(Object.assign({ hold: true }, asLow)); await q.land();
+  check("⭐ (k) a page opened before the list came says it once the list is in", low(q) && txt(low(q)) === "Confidence 75 of 100. " + HAND, [low(q) && txt(low(q)), source(q)]);
   p.w.close();
 
   // A certificate's stop and its degree's say how many of its courses count there, in the words of the fold below.
