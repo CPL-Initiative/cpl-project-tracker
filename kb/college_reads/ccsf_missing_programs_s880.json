@@ -1,0 +1,24 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): the 92 active programs of City College of San Francisco with no catalog record. Earlier readings looked only at pages that name a title (S713, runs 45129229734 and 45131273474), and later rounds filed 85 of the 92 as not in the catalog with no page cited. This read prints every page from 40 to 480 of the current 2026-27 catalog, the whole of its program sections and its career-pathway index, so each program is judged against the full text and against a program printed under a new title. One load and robots.txt, no model call, nothing written.",
+ "college": "City College of San Francisco",
+ "questions": {
+  "own_page": "Whether the catalog prints the program: its heading, its award, its requirement list, and the page; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf"
+  }
+ ],
+ "pdf_span": [
+  40,
+  480
+ ],
+ "pdf_page_cap": 900,
+ "pdf_unfolded": true
+}

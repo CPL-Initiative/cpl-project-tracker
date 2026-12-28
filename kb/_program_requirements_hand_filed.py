@@ -36,6 +36,13 @@ program of the ask. A program the list names and no staged record covers is left
 reason (LEFT_OUT in the manifest), so none drops silently; a staged record the list does not name refuses the filing.
 The first batch is BATCH below, unchanged; --batch names another.
 
+A THIRD BATCH (S880; Sam, 2026-12-26: "I would like to make another run at the missing pieces of our college
+collections next. Maybe there are untried options to get the remaining catalog data"). MISSING holds eight programs of
+the two colleges with the most active programs and no record: four San Francisco prints under the state's own title and
+four Skyline prints under a new one (flag close_match_verify, under the public line, so the display build leaves them out
+until a person confirms the match). All 142 programs of the two colleges carry their verdict in
+kb/reference/programs/catalog_check_round_s880_2026-12-28.json.
+
 TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_filed.filed_changes) and printed:
   bare alternatives   an alternative staged as a bare code ("MATH 1AH") is written as the record shape's object
                       ({"code", "units": null, "units_max": null}), the scorer's own reading of a bare code
@@ -51,7 +58,7 @@ TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_fil
     python3 kb/_program_requirements_hand_filed.py file --from DIR [--batch NAME]   # write the records and the manifest
     python3 kb/_program_requirements_hand_filed.py --check [--batch NAME]           # the records match the manifest
     python3 kb/_program_requirements_hand_filed.py --check --all                    # every batch
-Guard: tests/program_requirements_hand_filed_s811_test.py.
+Guards: tests/program_requirements_hand_filed_s811_test.py; the third batch, tests/catalog_check_round_s880_test.py.
 """
 from __future__ import annotations
 
@@ -77,6 +84,8 @@ MANIFEST = os.path.join(COLLEGE_DIR, "%s.json" % BATCH)
 DROP = ("staging",)
 # The 46 inventory-only programs found in their college catalogs after all (COBIx's FOR_SKY.md, Ask 6).
 MATCHES = "hand_filed_20261215_matches"
+# The eight of San Francisco's 92 and Skyline's 50 missing programs whose current catalog prints them (S880).
+MISSING = "hand_filed_20261228_missing"
 BATCHES = {
     BATCH: {"extracted_run": HAND_RUN, "handoff": HANDOFF, "summary": None},
     MATCHES: {
@@ -85,6 +94,12 @@ BATCHES = {
                     "folder": "handoffs/20261215/inventory-only/staged_matches", "ask": "FOR_SKY.md, Ask 6",
                     "by": "COBIx's Programs bot (cobi-cto)", "filed_by": "S819 (SkyYellowlegs's worker)"},
         "summary": "staged_matches_20261215.csv"},
+    MISSING: {
+        "extracted_run": "20261228",
+        "handoff": {"branch": "claude/missing-records-s880", "folder": "kb/college_reads",
+                    "reads": "college-page-read runs 52198657499 (San Francisco), 52201743649 and 52202209105 (Skyline)",
+                    "by": "the missing-records worker (S880)", "filed_by": "the missing-records worker (S880)"},
+        "summary": None},
 }
 # Staging keys a later handoff added; each is carried into hand_filed only where the staged file has it.
 EXTRA = ("parser_notes", "found_in_catalog_after_all", "closed_list")

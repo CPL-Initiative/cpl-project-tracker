@@ -1,0 +1,246 @@
+{
+ "college": "Skyline College",
+ "control_number": "07692",
+ "shape": "certificate",
+ "title": "Cosmetician/Esthetician",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.skylinecollege.edu/current/programs/esthetics-ca.php",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-28; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "COSM747",
+    "COSM767",
+    "ESTI701",
+    "ESTI702",
+    "ESTI703",
+    "ESTI704",
+    "ESTI725",
+    "ESTI750"
+   ],
+   "flagged": [
+    "COSM747",
+    "COSM767",
+    "ESTI701",
+    "ESTI702",
+    "ESTI703",
+    "ESTI704",
+    "ESTI725",
+    "ESTI750"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 4,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Esthetician: Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 27,
+    "max": 27
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Complete 600 hours in the Esthetician Program.",
+    "Successfully pass the California State Board Esthetician written and practical exam.",
+    "Identify career and continuing educational options in the fields of Cosmetology and Esthetics, and plan actions towards achieving those goals and objectives.",
+    "Critically consider, analyze and research special issues in Esthetics and their effects on society.",
+    "Recognize the importance of and practice ethical behavior in a professional work setting, both within the work force and within the community.",
+    "Demonstrate Esthetics applied efforts."
+   ],
+   "careers": [
+    "Independent Contractor",
+    "Skin Care Specialist",
+    "Waxing Specialist",
+    "Esthetician"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Course (27 units)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 27,
+     "max": 27
+    },
+    "courses": [
+     {
+      "code": "ESTI 701",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESTI 702",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESTI 703",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESTI 704",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESTI 725",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Students can earn hours by taking the following",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "COSM 747",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COSM 767",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESTI 750",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The program requires 600 hours of training for the state license; the certificate is counted in units.",
+   "The second list is optional: the required courses alone make the printed 27 units."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261228",
+ "hand_filed": {
+  "batch": "hand_filed_20261228_missing",
+  "confidence": 70,
+  "public": false,
+  "source_url": "https://catalog.skylinecollege.edu/current/programs/esthetics-ca.php",
+  "retrieved": "2026-12-27 17:27 PT",
+  "match_confidence": 70,
+  "match_why": "same award (Certificate of Achievement) and the only esthetician certificate on both sides; the catalog's title is Esthetician, the state's is Cosmetician/Esthetician",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52198657499 (San Francisco), 52201743649 and 52202209105 (Skyline)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "6bfb36b3aab71263ec11b9d722815a6667d14b65f675a89ec78eca154a66f00b",
+  "parser_notes": [
+   "course titles, outcomes and total from the page's capture view; units from its table rows"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

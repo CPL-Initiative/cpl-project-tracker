@@ -3,6 +3,7 @@
  "ruling": "Sam, 2026-12-14: unblock the programs \"Not complete yet\" wherever possible (relayed by the S811 conductor).",
  "found_by": "COBIx's Programs bot, plain GETs of the live 2026-27 catalogs (handoff cobix/handoff-20261214, commit fae1860, report.md sections 4 and 9)",
  "filed_by": "S811 (SkyPlover's worker)",
+ "added": "S880, 2026-12-28: City College of San Francisco 31602, 36964 and 42318, read from the college's 2026-27 catalog (catalog_check_round_s880_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing).",
  "rule": "Only a program whose hand-read record was staged at confidence 80 or more from the page named here. Barstow 39718 (staged at 30) stays set aside.",
  "programs": [
   {"slug": "american_river", "cn": "40545", "title": "Electrical Apprenticeship Level III", "letter": "D", "confidence": 90,
@@ -16,6 +17,15 @@
    "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=94"},
   {"slug": "barstow_community", "cn": "40067", "title": "Industrial Maintenance Mechanic Technology, Level 2", "letter": "D", "confidence": 80,
    "evidence": "printed in the 2026-27 catalog PDF",
-   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=95"}
+   "url": "https://www.barstow.edu/sites/default/files/media/pdf_document/2026/2627-Catalog-20260722.pdf#page=95"},
+  {"slug": "city_of_san_francisco", "cn": "31602", "title": "CCSF High School Diploma", "letter": "D", "confidence": 90,
+   "evidence": "2026-27 catalog heading \"CCSF High School Diploma Program\", PDF p.224; its lists on pp.225-226",
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=224"},
+  {"slug": "city_of_san_francisco", "cn": "36964", "title": "ESL Beginning High Oral Communication Skills", "letter": "D", "confidence": 90,
+   "evidence": "exact title in the 2026-27 catalog PDF, p.162; the ESL department's list on p.439",
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=162"},
+  {"slug": "city_of_san_francisco", "cn": "42318", "title": "ESL Intermediate High Oral Communication Skills", "letter": "D", "confidence": 90,
+   "evidence": "exact title in the 2026-27 catalog PDF, p.167; the ESL department's list on p.439",
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=167"}
  ]
 }

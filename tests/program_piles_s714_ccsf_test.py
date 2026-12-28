@@ -86,12 +86,15 @@ check(S.option_parts(opt(["OPTION 1: GENERAL - Core", "OPTION 1: GENERAL - List"
 # ── reading 1: the renumbers ──
 with open(os.path.join(ROOT, "kb", "program_requirements_reconcile.json"), encoding="utf-8") as fh:
     conf = json.load(fh)["colleges"][COLLEGE]
-check(conf["course_renumbers"] == {"LALS 9": "LALS/LGBT 9", "LGBT 9": "LALS/LGBT 9", "CNIT 133I": "CNIT 133l"},
-      "the college's three renumbers")
+S714 = {"LALS 9": "LALS/LGBT 9", "LGBT 9": "LALS/LGBT 9", "CNIT 133I": "CNIT 133l"}
+S880 = {"ESLN 5375": "ESLF5345", "ESLN 5584": "ESLF3584"}   # two noncredit ESL courses the state lists under their old codes
+check(conf["course_renumbers"] == dict(S714, **S880), "the college's three renumbers of S714 and two of S880")
 cited = {(c["printed"], c["file"]): c for c in conf.get("course_renumbers_cited") or []}
-check(set(cited) == {("LALS 9", "LALS/LGBT 9"), ("LGBT 9", "LALS/LGBT 9"), ("CNIT 133I", "CNIT 133l")}
-      and all(c["units"] == 3 and c["title"] and c["session"] == "S714" for c in cited.values()),
-      "each renumber carries its citation (title, units, session)")
+check(set(cited) == set(S714.items()) | set(S880.items())
+      and all(cited[p]["units"] == 3 and cited[p]["title"] and cited[p]["session"] == "S714" for p in S714.items())
+      and all(cited[p]["hours"] == 87.5 and cited[p]["title"] and cited[p]["session"] == "S880"
+              and "run 52198657499" in cited[p]["evidence"] for p in S880.items()),
+      "each renumber carries its citation (title, units or hours, session, and the read that saw it)")
 check(conf["prefix_aliases"] == {"COMM": "CMST"}, "the college's prefix aliases are unchanged")
 listed = [{"code": "LALS/LGBT 9", "units": 3}, {"code": "CNIT 133l", "units": 3}]
 rec = {"program": {"total_units": {"min": 6, "max": 6}},

@@ -1,0 +1,146 @@
+{
+ "batch": "hand_filed_20261228_missing",
+ "extracted_run": "20261228",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52198657499 (San Francisco), 52201743649 and 52202209105 (Skyline)",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 8,
+ "public": 4,
+ "not_public": 4,
+ "refused": [],
+ "with_outcomes": 8,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261228_missing';",
+ "colleges": {
+  "city_of_san_francisco": {
+   "college": "City College of San Francisco",
+   "records": [
+    {
+     "control_number": "31602",
+     "title": "CCSF High School Diploma",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=224",
+     "outcomes": 7,
+     "sha256": "fac6c53a9308c29ebc95b486d9fb6b13810b7cca42891256b2bebbf7d40e4239"
+    },
+    {
+     "control_number": "36964",
+     "title": "ESL Beginning High Oral Communication Skills",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=162",
+     "outcomes": 2,
+     "sha256": "6d5c7075c7c540f9265747c1a1b08a0b999394bdbd6634477822934246a38d87"
+    },
+    {
+     "control_number": "42318",
+     "title": "ESL Intermediate High Oral Communication Skills",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=167",
+     "outcomes": 2,
+     "sha256": "58ac40d68c15de46e97c697c33c0c0272b7bdac0230cca33d0bc9b409e67b1c0"
+    },
+    {
+     "control_number": "45768",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added"
+     ],
+     "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=213",
+     "outcomes": 7,
+     "sha256": "b7d23be33d1c1797c339751821384bf810e80f82644db87c53d33a194b6c3c61"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"City College of San Francisco\" -f only=31602,36964,42318,45768"
+  },
+  "skyline": {
+   "college": "Skyline College",
+   "records": [
+    {
+     "control_number": "05821",
+     "title": "Respiratory Therapy",
+     "award": "A.S. Degree",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/respiratory-care-as.php",
+     "outcomes": 3,
+     "sha256": "be1cb550cd40a045c760b5671a9e4f6995f10b249ba3b393fdc84363353b37df"
+    },
+    {
+     "control_number": "07692",
+     "title": "Cosmetician/Esthetician",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/esthetics-ca.php",
+     "outcomes": 6,
+     "sha256": "f83e863d38853f4636c6cfc8e007e33861d5c7994bd52813fb875b89783fd341"
+    },
+    {
+     "control_number": "22988",
+     "title": "Child Development : Special Education",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-special-education-ca.php",
+     "outcomes": 3,
+     "sha256": "2318a0306f5dfebd22425dfba3f3fb2f11ede8ea11cc910c01024b392d130ac3"
+    },
+    {
+     "control_number": "31587",
+     "title": "Physics",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/physics-for-transfer-2-0-as-t.php",
+     "outcomes": 4,
+     "sha256": "8ce9b674b430182c6ad38768d6232c01eca74571653efec0df745e15d1b9d886"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Skyline College\" -f only=05821,07692,22988,31587"
+  }
+ },
+ "at_or_over_public_line": 4,
+ "held_from_public_by_flag": 0
+}

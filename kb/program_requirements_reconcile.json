@@ -3636,7 +3636,9 @@
    "course_renumbers": {
     "LALS 9": "LALS/LGBT 9",
     "LGBT 9": "LALS/LGBT 9",
-    "CNIT 133I": "CNIT 133l"
+    "CNIT 133I": "CNIT 133l",
+    "ESLN 5375": "ESLF5345",
+    "ESLN 5584": "ESLF3584"
    },
    "course_renumbers_cited": [
     {
@@ -3665,6 +3667,30 @@
      "session": "S714",
      "date": "2026-11-23",
      "evidence": "The state's file stores the course as 'CNIT 133l', a lower-case L, JavaScript for IoT and XR, 3 units (CCC000620307), on Internet of Things 40704 and JavaScript Specialist 40876, and lists no CNIT 133I. The 2026-2027 catalog prints 'CNIT 133I JavaScript for IoT and XR' in both, and both records' notes match it to the file's row by its title."
+    },
+    {
+     "printed": "ESLN 5375",
+     "file": "ESLF5345",
+     "title": "Speaking and Listening - Beginning High",
+     "hours": 87.5,
+     "session": "S880",
+     "date": "2026-12-28",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "COCI holds the noncredit course under both numbers at the college, ESLF 5345 and ESLN 5375, with the same title and a description that opens on the same two sentences (cip_fitcheck/city_college_of_san_francisco.json). The state's program file lists ESLF5345 (CCC000647430) as the one course of ESL Beginning High Oral Communication Skills 36964, and the 2026-2027 catalog prints 'ESLN 5375 ESL Speaking and Listening - Beginning High 87.5' as its one required course on PDF p.162 (college-page-read run 52198657499). Without the pair the reader found the page and refused it: none of the state's courses printed there."
+    },
+    {
+     "printed": "ESLN 5584",
+     "file": "ESLF3584",
+     "title": "Pronunciation - Intermediate",
+     "hours": 87.5,
+     "session": "S880",
+     "date": "2026-12-28",
+     "catalog_sources": [
+      "college_page_read"
+     ],
+     "evidence": "COCI holds the noncredit course under both numbers at the college, ESLF 3584 Pronunciation - Intermediate and ESLN 5584 ESL Pronunciation - Intermediate, with descriptions that say the same (cip_fitcheck/city_college_of_san_francisco.json), and the state's program file lists ESLN5584 (CCC000652927) for 24291 where its older copy of 24291 lists ESLF3584. It lists ESLF3584 (CCC000613758) as the one course of ESL Intermediate High Oral Communication Skills 42318, and the 2026-2027 catalog prints 'ESLN 5584 ESL Pronunciation - Intermediate 87.5' among that certificate's choices on PDF p.167 (college-page-read run 52198657499)."
     }
    ],
    "pdf_pages": {
@@ -3685,8 +3711,9 @@
     },
     "31602": {
      "page": 224,
+     "through": 226,
      "words": "CCSF High School Diploma Program",
-     "evidence": "CCSF High School Diploma 31602 (noncredit): its heading prints at the foot of PDF p.224, below the LGBT certificate's Total: 34.0, and its Program Summary and requirements follow on p.225 (college-page-read run 45129229734, S713). Capture 39046623474 refused it by rule A (no page prints the program's title with its award as the registry names it), so it has no record."
+     "evidence": "CCSF High School Diploma 31602 (noncredit): its heading prints at the foot of PDF p.224, below the LGBT certificate's Total: 34.0, and its Program Summary and requirements follow on p.225 (college-page-read run 45129229734, S713). Capture 39046623474 refused it by rule A (no page prints the program's title with its award as the registry names it), so it has no record. The pin reads through p.226 (S880): p.225 prints the program's outcomes and its science list, which holds none of the eight courses the state lists, so the window stopped at the heading's page; all eight print on p.226, which ends on 'Total: 2800.0' (college-page-read run 52198657499)."
     },
     "36964": {
      "page": 162,

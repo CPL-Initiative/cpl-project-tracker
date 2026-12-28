@@ -1,0 +1,818 @@
+{
+ "college": "City College of San Francisco",
+ "control_number": "31602",
+ "shape": "noncredit",
+ "title": "CCSF High School Diploma",
+ "award": "Noncredit program",
+ "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=224",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF's text, staged 2026-12-28; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 8,
+   "listed": 8,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 31,
+   "codes": [
+    "TRST1324",
+    "TRST2533",
+    "TRST3331",
+    "TRST3332",
+    "TRST3333",
+    "TRST3334",
+    "TRST3335",
+    "TRST3346",
+    "TRST3348",
+    "TRST3421",
+    "TRST3422",
+    "TRST3423",
+    "TRST3424",
+    "TRST3532",
+    "TRST3533",
+    "TRST3534",
+    "TRST3535",
+    "TRST3536",
+    "TRST3538",
+    "TRST3631",
+    "TRST3642",
+    "TRST3643",
+    "TRST3644",
+    "TRST3721",
+    "TRST3732",
+    "TRST3733",
+    "TRST3734",
+    "TRST5036",
+    "TRST5038",
+    "TRST5042",
+    "TRST5055"
+   ],
+   "flagged": [
+    "TRST1324",
+    "TRST2533",
+    "TRST3331",
+    "TRST3332",
+    "TRST3333",
+    "TRST3334",
+    "TRST3335",
+    "TRST3346",
+    "TRST3348",
+    "TRST3421",
+    "TRST3422",
+    "TRST3423",
+    "TRST3424",
+    "TRST3532",
+    "TRST3533",
+    "TRST3534",
+    "TRST3535",
+    "TRST3536",
+    "TRST3538",
+    "TRST3631",
+    "TRST3642",
+    "TRST3643",
+    "TRST3644",
+    "TRST3721",
+    "TRST3732",
+    "TRST3733",
+    "TRST3734",
+    "TRST5036",
+    "TRST5038",
+    "TRST5042",
+    "TRST5055"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    2800.0,
+    2800.0
+   ],
+   "stated": [
+    2800.0,
+    2800.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "CCSF High School Diploma Program",
+   "measure": "hours",
+   "total_units": {
+    "min": 2800,
+    "max": 2800
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply quantitative concepts and critical reasoning to address complex problems",
+    "Locate, evaluate, and synthesize multiple forms of information from diverse disciplines and use proper attribution",
+    "Apply effective and respectful communication skills.",
+    "Integrate diverse perspectives using critical and creative reasoning",
+    "Articulate an understanding of the history and values of diverse cultures including one's own",
+    "Assess one’s own achievements and cultivate resources for educational and /or career growth",
+    "Recognize and interpret creative expression"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "High School Science - Choose 350 hours (20 high school credits)",
+    "rule": "choose_units",
+    "minimum": 350,
+    "option_group": null,
+    "stated": {
+     "min": 350.0,
+     "max": 350.0
+    },
+    "courses": [
+     {
+      "code": "TRST 3631",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3642",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3643",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3644",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "High School Social Science - Choose 525 hours (30 high school credits)",
+    "rule": "choose_units",
+    "minimum": 525,
+    "option_group": null,
+    "stated": {
+     "min": 525.0,
+     "max": 525.0
+    },
+    "courses": [
+     {
+      "code": "TRST 3531",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 3532",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3533",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3534",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3535",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3536",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3537",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 3538",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "High School Humanities - Choose 175 hours (10 high school credits)",
+    "rule": "choose_units",
+    "minimum": 175,
+    "option_group": null,
+    "stated": {
+     "min": 175.0,
+     "max": 175.0
+    },
+    "courses": [
+     {
+      "code": "TRST 3721",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3732",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3733",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "High School English - Choose 525 hours (30 high school credits)",
+    "rule": "choose_units",
+    "minimum": 525,
+    "option_group": null,
+    "stated": {
+     "min": 525.0,
+     "max": 525.0
+    },
+    "courses": [
+     {
+      "code": "TRST 1322",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 1324",
+      "units": 90.0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 2322",
+      "units": 90.0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 2323",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 2731",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 3331",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3332",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3333",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3334",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3335",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3346",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3347",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 3348",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3733",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3732",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3734",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 5036",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 5038",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "High School Mathematics - Choose 350 hours (20 high school credits)",
+    "rule": "choose_units",
+    "minimum": 350,
+    "option_group": null,
+    "stated": {
+     "min": 350.0,
+     "max": 350.0
+    },
+    "courses": [
+     {
+      "code": "TRST 3421",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3422",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3423",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3424",
+      "units": 90.0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 5042",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 5055",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "High School Electives - Choose 875 hours (50 high school credits)",
+    "rule": "choose_units",
+    "minimum": 875,
+    "option_group": null,
+    "stated": {
+     "min": 875.0,
+     "max": 875.0
+    },
+    "courses": [
+     {
+      "code": "TRST 2422",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 2533",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3631",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3642",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3643",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3644",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3531",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 3532",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3533",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3534",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3535",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3536",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3537",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 3538",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3721",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3732",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3733",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 1322",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 1324",
+      "units": 90.0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 2322",
+      "units": 90.0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 2323",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 2731",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 3331",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3332",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3333",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3334",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3335",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3346",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3347",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "TRST 3348",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3734",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 5036",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 5038",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3421",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3422",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3423",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 3424",
+      "units": 90.0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 5042",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TRST 5055",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog prints hours and high school credits side by side; every figure here is hours. The six subject totals (350, 525, 175, 525, 350 and 875) sum to the printed 2800.",
+   "The electives are 875 hours 'from the courses not selected previously or from the following' (TRST 2422 and TRST 2533), so that block lists the two and the courses of the five subjects above it.",
+   "The catalog prints three other conditions: at least 20 credits earned in the Transitional Studies Department (or, with the department chair's permission, in other departments of the college); a C or better in one of its core required English classes or a degree-applicable class in the English Department; and the same in mathematics."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261228",
+ "hand_filed": {
+  "batch": "hand_filed_20261228_missing",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=224",
+  "retrieved": "2026-12-27 16:58 PT",
+  "match_confidence": 95,
+  "match_why": "exact title (the catalog adds the word Program) and award type (high school diploma, noncredit)",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52198657499 (San Francisco), 52201743649 and 52202209105 (Skyline)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "33967145e2f2f7200b9cb7e9801fe1dc9050002ca3fef5bed156b8788b8f9195",
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
+}

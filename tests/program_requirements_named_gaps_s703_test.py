@@ -28,8 +28,9 @@ def check(ok, what):
 # S773n (2026-12-04): Mt. San Antonio 22161 and Orange Coast 18998 left their files when item 1's paid reads filed a
 # record for each (27 to 26 at both).
 SLUGS = {"ohlone": 34, "san_joaquin_delta": 5, "mt_san_antonio": 26, "santa_barbara_city": 26, "orange_coast": 26,
-         # S713: City College of San Francisco's lever 4, filed the same way (no_record_s713.json).
-         "city_of_san_francisco": (47, "no_record_s713.json")}
+         # S713: City College of San Francisco's lever 4, filed the same way (no_record_s713.json). S880: Cal-GETC 45768
+         # left it when its record was filed (47 to 46).
+         "city_of_san_francisco": (46, "no_record_s713.json")}
 for slug, want in SLUGS.items():
     want, name = want if isinstance(want, tuple) else (want, "no_record_s703.json")
     folder = os.path.join(ROOT, "kb", "program_requirements_college", slug)
@@ -52,15 +53,20 @@ for slug, want in SLUGS.items():
     check(all(p.get("held_by") and p["held_by"] != p["control_number"] and p["held_by"] not in cns for p in held),
           "%s: each held page names its holder, another program and no gap" % slug)
 
-# S713: City College of San Francisco's seven pinned programs are each held (held_s713.json) or filed as a gap, on the
-# page the reconcile entry pins, and none of the 53 is both held and a gap.
+# S713: City College of San Francisco's seven pinned programs are each held (held_s713.json) or, since S880, filed with a
+# record of their own (the batch hand_filed_20261228_missing), on the page the reconcile entry pins; none of the 53 is
+# two of held, a gap and filed.
 _ccsf = os.path.join(ROOT, "kb", "program_requirements_college", "city_of_san_francisco")
 _pins = (json.load(open(os.path.join(ROOT, "kb", "program_requirements_reconcile.json")))["colleges"]
          ["City College of San Francisco"].get("pdf_pages") or {})
 _held = {h["control_number"]: h for h in json.load(open(os.path.join(_ccsf, "held_s713.json")))["held"]}
 _gaps = {p["control_number"] for p in json.load(open(os.path.join(_ccsf, "no_record_s713.json")))["programs"]}
-check(set(_pins) == set(_held) | ({"45768"} & _gaps) and not set(_held) & _gaps,
-      "city_of_san_francisco: each of the seven pins is held or filed as a gap, never both")
+_batch = json.load(open(os.path.join(ROOT, "kb", "program_requirements_college", "hand_filed_20261228_missing.json")))
+_filed = {r["control_number"] for r in _batch["colleges"]["city_of_san_francisco"]["records"]}
+check(set(_pins) == set(_held) | _filed and not set(_held) & _gaps and not _filed & (set(_held) | _gaps),
+      "city_of_san_francisco: each of the seven pins is held or filed with a record, never both, and none is a gap")
+check(_filed and all(os.path.exists(os.path.join(_ccsf, "records", cn + ".json")) for cn in _filed),
+      "city_of_san_francisco: each filed program has its record file: %s" % sorted(_filed))
 check(all(_held[cn]["page"] == _pins[cn]["page"] and _held[cn].get("reason") and "share" in _held[cn] for cn in _held),
       "city_of_san_francisco: each held program names its pinned page, its share and its reason")
 
