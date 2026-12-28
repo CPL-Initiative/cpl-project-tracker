@@ -211,8 +211,7 @@
     var n = ul.children.length, word = t.some(ul, t.few || 5, "See all " + n + " credentials", "Show the first 5");
     sec.appendChild(ul);
     if (word) sec.appendChild(t.words([word]));
-    go = t.F.next("Request Adopt", function () { t.P.adopt(t.rec, code, info, go); });
-    go.setAttribute("aria-haspopup", "dialog");
+    go = t.opens(t.F.next("Request Adopt", function () { t.k.openPart({ course: code, adopt: true }, go); }));
     sec.appendChild(t.el("p", "cplpyc-go", [go]));
     return sec;
   }
@@ -334,5 +333,5 @@
     return bar;
   }
 
-  window.CPL_PATHWAYS_COURSE = { panel: panel, credit: credit, portal: PORTAL, brings: brings, css: ensureCss };
+  window.CPL_PATHWAYS_COURSE = { panel: panel, credit: credit, portal: PORTAL, brings: brings, plain: plainName, css: ensureCss };
 })();

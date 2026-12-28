@@ -98,12 +98,16 @@ function tile(root, code) { return DRIVE.cardOf(root.ownerDocument.defaultView, 
     check("(a) until the display apply lands, the panel says how many more exist and when they arrive",
       missing <= 0 || (!!more && more.textContent.indexOf(missing + " more exhibits") === 0 && /next catalog display update/.test(more.textContent) &&
         more.textContent.indexOf("(" + info.adopt.credentials_n + " in all)") > 0), more && more.textContent);
-    const facts = rows.map((r) => r.querySelector(".cpladp-facts").textContent);
+    const facts = rows.map((r) => r.textContent), titleOf = (r) => r.querySelector(".cpladp-t").textContent, folded = () => rows.every((r) => r.querySelector(".cpladp-facts").hidden);
     check("(a) each row gives its issuer, units and granting colleges, or says one is not on file",
       facts.every((f) => /Issuer: |issuer is not on file/.test(f) && /units/.test(f) && /Already gives CPL for it: |granting college|No college grants/.test(f)), facts[0]);
+    const word = panel.querySelector(".cpladp-details"), shut = folded();
+    word.dispatchEvent(new w.Event("click", { bubbles: true }));
+    check("(a) one word shows them on every row, and says so", shut && !folded() && word.getAttribute("aria-expanded") === "true" && /^Hide issuer, units and colleges$/.test(word.textContent), word.textContent);
     // S880: the names come from the record, since a credential's title follows the Credential Reference
-    // ("EMT Certification" became "Emergency Medical Technician"); five colleges grant that one.
-    const rowOf = (name) => rows.find((r) => r.querySelector("label").textContent === name);
+    // ("EMT Certification" became "Emergency Medical Technician"); five colleges grant that one. A row prints a title's
+    // dash as a comma.
+    const rowOf = (name) => rows.find((r) => titleOf(r) === name.replace(/\s*[—:]\s+/g, ", "));
     const wrong = info.adopt.credentials.filter((c) => { const r = rowOf(c.credential); return !r || !r.textContent.includes("Already gives CPL for it: " + c.colleges.join(", ") + "."); });
     check("(a) the colleges on a row are the record's colleges", wrong.length === 0 && info.adopt.credentials.some((c) => c.colleges.length === 5), wrong.map((c) => c.credential).join("; "));
     check("(a) MAP's line sits beside a row inside the panel", rows.every((r) => r.querySelector(".cpl-maplinks")));
@@ -116,7 +120,7 @@ function tile(root, code) { return DRIVE.cardOf(root.ownerDocument.defaultView, 
     check("(a) the adopter's college starts as the program's college", form.querySelector('[name="adopter_college"]').value === "Cerritos College");
     rows[0].querySelector("input").checked = true;
     rows[1].querySelector("input").checked = true;
-    const two = [rows[0], rows[1]].map((r) => r.querySelector("label").textContent);
+    const two = [rows[0], rows[1]].map(titleOf);
     form.dispatchEvent(new w.Event("submit", { cancelable: true }));
     await wait(30);
     const sent = posts.map((p) => JSON.parse(p.body));

@@ -119,7 +119,7 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   const ask = [...creds.querySelectorAll("button")].find((b) => b.getAttribute("aria-label") === "Request Adopt: OSHA 30");
   ask.click(); await p.settle();
   const panel = p.w.document.querySelector("#cplpw-panel");
-  check("⭐ (d) Request Adopt opens the one form beside the page, on that credential, its course and this college", panel && !panel.hidden && ask.getAttribute("aria-controls") === "cplpw-panel" && ask.getAttribute("aria-expanded") === "true" && /Request Adopt: CNST 1/.test(txt(panel)) && /OSHA 30/.test(txt(panel)) && panel.querySelector("input[type=checkbox]").checked && [...panel.querySelectorAll("input")].some((i) => i.value === SANTA), panel && txt(panel).slice(0, 300));
+  check("⭐ (d) Request Adopt opens the one form beside the page, on that credential, its course and this college", panel && !panel.hidden && ask.getAttribute("aria-controls") === "cplpw-panel" && ask.getAttribute("aria-expanded") === "true" && /^Request Adopt ?CNST 1/.test(txt(panel)) && /OSHA 30/.test(txt(panel)) && panel.querySelector("input[type=checkbox]").checked && [...panel.querySelectorAll("input")].some((i) => i.value === SANTA), panel && txt(panel).slice(0, 300));
   check("⭐ (d) and nothing is sent, nor stored", p.asked.every((a) => a.method === "GET") && !Object.keys(p.local).length && !Object.keys(p.per).length, [p.asked.filter((a) => a.method !== "GET"), p.local, p.per]);
   await p.press("My College");
   const mine = p.root.querySelector("details.cplpw-mycollege");

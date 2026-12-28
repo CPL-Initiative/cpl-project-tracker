@@ -433,6 +433,7 @@ publish cpl_pathways_list.js
 publish cpl_pathways_membership_data.js
 publish cpl_pathways_roep_data.js
 publish cpl_pathways_search.js
+publish cpl_pathways_sent.js
 publish cpl_pathways_way.js
 publish cpl_session.js
 publish cpl_stories.js

@@ -374,13 +374,14 @@ const oppDone = (async function () {
   await new Promise(function (r) { setTimeout(r, 20); });
   const pn = w.document.getElementById("cpladp-panel");
   const rows = pn ? Array.from(pn.querySelectorAll(".cpladp-row")) : [];
-  check("the chip opens the shared side panel as a labeled dialog", pn && !pn.hidden && pn.getAttribute("role") === "dialog" && listChip.getAttribute("aria-expanded") === "true" &&
-    /Request Adopt: CISC 323/.test(pn.querySelector("h2").textContent));
+  check("the chip opens the shared side panel as a labeled dialog, headed with the course", pn && !pn.hidden && pn.getAttribute("role") === "dialog" && listChip.getAttribute("aria-expanded") === "true" &&
+    pn.querySelector("h2").textContent === "Request Adopt" && /^CISC 323, ./.test(pn.querySelector(".cpladp-head p").textContent), pn && pn.querySelector(".cpladp-head").textContent);
   check("the panel lists every matching recommendation with its issuer, units, colleges and a checkbox",
     rows.length === bo.swRows.filter(function (r) { return r.courseId === "CISC 323" && r.couldAdopt === "Yes"; }).length && rows.length > 0 &&
     /Issuer: CompTIA\./.test(rows[0].textContent) && /3 units, the median across the 2 colleges that award it\./.test(rows[0].textContent) &&
     /Already gives CPL for it: .*Peer A/.test(rows[0].textContent) && rows[0].querySelector('input[type="checkbox"]'), rows[0] && rows[0].textContent);
   check("MAP's verified chip sits beside the row", rows[0] && rows[0].querySelector('a.cpo-chip[href*="MAPICI-CN-1-001"]'));
+  check("each box says whose credit it is, the nearest college's own", rows[0] && rows[0].querySelector("label").textContent === "CompTIA Network+, as Peer A credits it", rows[0] && rows[0].querySelector("label").textContent);
   rows.forEach(function (r) { r.querySelector("input").checked = true; });
   const f = pn.querySelector(".cpladp-form");
   f.querySelector('[name="contact_email"]').value = "pat@example.edu";
@@ -388,7 +389,7 @@ const oppDone = (async function () {
   await new Promise(function (r) { setTimeout(r, 20); });
   const body = posts.length ? JSON.parse(posts[0].body) : {};
   check("one button sends ONE intake row for the checked recommendations", posts.length === 1 && body.course_code === "CISC 323" &&
-    body.credentials === rows.map(function (r) { return r.querySelector("label").textContent; }).join(" | ") && body.adopter_college === COLLEGE &&
+    body.credentials === rows.map(function (r) { return r.querySelector(".cpladp-t").textContent; }).join(" | ") && body.adopter_college === COLLEGE &&
     body.program_id === "cpl-opportunity " + COLLEGE, posts.length && posts[0].body);
   root.innerHTML = WW.pageHtml(bo, { course: "CISC 323" }); // the page repaints under an open panel
   pn.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));

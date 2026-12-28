@@ -7,7 +7,8 @@
 //   (b) a card with only For consideration exhibits shows one too;
 //   (c) a card with nothing to adopt shows none;
 //   (d) the marks are the card's last line, and a card with none has no such line;
-//   (e) clicking Adopt opens the tab's side panel with that course's exhibits, and says it is open;
+//   (e) clicking Adopt opens Request Adopt beside the page (Sam, 2026-12-27, on the mock) with that course's exhibits,
+//       and says it is open;
 //   (f) the full chip stays on the card, unseen, and the word reads its name from it;
 //   (g) a student sees no Adopt word on any card;
 //   (h) beside a CPL chip the word stands only where another credential could also earn the course, and it names that
@@ -58,9 +59,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   const ta = tile(adoptCode), wa = word(ta);
   check("(a) a Could adopt card shows an Adopt button among its marks", !!wa && wa.textContent === "Adopt", adoptCode);
   check("(a) the button sits outside the hidden region and is visible", !!wa && !wa.closest(".cplpw-rmore") && visible(wa));
-  check("(a) it names the course and the dialog it opens", !!wa && /^Adopt CPL for /.test(wa.getAttribute("aria-label")) &&
-    wa.getAttribute("aria-label").indexOf(adoptCode) > 0 && wa.getAttribute("aria-controls") === "cplpw-panel" &&
-    wa.getAttribute("aria-haspopup") === "dialog" && wa.getAttribute("aria-expanded") === "false");
+  check("(a) it names the course and the sidebar it opens", !!wa && /^Adopt CPL for /.test(wa.getAttribute("aria-label")) &&
+    wa.getAttribute("aria-label").indexOf(adoptCode) > 0 && wa.getAttribute("aria-controls") === "cplpw-cside" &&
+    !wa.hasAttribute("aria-haspopup") && wa.getAttribute("aria-expanded") === "false");
   const wc = word(tile(consCode));
   check("(b) a For consideration card shows the Adopt button too", !!wc && visible(wc), consCode);
   const tb = tile(bareCode);
@@ -82,12 +83,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
 
   wa.dispatchEvent(new w.Event("click", { bubbles: true }));
   await wait(30);
-  const panel = w.document.getElementById("cplpw-panel");
+  const panel = root.querySelector("#cplpw-cside"), over = w.document.getElementById("cplpw-panel");
   const info = courses[adoptCode];
   const rows = panel ? [...panel.querySelectorAll(".cpladp-row")] : [];
-  check("(e) clicking Adopt opens the tab's side panel and says it is open", !!panel && !panel.hidden && wa.getAttribute("aria-expanded") === "true");
-  check("(e) the panel lists that course's exhibits", rows.length === info.adopt.credentials.length + (info.consider || []).length, rows.length);
-  check("(e) the panel names the course", !!panel && panel.textContent.indexOf(adoptCode) >= 0);
+  check("(e) clicking Adopt opens Request Adopt beside the page, never over it, and says it is open", !!panel && panel.querySelector("h3").textContent === "Request Adopt" && !(over && !over.hidden) && wa.getAttribute("aria-expanded") === "true");
+  check("(e) it lists that course's exhibits", rows.length === info.adopt.credentials.length + (info.consider || []).length, rows.length);
+  check("(e) it names the course, and its card is marked", !!panel && panel.querySelector(".cplpyc-sub").textContent.indexOf(adoptCode + ", ") === 0 && ta.classList.contains("open"), panel && panel.textContent.slice(0, 120));
 
   // The Student or public viewer shows no Adopt word on any card (COBIx on #4022: adopting is a college action).
   T._roepView.who = "public";

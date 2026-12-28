@@ -65,7 +65,7 @@
 
   // ── Scoped CSS (var(--token) only — no raw hex) ──────────────────────────
   var CSS_ID = "cpl-pathways-css";
-  var PAGE_WORDS = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplpw-panel .cpladp-send", ".cplccr .ccr-vt:not(.on)"];
+  var PAGE_WORDS = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplccr .ccr-vt:not(.on)"];
   var CSS = [
     ".cplpw { color: var(--text-body); max-width: none; margin: 0; }",
     /* The whole tab runs the full width of the window (Sam, 2026-11-16: "Use full width of window for everything on
@@ -2902,33 +2902,38 @@
      opens this tab's side panel with every Could-adopt and For-consideration exhibit, each with a checkbox, and one
      request for the checked ones. map_links.js's MAP line sits beside each exhibit in the panel, never on the card. */
   function roepAdoptChip(rec, code, info) {
-    var P = window.CPL_ADOPT_PANEL;
-    if (!P) return null;
-    var m = P.fromRoep(info);
-    if (!m.items.length) return null;
-    m.items.forEach(function (it) { it.links = mapLinksNode; });
-    if (!adoptState.data && !adoptState.error) loadAdopt();
-    var chip = P.chip(m, { home: rec.college, adopterCollege: rec.college, controls: "cplpw-panel", open: openPanel,
-      sub: rec.college + (rec.title ? ", " + rec.title : ""),
-      course: { code: code, title: (info && info.title) || "" },
-      program: { id: rec.key || (rec.college + " " + rec.control_number), label: rec.college + (rec.title ? " — " + rec.title : "") } });
+    var a = roepAdoptAsk(rec, code, info), chip = a && window.CPL_ADOPT_PANEL.chip(a.m, a.opts);
     if (!chip) return null;
     var box = el("span", "cplpw-radopts");
     box.appendChild(chip);
     return box;
   }
 
-  /* The Adopt word on the card (Sam, 2026-11-30: the chip goes back on the card, as #3412 item 4 had it). It opens the
-     same adopt_panel.js side panel as the full chip, which stays in the course sidebar with its longer label. Beside a
-     CPL mark, only where another credential could also earn the course, and its note says so (Sam, 2026-12-15). */
+  // What Request Adopt asks about a course: its exhibits, and what the form says of the course and its college (adopt_panel.js).
+  // null where there is nothing to adopt.
+  function roepAdoptAsk(rec, code, info) {
+    var P = window.CPL_ADOPT_PANEL;
+    if (!P) return null;
+    var m = P.fromRoep(info);
+    if (!m.items.length) return null;
+    m.items.forEach(function (it) { it.links = mapLinksNode; });
+    if (!adoptState.data && !adoptState.error) loadAdopt();
+    return { m: m, opts: { home: rec.college, adopterCollege: rec.college, controls: "cplpw-panel", open: openPanel,
+      sub: rec.college + (rec.title ? ", " + rec.title : ""),
+      course: { code: code, title: (info && info.title) || "" },
+      program: { id: rec.key || (rec.college + " " + rec.control_number), label: rec.college + (rec.title ? " — " + rec.title : "") } } };
+  }
+
+  /* The Adopt word on the card (Sam, 2026-11-30: the chip goes back on the card, as #3412 item 4 had it). It opens
+     Request Adopt beside the page (cpl_pathways_sent.js), and takes its name from the full chip, which the card keeps
+     unseen. Beside a CPL mark, only where another credential could also earn the course, and its note says so (Sam,
+     2026-12-15). */
   function roepAdoptWord(code, full, info) {
-    var P = window.CPL_ADOPT_PANEL, c = full && full._cpladp;
-    if (!P || !c) return null;
+    if (!full) return null;
     var b = el("button", "cplpw-rcadopt", "Adopt");
     b.type = "button";
-    b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-expanded", "false");
-    b.setAttribute("aria-controls", "cplpw-panel");
+    b.setAttribute("aria-controls", "cplpw-cside");
     // The full chip's label names a granting college once the Credential Catalog is read (relabelAll), so the word
     // takes its name and tooltip from it again whenever a reader reaches it.
     var also = info && info.here && (((info.adopt || {}).credentials || [])[0] || (info.consider || [])[0]);
@@ -2939,7 +2944,7 @@
     name();
     b.addEventListener("focus", name);
     b.addEventListener("mouseenter", name);
-    b.addEventListener("click", function () { name(); P.open(b, c.m, c.opts); });
+    b.addEventListener("click", function () { name(); openPart({ course: code, adopt: true, card: true }, b); });
     return b;
   }
 
@@ -3528,28 +3533,33 @@
      apprenticeship, bachelor, career), as the address does. */
   var page = { host: null, prog: null, rec: null, more: null, reviewer: false };
   var wayAt = "";
-  /* The part of the page that is open besides (Sam, 2026-12-27, on the mock's three views): a course beside it, Get credit
-     below it, for one course or for the whole program, or the list to take along in its place. Each has an address, so
-     the browser's Back closes it. card: Get credit was pressed on the course's card, so its Close returns there. */
+  /* The part of the page that is open besides (Sam, 2026-12-27, on the mock's views): a course beside it; Get credit below
+     it, for one course or for the whole program; as a college reads the page, Request Adopt beside it (adopt); and, in its
+     place, the list to take along (list) or what follows a request (sent). Each has an address, so the browser's Back
+     closes it. card: Get credit or Adopt was pressed on the page, not in the course's sidebar, so its Close returns there. */
   var part = noPart();
-  function noPart() { return { course: "", credit: false, list: false, card: false }; }
+  function noPart() { return { course: "", credit: false, list: false, adopt: false, sent: false, card: false }; }
+  // The page that stands in the place of the courses, if one does.
+  function stands(p) { return p.list ? "list" : p.sent ? "sent " + p.course : ""; }
   function openPart(to, opener) {
     var W = wayPage(), was = part, k;
     if (!W || !page.rec) return;
-    part = { course: to.course || "", credit: !!to.credit, list: !!to.list, card: !!to.card };
+    part = Object.assign(noPart(), to);
+    if (part.adopt && !PARTS.request(page.rec, part.course)) part.adopt = false;
     k = wayK();
     if (!k.bare) lastRender.header();
     W.show(k, opener || null);
     if (k.bare) return;
     sierraBeside();
-    writeAddress();
-    if (part.list !== was.list) arrived();
+    writeAddress(part.sent);   // what follows a request takes the form's step in the history, so Back never stops on a form already sent
+    if (stands(part) === stands(was)) return;
+    if (part.adopt) frame().arriveAt(document.getElementById("cplpw-cside-h")); else arrived();
   }
   // A part closed by its own word: to is what stays open, as a course does when its Get credit closes, and takes the
   // reader's place with it (returned).
   function closePart(to) {
     var W = wayPage(), k;
-    part = { course: (to && to.course) || "", credit: false, list: false, card: false, returned: !!(to && to.course) };
+    part = Object.assign(noPart(), { course: (to && to.course) || "", returned: !!(to && to.course) });
     if (!W || !page.rec) return;
     k = wayK();
     if (!k.bare) lastRender.header();
@@ -3565,6 +3575,16 @@
       (b.courses || []).forEach(function (c) { if (!hit && statKey(c.code) === want) hit = c.code; });
     });
     return hit;
+  }
+  /* A part gives way where the page cannot hold it: a course this program does not list, and what follows a request this
+     visit did not send, open the program; Request Adopt opens its course alone where a student reads the page or nothing
+     is left to adopt. True where nothing gave way. */
+  function holdPart(rec) {
+    var was = part, code = was.course && listedCode(rec, was.course), college = roepView.who === "college";
+    part = Object.assign({}, was, { course: code });
+    if (was.course && !code || was.sent && !(college && window.CPL_PATHWAYS_SENT.of(rec, code))) part = noPart();
+    else if (was.adopt && !(college && PARTS.request(rec, code))) part.adopt = false;
+    return part.course === was.course && part.adopt === was.adopt && part.sent === was.sent;
   }
   var wayFigures = {};
   var PARTS = {
@@ -3608,16 +3628,15 @@
       split.style.setProperty("--cplpw-side-w", side.w + "px");
       side.split = split;
     },
-    adopt: function (rec, code, info, opener) {
-      var full = roepAdoptChip(rec, code, info), c = full && full.firstChild._cpladp;
-      if (c) window.CPL_ADOPT_PANEL.open(opener, c.m, c.opts);
-    },
+    request: function (rec, code) { return roepAdoptAsk(rec, code, (rec.display.courses || {})[code] || {}); },
+    // The credentials to adopt first at a college, the strongest first (credSet); none where the Catalog could not be read.
+    adoptFirst: function (college) { return loadAdopt().then(function () { return (credSet(college) || { recs: [] }).recs; }); },
     transfer: function (a, college) {
       a.href = assistSendingUrl(college);
       assistLoadFile(ASSIST_IDS_SRC, "CPL_ASSIST_INSTITUTIONS", function () { a.href = assistSendingUrl(college); });
     }
   };
-  function wayPage() { return frame() && window.CPL_PATHWAYS_COURSE && window.CPL_PATHWAYS_LIST && window.CPL_PATHWAYS_WAY || null; }
+  function wayPage() { return frame() && window.CPL_PATHWAYS_COURSE && window.CPL_PATHWAYS_LIST && window.CPL_PATHWAYS_SENT && window.CPL_PATHWAYS_WAY || null; }
   function wayUp() { return !!(page.host && page.host.isConnected && wayPage() && shownIdent !== "none"); }
   // What is written by hand for a program's pathway (cpl_pathways_data.js, `way`): on its degree, and on the certificates inside it.
   function handFor(college, control) {
@@ -3680,7 +3699,7 @@
       facts: function (c) { return wayFacts(college, c); }, field: fieldPage, trained: rec ? certGroups(rec, certCache.colleges[college]).trained : [],
       student: roepView.who === "public", reviewer: !!roepSession(), note: more.note || "", failed: more.failed || "",
       again: function () { openRoepProgram(page.host, page.prog); }, bare: !home, open: openStop, P: PARTS, said: sierraBeside,
-      ask: function () { return askAbout(rec); },
+      ask: function () { return askAbout(rec); }, toCollege: function () { goTo({ college: college }); },
       others: roepPrograms().some(function (p) { var c = p.display && p.display.counts; return c && c.here > 0 && p.college === college; }) ? function () { goTo({ college: college, f: "here" }); } : null
     };
   }
@@ -3703,11 +3722,12 @@
       root.appendChild(el("div", "cplpw-note", [((rec || prog || {}).title || "This program") + "’s page could not be drawn just now. Reload the page to try again. ", href]));
       return;
     }
-    var k = wayK();
+    var held = !rec || holdPart(rec), k = wayK();
     if (!k.bare) lastRender.header();
     W.draw(root, k);
     if (!k.bare) sierraBeside();
     sierraFloats();
+    if (!held) writeAddress(true);
   }
   function redrawWay() { drawWay(page.host, page.prog, page.rec, page.more); }
   // A file that landed after the page was drawn changes the header, the stops and the fold of programs, and nothing a reader has open.
@@ -3724,11 +3744,7 @@
       return;
     }
     var college = rec.college, late = stackCache.colleges[college] === undefined || certCache.colleges[college] === undefined;
-    // An address names a course as its writer spelled it. One this program does not list opens the program itself.
-    var named = part.course;
-    if (named && !(part.course = listedCode(rec, named))) part = noPart();
     drawWay(root, rec, rec, note ? { note: note } : null);
-    if (part.course !== named) writeAddress(true);
     var token = roepOpening, certs = certsFor(college), figures = stackFor(college).then(function () { return readWayFigures(college, rec.control_number); });
     function mine() { return token === roepOpening && page.rec === rec; }
     function landed() { if (mine()) refreshWay(); }
@@ -4977,7 +4993,7 @@
     if (what === "view") {
       viewerAsSaid();
       if (viewUp()) { render(L.root, L.data, L.live, L.dir, L.liveNote); writeAddress(true); }
-      else if (wayUp()) redrawWay();
+      else if (wayUp()) { redrawWay(); writeAddress(true); }
       return;
     }
     sierraBeside();
@@ -5015,7 +5031,8 @@
        /college/<name>, the college's page, and
        /college/<name>[/pathway/<id> | /record/<control number>[/<stop>] | /none | any list or search part above][/term][/public][/curate][/mine]
        and, after a record: /course/<code>, a course beside the page; /credit, Get credit, for that course or for the whole
-       program; /list, the list to take along
+       program; /list, the list to take along; and, after a course, as a college reads it: /adopt, Request Adopt beside the
+       page, and /sent, what follows a request this visit sent
      college: the College select. pathway: a featured map or a baccalaureate, by its id; one whose stops are written by
      hand on a record (cpl_pathways_data.js, `way`) opens that record's page. record: a catalog record, by its control
      number (at the named college when one is). stop: a stop of its pathway with no record of its own, before,
@@ -5040,7 +5057,7 @@
       if (shownItem.kind === "roep") {
         p.push("record", shownItem.prog.control_number); if (wayAt) p.push(wayAt);
         if (part.course) p.push("course", part.course);
-        if (part.credit || part.list) p.push(part.credit ? "credit" : "list");
+        ["credit", "list", "adopt", "sent"].forEach(function (w) { if (part[w]) p.push(w); });
       }
       else if (shownItem.prog.id) p.push("pathway", shownItem.prog.id);
     }
@@ -5065,7 +5082,7 @@
     return h.replace(/(\/~)+$/, /\/college\//.test(h) ? "" : "/~");
   }
   // The program an address names, without the part, the fold and the side it names besides.
-  function programOf(h) { return h.replace(/\/(course\/[^\/]+|credit|list|term|public|curate|mine|none)(?=\/|$)/g, ""); }
+  function programOf(h) { return h.replace(/\/(course\/[^\/]+|credit|list|adopt|sent|term|public|curate|mine|none)(?=\/|$)/g, ""); }
   function writeAddress(rename, opened) {
     var now = String(location.hash || ""), next = "#" + addressOf();
     if (leaving || !/^#cpl-pathways(\/|$)/.test(now) || now === next || wantPath || !lastRender || !window.history || !history.replaceState) return;
@@ -5118,7 +5135,7 @@
       if (/^(college|pathway|record|search)$/.test(w) && v) { plan[w] = v; plan.any = true; i++; continue; }
       if (plan.record || plan.pathway) {
         if (w === "course" && v) { plan.course = v; i++; continue; }
-        if (/^(credit|list)$/.test(w)) plan[w] = true;
+        if (/^(credit|list|adopt|sent)$/.test(w)) plan[w] = true;
       }
       if (/^(before|apprenticeship|bachelor|career)$/.test(w) && plan.record) plan.at = w;
       if (/^(guide|programs|credentials|colleges|none|term|public|curate|mine)$/.test(w)) { plan.words[w] = true; plan.any = true; }
@@ -5126,8 +5143,16 @@
     }
     return plan;
   }
-  // One part at a time, as the page opens them: a course may have its Get credit, and the list stands alone.
-  function partIn(plan) { return { course: plan.course || "", credit: !!plan.credit, list: !!plan.list && !plan.course && !plan.credit, card: false }; }
+  // One part at a time, as the page opens them: a course may have its Get credit or its Request Adopt, and the list stands alone.
+  function partIn(plan) {
+    var to = noPart();
+    to.course = plan.course || "";
+    if (plan.credit) to.credit = true;
+    else if (!to.course) to.list = !!plan.list;
+    else if (plan.adopt) to.adopt = true;
+    else to.sent = !!plan.sent;
+    return to;
+  }
   function arrive() {
     var h = String(location.hash || ""), came = away, visit = away || h !== seenHash;
     away = false; seenHash = h;
@@ -5949,15 +5974,16 @@
   }
   // The part, the side and the map's fold an address names, on the page that is up. True where the page stays in place.
   function followPart(plan) {
-    var F = frame(), was = part, who = roepView.who, lay = roepView.lay;
+    var F = frame(), was = part, who = roepView.who, lay = roepView.lay, held;
     part = partIn(plan);
-    if (part.course && !(part.course = listedCode(page.rec, part.course))) part = noPart();
     roepView.lay = plan.words.term ? "term" : "req";
     F.say.view = plan.words.public ? "student" : "college";
     viewerAsSaid();
+    held = holdPart(page.rec);
     if (who !== roepView.who || lay !== roepView.lay) redrawWay();
     else { lastRender.header(); wayPage().show(wayK(), null); sierraBeside(); }
-    if (was.list === part.list) return true;
+    if (!held) writeAddress(true);
+    if (stands(was) === stands(part)) return true;
     arrived();
     return false;
   }
@@ -6049,7 +6075,7 @@
     // the tab opening on its List.
     function withViews(next) {
       if (viewOf("front") || !hasLoader()) { next(); return; }
-      var views = 3, pages = 3, left = 6;
+      var views = 3, pages = 3, left = 7;
       function landed() { if (!--left) next(); }
       function drawn() { if (viewUp()) { render(root, data, null, null, null); rendered = true; } }
       // The front page and the guide stand on their own three files; the other views' files are asked for beside them.
@@ -6068,6 +6094,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_college.js", "CPL_PATHWAYS_COLLEGE", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_course.js", "CPL_PATHWAYS_COURSE", landed);
       window.CPL_TABS.loadScript("cpl_pathways_list.js", "CPL_PATHWAYS_LIST", landed);
+      window.CPL_TABS.loadScript("cpl_pathways_sent.js", "CPL_PATHWAYS_SENT", landed);
     }
     withViews(function () { withDirectory(function () { withRoep(function () { withList(withCer); }); }); });
   }
