@@ -109,6 +109,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 158 (Dec 28, 11:12Z by the clock)
+
+- **#5657 is red a third time,** in suite (1): the step that holds status files still (`scripts/pin_status_data.sh`) keeps the newer census and puts `kb/status/commons_history.json` back, which the census job stamps in the same commit. The checkpoint helper (`a149bb474ddb8bbc8`) has it: one push that names the job's whole set and runs every test that reads one of the files, or, failing that, #5657 lands as documents only (no pin change, no status file) and the status file follows once the pin has moved past 10:09Z. **If it is red once more, take the second way at once.**
+- **Step 3 of CPL Pathways has its brief** (`$S/briefs/pathways_step3.md`). It starts from the newest `main` once step 2's pull request has merged, in a free worktree.
+
 ## NEWEST STATE, 157 (Dec 28, 11:11Z by the clock)
 
 - **A third helper is out:** a plain curator label in the published data files (`q-public-names-leftovers-s809`; brief `$S/briefs/plain_labels.md`, worktree `links`, branch `claude/plain-curator-label-s880`, a draft pull request, no database write). When it reports: read the change and its proof, label `cobix-review` (shared code of the daily jobs), then ready. In the next docs pull request, reword lines 84 and 85 of `docs/reference/lanes/governance-team-enablement.md` to match.
