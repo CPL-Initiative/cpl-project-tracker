@@ -21,7 +21,8 @@ Three lists beside the rows say what a row cannot (Sam, 2026-11-28), so no page 
   ge      the rows, by place, that are general education patterns (Cal-GETC, IGETC, CSU GE-Breadth). They leave the
           program count and show on the college's page. The titles are kb/_harvest_gap_census.py's to know.
   low     [row, bar, flags] for each record whose confidence bar is under low_under, the display build's own line for low
-          confidence, with what the record's checks found, as places in `flags`.
+          confidence, with what the record's checks found, as places in `flags`. A record that carries one of low_codes is
+          low whatever its bar: one filed by hand at a confidence under 80 shows its bar and its flag (Sam, 2026-12-28).
   absent  [college, control number, title, award, bar, flag] for each program the college's current catalog does not print.
           It has no record, so it is in no count; it is shown with its low bar. kb/_program_confidence_bar.py holds them.
 
@@ -55,6 +56,7 @@ SELECT = ("college,control_number,program_title,award,checked,counts:display->co
 COUNTS = ("here", "adopt", "consider", "courses")
 # Where the display build stops calling a score low.
 LOW_UNDER = next(n for n in range(101) if "low_confidence" not in D.load_band_flags(n))
+LOW_CODES = [B.READER_LOW]
 MEMBERS = "unified_courses_members.js"
 
 
@@ -112,6 +114,11 @@ def ge_pattern(title: str) -> bool:
     return bool(G.GE_PATTERN_TITLE.search(title or "") and not G.NOT_GE_PATTERN_TITLE.search(title or ""))
 
 
+def is_low(r: dict) -> bool:
+    bar = r.get("bar")
+    return isinstance(bar, (int, float)) and (bar < LOW_UNDER or any(f.get("code") in LOW_CODES for f in r.get("flags") or []))
+
+
 def absent_programs() -> list[dict]:
     """Each program the college's current catalog does not print, as the rounds that looked for it name it. A second
     listing of a program already collected is not one (DUPLICATE_LETTERS). The flag is said without its line on the
@@ -147,19 +154,19 @@ def pack(rows: list[dict], platforms: list[dict], at: str, absent: list[dict] | 
         out.append(row)
         if ge_pattern(r["program_title"]):
             ge.append(i)
-        if isinstance(r.get("bar"), (int, float)) and r["bar"] < LOW_UNDER:
+        if is_low(r):
             low.append([i, r["bar"], [place(f["words"]) for f in r.get("flags") or [] if f.get("words")]])
     lost = [[ci[p["college"]], p["control_number"], p["program_title"], ai[p["award"] or ""], p["bar"], place(p["words"])] for p in gone]
     return {"at": at, "n": len(out), "counted": sum(len(r) > 5 for r in out), "colleges": colleges, "awards": awards,
             "platforms": {p["college"]: p["catalog_platform"] for p in platforms if p.get("college")}, "rows": out,
-            "ge": ge, "low": low, "low_under": LOW_UNDER, "absent": lost, "flags": list(flags)}
+            "ge": ge, "low": low, "low_under": LOW_UNDER, "low_codes": LOW_CODES, "absent": lost, "flags": list(flags)}
 
 
 def fresh(data, now: dt.datetime) -> bool:
-    """A copy written before the three lists stood beside the rows is read again, however new it is."""
+    """A copy written before the lists that stand beside the rows is read again, however new it is."""
     try:
         age = now - dt.datetime.fromisoformat(data["at"].replace("Z", "+00:00"))
-        return (bool(data["rows"]) and data["n"] == len(data["rows"]) and all(isinstance(data[k], list) for k in ("ge", "low", "absent", "flags"))
+        return (bool(data["rows"]) and data["n"] == len(data["rows"]) and all(isinstance(data[k], list) for k in ("ge", "low", "low_codes", "absent", "flags"))
                 and dt.timedelta(0) <= age < dt.timedelta(minutes=KEEP_MINUTES))
     except (KeyError, TypeError, ValueError, AttributeError):
         return False
