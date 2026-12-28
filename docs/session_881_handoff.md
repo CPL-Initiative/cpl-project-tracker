@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 140 (Dec 28, 09:48Z by the clock)
+
+- **The live read-back of rounds 3 and 4 is on their receipts:** `claude/outcomes-live-results-s880` (`3462c24ac`, worktree `fold`, low risk, pushed, **no pull request yet**). It shares San Francisco's receipt with #5651, so wait for that merge, then `git rebase origin/main`, `python3 kb/_program_outcomes_add.py --round 3` and `--round 4`, `--check`, and add the small test that 45768 (San Francisco, Cal-GETC) stays out of that college's program count (Sam's November 28 ruling). One pull request for both.
+- **All four rounds, read live at 09:47Z:** 1,888 programs, 6,822 outcomes, 17 colleges. The recheck rows of rounds 3 and 4 were already filed (133 in `kb/program_outcomes_leads.json`).
+- Tests still running: #5651 (12 left), #5655 (3), #5656 (2). Post the Ready line on #5655 (`d2912b1e3f5d25da3a7969df9d60ed26f061dfcf`) and #5656 (`80837b42bed67e659f0f9a648bbc83932c96c250`) when `test` is green, unless the reviewer has cleared the head already.
+
 ## NEWEST STATE, 139 (Dec 28, 09:47Z by the clock)
 
 - **Two helpers are at work.** (1) The fourth checkpoint's documents: worktree `moves40`, branch `claude/checkpoint-s880-4`, brief `$S/briefs/checkpoint4.md`; it reports a pull request, `$S/cp4/memory_rows.json` (I file those rows) and `$S/cp4/friction.md` (I file that issue). (2) CPL Pathways step 2 (course, Get credit, the list): worktree `front`, branch `claude/pathways-course-s880`, briefs `$S/briefs/pathways_common.md` and `pathways_step2.md`. **Step 3 (search and college)** starts when the checkpoint helper is done: same common brief, its own worktree. The machine has 4 processors, so two helpers at most.
