@@ -378,6 +378,27 @@ async function seedPart(page, theme, rest, sel, ticked) {
   await page.waitForTimeout(400);
 }
 
+/* Request Adopt beside a program's page, and Request recorded, the page after it (cpl_pathways_sent.js), as a college
+   reads them. at: the program and the course, one with a single exhibit or one with several and their details shown. sent:
+   on to the page after. The form's send is stood in for before anything is pressed, so no request is made. */
+const CPLPW_ASK = cplpwPart(CPLPW_COURSE), CPLPW_ASK_MANY = cplpwCollege("Riverside City College", "record/31456/course/ADJ-1");
+async function seedAsk(page, theme, at, sent) {
+  await cplpwAt(page, at + "/adopt");
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ".cplpys-form .cpladp-form");
+  await closeGreeting(page);
+  await page.evaluate((sent) => {
+    const side = document.querySelector("#cpl-pathways-root .cplpys-form"), at = (sel) => side.querySelector(sel);
+    window.CPL_ADOPT_PANEL.send = () => Promise.resolve({ ok: true });
+    if (!sent) { at(".cpladp-details").click(); at(".cpladp-send").click(); return; }   // what is missing is said in red
+    Array.from(side.querySelectorAll(".cpladp-row input")).slice(0, 2).forEach((b) => { b.checked = true; });
+    at("[name=contact_email]").value = "name@example.org";
+    at(".cpladp-send").click();
+  }, !!sent);
+  if (sent) await cplpwDrawn(page, ".cplpys .cplpf-card p");
+  await page.waitForTimeout(400);
+}
+
 /* The pages a bachelor's stop opens where the degree's own record has not been read: a course map written by hand, or the
    degree's card in the bachelor's directory. Both end on the line of sources. */
 const CPLPW_MAP = cplpwCollege("Cerritos College", "pathway/cerritos-field-ironworker-bs"), CPLPW_CARD = cplpwCollege("Rio Hondo College", "pathway/0948-rio-hondo-automotive-technology");
@@ -5202,6 +5223,39 @@ module.exports = {
     routes: [{ hash: cplpwPart("list"), name: "part-list-dark" }],
     widths: [390, 1440],
     seed: (page) => seedPart(page, "dark", "list", ".cplpyl tbody tr"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // Request Adopt beside a program's page, and Request recorded after it (2026-12-28).
+  "cpl-pathways-adopt": {
+    file: "index.html",
+    title: "CPL Pathways: Request Adopt for one exhibit, its details shown",
+    routes: [{ hash: CPLPW_ASK + "/adopt", name: "ask-one" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedAsk(page, "light", CPLPW_ASK),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-adopt-dark": {
+    file: "index.html",
+    title: "CPL Pathways: Request Adopt for several exhibits, dark",
+    routes: [{ hash: CPLPW_ASK_MANY + "/adopt", name: "ask-many-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedAsk(page, "dark", CPLPW_ASK_MANY),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-sent": {
+    file: "index.html",
+    title: "CPL Pathways: Request recorded",
+    routes: [{ hash: CPLPW_ASK_MANY + "/sent", name: "ask-sent" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedAsk(page, "light", CPLPW_ASK_MANY, true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-sent-dark": {
+    file: "index.html",
+    title: "CPL Pathways: Request recorded, dark",
+    routes: [{ hash: CPLPW_ASK + "/sent", name: "ask-sent-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedAsk(page, "dark", CPLPW_ASK, true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // The pages a bachelor's stop opens where the degree's own record has not been read (2026-12-27).

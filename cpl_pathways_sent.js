@@ -25,6 +25,8 @@
     IN + " .cplpyc-side .cplpys-form { gap:4px; padding-top:0; font-size:1rem; }",
     IN + " .cplpys-form .cpladp-row input { width:20px; height:20px; min-height:0; margin:2px 0 0; padding:0; }",
     IN + " .cplpys-form .cpladp-row label { font-weight:400; }",
+    IN + " .cplpys-form a { text-decoration:none; text-underline-offset:3px; }",   // map_links.js draws its line at rest
+    IN + " .cplpys-form a:hover, " + IN + " .cplpys-form a:focus-visible { text-decoration:underline; }",
     IN + " .cplpys dl { display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:6px 26px; margin:10px 0 28px; }",
     IN + " .cplpys dt { color: var(--text-muted); }",
     IN + " .cplpys dd { margin:0; color: var(--text-strong); overflow-wrap:anywhere; }",

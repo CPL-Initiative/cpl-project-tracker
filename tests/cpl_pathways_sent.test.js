@@ -29,6 +29,12 @@ const V = require("./cpl_pathways_views_page.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
+function report() {
+  const bad = results.filter((r) => !r[1]);
+  bad.forEach(([name, , why]) => console.log("FAIL " + name + (why !== undefined ? "  [" + (typeof why === "string" ? why : JSON.stringify(why)) + "]" : "")));
+  console.log((results.length - bad.length) + "/" + results.length + " Request Adopt checks passed");
+  return bad.length;
+}
 const FORM = fs.readFileSync("adopt_panel.js", "utf8");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms || 5));
 const said = (n) => (n ? n.textContent.replace(/\s+/g, " ").trim() : "");
@@ -185,6 +191,7 @@ const ITEMS = [
   const side = (p) => p.root.querySelector(".cplpw-cside"), page = (p) => p.root.querySelector(".cplpys"), form = (p) => p.root.querySelector(".cplpw-cside .cpladp-form");
   const word = (from, t) => [...from.querySelectorAll("button, a")].find((b) => (typeof t === "string" ? said(b) === t : t.test(b.getAttribute("aria-label") || said(b))));
   const click = async (p, n) => { n.click(); await p.settle(); await V.tick(20); await p.settle(); };
+  const head = (p) => said(p.root.querySelector(".cplpw-cside h3"));   // the open sidebar's heading, "" with none open
   const trail = (p) => [...p.root.querySelectorAll(".cplpf-trail li")].map(said), lead = (p) => said(p.root.querySelector(".cplpf-lead")), cards = (p) => [...page(p).querySelectorAll(".cplpf-card")].map(said);
   const asked = (p) => [...page(p).querySelectorAll("dt")].map((x) => said(x) + ": " + [...x.nextElementSibling.children].map(said).join(" + ")).join(" | ");
   async function send(p, o) {   // pressed twice, as a hurried reader does
@@ -207,11 +214,11 @@ const ITEMS = [
     check("(b) the word on the course says what it opens", go.getAttribute("aria-expanded") === "false" && go.getAttribute("aria-controls") === "cplpw-cside", go.outerHTML);
     await click(p, go);
     check("⭐ (b) the course's Request Adopt opens the one form beside the page, at an address of its own", !!form(p) && p.root.ownerDocument.querySelectorAll(".cpladp-form").length === 1 && p.at() === at("/course/WELD%2020/adopt"), p.at());
-    check("(b) headed Request Adopt, with the course under it, and the page's own title above", said(side(p).querySelector("h3")) === "Request Adopt" && said(side(p).querySelector(".cplpyc-sub")) === "WELD 20, Welding Two" && p.title() === "Welding" && trail(p).slice(-2).join() === "WELD 20,Request Adopt", [said(side(p).querySelector(".cplpw-cside-head")), trail(p)]);
+    check("(b) headed Request Adopt, with the course under it, and the page's own title above", head(p) === "Request Adopt" && said(side(p).querySelector(".cplpyc-sub")) === "WELD 20, Welding Two" && p.title() === "Welding" && trail(p).slice(-2).join() === "WELD 20,Request Adopt", [said(side(p).querySelector(".cplpw-cside-head")), trail(p)]);
     check("(b) it takes the reader's place, and marks the course's card", p.w.document.activeElement === side(p).querySelector("h3") && cardOf(p, "WELD 20").classList.contains("open"));
     check("(b) one box for each exhibit, and the college in hand filled in", side(p).querySelectorAll(".cpladp-row input").length === 3 && form(p).querySelector("[name=adopter_college]").value === CERR);
     await click(p, word(side(p), "Close"));
-    check("⭐ (b) its Close returns to the course", !form(p) && said(side(p).querySelector("h3")) === "WELD 20" && p.at() === at("/course/WELD%2020"), p.at());
+    check("⭐ (b) its Close returns to the course", !form(p) && head(p) === "WELD 20" && p.at() === at("/course/WELD%2020"), p.at());
     await click(p, word(side(p), "Close"));
     const ways = { "the pathway's button": [() => word(p.root.querySelector(".cplpy-side"), "Request Adopt"), "WELD 10"], "its list": [() => word(p.root.querySelector(".cplpy-side"), /^Request Adopt for WELD 30$/), "WELD 30"], "the course's card": [() => cardOf(p, "WELD 20").querySelector(".cplpw-rcadopt"), "WELD 20"] };
     for (const name in ways) {
@@ -265,7 +272,7 @@ const ITEMS = [
     await p.back();
     check("⭐ (e) Back never stops on a form already sent", !!page(p) && !form(p) && p.at() === at("/course/WELD%2030/sent"), p.at());
     await p.back(); await p.back();
-    check("(e) and leads to where the first one was opened", !page(p) && !form(p) && p.at() === at("/course/WELD%2020") && said(side(p).querySelector("h3")) === "WELD 20", p.at());
+    check("(e) and leads to where the first one was opened", !page(p) && !form(p) && p.at() === at("/course/WELD%2020") && head(p) === "WELD 20", p.at());
     await p.forward();
     check("(e) Forward is its page again", !!page(p) && p.at() === at("/course/WELD%2020/sent") && /^Course: WELD 20,/.test(asked(p)), p.at());
     await click(p, word(page(p), /credentials to adopt first/));
@@ -280,7 +287,7 @@ const ITEMS = [
     const p = await visit("/course/WELD%2030/adopt", { more, noCredentials: true });
     check("(e) the form's own address opens it, and takes nobody's place", !!form(p) && p.at() === at("/course/WELD%2030/adopt") && p.w.document.activeElement !== side(p).querySelector("h3"));
     await click(p, word(side(p), "Close"));
-    check("(b) opened by its address, Close leaves the course", p.at() === at("/course/WELD%2030") && said(side(p).querySelector("h3")) === "WELD 30", p.at());
+    check("(b) opened by its address, Close leaves the course", p.at() === at("/course/WELD%2030") && head(p) === "WELD 30", p.at());
     await click(p, word(side(p), "Request Adopt")); await send(p);
     check("(d) a long list names five and says how many more", cards(p)[0] === "Nine more courses on this pathwayWELD 10, WELD 20, WELD 51, WELD 52, WELD 53 and 4 more could take a credential that another college credits.", cards(p));
     await click(p, word(page(p), /^4 more courses$/));
@@ -303,7 +310,7 @@ const ITEMS = [
     p = await visit("/course/WELD%2030/sent", { kept });
     check("⭐ (e) and a reload of the page itself: nothing is kept across visits", opened(), [p.at(), p.title()]);
     p.w.location.hash = at("/course/WELD%2040/adopt"); await V.tick(30); await p.settle();
-    check("(e) a course with nothing to adopt opens alone", !form(p) && said(side(p).querySelector("h3")) === "WELD 40" && p.at() === at("/course/WELD%2040"), p.at());
+    check("(e) a course with nothing to adopt opens alone", !form(p) && head(p) === "WELD 40" && p.at() === at("/course/WELD%2040"), p.at());
     leave(p);
   }
 
@@ -311,7 +318,7 @@ const ITEMS = [
     // ── (f) as a student reads it ──
     let p = await visit("/course/WELD%2010/adopt/public");
     const words = () => [...p.root.querySelectorAll("button, a, h2, h3, p, li")].filter(p.shown).map(said).filter((x) => /adopt/i.test(x));
-    check("⭐ (f) a student at the form's address reads the course, with Get credit and no word of adopting", !form(p) && said(side(p).querySelector("h3")) === "WELD 10" && p.at() === at("/course/WELD%2010/public") && !!word(side(p), "Get credit for this course") && !words().length, [p.at(), words()]);
+    check("⭐ (f) a student at the form's address reads the course, with Get credit and no word of adopting", !form(p) && head(p) === "WELD 10" && p.at() === at("/course/WELD%2010/public") && !!word(side(p), "Get credit for this course") && !words().length, [p.at(), words()]);
     await click(p, word(side(p), "Close"));
     check("⭐ (f) and no word of it on the pathway or on a card", !words().length && !p.root.querySelector(".cplpw-rcadopt"), words());
     leave(p);
@@ -332,7 +339,7 @@ const ITEMS = [
     await click(p, side(p).querySelector(".cpladp-send"));
     await click(p, word(side(p), "Close")); await click(p, code(p, "WELD 30"));
     p.lands(true); await p.settle(); await V.tick(20);
-    check("⭐ (g) a reader who has closed the form keeps their place once it is saved", p.sent.length === 2 && !page(p) && said(side(p).querySelector("h3")) === "WELD 30" && p.at() === at("/course/WELD%2030"), p.at());
+    check("⭐ (g) a reader who has closed the form keeps their place once it is saved", p.sent.length === 2 && !page(p) && head(p) === "WELD 30" && p.at() === at("/course/WELD%2030"), p.at());
     p.hold = false;
     await click(p, word(side(p), "Request Adopt")); await send(p, { college: "<img src=x onerror=1> College" });
     check("⭐ (c) a typed word prints as text", !page(p).querySelector("img") && !p.root.querySelector(".cplpf-lead img") && /College: <img src=x onerror=1> College$/.test(asked(p)) && /at <img src=x onerror=1> College\./.test(lead(p)), [asked(p), lead(p)]);
@@ -340,7 +347,9 @@ const ITEMS = [
 
     // ── (h) the look, the words and the files ──
     const own = fs.readFileSync("cpl_pathways_sent.js", "utf8"), look = p.w.document.getElementById("cplpys-css").textContent;
-    check("(h) tokens, never a raw color, and nothing underlined at rest", look.length > 600 && !/#[0-9a-f]{3,8}\b|rgba?\(/i.test(look.replace(/#tab-cpl-pathways/g, "")) && !/text-decoration/.test(look));
+    check("(h) tokens, never a raw color", look.length > 600 && !/#[0-9a-f]{3,8}\b|rgba?\(/i.test(look.replace(/#tab-cpl-pathways/g, "")));
+    const lines = look.split("\n").filter((l) => /text-decoration:underline/.test(l)).flatMap((l) => l.split("{")[0].split(","));
+    check("(h) nothing is underlined at rest, the form's MAP links included", /\.cplpys-form a \{ text-decoration:none;/.test(look) && lines.length === 2 && lines.every((x) => /:(hover|focus-visible) *$/.test(x)), lines);
     const labels = [...page(p).querySelectorAll("h2, h3, h4, button, a")].map(said).concat(p.title());
     check("(h) no heading or control opens on a question word, and none is a glyph", labels.length > 6 && !labels.some((x) => /^(how|what|where|when|why|who|which)\b/i.test(x) || /[^\x20-\x7e’—]/.test(x)), labels);
     check("⭐ (h) there is one form: the page draws none, reads no contact detail and reaches for no network", !/el\("(form|input|textarea)"|contact_|fetch\(|XMLHttp|Storage/.test(own) && /CPL_ADOPT_PANEL\.open\(/.test(own));
@@ -351,10 +360,5 @@ const ITEMS = [
   }
   check("⭐ no page sent anything but a read, and none threw", quiet.length === 0, quiet);
 
-  let failed = 0;
-  for (const [name, ok, why] of results) {
-    if (!ok) { failed++; console.log("FAIL " + name + (why !== undefined ? "  [" + (typeof why === "string" ? why : JSON.stringify(why)) + "]" : "")); }
-  }
-  console.log((results.length - failed) + "/" + results.length + " Request Adopt checks passed");
-  if (failed) process.exit(1);
-})().catch((e) => { console.error(e); process.exit(1); });
+  if (report()) process.exit(1);
+})().catch((e) => { report(); console.error(e); process.exit(1); });   // a page that cannot go on still names the check that failed
