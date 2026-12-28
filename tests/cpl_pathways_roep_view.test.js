@@ -106,7 +106,7 @@ let opened = null;
   });
   check("(b) every record's sentence states the display build's figures", !wrong.length && kinds.each && kinds.some && kinds.none, wrong.join(" | ") || JSON.stringify(kinds));
   check("(b) the view never recomputes the figure (no plan() of its own)",
-    !/function\s+roepPlan|function\s+plan\s*\(/.test(SRC + fs.readFileSync("cpl_pathways_way.js", "utf8")));
+    !/function\s+roepPlan|function\s+plan\s*\(/.test(SRC + ["way", "course", "list"].map((f) => fs.readFileSync("cpl_pathways_" + f + ".js", "utf8")).join("")));
 
   const rec = w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158");
   T._roepView.who = "college";

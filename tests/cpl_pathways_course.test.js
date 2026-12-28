@@ -268,6 +268,10 @@ const collected = /collected/i;
   const css = own.join("\n").split("\n").filter((l) => /^\s*("|IN \+|"@)/.test(l)).join("\n");
   check("(i) tokens, never a raw color", css.length > 2000 && !/#[0-9a-f]{3,8}\b(?![\w-]*[\s.{,])|rgba?\(/i.test(css.replace(/#tab-cpl-pathways/g, "")), (css.replace(/#tab-cpl-pathways/g, "").match(/.{20}(#[0-9a-f]{3,8}\b|rgba?\().{10}/i) || [])[0]);
   check("(i) nothing is underlined at rest", !/text-decoration:\s*underline/.test(css));
+  check("(i) and no pattern an older phone's browser cannot read", !/\(\?<[=!]/.test(own.join("\n")));
+  const LISTED = fs.readFileSync(".github/pages_allowlist.txt", "utf8"), TAB = fs.readFileSync("cpl_pathways.js", "utf8");
+  check("⭐ (i) the site's file list serves both files, and the tab loads them before it draws a program's page", ["course", "list"].every((f) => LISTED.includes("\npublish cpl_pathways_" + f + ".js\n") && TAB.includes('loadScript("cpl_pathways_' + f + '.js", "CPL_PATHWAYS_' + f.toUpperCase() + '"')) &&
+    /function wayPage\(\) \{ return [^;]*CPL_PATHWAYS_COURSE && [^;]*CPL_PATHWAYS_LIST && /.test(TAB));
   p = await open(COURSE + "/public");
   const said = [];
   const gather = (n) => n && n.querySelectorAll("h3, h4, button, a, summary, b").forEach((x) => said.push(txt(x)));

@@ -11,7 +11,6 @@
 //   (g) a table a screen reader cannot read once a phone lays its rows out as blocks, or paper that leaves out the courses;
 //   (h) a page that asks a college to add training it does not have.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_list.test.js`).
-const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
 const DRIVE = require("./cpl_pathways_drive.js");
 const { txt, course, all, earns, record } = V;
