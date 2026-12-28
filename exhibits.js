@@ -98,8 +98,8 @@
   function load() {
     return fetch(DATA_URL, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) { state.data = d; })
-      .catch(function () { state.data = null; });
+      .then(function (d) { state.data = d; state.dataError = null; })
+      .catch(function (e) { state.data = null; state.dataError = errText(e); });
   }
   function session() {
     var S = window.CPL_SESSION;
@@ -336,7 +336,8 @@
       });
       return b;
     }
-    var renamed = state.data && state.data.review_list ? fmt(state.data.review_list.length) : "";
+    var renamed = state.data && state.data.review_list ? fmt(state.data.review_list.length)
+      : state.dataError ? "count could not be read (" + state.dataError + ")" : "";
     return el("nav", { cls: "exh-views", "aria-label": "Views" }, [
       v("rules", "Rules", state.rq.rows ? requestsWaitingOnYou() : null),
       v("requests", "Requests", state.pq.rows ? requestsOpen() + submissionsOpen() : null),
