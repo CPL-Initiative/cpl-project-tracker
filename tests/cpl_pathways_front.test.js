@@ -109,8 +109,11 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("(c) the titles only choose which files to read, so a word cut two ways is still asked about", histo.length === 1, histo.length);
   check("(c) one a college, whatever the credit", three.filter((w) => w.college === "Santa Ana College").length === 1);
   await p.press("Field Ironworkers");
-  check("⭐ (c) the pathway a person drew opens whole", p.at() === "#cpl-pathways/college/Cerritos%20College/pathway/cerritos-ironworker-ladder" && !!p.root.querySelector(".cplpw-path"), p.at());
-  await p.back(); await p.press("Automotive Technology");
+  const stops = () => [...p.root.querySelectorAll(".cplpy-path b")].map(txt).join();
+  check("⭐ (c) the pathway a person drew opens whole, at its degree's address", p.at() === "#cpl-pathways/college/Cerritos%20College/record/42158/public" && stops() === "Before college,Apprenticeship,Associate degree,Bachelor\u2019s degree,Career", [p.at(), stops()]);
+  await p.back();
+  check("⭐ (c) and Back returns to the front page it was pressed on", p.at() === "#cpl-pathways" && p.title() === "CPL Pathways", [p.at(), p.title()]);
+  await p.press("Automotive Technology");
   check("(c) any other opens its own program", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/record/04207/public", p.at());
   p.w.close();
 
@@ -279,11 +282,11 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   p.w.close();
 
   // ── (l) the side a program opens on ──
-  const ON = (q) => [q.at(), txt(q.root.querySelector(".cplpw-rcontrols [data-value=public][aria-pressed=true], .cplpw-rcontrols [data-value=college][aria-pressed=true]"))];
+  const ON = (q) => [q.at(), txt(q.root.querySelector(".cplpf-as [aria-pressed=true]"))];
   const arriveLate = async (hash) => { const q = await V.open({ hash, loader: "late" }); while (q.queue.length) await q.next(); return q; };
   p = await arriveLate("#cpl-pathways/programs");
   await p.press("Apprenticeship: Field Ironworkers");
-  check("⭐ (l) a visit that starts on a List opens a program on the student's side, though the views' files landed after it", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158/public", "Student or public"]), ON(p));
+  check("⭐ (l) a visit that starts on a List opens a program on the student's side, though the views' files landed after it", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158/public", "Student"]), ON(p));
   const step = () => [...p.root.querySelectorAll(".cplpw-rstack a")].find((a) => txt(a) === "Welding");
   check("⭐ (l) a stackable program's link keeps the student's side", step() && step().getAttribute("href") === "#cpl-pathways/college/Cerritos%20College/record/41001/public", step() && step().getAttribute("href"));
   await p.press("College");
@@ -302,7 +305,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("⭐ (l) so the next program opens on it", ON(p)[1] === "College", ON(p));
   p.w.close();
   p = await arriveLate("#cpl-pathways/college/Cerritos%20College/record/42158/public");
-  check("⭐ (l) a link to the student's side opens there", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158/public", "Student or public"]), ON(p));
+  check("⭐ (l) a link to the student's side opens there", same(ON(p), ["#cpl-pathways/college/Cerritos%20College/record/42158/public", "Student"]), ON(p));
   check("(l) none of them threw", !p.errors.length, p.errors);
   p.w.close();
 

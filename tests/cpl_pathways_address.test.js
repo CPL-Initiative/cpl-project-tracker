@@ -168,7 +168,9 @@ function visit(p, hash) {
   check("(4) an unknown id opens no pathway, and shows every college", pathText(u) === "" && colOf(u) === "" && !!u.root.querySelector("#cplpw-list"), pathText(u));
 
   // (5) an arrival keeps the address it came by, nothing is stored
-  check("(5) an arrival rewrites nothing in the address", a.w.location.hash === "#cpl-pathways/pathway/" + F2.id && n.w.location.hash.endsWith("/none"));
+  const came = ["#cpl-pathways/pathway/" + F2.id, "#" + rAt + "/term/public", "#" + iron + "/career"], kept = [];
+  for (const h of came) { const x = page(h); await land(); kept.push(x.w.location.hash); x.w.close(); }
+  check("(5) an arrival rewrites nothing in the address", kept.join() === came.join(), kept);
   check("(5) nothing about the view is stored",
     [a, r, b, m].every((p) => !Object.keys(p.local).some((k) => k !== "cpl_sb_return_tab" && /path|view|college|record/i.test(k))));
 

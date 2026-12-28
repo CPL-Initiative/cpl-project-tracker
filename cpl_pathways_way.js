@@ -184,6 +184,8 @@
       p.to = s.record === false || !p.control ? (s.pathway ? { id: s.pathway } : null) : known ? { control: p.control } : null;
       (by[p.level] || by.other).push(p);
     });
+    // Where the pathway's file did not load, the bachelor's written by hand still stands.
+    if (!by.bachelor.length && H.bachelor && k.bs) by.bachelor.push(facts({ title: k.bs.program, award: "Bachelor of Science", record: false }));
     // The certificates that are the degree's own options stand on the degree's stop, unless one of them is open.
     var fold = (hand.fold || []).map(String);
     if (fold.indexOf(open) < 0) by.certificate = by.certificate.filter(function (p) { return fold.indexOf(p.control) < 0; });

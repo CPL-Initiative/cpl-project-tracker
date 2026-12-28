@@ -4694,7 +4694,7 @@
     pickedCollege = to.college || "";
     wayAt = to.at || "";
     if (pickedCollege) shareChoice(pickedCollege);
-    wantPath = to.id ? { id: to.id } : to.control ? { control: String(to.control) } : null;
+    wantPath = to.id ? { id: to.id, step: true } : to.control ? { control: String(to.control) } : null;
     shownIdent = null; shownItem = null; mineOpen = false;
     openList(pickedCollege, to, to.keep);
     viewerAsSaid();
@@ -4863,7 +4863,8 @@
   function takeWant(items) {
     var wp = wantPath, hand = wp && wp.id && handWay(wp.id);
     if (!wp) return;
-    if (hand) { wantPath = wp = { control: String(hand.way.control), of: hand }; pickedCollege = pickedCollege || hand.college; renamed = true; }
+    // Arrived at, its address takes the record's name; pressed, it is a step, and goTo writes it.
+    if (hand) { renamed = !wp.step; wantPath = wp = { control: String(hand.way.control) }; pickedCollege = pickedCollege || hand.college; }
     var hit = null;
     if (wp.none) hit = "none";
     items.forEach(function (it, j) {
@@ -5567,7 +5568,7 @@
     var start = single ? 0 : -1;
     if (shownIdent && shownIdent !== "none") items.forEach(function (it, j) { if (itemIdent(it, j) === shownIdent) start = j; });
     show(start);
-    if (renamed && !wantPath) { renamed = false; if (!owed) writeAddress(true); }
+    if (renamed && !wantPath) { renamed = false; writeAddress(true); }
     if (owed && !wantPath) { owed = false; writeAddress(); arrived(); }
   }
   // The note a failed list read leaves above the pathway: the catalog records shown
@@ -5712,16 +5713,18 @@
     // pathway waits for the files it is drawn from. A failed load leaves the tab opening on its List.
     function withViews(next) {
       if (viewOf("front") || !hasLoader()) { next(); return; }
-      var left = 4;
-      function landed() {
-        if (--left) return;
+      var views = 3, left = 2;
+      function landed() { if (!--left) next(); }
+      // The front page and the guide stand on their own three files; a program's page is a fourth, asked for beside them.
+      function viewLanded() {
+        if (--views) return;
         if (sideNamed) viewerAsSaid();
         if (viewUp()) { render(root, data, null, null, null); rendered = true; }
-        next();
+        landed();
       }
-      window.CPL_TABS.loadScript("cpl_pathways_frame.js", "CPL_PATHWAYS_FRAME", landed);
-      window.CPL_TABS.loadScript("cpl_pathways_front.js", "CPL_PATHWAYS_FRONT", landed);
-      window.CPL_TABS.loadScript("cpl_pathways_guide.js", "CPL_PATHWAYS_GUIDE", landed);
+      window.CPL_TABS.loadScript("cpl_pathways_frame.js", "CPL_PATHWAYS_FRAME", viewLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_front.js", "CPL_PATHWAYS_FRONT", viewLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_guide.js", "CPL_PATHWAYS_GUIDE", viewLanded);
       window.CPL_TABS.loadScript("cpl_pathways_way.js", "CPL_PATHWAYS_WAY", landed);
     }
     withViews(function () { withDirectory(function () { withRoep(function () { withList(withCer); }); }); });
