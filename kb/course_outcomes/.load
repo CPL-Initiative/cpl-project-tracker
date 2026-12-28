@@ -1,3 +1,3 @@
-host=madera
-slugs=madera
-run=2026-12-27T17:00Z S880 Madera College outline read 52119799261, filed by #5591 (insert-only; 459 outlines read, all with learning outcomes, 889 rows expected)
+host=lmc
+slugs=los_medanos
+run=2026-12-28T06:35Z S880n Los Medanos College new-only reread 52238070430 (insert-only; 75 pages asked, 33 print outcomes, 102 outcomes; 42 pages are empty)
