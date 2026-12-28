@@ -84,7 +84,7 @@ function load(opts) {
     calls.push({ url: url, method: init.method || "GET", body: init.body ? JSON.parse(init.body) : null, headers: init.headers || {} });
     function ok(obj) { return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(JSON.parse(JSON.stringify(obj))); } }); }
     function bad(status) { return Promise.resolve({ ok: false, status: status, json: function () { return Promise.resolve({}); } }); }
-    if (url === "kb/exhibits_review.json") return ok(REVIEW);
+    if (url === "kb/exhibits_review.json") return opts.reviewFail ? bad(503) : ok(opts.review || REVIEW);
     if (url === "kb/exhibits_sweep.json") return opts.noFiles ? bad(404) : ok(SWEEP);
     if (url === "kb/cer_procedures.json") return opts.noFiles ? bad(404) : ok(opts.store || STORE);
     if (url === "kb/cer_procedures_out/latest.json") return ok(REPORT);
@@ -248,6 +248,16 @@ function cardFor(d, words) { return Array.from(d.querySelectorAll("article.exh-r
   await t.M.boot(); await settle();
   check("rules sent that cannot be read say so, and the procedures still list",
     /The rules sent could not be read \(HTTP 503\)/.test(txt(t.d.getElementById("exhibits-root"))) && t.d.querySelectorAll("#exh-rules-procs ~ .exh-rq-list h4").length === 5);
+
+  // ── the nightly review file, read for one count ──
+  const renamedWord = function (x) { return txt(Array.from(x.d.querySelectorAll(".exh-views a")).filter(function (n) { return /renamed$/.test(n.getAttribute("href")); })[0]); };
+  t = load({ hash: "#exhibits/rules", review: { review_list: [{}, {}, {}] } });
+  await t.M.boot(); await settle();
+  check("Renamed titles carries its count", renamedWord(t).trim() === "Renamed titles 3");
+  t = load({ hash: "#exhibits/rules", reviewFail: true });
+  await t.M.boot(); await settle();
+  check("a count that cannot be read says so, with the reason, and the view still draws",
+    /^Renamed titles count could not be read \(HTTP 503\)$/.test(renamedWord(t).trim()) && !!t.d.querySelector("#exh-rules-procs"));
 
   const failed = results.filter(function (r) { return !r[1]; });
   results.forEach(function (r) { console.log((r[1] ? "PASS " : "FAIL ") + r[0]); });
