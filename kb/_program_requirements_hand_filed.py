@@ -39,7 +39,7 @@ The first batch is BATCH below, unchanged; --batch names another.
 A THIRD BATCH (S880; Sam, 2026-12-26: "I would like to make another run at the missing pieces of our college
 collections next. Maybe there are untried options to get the remaining catalog data"). MISSING holds eight programs of
 the two colleges with the most active programs and no record: four San Francisco prints under the state's own title and
-four Skyline prints under a new one (flag close_match_verify, under the public line, so nobody sees them on CPL Pathways
+four Skyline prints under a new one (flag close_match_verify, under the public line, so the display build leaves them out
 until a person confirms the match). All 142 programs of the two colleges carry their verdict in
 kb/reference/programs/catalog_check_round_s880_2026-12-28.json.
 
