@@ -214,6 +214,10 @@ const tileOf = (r, code) => DRIVE.cardOf(r.w, r.root, code);
     split.style.getPropertyValue("--cplpw-side-w") === (w0 + 40) + "px");
   check("(e) a resize leaves 360px of the view, and below 900px the sidebar covers it",
     /"\.cplpw-cside \{[^"]*max-width:calc\(100% - 376px\)/.test(SRC) && /@media \(max-width: 899px\) \{ \.cplpw-cside \{ position:fixed;/.test(SRC));
+  // Sam, 2026-11-23: below 900px the panel covers the view. A width of its own left a strip of the page beside it.
+  const narrow = (/@media \(max-width: 899px\) \{ \.cplpw-cside \{([^}]*)\} \.cplpw-cside-grip \{([^}]*)\}/.exec(SRC) || ["", "", ""]).slice(1);
+  check("⭐ (e) and below 900px it runs edge to edge, whatever width it was dragged to, with no handle to resize it",
+    ["left:0", "right:0", "top:0", "bottom:0", "width:auto", "max-width:none"].every((r) => narrow[0].split(";").map((x) => x.trim()).includes(r)) && !/--cplpw-side-w/.test(narrow[0]) && /display:none/.test(narrow[1]), narrow);
   const adoptCode = Object.keys(courses).find((k) => courses[k].adopt);
   fire(w, side.querySelector(".cplpw-cside-close"), "click");
   check("(e) Close shuts the sidebar", !root.querySelector(".cplpw-cside") && code50.getAttribute("aria-expanded") === "false");

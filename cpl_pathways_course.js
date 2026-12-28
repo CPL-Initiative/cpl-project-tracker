@@ -44,7 +44,7 @@
     IN + " .cplpyc-sub, " + IN + " .cplpw-cside-head .cplpyc-sub .u { font-size:1rem; color: var(--text-body); }",
     IN + " .cplpyc-sub { flex:1 1 100%; overflow-wrap:anywhere; }",
     // Below 900px the panel covers the page, so its own edges take the room back.
-    "@media (max-width: 899px) { " + IN + " .cplpyc-side .cplpw-cside-head { padding:16px 18px 10px; } " + IN + " .cplpyc-side .cplpw-cside-body { padding:10px 18px 24px; } }",
+    "@media (max-width: 899px) { " + IN + " .cplpyc-side { border:0; } " + IN + " .cplpyc-side .cplpw-cside-head { padding:16px 18px 10px; } " + IN + " .cplpyc-side .cplpw-cside-body { padding:10px 18px 24px; } }",
     // Get credit, below the page.
     IN + " .cplpyc-bar { border:2px solid var(--seal-blue-text); border-radius:14px; overflow:hidden; }",
     IN + " .cplpyc-bar .cplpw-gbar-top { border-bottom:0; padding:16px 28px 4px; }",
