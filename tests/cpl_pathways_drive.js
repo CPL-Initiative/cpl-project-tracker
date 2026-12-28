@@ -6,8 +6,9 @@ const LIST = fs.readFileSync("commons_list.js", "utf8");
 
 // The List engine, as the tab's boot loads it (CPL_TABS.loadScript("commons_list.js")); the tests' loaders stub it.
 function withList(w) { if (!w.CPL_COMMONS_LIST) w.eval(LIST); }
-// A pathway's page (cpl_pathways_way.js) on the shared frame. With these two alone the tab opens on its List.
-const PAGE = ["cpl_pathways_frame.js", "cpl_pathways_way.js"];
+// A pathway’s page (cpl_pathways_way.js), its courses, Get credit and the list to take along, on the shared frame. With
+// these alone the tab opens on its List.
+const PAGE = ["cpl_pathways_frame.js", "cpl_pathways_way.js", "cpl_pathways_course.js", "cpl_pathways_list.js"];
 function withPage(w) { PAGE.forEach((f) => { w.eval(fs.readFileSync(f, "utf8")); }); }
 // The front page and Sierra's guide too, as the tab's boot loads them. A test that leaves them out sees the tab a
 // reader gets where they did not load.

@@ -106,7 +106,7 @@ let opened = null;
   });
   check("(b) every record's sentence states the display build's figures", !wrong.length && kinds.each && kinds.some && kinds.none, wrong.join(" | ") || JSON.stringify(kinds));
   check("(b) the view never recomputes the figure (no plan() of its own)",
-    !/function\s+roepPlan|function\s+plan\s*\(/.test(SRC + fs.readFileSync("cpl_pathways_way.js", "utf8")));
+    !/function\s+roepPlan|function\s+plan\s*\(/.test(SRC + ["way", "course", "list"].map((f) => fs.readFileSync("cpl_pathways_" + f + ".js", "utf8")).join("")));
 
   const rec = w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158");
   T._roepView.who = "college";
@@ -127,7 +127,12 @@ let opened = null;
     marked.every((t) => t.querySelector(".cplpw-rcpl .w").textContent === "CPL" && /^CPL: get credit for /.test(t.querySelector(".cplpw-rcpl").getAttribute("aria-label"))));
   const adoptCode = Object.keys(courses).find((k) => courses[k].adopt);
   const adoptTile = adoptCode && tiles.find((t) => t.getAttribute("data-code") === adoptCode);
-  check("(c) a could-adopt lead is named in words", !adoptCode || (adoptTile && /Could adopt/.test(adoptTile.textContent)));
+  // The course's own panel says it (the card's word, Adopt, is tests/cpl_pathways_adopt_word.test.js's).
+  press(w, adoptTile.querySelector(".cplpw-rcode"));
+  const could = root.querySelector(".cplpw-cside .could"), letters = (x) => String(x).replace(/[^a-z0-9]/gi, "");
+  check("(c) a could-adopt lead is named in words", could && /could also earn it$|could earn it$/.test(could.querySelector("h4").textContent) &&
+    letters(could.textContent).includes(letters(courses[adoptCode].adopt.credentials[0].credential)), [adoptCode, could && could.textContent]);
+  press(w, root.querySelector(".cplpw-cside-close"));
   check("(c) each group of courses is headed by the catalog's own words", DRIVE.pageParts(root).groups.some((g) => /^Core Requirements: Field Ironworkers Essential Classes/.test(g)), DRIVE.pageParts(root).groups.join(" | "));
   check("(c) the cards are list items in a list", tiles.every((t) => t.parentNode === null || t.parentNode.tagName === "UL"));
 
@@ -402,10 +407,15 @@ let opened = null;
   // college still offers lists it ("it shouldn't matter that they have older inactive versions").
   rec.display.courses["EMS 80"].coci.listed = true;
   T._renderRoepProgram(root, rec);
-  const tile2 = root.querySelector('.cplpy-main .cplpw-rtile[data-code="EMS 80"]');
+  // The course is open beside the page, so its card's own details are in its panel.
+  const side2 = root.querySelector(".cplpw-cside");
   check("(k) a course listed through an older version says so, naming both versions",
-    !!tile2 && /In COCI\s*the program lists an older version \(CCC000584685, Inactive\); current version CCC000616276/.test(tile2.textContent) &&
-    !/Inactive on this program/.test(tile2.textContent), tile2 && tile2.textContent);
+    !!side2 && /In COCI\s*the program lists an older version \(CCC000584685, Inactive\); current version CCC000616276/.test(side2.textContent) &&
+    !/Inactive on this program/.test(side2.textContent), side2 && side2.textContent);
+  T._roepView.who = "public";
+  T._renderRoepProgram(root, rec);
+  check("(k) a student's page leaves COCI's word to the college", root.querySelector(".cplpw-cside h3").textContent === "EMS 80" && !/In COCI/.test(root.textContent));
+  T._roepView.who = "college";
 }
 
 // ── (m) A noncredit program's hours as estimated equivalent units (Sam, 2026-10-11) ──

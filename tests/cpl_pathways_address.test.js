@@ -5,14 +5,15 @@
 //   #cpl-pathways, the front page; /guide; /programs[/<filter>], /credentials, /colleges, the whole state's lists;
 //   /search/<words>[/credentials]; /college/<name>[any of those, or /pathway/<id> | /record/<control number> | /none]
 //   [/term][/public][/curate][/mine]; a stop with no record of its own adds its word (/before, /apprenticeship,
-//   /bachelor, /career)
+//   /bachelor, /career), a course of the program /course/<code>, Get credit /credit after either, and the list to take
+//   along /list
 // A college's address is its List (Sam, 2026-11-06: "Require college first"); a pathway open on it adds its own part, and
 // a pathway named alone moves the College select to its college. /none is read as the List.
 //
 // WHAT THIS GUARDS:
 //   (1) each part opens its view: the College select and its List, a featured map or baccalaureate by id, a catalog
-//       record by control number, its map term by term, the student's side, one stop of its pathway, the college side of
-//       the student / college toggle, the My College section;
+//       record by control number, its map term by term, the student's side, one stop of its pathway, one of its courses,
+//       Get credit, the list to take along, the college side of the student / college toggle, the My College section;
 //   (2) ⭐ the provider reports what is on screen after a switch, as an address (1) opens again;
 //   (3) ⭐ the bare #cpl-pathways (the side menu, every other tab's link) is the front page (Sam, 2026-12-27) and reports
 //       itself; every college's programs, what it opened on before, is #cpl-pathways/programs;
@@ -128,6 +129,18 @@ function visit(p, hash) {
     check("(1) /record/<control>/" + word + " opens that stop, and the page reports it", pp.heading === heading && ask(st) === iron + "/" + word + "/public", [pp.heading, ask(st)]);
     st.w.close();
   }
+  // (1) + (2) a course of the program, Get credit for it and for the program, and the list to take along
+  for (const [words, opens] of [["/course/IWAP%2040.63", ".cplpyc-side"], ["/course/IWAP%2040.63/credit", ".cplpyc-bar"], ["/credit", ".cplpyc-bar"], ["/list", ".cplpyl"]]) for (const who of ["/public", ""]) {
+    const c = page("#" + iron + words + who);
+    await land();
+    const on = [".cplpyc-side", ".cplpyc-bar", ".cplpyl"].filter((x) => c.root.querySelector(x));
+    check("(1) ⭐ /record/<control>" + words.replace("IWAP%2040.63", "<code>") + who + " opens it alone, and the page reports it", on.join() === opens && ask(c) === iron + words + who && c.w.location.hash === "#" + iron + words + who, [on, ask(c), c.w.location.hash]);
+    c.w.close();
+  }
+  const near = page("#" + iron + "/career/credit/public");
+  await land();
+  check("(1) and it opens over a stop with no record of its own", DRIVE.pageParts(near.root).heading === "Career" && !!near.root.querySelector(".cplpyc-bar") && ask(near) === iron + "/career/credit/public", [DRIVE.pageParts(near.root).heading, ask(near)]);
+  near.w.close();
   const odd = page("#" + iron + "/somewhere/public");
   await land();
   check("(1) a word that names no stop opens the program", DRIVE.pageParts(odd.root).heading === "Associate degree in Field Ironworkers" && ask(odd) === iron + "/public", [DRIVE.pageParts(odd.root).heading, ask(odd)]);
