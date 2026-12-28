@@ -1,0 +1,9 @@
+{
+ "as_of": "2026-12-28",
+ "since": "2026-12-21",
+ "moved": 23,
+ "students": [["Monterey Peninsula College", 118], ["Gavilan College", 27], ["Butte College", 17]],
+ "applied": [["Laney College", 294], ["Moreno Valley College", 104], ["Merritt College", 81]],
+ "transcribed": [["Moreno Valley College", 56]],
+ "reached": [["Los Angeles Southwest College", 63]]
+}
