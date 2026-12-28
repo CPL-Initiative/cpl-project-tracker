@@ -101,8 +101,11 @@ function tile(root, code) { return DRIVE.cardOf(root.ownerDocument.defaultView, 
     const facts = rows.map((r) => r.querySelector(".cpladp-facts").textContent);
     check("(a) each row gives its issuer, units and granting colleges, or says one is not on file",
       facts.every((f) => /Issuer: |issuer is not on file/.test(f) && /units/.test(f) && /Already gives CPL for it: |granting college|No college grants/.test(f)), facts[0]);
-    const emt = rows.find((r) => r.querySelector("label").textContent === "EMT Certification");
-    check("(a) the colleges on a row are the record's colleges", emt && /Already gives CPL for it: Cabrillo College, City College of San Francisco, Moreno Valley College, Norco College, Riverside City College\./.test(emt.textContent));
+    // S880: the names come from the record, since a credential's title follows the Credential Reference
+    // ("EMT Certification" became "Emergency Medical Technician"); five colleges grant that one.
+    const rowOf = (name) => rows.find((r) => r.querySelector("label").textContent === name);
+    const wrong = info.adopt.credentials.filter((c) => { const r = rowOf(c.credential); return !r || !r.textContent.includes("Already gives CPL for it: " + c.colleges.join(", ") + "."); });
+    check("(a) the colleges on a row are the record's colleges", wrong.length === 0 && info.adopt.credentials.some((c) => c.colleges.length === 5), wrong.map((c) => c.credential).join("; "));
     check("(a) MAP's line sits beside a row inside the panel", rows.every((r) => r.querySelector(".cpl-maplinks")));
 
     const form = panel.querySelector(".cpladp-form");
