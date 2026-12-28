@@ -18,6 +18,11 @@ suggests, the sources that carry it, and the colleges and exhibit ids where the 
 by spacing is never tagged stale_kb_entry. exhibits.js carries the browser port (spacingFaults); its test reads this
 file's output and fails when the two disagree.
 
+`title_lookup` and `find_title` are the one way a MAP title is looked up in kb/unified_titles.json (S880, 2026-12-28).
+The table keeps each title as MAP spelled it the day it was named, so once this list is worked in MAP the title there no
+longer reads like its key: by December 28, 76 exhibits had lost their common name that way. The daily build, the
+auditor, the nightly fold, the classifier, the re-point, the decision apply and the side by side all look a title up here.
+
     python3 kb/_exhibit_title_spacing.py           # write kb/exhibit_title_spacing.json
     python3 kb/_exhibit_title_spacing.py --check   # exit 1 if the committed file is stale
 """
@@ -48,6 +53,58 @@ def normalize_title(t):
     space right after an opening bracket. The one comparison form; never written back over a local title."""
     s = _WS_RUN.sub(" ", t or "").strip()
     return _BRACKET_SPACE.sub(r"\1", s)
+
+
+def keys_by_spelling(unified_titles):
+    """{normalized spelling: [the kb/unified_titles.json keys that read so, in file order]}."""
+    out = {}
+    for key in unified_titles:
+        out.setdefault(normalize_title(key), []).append(key)
+    return out
+
+
+def shared_spellings(unified_titles):
+    """({normalized spelling: key}, clashes): the key each normalized spelling stands for.
+
+    A spelling whose keys all name one credential stands for the first of them. Keys that differ by spacing alone and
+    name different credentials are a clash, {normalized spelling: [keys]}: they share no spelling, each answers to its
+    own, and the daily build prints them."""
+    shared, clashes = {}, {}
+    for spelling, keys in keys_by_spelling(unified_titles).items():
+        entries = [unified_titles[k] for k in keys]
+        if len({e.get("unified_title") if isinstance(e, dict) else None for e in entries}) > 1:
+            clashes[spelling] = keys
+        elif spelling:
+            shared[spelling] = keys[0]
+    return shared, clashes
+
+
+def title_lookup(unified_titles):
+    """({spelling: entry}, clashes): kb/unified_titles.json as every reader looks a MAP title up in it.
+
+    An entry answers to its own spelling, then to the trimmed one, then to the normalized one, and never in place of an
+    entry already there. Read it with find_title()."""
+    lookup = dict(unified_titles)
+    for key, entry in unified_titles.items():
+        if key.strip():
+            lookup.setdefault(key.strip(), entry)
+    shared, clashes = shared_spellings(unified_titles)
+    for spelling, key in shared.items():
+        lookup.setdefault(spelling, unified_titles[key])
+    return lookup, clashes
+
+
+def find_title(lookup, raw):
+    """What `lookup` holds for a raw MAP title: as typed, else trimmed, else normalized. None when it holds none.
+
+    The normalized step reads the title too, since a corrected title can still carry a fault: MAP's "SPAN 103<tab>Spanish
+    3 - Industry Certification" lost a doubled space and kept its tab."""
+    hit = lookup.get(raw)
+    if hit is None:
+        hit = lookup.get((raw or "").strip())
+    if hit is None:
+        hit = lookup.get(normalize_title(raw))
+    return hit
 
 
 def spacing_kinds(t):

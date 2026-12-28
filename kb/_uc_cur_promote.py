@@ -72,6 +72,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _zband_retire_dryrun as zdry  # noqa: E402
+import curator_label  # noqa: E402  (the committed overlay names a person by one plain label)
 import curation_pointers  # noqa: E402  (the overlay's id-valued fields, re-keyed together)
 import _zband_retire_apply as zapp  # noqa: E402
 from _authority_recode_apply import (_atomic_dump, _trailing_nl, fresh_read_matches,  # noqa: E402
@@ -446,7 +447,7 @@ def main():
         sys.exit(f"ABORT (P0): already promoted (a record carries the stamp): {dup[:5]}")
     if args.curation_export:
         rebuilt = rebuild_overlay(_load(args.curation_export))
-        if json.dumps(rebuilt, sort_keys=True) != json.dumps(committed, sort_keys=True):
+        if not curator_label.same(rebuilt, committed):
             sys.exit("ABORT (P3): the export does not rebuild the committed overlay — live curation drifted.")
         p3 = f"export rebuilds the committed overlay exactly ({len(committed)} entries)"
     elif args.fresh_read:

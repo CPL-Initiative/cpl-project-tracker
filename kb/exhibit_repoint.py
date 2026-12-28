@@ -43,13 +43,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import exhibit_paths  # noqa: E402
 import slash_titles  # noqa: E402
+from curator_label import is_person  # noqa: E402  (the committed records name a person by one plain label)
+from _exhibit_title_spacing import find_title, normalize_title, shared_spellings  # noqa: E402
 
 LIST_PATH = os.path.join(HERE, "exhibit_repoint_list.json")
 COHORT = "exhibit-repoint-s678@bot"
 CONFIRM_TO = 0.8  # a confirm-as-is row lifts confidence_title to at least the review threshold
 
-# Sam's reviewer identities in the committed records (credentials.json, the kb_curation overlay, unified_titles.json).
-SAM_IDS = {"slee@cccco.edu", "samueltlee"}
 # A title a person, or a ruled decision's cohort, assigned through the exhibit decisions: kb/unified_titles.json stamps
 # it so. A row written before that decision never moves it back (S863: Sam's six titles of 2026-12-22, which this list's
 # cert_twin rows would have returned to "(Industry Certification)").
@@ -88,7 +88,8 @@ def exhibit_type(exhibit_id, official_types):
 
 
 def norm(s):
-    return " ".join((s or "").split())
+    """A local title in the spelling the index finds it by, so its link and its articulations move together."""
+    return normalize_title(s)
 
 
 # ── the index: who carries which local title ──────────────────────────────────────────────────────────────────────
@@ -128,10 +129,12 @@ class Index:
     def __init__(self, ut, creds, arts, overlay=None, map_rows=None):
         self.ut, self.creds, self.arts = ut, creds, arts
         self.overlay = overlay or {}
-        self.key_of = {}  # stripped title -> unified_titles key
+        self.key_of = {}  # a title as spelled, trimmed, then with its spacing normalized -> unified_titles key
         for k in ut:
             self.key_of.setdefault(k, k)
             self.key_of.setdefault(k.strip(), k)
+        for spelling, k in shared_spellings(ut)[0].items():
+            self.key_of.setdefault(spelling, k)
         self.official = defaultdict(set)
         self.ids_of = defaultdict(set)  # unified_titles key -> exhibit ids that carry it
         self.arts_of = defaultdict(list)  # exhibit id -> articulation records
@@ -143,13 +146,13 @@ class Index:
             self.arts_of[e].append(a)
             if a.get("cpl_type_description"):
                 self.official[e].add(a["cpl_type_description"])
-            k = self.key_of.get(a.get("exhibit_title") or "") or self.key_of.get((a.get("exhibit_title") or "").strip())
+            k = find_title(self.key_of, a.get("exhibit_title") or "")
             if k:
                 self.ids_of[k].add(e)
         for e, t, ty in map_rows or []:
             if ty:
                 self.official[e].add(ty)
-            k = self.key_of.get(t) or self.key_of.get(t.strip())
+            k = find_title(self.key_of, t)
             if k and e:
                 self.ids_of[k].add(e)
         self.titles_of_canon = defaultdict(list)
@@ -164,16 +167,17 @@ class Index:
         return (r.get("exhibit_unified_titles") or {}).get(e) or r.get("unified_title")
 
     def sam_curated(self, canon):
-        """Sam's reviewer identity on any credentials.json record, on the overlay (reviewed_by or a field_reviews
-        stamp), or on any local title under the canonical."""
+        """A person's save on any credentials.json record, on the overlay (reviewed_by or a field_reviews stamp), or on
+        any local title under the canonical. A person's save is final, whoever made it, and the committed records name
+        every person by one label. The name stays: the committed lists carry it as `target_sam_curated`."""
         for rec in self.creds.get(canon) or []:
-            if (rec or {}).get("reviewed_by") in SAM_IDS:
+            if is_person((rec or {}).get("reviewed_by")):
                 return True
         ov = self.overlay.get(canon) or {}
-        if ov.get("reviewed_by") in SAM_IDS or any((v or {}).get("by") in SAM_IDS
+        if is_person(ov.get("reviewed_by")) or any(is_person((v or {}).get("by"))
                                                    for v in (ov.get("field_reviews") or {}).values()):
             return True
-        return any((self.ut.get(k) or {}).get("reviewed_by") in SAM_IDS for k in self.titles_of_canon.get(canon, []))
+        return any(is_person((self.ut.get(k) or {}).get("reviewed_by")) for k in self.titles_of_canon.get(canon, []))
 
 
 # ── apply ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -238,7 +242,7 @@ def plan(rows, ut, creds, arts, with_exhibit_grain=False, slash_plan=None, no_co
     for r in live:
         k = _row_key(r)
         held = None
-        key = idx.key_of.get(r["local_title"]) or idx.key_of.get(r["local_title"].strip())
+        key = find_title(idx.key_of, r["local_title"])
         grain = ""
         if k in dupes:
             held = "the pair is on the list twice"

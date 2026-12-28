@@ -83,7 +83,7 @@
     },
     {
       "title": "Which high school does Automotive Maintenance and Light Repair name?",
-      "text": "The Dec 5 title apply moved this exhibit's saved issuer onto a title that already had a saved issuer. The saved issuer said Santiago High School (map@rccd.edu, 2026-07-08 21:43:03Z); the new key's row says Summit High School (map@rccd.edu, 21:43:15Z, the later save), and the page now shows Summit.",
+      "text": "The Dec 5 title apply moved this exhibit's saved issuer onto a title that already had a saved issuer. The saved issuer said Santiago High School (a curator, 2026-07-08 21:43:03Z); the new key's row says Summit High School (a curator, 21:43:15Z, the later save), and the page now shows Summit.",
       "if_no_reply": "It shows Summit High School.",
       "view": {
         "href": "#commons/lists/exhibits",

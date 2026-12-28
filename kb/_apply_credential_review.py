@@ -68,6 +68,7 @@ from datetime import date, datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import curator_label  # noqa: E402
 import fold_issuer  # noqa: E402
 OUT = os.path.join(HERE, "credential_review_overlay.json")
 CR_PATH = os.path.join(HERE, "credentials.json")
@@ -116,6 +117,14 @@ TRAINER_FIELDS = {"training_agency_override", "training_sites_override"}
 # and when, and when the fold itself was saved (rule 1 counts only an issuer set with the fold).
 STAMPED_FIELDS = {"issuing_agency_override", "issuing_agency_additional_override",
                   "unified_title_override", "unified_title_merge_confirm"}
+
+
+def write_doc(path, doc):
+    """Write a served file: the plain curator label (kb/curator_label.py) in place of each person's account. The
+    documents in memory, which the issuer precedence reads, keep what the rows gave them."""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(curator_label.mend(doc), f, indent=2, ensure_ascii=False)
+        f.write("\n")
 
 
 def fetch_rows():
@@ -284,9 +293,7 @@ def promote_issuers(overrides):
                 })
                 adds.append({"title": ut, "issuer": iss})
     if fills or adds:
-        with open(CR_PATH, "w", encoding="utf-8") as f:
-            json.dump(cr, f, indent=2, ensure_ascii=False)
-            f.write("\n")
+        write_doc(CR_PATH, cr)
     return fills, adds, missing
 
 
@@ -330,9 +337,7 @@ def enforce_resolutions(overrides, resolutions, cr_path=None):
             cr[ut] = recs
             out[ut] = changes
     if out:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(cr, f, indent=2, ensure_ascii=False)
-            f.write("\n")
+        write_doc(path, cr)
     return out
 
 
@@ -394,9 +399,7 @@ def promote_trainers(overrides):
                 rec0["reviewed_at"] = entry.get("reviewed_at")
             fills.append({"title": ut, "trainer": tr})
     if fills:
-        with open(CR_PATH, "w", encoding="utf-8") as f:
-            json.dump(cr, f, indent=2, ensure_ascii=False)
-            f.write("\n")
+        write_doc(CR_PATH, cr)
     return fills, missing
 
 
@@ -427,9 +430,7 @@ def promote_families(overrides, cr_path=None, families_path=None):
                 del rec["family"]
                 cleared.append(ut)
     if put or cleared:
-        with open(cr_path, "w", encoding="utf-8") as f:
-            json.dump(cr, f, indent=2, ensure_ascii=False)
-            f.write("\n")
+        write_doc(cr_path, cr)
     return sorted(set(put)), sorted(set(cleared)), undeclared
 
 
@@ -502,9 +503,7 @@ def main():
         "rename_overrides_recorded_not_applied": rename_count,
         "overrides": dict(sorted(overrides.items())),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    write_doc(OUT, out)
     print(f"wrote {OUT}: {len(overrides)} unified_titles with overrides "
           f"({len(rows)} rows from Supabase, "
           f"{skipped_field} unknown-field skipped, "

@@ -366,7 +366,7 @@ def main():
         "_meta": {
             "description": "College full-name -> short-name lookup for compact "
                            "chips/badges across the CPL dashboard views (CCR / EACR / CER).",
-            "source": "Curator-provided mapping (MAP@rccd.edu).",
+            "source": "Curator-provided mapping.",
             "casing": "Both forms stored: 'short' (Title Case, the chip default) "
                       "and 'short_caps' (ALL CAPS, as originally provided).",
             "matching": "Resolve via college_short_names.js cplCollegeShort(name). "

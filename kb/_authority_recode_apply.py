@@ -73,6 +73,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _authority_recode_dryrun as dry  # noqa: E402  (the shared allocator)
+import curator_label  # noqa: E402  (the committed overlay names a person by one plain label)
 
 ZSEQ = os.path.join(HERE, "uc_cur_zseq.json")
 READINGS = os.path.join(HERE, "remint_series_readings_rulings_2026-09-03.json")
@@ -407,7 +408,7 @@ def main():
     # ── P3: freshness at write-time ─────────────────────────────────────────
     if args.curation_export:
         rebuilt = rebuild_overlay(_load(args.curation_export))
-        if json.dumps(rebuilt, sort_keys=True) != json.dumps(committed, sort_keys=True):
+        if not curator_label.same(rebuilt, committed):
             only_e = sorted(set(rebuilt) - set(committed))[:5]
             only_c = sorted(set(committed) - set(rebuilt))[:5]
             sys.exit(f"ABORT (P3): the export does not rebuild the committed overlay — live curation "

@@ -74,6 +74,7 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from _subj4_dryrun import compute_plan  # noqa: E402  (the shared allocator)
+import curator_label  # noqa: E402  (the committed overlay names a person by one plain label)
 
 COURSES = os.path.join(HERE, "coci_minted_courses.json")
 SINGLETONS = os.path.join(HERE, "coci_minted_singletons.json")
@@ -155,7 +156,7 @@ def main():
     # ── P3: export freshness — the fresh-read must rebuild the committed overlay
     rebuilt = rebuild_overlay(export_rows)
     committed = cur_doc.get("curations", {}) or {}
-    if json.dumps(rebuilt, sort_keys=True) != json.dumps(committed, sort_keys=True):
+    if not curator_label.same(rebuilt, committed):
         only_e = sorted(set(rebuilt) - set(committed))[:5]
         only_c = sorted(set(committed) - set(rebuilt))[:5]
         sys.exit("ABORT (P3): the curation export does not rebuild the committed "

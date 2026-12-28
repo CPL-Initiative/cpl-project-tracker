@@ -274,6 +274,9 @@ def review_list(root=".", report=None):
     and kb/_build_commons_status.py (the scorecard), so the card and the count agree."""
     rep = report or {"returned": returned(root), "dead_ends": dead_ends(root),
                      "dead_retires": retired(root, report=True)[1]}
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    from curator_label import mend_text  # a served list names a person by the plain curator label
     why = {(e.get("title") or "").strip(): e for e in acknowledged(root)}
     out = []
     for t in rep.get("returned") or []:
@@ -281,7 +284,8 @@ def review_list(root=".", report=None):
         if e:
             out.append({"title": t, "kind": "brought back",
                         "words": "Renamed once and back in the reference, so it reads as itself. Brought back by %s on "
-                                 "%s." % (e.get("brought_back_by") or "not recorded", e.get("brought_back_at") or "a date not recorded")})
+                                 "%s." % (mend_text(e.get("brought_back_by")) or "not recorded",
+                                          e.get("brought_back_at") or "a date not recorded")})
         else:
             out.append({"title": t, "kind": "brought back, not acknowledged",
                         "words": "Renamed once and back in the reference with no record of who brought it back or why. "

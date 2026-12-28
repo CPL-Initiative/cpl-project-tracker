@@ -48,6 +48,9 @@ import urllib.request
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import curator_label  # noqa: E402
 OUT = os.path.join(HERE, "unclassified_assignments.json")
 URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 KEY = os.environ.get("SUPABASE_SERVICE_KEY")
@@ -167,7 +170,8 @@ def main():
         sys.exit("Set SUPABASE_SERVICE_KEY (service_role key) in the environment.")
     rows = fetch_rows()
     assignments, skipped_field, skipped_prefix, kept = build_assignments(rows)
-    assignments = dict(sorted(assignments.items()))
+    # The served file carries the plain curator label (kb/curator_label.py), so the comparison below reads it too.
+    assignments = curator_label.mend(dict(sorted(assignments.items())))
 
     # Idempotent: if the assignment set is unchanged, leave the file (and its
     # _synced_at) alone so an empty/stable overlay produces no daily diff.

@@ -71,7 +71,8 @@ gone → SKIP).
    `coci_articulations.json` for both unified_titles; if they share `course_id` +
    local course + college and differ only in `cpl_type_description`, it's a merge.
 2. Add a one-line decision to `kb/credential_merges.json`
-   (`{loser, winner, reviewed_by, reviewed_at, reason}`).
+   (`{loser, winner, reviewed_by, reviewed_at, reason}`; `reviewed_by` is
+   `a curator`, the plain label a served file carries).
 3. `python3 kb/_merge_credentials.py` (dry-run) → check CLEAN/SKIP/CONFLICT + all
    V-gates OK.
 4. `python3 kb/_merge_credentials.py --apply`, then **regenerate the baked file**

@@ -45,6 +45,8 @@ from datetime import datetime, timezone
 
 APPLY = "--apply" in sys.argv
 SD = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SD)
+import curator_label  # noqa: E402  (the plain curator label the served file carries)
 
 
 def kb(p):
@@ -264,7 +266,7 @@ def main():
         add_row(e["target"], "unified_title", e["unified_title"])
 
     cdoc["count"] = len(CU)
-    json.dump(cdoc, open(kb("coci_curation.json"), "w"), ensure_ascii=False, indent=2)
+    json.dump(curator_label.mend(cdoc), open(kb("coci_curation.json"), "w"), ensure_ascii=False, indent=2)
     with open(kb("coci_curation.json"), "a") as f:
         f.write("\n")
     json.dump({"generated_at": NOW, "reviewer": REVIEWER, "ops": ops,

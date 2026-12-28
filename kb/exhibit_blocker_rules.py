@@ -62,6 +62,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import exhibit_repoint as xr  # noqa: E402
 import slash_titles  # noqa: E402
+from curator_label import is_person  # noqa: E402  (the committed records name a person by one plain label)
 
 SCOPE = os.path.join(HERE, "exhibit_blocker_scope.json")
 OUT = os.path.join(HERE, "exhibit_blocker_rules_list.json")
@@ -203,7 +204,8 @@ def rule_made(idx, title):
 
 
 def pair_sam_curated(idx, key, canon):
-    return (idx.ut.get(key) or {}).get("reviewed_by") in xr.SAM_IDS or idx.sam_curated(canon)
+    """A person's save on the local title or on its canonical: settled, never re-queued."""
+    return is_person((idx.ut.get(key) or {}).get("reviewed_by")) or idx.sam_curated(canon)
 
 
 def rule_cert_twin(idx, scope, claimed=None, incoming=None):

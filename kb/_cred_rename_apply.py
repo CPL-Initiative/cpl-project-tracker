@@ -80,6 +80,7 @@ from datetime import date, datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import curator_label  # noqa: E402
 import fold_issuer  # noqa: E402
 import ruled_renames  # noqa: E402
 
@@ -750,6 +751,9 @@ def pairs_main(argv):
         undo = _load_optional(os.path.join(a.undo_pairs, "pair_undo.json"))
         if not undo:
             sys.exit(f"No pair_undo.json in {a.undo_pairs}.")
+        # The receipt keeps what it was given and the served files carry the plain curator label (kb/curator_label.py),
+        # so both sides are read through it: a value only the label changed was not changed.
+        undo, ut, creds = curator_label.mend(undo), curator_label.mend(ut), curator_label.mend(creds)
         ut2, creds2, arts2, skipped = xr.undo_pairs(undo, ut, creds, arts, force=a.force)
         changed = [s for s in skipped if s[2] == "changed since the apply"] or skipped
         if skipped and not a.force:

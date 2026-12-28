@@ -530,6 +530,11 @@ jobs:
       - name: Public pages carry no person's name
         if: matrix.shard == 3
         run: python3 tests/public_pages_no_names_test.py
+      # The published data files carry one plain label for a person (r-public-pages-no-names-sam-2026-12-14): the rule in
+      # kb/curator_label.py, the scripts that write the fields and the ones that read them. Pure-stdlib python.
+      - name: Published data files carry a plain curator label
+        if: matrix.shard == 3
+        run: python3 tests/curator_label_test.py
       # Exhibits production, note 2 of 3 (Sam approved the filing 2026-12-04 5:03 PM PT): the common subjects load
       # writes the deltas alone, holds the six titles, skips a person's newer save, files the receipt with every
       # before-image before the write, and undoes it. Pure-stdlib python.
@@ -3692,6 +3697,12 @@ jobs:
       - name: Spacing alone never makes an exhibit title stale (S815)
         if: matrix.shard == 3
         run: python3 tests/audit_exhibits_spacing_test.py
+      # An exhibit keeps its common name when its title's spacing is corrected in MAP (S880): the daily build and every
+      # other reader of kb/unified_titles.json, a collision, and the committed files. Imports the generator (openpyxl,
+      # installed at the top of this job). About a second.
+      - name: Exhibits keep their common name when a title's spacing is corrected (S880)
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_names_survive_spacing_test.py
       # The 410 retires and 32 folds Sam approved on #4519 (kb/_retire_stale_titles_4519.py), and the fold's guard
       # that keeps a retired title out of kb/unified_titles.json (kb/retired_titles.py).
       - name: Retired old exhibit titles stay retired (#4519)
