@@ -565,3 +565,19 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **A runner's log drops a very long line and everything after it.** Rio Hondo's outcomes vanished that way (run 52158277791). The page reader now prints a line past 40,000 characters in parts.
 - **A course outside every active program still has its own state number.** Matching on it lifted 225 of Yuba's outlines and 600 of College of the Canyons', nearly all from 30 to 90 (#5590). Colleges loaded before it may hold rows at 30 for the same reason.
 - **A file that starts a read keeps its request until someone clears it.** `kb/course_outcomes/vcccd_course_search.run` still names two full reads that are done (COBIx, #5603). Clear the lines in the pull request that files the read.
+
+## S880, the afternoon (2026-12-27): 788 program records take their outcomes (#5621, #5626, #5627)
+
+- **A page that serves several certificates needs a second source.** One De Anza page prints program outcomes for seven
+  certificates, and its set was wrong for five of them. The college's public eLumen view gives the outcomes by control
+  number, so that view decides.
+- **A thin catalog is not a silent college.** Santiago Canyon's catalog prints the outcomes of one program in 254. Its
+  public eLumen view answers each program with its own, and 251 records took theirs from it
+  (`kb/_elumen_guest_programs.py`).
+- **A set written for a department says so.** San Diego College of Continuing Education prints one list for all the programs
+  of a department. Its 100 records carry `outcomes_set_by_the_department` and a lower confidence, and the pages print *Set
+  by the department for all its programs.* A reader then knows the words were not written for that program alone.
+- **Add-only, all or nothing.** A round stops before it writes if one of its records already holds an outcome, and it
+  carries its own undo file. Both rounds read back exactly as declared, 688 records and 100.
+- **The leads file holds the count.** Working notes gave Glendale 180, Merced 144 and Contra Costa 56, the records a read
+  already reaches. `kb/program_outcomes_leads.json` holds 191, 174 and 57, every record with none. A plan quotes the file.

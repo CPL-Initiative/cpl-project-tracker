@@ -13,8 +13,8 @@ the next heading, or words that can only begin a course), and only while LEAST c
 with its reason. A prerequisite named later in the text is part of the description and stays.
 
 WHERE IT RUNS. kb/official_descriptions.py choose() passes every college text of unified_courses_details.js through show(). The official C-ID and
-common course number (CCN) texts never come here, and a text a person saved or a note about the course stays word for word. kb/_build_coci_lookup.py
-reads its descriptions with clean_desc(). The raw stores (kb/coci_minted_courses.json) keep what the college sent.
+common course number (CCN) texts and the drafts never come here, and a text a person saved or a note about the course stays word for word.
+kb/_build_coci_lookup.py reads its descriptions with clean_desc(). The raw stores (kb/coci_minted_courses.json) keep what the college sent.
 
 The run prints what it changed and what it left, by kind. The same count for a file already built:
 

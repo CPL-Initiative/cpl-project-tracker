@@ -2,15 +2,15 @@
 """A common course's description carries no raw codes and opens on the course (S880, 2026-12-28).
 
 THE FAILURE MODE. unified_courses_details.js, the text College Collections shows, copied each college's catalog text as the spreadsheet held it.
-Of its 46,891 descriptions on 2026-12-27, 7,052 showed Excel's codes (`_x000D_`), 2,755 showed misread characters ("studentâ€™s"), 86 showed web
-tags or entities, and 3,761 opened on a course number, a prerequisite, or units and hours instead of the course: GFCD M1030 opened
+Of its 46,891 descriptions on 2026-12-27, 6,618 showed Excel's codes (`_x000D_`), 2,626 showed misread characters ("studentâ€™s"), 82 showed web
+tags or entities, and 3,544 opened on a course number, a prerequisite, or units and hours instead of the course: GFCD M1030 opened
 "ADM-63B : Design for Electronic Publication _x000D_ Prerequisite: None_x000D_", and SONO M1006 on a list of eleven prerequisites.
 
 A. kb/description_text.py undoes the codes, and leaves alone the text that only looks like one.
 B. The opening lines that are not the course come off, one whole line at a time.
 C. It never cuts inside the description: a prerequisite in the middle, a short text, a requirement whose end the text does not show, and a
    sentence that begins like an hours line all stay.
-D. The seam (kb/official_descriptions.py choose()) uses it on a college's text, and never on an official text, a person's text or a note.
+D. The seam (kb/official_descriptions.py choose()) uses it on a college's text, never on an official text, a draft, a person's text or a note.
    tests/official_descriptions_test.py runs the builder itself on both.
 E. The run prints every kind of change with its count, and every text left alone with its reason.
 
@@ -124,6 +124,8 @@ check("a number with no official text shows the college's, cleaned and labeled a
 for source in ("curated", "note: no college text on file"):
     row = {"d": GFCD_M1030, "s": source}
     check("a row marked %r stays word for word" % source, od.choose("AAA M1000", "M-ID", T, row) is row)
+draft = {"d": "Prerequisite: none. Covers R&amp;D.", "s": od.DRAFT % 9}
+check("a draft stays word for word", od.choose("AAA M1000", "M-ID", T, college, {"AAA M1000": draft}), draft)
 check("the source label stays", od.choose("AAA M1000", "M-ID", T, college)["s"], college["s"])
 check("no text stays no text", od.choose("AAA M1000", "M-ID", T, None), None)
 with open(os.path.join(ROOT, "kb", "_build_coci_lookup.py"), encoding="utf-8") as fh:

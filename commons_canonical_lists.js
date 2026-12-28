@@ -2808,7 +2808,7 @@
       return box;
     }
     var desc = n.description ? [{ text: n.description, source: n.descriptionSource || "Synthesized description" }] : [];
-    blocks.push(lines("Description", desc, "No synthesized description is on file for this record. Nothing here is written from the title."));
+    blocks.push(lines(/^Draft /.test(n.descriptionSource || "") ? "Description, a draft" : "Description", desc, "No synthesized description is on file for this record. Nothing here is written from the title."));
     if (!row.noSlos) blocks.push(lines("SLOs", n.slos, "No student learning outcomes are stored on this record."));
     blocks.push(lines("PLOs", n.plos, "No program learning outcomes are stored on this record."));
     blocks.push(lines("Skills", n.skills, "No skill statements are stored on this record."));
@@ -2826,7 +2826,7 @@
       var det = window.CPL_UC_DETAILS[row.code];
       row.narrative = row.narrative || {};
       row.narrative.description = det.d;
-      row.narrative.descriptionSource = (det.s ? det.s + ". " : "") + "unified_courses_details.js, the same synthesized description SkyView and the common course list read.";
+      row.narrative.descriptionSource = (det.s ? det.s + ". " : "") + "File: unified_courses_details.js.";
       if (state.picked[state.tab] === rowKey(state.tab, row)) paint();
     }
   }
