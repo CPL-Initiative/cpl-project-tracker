@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 131 (Dec 28, 09:13Z by the clock)
+
+- **#5638 is live on Pages** (`da5df819e`, 09:11Z; `raci.js`, `project_lifecycle.js`, `program_requirements.js` and `card_raci.js` on the site match `main`). The request log since then shows no refused read on the eight tables so far (only jobs had asked; look again after visitors have).
+- **#5650 is the pathway page, a draft** (`claude/pathways-live-pathway-s880`, `a4588a41c0cacc7508dbc7e596c1e2e28cf107bc`, worktree `front`, low risk). 37 of 37 page tests pass on the newest `main`, `tests/program_ladders_test.py` 141/141. The accessibility check on every view runs as `b7zkctd0x` (logs `$S/mv/way/a11y_light.log`, `a11y_dark.log`, `a11y_rest.log`). **Then:** update the text from `$S/posts/pr_way.md` (120 checks, not 85) and mark it ready **after the site build lands.**
+- **#5649** (one test file, a follow-up to #5645) is ready and merges by itself. The innovation showcase patch stays unfiled: the page is on the public Library as an older listing, and `library_check.py` unlists a page that changes after its first passing check, while this one changes with each build. Leave it unless that rule changes.
+- **The eight missing catalog records are checked:** every course code, title and outcome in them stands in the text the page reader printed (runs 52198657499, 52201743649, 52202209105). Next: rebase `claude/missing-records-s880` (worktree `synth`, `c078ed29c`) onto `main`, one pull request with `cobix-review`, then the load named in `kb/program_requirements_college/hand_filed_20261228_missing.json`.
+
 ## NEWEST STATE, 130 (Dec 28, 09:10Z by the clock)
 
 - **#5646 merged 09:08:29Z** (`da5df819e`): the 2,780 all cards rulings count. **Site build 52263224865 was started at 09:09:57Z** on it (20 to 30 minutes). When it lands: read `kb/row_audit/latest.json` or the Commons figure for 12,111 of 15,996 at 85 or better, look at `main`'s tests, and tell Sam the live figure.
