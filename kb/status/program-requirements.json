@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-28T15:49:28Z",
+  "written_at": "2026-12-28T21:11:05Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Program outcomes at five colleges, then the next catalogs",
-    "text": "Program outcomes for 549 records at Victor Valley, El Camino, Mt. San Jacinto, Sierra and Cañada are built and not loaded yet. Then the programs with no catalog record at the next colleges, Ohlone and Mt. San Antonio first. The credit facts are live on 20,023 programs as of December 28."
+    "title": "Certification chips on every pathway, then the next catalogs",
+    "text": "CPL Pathways gets chips that name the certifications a program and its courses can bring in: approved, ready to adopt, or worth a request. Adult ed and noncredit credentials then join its Credentials table. After that come the programs with no catalog record at the next colleges, Ohlone and Mt. San Antonio first."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,22 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-28T20:59:00Z",
+      "text": "In CPL Pathways the CVC and Adopt chips show on a course card at rest, in the College and Student views, and the way to see all of a college's programs is a button (PR 5693)."
+    },
+    {
+      "at": "2026-12-28T20:34:00Z",
+      "text": "The full program list in CPL Pathways has a filter for the pathways with no credit yet: 14,088 statewide, 10,261 of them with credit another college already gives (PR 5692)."
+    },
+    {
+      "at": "2026-12-28T20:03:00Z",
+      "text": "The full program table shows the confidence bar and the flag of a record that scores low (PR 5689)."
+    },
+    {
+      "at": "2026-12-28T19:27:30Z",
+      "text": "549 programs at Victor Valley, El Camino, Mt. San Jacinto, Sierra and Cañada hold their program outcomes, 2,666 in all (PR 5686). 17,542 of 20,282 active programs hold their outcomes, from 17,003 this morning."
+    },
     {
       "at": "2026-12-28T15:32:00Z",
       "text": "CPL Pathways has a search across every program and a page for each college (PR 5670). The 55 general education patterns at 44 colleges are out of its program count, so 20,049 records read 19,994 programs, 5,477 of them with CPL."

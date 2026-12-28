@@ -1,7 +1,7 @@
 ---
 title: "SkyView — the engineering invariants"
 created: 2026-09-09
-updated: 2026-09-29
+updated: 2026-12-28
 tags: [reference, skyview]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -69,7 +69,8 @@ error; the tell is direct and chain agreeing EXACTLY.
 ⚠️ **The page must be SERVED, not opened** — `file://` blocks the payload fetch.
 The layout is hand-built (`kb/_build_ccr_universe.py`, ~20 s) and committed; the
 harness needs the gitignored shards (`--shards-only`). Descriptions live in the
-public Supabase bucket `ccr-desc`, 159 shards / 50 MB.
+public Supabase bucket `ccr-desc`, 179 shards / 50 MB (December 28); the daily build
+publishes them again when the courses change.
 
 ⚠️ **The daily run rebuilds the decision payload AND `skyview.html` with it** —
 the payload AND `ccr_universe.js` are INLINE in the served page, so regenerating

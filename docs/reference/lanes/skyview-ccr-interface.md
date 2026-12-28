@@ -31,14 +31,21 @@ lane also carries the **re-mint series** — the CSR's codes key SkyView's islan
 ## Status
 
 ✅ **Built and stable.** Sam's five goals are met: the whole universe on one
-canvas (16,482 identities, 33,423 stand-alone courses, 159 islands); keyword jump
+canvas (16,474 identities, 33,395 stand-alone courses, 179 islands); keyword jump
 to anything; hover is a quick look and click the docked inspector; every
 stand-alone orbits its best-matching identity; drag and drop is real with a
 keyboard path. **`#skyview` OPENS AS THE SKY** since S239 — **Sky · Globe** as
 places to stand on ONE canvas. A course opens its outline of record (S235); a
 staged move is marked on the course itself (S239).
 
-**The header is being rebuilt (Sam, Dec 28: *"new mock of skyview looks lovely!"*, `r-skyview-header-one-look-night-and-day-sam-2026-12-28`):** one blue look by night and by day, white words, no boxes, a gold line under what is on, light menus, one row (`claude/skyview-header-s880`; no pull request yet).
+**LIVE: one blue header by night and by day (Sam, Dec 28: *"new mock of skyview looks lovely!"*,
+`r-skyview-header-one-look-night-and-day-sam-2026-12-28`; #5687, seen 11:41 AM PT):** white words, no boxes, a gold
+line under what is on, light menus, one row from 1401 pixels. Guard: `tests/public_band.test.js`, part 5.
+
+**LIVE: the map rebuilt with the day's titles and subjects (#5690, seen 12:08 PM PT):** 294 titles changed and 807
+courses stand under another subject. ⚠️ **No job rebuilds this map.** After a round of titles or rulings run, in `kb/`,
+`_build_ccr_universe.py`, `_build_ccr_cpl.py`, `_build_ccr_cpl_universe.py`, `_build_ccr_sky.py`,
+`_build_side_by_side.py` and `_build_remint_blast_radius.py`, then `prototype/build_ccr_atlas.py`.
 
 **College filter (S766, Sam 2026-12-02).** *College:* in the Show row, a searchable multi-select on both
 faces, with **Highlight** (default: chosen colleges' points ringed, the rest faded) and **Isolate** (only
@@ -62,14 +69,11 @@ Cañada College is written clean by both builders since S870. "X Credit" folds i
   saves the map has not rebuilt yet. Saved rows are undone in COBI's Courses List.
 - *C-ID/CCN rule.* C-ID and CCN courses are not mapped to M-IDs. `prototype/ccr_universe_cid.json`
   (`kb/_build_ccr_universe.py --cid-only`, an exact join to `cid_articulations.json`, sequence and
-  archived rows out) flags 18,449 control numbers; 234 sit inside 175 M-ID points today. A C-ID course
+  archived rows out) flags 18,450 control numbers; 235 sit inside 176 M-ID points (Dec 28). A C-ID course
   is refused onto an M-ID out loud and offered only C-ID/CCN drop ghosts in Isolate; a course without
   a C-ID may fold into a C-ID or CCN group. The layout and members files are untouched by the build.
 - *Shared key.* `noteCourse` dedupes on `(code, collegeKey)`, so the 1,322 control numbers that only
   differed by a "Credit" label move again: refused keys fell from 1,761 to 439.
-
-**DONE (#5354, 2026-12-23):** SkyView opens on Pan; Move is one click; Esc lets go of a carried course; Undo (Ctrl+Z)
-takes unsaved drops back one at a time; the closest zoom is four times closer.
 
 **Swept end to end** (`npm run sweep`; not in `js-tests.yml`), and **the UI pass of S351** (guard `tests/ccr_skyview_first_light.test.js`): verbatim in [`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *Moved from the lane (S792 checkpoint 2)*.
 
@@ -118,7 +122,7 @@ silent `fromNode` exit was the "stops responding on the second or third merge",
 2026-09-18) and a staged course queues on its own arc against the parent circle,
 labeled *staged, awaiting a curator*; courses gather by level on the ring score
 already chose;
-**CTE vs academic** is three Show switches (25,857 · 16,470 · **7,569 with no
+**CTE vs academic** is three Show switches (25,881 · 16,443 · **7,545 with no
 verdict**); **Isolate** is a toggle; the phone header is 114px at 390×844 (map
 86%) and pinch zooms; a question typed in the search box becomes a map selection
 AND answers in a `role="status"` panel inside the search form.
@@ -176,6 +180,8 @@ emit from, a radius, and a ghost lifetime. ⚠️ Do **not** "fix" it in `island
 
 ## NEXT
 
+**Merged (#5694), its live look owed:** the *Sign in* box and the other views' search keep the header's look at night.
+
 **The next round is Sam's (2026-12-23):** *"I'll keep working on lighting round for a while and then jump over to
 SkyView for the next round and make sure it functions seamlessly. Will want to have a credentials view added to it."*
 The CPL word already draws the credentials (S252): show him that map first and ask what his view adds.
@@ -186,14 +192,11 @@ in silence, so count and show them; (c) while the C-ID list is loading, a Save's
 `:7169`); say "is still loading" for `cidState==="loading"`.
 
 **Citrus / College of the Desert shared control numbers (COBIx, 2026-12-02; S767).** The COCI list export files 110
-College of the Desert courses under both colleges' names; live COCI lists Desert alone (12 of 12 sampled), and MIS CB
-fall 2025 places 103 of the 110 at Desert alone. **The drop is pinned** to the 110 in
-`kb/reference/coci_false_college_rows.json`, each with its evidence (COBIx's review of #4108). The ingest
-(`drop_false_college_rows` in `excel_to_dashboard.py`) drops only listed numbers, takes live COCI's title for the five
-stale Desert titles, and writes `kb/coci_false_college_rows_dropped.json`, the undo record. A Citrus + Desert number
-off the list keeps both rows and becomes a hunt row through that file's `unlisted_pairs`. SkyView reads the same list
-(`build_ccr_atlas.py` embeds it; `falseCollegeCns` in `prototype/ccr_universe.js`). The members and layout payloads
-were not rebuilt; the next `kb/_build_ccr_universe.py` run after the daily regen carries the drop.
+College of the Desert courses under both colleges' names. **The drop is pinned** to the 110 in
+`kb/reference/coci_false_college_rows.json`, each with its evidence; the ingest (`drop_false_college_rows`) drops only
+listed numbers and writes `kb/coci_false_college_rows_dropped.json`, the undo record. A Citrus + Desert number off the
+list keeps both rows and becomes a hunt row (`unlisted_pairs`). SkyView reads the same list, and its members and layout
+carry the drop since #5690.
 ⚠️ **Three readers still show the false Citrus rows** and should apply the pinned list: `chatbox_college_courses`
 (synced 2026-08-13; the next COCI list refresh re-exports from live COCI rather than the old export),
 `kb/status/subject_courses/citrus.json` (`kb/_build_subject_courses.py`) and `coci_lookup_data.js`
