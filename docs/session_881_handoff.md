@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 246 (Dec 28, 20:35Z): SAM WANTS CERTIFICATION CHIPS
+
+- **Sam, typed Dec 28, about 12:35 PM PT:** *"it would be cool to have chips for all the certs that have been approved or might be good candidates on the course cards or on the header area for the program...Do you have an of these certs?..."* Passed on to the helper of task 29 word for word: chips in the program's header (approved, could adopt, could request) and at most two on a course card; good candidates only, the weak fits stay in the full list.
+- **The three mends** are on `claude/pathways-chips-and-button-s880` (worktree `fold`, first commit pushed, no pull request). Left: tests that hold the old rule (a student sees no Adopt word: `cpl_pathways_adopt_word` (g), `cpl_pathways_sent` (f)); `eye.unobserve` where a test's stand-in has none; *See all N programs* as an outlined button, because the page keeps one filled button (`cpl_pathways_college.test.js` (i)); a student who presses Adopt must reach the request, not be turned back to the course (`cpl_pathways_way.js`, `cpl_pathways_sent.js` line 16).
+
 ## NEWEST STATE, 245 (Dec 28, 20:33Z): WHY THE CHIPS WERE HIDDEN, AND THE THREE MENDS
 
 - **CVC chip:** `cvcWatch` in `cpl_pathways.js` asks CVC only on hover or focus. Mend: ask for each card as it comes into view (IntersectionObserver), still one request at a time, nothing stored, the hovered card first, a card no longer on the page dropped. Where the browser has no observer, hover stays.
