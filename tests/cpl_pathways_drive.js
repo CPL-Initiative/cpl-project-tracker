@@ -21,7 +21,7 @@ const pageParts = (root) => ({
   stop: (root.querySelector(".cplpy-path [aria-current]") || { textContent: "" }).textContent,
   heading: (root.querySelector(".cplpy-main h3") || { textContent: "" }).textContent,
   says: (root.querySelector(".cplpy-main .cplpf-big") || { textContent: "" }).textContent,
-  groups: Array.from(root.querySelectorAll(".cplpy-main h4")).map((h) => h.textContent),
+  groups: Array.from(root.querySelectorAll(".cplpy-main h4.cplpf-h3")).filter((h) => !h.closest("details, [hidden]")).map((h) => h.textContent),
   tiles: Array.from(root.querySelectorAll(".cplpy-main .cplpw-rtile")),
 });
 function colSelect(root) { return root.querySelector("select.cplpw-colsel"); }

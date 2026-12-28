@@ -1,148 +1,176 @@
-// CPL Pathways: the Cerritos Ironworker ladder, high school to career.
+// CPL Pathways: the Cerritos Ironworker pathway, high school to career.
 //
 // Sam, 2026-10-04, after mock-up 1: "port it to CPL Pathways. Add a simple
 // graphical map summarizing the steps leading to career at the beginning.
-// Allow a click through to the sections of the steps."
+// Allow a click through to the sections of the steps." Since 2026-12-27 it is
+// the degree's own page, in the shape of the approved mock: five stops over
+// the courses, each opening its own view.
 //
 // Guards the failure modes that would let the view look right and be wrong:
-//   (a) the step map lists every step in order, and each step reaches its own
-//       section (a missing id is a dead click);
-//   (b) a click scrolls to the section and moves focus to its heading, and no
-//       step is a #hash link (the dashboard routes tabs on location.hash);
-//   (c) the associate degree and certificate figures come from the display
-//       build, the file Sierra's figures come from, and the stale hand-built
+//   (a) the stops run in order, start to career, with no numbers on them, and
+//       each one opens a view of its own;
+//   (b) a press opens the stop in place, marks it, keeps the keyboard's place
+//       and takes a step in the reader's history; no stop is a #hash link;
+//   (c) every figure of the associate degree and its certificates comes from
+//       the display build and the pathway's file, and the stale hand-built
 //       "27–29 major units" appears nowhere;
-//   (d) every curated line carries its word label, In our data or To confirm;
-//   (e) a missing display build says so instead of printing a zero;
+//   (d) the facts and sources stay on the page; what is still to confirm with
+//       the college shows to a signed-in reviewer alone;
+//   (e) a record that cannot be read says so instead of printing a zero, and
+//       offers no stop that would open nothing;
 //   (f) the full tab boot loads the build; Cerritos College's List names the
-//       ladder and opens it (Sam, 2026-11-06: a college first, then its List),
-//       and the B.S. step's button opens the B.S. course map.
+//       pathway and opens it (Sam, 2026-11-06: a college first, then its List),
+//       at the degree's own address, and the B.S. stop's word opens the B.S.
+//       course map;
+//   (g) the career stop's pay is the sourced file's, for ironworkers alone
+//       (2026-12-26: a welder's pay had been read as an ironworker's).
 
 const fs = require("fs");
+const path = require("path");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 
-const DATA = fs.readFileSync("cpl_pathways_data.js", "utf8");
-const ROEP = fs.readFileSync("cpl_pathways_roep_data.js", "utf8");
-const SRC = fs.readFileSync("cpl_pathways.js", "utf8");
+const read = (f) => fs.readFileSync(f, "utf8");
+const SESSION = read("cpl_session.js"), DATA = read("cpl_pathways_data.js"), ROEP = read("cpl_pathways_roep_data.js");
+const BACC = read("cpl_baccalaureates_data.js"), MEM = read("cpl_pathways_membership_data.js"), SRC = read("cpl_pathways.js");
+const DIR = "kb/status/program_ladders/";
+const HERE = "#cpl-pathways/college/Cerritos%20College/record/42158";
+const settle = async () => { for (let i = 0; i < 8; i++) await new Promise((r) => setTimeout(r, 0)); };
 
-function freshWindow(withRoep) {
-  const dom = new JSDOM(`<body><div id="cpl-pathways-root"></div></body>`, { runScripts: "outside-only" });
-  const w = dom.window;
+// The tab at an address, served the committed ladder files; every other read fails, so the list falls back to its file.
+async function boot(hash, o) {
+  o = o || {};
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="cpl-pathways-root"></div></body></html>',
+    { url: "https://example.org/index.html" + (hash || ""), runScripts: "outside-only" });
+  const w = dom.window, loads = [];
+  w.fetch = (url) => {
+    const u = String(url);
+    if (u.indexOf(DIR) === 0 && fs.existsSync(path.join(DIR, u.slice(DIR.length)))) {
+      const body = JSON.parse(read(path.join(DIR, u.slice(DIR.length))));
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+    }
+    return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+  };
+  w.eval(SESSION);
+  if (o.reviewer) { w.CPL_SESSION.get = () => ({ email: "reviewer@example.edu" }); w.CPL_SESSION.isFresh = () => true; w.CPL_SESSION.authHeaders = () => ({}); }
   w.eval(DATA);
-  if (withRoep) w.eval(ROEP);
-  w.eval(SRC);
-  w.__scrolled = [];
-  w.Element.prototype.scrollIntoView = function () { w.__scrolled.push(this.id || this.className); };
-  return w;
-}
-
-function ladderOf(w) { return w.CPL_PATHWAYS.programs.find((p) => p.kind === "ladder"); }
-
-// ── (a)-(d) the ladder rendered with the display build ──
-{
-  const w = freshWindow(true);
-  const prog = ladderOf(w);
-  const root = w.document.getElementById("cpl-pathways-root");
-  const opened = [];
-  w.CPL_PATHWAYS_TAB._renderLadder(root, prog, null, (id) => opened.push(id));
-  const text = root.textContent;
-
-  const steps = [...root.querySelectorAll(".cplpw-lmap button.cplpw-lstep")];
-  check("(a) the map opens the view, before the first step section",
-    !!root.querySelector(".cplpw-lmap") &&
-    root.querySelector(".cplpw-lmap").compareDocumentPosition(root.querySelector(".cplpw-lsec")) & w.Node.DOCUMENT_POSITION_FOLLOWING);
-  check("(a) the map carries all seven steps", steps.length === 7, steps.length);
-  check("(a) the steps run start to career",
-    steps.map((b) => b.getAttribute("data-step")).join(",") === "start,noncredit,apprenticeship,certificates,associate,bachelor,career",
-    steps.map((b) => b.getAttribute("data-step")).join(","));
-  check("(a) every step reaches a section of its own",
-    steps.every((b) => !!root.querySelector("#cplpw-step-" + b.getAttribute("data-step"))));
-  check("(a) the map is a labeled nav", root.querySelector("nav.cplpw-lmap").getAttribute("aria-label") === "Steps from high school to career");
-
-  const assoc = steps.find((b) => b.getAttribute("data-step") === "associate");
-  if (assoc) assoc.dispatchEvent(new w.Event("click", { bubbles: true }));
-  check("(b) a click scrolls to that step's section", w.__scrolled.includes("cplpw-step-associate"), w.__scrolled.join(","));
-  check("(b) and moves focus to its heading",
-    w.document.activeElement && w.document.activeElement.tagName === "H3" &&
-    /Field Ironworkers/.test(w.document.activeElement.textContent));
-  check("(b) no step is a #hash link", root.querySelectorAll('.cplpw-lmap a[href^="#"]').length === 0);
-  check("(b) every step names its place in the sequence for a screen reader",
-    steps.every((b, i) => b.getAttribute("aria-label").startsWith("Step " + (i + 1) + " of 7: ")));
-
-  const rec = w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === prog.roep_key);
-  const fig = rec.display.figure;
-  check("(c) the associate figure is the display build's",
-    text.includes("up to " + fig.up_to + " of the " + fig.total.min + "–" + fig.total.max + " major units"), fig);
-  check("(c) the map line agrees", !!assoc && assoc.textContent.includes("Up to " + fig.up_to + " of " + fig.total.min + "–" + fig.total.max + " units"));
-  const sums = [...root.querySelectorAll(".cplpw-lblock .bsum")].map((n) => n.textContent);
-  // S746: the display build reads MAP's live view (kb/exhibits_adoption.json), so Cerritos's Ironworker
-  // apprenticeship exhibits reach every IWAP course (f-cerritos-ironworkers-all-24-cpl-s744).
-  check("(c) the three blocks sum from the record (core 19 of 19, Reinforcing 15 of 15, Structural 19 of 19)",
-    sums.join(" | ") === "19 of 19 units through CPL | 15 of 15 units through CPL | 19 of 19 units through CPL", sums.join(" | "));
-  check("(c) Reinforcing certificate: 34 units, up to 34", /Reinforcing \(control number 36002\), 34 units: up to 34 through CPL/.test(text), (text.match(/Reinforcing \(control number 36002\)[^.]*/) || [""])[0]);
-  check("(c) Structural certificate: 38 units, up to 38", /Structural \(control number 36003\), 38 units: up to 38 through CPL/.test(text), (text.match(/Structural \(control number 36003\)[^.]*/) || [""])[0]);
-  check("(c) the stale '27–29 major units' appears nowhere in the ladder", !/27\s*[–-]\s*29/.test(text));
-  check("(c) the footer names the build Sierra reads", text.includes("display build " + rec.display.build));
-  const rows = root.querySelectorAll(".cplpw-ltable tbody tr");
-  check("(c) 24 course rows, each with a row header", rows.length === 24 && [...rows].every((r) => r.querySelector('th[scope="row"]')));
-  check("(c) Welding I shows CPL from the apprenticeship (MAPICA-RA4P3-1-001 lists IWAP 40.10)",
-    [...rows].some((r) => /IWAP 40\.10/.test(r.textContent) && !/None yet/.test(r.textContent)));
-
-  const points = prog.steps.flatMap((s) => s.points || []);
-  const confirms = points.filter((p) => p.s === "confirm").length;
-  check("(d) one To confirm label per curated lead, plus the legend's",
-    root.querySelectorAll(".cplpw-lpoints .cplpw-lchip.confirm").length === confirms, confirms);
-  check("(d) every curated point carries a word label",
-    [...root.querySelectorAll(".cplpw-lpoints li")].every((li) => /In our data|To confirm/.test(li.textContent)));
-  check("(d) the 'before this goes public' list names each lead to read",
-    root.querySelectorAll(".cplpw-lconfirm li").length === prog.confirm.length);
-  check("(d) Sam's word: datasets, never scrape", !/scrape/i.test(text));
-
-  const open = root.querySelector("#cplpw-step-bachelor button.cplpw-lopen");
-  check("(f) the B.S. step carries an open button", !!open);
-  if (open) open.dispatchEvent(new w.Event("click", { bubbles: true }));
-  check("(f) the B.S. step opens the B.S. course map", opened.join(",") === "cerritos-field-ironworker-bs", opened.join(","));
-}
-
-// ── (e) no display build ──
-{
-  const w = freshWindow(false);
-  const root = w.document.getElementById("cpl-pathways-root");
-  w.CPL_PATHWAYS_TAB._renderLadder(root, ladderOf(w), null, null);
-  const text = root.textContent;
-  check("(e) a missing build says the record did not load", /The A\.S\. record did not load/.test(text));
-  check("(e) and prints no zero figure for the degree", !/up to 0 of/.test(text));
-  check("(e) the map still lists all seven steps", root.querySelectorAll(".cplpw-lmap button").length === 7);
-}
-
-// ── (f) the full tab boot ──
-{
-  const w = freshWindow(false);
-  const loads = [];
-  w.CPL_TABS = { loadScript: function (src, globalName, cb) {
-    loads.push(src);
-    if (src === "cpl_pathways_roep_data.js") w.eval(ROEP);
-    cb();
-  } };
+  if (!o.noBuild && !o.late) w.eval(ROEP);
+  w.eval(BACC); w.eval(MEM); w.eval(SRC);
+  DRIVE.withPage(w); DRIVE.withList(w);
+  w.CPL_TABS = { loadScript: (src, globalName, cb) => { loads.push(src); if (src === "cpl_pathways_roep_data.js" && !o.noBuild) w.eval(ROEP); cb(); } };
+  w.Element.prototype.scrollIntoView = function () {};
+  w.scrollTo = () => {};
   w.CPL_PATHWAYS_TAB.activate();
-  const root = w.document.getElementById("cpl-pathways-root");
-  check("(f) the tab loads the display build when a ladder is listed", loads.includes("cpl_pathways_roep_data.js"), loads.join(","));
-  const DRIVE = require("./cpl_pathways_drive.js");
-  DRIVE.withList(w);
-  check("(f) Cerritos College's List names the ladder", DRIVE.chooseCollege(w, root, "Cerritos College") && DRIVE.listTitles(root).includes("Field Ironworkers, high school to career"), DRIVE.listTitles(root).join(" | "));
-  DRIVE.openPathway(w, root, null, "Field Ironworkers, high school to career");
-  check("(f) the List opens the ladder", !!root.querySelector(".cplpw-lmap") && /From high school to the job site/.test(root.textContent));
-  const open2 = root.querySelector("#cplpw-step-bachelor button.cplpw-lopen");
-  if (open2) open2.dispatchEvent(new w.Event("click", { bubbles: true }));
-  check("(f) the open button switches the view to the B.S. course map",
-    /Field Ironworker Supervisor/.test(root.textContent) && !root.querySelector(".cplpw-lmap"));
-  check("(f) and its way back still names Cerritos College", /Back to Cerritos College's pathways/.test((root.querySelector("button.cplpw-back") || {}).textContent || ""));
+  await settle();
+  return { w, loads, root: w.document.getElementById("cpl-pathways-root") };
 }
+const STOPS = ["Before college", "Apprenticeship", "Associate degree", "Bachelor’s degree", "Career"];
 
-const failed = results.filter((r) => !r[1]);
-for (const [name, ok, why] of results) console.log(`${ok ? "  ✓" : "  ✗"} ${name}${ok || why === undefined ? "" : " — " + JSON.stringify(why).slice(0, 300)}`);
-console.log(`cpl_pathways_ladder: ${results.length - failed.length}/${results.length} passed`);
-if (failed.length) process.exit(1);
+(async () => {
+  // ── (a)-(d), (g) the page with the display build ──
+  {
+    const { w, root } = await boot(HERE);
+    const parts = () => DRIVE.pageParts(root), rec = w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158");
+    const name = (s) => s.querySelector("b").textContent;
+    let p = parts();
+    check("(a) the stops come before the courses", !!(root.querySelector(".cplpy-path").compareDocumentPosition(root.querySelector(".cplpy-main")) & w.Node.DOCUMENT_POSITION_FOLLOWING));
+    check("(a) they run start to career", p.stops.map(name).join() === STOPS.join(), p.stops.map(name));
+    check("(a) with no numbers on them (Sam, 2026-12-05)", p.stops.every((s) => !/^\s*(\d+[.)\s]|step)/i.test(s.textContent)));
+    check("(a) in a labeled, ordered list", root.querySelector("ol.cplpy-path").getAttribute("aria-label") === "The pathway");
+    check("(a) the page opens on the degree, marked as where the reader is", /^Associate degree/.test(p.stop) && p.heading === "Associate degree in Field Ironworkers", [p.stop, p.heading]);
+    const seen = {}, deep = w.history.length;
+    for (let i = 0; i < STOPS.length; i++) {
+      const s = parts().stops[i];
+      if (s.getAttribute("aria-current")) continue;
+      s.focus();
+      DRIVE.press(w, s);
+      await settle();
+      p = parts();
+      seen[STOPS[i]] = { heading: p.heading, main: root.querySelector(".cplpy-main").textContent, at: name(root.querySelector(".cplpy-path [aria-current]")), hash: w.location.hash,
+        held: w.document.activeElement === root.querySelector(".cplpy-path [aria-current]") };
+    }
+    check("(a) every other stop opens a view of its own", Object.keys(seen).length === 5 && new Set(Object.values(seen).map((x) => x.heading)).size === 5, Object.values(seen).map((x) => x.heading));
+    check("(b) the stop pressed is the one marked, and it keeps the keyboard's place", Object.keys(seen).every((k) => seen[k].at === k && seen[k].held), Object.keys(seen).map((k) => [k, seen[k].at, seen[k].held]));
+    check("(b) each has its own address, and the degree keeps the plain one", ["/before", "/apprenticeship", "", "/bachelor", "/career"].every((e, i) => seen[STOPS[i]].hash === HERE + e), Object.values(seen).map((x) => x.hash));
+    check("(b) and each press is a step in the reader's history", w.history.length === deep + 5, w.history.length - deep);
+    check("(b) no stop is a #hash link", root.querySelectorAll('.cplpy-path a').length === 0);
+    check("(a) no stop's view is empty", Object.values(seen).every((x) => x.main.length > x.heading.length + 80));
+
+    // (c) the figures
+    DRIVE.press(w, parts().stops[2]);
+    await settle();
+    p = parts();
+    const fig = rec.display.figure, courses = rec.display.counts;
+    check("(c) the associate's sentence states the display build's figures",
+      p.says === fig.total.min + " to " + fig.total.max + " units in the major. Apprenticeship training or an exam can earn each of its " + courses.courses + " courses." && courses.here === courses.courses, p.says);
+    check("(c) the stop says the same", p.stops[2].textContent.includes("All " + courses.here + " major courses earn credit"), p.stops[2].textContent);
+    const file = JSON.parse(read(DIR + "cerritos.json")).programs["42158"].comes_from, both = file.filter((e) => /3600[23]/.test(e.control_number));
+    const folded = root.querySelector(".cplpw-rstack").textContent;
+    check("(c) the two certificates stand in the fold with their units", both.length === 2 && both.every((e) => folded.includes(e.title) && folded.includes(e.units[0] + " units")), folded.slice(0, 200));
+    check("(c) 24 courses, each a card once", DRIVE.allCards(w, root).length === 24);
+    // S746: the display build reads MAP's live view (kb/exhibits_adoption.json), so Cerritos's Ironworker
+    // apprenticeship exhibits reach every IWAP course (f-cerritos-ironworkers-all-24-cpl-s744).
+    check("(c) and each shows CPL, Welding I among them", DRIVE.allCards(w, root).every((t) => t.querySelector(".cplpw-rcpl")) && !!DRIVE.cardOf(w, root, "IWAP 40.10").querySelector(".cplpw-rcpl"));
+    const whole = Object.values(seen).map((x) => x.main).join(" ") + root.textContent;
+    check("(c) the stale '27–29 major units' appears nowhere", !/27\s*([–-]|to)\s*29/.test(whole));
+
+    // (d) the facts and sources
+    const prog = w.CPL_PATHWAYS.programs.find((x) => x.kind === "ladder"), points = prog.steps.flatMap((s) => s.points || []);
+    const facts = [...root.querySelectorAll("details")].find((d) => /facts and sources behind this pathway/.test(d.querySelector("summary").textContent));
+    const data = points.filter((x) => x.s === "data"), leads = points.filter((x) => x.s === "confirm");
+    check("(d) every fact in our data stays on the page, in one closed fold", !!facts && !facts.open && data.length > 5 && data.every((x) => facts.textContent.includes(x.t)), data.filter((x) => !facts.textContent.includes(x.t)).map((x) => x.t));
+    check("(d) with every source, and a link where it has one", (prog.sources || []).length > 0 && prog.sources.every((x) => facts.textContent.includes(x.label)) && facts.querySelectorAll("a").length === prog.sources.filter((x) => x.url).length);
+    check("(d) nothing still to confirm shows to a visitor", leads.length > 0 && leads.every((x) => !whole.includes(x.t)) && !/To confirm/.test(whole), leads.filter((x) => whole.includes(x.t)).map((x) => x.t));
+    check("(d) Sam's word: datasets, never scrape", !/scrape/i.test(whole));
+
+    // (g) the pay: each figure is the source's own, by occupation code and region
+    const coe = JSON.parse(read("kb/reference/coe_occupation_demand_2024_2029.json")).occupations, pay = prog.way.stops.career.pay;
+    const rows = (x) => ["Los Angeles", "Orange County"].map((r) => coe.find((o) => o.soc === x.soc && o.region === r));
+    const off = pay.filter((x) => rows(x).some((o, i) => !o || o.median_hourly !== x.hour[i] || o.annual_openings !== x.openings[i]));
+    check("(g) every figure of pay is the source's, by occupation and region", pay.length === 3 && !off.length, off.length ? [off[0], rows(off[0])] : pay.length);
+    check("(g) for ironworkers and their supervisors alone, never a welder", pay.every((x) => /^47-(2171|2221|1011)$/.test(x.soc)) && !/weld/i.test(seen.Career.main), pay.map((x) => [x.soc, x.who]));
+    check("(g) and it stands on the career stop alone", /\$27 to \$48 an hour/.test(p.stops[4].textContent) && p.stops.slice(0, 4).every((s) => !/\$/.test(s.textContent)), p.stops[4].textContent);
+  }
+  {
+    const { root } = await boot(HERE, { reviewer: true });
+    const sec = root.querySelector(".cplpy-review");
+    check("(d) a signed-in reviewer sees what is still to confirm with the college", !!sec && /To confirm with the college/.test(sec.textContent) && sec.querySelectorAll(".cplpy-facts li").length > 3, sec && sec.querySelectorAll(".cplpy-facts li").length);
+  }
+
+  // ── (e) neither the table nor the display build could be read ──
+  {
+    const { w, root } = await boot("#cpl-pathways/college/Cerritos%20College", { noBuild: true });
+    DRIVE.openPathway(w, root, null, "Field Ironworkers, high school to career");
+    await settle();
+    const p = DRIVE.pageParts(root), main = root.querySelector(".cplpy-main");
+    check("(e) a record that cannot be read says so, with a way to try again", !!main && /could not be read just now/.test(main.textContent) && [...main.querySelectorAll("button")].some((b) => b.textContent === "Try again"), main && main.textContent);
+    check("(e) and prints no zero figure for the degree", !/up to 0|\b0 of|\b0 units|0 courses/i.test(root.textContent));
+    check("(e) nor a stop that would open nothing", p.stops.filter((x) => x.tagName === "BUTTON").length === 0, p.stops.length);
+  }
+
+  // ── (f) the full tab boot ──
+  {
+    const { w, root, loads } = await boot("#cpl-pathways", { late: true });
+    check("(f) the tab loads the display build when a pathway needs it", loads.includes("cpl_pathways_roep_data.js"), loads.join(","));
+    check("(f) Cerritos College's List names the pathway", DRIVE.chooseCollege(w, root, "Cerritos College") && DRIVE.listTitles(root).includes("Field Ironworkers, high school to career"), DRIVE.listTitles(root).join(" | "));
+    DRIVE.openPathway(w, root, null, "Field Ironworkers, high school to career");
+    await settle();
+    check("(f) the List opens it, at the degree's own address", DRIVE.pageParts(root).stops.length === 5 && DRIVE.pageParts(root).title === "Field Ironworkers" && w.location.hash.indexOf(HERE) === 0, w.location.hash);
+    DRIVE.press(w, DRIVE.pageParts(root).stops[3]);
+    await settle();
+    const word = [...root.querySelectorAll(".cplpy-main button")].find((b) => b.textContent === "Open the full course map for this degree");
+    check("(f) the B.S. stop carries the word that opens its course map", !!word);
+    if (word) DRIVE.press(w, word);
+    await settle();
+    check("(f) the word opens the B.S. course map", /Field Ironworker Supervisor/.test(root.textContent) && !root.querySelector(".cplpy-path") && w.location.hash.includes("/pathway/cerritos-field-ironworker-bs"), w.location.hash);
+    check("(f) and its way back still names Cerritos College", /Back to Cerritos College's pathways/.test((root.querySelector("button.cplpw-back") || {}).textContent || ""));
+  }
+
+  const failed = results.filter((r) => !r[1]);
+  for (const [name, ok, why] of results) console.log(`${ok ? "  ✓" : "  ✗"} ${name}${ok || why === undefined ? "" : " — " + JSON.stringify(why).slice(0, 400)}`);
+  console.log(`cpl_pathways_ladder: ${results.length - failed.length}/${results.length} passed`);
+  process.exit(failed.length ? 1 : 0);
+})().catch((e) => { console.log("FAIL threw: " + (e && e.stack)); process.exit(1); });

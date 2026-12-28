@@ -1114,7 +1114,7 @@
   }
 
   var ROEP_PLATFORM = { courseleaf: "CourseLeaf", curriqunet: "CurriQunet META", elumen: "eLumen", acalog: "Acalog",
-    pdf: "PDF catalog", custom_html: "catalog pages", smartcatalog: "SmartCatalog", coursedog: "Coursedog" };
+    pdf: "PDF catalog", custom_html: "Catalog pages", smartcatalog: "SmartCatalog", coursedog: "Coursedog" };
   // One view state for the tab: the layout and the viewer stay as the reader
   // leaves them when another program opens.
   var roepView = { lay: "req", who: "college" };
