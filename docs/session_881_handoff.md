@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 180 (Dec 28, 15:12Z by the clock)
+
+- **[#5674](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5674), outcomes round 5, is up as a draft:** 549 of the 585 records at Sierra, Mt. San Jacinto, Victor Valley, El Camino and Cañada, 2,666 outcomes, nothing applied. One red check (`tests/program_requirements_lab_subject_s819_test.py` pins ten Sierra records); its helper `a1ee0af5e238e89b3` has the fix in hand (message sent 15:12Z). Then: read it, `cobix-review`, ready, the Ready line; a second PR for `.apply` after the merge.
+- **#5669 merged.** #5671 and #5672 are not this session's (the nightly friction work); they merge by themselves.
+- **Batch 4 of the titles (91 to 121) waits for Sam.**
+
 ## SAM, typed Dec 28 at about 7:04 AM PT, on batch 3: *"Keep fire title s as is and anything with adaptive needs to keep that term"*
 
 - **A STANDING RULE FOR EVERY BATCH AND EVERY LATER ROUND:** no FIRE M-ID title changes (the three in batch 2, numbers 36, 45 and 54, come back out too, told to him); a title with *adaptive* or *adapted* keeps the word. Read as a yes to the rest of batch 3. The state of every row: `$S/titles/answers.json`. **Owed:** the rule in `kb/common_title.py` with a test, a `cpl_memory` row, a line in `docs/reference/sam_rulings.md`.
