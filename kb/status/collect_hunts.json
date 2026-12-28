@@ -10,7 +10,7 @@
       "colleges": 20,
       "courses": 20186,
       "credentials": 847,
-      "other": 4657,
+      "other": 4709,
       "programs": 2530
     },
     "kinds": {
@@ -67,8 +67,8 @@
         "frees": 235
       },
       "count_fix": {
-        "rows": 7,
-        "frees": 400
+        "rows": 8,
+        "frees": 457
       },
       "programs_no_current_catalog": {
         "rows": 1,
@@ -263,10 +263,6 @@
         "frees": 37
       },
       "contacts_leader_changed": {
-        "rows": 1,
-        "frees": 5
-      },
-      "main_red": {
         "rows": 1,
         "frees": 5
       },
@@ -2686,6 +2682,33 @@
       "pillar": "Collect",
       "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
       "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: the count needs the ghost titles of chatbox_credentials (chatbox-ghost-delete.yml mode=plan computes them) joined to live chatbox_credential_recs, and this run dispatched nothing. A plain live read on Dec 16 found 6,325 recs rows and 3,858 credential rows, which does not give the ghost count. Outcome not recorded."
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-ge-patterns-in-the-program-count-s880",
+      "found_on": "2026-12-28",
+      "from": "COBIx's reviews of #5651 (follow-up 3) and #5658 (finding 4), filed by Sky 880",
+      "pillar": "Connect",
+      "kind": "count_fix",
+      "college": "Statewide",
+      "source": "The CPL curator's ruling of November 28, 2026 (cpl_memory r-ge-patterns-off-program-count-sam-2026-11-28); GE_PATTERN_TITLE in kb/_harvest_gap_census.py; the program list and the counts in cpl_pathways.js and cpl_pathways_front.js; docs/plans/cpl_pathways_live_build.md, Pull request 3",
+      "reason": "The CPL curator ruled on November 28 that the general education pattern certificates (Cal-GETC, IGETC, CSU GE-Breadth, the UC seven-course pattern) come out of the program count and show on a general education page instead. No page carries the ruling yet: counted December 28 by title over the committed records, 57 pattern certificates at 46 colleges stand in the CPL Pathways list and count as programs in each college's figure.",
+      "examples": [
+        "City College of San Francisco 45768, Cal-GETC: live since December 28 and counted as a program",
+        "City College of San Francisco 31602, CCSF High School Diploma: a program, so the rule leaves it in the count",
+        "kb/_harvest_gap_census.py names the gap ge_pattern_certificate; no page reads it"
+      ],
+      "recheck_on": "2027-01-04",
+      "owner": "COBI",
+      "frees": {
+        "n": 57,
+        "what": "pattern certificates counted as programs"
+      },
+      "actions": [
+        "No source"
+      ],
+      "leaves_when": "The search and college view of CPL Pathways leaves the pattern certificates out of the list and the counts, shows them on the college's page under General education patterns, and a test holds San Francisco's 45768 out of that college's count.",
+      "key": "hunt-programs-ge-patterns-in-the-program-count-s880"
     },
     {
       "kind": "outline_reread",
@@ -6683,36 +6706,6 @@
       "key": "hunt-contacts-leader-changes-laney-4cd-s880n",
       "recheck_note": "S880n, 2026-12-28 (the 06:12Z firing): a second read (52238261773, the five colleges; excerpts filed under kb/contacts_harvest/52238261773/) agrees with Dec 27's on both changes. 4cd.edu/about/chancellors-office/index.html again prints Dr. Micaela Ochoa as Interim Chancellor, on Contra Costa's read and on Los Medanos's. laney.edu/about/administration/ again prints Lisa Cook, Executive Vice President, Office of Instruction, and no Vice President of Instruction. A live read of college_contacts_harvest at about 06:26Z shows Contra Costa College and Diablo Valley College hold no district row, so neither names the earlier chancellor; their presidents (Kimberly R. Rogers, Dr. Monica Chahal) and Diablo Valley's Joseph Gorga are printed as filed. Nothing was applied: the read changes no row. Still open: Sam's word on whether Executive Vice President, Office of Instruction fills vpaa at Laney, and Lassen's new Superintendent/President, whose name the homepage headline cuts off (the news item's own page was not among the five read; add it as a seed for the Jan 3 weekly read).",
       "from": "kb/reference/area_hunt_seeds.json"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-main-red-after-site-build-s880n",
-      "key": "hunt-main-red-after-site-build-s880n",
-      "kind": "main_red",
-      "college": "Statewide",
-      "source": "JS tests run 52205644167 on main at 0faeff6a (2026-12-27, 5:55 PM PT, started by the daily dashboard run 52203278836); the same failures on #5643's head (a dates-only change)",
-      "reason": "main's tests are red since the site build of 5:35 PM PT on Dec 27, which carried the Courses rulings, the drafted descriptions and the cleaned course text to the generated files. Nothing merges while it stands. Eight test files fail on the rebuilt data, none on a code change of this firing: the Courses rule M recall (47 right, 1 wrong on the Music cards, so M makes a wrong auto-accept and must be a held rule with its own hunt row; BUSI M1137's past ruling no longer moves it to Office Technologies), tests/course_rescore_test.py (31 of 2,350 statements missing; today's overlay holds no all-cards confirm), the overlay's byte-identical fold, tests/commons_eta_one_unit.test.js (the programs row), tests/priority_order_of_operations.test.js (the Courses gate is met, so the second mapped re-mint's place in the order moved; the CPL curator holds that re-mint), and tests/innovation_showcase_pages.test.js (library/cpl-innovation-showcase/index.html differs from a fresh build). lints (3) also shows a read that met HTTP 503 and 401 from the extraction function; whether that fails on a second run is not checked.",
-      "examples": [
-        "lints (4): FAIL (6) a rule with a wrong auto-accept is a held rule, never one run() applies [\"M\"]",
-        "suite (5): build --check: out of date, rerun scripts/innovation_showcase/build.py: library/cpl-innovation-showcase/index.html",
-        "lints (2): tests/priority_order_of_operations.test.js fails on kb/status/commons.json rebuilt from this tree (O5, O7)"
-      ],
-      "found_on": "2026-12-28",
-      "recheck_on": "2026-12-28",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 5,
-        "what": "pull requests held behind a red main"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S880n night run, 2026-12-28 (the 06:12Z firing; docs/session_881_handoff.md, the night section)",
-      "leaves_when": "a pull request labeled fixes-main lands and the JS tests pass on main's head"
     },
     {
       "area": "programs",
