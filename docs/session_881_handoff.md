@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 120 (Dec 28, 07:20Z by the clock)
+
+- **First half of main's fix is done and read by me:** `claude/main-green-courses-s880` at `1256499bb` (two course-rule modules, four tests; merges cleanly). Root causes: rule M called a songwriting title Commercial Music where Sam ruled MUSI M1405 Music; the other three read today's pile, which the Dec 26 and 27 rulings moved.
+- **Second half:** `claude/main-green-commons-s880` has two commits (`02121aeb3`, `6c3ceba38`), its worker still checking. When it reports: merge it into the first branch, run the eight failing tests, one pull request labeled `fixes-main`.
+- **Follow-up found, not started:** the overlay's builder (`fold_bulk_confirms`) skips the `@bot` cohorts, so 2,780 of Sam's *all cards* rulings (AUTO M1185, for one) earn no partial credit in the published scores. Verify, then its own pull request with the before and after counts; it moves published scores.
+- Rule W still wrongly accepts KINE M1663; its tracked row stays.
+
 ## NEWEST STATE, 119 (Dec 28, 06:27Z by the clock)
 
 - **Main back to green, two workers since 06:19Z:** `claude/main-green-courses-s880` (worktree `links`; four course-rule tests) and `claude/main-green-commons-s880` (worktree `verify`; Commons status, order of operations, ETA, the showcase page). When both report: merge the second into the first, one pull request, label `fixes-main`, and no other merge before it.
