@@ -1,0 +1,55 @@
+---
+title: "COBI's front end, built live from the mock"
+created: 2026-12-28
+updated: 2026-12-28
+tags: [plan, cobi, ui, front-end]
+kb-status: internal
+obsidian-folder: cpl-project-tracker/plans
+related:
+  - "[[reference-ui-design-system]]"
+  - "[[design-principles]]"
+  - "[[cobi-dark-mode]]"
+---
+
+# COBI's front end, built live from the mock
+
+Sam, December 28, 2026: *"I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end"*. On the mock: *"in love with this"*, then *"yes, let's go with your mock for the front end!"* (`r-build-cobi-live-front-end-from-the-mock-sam-2026-12-28`). The mock's source is in the vault, `04-projects/cpl-initiative/20261228_cobi_front_end_mock/`.
+
+## Rulings it keeps
+
+- Students served, credit applied and credit transcribed lead at one size (`r-applied-and-transcribed-credit-count-equally-with-students-sam-2026-12-28`).
+- The mountains follow real Sierra ridgelines, in green, brown and granite with some gray, faint contour lines, no sun; the sky lightens toward the ridge; the light comes from the upper left and the seal is ghosted in the band.
+- The logo is *Cobi* in Young Serif with a gold dot on the *i*; the *C* alone has the dot in its center. *Credit for Prior Learning Initiative* stands beside it. The written name stays COBI until Sam says otherwise.
+- The First Light paintings stay. Links are blue words with no underline at rest. No all capitals.
+
+## Approach
+
+One script, `cobi_front.js`, draws the new front over the old one behind a switch, so COBI never shows half of it. The old menu stays in the page, hidden, and the new menu reads it: the groups, a site's own filter, the Admin arrangement and each view's address keep working because their owner is unchanged. `?front=new` shows the new front before the switch; `?front=old` shows the old one after it.
+
+| Today | In the new front |
+|---|---|
+| Seal and COBI wordmark | The logo and *Credit for Prior Learning Initiative*; the seal is in the band |
+| Quick start box | The search box in the header, the same box moved |
+| Side menu groups | Words across the header, each opening a panel with its views and a line on each; *All views* lists every one |
+| Sign-in, theme, About, Today's painting, last updated, Manually Refresh COBI | The account panel, the same controls moved |
+| Three of the large cards | The three figures, each with its ridge |
+| The other large cards | *All figures*, one table: the figure, its change over 1, 7 and 30 days, a link to the place that holds what it counts |
+| Path to 2030 chart | A fold under the figures; *See 2030* raises the ridges |
+| CPL Analytics | Stays below, unchanged |
+
+## Data
+
+- Each college's three figures: `window.COLLEGE_ACTIVITY_DATA`, written into the page by the daily build.
+- The history: `kpi_history.json`. The goals: the workplan's own (students 250,000; units transcribed 750,000; units applied has no goal of its own, so the page says *at least 750,000*).
+- *This week in the colleges*: a small daily builder keeps nine days of each college's three figures and writes the week's change.
+- The ridgelines and contour lines: a file traced from U.S. Geological Survey elevation data, credited in the footer.
+
+## Pull requests, in order
+
+1. The files and the daily week count.
+2. `cobi_front.js` behind the switch, its tests and its accessibility target.
+3. The switch, after Sam has seen pictures of the real thing. The old header and side menu are retired a week later, in their own pull request.
+
+## Ship checks
+
+Every view opens from the new menu and from its old address, signed out and signed in; every figure is read from data; the words over the painting pass contrast in light and dark; one column on a phone with no sideways scroll; reduced motion; keyboard and screen reader names; `npm run a11y`.
