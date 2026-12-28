@@ -4,14 +4,15 @@
 // names the view on screen as the reader moves, and reports it:
 //   #cpl-pathways, the front page; /guide; /programs[/<filter>], /credentials, /colleges, the whole state's lists;
 //   /search/<words>[/credentials]; /college/<name>[any of those, or /pathway/<id> | /record/<control number> | /none]
-//   [/term][/public][/curate][/mine]
+//   [/term][/public][/curate][/mine]; a stop with no record of its own adds its word (/before, /apprenticeship,
+//   /bachelor, /career)
 // A college's address is its List (Sam, 2026-11-06: "Require college first"); a pathway open on it adds its own part, and
 // a pathway named alone moves the College select to its college. /none is read as the List.
 //
 // WHAT THIS GUARDS:
 //   (1) each part opens its view: the College select and its List, a featured map or baccalaureate by id, a catalog
-//       record by control number, By term, Student or public, the college side of the student / college toggle, the
-//       My College section;
+//       record by control number, its map term by term, the student's side, one stop of its pathway, the college side of
+//       the student / college toggle, the My College section;
 //   (2) ⭐ the provider reports what is on screen after a switch, as an address (1) opens again;
 //   (3) ⭐ the bare #cpl-pathways (the side menu, every other tab's link) is the front page (Sam, 2026-12-27) and reports
 //       itself; every college's programs, what it opened on before, is #cpl-pathways/programs;
@@ -22,6 +23,7 @@
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_address.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
+const DRIVE = require("./cpl_pathways_drive.js");
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
@@ -43,7 +45,7 @@ function page(hash) {
   w.eval(SESSION);
   w.eval(DATA); w.eval(ROEP); w.eval(BACC); w.eval(MEM);
   w.eval(SRC);
-  require("./cpl_pathways_drive.js").withList(w); require("./cpl_pathways_drive.js").withViews(w);
+  DRIVE.withList(w); DRIVE.withViews(w);
   w.Element.prototype.scrollIntoView = function () {}; w.scrollTo = function () {};
   w.CPL_PATHWAYS_TAB.activate();
   return { w, local, root: w.document.getElementById("cpl-pathways-root") };
@@ -53,7 +55,11 @@ function ask(p) { p.w.CPL_SESSION.stashReturnTab("cpl-pathways"); return (JSON.p
 function pathText(p) { const h = p.root.querySelector(".cplpw-path"); return h ? h.textContent.slice(0, 400) : ""; }
 function colOf(p) { return p.root.querySelector("select.cplpw-colsel").value; }
 function change(p, s, v) { s.value = v; s.dispatchEvent(new p.w.Event("change", { bubbles: true })); }
-function pressed(p, value) { const b = p.root.querySelector('.cplpw-rseg button[data-value="' + value + '"]'); return b && b.getAttribute("aria-pressed") === "true"; }
+// A program's page draws its courses once its college's pathways and certifications have been asked for.
+const land = () => new Promise((go) => setTimeout(go, 30));
+// A program's page: View as in the header, and the fold that holds the college's map.
+function side(p, word) { return [...p.root.querySelectorAll(".cplpf-as button")].find((b) => b.textContent === word); }
+function byTerm(p) { return [...p.root.querySelectorAll(".cplpy-main details")].find((d) => d.querySelector("summary").textContent === "The college’s map, term by term"); }
 function visit(p, hash) {
   p.w.dispatchEvent(new p.w.CustomEvent("cpl-tab-activated", { detail: { tab: "exhibits" } }));
   p.w.history.replaceState(null, "", hash);
@@ -64,7 +70,8 @@ function visit(p, hash) {
   const D = new JSDOM("", { runScripts: "outside-only" }).window;
   D.eval(DATA); D.eval(ROEP); D.eval(BACC);
   const featured = D.CPL_PATHWAYS.programs, bacc = D.CPL_BACCALAUREATES.programs, recs = D.CPL_PATHWAYS_ROEP.programs;
-  const F2 = featured[1], B = bacc.find((x) => x.control && /Fullerton/.test(x.college)) || bacc[0], R = recs[1];
+  const F2 = featured[1], B = bacc.find((x) => x.control && /Fullerton/.test(x.college)) || bacc[0];
+  const R = recs.find((x) => x.display.map && x.display.map.status === "read");   // a program whose map, term by term, has been read
 
   // (3) the bare address: the front page, on every college until one is picked (Sam, 2026-11-06 and 2026-12-27)
   const bare = page("#cpl-pathways");
@@ -100,15 +107,36 @@ function visit(p, hash) {
   check("(1) an arrived college is the shared choice too, as a pick is",
     n.w.CPL_COLLEGE_CHOICE && n.w.CPL_COLLEGE_CHOICE.college === F2.college && n.w.CPL_COLLEGE_CHOICE.by === "cpl-pathways");
 
-  // (1) + (2) a catalog record, By term, Student or public
-  const r = page("#cpl-pathways/college/" + encodeURIComponent(R.college) + "/record/" + R.control_number + "/term/public");
-  check("(1) /record/<control> opens that catalog record", !!r.root.querySelector(".cplpw-roep")
-    && (r.root.querySelector(".cplpw-rprog h2") || {}).textContent === R.title, pathText(r));
-  check("(1) /term and /public open By term and Student or public", pressed(r, "term") && pressed(r, "public"));
-  check("(2) it reports every part", ask(r) === "cpl-pathways/college/" + encodeURIComponent(R.college) + "/record/" + R.control_number + "/term/public", ask(r));
-  r.root.querySelector('.cplpw-rseg button[data-value="req"]').dispatchEvent(new r.w.Event("click", { bubbles: true }));
-  r.root.querySelector('.cplpw-rseg button[data-value="college"]').dispatchEvent(new r.w.Event("click", { bubbles: true }));
-  check("(2) back to By requirement and College, the words drop", ask(r) === "cpl-pathways/college/" + encodeURIComponent(R.college) + "/record/" + R.control_number, ask(r));
+  // (1) + (2) a catalog record, its map term by term, the student's side
+  const rAt = "cpl-pathways/college/" + encodeURIComponent(R.college) + "/record/" + R.control_number;
+  const r = page("#" + rAt + "/term/public");
+  await land();
+  check("(1) /record/<control> opens that catalog record", DRIVE.pageParts(r.root).title === R.title && !!r.root.querySelector(".cplpy-path"), DRIVE.pageParts(r.root).title);
+  check("(1) /term opens its map and /public the student's side", byTerm(r) && byTerm(r).open && side(r, "Student").getAttribute("aria-pressed") === "true");
+  check("(2) it reports every part", ask(r) === rAt + "/term/public", ask(r));
+  byTerm(r).open = false; byTerm(r).dispatchEvent(new r.w.Event("toggle"));
+  check("(2) the map closed, term drops", ask(r) === rAt + "/public", ask(r));
+  side(r, "College").dispatchEvent(new r.w.Event("click", { bubbles: true }));
+  check("(2) View as College, public drops", ask(r) === rAt && side(r, "College").getAttribute("aria-pressed") === "true", ask(r));
+
+  // (1) + (2) a stop of its pathway that has no record of its own
+  const iron = "cpl-pathways/college/Cerritos%20College/record/42158";
+  for (const [word, heading] of [["before", "Before college"], ["apprenticeship", "Apprenticeship"], ["bachelor", "Bachelor’s degree, Field Ironworker Supervisor"], ["career", "Career"]]) {
+    const st = page("#" + iron + "/" + word + "/public");
+    await land();
+    const pp = DRIVE.pageParts(st.root);
+    check("(1) /record/<control>/" + word + " opens that stop, and the page reports it", pp.heading === heading && ask(st) === iron + "/" + word + "/public", [pp.heading, ask(st)]);
+    st.w.close();
+  }
+  const odd = page("#" + iron + "/somewhere/public");
+  await land();
+  check("(1) a word that names no stop opens the program", DRIVE.pageParts(odd.root).heading === "Associate degree in Field Ironworkers" && ask(odd) === iron + "/public", [DRIVE.pageParts(odd.root).heading, ask(odd)]);
+  odd.w.close();
+  const id = page("#cpl-pathways/pathway/" + featured.find((x) => x.way).id);
+  await land();
+  check("(1) the pathway's old address opens its degree's page, and the page names the new one",
+    DRIVE.pageParts(id.root).title === "Field Ironworkers" && ask(id).indexOf(iron) === 0, [DRIVE.pageParts(id.root).title, ask(id)]);
+  id.w.close();
 
   // (1) + (2) a baccalaureate with the membership view, on its college side
   const b = page("#cpl-pathways/pathway/" + B.id + "/curate");
@@ -140,12 +168,12 @@ function visit(p, hash) {
   check("(4) an unknown id opens no pathway, and shows every college", pathText(u) === "" && colOf(u) === "" && !!u.root.querySelector("#cplpw-list"), pathText(u));
 
   // (5) an arrival keeps the address it came by, nothing is stored
-  check("(5) an arrival rewrites nothing in the address", a.w.location.hash === "#cpl-pathways/pathway/" + F2.id && r.w.location.hash.indexOf("/term/public") > 0);
+  check("(5) an arrival rewrites nothing in the address", a.w.location.hash === "#cpl-pathways/pathway/" + F2.id && n.w.location.hash.endsWith("/none"));
   check("(5) nothing about the view is stored",
     [a, r, b, m].every((p) => !Object.keys(p.local).some((k) => k !== "cpl_sb_return_tab" && /path|view|college|record/i.test(k))));
 
   // (6) the address bar names the view on screen (2026-12-27), so a pathway can be shared by copying it
-  const Dr = require("./cpl_pathways_drive.js"), tick = () => new Promise((go) => setTimeout(go, 5)), s = page("#cpl-pathways");
+  const Dr = DRIVE, tick = () => new Promise((go) => setTimeout(go, 5)), s = page("#cpl-pathways");
   [...s.root.querySelectorAll("button")].find((b) => b.textContent === "Find pathways").click(); await tick();
   check("⭐ (6) Find pathways, with nothing typed, is a step with its address", s.w.location.hash === "#cpl-pathways/programs", s.w.location.hash);
   const steps0 = s.w.history.length, at = () => s.w.location.hash, titles = () => Dr.listTitles(s.root);
@@ -157,7 +185,7 @@ function visit(p, hash) {
   const opened = at();
   // A program opens on the side View as names, a student's until a reader says otherwise (Sam's mock, 2026-12-27).
   check("⭐ (6) a pathway opened is a step with its address, on the student's side", /^#cpl-pathways\/college\/Cerritos%20College\/record\/[^/]+\/public$/.test(opened) && s.w.history.length === steps0 + 2, opened);
-  s.root.querySelector('.cplpw-rseg button[data-value="college"]').dispatchEvent(new s.w.Event("click", { bubbles: true })); await tick();
+  side(s, "College").dispatchEvent(new s.w.Event("click", { bubbles: true })); await tick();
   check("(6) a change of viewer rewrites the step in hand", at() === opened.replace(/\/public$/, "") && s.w.history.length === steps0 + 2, at());
   Dr.back(s.w, s.root); await tick();
   check("(6) the page's own Back names the college's list again", at() === "#cpl-pathways/college/Cerritos%20College", at());
