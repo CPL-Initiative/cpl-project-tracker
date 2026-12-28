@@ -1,0 +1,17 @@
+{
+ "name": "program_requirement_records_display_2026-11-13_bf1edd7bd92c.applied_52336748821_skyline-college.json",
+ "kind": "display_applied",
+ "bucket": "cpl-receipts",
+ "object": "display/applied/program_requirement_records_display_2026-11-13_bf1edd7bd92c.applied_52336748821_skyline-college.json.gz",
+ "build": "bf1edd7bd92c",
+ "built": "2026-11-13",
+ "bytes": 1242,
+ "sha256": "1dacc59689b8b35bacab4dd50ab5caa504a8551b449bed4aad0b9042852321b4",
+ "rows": 92,
+ "stored_at": "2026-12-28T16:30:23Z",
+ "run": "52336748821",
+ "gzip": true,
+ "repo_sha256": "111c882168541b7b3e6c75a627ebd678b4c12653444983cb53ca5628cf0d26bf",
+ "repo_bytes": 7612,
+ "repo_blob": "8a12ceed4dba1b09a35a952e5c5abaaf868d0b74"
+}
