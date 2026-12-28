@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 150 (Dec 28, 10:44Z by the clock)
+
+- **#5660 is up** (`claude/pathways-plan-on-main-s880`, `d3717e5bf`, low risk, ready, worktree `fold`): the CPL Pathways build plan on `main`, corrected on Rio Hondo, with the November 28 ruling on general education patterns in step 3; the tracked row `hunt-programs-ge-patterns-in-the-program-count-s880`; the row for the red `main` closed. So the plan's place is now `docs/plans/cpl_pathways_live_build.md` on `main`.
+- **DECIDED, for the display build: a record filed by hand under the confidence line of 80 shows with its own confidence and flag.** The builder skips it today (`college_records()` in `kb/_build_roep_display.py`, S811's own design), while the page lists it without facts. Sam's rulings of November 28 (no hard gate keeps data out; not-in-catalog programs show with a low bar) and of October 12 (*Every record, from the table*) are newer in kind and win. COBIx reviews it with the display build.
+- ***Not curated* exhibit names: about 210, from 235** (last night's run stamped 58 names, 25 of them on that list; the page itself reads the database, which this container cannot reach). To tell Sam in the next closing message.
+- **Next for the first free helper: the display build** (brief to write: `$S/briefs/display_build.md`), then step 3.
+
 ## NEWEST STATE, 149 (Dec 28, 10:40Z by the clock), after the 7th compact
 
 - **The first apply is live and read back** (#5656, run 52276981925, 10:36Z): on the eight tables the page's key reads the pages' columns and no longer the whole table. The read-back stands on #5656 (comment 8147546292). **Owed on it: the request log read again after 15:00Z,** once the team's pages have been opened (in the first minutes no page read any of the eight).
