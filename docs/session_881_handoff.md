@@ -130,9 +130,19 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - The line on #3358 for the 15th compact is posted (16:23Z).
 
+## SAM, typed Dec 28 at about 8:48 AM PT, beside his ask for the front-end mock
+
+- *"btw: i do like the first light paintings--always an unexpected aesthetic surprise when opening new. if you have any improvements on it, feel free..."* → **First Light's paintings stay, and the reimagined front end keeps the surprise on opening;** improvements to it are welcome and need no further yes. The painting as today's page background is part of what he likes. Task 26.
+
 ## SAM, typed Dec 28 at about 8:43 AM PT (with a picture of the KPI Metrics view)
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
+
+## NEWEST STATE, 194 (Dec 28, 16:48Z by the clock)
+
+- **PR #5679 (draft, `cobix-review`): the one write of the 287 titles,** head `2cf978443`. `check_generated.sh` on `ea17d3c34`: exit 0. **Next:** mark it ready, and when `test` is green post *Ready for COBIx review on <full sha>*; merge by the workflow; then the `.apply` PR (two lines: `file=kb/migrations/2026-12-28_s880_mid_titles.sql`, `name=…`), the site build, the live look.
+- **PR #5678 (draft): the low mark.** Its other tests and the accessibility check ran green in the background (log folder `$S/look5670/low_tests`); a picture of the line is left, then ready.
+- **Then the front-end mock** (task 26): COBIx's answer on #3358 first (asked at 16:46Z, comment 8157366746).
 
 ## NEWEST STATE, 193 (Dec 28, 16:46Z by the clock)
 
