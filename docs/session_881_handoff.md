@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 173 (Dec 28, 13:14Z by the clock)
+
+- **MERGED: #5665** (CPL Pathways: a course, *Get credit*, the list to take along) **and #5657** (the checkpoint; `docs/session_881_handoff.md` on `main` is now its version). **Owed:** look at the course page live (`#cpl-pathways/college/Cerritos%20College/record/42158/course/IWAP%2040.63`, then `/credit`, then `.../list`), and show Sam `$S/step2_work/1_course_wide.png`.
+- **Step 3 of CPL Pathways (search and college) starts now** with a new helper: worktree `fold`, branch `claude/pathways-search-college-s880` at `aa10681bb`, briefs `$S/briefs/pathways_common.md` and `pathways_step3.md`.
+- **Hold no low-risk merge back yet;** the site build comes after #5667 merges.
+
 ## NEWEST STATE, 172 (Dec 28, 13:04Z by the clock)
 
 - **#5667 IS THE EXHIBIT NAMES' MEND** (13:04Z, a draft, `cobix-review`, high risk: `js-tests.yml`; head `e342593b43dff9ec2311d1182d86db9ff161a0ec`, 15 files, worktree `official`). One lookup for every reader (`title_lookup()`, `find_title()` in `kb/_exhibit_title_spacing.py`); ten readers mended, the nightly sync of Sierra's credential table included (63 of the 76 have no credential in the live table today, so their students count under none). By its text: exhibits with a common name 7,903 to 7,979; *Common exhibit titles* on the dashboard falls 2,995 to 2,954, which is right. Most at Los Angeles Trade-Technical (17) and Chaffey (9).
