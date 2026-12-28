@@ -13,7 +13,7 @@
 //   (f) a file that lands late taking a reader's place;
 //   (g) a read of anything but the published files, or of a field the program does not need;
 //   (h) one a California community college credits already offered as one to request, or as a chip on a course that
-//       does not teach it.
+//       does not teach it; or a chip whose words are those of one MAP holds from another issuer.
 // A retired certification never reaches those files: tests/cert_fields_build_test.py, which cpl_pathways_certs_match.test.js
 // runs. The Credential Catalog's side of the address is tests/public_adopt.test.js's.
 const fs = require("fs");
@@ -231,6 +231,13 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
     fields: { "12.0503": [["Medical Assistant", 1], ["Certified Medical Assistant", 1, "CMA"], ["Certified Clinical Assistant", 0, "CCA"]] } } } });
   check("⭐ (a) in a field where few know the letters a chip gives the name, and one that says certified goes ahead of a job's name alone",
     groups(head(p))[2] === "Could request: Certified Medical Assistant, NHA Certified Clinical Assistant, Medical Assistant" && rows(p).map(name).join() === "Certified Medical Assistant,Certified Clinical Assistant,Medical Assistant", [groups(head(p)), rows(p).map(name)]);
+  p.w.close();
+
+  // Two issuers' Registered Medical Assistant, where MAP holds a license of that name: RMA would read as the license.
+  p = await open("", { fields: { "index.json": Object.assign({}, INDEX, { held: Object.assign({ "Registered Medical Assistant (RMA) License": 1 }, INDEX.held) }), "51.json": Object.assign({}, HEALTH, {
+    fields: { "51.0801": [["Registered Medical Assistant", 1, "RMA"], ["Registered Medical Assistant (RMA)", 3, "RMA"], ["Certified Medical Assistant", 2, "CMA"]] } }) } });
+  check("⭐ (h) one that goes by the name of a credential MAP holds from another issuer says whose it is, or waits in the list",
+    groups(head(p))[2] === "Could request: ASPT Registered Medical Assistant, CMA" && rows(p).map((li) => txt(li.querySelector(".by"))).join() === "American Medical Technologists,American Society of Phlebotomy Technicians,American Association of Medical Assistants", [groups(head(p)), rows(p).map(txt)]);
   p.w.close();
 
   // ── (d) nothing to request, and nothing to read ──
