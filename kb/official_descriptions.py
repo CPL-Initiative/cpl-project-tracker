@@ -18,9 +18,14 @@ AN M-ID shows the description a person saved, else a draft (kb/drafted_descripti
 
 A row whose id carries two numbers ("CHEM 150, CHEM 160 S") shows both texts, each led by its number. A C-ID or CCN with no official text on
 file keeps the text it had and is labeled NO_OFFICIAL, never as official; the build prints those by name.
+
+A COLLEGE'S TEXT passes through kb/description_text.py on its way to the page: raw codes out, and the opening lines that are not the course
+(number and title, prerequisite, units, hours) taken off. An official text, a draft and a person's text stay word for word.
 """
 import json
 import os
+
+import description_text
 
 REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference")
 NUMBERED = ("C-ID", "CCN-ID")   # the id_system of a row that carries an official number
@@ -93,14 +98,15 @@ def drafted(path=DRAFTS):
 
 
 def choose(course_id, id_system, table, fallback, drafts=None):
-    """What a course shows: the official text; on an M-ID a description a person saved, then the draft; else `fallback` ({"d", "s"} or None),
-    relabeled when the course carries an official number."""
+    """What a course shows: the official text; on an M-ID a description a person saved, then the draft; else `fallback` ({"d", "s"} or None) with its
+    codes and opening lines off, relabeled when the course carries an official number."""
     said = official(course_id, table)
     if said:
         return said
     if id_system in NUMBERED:   # an official number never takes a draft, its text on file or not
-        return fallback and {"d": fallback["d"], "s": NO_OFFICIAL}
-    if fallback and fallback.get("s") == CURATED:
-        return fallback
+        said = description_text.show(course_id, fallback)
+        return said and {"d": said["d"], "s": NO_OFFICIAL}
     draft = (drafted() if drafts is None else drafts).get(course_id) if id_system == "M-ID" else None
-    return dict(draft) if draft else fallback
+    if draft and not (fallback and fallback.get("s") == CURATED):
+        return dict(draft)
+    return description_text.show(course_id, fallback)   # a person's text comes back as it was saved

@@ -676,7 +676,9 @@ precedence above). Each value describes one common course:
   What a page shows for a C-ID or CCN is chosen by `official_descriptions.py`,
   from the two reference files, never from this field. An M-ID with catalog texts
   from five or more colleges shows a labeled draft from `drafted_descriptions.json`
-  (`draft_descriptions.py`), unless a person saved a description.
+  (`draft_descriptions.py`), unless a person saved a description. A college's text
+  shows without its raw codes and the opening lines that are not the course
+  (`description_text.py`); this field keeps them.
 - `id_system` ∈ `{"CCN-ID", "C-ID", "M-ID"}`; `ccn_id` / `c_id` hold the
   official descriptor when matched, else `null`. For an `M-ID` entry both
   are `null` and the key carries the synthetic descriptor.

@@ -10,10 +10,11 @@ it were the descriptor (CHEM 101, ENGL 100, HOSP 130), and the CCN courses had n
 
 A. The two official files hold text, and a CCN's says which template it came from.
 B. kb/official_descriptions.py: the official text wins over a saved, minted or college text; two numbers show two texts; a number with no
-   official text keeps what it had under a label that says so; an M-ID is never touched.
+   official text keeps what it had under a label that says so; an M-ID keeps its text and its label.
 C. kb/_read_ccn_templates.py: a page's header or footer never lands inside a description, Part 2 (the college's own) is never read, and a
    doubtful template is refused.
-D. The builder, run on a small folder through its UC_KB_DIR / UC_OUT_DIR seam: the file the pages read holds the official text.
+D. The builder, run on a small folder through its UC_KB_DIR / UC_OUT_DIR seam: the file the pages read holds the official text, and a college's
+   text without its raw codes and opening lines (kb/description_text.py; its rules are in tests/description_text_test.py).
 
 Run from the repo root:  python3 tests/official_descriptions_test.py
 """
@@ -85,7 +86,7 @@ check("a number with no official text keeps the text it had, labeled as a colleg
       {"d": "One college's words.", "s": od.NO_OFFICIAL})
 check("that label never calls the text official", "no official text is on file" in od.NO_OFFICIAL)
 check("a number with no text of any kind shows none", od.choose("ZZZ 900", "CCN-ID", T, None), None)
-check("an M-ID's text and label are never touched", od.choose("AAA M1000", "M-ID", T, college) is college)
+check("an M-ID keeps its text and its label", od.choose("AAA M1000", "M-ID", T, college) is college)
 check("the caller's table is not handed out to be changed", od.official("AAA 100", T) is T["AAA 100"], False)
 with tempfile.TemporaryDirectory() as td:
     check("a folder without the files holds nothing", od.load(td), {})
@@ -138,6 +139,9 @@ def course(cid, system, **more):
     return dict({"common_title": "Course " + cid, "id_system": system, "subject": cid.split()[0], "typical_units": 3}, **more)
 
 
+# A college's text as the spreadsheet holds it, and what the page should show of it.
+SHOWN = "Students plan, cut and join steel plate, and they learn to read a welding plan and to work safely in the shop."
+RAW = "WELD-10 : Welding _x000D_ Prerequisite: None_x000D_ Units: 3.00_x000D_ Description: " + SHOWN
 FILES = {
     "common_courses.json": {
         "AAA 100": course("AAA 100", "C-ID", description="A stale copy of the descriptor.", description_source="C-ID"),
@@ -146,7 +150,8 @@ FILES = {
         "ZZZ 900": course("ZZZ 900", "C-ID"),
         "ZZZ 910": course("ZZZ 910", "C-ID")},
     "coci_minted_courses.json": {"courses": {"AAA M1000": {
-        "common_title": "A common course", "subject": "AAA", "description": "An M-ID's drafted words.", "description_source": "synthesized"}}},
+        "common_title": "A common course", "subject": "AAA", "description": "An M-ID's drafted words.", "description_source": "synthesized"},
+        "AAA M1010": {"common_title": "Welding", "subject": "AAA", "description_source": "local catalog (COCI)", "description": RAW}}},
     "coci_minted_singletons.json": {"courses": {"AAA M2000": {"common_title": "A stand-alone course", "subject": "AAA"}}},
     # A saved description stands on a stand-alone course. On a C-ID it gives way too, and the build says so.
     "coci_curation.json": {"curations": {"AAA 110": {"description": "A saved description."}, "AAA M2000": {"description": "A person's words."}}},
@@ -186,6 +191,7 @@ check("a C-ID with no official text on file keeps today's text and says whose it
       {"d": "One college's words for ZZZ 900.", "s": od.NO_OFFICIAL})
 check("a C-ID with no text at all shows none", "ZZZ 910" in shown, False)
 check("an M-ID keeps its drafted description", shown.get("AAA M1000"), {"d": "An M-ID's drafted words.", "s": "synthesized"})
+check("a college's text shows without its raw codes and its opening lines", shown.get("AAA M1010"), {"d": SHOWN, "s": "local catalog (COCI)"})
 check("a stand-alone course keeps its saved description", shown.get("AAA M2000"), {"d": "A person's words.", "s": "curated"})
 log = said.getvalue()
 check("the build counts them and names each with no official text",

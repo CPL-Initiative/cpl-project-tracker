@@ -312,6 +312,7 @@ Research Experience" listed every college's MATH 31 — Plane Trig, Precalc, etc
 A C-ID or CCN shows its official text, always (Sam, 2026-12-27; `kb/official_descriptions.py`).
 An M-ID with catalog texts from five or more colleges shows a labeled draft unless a person saved a
 description (Sam, 2026-12-27; `kb/draft_descriptions.py`, `kb/drafted_descriptions.json`).
+A college's text shows without its raw codes and opening lines (`kb/description_text.py`, S880).
 Elsewhere, precedence per id: curated (`kb_curation` field **`description`** — added to
 `_apply_curation.py` FIELDS) > existing layer (minted "representative/modal",
 synthesized cluster, C-ID/CCN reference) > **raw `CatalogDescription` fallback**.
