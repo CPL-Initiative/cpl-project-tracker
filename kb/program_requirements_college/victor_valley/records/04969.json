@@ -132,7 +132,19 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to analyze, appraise and evaluate fire and emergency incidents and identify components of emergency management and fire fighter safety including: Size-up, report on condition, Incident Command System; RECEO; 10 Standard Firefighting Orders; and 18 Situations that “Shout Watch Out”.",
+    "Analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer.",
+    "Demonstrate knowledge and skills required to respond appropriately to fire and environmental emergency situations at the private, city, state and federal levels with emphasis in one or more of the following areas: wildland fire fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical technician; or leadership responsibilities.",
+    "Identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "Identify minimum qualifications and entry level skills for fire fighter hiring. The student will be able to describe the following elements: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and fire fighter probationary process.",
+    "Identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety.",
+    "Apply knowledge and skills required to respond appropriately to fire and environmental emergency situations at the private, city, state and federal levels with emphasis in one or more of the following areas: wildland fire fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical services; or leadership responsibilities.",
+    "Describe the educational requirements, minimum qualifications, entry-level skills and ongoing certification requirements for firefighting positions, as well as the hiring process: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and firefighter probationary process.",
+    "Identify laws, regulations, codes and standards that influence fire department operations, as well as regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "Apply industry fire and emergency safety protocols including: Size-up, report on condition, Incident Command System; 10 Standard Firefighting Orders; and 18 Situations that \"Shout Watch Out.\"",
+    "Identify and apply principles of fire science and use of equipment for designated situations including: Wildland Fire Fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical technician; or leadership responsibilities."
+   ],
    "careers": []
   },
   "blocks": [
@@ -231,5 +243,106 @@
    "No program learning outcomes or careers are printed in the text; the description references the Fire Fighter I certification program only."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Fire Technology; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/fire-technology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Fire Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "fire-technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to analyze, appraise and evaluate fire and emergency incidents and identify components of emergency management and fire fighter safety including: Size-up, report on condition, Incident Command System; RECEO; 10 Standard Firefighting Orders; and 18 Situations that “Shout Watch Out”.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate knowledge and skills required to respond appropriately to fire and environmental emergency situations at the private, city, state and federal levels with emphasis in one or more of the following areas: wildland fire fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical technician; or leadership responsibilities.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify minimum qualifications and entry level skills for fire fighter hiring. The student will be able to describe the following elements: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and fire fighter probationary process.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Apply knowledge and skills required to respond appropriately to fire and environmental emergency situations at the private, city, state and federal levels with emphasis in one or more of the following areas: wildland fire fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical services; or leadership responsibilities.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Describe the educational requirements, minimum qualifications, entry-level skills and ongoing certification requirements for firefighting positions, as well as the hiring process: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and firefighter probationary process.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Identify laws, regulations, codes and standards that influence fire department operations, as well as regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Apply industry fire and emergency safety protocols including: Size-up, report on condition, Incident Command System; 10 Standard Firefighting Orders; and 18 Situations that \"Shout Watch Out.\"",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Identify and apply principles of fire science and use of equipment for designated situations including: Wildland Fire Fighting; hazardous materials response; structural fire suppression, prevention, and investigation, disaster response, first responder; emergency medical technician; or leadership responsibilities.",
+    "lines": [
+     14
+    ]
+   }
+  ]
+ }
 }

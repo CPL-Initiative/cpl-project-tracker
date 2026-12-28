@@ -124,7 +124,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate and communicate analytically, including synthesis and research on the relationship between natural social and economic systems; principles and values that enhance leadership, personal/social responsibility, community involvement and respect for others; and the practices that support sustainability.",
+    "Apply complex problem-solving skills and critical thinking using technology, the scientific method, natural resource policy, and sustainable practices to current/real-world Agriculture and Natural Resource Management issues.",
+    "To be prepared for an entry level career in the Agriculture and Natural Resource Management Industries and/or to transfer to an institute of higher education to further their preparation in one of the applied natural sciences or related disciplines.",
+    "Ability to solve complex problems and address current/real-world agriculture and natural resource management issues by applying technological solutions, the scientific method, and sustainable practice.",
+    "Ability to apply complex problem-solving skills using technology, scientific knowledge/method, natural resource policy, sustainable practices, computer proficiency, and industry standard equipment to current/real-world agriculture and natural resource management issues.",
+    "Apply the scientific concepts and technological skills that support natural resource management.",
+    "Apply the scientific concepts and technological skills that support sustainable plant health and natural resource management.",
+    "Implement agriculture and natural resource best practices to solve agriculture and natural resource management issues."
+   ],
    "careers": [
     "Sustainable food production and processing",
     "Agriculture and Conservation Extension Officers",
@@ -213,5 +222,85 @@
    "The 20-unit total matches the sum of the required courses and falls within the 16 to fewer than 30 unit award range."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Agriculture and Natural Resources, as Plant Science and Sustainable Agriculture; the list says it is for the department's degrees and certificates; outcome 6 is left out, because its own words are for Animal Science; outcome 7 is left out, because its own words are for Animal Science; outcome 8 is left out, because its own words are for Ecological Restoration; outcome 9 is left out, because its own words are for Environmental Horticulture; outcome 10 is left out, because its own words are for Environmental Horticulture; outcome 11 is left out, because its own words are for Equine Science; outcome 12 is left out, because its own words are for Equine Science",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/agriculture-natural-resources/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Agriculture and Natural Resources",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "agriculture-natural-resources"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate and communicate analytically, including synthesis and research on the relationship between natural social and economic systems; principles and values that enhance leadership, personal/social responsibility, community involvement and respect for others; and the practices that support sustainability.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply complex problem-solving skills and critical thinking using technology, the scientific method, natural resource policy, and sustainable practices to current/real-world Agriculture and Natural Resource Management issues.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "To be prepared for an entry level career in the Agriculture and Natural Resource Management Industries and/or to transfer to an institute of higher education to further their preparation in one of the applied natural sciences or related disciplines.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Ability to solve complex problems and address current/real-world agriculture and natural resource management issues by applying technological solutions, the scientific method, and sustainable practice.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Ability to apply complex problem-solving skills using technology, scientific knowledge/method, natural resource policy, sustainable practices, computer proficiency, and industry standard equipment to current/real-world agriculture and natural resource management issues.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Apply the scientific concepts and technological skills that support natural resource management.",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Apply the scientific concepts and technological skills that support sustainable plant health and natural resource management.",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Implement agriculture and natural resource best practices to solve agriculture and natural resource management issues.",
+    "lines": [
+     18
+    ]
+   }
+  ]
+ }
 }

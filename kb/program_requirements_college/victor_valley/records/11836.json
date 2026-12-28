@@ -122,7 +122,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe the role and function of a paralegal.",
+    "Perform basic legal tasks."
+   ],
    "careers": [
     "paralegals"
    ]
@@ -293,5 +296,43 @@
    "The catalog recommends completing English 101/101H or assessing at the English 101 level before entering the program; this is advisory, not a course requirement."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Paralegal Studies; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/paralegal-studies/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Paralegal Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "paralegal-studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe the role and function of a paralegal.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform basic legal tasks.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

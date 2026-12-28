@@ -153,7 +153,12 @@
     "max": 42
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate ethically, responsibly, and effectively as local, national, international, and global citizens and leaders.",
+    "Communicate competently in dyads, groups and organizations demonstrating an understanding of communication theories and principles.",
+    "Monitor and model interpersonal communication competence demonstrating an ability to construct effective messages both oral and written in various formats, including the ability to interpret and evaluate feedback, for a variety of audiences.",
+    "Possess skills to effectively compose and deliver formal and informal oral presentations to a variety of audiences in multiple contexts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -385,5 +390,57 @@
    "words": "60 CSU transferable units;\nthe Cal-GETC pattern (https://catalog.vvc.edu/degrees-certificates/calgetc/calgetc-ca/: the Cal-GETC Certificate of Achievement's REQUIREMENTS tab, area by area to 'Area 6 - Ethnic Studies 3.0 ... Total Units 34-42' (college-page-read 43137395720))"
   }
  ],
- "read_run": "38675237912"
+ "read_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Communication Studies; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/communication-studies/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Communication Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "communication-studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate ethically, responsibly, and effectively as local, national, international, and global citizens and leaders.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate competently in dyads, groups and organizations demonstrating an understanding of communication theories and principles.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Monitor and model interpersonal communication competence demonstrating an ability to construct effective messages both oral and written in various formats, including the ability to interpret and evaluate feedback, for a variety of audiences.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Possess skills to effectively compose and deliver formal and informal oral presentations to a variety of audiences in multiple contexts.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

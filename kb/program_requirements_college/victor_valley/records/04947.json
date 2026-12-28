@@ -127,7 +127,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate acceptable safety practices daily in order to prevent injuries of any type.",
+    "Practice and perform welder qualification testing at the appropriate level for the course.",
+    "Interpret drawings and welding symbols in order to weld the correct weld type and size per the detailed joint design.",
+    "Practice and demonstrate welding and cutting job practices in multiple processes appropriate for being a combination welder."
+   ],
    "careers": []
   },
   "blocks": [
@@ -210,5 +215,57 @@
    "Catalog title for WELD 59 is 'Welding Symbols and Blueprint Reading' vs. closed list 'Weld Symbols and Blueprint Reading'."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Welding; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/welding/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Welding",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "welding"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate acceptable safety practices daily in order to prevent injuries of any type.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Practice and perform welder qualification testing at the appropriate level for the course.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Interpret drawings and welding symbols in order to weld the correct weld type and size per the detailed joint design.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Practice and demonstrate welding and cutting job practices in multiple processes appropriate for being a combination welder.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

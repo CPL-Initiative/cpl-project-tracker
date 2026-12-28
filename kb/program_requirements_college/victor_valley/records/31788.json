@@ -147,7 +147,11 @@
     "max": 42
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and analyze key historical terms, including historiographical contexts.",
+    "Discuss significant people, institutions and events, using primary and secondary source materials.",
+    "Demonstrate analytical skills in interpreting historical documents and source materials to construct logical arguments about past events and their impact on the future."
+   ],
    "careers": [
     "education",
     "politics",
@@ -349,5 +353,50 @@
    "words": "60 CSU transferable units;\nthe Cal-GETC pattern (https://catalog.vvc.edu/degrees-certificates/calgetc/calgetc-ca/: the Cal-GETC Certificate of Achievement's REQUIREMENTS tab, area by area to 'Area 6 - Ethnic Studies 3.0 ... Total Units 34-42' (college-page-read 43137395720))"
   }
  ],
- "read_run": "38675237912"
+ "read_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "its page stands under the department's, History, which lists no programs; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/history/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "History",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "history"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and analyze key historical terms, including historiographical contexts.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Discuss significant people, institutions and events, using primary and secondary source materials.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate analytical skills in interpreting historical documents and source materials to construct logical arguments about past events and their impact on the future.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

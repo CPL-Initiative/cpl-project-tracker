@@ -136,7 +136,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and healthy lifestyle.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective."
+   ],
    "careers": []
   },
   "blocks": [
@@ -196,5 +200,50 @@
    "words": "college-page-read 43134526902 (kb/college_reads/victor_valley_noncredit_hours.json; kb/program_requirements_units/victor_valley.json) (each noncredit course description's heading and hours line, lecture plus lab: 'WKPR 011 · Personal Growth, Development and Wellness · (0.0 Units) Lecture Hours: 36.0', 'COSM 0101 · Cosmetology Fundamentals · (0.0 Units) Lecture Hours: 171.0 Lab Hours: 108.0')"
   }
  ],
- "read_run": "38675237912"
+ "read_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Adapted Physical Education",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/adapted-physical-education/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Adapted Physical Education",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "adapted-physical-education"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and healthy lifestyle.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

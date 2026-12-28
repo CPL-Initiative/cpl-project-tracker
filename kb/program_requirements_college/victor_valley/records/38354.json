@@ -128,7 +128,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Perform automotive repairs to a professional level that ensures compliance with industry standards for vehicle safety and function, while maintaining a workplace that meets local, state, and federal safety and environmental regulations and complies with state regulatory agency standards for professionalism and ethics.",
+    "Recognize the procedures to perform automotive repairs while minimizing impact on the environment.",
+    "Determine necessary procedures to bring the ignition, fuel, and computer system into industry compliance for dependable vehicle operation."
+   ],
    "careers": [
     "Alternative Propulsion Technician"
    ]
@@ -201,5 +205,50 @@
    "Program Length stated as 22 months."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Automotive Technology; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/automotive-technology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Automotive Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "automotive-technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Perform automotive repairs to a professional level that ensures compliance with industry standards for vehicle safety and function, while maintaining a workplace that meets local, state, and federal safety and environmental regulations and complies with state regulatory agency standards for professionalism and ethics.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize the procedures to perform automotive repairs while minimizing impact on the environment.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Determine necessary procedures to bring the ignition, fuel, and computer system into industry compliance for dependable vehicle operation.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

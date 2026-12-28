@@ -136,7 +136,44 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrates the ability to integrate the knowledge of injury / illness pathophysiology for all patients into a high quality of treatment and patient care.",
+    "Apply effective leadership and communication strategies to effectively manage an emergency situation.",
+    "Demonstrate the ability to evaluate various patient conditions and implement appropriate advanced skills based upon necessity.",
+    "Perform at a minimum, as a competent, safe practitioner in caring for the community and the critically sick and injured.",
+    "Describe the proper assessment, treatment and management of medical and trauma patients.",
+    "Accurately perform a patient assessment of medical and trauma patients on simulated patients.",
+    "Describe the role of oxygen in the human body and the implications if it does not receive the proper amount.",
+    "Describe the value of knowing the basic anatomy and physiology of the human body when treating a patient.",
+    "Distinguish the attributes, behaviors, historical milestones, and the leadership role you play within the EMS profession.",
+    "Apply the behaviors that promote well being and stress management within the EMS profession.",
+    "Interpret the ethical characteristics and demonstrate appropriate problem solving tools, needed to solve medical ethical dilemmas within the EMS profession.",
+    "Interpret the laws, rules, and regulations as related to: negligence, malpractice, consent, and treatment within the EMS profession.",
+    "Analyze and appropriately treat cardiac patients.",
+    "Compare and contrast the different routes of medication administration and the effects of the medications on the different body systems.",
+    "Differentiate medication classes and their effects on special patients such as: Geriatrics, Pediatrics, Chronically ill, and pregnant patients.",
+    "Calculate and properly prepare medication for administration.",
+    "Recognize safe and effective handling and administration of medications as well as the therapeutic effects on the patients.",
+    "Discuss the side effects, complications, post administration follow-up including: Documentation, and reassessment of the patient.",
+    "Analyze and differentiate the various medical disorders of the human body, associated anatomical / pathophysiological abnormalities, design treatment modalities and assess for patient responses.",
+    "Compare and contrast the anatomical and pathophysiological implications of pediatric emergencies, describe various medical and traumatic emergencies, describe treatment plans and assess for patient response to treatments.",
+    "Differentiate the kinematics of trauma, mechanism of injury, compare and contrast the effects of trauma on various body systems, organize a standard approach to the trauma patient, arrange for specialized assistance and assess a critically injured patient within an acceptable time-frame.",
+    "Successfully analyze a sick or injured patient and provide an advanced level of care.",
+    "Successfully treat a sick or injured patient providing a basic level of care.",
+    "Recognize and manage a victim experiencing a medical emergency.",
+    "Recognize and manage a victim experiencing a traumatic injury.",
+    "Adequately asses and treat patients requiring emergency medical care.",
+    "Differentiate the pathophysiology, formulate treatment plans and assess for patient improvement of various emergencies and conditions for the adult and pediatric patient.",
+    "Analyze and classify patient conditions, organize patient exam techniques in the clinical setting and evaluate a complete patient assessment.",
+    "Analyze and classify patient conditions, organize patient exam techniques in the field setting and evaluate a patient assessment for organizing effective reporting techniques.",
+    "Recognize the need for basic and advanced life support skills, analyze the effectiveness, organize a standard approach and assess for effectiveness / success of each skill and assessment tool.",
+    "Debate special reporting and documentation conditions, prepare a patient care report, categorize the different types of documentation approved for use in the field setting and choose the appropriate documentation format based on the conditions.",
+    "Demonstrate hands on psychomotor skills under the direct supervision of a clinical preceptor (RN), these skills should include but are not limited to: IV insertion, medication administration, advanced airway procedures, and wound/orthopedic care.",
+    "Describe the various modes of patient transportation, debate the appropriate use of ground versus air transportation, define patient implications for each mode of transportation, create decision patterns for consideration of patient transportation modes and weigh the risks and benefits of each mode.",
+    "Examine the relative importance of complete scene management and leadership skills, formulate a communication plan and consider the safety of the EMS team.",
+    "Using the Incident Command System effectively manage a multi-patient traffic collision simmulation.",
+    "Recognize and manage hazardous material situations"
+   ],
    "careers": []
   },
   "blocks": [
@@ -187,5 +224,281 @@
    "words": "college-page-read 43134526902 (kb/college_reads/victor_valley_noncredit_hours.json; kb/program_requirements_units/victor_valley.json) (each noncredit course description's heading and hours line, lecture plus lab: 'WKPR 011 · Personal Growth, Development and Wellness · (0.0 Units) Lecture Hours: 36.0', 'COSM 0101 · Cosmetology Fundamentals · (0.0 Units) Lecture Hours: 171.0 Lab Hours: 108.0')"
   }
  ],
- "read_run": "38675237912"
+ "read_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Emergency Medical Services; the list says it is for the department's degrees and certificates; outcome 6 is left out, because its own words are for the Emergency Medical Technician programs; outcome 30 is left out, because its own words are for the emergency medical responder's course; outcome 43 is left out, because its own words are for the Critical Care Paramedic program",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/emergency-medical-services/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Emergency Medical Services",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "emergency-medical-services"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrates the ability to integrate the knowledge of injury / illness pathophysiology for all patients into a high quality of treatment and patient care.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply effective leadership and communication strategies to effectively manage an emergency situation.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the ability to evaluate various patient conditions and implement appropriate advanced skills based upon necessity.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Perform at a minimum, as a competent, safe practitioner in caring for the community and the critically sick and injured.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Describe the proper assessment, treatment and management of medical and trauma patients.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Accurately perform a patient assessment of medical and trauma patients on simulated patients.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Describe the role of oxygen in the human body and the implications if it does not receive the proper amount.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Describe the value of knowing the basic anatomy and physiology of the human body when treating a patient.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Distinguish the attributes, behaviors, historical milestones, and the leadership role you play within the EMS profession.",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Apply the behaviors that promote well being and stress management within the EMS profession.",
+    "lines": [
+     14
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Interpret the ethical characteristics and demonstrate appropriate problem solving tools, needed to solve medical ethical dilemmas within the EMS profession.",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "Interpret the laws, rules, and regulations as related to: negligence, malpractice, consent, and treatment within the EMS profession.",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "seq": 13,
+    "text": "Analyze and appropriately treat cardiac patients.",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "seq": 14,
+    "text": "Compare and contrast the different routes of medication administration and the effects of the medications on the different body systems.",
+    "lines": [
+     18
+    ]
+   },
+   {
+    "seq": 15,
+    "text": "Differentiate medication classes and their effects on special patients such as: Geriatrics, Pediatrics, Chronically ill, and pregnant patients.",
+    "lines": [
+     19
+    ]
+   },
+   {
+    "seq": 16,
+    "text": "Calculate and properly prepare medication for administration.",
+    "lines": [
+     20
+    ]
+   },
+   {
+    "seq": 17,
+    "text": "Recognize safe and effective handling and administration of medications as well as the therapeutic effects on the patients.",
+    "lines": [
+     21
+    ]
+   },
+   {
+    "seq": 18,
+    "text": "Discuss the side effects, complications, post administration follow-up including: Documentation, and reassessment of the patient.",
+    "lines": [
+     22
+    ]
+   },
+   {
+    "seq": 19,
+    "text": "Analyze and differentiate the various medical disorders of the human body, associated anatomical / pathophysiological abnormalities, design treatment modalities and assess for patient responses.",
+    "lines": [
+     23
+    ]
+   },
+   {
+    "seq": 20,
+    "text": "Compare and contrast the anatomical and pathophysiological implications of pediatric emergencies, describe various medical and traumatic emergencies, describe treatment plans and assess for patient response to treatments.",
+    "lines": [
+     24
+    ]
+   },
+   {
+    "seq": 21,
+    "text": "Differentiate the kinematics of trauma, mechanism of injury, compare and contrast the effects of trauma on various body systems, organize a standard approach to the trauma patient, arrange for specialized assistance and assess a critically injured patient within an acceptable time-frame.",
+    "lines": [
+     25
+    ]
+   },
+   {
+    "seq": 22,
+    "text": "Successfully analyze a sick or injured patient and provide an advanced level of care.",
+    "lines": [
+     26
+    ]
+   },
+   {
+    "seq": 23,
+    "text": "Successfully treat a sick or injured patient providing a basic level of care.",
+    "lines": [
+     27
+    ]
+   },
+   {
+    "seq": 24,
+    "text": "Recognize and manage a victim experiencing a medical emergency.",
+    "lines": [
+     31
+    ]
+   },
+   {
+    "seq": 25,
+    "text": "Recognize and manage a victim experiencing a traumatic injury.",
+    "lines": [
+     32
+    ]
+   },
+   {
+    "seq": 26,
+    "text": "Adequately asses and treat patients requiring emergency medical care.",
+    "lines": [
+     37
+    ]
+   },
+   {
+    "seq": 27,
+    "text": "Differentiate the pathophysiology, formulate treatment plans and assess for patient improvement of various emergencies and conditions for the adult and pediatric patient.",
+    "lines": [
+     38
+    ]
+   },
+   {
+    "seq": 28,
+    "text": "Analyze and classify patient conditions, organize patient exam techniques in the clinical setting and evaluate a complete patient assessment.",
+    "lines": [
+     39
+    ]
+   },
+   {
+    "seq": 29,
+    "text": "Analyze and classify patient conditions, organize patient exam techniques in the field setting and evaluate a patient assessment for organizing effective reporting techniques.",
+    "lines": [
+     40
+    ]
+   },
+   {
+    "seq": 30,
+    "text": "Recognize the need for basic and advanced life support skills, analyze the effectiveness, organize a standard approach and assess for effectiveness / success of each skill and assessment tool.",
+    "lines": [
+     41
+    ]
+   },
+   {
+    "seq": 31,
+    "text": "Debate special reporting and documentation conditions, prepare a patient care report, categorize the different types of documentation approved for use in the field setting and choose the appropriate documentation format based on the conditions.",
+    "lines": [
+     42
+    ]
+   },
+   {
+    "seq": 32,
+    "text": "Demonstrate hands on psychomotor skills under the direct supervision of a clinical preceptor (RN), these skills should include but are not limited to: IV insertion, medication administration, advanced airway procedures, and wound/orthopedic care.",
+    "lines": [
+     43
+    ]
+   },
+   {
+    "seq": 33,
+    "text": "Describe the various modes of patient transportation, debate the appropriate use of ground versus air transportation, define patient implications for each mode of transportation, create decision patterns for consideration of patient transportation modes and weigh the risks and benefits of each mode.",
+    "lines": [
+     44
+    ]
+   },
+   {
+    "seq": 34,
+    "text": "Examine the relative importance of complete scene management and leadership skills, formulate a communication plan and consider the safety of the EMS team.",
+    "lines": [
+     45
+    ]
+   },
+   {
+    "seq": 35,
+    "text": "Using the Incident Command System effectively manage a multi-patient traffic collision simmulation.",
+    "lines": [
+     47
+    ]
+   },
+   {
+    "seq": 36,
+    "text": "Recognize and manage hazardous material situations",
+    "lines": [
+     48
+    ]
+   }
+  ]
+ }
 }

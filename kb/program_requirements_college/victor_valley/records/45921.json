@@ -126,7 +126,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Discuss and critically evaluate aspects of groups, cultures, and society.",
+    "Identify and review sociological perspectives and theory.",
+    "Describe and analyze social issues and social problems.",
+    "Recognize and utilize statistics and research methods for sociology.",
+    "Discuss and demonstrate an understanding of cultural differences and social diversity.",
+    "Use the sociological perspective to critically analyze personal experiences and social issues.",
+    "Identify and define the basic concepts, theories, and perspectives of sociology."
+   ],
    "careers": []
   },
   "blocks": [
@@ -247,5 +255,78 @@
    "The page shows 'Approved for Federal Financial Aid: Pending'."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Sociology; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/sociology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Sociology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "sociology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Discuss and critically evaluate aspects of groups, cultures, and society.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and review sociological perspectives and theory.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe and analyze social issues and social problems.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Recognize and utilize statistics and research methods for sociology.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Discuss and demonstrate an understanding of cultural differences and social diversity.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Use the sociological perspective to critically analyze personal experiences and social issues.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Identify and define the basic concepts, theories, and perspectives of sociology.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

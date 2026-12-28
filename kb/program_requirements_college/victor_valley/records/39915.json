@@ -134,7 +134,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Discuss and apply the central theoretical concepts and methods of the discipline of Religious Studies.",
+    "Critically analyze religious conceptions and behavior in a variety of historical, social, and cultural contexts.",
+    "Discuss works of major religious importance.",
+    "Discuss the role of religious understanding in proposed solutions to social problems and the exercise of responsible national and global citizenship."
+   ],
    "careers": [
     "religion",
     "education",
@@ -332,5 +337,57 @@
    "No program learning outcomes printed in the text."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "its page stands under the department's, Religious Studies, which lists no programs; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/religious-studies/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Religious Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "religious-studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Discuss and apply the central theoretical concepts and methods of the discipline of Religious Studies.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Critically analyze religious conceptions and behavior in a variety of historical, social, and cultural contexts.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Discuss works of major religious importance.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Discuss the role of religious understanding in proposed solutions to social problems and the exercise of responsible national and global citizenship.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

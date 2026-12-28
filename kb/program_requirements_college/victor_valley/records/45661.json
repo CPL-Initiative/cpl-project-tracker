@@ -123,7 +123,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will understand the traditions of theatre while exploring their own creative opportunities.",
+    "Students will gain experience through high quality productions and industry standard equipment."
+   ],
    "careers": [
     "actor",
     "designer",
@@ -265,5 +268,43 @@
    "Careers are taken from 'disciplines such as actor, designer, director, technician, Stage Manager, and educators' in the program description."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "its page stands under the department's, Theater Arts, which lists no programs; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/theater-arts/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Theater Arts",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "theater-arts"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will understand the traditions of theatre while exploring their own creative opportunities.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will gain experience through high quality productions and industry standard equipment.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

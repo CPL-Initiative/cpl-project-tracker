@@ -127,7 +127,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Apply theories to solve problems using lower division level knowledge of mechanics, heat, waves, optics, electricity and magnetism, and modern physics.",
+    "Use common laboratory instruments to make measurements in the areas of mechanics, waves, electricity and magnetism, heat and thermodynamics, and optics.",
+    "Clearly communicate results of scientific inquiries in both oral and written form."
+   ],
    "careers": []
   },
   "blocks": [
@@ -194,5 +198,50 @@
    "No program learning outcomes appear in the extracted text."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "its page stands under the department's, Physics, which lists no programs; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/physics/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Physics",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "physics"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply theories to solve problems using lower division level knowledge of mechanics, heat, waves, optics, electricity and magnetism, and modern physics.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use common laboratory instruments to make measurements in the areas of mechanics, waves, electricity and magnetism, heat and thermodynamics, and optics.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Clearly communicate results of scientific inquiries in both oral and written form.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

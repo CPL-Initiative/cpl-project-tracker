@@ -123,7 +123,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "To create compelling two- and three-dimensional projects that meet current industry standards.",
+    "To discuss the key components of design, process, layout, and function as it relates to the real world."
+   ],
    "careers": [
     "AEC (Architectural/Engineering/Construction)",
     "Design industries",
@@ -196,5 +199,43 @@
    "No program learning outcomes appear in the extracted text; the Program Map tab content was not included."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Architecture; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/architecture/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Architecture",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "architecture"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "To create compelling two- and three-dimensional projects that meet current industry standards.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "To discuss the key components of design, process, layout, and function as it relates to the real world.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }
