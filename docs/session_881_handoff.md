@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 149 (Dec 28, 10:40Z by the clock), after the 7th compact
+
+- **The first apply is live and read back** (#5656, run 52276981925, 10:36Z): on the eight tables the page's key reads the pages' columns and no longer the whole table. The read-back stands on #5656 (comment 8147546292). **Owed on it: the request log read again after 15:00Z,** once the team's pages have been opened (in the first minutes no page read any of the eight).
+- **The second apply is #5659** (`claude/apply-matrix-names-s880`, `94532a0c8`, ready, `cobix-review`): the view `item_raci_names`. When `test` is green: *Ready for COBIx review on* the full head. After its apply: read the view's 37 rows, its rights, and the nightly check's list. Then the funding settings row's `.apply` (before 14:00Z), then the read rule (block 141, items 3 and 4).
+- **#5658 merged 10:39Z.** Worktree `fold` is free.
+- **#5657 (the checkpoint):** new head `7004232f2`, in tests; its helper has yet to report.
+
 ## NEWEST STATE, 148 (Dec 28, 10:36Z by the clock)
 
 - **#5656 merged at 10:34Z; its apply is running** (background job `blu4p8e2g` waits for it). Block 147 holds the steps after it.
