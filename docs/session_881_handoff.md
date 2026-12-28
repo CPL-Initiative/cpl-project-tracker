@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 122 (Dec 28, 07:33Z by the clock)
+
+- **Read the private list first** (`$S/private/for_sam.txt`): its first open item goes to Sam before anything else and waits on Sam's word.
+- **#5645** is ready and in tests (suites 1 and 2 green at 07:31Z). Its second worker rewrote its two commits at 07:30Z; the only difference from what is joined is four lines of `tests/commons_eta_one_unit.test.js` that keep a later counting change from moving three cases. Leave it for a follow-up unless a check fails: a push restarts the tests.
+- **`claude/matrix-names-s880` is built** (`974e52c2f`, three steps: `19ad3c665` the view, `b6e1a9a05` the pages, `974e52c2f` the read rule). I read steps 1 and 3 and the small files; `raci.js` and its test are still to read. After #5638 merges: `git rebase --onto origin/main 065bb145f`, then one pull request a step. The table was last edited October 15, so step 3 follows step 2 by about an hour.
+
 ## NEWEST STATE, 121 (Dec 28, 07:21Z by the clock)
 
 - **#5645 puts `main` back to green** (label `fixes-main`, draft, head `eecb2c961`, branch `claude/main-green-courses-s880`, worktree `links`; both halves joined). The joined run of eleven tests writes `$S/mv/green/sum.txt`. **At 07:24Z: all eleven pass on the joined branch, and it is marked ready.** **Next:** read the second worker's report; push anything it still adds; correct the pull request's text if its report differs; then mark it ready. The night run was asked to stop on the same fix (comment 8142717699).
