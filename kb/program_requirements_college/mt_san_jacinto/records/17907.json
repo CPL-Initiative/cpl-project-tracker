@@ -161,7 +161,14 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Assess many different situations, involving diverse people and viewpoints, and compose appropriate responses in writing and speaking.",
+    "Analyze the substance of others’ comments through active listening.",
+    "Evaluate and analyze texts through active reading, writing, and discussion.",
+    "Locate and evaluate information by selecting and using appropriate research methods and tools.",
+    "Propose solutions to problems by thinking logically and critically; explaining conclusions; and evaluating, supporting, or critiquing the thinking of others.",
+    "Identify and analyze real or potential problems and develop, evaluate, and test possible solutions and hypotheses."
+   ],
    "careers": []
   },
   "blocks": [
@@ -953,5 +960,71 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Liberal Arts",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/liberal-arts/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Liberal Arts",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "liberal-arts"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Assess many different situations, involving diverse people and viewpoints, and compose appropriate responses in writing and speaking.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze the substance of others’ comments through active listening.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate and analyze texts through active reading, writing, and discussion.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Locate and evaluate information by selecting and using appropriate research methods and tools.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Propose solutions to problems by thinking logically and critically; explaining conclusions; and evaluating, supporting, or critiquing the thinking of others.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Identify and analyze real or potential problems and develop, evaluate, and test possible solutions and hypotheses.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -120,7 +120,16 @@
     "max": 27
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Complete the American Registry of Diagnostic Medical Sonographers Physics and Instrumentation exam and one or more specialty exams of Abdomen and Obstetrics/ Gynecology.",
+    "Apply knowledge of proper use of ultrasound equipment and demonstrate image improvement through manipulating the instrumentation of the equipment.",
+    "Document proper imaging of the abdomen, small parts, obstetrics and gynecology ultrasound exams.",
+    "Use effective communication with patients, staff, and physicians.",
+    "Show discretion with and implement HIPPA laws for all patients.",
+    "Demonstrate professional and ethical behavior in the workplace.",
+    "Develop understanding of cultural, racial, and ethnic diversity in a patient centered care setting.",
+    "Establish foundational knowledge in supportive ultrasound specialties of pediatrics, musculoskeletal, breast, and neurosonography."
+   ],
    "careers": [
     "entry-level sonographers"
    ]
@@ -342,5 +351,85 @@
    "No program learning outcomes appear in the supplied text."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Diagnostic Medical Sonography",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/diagnostic-medical-sonography/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Diagnostic Medical Sonography",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "diagnostic-medical-sonography"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Complete the American Registry of Diagnostic Medical Sonographers Physics and Instrumentation exam and one or more specialty exams of Abdomen and Obstetrics/ Gynecology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply knowledge of proper use of ultrasound equipment and demonstrate image improvement through manipulating the instrumentation of the equipment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Document proper imaging of the abdomen, small parts, obstetrics and gynecology ultrasound exams.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Use effective communication with patients, staff, and physicians.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Show discretion with and implement HIPPA laws for all patients.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate professional and ethical behavior in the workplace.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Develop understanding of cultural, racial, and ethnic diversity in a patient centered care setting.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Establish foundational knowledge in supportive ultrasound specialties of pediatrics, musculoskeletal, breast, and neurosonography.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

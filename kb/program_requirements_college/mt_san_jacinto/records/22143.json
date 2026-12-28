@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the essential qualifications for employment in the criminal justice field to include the mastery of core criminal justice principles and the ability to think critically and to speak and write effectively.",
+    "Demonstrate an understanding of personal and civic responsibility as they apply to the criminal justice system.",
+    "Demonstrate a critical awareness of race, cultural diversity, and inequality as manifested in the criminal justice system both locally and nationally and apply these understandings to both study and practice. This includes identifying transformative forces generating social change on a micro and macro level.",
+    "Demonstrate the knowledge of ethical analysis, research, and practice in applying the law, as well as the ability to reason and think critically in the application of these principles and/or laws within the criminal justice field.",
+    "Demonstrate the competency to apply criminological theory, research methods, and appropriate technology to assess, evaluate, and address both current and future issues in the practice of criminal justice.",
+    "Demonstrate a meaningful understanding of how discretion permeates every phase of the criminal justice system and creates ethical dilemmas for criminal justice professionals."
+   ],
    "careers": []
   },
   "blocks": [
@@ -285,5 +292,74 @@
    "Career Exploration tab is named but its content is not in the text; no careers or outcomes printed."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Administration of Justice",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/administration-justice/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Administration of Justice",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "administration-justice"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the essential qualifications for employment in the criminal justice field to include the mastery of core criminal justice principles and the ability to think critically and to speak and write effectively.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of personal and civic responsibility as they apply to the criminal justice system.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate a critical awareness of race, cultural diversity, and inequality as manifested in the criminal justice system both locally and nationally and apply these understandings to both study and practice. This includes identifying transformative forces generating social change on a micro and macro level.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the knowledge of ethical analysis, research, and practice in applying the law, as well as the ability to reason and think critically in the application of these principles and/or laws within the criminal justice field.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate the competency to apply criminological theory, research methods, and appropriate technology to assess, evaluate, and address both current and future issues in the practice of criminal justice.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate a meaningful understanding of how discretion permeates every phase of the criminal justice system and creates ethical dilemmas for criminal justice professionals.",
+    "lines": [
+     9,
+     10
+    ]
+   }
+  ]
+ }
 }

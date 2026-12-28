@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "The student will demonstrate competency and understanding of the fundamental principles of laboratory procedures.",
+    "The student will adhere to HIPAA confidentiality guidelines in reporting accurate and timely patient test results.",
+    "The student will develop skills in providing the highest level of patient care as defined by established standards.",
+    "The student will apply critical thinking skills in conducting clinical laboratory tests and reporting results to the clinicians.",
+    "Acquire the knowledge and skills necessary to pass the licensing exam and enter the workforce as professional laboratory personnel.",
+    "The student will demonstrate cultural awareness and sensitivity in communicating with patients, patient's family, laboratory staff and clinicians."
+   ],
    "careers": [
     "phlebotomists",
     "medical laboratory assistants"
@@ -170,5 +177,71 @@
    "Program Map tab repeats the same three courses totaling 10 units."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 65,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_page_title_renamed",
+  "why": "the page of Allied Health prints a list for each program, and this one's under the name Medical Laboratory Technician",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/allied-health/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Medical Laboratory Technician",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "allied-health: Medical Laboratory Technician"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "The student will demonstrate competency and understanding of the fundamental principles of laboratory procedures.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "The student will adhere to HIPAA confidentiality guidelines in reporting accurate and timely patient test results.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "The student will develop skills in providing the highest level of patient care as defined by established standards.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "The student will apply critical thinking skills in conducting clinical laboratory tests and reporting results to the clinicians.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Acquire the knowledge and skills necessary to pass the licensing exam and enter the workforce as professional laboratory personnel.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "The student will demonstrate cultural awareness and sensitivity in communicating with patients, patient's family, laboratory staff and clinicians.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

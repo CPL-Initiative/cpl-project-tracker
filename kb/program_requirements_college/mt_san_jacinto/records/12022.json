@@ -143,7 +143,13 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Integrate theory with technical skills in digital media projects.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the digital media industry.",
+    "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+    "Interpret and produce digital media content in a culturally responsive manner."
+   ],
    "careers": [
     "video production",
     "video editing",
@@ -300,5 +306,64 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Digital Media",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-media/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Digital Media",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "creative-media/digital-media"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Integrate theory with technical skills in digital media projects.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Devise innovative solutions to workflow-related problems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze the implications of technology changes on the digital media industry.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Interpret and produce digital media content in a culturally responsive manner.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

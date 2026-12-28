@@ -121,7 +121,13 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze Fire Service theories and techniques as well as conduct research on specific topics related to the Fire Service.",
+    "Demonstrate the ability to address problems while working as part of the team.",
+    "Develop good oral and written communication skills.",
+    "Exhibit a working knowledge of the various aspects of the Fire Service to include but not limited to Fire Department structure, operations, educational and experiential requirements for firefighting jobs.",
+    "Use technology to process information to identify and address problems."
+   ],
    "careers": []
   },
   "blocks": [
@@ -237,5 +243,64 @@
    "Program Map (recommended sequence, 61 units) includes GE and other courses not part of major requirements; not recorded as blocks."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Fire Technology",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/fire-technology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Fire Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "fire-technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze Fire Service theories and techniques as well as conduct research on specific topics related to the Fire Service.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to address problems while working as part of the team.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop good oral and written communication skills.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Exhibit a working knowledge of the various aspects of the Fire Service to include but not limited to Fire Department structure, operations, educational and experiential requirements for firefighting jobs.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Use technology to process information to identify and address problems.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

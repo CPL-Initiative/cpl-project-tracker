@@ -121,7 +121,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+    "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+    "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+    "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+    "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice."
+   ],
    "careers": [
     "Early Childhood Education"
    ]
@@ -190,5 +196,64 @@
    "Total Units 12 printed in the Requirements tab; description also states 12 core units."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Teacher Education and Developmental Studies",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Teacher Education and Developmental Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "teacher-education-developmental-studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -143,7 +143,16 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of relationships among older adults, their families, and society.",
+    "Apply current theory and research in the interdisciplinary field of gerontology and its role in society to asses biological. social, and psychological issues that impact older adults and those who work with and care for them.",
+    "Integrate information and perspectives from various disciplines to understand the biological. social, and psychological aspects of aging related to diversity and equity shape the experience of aging.",
+    "Demonstrate the ability to conduct and evaluate gerontological information and research using a variety of methods.",
+    "Understand and evaluate social policy and its impact on programs and services for older adults and examine how issues.",
+    "Express ideas effectively in oral and written formats.",
+    "Analyze critical issues, aspects of ageism in American society and socially conscious behavior regarding the older population and apply knowledge to the field of aging.",
+    "Apply acquired interdisciplinary knowledge of older adults in varied career applications, such as the design of services for older adults, patient care, and engineering and technology for independent living."
+   ],
    "careers": []
   },
   "blocks": [
@@ -219,5 +228,85 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Gerontology-Aging Studies; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/gerontology-aging-studies/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Gerontology-Aging Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "gerontology-aging-studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge of relationships among older adults, their families, and society.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply current theory and research in the interdisciplinary field of gerontology and its role in society to asses biological. social, and psychological issues that impact older adults and those who work with and care for them.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate information and perspectives from various disciplines to understand the biological. social, and psychological aspects of aging related to diversity and equity shape the experience of aging.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the ability to conduct and evaluate gerontological information and research using a variety of methods.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Understand and evaluate social policy and its impact on programs and services for older adults and examine how issues.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Express ideas effectively in oral and written formats.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Analyze critical issues, aspects of ageism in American society and socially conscious behavior regarding the older population and apply knowledge to the field of aging.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Apply acquired interdisciplinary knowledge of older adults in varied career applications, such as the design of services for older adults, patient care, and engineering and technology for independent living.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

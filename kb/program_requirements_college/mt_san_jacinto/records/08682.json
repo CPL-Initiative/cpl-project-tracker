@@ -143,7 +143,13 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Integrate theory with technical skill in audio-based productions.",
+    "Devise innovative solutions to workflow-related problems.",
+    "Analyze the implications of technology changes on the audio industry.",
+    "Apply appropriate recording devices and methods in new, industry-relevant contexts.",
+    "Interpret and produce audio content in a culturally responsive manner."
+   ],
    "careers": []
   },
   "blocks": [
@@ -252,5 +258,64 @@
    "Catalog prints codes with a hyphen (AUD-140) while the closed list uses a space (AUD 140); treated as the same courses."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Audio Production",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/audio-production/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Audio Production",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "creative-media/audio-production"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Integrate theory with technical skill in audio-based productions.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Devise innovative solutions to workflow-related problems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze the implications of technology changes on the audio industry.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply appropriate recording devices and methods in new, industry-relevant contexts.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Interpret and produce audio content in a culturally responsive manner.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

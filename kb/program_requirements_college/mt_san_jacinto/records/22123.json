@@ -128,7 +128,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate leadership characteristics and the ability to lead teams.",
+    "Organize written business messages to communicate with efficiency.",
+    "Apply analytical skills in finding trends in data for problem-solving, communicate findings, and develop or adjust processes as needed."
+   ],
    "careers": []
   },
   "blocks": [
@@ -274,5 +278,50 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Management/Supervision",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/management-supervision/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Management/Supervision",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "management-supervision"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate leadership characteristics and the ability to lead teams.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Organize written business messages to communicate with efficiency.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply analytical skills in finding trends in data for problem-solving, communicate findings, and develop or adjust processes as needed.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

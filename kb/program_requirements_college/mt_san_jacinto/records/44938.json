@@ -121,7 +121,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of welding safety practices and procedures as outlined by AWS and NCCER. Identify and explain the different welding processes, their applications, and the materials they are suitable for.",
+    "Interpret welding symbols and technical drawings to determine welding requirements. Explain the principles and techniques of heat control and its impact on welding quality.",
+    "Set up and operate welding equipment for various processes, such as shielded metal arc welding (SMAW), gas metal arc welding (GMAW), and flux-cored arc welding (FCAW). Apply proper welding techniques to join different types of metal using specified welding processes.",
+    "Analyze welding defects and determine their causes, such as improper heat control or electrode selection. Inspect and evaluate welds for compliance with AWS and NCCER quality standards.",
+    "Plan and execute welding procedures for complex projects, considering factors such as joint design, material selection, and welding process optimization. Fabricate welded structures or components based on blueprints, specifications, and welding codes.",
+    "Assess the quality of welds using non-destructive testing methods, such as visual inspection, radiography, or ultrasonic testing. Evaluate welding procedures and make recommendations for process improvements or optimization.",
+    "Demonstrate professionalism and ethical behavior in the workplace, adhering to industry standards and codes of conduct. Communicate effectively with team members, supervisors, and clients regarding welding projects, progress, and challenges.",
+    "Implement proper safety protocols and procedures to mitigate hazards associated with welding, including personal protective equipment (PPE) usage and fire prevention measures. Evaluate work environments for potential safety risks and implement corrective actions."
+   ],
    "careers": [
     "welding industry"
    ]
@@ -185,5 +194,85 @@
    "Career entry 'welding industry' is taken from 'enhancing employment opportunities in the welding industry' in the overview; the Career Exploration tab content is not in the text."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Welding Technology",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/welding-technology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Welding Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "welding-technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of welding safety practices and procedures as outlined by AWS and NCCER. Identify and explain the different welding processes, their applications, and the materials they are suitable for.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Interpret welding symbols and technical drawings to determine welding requirements. Explain the principles and techniques of heat control and its impact on welding quality.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Set up and operate welding equipment for various processes, such as shielded metal arc welding (SMAW), gas metal arc welding (GMAW), and flux-cored arc welding (FCAW). Apply proper welding techniques to join different types of metal using specified welding processes.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze welding defects and determine their causes, such as improper heat control or electrode selection. Inspect and evaluate welds for compliance with AWS and NCCER quality standards.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Plan and execute welding procedures for complex projects, considering factors such as joint design, material selection, and welding process optimization. Fabricate welded structures or components based on blueprints, specifications, and welding codes.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Assess the quality of welds using non-destructive testing methods, such as visual inspection, radiography, or ultrasonic testing. Evaluate welding procedures and make recommendations for process improvements or optimization.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Demonstrate professionalism and ethical behavior in the workplace, adhering to industry standards and codes of conduct. Communicate effectively with team members, supervisors, and clients regarding welding projects, progress, and challenges.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Implement proper safety protocols and procedures to mitigate hazards associated with welding, including personal protective equipment (PPE) usage and fire prevention measures. Evaluate work environments for potential safety risks and implement corrective actions.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

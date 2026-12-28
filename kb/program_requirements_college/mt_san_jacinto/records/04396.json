@@ -143,7 +143,17 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the principles of exercise testing and prescription to customize the principles of exercise, nutrition, and behavioral modification to create a long-term sustainable healthy lifestyle.",
+    "Demonstrate proficiency, knowledge, skills and abilities to compete in various individual and team sports as an athlete, official, or a coach.",
+    "Design and perform a safe and appropriate exercise program to increase and measure the five components of fitness (cardiovascular endurance, muscle strength, muscle endurance, flexibility, body composition) for diverse populations.",
+    "Design and perform a safe and appropriate practice program to increase and measure the six components of sport performance (agility, balance, ordination, speed, reaction time and power) for diverse populations.",
+    "Develop and write an effective plan of initial treatment, rehabilitation, and preventative care for common athletic injuries and other emergency situations.",
+    "Develop the body, mind, social connections and spirit through human movement.",
+    "Examine and critique scientific literature, exercise methods, services and products, and understand and synthesize relevant information from it, and be able to convey findings both orally and in writing.",
+    "Explore and prepare for educational and career options in Physical Education, Kinesiology, Exercise Science, Nutrition, and Athletic Coaching.",
+    "Explore the anatomical, biomechanical and physiological components of human movement."
+   ],
    "careers": []
   },
   "blocks": [
@@ -554,5 +564,93 @@
    "No program learning outcomes or careers are printed; the Career Exploration tab shows no content."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Kinesiology",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/kinesiology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Kinesiology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "kinesiology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the principles of exercise testing and prescription to customize the principles of exercise, nutrition, and behavioral modification to create a long-term sustainable healthy lifestyle.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate proficiency, knowledge, skills and abilities to compete in various individual and team sports as an athlete, official, or a coach.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Design and perform a safe and appropriate exercise program to increase and measure the five components of fitness (cardiovascular endurance, muscle strength, muscle endurance, flexibility, body composition) for diverse populations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Design and perform a safe and appropriate practice program to increase and measure the six components of sport performance (agility, balance, ordination, speed, reaction time and power) for diverse populations.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop and write an effective plan of initial treatment, rehabilitation, and preventative care for common athletic injuries and other emergency situations.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Develop the body, mind, social connections and spirit through human movement.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Examine and critique scientific literature, exercise methods, services and products, and understand and synthesize relevant information from it, and be able to convey findings both orally and in writing.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Explore and prepare for educational and career options in Physical Education, Kinesiology, Exercise Science, Nutrition, and Athletic Coaching.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Explore the anatomical, biomechanical and physiological components of human movement.",
+    "lines": [
+     11
+    ]
+   }
+  ]
+ }
 }

@@ -152,7 +152,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze social science concepts and theories using critical thinking.",
+    "Evaluate diverse viewpoints related to human experience and produce evidence-based arguments.",
+    "Identify and explain the institutions that make up the American political system including the legal fields.",
+    "Develop communication skills and demonstrate the ability to write and speak to persuade a diversity of audiences."
+   ],
    "careers": []
   },
   "blocks": [
@@ -758,5 +763,57 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Law, Public Policy and Society",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/law-public-policy-and-society/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Law, Public Policy and Society",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "law-public-policy-and-society"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze social science concepts and theories using critical thinking.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate diverse viewpoints related to human experience and produce evidence-based arguments.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and explain the institutions that make up the American political system including the legal fields.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop communication skills and demonstrate the ability to write and speak to persuade a diversity of audiences.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

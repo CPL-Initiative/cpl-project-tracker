@@ -143,7 +143,11 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "The student will demonstrate the ability to analyze and interpret historical trends to form independent interpretations.",
+    "The student will compare and contrast the histories of different peoples to cultivate empathy and social awareness.",
+    "Through composition and discussion the student will demonstrate a clear and multifaceted understanding of history."
+   ],
    "careers": []
   },
   "blocks": [
@@ -615,5 +619,50 @@
    "Program Map tab (62 units) is a recommended sequence, not the requirements, and was not used for blocks."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department History",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/history/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "History",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "history"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "The student will demonstrate the ability to analyze and interpret historical trends to form independent interpretations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "The student will compare and contrast the histories of different peoples to cultivate empathy and social awareness.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Through composition and discussion the student will demonstrate a clear and multifaceted understanding of history.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

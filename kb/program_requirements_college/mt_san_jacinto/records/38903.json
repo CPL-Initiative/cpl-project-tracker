@@ -155,7 +155,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the interrelationship between humans and the physical environment.",
+    "Appreciate different cultural and ethnic perspectives within the context of environmental opportunities and challenges.",
+    "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "Explore and critically appreciate spatial relationships at different local, regional, and global scales."
+   ],
    "careers": []
   },
   "blocks": [
@@ -240,5 +245,57 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Geology",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/geology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Geology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "geology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain the interrelationship between humans and the physical environment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Appreciate different cultural and ethnic perspectives within the context of environmental opportunities and challenges.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explore and critically appreciate spatial relationships at different local, regional, and global scales.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

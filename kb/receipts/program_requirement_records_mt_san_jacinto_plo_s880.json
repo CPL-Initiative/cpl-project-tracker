@@ -1,0 +1,5856 @@
+{
+ "session": "S880",
+ "college": "Mt. San Jacinto College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 5,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_5.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql",
+ "batch": "plo_mt_san_jacinto_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_mt_san_jacinto_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/mt_san_jacinto.json"
+ ],
+ "counts": {
+  "records": 116,
+  "programs_filled": 113,
+  "outcomes_added": 594,
+  "by_rule": {
+   "department_set": {
+    "programs": 106,
+    "outcomes": 544,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 50,
+    "rule": "the college sets one list for a department and none for a program; the catalog puts the record's program in the department"
+   },
+   "department_set_program_not_named": {
+    "programs": 1,
+    "outcomes": 6,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 30,
+    "rule": "the same, and the department's page names the programs it covers without this one"
+   },
+   "department_set_for_all_awards": {
+    "programs": 4,
+    "outcomes": 32,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 75,
+    "rule": "the college sets one list for a department, and says that it is for the department's degrees and certificates alike"
+   },
+   "department_page_title_renamed": {
+    "programs": 1,
+    "outcomes": 6,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 65,
+    "rule": "the department's page prints a list for each of its programs, and the record's under another name for what looks like the same program"
+   },
+   "department_set_words_of_something_else": {
+    "programs": 1,
+    "outcomes": 6,
+    "flag": "outcomes_worded_for_something_else",
+    "confidence": 30,
+    "rule": "the college's list for the department, in words for something other than the record's program"
+   }
+  },
+  "kept_as_they_are": 2,
+  "left_with_none": 1,
+  "left_with_none_by_reason": {
+   "the catalog has no page for its department, and its record was read from the general education requirements": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "04405",
+   "title": "Theater Arts",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08688",
+   "title": "Alcohol & Drug Studies",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "the catalog has no page for its department, and its record was read from the general education requirements"
+  },
+  {
+   "control_number": "41764",
+   "title": "Crime Scene Investigation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "04388",
+   "title": "Business Administration",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business/Business Administration",
+   "printed": "business-business-administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04389",
+   "title": "Small Business/Entrepreneurship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business/Business Administration",
+   "printed": "business-business-administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04390",
+   "title": "Management/Supervision",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Management/Supervision",
+   "printed": "management-supervision",
+   "address": "https://catalog.msjc.edu/instructional-programs/management-supervision/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate leadership characteristics and the ability to lead teams.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Organize written business messages to communicate with efficiency.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply analytical skills in finding trends in data for problem-solving, communicate findings, and develop or adjust processes as needed.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04391",
+   "title": "Real Estate",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Real Estate",
+   "printed": "real-estate",
+   "address": "https://catalog.msjc.edu/instructional-programs/real-estate/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the basic principles of California real estate regulations and laws.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and differentiate best practices in real estate transactions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe the ethical standards and responsibilities of real estate professionals.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze and justify the basic principles of real estate property valuation.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Identify key real estate terms and procedures.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04395",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Computer/Information Systems",
+   "printed": "computer-information-systems",
+   "address": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Research and apply industry reference models and best practices in order to improve process designs.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Assess, manage, and control IT risks.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Demonstrate working effectively as a member of the team to accomplish common goals.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04396",
+   "title": "Physical Education",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Kinesiology",
+   "printed": "kinesiology",
+   "address": "https://catalog.msjc.edu/instructional-programs/kinesiology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the principles of exercise testing and prescription to customize the principles of exercise, nutrition, and behavioral modification to create a long-term sustainable healthy lifestyle.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency, knowledge, skills and abilities to compete in various individual and team sports as an athlete, official, or a coach.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design and perform a safe and appropriate exercise program to increase and measure the five components of fitness (cardiovascular endurance, muscle strength, muscle endurance, flexibility, body composition) for diverse populations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Design and perform a safe and appropriate practice program to increase and measure the six components of sport performance (agility, balance, ordination, speed, reaction time and power) for diverse populations.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and write an effective plan of initial treatment, rehabilitation, and preventative care for common athletic injuries and other emergency situations.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Develop the body, mind, social connections and spirit through human movement.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Examine and critique scientific literature, exercise methods, services and products, and understand and synthesize relevant information from it, and be able to convey findings both orally and in writing.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Explore and prepare for educational and career options in Physical Education, Kinesiology, Exercise Science, Nutrition, and Athletic Coaching.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Explore the anatomical, biomechanical and physiological components of human movement.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04400",
+   "title": "Automotive/Transportation Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Automotive/Transportation Technology, as Automotive Technology",
+   "printed": "automotive-transportation-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/automotive-transportation-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Pass all eight areas in the ASE certification.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete all NATEF (National Automotive Technician Education Foundation) task sheets.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to enter the workforce in the automotive industry",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04402",
+   "title": "Engineering: Drafting Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Engineering Technology",
+   "printed": "engineering-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/engineering-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate technical skills used in the industry for engineering technology disciplines such as advanced manufacturing, civil and architectural, and electronics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will use the principles of engineering design to develop a solution, device, or process that resolves a problem or improves an existing solution.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will solve technical problems in engineering technology using a combination of mathematics, computer software, scientific principles, and relevant skills.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04403",
+   "title": "Art",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Art + Design",
+   "printed": "art-design",
+   "address": "https://catalog.msjc.edu/instructional-programs/art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate problem solving skills in the process of producing art.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a general awareness of artistic cultures and styles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the use of appropriate terminology in evaluating art and design.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop a progression of works that demonstrate their creative style, technical skill, and personal approach to subject and media.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04404",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog's menu under Music names only the transfer degree",
+   "printed": "music",
+   "address": "https://catalog.msjc.edu/instructional-programs/music/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explore how music has evolved throughout history, and in specific styles and world regions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Explore various career paths in music and the expectations of each field.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Enrich the community through interaction in the Arts.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04407",
+   "title": "Photography",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Digital Photography",
+   "printed": "creative-media/digital-photography",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-photography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will create, imagine, and innovate.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will think interdependently.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will think and communicate with clarity and precision.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will strive for accuracy.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will persist.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04413",
+   "title": "Nursing",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Nursing: Registered Nursing",
+   "printed": "nursing-registered-nursing",
+   "address": "https://catalog.msjc.edu/instructional-programs/nursing-registered-nursing/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Incorporate ethical, legal and safety standards and professionalism (Nurse Practice Act).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop leadership skills and promote research/evidence based practice.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design Problem Solving Plans (PSP) using the nursing process to direct and manage care of clients.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop and utilize effective verbal and written communication methods that can be used with clients, family and health care professionals to promote optimum wellness and patient advocacy.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Incorporate principles of environmental, informatics, client and personal safety when using the nursing process to provide care for clients.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Integrate knowledge of drug classifications used to promote, maintain and restore optimum wellness.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Synthesize growth and development concepts for the care of clients of various ages.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Compare and contrast the various physical, social, cultural and spiritual environments using the nursing process to promote, maintain and restore optimum wellness.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Analysis of physiological needs for clients to promote, maintain and restore optimum wellness.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Prepare student for candidacy to take the National Council Licensure by Examination (NCLEX) and continue life-long learning.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04426",
+   "title": "Administration of Justice",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Administration of Justice",
+   "printed": "administration-justice",
+   "address": "https://catalog.msjc.edu/instructional-programs/administration-justice/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the essential qualifications for employment in the criminal justice field to include the mastery of core criminal justice principles and the ability to think critically and to speak and write effectively.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of personal and civic responsibility as they apply to the criminal justice system.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate a critical awareness of race, cultural diversity, and inequality as manifested in the criminal justice system both locally and nationally and apply these understandings to both study and practice. This includes identifying transformative forces generating social change on a micro and macro level.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the knowledge of ethical analysis, research, and practice in applying the law, as well as the ability to reason and think critically in the application of these principles and/or laws within the criminal justice field.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the competency to apply criminological theory, research methods, and appropriate technology to assess, evaluate, and address both current and future issues in the practice of criminal justice.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate a meaningful understanding of how discretion permeates every phase of the criminal justice system and creates ethical dilemmas for criminal justice professionals.",
+     "lines": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04429",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Fire Technology",
+   "printed": "fire-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/fire-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze Fire Service theories and techniques as well as conduct research on specific topics related to the Fire Service.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to address problems while working as part of the team.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop good oral and written communication skills.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Exhibit a working knowledge of the various aspects of the Fire Service to include but not limited to Fire Department structure, operations, educational and experiential requirements for firefighting jobs.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use technology to process information to identify and address problems.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "04430",
+   "title": "Social/Behavioral Science",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Social/Behavioral Sciences",
+   "printed": "social-behavioral-sciences",
+   "address": "https://catalog.msjc.edu/instructional-programs/social-behavioral-sciences/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Examine human behavior, domestic and global cultures, and interpersonal development in addition to social, economic and political systems.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate theoretical perspectives, concepts, and research methods in diverse disciplines.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop individualized or specialized academic and professional plans in preparation for the workplace.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08675",
+   "title": "Office Administration",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business/Office Administration",
+   "printed": "business-office-administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08679",
+   "title": "Technical Theater",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Theater Arts",
+   "printed": "theater-arts",
+   "address": "https://catalog.msjc.edu/instructional-programs/theater-arts/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08680",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Dance",
+   "printed": "dance",
+   "address": "https://catalog.msjc.edu/instructional-programs/dance/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop an awareness of the history, diversity, and cultural significance of dance.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply knowledge and skills gained to new and varied situations through dance expression.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discover and evaluate movement through the use of aesthetic tools gained.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Compose, perform and evaluate works of artistic expression.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Examine anatomical ideas and discover the connections required to demonstrate depth of knowledge and technical ability.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08682",
+   "title": "Audio Production",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Audio Production",
+   "printed": "creative-media/audio-production",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/audio-production/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate theory with technical skill in audio-based productions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Devise innovative solutions to workflow-related problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the implications of technology changes on the audio industry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply appropriate recording devices and methods in new, industry-relevant contexts.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interpret and produce audio content in a culturally responsive manner.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08686",
+   "title": "Legal Studies",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Legal Studies",
+   "printed": "legal-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/legal-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze information and legal considerations to assist the attorney in decision-making and advise to clients.​",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conduct legal and non-legal research using correct legal methods.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Draft commercial documents, agency filings, court pleadings and agreements using correct formatting and editing skills.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the theoretical foundation of the legal environment to understand the legal system.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Student will be able to draft a legal memorandum and a pleading following court rules relating to captions.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08690",
+   "title": "Science",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Science",
+   "printed": "science",
+   "address": "https://catalog.msjc.edu/instructional-programs/science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze real or potential problems and develop, evaluate, and test possible solutions and hypotheses using the scientific method where appropriate.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze and evaluate alternative points of view and accurately interpret evidence, statements, graphics, questions etc.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and explain issues in quantitative terms using college-level mathematical concepts and methods, where appropriate.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply their knowledge and skills to new and varied situations.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply technology competently, selecting and using tools appropriate to the task.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Explore complex issues and discover the connections and correlations among ideas to advance toward a valid independent conclusion.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11474",
+   "title": "Internet Authoring",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Computer/Information Systems",
+   "printed": "computer-information-systems",
+   "address": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Research and apply industry reference models and best practices in order to improve process designs.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Assess, manage, and control IT risks.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Demonstrate working effectively as a member of the team to accomplish common goals.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11475",
+   "title": "Networking",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Computer/Information Systems",
+   "printed": "computer-information-systems",
+   "address": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Research and apply industry reference models and best practices in order to improve process designs.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Assess, manage, and control IT risks.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Demonstrate working effectively as a member of the team to accomplish common goals.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "11476",
+   "title": "Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Computer/Information Systems",
+   "printed": "computer-information-systems",
+   "address": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Research and apply industry reference models and best practices in order to improve process designs.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Assess, manage, and control IT risks.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Demonstrate working effectively as a member of the team to accomplish common goals.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "12022",
+   "title": "Digital Media",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Digital Media",
+   "printed": "creative-media/digital-media",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-media/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate theory with technical skills in digital media projects.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Devise innovative solutions to workflow-related problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the implications of technology changes on the digital media industry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interpret and produce digital media content in a culturally responsive manner.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "12443",
+   "title": "Geographic Information Science",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Geospatial Information Science",
+   "printed": "geospatial-information-science",
+   "address": "https://catalog.msjc.edu/instructional-programs/geospatial-information-science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss trends and relationships.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explore spatial relationships at different scales from local, regional to global.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain the interrelationship between humans and the physical environment.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Appreciate different cultural and ethnic perspectives within the context of opportunities and challenges.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "14270",
+   "title": "Water Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Water Technology",
+   "printed": "water-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/water-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Follow safe practices in the laboratory and in plant operations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply chemical, microbiological and mechanical knowledge and skills to maintain proper plant operations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply math and hydraulics skills in proper water and wastewater plant, collection system and distribution system operations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand regulations and operate plant accordingly.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interact effectively in oral and written communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Use computers in water and wastewater plant operation.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate work ethic and model professional interaction with the public.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16742",
+   "title": "Visual Design",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Art + Design",
+   "printed": "art-design",
+   "address": "https://catalog.msjc.edu/instructional-programs/art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate problem solving skills in the process of producing art.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a general awareness of artistic cultures and styles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the use of appropriate terminology in evaluating art and design.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop a progression of works that demonstrate their creative style, technical skill, and personal approach to subject and media.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16824",
+   "title": "Diagnostic Medical Sonography",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Diagnostic Medical Sonography",
+   "printed": "diagnostic-medical-sonography",
+   "address": "https://catalog.msjc.edu/instructional-programs/diagnostic-medical-sonography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Complete the American Registry of Diagnostic Medical Sonographers Physics and Instrumentation exam and one or more specialty exams of Abdomen and Obstetrics/ Gynecology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply knowledge of proper use of ultrasound equipment and demonstrate image improvement through manipulating the instrumentation of the equipment.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Document proper imaging of the abdomen, small parts, obstetrics and gynecology ultrasound exams.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use effective communication with patients, staff, and physicians.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Show discretion with and implement HIPPA laws for all patients.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate professional and ethical behavior in the workplace.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Develop understanding of cultural, racial, and ethnic diversity in a patient centered care setting.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Establish foundational knowledge in supportive ultrasound specialties of pediatrics, musculoskeletal, breast, and neurosonography.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17906",
+   "title": "Liberal Arts: Mathematics & Science",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Liberal Arts",
+   "printed": "liberal-arts",
+   "address": "https://catalog.msjc.edu/instructional-programs/liberal-arts/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assess many different situations, involving diverse people and viewpoints, and compose appropriate responses in writing and speaking.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze the substance of others’ comments through active listening.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and analyze texts through active reading, writing, and discussion.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Locate and evaluate information by selecting and using appropriate research methods and tools.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Propose solutions to problems by thinking logically and critically; explaining conclusions; and evaluating, supporting, or critiquing the thinking of others.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Identify and analyze real or potential problems and develop, evaluate, and test possible solutions and hypotheses.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17907",
+   "title": "Liberal Arts: Social & Behavioral Sciences",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Liberal Arts",
+   "printed": "liberal-arts",
+   "address": "https://catalog.msjc.edu/instructional-programs/liberal-arts/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Assess many different situations, involving diverse people and viewpoints, and compose appropriate responses in writing and speaking.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze the substance of others’ comments through active listening.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate and analyze texts through active reading, writing, and discussion.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Locate and evaluate information by selecting and using appropriate research methods and tools.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Propose solutions to problems by thinking logically and critically; explaining conclusions; and evaluating, supporting, or critiquing the thinking of others.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Identify and analyze real or potential problems and develop, evaluate, and test possible solutions and hypotheses.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22122",
+   "title": "Business Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business/Business Administration",
+   "printed": "business-business-administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22123",
+   "title": "Management/Supervision",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Management/Supervision",
+   "printed": "management-supervision",
+   "address": "https://catalog.msjc.edu/instructional-programs/management-supervision/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate leadership characteristics and the ability to lead teams.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Organize written business messages to communicate with efficiency.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply analytical skills in finding trends in data for problem-solving, communicate findings, and develop or adjust processes as needed.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22124",
+   "title": "Real Estate",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Real Estate",
+   "printed": "real-estate",
+   "address": "https://catalog.msjc.edu/instructional-programs/real-estate/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the basic principles of California real estate regulations and laws.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate and differentiate best practices in real estate transactions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe the ethical standards and responsibilities of real estate professionals.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze and justify the basic principles of real estate property valuation.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Identify key real estate terms and procedures.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22127",
+   "title": "Digital Media",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Digital Media",
+   "printed": "creative-media/digital-media",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-media/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate theory with technical skills in digital media projects.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Devise innovative solutions to workflow-related problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the implications of technology changes on the digital media industry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interpret and produce digital media content in a culturally responsive manner.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22129",
+   "title": "Automotive/Transportation Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Automotive/Transportation Technology",
+   "printed": "automotive-transportation-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/automotive-transportation-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Pass all eight areas in the ASE certification.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete all NATEF (National Automotive Technician Education Foundation) task sheets.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to enter the workforce in the automotive industry",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22130",
+   "title": "Engineering: Drafting Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Engineering Technology",
+   "printed": "engineering-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/engineering-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate technical skills used in the industry for engineering technology disciplines such as advanced manufacturing, civil and architectural, and electronics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will use the principles of engineering design to develop a solution, device, or process that resolves a problem or improves an existing solution.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will solve technical problems in engineering technology using a combination of mathematics, computer software, scientific principles, and relevant skills.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22131",
+   "title": "Water Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Water Technology",
+   "printed": "water-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/water-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Follow safe practices in the laboratory and in plant operations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply chemical, microbiological and mechanical knowledge and skills to maintain proper plant operations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply math and hydraulics skills in proper water and wastewater plant, collection system and distribution system operations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand regulations and operate plant accordingly.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interact effectively in oral and written communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Use computers in water and wastewater plant operation.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate work ethic and model professional interaction with the public.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22133",
+   "title": "Audio Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Audio Production",
+   "printed": "creative-media/audio-production",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/audio-production/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate theory with technical skill in audio-based productions.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Devise innovative solutions to workflow-related problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the implications of technology changes on the audio industry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply appropriate recording devices and methods in new, industry-relevant contexts.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interpret and produce audio content in a culturally responsive manner.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22134",
+   "title": "Technical Theater",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Theater Arts",
+   "printed": "theater-arts",
+   "address": "https://catalog.msjc.edu/instructional-programs/theater-arts/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22136",
+   "title": "Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Digital Photography",
+   "printed": "creative-media/digital-photography",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-photography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will create, imagine, and innovate.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will think interdependently.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will think and communicate with clarity and precision.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will strive for accuracy.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will persist.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22141",
+   "title": "Legal Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Legal Studies",
+   "printed": "legal-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/legal-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze information and legal considerations to assist the attorney in decision-making and advise to clients.​",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Conduct legal and non-legal research using correct legal methods.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Draft commercial documents, agency filings, court pleadings and agreements using correct formatting and editing skills.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explain the theoretical foundation of the legal environment to understand the legal system.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Student will be able to draft a legal memorandum and a pleading following court rules relating to captions.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22143",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Administration of Justice",
+   "printed": "administration-justice",
+   "address": "https://catalog.msjc.edu/instructional-programs/administration-justice/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the essential qualifications for employment in the criminal justice field to include the mastery of core criminal justice principles and the ability to think critically and to speak and write effectively.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of personal and civic responsibility as they apply to the criminal justice system.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate a critical awareness of race, cultural diversity, and inequality as manifested in the criminal justice system both locally and nationally and apply these understandings to both study and practice. This includes identifying transformative forces generating social change on a micro and macro level.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the knowledge of ethical analysis, research, and practice in applying the law, as well as the ability to reason and think critically in the application of these principles and/or laws within the criminal justice field.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the competency to apply criminological theory, research methods, and appropriate technology to assess, evaluate, and address both current and future issues in the practice of criminal justice.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate a meaningful understanding of how discretion permeates every phase of the criminal justice system and creates ethical dilemmas for criminal justice professionals.",
+     "lines": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22144",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Fire Technology",
+   "printed": "fire-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/fire-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze Fire Service theories and techniques as well as conduct research on specific topics related to the Fire Service.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to address problems while working as part of the team.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop good oral and written communication skills.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Exhibit a working knowledge of the various aspects of the Fire Service to include but not limited to Fire Department structure, operations, educational and experiential requirements for firefighting jobs.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use technology to process information to identify and address problems.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22145",
+   "title": "Geographic Information Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Geospatial Information Science",
+   "printed": "geospatial-information-science",
+   "address": "https://catalog.msjc.edu/instructional-programs/geospatial-information-science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss trends and relationships.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explore spatial relationships at different scales from local, regional to global.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain the interrelationship between humans and the physical environment.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Appreciate different cultural and ethnic perspectives within the context of opportunities and challenges.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30494",
+   "title": "Early Intervention and Inclusion",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Teacher Education and Developmental Studies",
+   "printed": "teacher-education-developmental-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30495",
+   "title": "Early Intervention and Inclusion",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Teacher Education and Developmental Studies",
+   "printed": "teacher-education-developmental-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30679",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Mathematics",
+   "printed": "mathematics",
+   "address": "https://catalog.msjc.edu/instructional-programs/mathematics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will develop problem-solving and scientific and technological modeling skills to solve mathematical problems. They will be able to reflect on their own thoughts, question and propose problems, and apply past knowledge to new situations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will develop the ability to think critically, independently, as well as interdependently, express ideas concisely, and reason logically.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to synthesize ideas and apply mathematical reasoning and logic to relevant real-world applications.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to understand, write, and communicate mathematical information symbolically, visually, and numerically with clarity and precision.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to refine understanding of mathematical concepts by discussion and explanation with other students from different kinds of backgrounds, including different socioeconomic backgrounds, different cultures, different ethnic backgrounds, as well as at-risk students.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31140",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business/Business Administration, as Business Administration 2.0",
+   "printed": "business-business-administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31716",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Teacher Education and Developmental Studies",
+   "printed": "teacher-education-developmental-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31798",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Political Science",
+   "printed": "political-science",
+   "address": "https://catalog.msjc.edu/instructional-programs/political-science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and critique current political topics and issues.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze and evaluate the behavior of political institutions, organizations, and individuals.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Evaluate the validity of their political opinions and the opinions of others.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Engage in political participation, including but not limited to, participation in community and political organizations.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31853",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Anthropology",
+   "printed": "anthropology",
+   "address": "https://catalog.msjc.edu/instructional-programs/anthropology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the interrelationship between humans and their physical environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply the principles of cultural relativism to observations of human behavior.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize the validity of people's variable language histories and experiences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Abstract meaning from the archaeological and fossil records.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Relate Natural Selection to hominin evolution.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Incorporate the scientific method in observations of human attributes (biology, behavior, language, artifacts).",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31869",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Geography",
+   "printed": "geography",
+   "address": "https://catalog.msjc.edu/instructional-programs/geography/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss trends and relationships.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explore spatial relationships at different scales from local, regional to global.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain the interrelationship between humans and the physical environment.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Appreciate different cultural and ethnic perspectives within the context of opportunities and challenges.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32119",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department English",
+   "printed": "english",
+   "address": "https://catalog.msjc.edu/instructional-programs/english/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Present a clear, reasoned, well supported, clearly organized argument, demonstrating college-level writing skills.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize writing as a process of developing, drafting, revising, and editing.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Conduct research appropriate to a narrowly specific topic, understanding how to find and evaluate the credibility of sources, incorporating information, concepts and ideas from outside sources through summarizing, paraphrasing, and quoting to develop strong, well-supported arguments, citing sources according to Modern Language Association guidelines.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze text, recognizing the arguments presented, and construct an effective, argumentative or persuasive response, synthesizing information, concepts, and ideas from various sources and including that knowledge in effective, well reasoned arguments.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate understanding of acknowledged methods of critical thinking and analysis of literature.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Analyze a variety of literary genres in their social, cultural and historical context.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Evaluate the artistic contributions made by writers in the English, American and world literary traditions by analyzing the stylistic, formal, and thematic elements of their works.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32120",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Communication Studies, as Communication Studies 2.0",
+   "printed": "communication-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/communication-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize and discuss the ways in which communication, both verbal and nonverbal, affects lives in various social contexts (e.g., intrapersonal, interpersonal, intercultural, group, organizational, mass, and mediated communication among others).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Locate, read, and critically evaluate research (traditional and electronic), comparing and contrasting research methodologies used in the discipline.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Construct and responsibly present different types of speeches both individually and group, demonstrating effective communication practices (e.g., active listening, self-presentation).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explore, compare and evaluate the basic communication theories of small group, public, organizational and mass communication, the ways in which technology affects communication, as well as the rhetorical foundations of the field of Communication Studies.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32181",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department History",
+   "printed": "history",
+   "address": "https://catalog.msjc.edu/instructional-programs/history/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "The student will demonstrate the ability to analyze and interpret historical trends to form independent interpretations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "The student will compare and contrast the histories of different peoples to cultivate empathy and social awareness.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Through composition and discussion the student will demonstrate a clear and multifaceted understanding of history.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32397",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "its page stands under the department's, Music, which lists no programs",
+   "printed": "music",
+   "address": "https://catalog.msjc.edu/instructional-programs/music/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explore how music has evolved throughout history, and in specific styles and world regions.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Explore various career paths in music and the expectations of each field.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Enrich the community through interaction in the Arts.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32418",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Philosophy",
+   "printed": "philosophy",
+   "address": "https://catalog.msjc.edu/instructional-programs/philosophy/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and analyze arguments presented in philosophical texts using philosophical tools, methodologies, and ideas.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Critically assess and evaluate arguments related to metaphysics, epistemology, and ethics for their validity, soundness, and cogency.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Formulate and defend arguments through the evaluation of both personal viewpoints and opposing perspectives, demonstrated in college-level writing, employing philosophical tools.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze and evaluate the contributions of philosophers from both Western and non-Western traditions, considering their ideas within appropriate social, cultural, and historical contexts.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32472",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Psychology",
+   "printed": "psychology",
+   "address": "https://catalog.msjc.edu/instructional-programs/psychology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Produce arguments or projects that apply psychological training, while demonstrating their ability to listen to others with understanding and empathy, and think interdependently.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Illustrate healthy self awareness and metacognitive abilities, which demonstrate their commitment to persist in their current and lifelong learning pursuits.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design projects or research studies illustrating their ability to question ideas, think critically and flexibly, and formulate sound decisions based on their analysis, while integrating appropriate psychological principles, theories, and/or methodology.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Integrate learning from psychology with their existing knowledge, and determine how they might assimilate new information into existing schemas, and/or accommodate mental structures in order to generate new mindsets or paradigms.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Generate ideas that apply social science principles, reflecting the diversity of the human experience with a sense of creativity, imagination, innovation, wonderment and awe.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32473",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Administration of Justice",
+   "printed": "administration-justice",
+   "address": "https://catalog.msjc.edu/instructional-programs/administration-justice/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the essential qualifications for employment in the criminal justice field to include the mastery of core criminal justice principles and the ability to think critically and to speak and write effectively.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of personal and civic responsibility as they apply to the criminal justice system.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate a critical awareness of race, cultural diversity, and inequality as manifested in the criminal justice system both locally and nationally and apply these understandings to both study and practice. This includes identifying transformative forces generating social change on a micro and macro level.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the knowledge of ethical analysis, research, and practice in applying the law, as well as the ability to reason and think critically in the application of these principles and/or laws within the criminal justice field.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the competency to apply criminological theory, research methods, and appropriate technology to assess, evaluate, and address both current and future issues in the practice of criminal justice.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate a meaningful understanding of how discretion permeates every phase of the criminal justice system and creates ethical dilemmas for criminal justice professionals.",
+     "lines": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32481",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Art + Design",
+   "printed": "art-design",
+   "address": "https://catalog.msjc.edu/instructional-programs/art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate problem solving skills in the process of producing art.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a general awareness of artistic cultures and styles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the use of appropriate terminology in evaluating art and design.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop a progression of works that demonstrate their creative style, technical skill, and personal approach to subject and media.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32492",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Computer/Information Systems",
+   "printed": "computer-information-systems",
+   "address": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Research and apply industry reference models and best practices in order to improve process designs.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Assess, manage, and control IT risks.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Demonstrate working effectively as a member of the team to accomplish common goals.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32494",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Art + Design",
+   "printed": "art-design",
+   "address": "https://catalog.msjc.edu/instructional-programs/art-design/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate problem solving skills in the process of producing art.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a general awareness of artistic cultures and styles.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the use of appropriate terminology in evaluating art and design.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop a progression of works that demonstrate their creative style, technical skill, and personal approach to subject and media.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33297",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Economics",
+   "printed": "economics",
+   "address": "https://catalog.msjc.edu/instructional-programs/economics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze, apply, and communicate economic principles and polices.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of the workings of the US economy and its institutions in a global context.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify, evaluate, and solve economic problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Assess benefits and costs of economic decision-making",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35043",
+   "title": "Engineering Technologist Support",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Engineering Technology",
+   "printed": "engineering-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/engineering-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate technical skills used in the industry for engineering technology disciplines such as advanced manufacturing, civil and architectural, and electronics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will use the principles of engineering design to develop a solution, device, or process that resolves a problem or improves an existing solution.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will solve technical problems in engineering technology using a combination of mathematics, computer software, scientific principles, and relevant skills.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35502",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Theater Arts",
+   "printed": "theater-arts",
+   "address": "https://catalog.msjc.edu/instructional-programs/theater-arts/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35559",
+   "title": "Film, Television and Electronic Media",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Digital Media",
+   "printed": "creative-media/digital-media",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-media/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate theory with technical skills in digital media projects.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Devise innovative solutions to workflow-related problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the implications of technology changes on the digital media industry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interpret and produce digital media content in a culturally responsive manner.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35602",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business/Business Administration",
+   "printed": "business-business-administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35689",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Kinesiology",
+   "printed": "kinesiology",
+   "address": "https://catalog.msjc.edu/instructional-programs/kinesiology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the principles of exercise testing and prescription to customize the principles of exercise, nutrition, and behavioral modification to create a long-term sustainable healthy lifestyle.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate proficiency, knowledge, skills and abilities to compete in various individual and team sports as an athlete, official, or a coach.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design and perform a safe and appropriate exercise program to increase and measure the five components of fitness (cardiovascular endurance, muscle strength, muscle endurance, flexibility, body composition) for diverse populations.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Design and perform a safe and appropriate practice program to increase and measure the six components of sport performance (agility, balance, ordination, speed, reaction time and power) for diverse populations.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and write an effective plan of initial treatment, rehabilitation, and preventative care for common athletic injuries and other emergency situations.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Develop the body, mind, social connections and spirit through human movement.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Examine and critique scientific literature, exercise methods, services and products, and understand and synthesize relevant information from it, and be able to convey findings both orally and in writing.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Explore and prepare for educational and career options in Physical Education, Kinesiology, Exercise Science, Nutrition, and Athletic Coaching.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Explore the anatomical, biomechanical and physiological components of human movement.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36179",
+   "title": "Teacher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Teacher Education and Developmental Studies",
+   "printed": "teacher-education-developmental-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36220",
+   "title": "Associate Teacher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Teacher Education and Developmental Studies",
+   "printed": "teacher-education-developmental-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36229",
+   "title": "Infant Toddler Teacher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Teacher Education and Developmental Studies",
+   "printed": "teacher-education-developmental-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36360",
+   "title": "Child and Adolescent Development",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Teacher Education and Developmental Studies",
+   "printed": "teacher-education-developmental-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/teacher-education-developmental-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Become permit and/or transfer eligible and thus prepared to enter the workforce.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a commitment to lifelong learning including personal and professional development and responsibility.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of and advocate for the diverse needs of children and families within the context of a rapidly changing and highly diverse society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate professionalism based upon the NAEYC Code of Ethics.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and effectively communicate a philosophy of education based on research and developmental theories that demonstrate a commitment to developmentally appropriate and responsive practice.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38019",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Physics",
+   "printed": "physics",
+   "address": "https://catalog.msjc.edu/instructional-programs/physics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze physical problems using the laws of physics and appropriate mathematical techniques.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Measure and collect data from experiments.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use the principles of physics to analyze and draw appropriate conclusions concerning the collected data.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38847",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Biology",
+   "printed": "biology",
+   "address": "https://catalog.msjc.edu/instructional-programs/biology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students through persistence will develop problem solving skills in science thinking both critically and abstractly about issues using science as the foundation for understanding.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will gain scientific awareness with a flexible approach including a willingness to change perspectives and an ability to weigh alternative options while staying rooted in the understanding of their impact as local, national, and global citizens.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will apply past knowledge to new scientific situations, being able to think abstractly regarding science and communicate this newfound knowledge in the language of science and the scientific method.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will achieve literacy in the language of science and the scientific method, demonstrating a willingness to respond with wonderment and awe with regards to the physical and biological principles of science, and gather data through all senses.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will learn hands-on skills in the laboratory, demonstrate how to measure and collect data from experiments with accuracy and precision, and think critically about the results.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38881",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Environmental Studies",
+   "printed": "environmental-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/environmental-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain how scientific knowledge is obtained and verified.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate the cycling of matter and the flow of energy in environmental systems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Achieve basic environmental literacy.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Think critically about the environmental issues by drawing on an understanding of scientific principles.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Explore the ethical and social considerations inherent in environmental science.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Apply the most current environmental discoveries and regulations to contemporary situations.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38903",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Geology",
+   "printed": "geology",
+   "address": "https://catalog.msjc.edu/instructional-programs/geology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Explain the interrelationship between humans and the physical environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Appreciate different cultural and ethnic perspectives within the context of environmental opportunities and challenges.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explore and critically appreciate spatial relationships at different local, regional, and global scales.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38950",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Dance",
+   "printed": "dance",
+   "address": "https://catalog.msjc.edu/instructional-programs/dance/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop an awareness of the history, diversity, and cultural significance of dance.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply knowledge and skills gained to new and varied situations through dance expression.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discover and evaluate movement through the use of aesthetic tools gained.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Compose, perform and evaluate works of artistic expression.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Examine anatomical ideas and discover the connections required to demonstrate depth of knowledge and technical ability.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39067",
+   "title": "Dance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Dance",
+   "printed": "dance",
+   "address": "https://catalog.msjc.edu/instructional-programs/dance/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop an awareness of the history, diversity, and cultural significance of dance.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply knowledge and skills gained to new and varied situations through dance expression.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discover and evaluate movement through the use of aesthetic tools gained.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Compose, perform and evaluate works of artistic expression.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Examine anatomical ideas and discover the connections required to demonstrate depth of knowledge and technical ability.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39080",
+   "title": "Honors Enrichment Program Completion",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set_words_of_something_else",
+   "flag": "outcomes_worded_for_something_else",
+   "confidence": 30,
+   "why": "the page prints the college's plans for its Honors Enrichment Program",
+   "printed": "honors-enrichment-program",
+   "address": "https://catalog.msjc.edu/instructional-programs/honors-enrichment-program/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Membership (enrollment and retention) of the Honors Program accurately reflects the demographic diversity of the college and community. This includes ethnicity, gender, sexual orientation, age, socioeconomic status, first generation, geographic distribution, and veteran populations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Honors courses will incorporate academically rigorous research as part of the honors experience. This will be reflected in honors course outlines of record including research as a central component, and through the participation of faculty at conferences, presentations, performances and publications and membership in professional organizations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Honors Students and Faculty serve as leaders within and outside of the college. This includes SI, Tutoring, Mentors, SGA, PTK, committee service and chairs, Senate, community involvement, and participation in regional and national organizations (including Honors).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Honors students participate in activities on and off campus that enrich their college experience, including service learning and community volunteerism. Honors faculty participate in professional development activities that enrich the Honors Program and their students.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Honors students and faculty will engage in positive transgressive behavior that encourages innovative research and willingness to take risks with scholarship.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "The Honors Program will promote holistic well-being of the students and faculty. This includes support of the health centers, the offering of counseling, support services information, and personal enrichment workshops and through the individual and personal interactions and mentoring within the program.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39138",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department World Languages",
+   "printed": "world-languages",
+   "address": "https://catalog.msjc.edu/instructional-programs/world-languages/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate a target language and be understood by native speakers.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Listen and comprehend spoken target language.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Read and comprehend written articles and assignments.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Use critical thinking skills to create and compose simple conversation and academic research papers.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39224",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Journalism",
+   "printed": "journalism",
+   "address": "https://catalog.msjc.edu/instructional-programs/journalism/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate news judgment that identifies and develops story ideas through observation, reading, and attention to global and local events.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Methodically find information through the Internet, public documents, and personal interviews. Assess, analyze, and interpret the quality of information gathered for news stories.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Create concise, clear, and accurate writing that engages the audience with engaging storytelling. Then, critically evaluate their own work and that of others for accuracy and fairness, clarity, appropriate style, and grammatical correctness.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop cultural competence by understanding how different cultures influence perspectives, attitudes, and personal interaction with the world. Discover and utilize ethical standards and constitutional laws that guide journalism excellence.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Utilize media literacy to navigate through a rapidly changing media world, understanding media’s influence on society, community and the democratic process, and also integrate the power of image in shaping society’s understanding of the world.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39357",
+   "title": "Law, Public Policy, and Society",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Law, Public Policy and Society",
+   "printed": "law-public-policy-and-society",
+   "address": "https://catalog.msjc.edu/instructional-programs/law-public-policy-and-society/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze social science concepts and theories using critical thinking.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate diverse viewpoints related to human experience and produce evidence-based arguments.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and explain the institutions that make up the American political system including the legal fields.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop communication skills and demonstrate the ability to write and speak to persuade a diversity of audiences.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39455",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Public Health, as Public Health",
+   "printed": "public-health",
+   "address": "https://catalog.msjc.edu/instructional-programs/public-health/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the impact of lifestyle behaviors on human health and wellness.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate dietary and exercise patterns.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate effectively how lifestyle behaviors affect various disease states.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop a plan to meet personal health and wellness goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39466",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Nutrition and Dietetics",
+   "printed": "nutrition-and-dietetics",
+   "address": "https://catalog.msjc.edu/instructional-programs/nutrition-and-dietetics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the impact of lifestyle behaviors on human health and wellness.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate dietary and exercise patterns.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Communicate effectively how lifestyle behaviors affect various disease states.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop a plan to meet personal health and wellness goals.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39486",
+   "title": "Social Justice Studies: General",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Social Justice Studies, as Social Justice Studies",
+   "printed": "social-justice-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/social-justice-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically analyze historical and contemporary issues based on social location/identities, including the power structure, oppression, and privilege components as they relate to one intersectional identity.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop an understanding of major sources of inequality, injustice and violence and how these sources may serve as a benefit or detriment to individuals or institutions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and analyze the ways injustices are institutionalized in social, political, and economic structures.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze and identify social justice movements, and practice strategies toward equality, empowerment, transformation, and social change.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Work and communicate effectively with peers and diverse perspectives to build solidarity within and outside the college community.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Apply strategies and interdisciplinary understanding of systems of power, privilege and domination including personal, social, cultural, economic, and political consequences to develop a student driven project.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40054",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Sociology",
+   "printed": "sociology",
+   "address": "https://catalog.msjc.edu/instructional-programs/sociology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply Sociological concepts and theoretical perspectives as they relate to modern daily life.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Define and apply various Sociological concepts and theory to oral and/or written presentation of evaluated work.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Define Sociology, its concepts and theoretical perspectives to oral and/or written presentation of evaluated work.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explore connections between institutional and societal (domestically and globally) developments in Sociology.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Identify the various types of careers available with an undergraduate and/or graduate degree in Sociology.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40366",
+   "title": "Medical Assisting Clinical",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Medical Assisting",
+   "printed": "medical-assisting",
+   "address": "https://catalog.msjc.edu/instructional-programs/medical-assisting/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of California law and regulations of medical assistant.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of medical law, ethics and confidentiality in the performance of medical assistance duties.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform administrative and clinical tasks required of a medical office to professional standards of Medical Assisting.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40367",
+   "title": "American Indian Studies",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department American Indian Studies",
+   "printed": "american-indian-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/american-indian-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate the complex interrelationship between individual American Indian cultures and the history of invasion, immigration and settlement by others in North and South America.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze the interrelationship between human societies and their physical environment.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize the validity of people’s variable language histories and experiences.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Utilize the scientific method in observations of human attributes (biology, behavior, language, artifacts).",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze the interrelationship between the history, beliefs, and cultural distinctions as they are depicted in oral and written literatures.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40368",
+   "title": "Puente Program Completion",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Puente Program",
+   "printed": "puente-program",
+   "address": "https://catalog.msjc.edu/instructional-programs/puente-program/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Design an educational plan that focuses on attaining an AA/AS or other requirements for transfer.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze social and cultural issues that inform an understanding of civic responsibility and encourage involvement in the college and local communities as mentors or leaders.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop academic skills (reading, writing, oral, and study) that will demonstrate their ability to be successful in a higher education environment.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40385",
+   "title": "Medical Assisting Administrative",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Medical Assisting",
+   "printed": "medical-assisting",
+   "address": "https://catalog.msjc.edu/instructional-programs/medical-assisting/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of California law and regulations of medical assistant.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of medical law, ethics and confidentiality in the performance of medical assistance duties.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform administrative and clinical tasks required of a medical office to professional standards of Medical Assisting.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40386",
+   "title": "Medical Assisting Administrative and Clinical",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Medical Assisting",
+   "printed": "medical-assisting",
+   "address": "https://catalog.msjc.edu/instructional-programs/medical-assisting/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of California law and regulations of medical assistant.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of medical law, ethics and confidentiality in the performance of medical assistance duties.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform administrative and clinical tasks required of a medical office to professional standards of Medical Assisting.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40550",
+   "title": "Culinary Arts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Culinary Arts, as Culinary Arts & Hospitality",
+   "printed": "culinary-arts",
+   "address": "https://catalog.msjc.edu/instructional-programs/culinary-arts/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate and maintain proper safety and sanitation procedures, understanding of HACCP.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Have knowledge of nutrition and how to create a nutritionally balanced menu.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proper use of kitchen terminology, proper knife cuts and proper use and care of knives.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Define major events in culinary history.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Define various cooking methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Prepare standardized recipes using a variety of cooking, baking and pastry techniques that meet industry standards.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate and explain how to calculate food costs, properly procure, purchase and receive food and dry items.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Describe how to properly store food and dry items.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Demonstrate how to properly set up a buffet and various styles of table service.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Have knowledge and understand how to conduct business, manage employees, beverage service and effective communication skills.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41691",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business/Business Administration",
+   "printed": "business-business-administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42375",
+   "title": "Facilities Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Business/Business Administration",
+   "printed": "business-business-administration",
+   "address": "https://catalog.msjc.edu/instructional-programs/business-business-administration/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42469",
+   "title": "Drone Applications in Geospatial Information Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Geospatial Information Science",
+   "printed": "geospatial-information-science",
+   "address": "https://catalog.msjc.edu/instructional-programs/geospatial-information-science/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss trends and relationships.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explore spatial relationships at different scales from local, regional to global.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain the interrelationship between humans and the physical environment.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Appreciate different cultural and ethnic perspectives within the context of opportunities and challenges.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42886",
+   "title": "Logistics Analyst",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Logistics",
+   "printed": "logistics",
+   "address": "https://catalog.msjc.edu/instructional-programs/logistics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the fundamental understanding and critical role of global supply chain logistics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Engage with other learners to explore the vast and growing careers in logistics.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discriminate between the four models of transportation and their particular functions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate and synthesize the value the third-part logistics brings to the global supply chain.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42922",
+   "title": "Logistics Leadership",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Logistics",
+   "printed": "logistics",
+   "address": "https://catalog.msjc.edu/instructional-programs/logistics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the fundamental understanding and critical role of global supply chain logistics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Engage with other learners to explore the vast and growing careers in logistics.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discriminate between the four models of transportation and their particular functions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate and synthesize the value the third-part logistics brings to the global supply chain.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42923",
+   "title": "Logistics Operations Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Logistics",
+   "printed": "logistics",
+   "address": "https://catalog.msjc.edu/instructional-programs/logistics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the fundamental understanding and critical role of global supply chain logistics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Engage with other learners to explore the vast and growing careers in logistics.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discriminate between the four models of transportation and their particular functions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate and synthesize the value the third-part logistics brings to the global supply chain.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43000",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Communication Studies",
+   "printed": "communication-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/communication-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize and discuss the ways in which communication, both verbal and nonverbal, affects lives in various social contexts (e.g., intrapersonal, interpersonal, intercultural, group, organizational, mass, and mediated communication among others).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Locate, read, and critically evaluate research (traditional and electronic), comparing and contrasting research methodologies used in the discipline.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Construct and responsibly present different types of speeches both individually and group, demonstrating effective communication practices (e.g., active listening, self-presentation).",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Explore, compare and evaluate the basic communication theories of small group, public, organizational and mass communication, the ways in which technology affects communication, as well as the rhetorical foundations of the field of Communication Studies.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43355",
+   "title": "Logistics E-Commerce for Entrepreneurs",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Logistics",
+   "printed": "logistics",
+   "address": "https://catalog.msjc.edu/instructional-programs/logistics/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the fundamental understanding and critical role of global supply chain logistics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Engage with other learners to explore the vast and growing careers in logistics.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Discriminate between the four models of transportation and their particular functions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate and synthesize the value the third-part logistics brings to the global supply chain.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43825",
+   "title": "Game Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Digital Media",
+   "printed": "creative-media/digital-media",
+   "address": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-media/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate theory with technical skills in digital media projects.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Devise innovative solutions to workflow-related problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze the implications of technology changes on the digital media industry.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply appropriate design decisions and techniques in new, industry-relevant contexts.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interpret and produce digital media content in a culturally responsive manner.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43826",
+   "title": "Medical Laboratory Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_page_title_renamed",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 65,
+   "why": "the page of Allied Health prints a list for each program, and this one's under the name Medical Laboratory Technician",
+   "printed": "allied-health: Medical Laboratory Technician",
+   "address": "https://catalog.msjc.edu/instructional-programs/allied-health/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "The student will demonstrate competency and understanding of the fundamental principles of laboratory procedures.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "The student will adhere to HIPAA confidentiality guidelines in reporting accurate and timely patient test results.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "The student will develop skills in providing the highest level of patient care as defined by established standards.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "The student will apply critical thinking skills in conducting clinical laboratory tests and reporting results to the clinicians.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Acquire the knowledge and skills necessary to pass the licensing exam and enter the workforce as professional laboratory personnel.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "The student will demonstrate cultural awareness and sensitivity in communicating with patients, patient's family, laboratory staff and clinicians.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43979",
+   "title": "Nursing",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Nursing: Registered Nursing",
+   "printed": "nursing-registered-nursing",
+   "address": "https://catalog.msjc.edu/instructional-programs/nursing-registered-nursing/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Incorporate ethical, legal and safety standards and professionalism (Nurse Practice Act).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Develop leadership skills and promote research/evidence based practice.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Design Problem Solving Plans (PSP) using the nursing process to direct and manage care of clients.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop and utilize effective verbal and written communication methods that can be used with clients, family and health care professionals to promote optimum wellness and patient advocacy.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Incorporate principles of environmental, informatics, client and personal safety when using the nursing process to provide care for clients.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Integrate knowledge of drug classifications used to promote, maintain and restore optimum wellness.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Synthesize growth and development concepts for the care of clients of various ages.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Compare and contrast the various physical, social, cultural and spiritual environments using the nursing process to promote, maintain and restore optimum wellness.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Analysis of physiological needs for clients to promote, maintain and restore optimum wellness.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Prepare student for candidacy to take the National Council Licensure by Examination (NCLEX) and continue life-long learning.",
+     "lines": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44064",
+   "title": "Radiologic Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Radiologic Technology",
+   "printed": "radiologic-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/radiologic-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply positioning skills in all required radiographic examinations.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Select appropriate technical factors for radiographic examinations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Practice radiation protection for all radiographic examination.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ proper patient care techniques and effectively provide care for patients from diverse groups/populations.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate oral and written communication skills.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Relate to and anticipate the needs of the doctors and technologists.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Adjust to changes, situations, patient conditions, and deviation from the normal routine.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Demonstrate knowledge of ethical requirements for an entry level radiographer along with ethical practices in a healthcare setting.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Understand his/her professional obligations upon gaining the ARRT status.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44181",
+   "title": "Gerontology: Memory Care",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the college puts it in the department Gerontology-Aging Studies; the list says it is for the department's degrees and certificates",
+   "printed": "gerontology-aging-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/gerontology-aging-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of relationships among older adults, their families, and society.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply current theory and research in the interdisciplinary field of gerontology and its role in society to asses biological. social, and psychological issues that impact older adults and those who work with and care for them.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate information and perspectives from various disciplines to understand the biological. social, and psychological aspects of aging related to diversity and equity shape the experience of aging.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to conduct and evaluate gerontological information and research using a variety of methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand and evaluate social policy and its impact on programs and services for older adults and examine how issues.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Express ideas effectively in oral and written formats.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Analyze critical issues, aspects of ageism in American society and socially conscious behavior regarding the older population and apply knowledge to the field of aging.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Apply acquired interdisciplinary knowledge of older adults in varied career applications, such as the design of services for older adults, patient care, and engineering and technology for independent living.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44182",
+   "title": "Gerontology: Health and Aging Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the college puts it in the department Gerontology-Aging Studies; the list says it is for the department's degrees and certificates",
+   "printed": "gerontology-aging-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/gerontology-aging-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of relationships among older adults, their families, and society.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply current theory and research in the interdisciplinary field of gerontology and its role in society to asses biological. social, and psychological issues that impact older adults and those who work with and care for them.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate information and perspectives from various disciplines to understand the biological. social, and psychological aspects of aging related to diversity and equity shape the experience of aging.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to conduct and evaluate gerontological information and research using a variety of methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand and evaluate social policy and its impact on programs and services for older adults and examine how issues.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Express ideas effectively in oral and written formats.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Analyze critical issues, aspects of ageism in American society and socially conscious behavior regarding the older population and apply knowledge to the field of aging.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Apply acquired interdisciplinary knowledge of older adults in varied career applications, such as the design of services for older adults, patient care, and engineering and technology for independent living.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44183",
+   "title": "Gerontology: Caregiving",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the college puts it in the department Gerontology-Aging Studies; the list says it is for the department's degrees and certificates",
+   "printed": "gerontology-aging-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/gerontology-aging-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of relationships among older adults, their families, and society.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply current theory and research in the interdisciplinary field of gerontology and its role in society to asses biological. social, and psychological issues that impact older adults and those who work with and care for them.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate information and perspectives from various disciplines to understand the biological. social, and psychological aspects of aging related to diversity and equity shape the experience of aging.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to conduct and evaluate gerontological information and research using a variety of methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand and evaluate social policy and its impact on programs and services for older adults and examine how issues.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Express ideas effectively in oral and written formats.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Analyze critical issues, aspects of ageism in American society and socially conscious behavior regarding the older population and apply knowledge to the field of aging.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Apply acquired interdisciplinary knowledge of older adults in varied career applications, such as the design of services for older adults, patient care, and engineering and technology for independent living.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44373",
+   "title": "Gerontology/Aging Studies",
+   "award": "A.S. Degree",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the college puts it in the department Gerontology-Aging Studies; the list says it is for the department's degrees and certificates",
+   "printed": "gerontology-aging-studies",
+   "address": "https://catalog.msjc.edu/instructional-programs/gerontology-aging-studies/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate knowledge of relationships among older adults, their families, and society.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply current theory and research in the interdisciplinary field of gerontology and its role in society to asses biological. social, and psychological issues that impact older adults and those who work with and care for them.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Integrate information and perspectives from various disciplines to understand the biological. social, and psychological aspects of aging related to diversity and equity shape the experience of aging.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to conduct and evaluate gerontological information and research using a variety of methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Understand and evaluate social policy and its impact on programs and services for older adults and examine how issues.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Express ideas effectively in oral and written formats.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Analyze critical issues, aspects of ageism in American society and socially conscious behavior regarding the older population and apply knowledge to the field of aging.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Apply acquired interdisciplinary knowledge of older adults in varied career applications, such as the design of services for older adults, patient care, and engineering and technology for independent living.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44742",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Engineering Technology",
+   "printed": "engineering-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/engineering-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate technical skills used in the industry for engineering technology disciplines such as advanced manufacturing, civil and architectural, and electronics.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will use the principles of engineering design to develop a solution, device, or process that resolves a problem or improves an existing solution.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will solve technical problems in engineering technology using a combination of mathematics, computer software, scientific principles, and relevant skills.",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44847",
+   "title": "General Education Breadth, Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department General Education",
+   "printed": "general-education-breadth",
+   "address": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Relate real world problems by demonstrating broad disciplinary knowledge, skills, and values in arts, humanities, sciences, and technology.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess the value of a general education in relation to a major course of study.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Appraise global and local issues and their impact on society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Exhibit intention and reflection to develop and improve one’s own learning.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44938",
+   "title": "Welding Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Welding Technology",
+   "printed": "welding-technology",
+   "address": "https://catalog.msjc.edu/instructional-programs/welding-technology/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of welding safety practices and procedures as outlined by AWS and NCCER. Identify and explain the different welding processes, their applications, and the materials they are suitable for.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Interpret welding symbols and technical drawings to determine welding requirements. Explain the principles and techniques of heat control and its impact on welding quality.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Set up and operate welding equipment for various processes, such as shielded metal arc welding (SMAW), gas metal arc welding (GMAW), and flux-cored arc welding (FCAW). Apply proper welding techniques to join different types of metal using specified welding processes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze welding defects and determine their causes, such as improper heat control or electrode selection. Inspect and evaluate welds for compliance with AWS and NCCER quality standards.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Plan and execute welding procedures for complex projects, considering factors such as joint design, material selection, and welding process optimization. Fabricate welded structures or components based on blueprints, specifications, and welding codes.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Assess the quality of welds using non-destructive testing methods, such as visual inspection, radiography, or ultrasonic testing. Evaluate welding procedures and make recommendations for process improvements or optimization.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate professionalism and ethical behavior in the workplace, adhering to industry standards and codes of conduct. Communicate effectively with team members, supervisors, and clients regarding welding projects, progress, and challenges.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Implement proper safety protocols and procedures to mitigate hazards associated with welding, including personal protective equipment (PPE) usage and fire prevention measures. Evaluate work environments for potential safety risks and implement corrective actions.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45688",
+   "title": "Cybersecurity",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the college puts it in the department Computer/Information Systems",
+   "printed": "computer-information-systems",
+   "address": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Research and apply industry reference models and best practices in order to improve process designs.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Assess, manage, and control IT risks.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Demonstrate working effectively as a member of the team to accomplish common goals.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+     "lines": [
+      11
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers.",
+     "lines": [
+      12
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql through kb/migrations/.apply: its Mt. San Jacinto College statement empties the 113 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_mt_san_jacinto_20261227'.",
+ "live_check_before": null,
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_mt_san_jacinto_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 113,
+  "with_outcomes": 113,
+  "outcomes": 594
+ },
+ "live_select_result": null
+}

@@ -121,7 +121,13 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Develop an awareness of the history, diversity, and cultural significance of dance.",
+    "Apply knowledge and skills gained to new and varied situations through dance expression.",
+    "Discover and evaluate movement through the use of aesthetic tools gained.",
+    "Compose, perform and evaluate works of artistic expression.",
+    "Examine anatomical ideas and discover the connections required to demonstrate depth of knowledge and technical ability."
+   ],
    "careers": [
     "teaching"
    ]
@@ -398,5 +404,64 @@
    "Page notes it is highly recommended that students enroll in a technique class every semester (no specific courses)."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Dance",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/dance/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Dance",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "dance"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop an awareness of the history, diversity, and cultural significance of dance.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply knowledge and skills gained to new and varied situations through dance expression.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Discover and evaluate movement through the use of aesthetic tools gained.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Compose, perform and evaluate works of artistic expression.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Examine anatomical ideas and discover the connections required to demonstrate depth of knowledge and technical ability.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

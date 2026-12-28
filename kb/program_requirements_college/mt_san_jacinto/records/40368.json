@@ -128,7 +128,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Design an educational plan that focuses on attaining an AA/AS or other requirements for transfer.",
+    "Analyze social and cultural issues that inform an understanding of civic responsibility and encourage involvement in the college and local communities as mentors or leaders.",
+    "Develop academic skills (reading, writing, oral, and study) that will demonstrate their ability to be successful in a higher education environment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -358,5 +362,50 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Puente Program",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/puente-program/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Puente Program",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "puente-program"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design an educational plan that focuses on attaining an AA/AS or other requirements for transfer.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze social and cultural issues that inform an understanding of civic responsibility and encourage involvement in the college and local communities as mentors or leaders.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop academic skills (reading, writing, oral, and study) that will demonstrate their ability to be successful in a higher education environment.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

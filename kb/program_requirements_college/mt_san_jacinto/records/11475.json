@@ -120,7 +120,19 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+    "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+    "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+    "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+    "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+    "Research and apply industry reference models and best practices in order to improve process designs.",
+    "Assess, manage, and control IT risks.",
+    "Demonstrate working effectively as a member of the team to accomplish common goals.",
+    "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+    "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+    "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers."
+   ],
    "careers": [
     "Cisco Certified Network Associate",
     "computer networking"
@@ -191,5 +203,106 @@
    "Careers taken from the overview: 'prepare a student to become a Cisco Certified Network Associate and for a career in computer networking'; the first is a certification/job title, which a reviewer may wish to check."
   ]
  },
- "extracted_run": "38748837644"
+ "extracted_run": "38748837644",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Computer/Information Systems",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Computer/Information Systems",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "computer-information-systems"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize that a system consists of people, procedures, hardware, software, and data within a global environment.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply systems concepts in the investigation, evaluation, and resolution of information technology problems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize how the very large amounts of data collected by modern organizations can be used to review, redesign, and improve processes.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Employ applications software and software tools in the application of information technologies to help individuals, groups, and organizations achieve their goals.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze existing processes based on interviewing, observation, documentation, analysis and other similar methods.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Research and apply industry reference models and best practices in order to improve process designs.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Assess, manage, and control IT risks.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Demonstrate working effectively as a member of the team to accomplish common goals.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Analyze technical information, as well as listen effectively to, communicate orally with, and prepare memos, reports and documentation for a wide range of audiences.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Investigate and assess new sources of information and learning opportunities to stay abreast of emerging information and computing technologies.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "List career paths related to the program of study, as well as any qualifications and/or professional certifications that may be associated with those careers.",
+    "lines": [
+     12
+    ]
+   }
+  ]
+ }
 }

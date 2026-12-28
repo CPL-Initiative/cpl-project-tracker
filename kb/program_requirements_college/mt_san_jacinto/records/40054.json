@@ -143,7 +143,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply Sociological concepts and theoretical perspectives as they relate to modern daily life.",
+    "Define and apply various Sociological concepts and theory to oral and/or written presentation of evaluated work.",
+    "Define Sociology, its concepts and theoretical perspectives to oral and/or written presentation of evaluated work.",
+    "Explore connections between institutional and societal (domestically and globally) developments in Sociology.",
+    "Identify the various types of careers available with an undergraduate and/or graduate degree in Sociology."
+   ],
    "careers": []
   },
   "blocks": [
@@ -362,5 +368,64 @@
    "No program learning outcomes or careers are printed in the text; a 'Career Exploration' tab heading appears but its content is not in the text."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Sociology",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/sociology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Sociology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "sociology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply Sociological concepts and theoretical perspectives as they relate to modern daily life.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Define and apply various Sociological concepts and theory to oral and/or written presentation of evaluated work.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Define Sociology, its concepts and theoretical perspectives to oral and/or written presentation of evaluated work.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explore connections between institutional and societal (domestically and globally) developments in Sociology.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify the various types of careers available with an undergraduate and/or graduate degree in Sociology.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

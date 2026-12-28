@@ -122,7 +122,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Membership (enrollment and retention) of the Honors Program accurately reflects the demographic diversity of the college and community. This includes ethnicity, gender, sexual orientation, age, socioeconomic status, first generation, geographic distribution, and veteran populations.",
+    "Honors courses will incorporate academically rigorous research as part of the honors experience. This will be reflected in honors course outlines of record including research as a central component, and through the participation of faculty at conferences, presentations, performances and publications and membership in professional organizations.",
+    "Honors Students and Faculty serve as leaders within and outside of the college. This includes SI, Tutoring, Mentors, SGA, PTK, committee service and chairs, Senate, community involvement, and participation in regional and national organizations (including Honors).",
+    "Honors students participate in activities on and off campus that enrich their college experience, including service learning and community volunteerism. Honors faculty participate in professional development activities that enrich the Honors Program and their students.",
+    "Honors students and faculty will engage in positive transgressive behavior that encourages innovative research and willingness to take risks with scholarship.",
+    "The Honors Program will promote holistic well-being of the students and faculty. This includes support of the health centers, the offering of counseling, support services information, and personal enrichment workshops and through the individual and personal interactions and mentoring within the program."
+   ],
    "careers": []
   },
   "blocks": [
@@ -254,5 +261,71 @@
    "The Career Exploration tab content was not included in the text; no careers or program learning outcomes are printed."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_worded_for_something_else",
+  "confidence": 30,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_words_of_something_else",
+  "why": "the page prints the college's plans for its Honors Enrichment Program",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/honors-enrichment-program/",
+   "heading": "Learning Outcomes",
+   "printed_title": "Honors Enrichment Program",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "honors-enrichment-program"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Membership (enrollment and retention) of the Honors Program accurately reflects the demographic diversity of the college and community. This includes ethnicity, gender, sexual orientation, age, socioeconomic status, first generation, geographic distribution, and veteran populations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Honors courses will incorporate academically rigorous research as part of the honors experience. This will be reflected in honors course outlines of record including research as a central component, and through the participation of faculty at conferences, presentations, performances and publications and membership in professional organizations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Honors Students and Faculty serve as leaders within and outside of the college. This includes SI, Tutoring, Mentors, SGA, PTK, committee service and chairs, Senate, community involvement, and participation in regional and national organizations (including Honors).",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Honors students participate in activities on and off campus that enrich their college experience, including service learning and community volunteerism. Honors faculty participate in professional development activities that enrich the Honors Program and their students.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Honors students and faculty will engage in positive transgressive behavior that encourages innovative research and willingness to take risks with scholarship.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "The Honors Program will promote holistic well-being of the students and faculty. This includes support of the health centers, the offering of counseling, support services information, and personal enrichment workshops and through the individual and personal interactions and mentoring within the program.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

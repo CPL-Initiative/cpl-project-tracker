@@ -143,7 +143,11 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Pass all eight areas in the ASE certification.",
+    "Complete all NATEF (National Automotive Technician Education Foundation) task sheets.",
+    "Prepare to enter the workforce in the automotive industry"
+   ],
    "careers": []
   },
   "blocks": [
@@ -205,5 +209,50 @@
    "No program learning outcomes or careers are printed in the text. The Career Exploration tab's content is not included."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Automotive/Transportation Technology, as Automotive Technology",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/automotive-transportation-technology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Automotive/Transportation Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "automotive-transportation-technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Pass all eight areas in the ASE certification.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Complete all NATEF (National Automotive Technician Education Foundation) task sheets.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Prepare to enter the workforce in the automotive industry",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

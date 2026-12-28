@@ -121,7 +121,13 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Evaluate the complex interrelationship between individual American Indian cultures and the history of invasion, immigration and settlement by others in North and South America.",
+    "Analyze the interrelationship between human societies and their physical environment.",
+    "Recognize the validity of people’s variable language histories and experiences.",
+    "Utilize the scientific method in observations of human attributes (biology, behavior, language, artifacts).",
+    "Analyze the interrelationship between the history, beliefs, and cultural distinctions as they are depicted in oral and written literatures."
+   ],
    "careers": []
   },
   "blocks": [
@@ -290,5 +296,64 @@
    "No program learning outcomes or careers are printed in the text (Career Exploration tab content not included)."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department American Indian Studies",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/american-indian-studies/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "American Indian Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "american-indian-studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Evaluate the complex interrelationship between individual American Indian cultures and the history of invasion, immigration and settlement by others in North and South America.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze the interrelationship between human societies and their physical environment.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize the validity of people’s variable language histories and experiences.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Utilize the scientific method in observations of human attributes (biology, behavior, language, artifacts).",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze the interrelationship between the history, beliefs, and cultural distinctions as they are depicted in oral and written literatures.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

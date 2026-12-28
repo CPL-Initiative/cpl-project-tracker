@@ -143,7 +143,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and analyze arguments presented in philosophical texts using philosophical tools, methodologies, and ideas.",
+    "Critically assess and evaluate arguments related to metaphysics, epistemology, and ethics for their validity, soundness, and cogency.",
+    "Formulate and defend arguments through the evaluation of both personal viewpoints and opposing perspectives, demonstrated in college-level writing, employing philosophical tools.",
+    "Analyze and evaluate the contributions of philosophers from both Western and non-Western traditions, considering their ideas within appropriate social, cultural, and historical contexts."
+   ],
    "careers": []
   },
   "blocks": [
@@ -300,5 +305,57 @@
    "Program Map tab (62 units) is a recommended sequence, not requirements; not recorded as blocks."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Philosophy",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/philosophy/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Philosophy",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "philosophy"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and analyze arguments presented in philosophical texts using philosophical tools, methodologies, and ideas.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Critically assess and evaluate arguments related to metaphysics, epistemology, and ethics for their validity, soundness, and cogency.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Formulate and defend arguments through the evaluation of both personal viewpoints and opposing perspectives, demonstrated in college-level writing, employing philosophical tools.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze and evaluate the contributions of philosophers from both Western and non-Western traditions, considering their ideas within appropriate social, cultural, and historical contexts.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

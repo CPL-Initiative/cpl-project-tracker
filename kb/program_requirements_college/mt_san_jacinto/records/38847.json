@@ -153,7 +153,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students through persistence will develop problem solving skills in science thinking both critically and abstractly about issues using science as the foundation for understanding.",
+    "Students will gain scientific awareness with a flexible approach including a willingness to change perspectives and an ability to weigh alternative options while staying rooted in the understanding of their impact as local, national, and global citizens.",
+    "Students will apply past knowledge to new scientific situations, being able to think abstractly regarding science and communicate this newfound knowledge in the language of science and the scientific method.",
+    "Students will achieve literacy in the language of science and the scientific method, demonstrating a willingness to respond with wonderment and awe with regards to the physical and biological principles of science, and gather data through all senses.",
+    "Students will learn hands-on skills in the laboratory, demonstrate how to measure and collect data from experiments with accuracy and precision, and think critically about the results."
+   ],
    "careers": []
   },
   "blocks": [
@@ -428,5 +434,64 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Biology",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/biology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Biology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "biology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students through persistence will develop problem solving skills in science thinking both critically and abstractly about issues using science as the foundation for understanding.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will gain scientific awareness with a flexible approach including a willingness to change perspectives and an ability to weigh alternative options while staying rooted in the understanding of their impact as local, national, and global citizens.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will apply past knowledge to new scientific situations, being able to think abstractly regarding science and communicate this newfound knowledge in the language of science and the scientific method.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will achieve literacy in the language of science and the scientific method, demonstrating a willingness to respond with wonderment and awe with regards to the physical and biological principles of science, and gather data through all senses.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will learn hands-on skills in the laboratory, demonstrate how to measure and collect data from experiments with accuracy and precision, and think critically about the results.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

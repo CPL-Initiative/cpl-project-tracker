@@ -121,7 +121,11 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+    "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+    "Identify and solve business problems, assess results, and determine alternative courses of action."
+   ],
    "careers": [
     "administrative assistant",
     "executive secretary",
@@ -233,5 +237,50 @@
    "No program learning outcomes printed in the text."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Business/Office Administration",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Business/Office Administration",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "business-office-administration"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communicate effectively through appropriate modes of communication (listening, speaking, reading, writing) as they pertain to the business environment with emphasis on the use of computer technology.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze data to determine relevant information needed to produce reports, visual presentations, and other business documents.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and solve business problems, assess results, and determine alternative courses of action.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

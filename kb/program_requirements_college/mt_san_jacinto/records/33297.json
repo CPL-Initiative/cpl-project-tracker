@@ -166,7 +166,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze, apply, and communicate economic principles and polices.",
+    "Demonstrate an understanding of the workings of the US economy and its institutions in a global context.",
+    "Identify, evaluate, and solve economic problems.",
+    "Assess benefits and costs of economic decision-making"
+   ],
    "careers": []
   },
   "blocks": [
@@ -437,5 +442,57 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Economics",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/economics/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Economics",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "economics"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze, apply, and communicate economic principles and polices.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of the workings of the US economy and its institutions in a global context.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify, evaluate, and solve economic problems.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assess benefits and costs of economic decision-making",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }
