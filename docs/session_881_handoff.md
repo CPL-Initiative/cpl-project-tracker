@@ -114,6 +114,8 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 - **ASKED SAM at 5:35 AM PT, unanswered:** shall the 301 M-ID titles change to the plainer ones at least half of their courses already use? Change none before a typed yes. On a yes: worktree `ladders`, `claude/m-id-titles-s880`; rebuild the plan and the migration with the floor at half, merge, `.apply`, then a site build. The 78 under half stay.
 - **#5669** is documents only (ready, low risk, merges by itself): the CPL Pathways lane with #5665 live, the governance lane, the plan. Worktree `front`.
 - **#5667** still waits for COBIx's verdict at 13:53Z (Ready line 13:22Z). `main` is green on `c21b1c99c`.
+- **COBIx CLEARED #5667** at 13:55Z (*No blockers* on `e342593b4`); the workflow merges it. **Then at once, in `links`:** `git merge origin/main`; the one conflict is two import lines at the top of `kb/exhibit_repoint.py`: keep both (`from _exhibit_title_spacing import find_title, normalize_title, shared_spellings` and `from curator_label import is_person`); run the three tests; push; mark #5668 ready; the Ready line once `test` is green.
+- **COBIx's follow-up on #5667, not a blocker:** `build_rows` in `kb/_sync_credential_catalog.py` should refuse one joined spelling (`lower(btrim())`) that lands on two rows, beside its duplicate-title check, or an exhibit's students could count under two credentials (0 such today). Carry it with the mend of `kb/_build_roep_display.py`.
 - **Check-in:** 15:03Z (`trig_01DFZV4FpLd5HPVe7Uppxksx`), with the request log's turn.
 
 ## NEWEST STATE, 174 (Dec 28, 13:32Z by the clock, after the 11th compact)
