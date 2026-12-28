@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 224 (Dec 28, 18:23Z): REQUEST ADOPT AND THE RECORDS ARE IN; THE SITE BUILD IS ASKED FOR NEXT
+
+- **Merged 18:21Z:** [#5677](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5677) (Request Adopt, `b2eef031e`) and [#5681](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5681) (fifteen rulings, `215456bef`). **Seven human commits now follow the last checkpoint** (`4fcb07438`), so the next checkpoint is due (light: lint, lanes moved, handoff, memory rows, status).
+- **Site build:** ask again when no *Commons data on main* run is left (background `byv09cgp8` waits for that), then hold every merge until it ends. CER procedures runs once a day at 07:47Z, so it will not collide twice.
+- **Read by me, both sound:** #5682 (`8efb657f6`, green; the week's figures match my own count of the saved pages of December 21 and 28: 23 colleges, students 118, 27, 17; applied 294, 104, 81; transcribed 56) and #5683 (`5fbee9332`, the label rule keeps an outcome that only opens like a label). **Next on both:** the *Ready for COBIx review* line while they stay drafts, and mark them ready only when the site build has ended.
+- **Re-grounded after the 22nd compact** (18:21Z); the line on #3358 is comment 8159974797.
+- **Left to look at live:** Request Adopt, the titles (*Marine Biology* BIOL M1126, *Business Etiquette* BSOT M1093), one of the 220 programs.
+
 ## NEWEST STATE, 223 (Dec 28, 18:18Z): THE SITE BUILD FAILED ON ITS LAST STEP; NOTHING WAS PUSHED
 
 - **Run 52349809045 ended red at 18:17Z.** It built twice (main had changed 110 of its inputs), then its push was refused because *CER procedures run* had just pushed `049e1a3f5`; the second rebase met conflicts in `kb/exhibits_review.json`, `kb/status/commons.json` and `library/adult-ed-cpl-starting-points/caep_core.json`. The titles are live in the data and **not on the site yet**.
