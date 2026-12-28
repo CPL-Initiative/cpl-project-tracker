@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 276 (Dec 28, 22:13Z): NUMBERS 31 TO 60 ARE WITH SAM
+
+- **The list is final: 563 numbers, 1,372 courses** (`scratchpad/twocourse/list.json`, `batch_1.md` to `batch_19.md`, `check.txt`). Noncredit versions go along; off-season courses stay out of team cards (new numbers 560 to 563; 343 and 462 have new homes). **31 to 60 are 93 courses**, sent to Sam as a numbered table with one question: *Should I move the 93 courses in numbers 31 to 60?* Nothing moves before a typed yes; answers are kept in `answers.json`.
+- **To settle before their batches:** 188 with 442, and 301 with 103, send one course's two versions to different homes; 138: College of the Canyons NC.FIRT 048A's text looks misplaced; 32: Grossmont ES 238 also serves as off-season practice; 15 (already yes): Lassen PEAC 11D is an off-season course, so ask Sam about that one course before the moves are made.
+- **Titles that stop fitting after the moves** (Sam's own yes needed): MUSI M1470, PHIL M1056, KINE M1610, KINE M1890, and ATHL M1257, whose courses are mostly team courses.
+
 ## NEWEST STATE, 275 (Dec 28, 22:10Z): THE CHIPS' PICTURES WAIT ON ONE FACT
 
 - **I looked at the certification pictures: the design is right.** Held back from Sam for one fact: CompTIA Security+ and Network+ read *Could request* on Allan Hancock's cards, though colleges already credit both. Asked of the helper (`a25d2bb85b202377f`): a certification any college credits never reads *Could request*; the count of such chips; a test; new pictures. Then to Sam, with the go asked for. The *Adopt* word's 10 pixel rule: yes.
