@@ -821,12 +821,27 @@ training agency is 0.60 confident — keep them separate.
 `kb/_auto_merge_worklist.py` — DRY-RUN planner for bulk-applying the
 dependable suggested-merge lanes (anchored same-title + cross-college
 singleton mints; band-purity/same-college/dismissal/contested gates; titles
-regularized deterministically via `_normalize_common_titles.normalize` + the
-Honors rule; write shape mirrors the CCR Confirm button, never a discipline
+picked by `kb/common_title.py`, the title most of the merged card's courses
+print; write shape mirrors the CCR Confirm button, never a discipline
 row). Receipts + the applied plan + audit trail: `kb/automerge_out/<date>/`
 (plan.json `_status` restamped APPLIED; apply_log.json). Cohort marker
 `reviewer_email='automerge-v1@bot'` — the second-look / bulk-revert handle.
 Pattern doc: `docs/kb-notes/playbook-gated-bulk-autocuration.md`.
+
+**An M-ID carries the title most of its colleges use (2026-12-28).** Until that
+day this planner took the longest member title, so EMST M1058 read "Emergency
+Medical Technician (Santa Clara County EMS Approved)" over 53 courses of 58
+titled "Emergency Medical Technician". `kb/_mid_titles.py` judged 15,436 M-IDs
+and wrote its plan to `kb/mid_titles_out/2026-12-28/plan.json`: 379 titles
+change, 1,258 wait with a reason, and each row holds the share of courses and a
+0 to 100 confidence. C-ID and CCN titles, and every title a person saved, stay
+as they are. A title sits in two places, and the plan names which: the live
+`kb_curation` row (`unified_title`, changed by the migration) and
+`kb/coci_minted_courses.json` (`common_title`, changed by `--apply`). The
+decision of 2026-12-24 to build no daily rule (`cluster_title_drift`,
+`d-cluster-title-drift-not-built-s875`) stands: it measured titles that share no
+word with their members, 28 of 7,995. This was one pass over a different fault,
+a title that adds a word few member courses use.
 
 `kb/coci_title_corrections.json` — the COCI source-correction queue: raw
 college course titles carrying encoding artifacts (mojibake), repaired for
