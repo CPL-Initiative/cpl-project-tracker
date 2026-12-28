@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 208 (Dec 28, 17:26Z): SAM ON THE SECOND VERSION, TYPED ABOUT 9:26 AM PT
+
+- **Sam's words:** *"looks great! love the seal and downward light. take out the sun since we have the downward light and add a bit of gray tone to the mountains and faint topo map lines...maybe the sky gets just a touch lighter as it approaches the ridgeline..."* Praise and four changes; not yet a go to build COBI live.
+- **Version 3, in hand** (`scratchpad/front_mock`, last page version 1798478459-aecd): no sun (the group `#sun`, its gradient, `sun()`, the glow in `.noon`, the kept space in `names()`), so the lit side of each mountain faces the upper left; grayer greens, browns and granite, with the key marks and the table's bars to match; each summit's own contour lines from the elevation tiles (`scratchpad/sierra`, a new `contours.py` beside `skylines.py`), one height apart on every mountain as on a map; the sky lighter toward the ridgeline. Then contrast, the accessibility check, the pictures, the page, the vault copy.
+- **#5679** (the titles): green on every check and clean at 17:25Z; it merges by itself. Next steps in the block below.
+
 ## NEWEST STATE, 207 (Dec 28, 17:24Z): THE MOCK'S SECOND VERSION IS WITH SAM; THREE THINGS WAIT ON OTHERS
 
 - **The mock:** updated 17:20Z (version 1798478459-aecd), told to Sam with the question *Should I build COBI's live front end from this mock?* No answer yet, so nothing in COBI changes. Its source is in the vault, `04-projects/cpl-initiative/20261228_cobi_front_end_mock/` (vault 1125, merged). To update the page: build there or in `scratchpad/front_mock`, then `publish_files` with that version as `base_version`.
