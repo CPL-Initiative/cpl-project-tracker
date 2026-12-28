@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 277 (Dec 28, 22:14Z): SAM'S YES TO NUMBERS 31 TO 60
+
+- **Sam, typed Dec 28 about 2:14 PM PT:** *"Move 31 to 60"*, on my question *Should I move the 93 courses in numbers 31 to 60 to these homes?* Kept in `answers.json`. With numbers 1 to 30 (101 courses: Lassen PEAC 11D in number 15 is an off-season course and stays on KINE M1854, told to Sam) that makes **194 courses in 60 numbers**.
+- **Next:** read 61 to 90 against the descriptions (`my_read.py 61 75 125`, then `76 90`), settle anything unsound, send them as a table. **Start the plan for the approved moves now**, the way the 825 folds went (#5600, #5625): a dry run, the rows, a receipt with its undo, COBIx's review.
+
 ## NEWEST STATE, 276 (Dec 28, 22:13Z): NUMBERS 31 TO 60 ARE WITH SAM
 
 - **The list is final: 563 numbers, 1,372 courses** (`scratchpad/twocourse/list.json`, `batch_1.md` to `batch_19.md`, `check.txt`). Noncredit versions go along; off-season courses stay out of team cards (new numbers 560 to 563; 343 and 462 have new homes). **31 to 60 are 93 courses**, sent to Sam as a numbered table with one question: *Should I move the 93 courses in numbers 31 to 60?* Nothing moves before a typed yes; answers are kept in `answers.json`.
