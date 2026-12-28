@@ -85,6 +85,11 @@ at the top of each piece of work so Sam can change the dial before it runs.
    nobody writes a tar. A worker cannot open a second worktree, so a new branch gets a fresh worker
    (`p-harness-keeps-worker-in-its-worktree-s714`). Remove a checkout only when its worker is finished for good: a
    worker cannot be resumed once its checkout is gone.
+   **A small change takes a light worktree (friction #5599):** a full checkout is about 1.8 GB, and about 20 of them
+   stopped `git worktree add` with *No space left on device* mid-PR. A helper whose change touches a few files runs
+   `git worktree add --no-checkout ../x -b <branch> origin/main`, then `git -C ../x sparse-checkout set --no-cone
+   '/<path>' ...` and `git -C ../x checkout`: a few KB, not 1.8 GB. A change that runs builders or tests over `kb/`
+   still takes a full one.
    **A clone is never a full clone (Sam, 2026-11-19):** the conductor and every worker clone `cpl-project-tracker`
    with `git clone --filter=blob:none`, or `--depth=1` when history is not needed. `scripts/repo_size_guard.py` reads a
    partial clone through one fetch (#3543).
