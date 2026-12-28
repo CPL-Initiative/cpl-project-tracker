@@ -20,11 +20,14 @@ pinned on the ask's own figures with a unit case:
     title word "College" names another field and the description reads as Electricity). It stays Music, waiting.
   - MUSI M1617 "Commercial/Jazz Theory and Musicianship" is out of M's scope on main too (no signal names Commercial
     Music), so it stays waiting for that reason; its title's "both" call, the ask's reason, is pinned as a unit case.
+These cards, and the count of cards each rule decides, are read from a run with nobody's ruling in it (unruled): a card
+leaves the pile the day a person rules on it, and the rule does not change with that.
 
 Self-recall (second reader on #3513): M's two word lists are a title matcher, so they are scored on every trusted
 Music and Commercial Music card (a person or the subject map set the field): no wrong call, at least 40 right. G
 makes no call on the held-out decided cards (no decided card meets its bar), so its only evidence is the sample the
-PR reads; the test prints that count so the empty pass shows.
+PR reads; the test prints that count so the empty pass shows. A songwriting title is a both call: M's Commercial Music
+words claimed it until Sam ruled MUSI M1405, Songwriting 1, Music on 2026-12-26.
 
 A move needs its code: the apply refuses a move whose card's SUBJ4 is not the new field's (rule M's MUSI moves to
 Commercial Music, MUSC), so the field's most common code stays MUSC; the moves go to a re-mint worklist. The undo
@@ -120,6 +123,7 @@ for t, call in (("Recording Arts", "Commercial Music"), ("The Music Business", "
                 ("Studio Band", "neither"), ("American Popular Music", "Music"),
                 ("History of Rap and Hip-Hop", "Music"), ("Live Sound", "Commercial Music"),
                 ("Electronic Music Ensemble", "both"), ("Intro to MIDI", "Commercial Music"),
+                ("Songwriting 1", "both"), ("Contemporary Songwriting", "both"),
                 ("Beginning Recorder", "neither"), ("Recorder Ensemble", "Music"),
                 ("Records and Record Labels", "Commercial Music"), ("Instrument Restringing", "neither")):
     check("(M) title call: %r -> %s" % (t, call), M.split_call(t) == call, M.split_call(t))
@@ -139,10 +143,15 @@ for fix in (False, True):
     ctx = M.context(inp)
     before = dict(M.run(inp, ("FPR",), ctx))
     after = dict(M.run(inp, M.DEFAULT_RULES, ctx))
-    runs[tag] = (inp, before, after)
+    named = dict(M.run(M.unruled(inp)))
+    runs[tag] = (inp, after, named)
     g = [c for c, r in after.items() if r["rule"] == "G"]
     m = [c for c, r in after.items() if r["rule"] == "M"]
-    check("(%s) ⭐ G and M decide cards on the committed data" % tag, len(g) >= 50 and len(m) >= 20, (len(g), len(m)))
+    # About half of what each decided on 2026-12-28 (G 203 and 232, M 60 and 71). On the pile G was 12 rulings from its
+    # old floor of 50 that day, with nothing wrong with the rule.
+    decides = Counter(r["rule"] for r in named.values())
+    check("(%s) ⭐ G and M decide cards on the committed data" % tag, decides["G"] >= 100 and decides["M"] >= 30,
+          (decides["G"], decides["M"]))
     changed = [c for c in after if (after[c]["band"], after[c]["discipline"]) != (before[c]["band"], before[c]["discipline"])]
     check("(%s) ⭐ every change G and M make is waiting -> auto-accept, by G or M" % tag,
           all(before[c]["band"] == "waiting" and after[c]["band"] == "auto_accept" and after[c]["rule"] in ("G", "M")
@@ -177,7 +186,7 @@ for fix in (False, True):
     # rebuild), so G never needs to decide it. The guard is the outcome: accepted with the guess kept, and when G
     # decides, it is marked G with its note. A G card that drops to waiting or loses its guess still fails.
     for mid in ("CRIM M1173", "AUTO M1036"):
-        r = after.get(mid, {})
+        r = named[mid]
         by_g = r.get("rule") == "G" and r.get("note", "").startswith("Kept as %s: the colleges" % r.get("guess"))
         by_base = r.get("rule") == "" and r.get("base") == "auto_accept"
         check("(%s) ⭐ G: %s is accepted, guess kept, marked G (or the base score accepts it on its own)" % (tag, mid),
@@ -185,45 +194,50 @@ for fix in (False, True):
               json.dumps(r)[:300])
     # S839: the Batch-1 content remint (#4893) cross-listed MUSI M1036 with a person-reviewed Music row, so the MUSIC
     # code now lands as Music in practice (5 of 8) and MUSI M1046 lost the split penalty: 79 -> 87, over G's bar. The
-    # guard is the rule's outcome either side of the bar: under 80 it waits; at 80 or more G accepts it, Music kept.
-    r = after["MUSI M1046"]
+    # guard is the rule's outcome either side of the bar: under 80 it waits; at 80 or more G accepts it, Music kept, or
+    # the base score does where its description reads as Music (S880: it does with nobody's ruling in the run).
+    r = named["MUSI M1046"]
     waits = int(r["score"]) < M.AUTO and r["band"] == "waiting" and r["rule"] == ""
     by_g = (int(r["score"]) >= M.AUTO and r["band"] == "auto_accept" and r["rule"] == "G" and r["base"] == "waiting"
             and r.get("note", "").startswith("Kept as Music: the colleges"))
-    check("(%s) MUSI M1046 stays Music: waiting under 80, or accepted by G at 80 or more, guess kept" % tag,
-          r["discipline"] == r["guess"] == "Music" and (waits or by_g), json.dumps(r)[:300])
-    r = after["ARTS M1002"]
+    by_base = r["band"] == r["base"] == "auto_accept" and r["rule"] == ""
+    check("(%s) MUSI M1046 stays Music: waiting under 80, or accepted at 80 or more, guess kept" % tag,
+          r["discipline"] == r["guess"] == "Music" and (waits or by_g or by_base), json.dumps(r)[:300])
+    r = named["ARTS M1002"]
     check("(%s) ARTS M1002 is not decided by G and stays Art" % tag, r["rule"] != "G" and r["discipline"] == "Art")
-    r = after["MATH M9037"]
+    r = named["MATH M9037"]
     # S811: the card now carries its members' COCI description, which agrees with Mathematics, so with the membership
     # fix the base score accepts it on its own (no rule G or M). Either way G never decides it and it stays Mathematics.
     check("(%s) ⭐ MATH M9037 stays waiting, or the base score accepts it as Mathematics on its description" % tag,
           r["rule"] == "" and r["discipline"] == "Mathematics"
           and (r["band"] == "waiting" or (r["base"] == "auto_accept" and r["band"] == "auto_accept")), r)
     for mid in ("MUSI M1085", "MUSI M1159"):
-        r = after.get(mid, {})
+        r = named[mid]
         check("(%s) ⭐ M: %s moves to Commercial Music, marked M" % (tag, mid),
               r.get("band") == "auto_accept" and r.get("rule") == "M" and r.get("discipline") == "Commercial Music"
               and r.get("note") == M.M_NOTES["Commercial Music"], json.dumps(r)[:300])
-    r = after["MUSI M1226"]
+    r = named["MUSI M1226"]
     check("(%s) MUSI M1226 stays Music" % tag, r["discipline"] == "Music" and r["band"] in ("waiting", "auto_accept"))
-    r = after["MUSI M1617"]
+    r = named["MUSI M1617"]
     check("(%s) ⭐ MUSI M1617 stays waiting as Music" % tag, r["band"] == "waiting" and r["discipline"] == "Music" and r["rule"] == "")
 
-inp, _b, after = runs["fix"]
+inp, after, named = runs["fix"]
 check("(fix) MATH M9037 is held back by the noncredit guard, unless the base score already accepts it (S811)",
-      after["MATH M9037"].get("g_left", "").startswith("noncredit") or after["MATH M9037"]["base"] == "auto_accept")
+      named["MATH M9037"].get("g_left", "").startswith("noncredit") or named["MATH M9037"]["base"] == "auto_accept")
 
 # ── self-recall ──
-tally = Counter()
+tally, wrong = Counter(), []
 for cid, (d, _t, rec) in inp.trusted.items():
     if d not in M.M_PAIR:
         continue
-    call = M.split_call(M.display_title(cid, rec, inp.cur))
+    title = M.display_title(cid, rec, inp.cur)
+    call = M.split_call(title)
     tally["right" if call == d else "wrong" if call in M.M_NOTES else "no call"] += 1
+    if call in M.M_NOTES and call != d:
+        wrong.append("%s %s: called %s, filed %s" % (cid, title, call, d))
 check("(recall) ⭐ M's word lists on the trusted Music and Commercial Music cards: no wrong call, at least 40 right "
       "(%d right, %d wrong, %d no call)" % (tally["right"], tally["wrong"], tally["no call"]),
-      tally["wrong"] == 0 and tally["right"] >= 40, dict(tally))
+      tally["wrong"] == 0 and tally["right"] >= 40, wrong[:5])
 with contextlib.redirect_stdout(io.StringIO()):
     cal = M.calibrate(inp, M.DEFAULT_RULES)
 g_cal, m_cal = cal["per_rule"].get("G", {}), cal["per_rule"].get("M", {})

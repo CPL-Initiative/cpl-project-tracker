@@ -246,6 +246,17 @@ function mount(opt) {
   p = CF({ dead: (u) => /discipline_bulk_confirm/.test(u) && !/course_id=in/.test(u) }); await p.open();
   check("(C) when the saved courses cannot be read as the round opens, it says so and each save still reads them", /could not be read/.test(p.all()), p.all().slice(-400));
 
+  /* The first batch confirmed in full, as the file read on Dec 28, 2026: batch1_ids is an empty list, and the job goes on. */
+  const allDone = (rows) => { const f = by(rows.map((r) => Object.assign({}, r, { batch1: 0 }))); f["kb/status/commons.json"].rows[0].facts.to_confirm.batch1_ids = []; return f; };
+  p = CF({ files: allDone(SUBJ) }); await p.open();
+  check("(C) ⭐ with the first batch confirmed in full the round goes on, the surest subject first, one way to confirm each", p.item() === "PHYS Physics" && !/first batch|two ways|re-mint waits/.test(p.all()) && !!p.btn("Save: confirm PHYS Physics for its 1 course"), p.all().slice(0, 300));
+  await p.press(p.key("s")); await p.press(p.key("s")); await p.press(p.key("s"));
+  check("(C) ⭐ at the batch's end the list beside it holds every course that waits, never no rows under a first batch", p.rows() === 6 && /: 6 rows, the courses that wait for a confirm\. /.test(p.line()), p.rows() + " " + p.line());
+  p = CF({}); await p.open(); await p.press(p.key("s")); await p.press(p.key("s")); await p.press(p.key("s"));
+  check("(C) while a first batch waits, the list at the batch's end is that batch", p.rows() === 1 && /: 1 row, the first batch, the courses the next content re-mint waits on\. /.test(p.line()), p.rows() + " " + p.line());
+  p = CF({ files: allDone(SUBJ.map((r) => ({ code: r.code, discipline: r.discipline, cards: r.cards }))) }); await p.open();
+  check("(C) ⭐ a file that names no course and no first batch leaves the whole list showing, with the job beside it", p.rows() === HELD.rows.length + MORE.length && /This list cannot show its items as rows, so the whole list shows/.test(p.line()), p.rows() + " " + p.line());
+
   /* (D) doubt: the ruling and the subject that makes it land, in one request. */
   const DB = { "kb/ccr_doubt.json": { cards: [{ id: "BIOL M1001", title: "Course 1", discipline: "Biology", colleges: 3, members: 4, desc: [["Chemistry", 0.26], ["Biology", 0.24], ["Physics", 0.1]], votes: { Physics: 9 } }, { id: "BIOL M1002", title: "Course 2", discipline: "Biology", colleges: 1, members: 1, desc: [["Physics", 0.2], ["Biology", 0.6]] }] } }, DT = (o) => mount(Object.assign({ job: "doubt", files: DB }, o));
   p = DT({}); await p.open();

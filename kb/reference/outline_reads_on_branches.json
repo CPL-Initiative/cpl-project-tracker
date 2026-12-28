@@ -12,6 +12,15 @@
    "slugs": "imperial_valley"
   },
   {
+   "path": "kb/course_outcomes/lmc/read_52238070430_p1of1.json",
+   "at": "2026-12-28T06:24:20Z",
+   "wanted": 75,
+   "slice": 75,
+   "trial": false,
+   "branch": "claude/slo-los_medanos-s880n",
+   "slugs": "los_medanos"
+  },
+  {
    "path": "kb/course_outcomes/trial_52115204957/read.json",
    "at": "2026-12-27T13:28:55Z",
    "wanted": 459,

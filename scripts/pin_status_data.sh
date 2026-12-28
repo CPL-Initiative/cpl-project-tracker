@@ -30,13 +30,20 @@ cobi_admin_surface.js
 docs/reference/dependency_map.md'
 # Paths one build writes together (one set per line, prefixes split by spaces): restored whole or not at all, below.
 # The Stories sync writes the story page, its photos and the showcase's stories.json together (scripts/stories_sync.py);
-# the showcase page stays out: it is built from the metrics files, which restore with it. The Credentials card's counts
+# the showcase page stays out: its figures come from the metrics files (PAGE_BUILDERS, below). The Credentials card's counts
 # in kb/status/commons.json are the catalog's rows counted again (commons_credentials_card C7): #4958 committed the
 # file by hand, the pin set the catalog back, and C7 went red on every shard that read them (S824). A set also names its
 # builder and what a person edits that it counts: #5510 changed how kb/_build_commons_status.py counts the skills, the
 # pin put the older count back beside the new test, and C7 went red on main (S879, run 51917882271).
 BUILT_SETS='library/my-cpl-story/ scripts/innovation_showcase/stories.json
 kb/status/commons.json kb/it_ai_credential_catalog.json kb/_build_commons_status.py library/adopt/credential_skills.json'
+# Builders of a page whose figures come from the held data and whose words come from files people edit (one per line; each
+# takes --check). #5619 changed one line of the innovation showcase, the daily build then moved its figures, and the pin
+# put the figures back beside the newer page, so its fresh-build check went red on main (2026-12-28, run 52205644167).
+# Holding the figures current instead would split them from the fact sheet's files, which other tests compare. So a page
+# that matched its builder on the tree as checked out is built again from the held data. One that did not match is left
+# as it is, and its own test says so.
+PAGE_BUILDERS='scripts/innovation_showcase/build.py'
 
 say() { echo "pin_status_data: $*"; [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "- $*" >> "$GITHUB_STEP_SUMMARY"; return 0; }
 open_() { echo "::notice::pin_status_data: $* (tests read the tree as checked out)"; exit 0; }
@@ -115,9 +122,18 @@ run() {
     for f in "${gone[@]}"; do echo "would remove $f (added by a bot after the pin)"; done
     rm -rf "$stage"; say "dry run at pin ${pin:0:8}: ${#keep[@]} to restore, ${#gone[@]} to set aside"; exit 0
   fi
+  local b matched=''
+  for b in $PAGE_BUILDERS; do
+    [ -f "$b" ] && python3 "$b" --check >/dev/null 2>&1 && matched="$matched $b"
+  done
   for f in "${keep[@]}"; do mkdir -p "$(dirname "$f")"; cp -- "$stage/$f" "$f"; restored=$((restored + 1)); done
   for f in "${gone[@]}"; do rm -f -- "$f"; removed=$((removed + 1)); done
   rm -rf "$stage"
+  for b in $matched; do
+    python3 "$b" --check >/dev/null 2>&1 && continue
+    if python3 "$b" >/dev/null 2>&1; then say "built the pages of $b again from the held data"
+    else say "$b cannot build from the held data: its pages stay as checked out"; fi
+  done
   say "held the data at pin ${pin:0:8} ($n commits behind this tree's main): $restored file(s) restored, $removed bot-added file(s) set aside"
 }
 
