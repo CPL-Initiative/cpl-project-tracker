@@ -1,7 +1,7 @@
 ---
 title: "SkyView / the CCR curation interface — lane state"
 created: 2026-08-28
-updated: 2026-12-23
+updated: 2026-12-28
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -38,6 +38,8 @@ keyboard path. **`#skyview` OPENS AS THE SKY** since S239 — **Sky · Globe** a
 places to stand on ONE canvas. A course opens its outline of record (S235); a
 staged move is marked on the course itself (S239).
 
+**The header is being rebuilt (Sam, Dec 28: *"new mock of skyview looks lovely!"*, `r-skyview-header-one-look-night-and-day-sam-2026-12-28`):** one blue look by night and by day, white words, no boxes, a gold line under what is on, light menus, one row (`claude/skyview-header-s880`; no pull request yet).
+
 **College filter (S766, Sam 2026-12-02).** *College:* in the Show row, a searchable multi-select on both
 faces, with **Highlight** (default: chosen colleges' points ringed, the rest faded) and **Isolate** (only
 theirs drawn; `showSig` carries it). The URL holds it (`#skyview?college=norco-college&mode=isolate`).
@@ -69,7 +71,7 @@ Cañada College is written clean by both builders since S870. "X Credit" folds i
 **DONE (#5354, 2026-12-23):** SkyView opens on Pan; Move is one click; Esc lets go of a carried course; Undo (Ctrl+Z)
 takes unsaved drops back one at a time; the closest zoom is four times closer.
 
-**Swept end to end** (`npm run sweep`; not in `js-tests.yml`): verbatim in [`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *Moved from the lane (S792 checkpoint 2)*.
+**Swept end to end** (`npm run sweep`; not in `js-tests.yml`), and **the UI pass of S351** (guard `tests/ccr_skyview_first_light.test.js`): verbatim in [`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *Moved from the lane (S792 checkpoint 2)*.
 
 ⚠️ **`prototype/skyview.html` IS GENERATED — edit `ccr_universe.js` (behavior and
 markup) or `ccr_atlas_v1.html` (CSS), then `python3 prototype/build_ccr_atlas.py`.**
@@ -121,10 +123,6 @@ verdict**); **Isolate** is a toggle; the phone header is 114px at 390×844 (map
 86%) and pinch zooms; a question typed in the search box becomes a map selection
 AND answers in a `role="status"` panel inside the search form.
 
-⚠️ Session-by-session narrative for all of the above lives in
-[`docs/ccr_atlas_lessons.md`](../../ccr_atlas_lessons.md) — this file states
-current truth, so do not re-inflate it with a log.
-
 ## C-ID/CCN pattern folds (S766)
 
 **RULED (Sam, 2026-12-02 3:35 PM PT; COBIx's recommendation approved 4:18 PM PT):** a course built on a C-ID/CCN
@@ -175,8 +173,6 @@ emit from, a radius, and a ghost lifetime. ⚠️ Do **not** "fix" it in `island
 `healShow` depends on it. Two different empties; only one is Sam's.
 
 ⚠️ The Pages deploy prunes `docs/`: hand a sheet over as an artifact link.
-
-**UI pass (S351)** (guard `tests/ccr_skyview_first_light.test.js`): verbatim in [`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *Moved from the lane (S792 checkpoint 2)*.
 
 ## NEXT
 

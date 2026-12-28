@@ -624,3 +624,23 @@ while a pathway is open, and accepted that the statewide search retires with *Al
 ## Moved from INDEX.md, *Update history* (S880, fifth checkpoint)
 
 - **2026-12-26, S879 (Sky 879), fifth checkpoint, light:** the student rows stay and the daily counts already exist (Sam); item 12, parts 1 to 3; the Vision Statement and the two linked drawings are live. Handoff: `session_880_handoff.md`.
+
+## Moved from lanes/my-college-action-page.md (S880, sixth checkpoint)
+
+**NEXT, in order:** ① *Request Adopt* on its own page, the last of the four in [the plan](plans/cpl_pathways_live_build.md). ② The title rule learns *UC 7 Course Pattern*, so College of the Desert 44854 and Diablo Valley 46431 leave the count too, to 19,992 ([#5675](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5675), with COBIx; high risk, because a database workflow runs that file). ③ The parts the walk never pressed (a course's outcomes chip, a row under Credentials, a hand-mapped bachelor's degree past its opening, the downloads, dark, a phone past three pages, the signed-in views), one by one; then the walk's own pull request (`scripts/pathways_walk.js`, which must open `/programs`; `pathways-walk.yml`; label `cobix-review`), once `settled()` stops waiting 45 seconds on a page with no figure cards. **Later, for Sam:** may pay from the Centers of Excellence show on pathways beyond the ironworkers'? Its reuse terms are not confirmed, so the career stop is built without pay.
+
+On the front page, Moreno Valley's Emergency Management now stands in place of Santa Ana's Occupational Therapy Assistant.
+
+## Moved from lanes/program-requirements-harvest.md (S880, sixth checkpoint)
+
+- **ROUND 5 IS A DRAFT ([#5674](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5674)), nothing applied:** 549 of the 585 records at the five colleges that set one list for a department (Victor Valley, El Camino, Mt. San Jacinto, Sierra, Cañada), 2,666 outcomes, most at confidence 50 or 75. **NEXT:** two older tests that pin whole record files, COBIx's review, then its apply in a pull request of its own (`kb/migrations/2026-12-27_s880_plo_round_5.sql`). Its other 36 wait in `rechecks` (`kb/program_outcomes_leads.json`) with the 133 whose college prints none of their own, for the 2027-28 catalogs. None found at Mt. San Antonio (125); Southwestern (51) and Clovis (44) refuse the read, and nobody asks again; North Orange's 81 stay Sam's.
+
+## Moved from lanes/skyview-ccr-interface.md (S880, sixth checkpoint)
+
+⚠️ Session-by-session narrative for all of the above lives in
+[`docs/ccr_atlas_lessons.md`](ccr_atlas_lessons.md) — this file states
+current truth, so do not re-inflate it with a log.
+
+## Moved from INDEX.md, *Update history* (S880, sixth checkpoint)
+
+- **2026-12-26, S879 (Sky 879), sixth checkpoint, light:** the slide deck and its Cerritos ironworker pathway, the seal, the CPL type chips, 62 clearer labels and students per credential saved nightly are live; a nightly database check is in review. Handoff: `session_880_handoff.md`.
