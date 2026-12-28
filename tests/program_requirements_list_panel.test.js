@@ -104,7 +104,7 @@ const COMMONS_DOC = { schema: 1, rows: [{ key: "requirements", title: "Common Pr
   issues: [{ n: 3380, words: "programs active in COCI whose record fails a check", open: "#program-requirements/list/fail" },
     { n: 3349, words: "programs active in COCI with no record yet", open: "#program-requirements/list/unread" }] }] };
 function full(r) {
-  return Object.assign(r, { _light: false, checked: true, checked_by: "ashley@rccd.edu", checked_at: "2026-10-20T17:00:00Z", measure: "units",
+  return Object.assign(r, { _light: false, checked: true, checked_by: "A reviewer", checked_at: "2026-10-20T17:00:00Z", measure: "units",
     total_min: 18, total_max: 18, catalog_year: "2026-2027", source_url: "https://example.edu/welding",
     record: { blocks: [
       { name: "Required core", rule: "all", courses: [{ code: "WELD 101", units: 4 }, { code: "WELD 102", units: 4, alternatives: [{ code: "WELD 103" }] }] },
@@ -158,7 +158,7 @@ function titleBtn(d, title) { const r = rowOf(d, title); return r && r.querySele
   const p = panel(t.d);
   check("(5) ⭐ a title opens the panel, named for the program", !!p && txt(t.d.getElementById("prl-panel-t")) === "Program: Welding Technology"
     && /Los Angeles Valley College/.test(txt(p.querySelector(".prl-pn-meta"))) && /Control number 10001/.test(txt(p.querySelector(".prl-pn-meta"))));
-  check("(5) the record's checks in words, and who confirmed it", /A person confirmed it, ashley@rccd\.edu/.test(txt(p.querySelector(".prl-pn-dec")))
+  check("(5) the record's checks in words, and who confirmed it", /A person confirmed it, A reviewer\b/.test(txt(p.querySelector(".prl-pn-dec")))
     && /every listed course placed/.test(txt(p.querySelector(".prl-pn-dec"))) && /units: they add up to the printed total/.test(txt(p.querySelector(".prl-pn-dec"))));
   const ct = p.querySelector("#prl-pn-courses");
   const crow = ct ? Array.from(ct.querySelectorAll("tbody tr")).map((r) => Array.from(r.children).map(txt).slice(2).join(",")) : [];
@@ -174,6 +174,16 @@ function titleBtn(d, title) { const r = rowOf(d, title); return r && r.querySele
     && /TOP code 0956\.50/.test(txt(panel(t.d).querySelector("details.prl-pn-more"))) && /decides nothing/.test(txt(panel(t.d).querySelector("details.prl-pn-more"))));
   check("(5) the panel carries the record, so no word sends it to Program records (S574)",
     !Array.from(panel(t.d).querySelectorAll("button")).some((b) => /Program records/.test(txt(b))));
+
+  // Signed out, the page reads the day of a check and no name: both lines keep their words.
+  const RN = withFull(); delete RN[0].checked_by;
+  const tn = tab({ commons: COMMONS_DOC, records: RN });
+  await settle();
+  titleBtn(tn.d, "Welding Technology").click(); await settle();
+  const pn = panel(tn.d);
+  check("(5) ⭐ signed out, the confirmed line keeps its day and carries no name", /^A person confirmed it 2026-10-20 17:00Z\. Courses:/.test(txt(pn.querySelector(".prl-pn-dec"))),
+    txt(pn.querySelector(".prl-pn-dec")).slice(0, 90));
+  check("(5) and the source line still says it was read against the catalog", /; read against the catalog\./.test(txt(pn)) && !/read against the catalog by/.test(txt(pn)));
 
   // ── (6) a light record, an unread program ──
   const tl = tab({ recordsFail: true });

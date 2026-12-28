@@ -83,7 +83,7 @@
   function fetchUpdates() {
     if (typeof fetch !== "function") return Promise.resolve([]);
     return fetch(
-      SUPABASE_URL + "/rest/v1/item_updates?select=id,item_type,item_id,body,author,created_at,edited_at&order=created_at.desc",
+      SUPABASE_URL + "/rest/v1/item_updates?select=id,item_type,item_id,body,created_at,edited_at&order=created_at.desc",
       { headers: { apikey: SUPABASE_ANON } }
     ).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   }

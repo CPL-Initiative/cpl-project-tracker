@@ -191,8 +191,8 @@ const posts = dom => dom._calls.filter(c => c.opts.method === "POST" && c.url.in
   check("(f) it posts with the reviewer's token, not the anon key",
     p.length && p[0].opts.headers.Authorization === "Bearer aaaa.bbbb.cccc");
   const raw = JSON.parse(row.raw || "{}");
-  check("(f) raw names the drafter, the approver, the edit and the sources",
-    raw.generated_by === "activity_summaries.js" && raw.approved_by === "map@rccd.edu" && raw.edited === true
+  check("(f) raw names the drafter, the edit and the sources",
+    raw.generated_by === "activity_summaries.js" && raw.edited === true
       && raw.draft === "Draft for Activity 3." && raw.sources.item_updates.join() === "24,23,22,25");
   check("(f) the cards are told to repaint", dom._events.some(d => d && d.key === "activity:3"));
   check("(f) the posted card reads Posted and closes", cards[0].getAttribute("data-state") === "posted"

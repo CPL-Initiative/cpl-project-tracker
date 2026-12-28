@@ -23,8 +23,8 @@
  *     Redraft asks again. Nothing posts by itself.
  *
  * The posted row: author = the reviewer's email (as the RACI composer writes
- * it); raw = JSON naming the drafter, the approver, the model, whether the
- * reviewer edited the draft, and the item_updates and projects rows it drew on.
+ * it); raw = JSON naming the drafter, the model, whether the reviewer edited
+ * the draft, and the item_updates and projects rows it drew on.
  * card_updates.js then paints it on the header (the `cpl-item-updated` event).
  *
  * Writes: item_updates INSERT only (RLS: is_allowed_reviewer() OR
@@ -167,7 +167,7 @@
       var mine = g.subUpdates.filter(function (u) { return u.item_id === p.id; }).slice(0, UPDATES_PER_SUB);
       mine.forEach(function (u) {
         used.item_updates.push(u.id);
-        lines.push("    " + fmtDate(u.created_at) + (u.author ? " (" + u.author + ")" : "") + ": " + clip(u.body, BODY_CAP));
+        lines.push("    " + fmtDate(u.created_at) + ": " + clip(u.body, BODY_CAP));
       });
       if (!mine.length && p.latest_update) {
         lines.push("    " + (p.update_date ? fmtDate(p.update_date) + ": " : "") + clip(p.latest_update, BODY_CAP));
@@ -198,7 +198,6 @@
         generated_by: "activity_summaries.js",
         drafted_by: "Claude, through the report proxy",
         model: model || W.MODEL,
-        approved_by: email || null,
         drafted_at: draftedAt || null,
         edited: text !== draft,
         draft: text !== draft ? draft : undefined,
@@ -228,7 +227,7 @@
 
   function loadData() {
     return Promise.all([
-      sbGet("item_updates?select=id,item_type,item_id,body,author,created_at&order=created_at.desc&limit=2000"),
+      sbGet("item_updates?select=id,item_type,item_id,body,created_at&order=created_at.desc&limit=2000"),
       sbGet("projects?select=id,name,workplan_activity,status,percent_complete,latest_update,update_date,kpi_unit"),
       sbGet("workplan_goals?select=activity_id,kind,row_type,name,"
         + "yr_2025_26,yr_2026_27,yr_2027_28,yr_2028_29,yr_2029_30,"

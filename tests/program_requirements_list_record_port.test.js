@@ -120,7 +120,7 @@ const COMMONS_DOC = { schema: 1, rows: [{ key: "requirements", title: "Common Pr
   issues: [{ n: 3380, words: "programs active in COCI whose record fails a check", open: "#program-requirements/list/fail" },
     { n: 3349, words: "programs active in COCI with no record yet", open: "#program-requirements/list/unread" }] }] };
 function full(r) {
-  return Object.assign(r, { _light: false, checked: true, checked_by: "ashley@rccd.edu", checked_at: "2026-10-20T17:00:00Z", measure: "units",
+  return Object.assign(r, { _light: false, checked: true, checked_by: "A reviewer", checked_at: "2026-10-20T17:00:00Z", measure: "units",
     total_min: 18, total_max: 18, catalog_year: "2026-2027", source_url: "https://example.edu/welding",
     record: { blocks: [
       { name: "Required core", rule: "all", courses: [{ code: "WELD 101", units: 4 }, { code: "WELD 102", units: 4, alternatives: [{ code: "WELD 103" }] }] },

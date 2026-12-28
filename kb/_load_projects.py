@@ -149,7 +149,7 @@ def load_projects_full() -> tuple[list[dict], str, str]:
 # fatal: on any failure the generator simply sees an empty overlay (all projects
 # active), and the committed kb/project_lifecycle.json is BOTH the offline
 # fallback AND the "noted in the KB" ledger that syncs into the Obsidian vault.
-_LIFECYCLE_COLUMNS = "project_id,state,reason,updated_by,updated_at"
+_LIFECYCLE_COLUMNS = "project_id,state,reason,updated_at"
 
 
 def _fetch_lifecycle_supabase() -> list[dict]:
@@ -277,7 +277,7 @@ def load_item_updates() -> dict[str, dict]:
 
 
 def load_project_lifecycle() -> dict[str, dict]:
-    """Return {project_id: {state, reason, updated_by, updated_at}} for every
+    """Return {project_id: {state, reason, updated_at}} for every
     Tabled/Archived project. Tries Supabase first (service key) and, on success,
     refreshes the committed kb/project_lifecycle.json ledger; on any failure
     (no key, outage) falls back to that committed ledger; if neither is
@@ -304,7 +304,6 @@ def load_project_lifecycle() -> dict[str, dict]:
         out[str(pid)] = {
             "state": state,
             "reason": r.get("reason") or "",
-            "updated_by": r.get("updated_by") or "",
             "updated_at": r.get("updated_at") or "",
         }
     return out

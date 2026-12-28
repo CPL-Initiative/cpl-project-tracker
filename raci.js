@@ -26,6 +26,9 @@
     { k: "C", label: "Consulted",   desc: "Two-way input" },
     { k: "I", label: "Informed",    desc: "Kept in the loop" }
   ];
+  // The columns the tab shows, asked for by name (reads, and what a save answers with).
+  var RACI_SELECT = "item_type,item_id,raci";
+  var UPDATE_SELECT = "id,item_type,item_id,body,created_at,edited_at";
   // Top-level Activities — derived from the live CPL_DATA snapshot
   // (activity_kpis[].activity_id / activity_name), which regenerates from the
   // Supabase workplan_goals Activity rows. So a rename on the Annual Workplan
@@ -397,8 +400,8 @@
   function load(cb) {
     state.sess = getSession() || teamSession();
     state.items = buildItems();
-    Promise.all([sbGet("team_members?select=*&order=sort_order,name"), sbGet("item_raci?select=*"),
-      sbGet("item_updates?select=*&order=created_at.desc"),
+    Promise.all([sbGet("team_members?select=*&order=sort_order,name"), sbGet("item_raci?select=" + RACI_SELECT),
+      sbGet("item_updates?select=" + UPDATE_SELECT + "&order=created_at.desc"),
       sbGet("project_lifecycle?select=project_id,state")])
       .then(function (res) {
         state.members = res[0] || [];
@@ -433,13 +436,32 @@
   function names(arr) { return (arr || []).map(function (m) { return m && m.name ? m.name : m; }); }
   function hasAny(r) { return !!(r && ((r.R || []).length + (r.A || []).length + (r.C || []).length + (r.I || []).length)); }
 
+  // One row per item: change it where it stands, and add it when the item has none yet. The
+  // change answers with the key of the row it found, so an empty answer means there is none.
+  // If another editor's add lands first, this one answers 409 and the change is made on their row.
+  function writeRaci(row) {
+    var at = "item_raci?item_type=eq." + encodeURIComponent(row.item_type) +
+      "&item_id=eq." + encodeURIComponent(row.item_id) + "&select=item_id";
+    function change() {
+      return sbWrite("PATCH", at, { raci: row.raci, updated_by: row.updated_by, updated_at: row.updated_at },
+        "return=representation");
+    }
+    return change().then(function (r) {
+      if (!r.ok) return r;
+      return r.json().catch(function () { return []; }).then(function (found) {
+        if (found && found.length) return r;
+        return sbWrite("POST", "item_raci", row, "return=minimal")
+          .then(function (added) { return added.status === 409 ? change() : added; });
+      });
+    });
+  }
   function saveRaci(item, raciObj) {
     var key = item.type + ":" + item.id;
     var prev = state.raci[key];
     var row = { item_type: item.type, item_id: item.id, raci: raciObj,
       updated_by: (state.sess && state.sess.email) || null, updated_at: new Date().toISOString() };
     state.raci[key] = raciObj; // optimistic
-    return sbWrite("POST", "item_raci?on_conflict=item_type,item_id", row, "resolution=merge-duplicates")
+    return writeRaci(row)
       .then(function (r) {
         // Roll back the optimistic state on failure so the UI reflects reality
         // (don't leave a change that didn't persist looking saved).
@@ -485,7 +507,7 @@
 
   // ─── Copy-RACI modal (copy one row's R/A/C/I onto other rows) ──────────────
   // v1 = REPLACE: each selected target's R/A/C/I is overwritten with a deep
-  // copy of the source's. One upsert per target (saveRaci on item_type,item_id).
+  // copy of the source's. One save per target (saveRaci on item_type,item_id).
   function openCopyRaci(source) {
     if (!state.sess) { alert("Sign in (CCCCO MAP) to copy RACI."); return; }
     var src = raciFor(source);
@@ -631,7 +653,7 @@
   function postUpdate(item, body, raw) {
     var row = { item_type: item.type, item_id: item.id, body: body, raw: raw || null,
       author: (state.sess && state.sess.email) || null };
-    return sbWrite("POST", "item_updates", row, "return=representation").then(function (r) {
+    return sbWrite("POST", "item_updates?select=" + UPDATE_SELECT, row, "return=representation").then(function (r) {
       if (!r.ok) throw new Error("save failed (" + r.status + ")");
       return r.json().catch(function () { return [row]; });
     });
@@ -655,7 +677,7 @@
   // used to backfill row ids after a POST whose representation didn't return one.
   function refetchUpdates(item) {
     var k = item.type + ":" + item.id;
-    return sbGet("item_updates?select=*&item_type=eq." + encodeURIComponent(item.type) +
+    return sbGet("item_updates?select=" + UPDATE_SELECT + "&item_type=eq." + encodeURIComponent(item.type) +
       "&item_id=eq." + encodeURIComponent(item.id) + "&order=created_at.desc")
       .then(function (rows) { if (Array.isArray(rows)) state.updates[k] = rows; })
       .catch(function () {});
@@ -761,7 +783,7 @@
         if (!text) { msg.textContent = "Nothing to save."; return; }
         msg.textContent = "Saving…"; save.disabled = true;
         postUpdate(item, text, null).then(function (rows) {
-          var rec = (rows && rows[0]) || { body: text, author: (state.sess && state.sess.email) || null, created_at: new Date().toISOString() };
+          var rec = (rows && rows[0]) || { body: text, created_at: new Date().toISOString() };
           var k = item.type + ":" + item.id;
           (state.updates[k] = state.updates[k] || []).unshift(rec);
           ta.value = ""; msg.textContent = "Saved."; save.disabled = false; paintHist(); render();
