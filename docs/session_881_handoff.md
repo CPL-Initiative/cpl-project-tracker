@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 215 (Dec 28, 17:43Z): ONE BLUE SKY ALL ACROSS (THE MOCK'S FIFTH VERSION)
+
+- **Sam, about 9:42 AM PT:** *"lets lose the sky drama on the right side of the view and stick with the left side blue sky all across. it lets the downward light do it's work and doesn't distract..."* (`r-front-end-plain-blue-sky-all-across-sam-2026-12-28`). Done: the painting shows only in the First Light greeting; every college name is white and stands in clear sky (`refine12.py` to `refine14.py`); contrast and accessibility pass in eight states. The front's helper was told at once.
+- **Open with Sam:** should the written name change from COBI to Cobi too (asked 9:42 AM PT; the default is no change).
+- **Owed:** the vault copy of the mock's `page.html`, `code.js`, `build.py` and the new letter mark with its builder (`logo/cobi_tile.svg`, `logo/make_logo.py` from `scratchpad/logo/final_c.py`), in one vault pull request.
+- **Waiting:** site build 52349809045 (a background wait reports it); then mark #5677 ready, look live at the titles, tell Sam.
+
 ## NEWEST STATE, 214 (Dec 28, 17:40Z): THE 284 TITLES ARE LIVE IN THE DATA; THE SITE BUILD IS RUNNING
 
 - **Titles:** #5680 merged 17:36:22Z, run 52349122369 applied, receipt `db1879eb1`, backup `public.kb_curation_backup_m20261228173824`. One live SELECT: 284 rows, 284 changed, md5 `3c4ee9121b65eeee8dc1c0440c357185`, the same as the receipt's titles. **Site build 52349809045** asked 17:40Z. When it ends: look live (BIOL M1126 *Marine Biology*, BSOT M1093 *Business Etiquette*), tell Sam, then the list of courses on the wrong card; the receipt's `applied` line goes in the docs pull request.
