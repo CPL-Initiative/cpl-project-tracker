@@ -104,7 +104,7 @@
     var l = K.listed(on, college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i }); }), foot = F.el("p", "cplps-more");
     if (by === "here" && f.here > 1) foot.appendChild(F.word("See all " + num(f.here) + " with credit", go({ f: "here" })));
     if (college && f.adopt > 1) foot.appendChild(F.word("See all " + num(f.adopt) + " with a course to open", go({ f: "adopt" })));
-    foot.appendChild(F.word(f.all > 1 ? "See all " + num(f.all) + " programs" : "See it in a list", go({ list: true })));
+    foot.appendChild(F.next(f.all > 1 ? "See all " + num(f.all) + " programs" : "See it in a list", go({ list: true })));   // a real button (Sam, 2026-12-28)
     K.fill(V.programs, [K.heading(college && f.adopt ? "Programs with courses to open" : key === "here" ? "Programs where credit counts" : "Programs"), say && quiet(say), l.ul, foot,
       f.uncounted && !ctx.counting ? quiet(words().many(f.uncounted, "program") + (f.uncounted === 1 ? " is" : " are") + " not counted yet.") : null]);
   }
