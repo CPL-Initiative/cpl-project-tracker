@@ -263,11 +263,13 @@
         credit: (l === "associate" && carryWords(by.certificate)) || (l === "bachelor" && p.link.carries ? "The associate degree’s credit carries in" : "") || creditWords(p) };
       put(l, o);
     });
-    var at = k.at || levelOf((rec || k).award), way = k.way && k.way.stops.filter(function (s) { return String(s.control_number) === open; })[0];
-    if (!k.at && way) at = way.level === "noncredit" ? "before" : way.level;
+    var at = own(out, k.at) || levelOf((rec || k).award), way = k.way && k.way.stops.filter(function (s) { return String(s.control_number) === open; })[0];
+    if (!own(out, k.at) && way) at = way.level === "noncredit" ? "before" : way.level;
     out.forEach(function (s) { s.at = s.key === at; if (!s.to && !s.credit) s.credit = UNREAD; });
     return out;
   }
+  // The stop an address names, where this pathway has that stop and the stop a view of its own; else "", the program itself.
+  function own(list, at) { return at && list.some(function (s) { return s.to && s.to.stop === at; }) ? at : ""; }
   function count(list) { var all = {}; list.forEach(function (x) { x.codes.forEach(function (c) { all[c] = 1; }); }); return Object.keys(all).length; }
   function merge(stop, rec) { var o = {}, x; for (x in stop) o[x] = stop[x]; ["title", "award", "measure", "record", "display"].forEach(function (f) { if (rec[f] != null) o[f] = rec[f]; }); return o; }
   function chooses(blocks) { return (blocks || []).some(function (b) { return b.option_group || (b.rule !== "all" && b.rule !== "recommended"); }); }
@@ -618,7 +620,7 @@
     if (k.rec) geAreas(k).forEach(function (a) { now.rows[a.code] = true; });
     // While the next record is read, the pathway's stops stay as they were, with the one just pressed marked.
     var list = k.rec || !was || !k.way || was.way !== k.way.id ? stops(k) : was.stops.map(function (s) { var o = {}; for (var x in s) o[x] = s[x]; o.at = k.at ? s.key === k.at : (s.programs || []).some(function (p) { return p.control === k.control; }); return o; });
-    now.stops = list; now.way = k.way ? k.way.id : ""; now.beside = el("div"); now.shares = el("div");
+    now.stops = list; now.at = own(list, k.at); now.way = k.way ? k.way.id : ""; now.beside = el("div"); now.shares = el("div");
     if (k.bare) box.appendChild(el("div", "cplpy-bare", [el("h2", null, head(k).title), el("p", null, head(k).lead)]));
     if (k.note) box.appendChild(el("p", "cplpy-note", k.note));
     now.have = haveRow(); now.path = path(list);
@@ -641,11 +643,12 @@
   // the stops take them in, and nothing the reader has open moves.
   function refresh(k) {
     if (!now || !now.box.isConnected || now.k.rec !== k.rec) return;
-    now.k = k; now.stops = stops(k); now.way = k.way ? k.way.id : "";
+    var were = now.at;
+    now.k = k; now.stops = stops(k); now.at = own(now.stops, k.at); now.way = k.way ? k.way.id : "";
     var had = now.path.contains(document.activeElement), p = path(now.stops), at = p.querySelector("[aria-current]");
     now.sheet.replaceChild(p, now.path); now.path = p;
     if (had && at) at.focus({ preventScroll: true });
-    if (k.at) paintMain(); else paintWay();
+    if (now.at || were) paintMain(); else paintWay();
   }
   function paintWay() {
     var k = now.k, row = siblings(k, here()), stack = k.P.stack(k.rec);
@@ -723,11 +726,11 @@
     F.clear(m);
     function add() { Array.prototype.forEach.call(arguments, function (n) { if (n) m.appendChild(n); }); }
     if (!k.rec) { add(h2(k.award ? stopTitle(now.p, head0(k)) : k.title || head0(k)), k.failed ? big(k.failed) : reading(), k.failed && k.again ? el("p", null, [F.word("Try again", k.again)]) : null); return; }
-    var h = (k.hand && k.hand.stops && k.hand.stops[k.at]) || null;
-    if (k.at === "before") before(add, k, h, s);
-    else if (k.at === "apprenticeship") apprenticeship(add, k, h);
-    else if (k.at === "career") career(add, k, h, s);
-    else if (k.at === "bachelor" && h) bachelor(add, k, h);
+    var h = (k.hand && k.hand.stops && k.hand.stops[now.at]) || null;
+    if (now.at === "before") before(add, k, h, s);
+    else if (now.at === "apprenticeship") apprenticeship(add, k, h);
+    else if (now.at === "career") career(add, k, h, s);
+    else if (now.at === "bachelor" && h) bachelor(add, k, h);
     else program(add, k, s);
     paintWay();
   }
@@ -819,7 +822,7 @@
   // The other programs at this stop, as words; the one on screen is marked.
   function siblings(k, s) {
     var ps = s.programs || [];
-    if (ps.length < 2 || k.at) return null;
+    if (ps.length < 2 || now.at) return null;
     var row = el("div", "cplpy-pick cplpy-with", [el("span", "lab", "In this pathway")]);
     row.setAttribute("role", "group"); row.setAttribute("aria-label", s.name + " in this pathway");
     ps.forEach(function (p) {
@@ -1070,15 +1073,15 @@
   function line(k) {
     if (now && now.adding) return "Tick what you have. The page marks the rows it matches and counts the courses left.";
     if (!k.rec) return "Each stop shows the courses it asks for and the credit that counts.";
-    var p = facts(k.rec), several = stops(k).length > 1;
-    if (k.at === "before") return "This stop is credit you can bring in. The next stops show where it goes.";
-    if (k.at) return "The gold dot marks where you are. Every stop opens.";
+    var p = facts(k.rec), list = stops(k), several = list.length > 1, at = own(list, k.at);
+    if (at === "before") return "This stop is credit you can bring in. The next stops show where it goes.";
+    if (at) return "The gold dot marks where you are. Every stop opens.";
     if (!k.student) return p.adopt ? "Look for the word Adopt. Those courses could take one more credential." : p.here ? "The CPL mark shows the courses that training can earn." : "Every course is listed under the requirement it meets.";
     if (now && now.k.rec === k.rec && now.count && (ticks(k).groups.length || ticks(k).codes.length)) return "Your rows are marked. Get credit opens the college’s credit page.";
     return p.here ? "Start with the line just below. Add what you have, and the page counts the courses left." : several ? "The gold dot marks where you are. Every stop opens." : "Every course is listed under the requirement it meets.";
   }
 
   var W = { words: { amount: amount, block: blockWords, lanes: laneWords, group: groupWords, level: levelOf, award: awardShort, big: bigWords, stop: stopTitle, short: short, of: of, many: many, spell: spell, said: said, upper: upper, lower: lower, tidy: tidy, key: key },
-    draw: draw, refresh: refresh, stops: stops, head: head, line: line, listed: listed, eachHere: eachHere, facts: facts, credentials: credentials, left: function () { return left(now.k); } };
+    draw: draw, refresh: refresh, stops: stops, head: head, line: line, listed: listed, eachHere: eachHere, facts: facts, credentials: credentials, at: function () { return now ? now.at : ""; }, left: function () { return left(now.k); } };
   window.CPL_PATHWAYS_WAY = W;
 })();

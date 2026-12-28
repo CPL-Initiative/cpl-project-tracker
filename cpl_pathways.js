@@ -3653,10 +3653,13 @@
     }
     var college = rec.college, late = stackCache.colleges[college] === undefined || certCache.colleges[college] === undefined;
     drawWay(root, rec, rec, note ? { note: note } : null);
-    var token = roepOpening;
-    function landed() { if (token === roepOpening && page.rec === rec) refreshWay(); }
-    if (late) { stackFor(college).then(function () { return readWayFigures(college, rec.control_number); }).then(landed); certsFor(college).then(landed); }
-    else readWayFigures(college, rec.control_number).then(function (any) { if (any) landed(); });
+    var token = roepOpening, certs = certsFor(college), figures = stackFor(college).then(function () { return readWayFigures(college, rec.control_number); });
+    function mine() { return token === roepOpening && page.rec === rec; }
+    function landed() { if (mine()) refreshWay(); }
+    if (late) { figures.then(landed); certs.then(landed); }
+    else figures.then(function (any) { if (any) landed(); });
+    // An address can name a stop this pathway lacks: with every file in, the page is the program itself, and so is its address.
+    if (wayAt) Promise.all([figures, certs]).then(function () { if (mine() && wayAt && wayUp() && !wayPage().at()) { wayAt = ""; writeAddress(true); } });
   }
 
   // ── Directory card renderer ───────────────────────────────────────────────
@@ -5186,7 +5189,8 @@
       else renderProgram(holder, it.prog, live, liveNote);
     }
     function showList() {
-      shownIdent = "none"; shownItem = null; wayAt = "";
+      shownIdent = "none"; shownItem = null;
+      if (!wantPath) wayAt = "";   // a stop an address names waits with its program, which the table's list brings
       picker.row.hidden = false;
       roepOpening++;
       clearNode(body);

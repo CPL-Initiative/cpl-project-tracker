@@ -108,6 +108,19 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("(a) and names itself in the header", p.title() === "Automotive Technology" && /Santa Ana College/.test(parts(p).lead), [p.title(), parts(p).lead]);
   p.w.close();
 
+  // Arrived at by its own address, a stop opens: its program is known only once the table's list lands.
+  p = await V.open({ hash: at(NORCO, "50003", "/career/public"), records: RECORDS, ladders: WAY });
+  check("⭐ (a) a stop opens from its own address", p.at() === at(NORCO, "50003", "/career/public") && parts(p).heading === "Career" && /^Career/.test(parts(p).stop), [p.at(), parts(p).heading, parts(p).stop]);
+  await click(p, parts(p).stops[1]);
+  check("⭐ (a) and its program is a step from it", p.at() === at(NORCO, "50003") && parts(p).heading === "Ironworking Fundamentals", [p.at(), parts(p).heading]);
+  p.w.close();
+  // An address can name a stop its pathway lacks, or one that opens another page: the program itself, and its own address.
+  for (const [college, control, stop, ladders] of [[NORCO, "50001", "bachelor", WAY], [NORCO, "50001", "apprenticeship", WAY], [SANTA, "04207", "career", null], [SANTA, "04207", "before", null]]) {
+    p = await V.open({ hash: at(college, control, "/" + stop + "/public"), records: RECORDS, ladders: ladders || { "santa_ana.json": { programs: { "04207": {} }, pathways: [] } } });
+    check("⭐ (a) /" + stop + " where the pathway has no such view opens the program, its dot and its address", p.at() === at(college, control) && /^Associate degree/.test(parts(p).stop) && /^Associate degree/.test(parts(p).heading) && parts(p).tiles.length > 1, [p.at(), parts(p).stop, parts(p).heading]);
+    p.w.close();
+  }
+
   // ── (b) hours, and what nobody has counted ──
   p = await V.open({ hash: at(CERR, "41001"), records: RECORDS, ladders: { "cerritos.json": { programs: {}, pathways: [] } } });
   let page = txt(p.root.querySelector(".cplpy"));
@@ -206,6 +219,12 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   await p.landWays();
   check("⭐ (g) the stops join in", names(p).length === 5 && p.title() === "Welding Management", [names(p), p.title()]);
   check("⭐ (g) and nothing a reader has open moves: the same list, the same tick, the same rows", side(p) === list && list.querySelector("input:checked") && DRIVE.cardOf(p.w, p.root, "WEL 10") === rowOf && marked() === "WEL 10,WEL 20" && have() === "3courses left", [side(p) === list, marked(), have()]);
+  p.w.close();
+  p = await V.open({ hash: at(NORCO, "50003", "/career/public"), records: RECORDS, ladders: WAY, slow: true });
+  await V.tick(2600); await p.settle();
+  check("(g) a stop its address names, still on the way: the program stands, and the address waits", parts(p).heading === "Certificate of achievement" && p.at() === at(NORCO, "50003", "/career/public"), [parts(p).heading, p.at()]);
+  await p.landWays();
+  check("⭐ (g) and the stop opens when its pathway lands", parts(p).heading === "Career" && /^Career/.test(parts(p).stop) && p.at() === at(NORCO, "50003", "/career/public"), [parts(p).heading, parts(p).stop, p.at()]);
   p.w.close();
   p = await V.open({ hash: at(NORCO, "50001"), records: {}, ladders: WAY });
   check("⭐ (g) a record that cannot be read says so, with a way to try again, and offers no stop", /could not be read just now/.test(txt(p.root.querySelector(".cplpy-main"))) && !!word(p, "Try again") && !p.root.querySelector(".cplpy-path button"), txt(p.root.querySelector(".cplpy")));
