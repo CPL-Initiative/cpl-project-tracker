@@ -109,6 +109,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 117 (Dec 28, 01:42Z by the clock, after the thirty-fifth compact)
+
+- **The site build is run 52203278836** (dispatched once, 01:35Z; do not dispatch it again). When it lands: read PHIL 110 (official text), BUSI M1076 (a draft) and one cleaned Spanish course on the live site, then tell Sam. No merge before it lands.
+- **#5637 loads program outcomes round 3** (515 records, 1,912 outcomes; head `bd815b414`): a draft; ready and *Ready for COBIx review* after the build, with `test` green. Then round 4 (585 records, 2,459 outcomes), then `LIVE_RESULT` for both.
+- **#5638: pages ask for the columns they show, by name** (head `065bb145f`, `cobix-review`): a draft; ready after the build. Then `claude/column-grants-s880` (`3039ee974`) as its own pull request, once #5638 is live on Pages; then its `.apply`. The order and the reasons are on the session's own list.
+- **Merged since block 116:** #5628 and #5629 (CPL Pathways front page), #5630 (the old Exhibits list), #5632 (2,510 drafts), #5633 (outcomes rounds 3 and 4), #5634, #5635 (cleaned descriptions), #5636; vault #1124 (shared memory line on the drafts).
+- **Helpers at work:** missing catalog records (`claude/missing-records-s880`), M-ID titles most colleges use (`claude/m-id-titles-s880`; ten examples to Sam before any title changes), the live pathway page (`claude/pathways-live-pathway-s880`).
+- **Open with Sam:** one question asked in chat, about old run logs. Delete nothing before a typed yes.
+
 ## NEWEST STATE, 116 (Dec 27, 22:39Z by the clock)
 
 - **#5627 merged 22:37Z and round 2 is live, read back at 22:40Z:** 100 records, 322 outcomes. Both rounds: 788 records, 2,451 outcomes. **Left:** fill `LIVE_RESULT` in `kb/_program_outcomes_add.py` for rounds 1 and 2 (rides on the next round's branch).
