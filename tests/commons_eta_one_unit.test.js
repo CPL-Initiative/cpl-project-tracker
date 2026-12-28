@@ -12,7 +12,9 @@
 //   (4) ⭐ kb/_build_commons_status.py stamp_outcomes writes a live read into the day's entry, the last read of the
 //       day winning; kb/_build_commons_data_status.py calls it when it writes the committed file, and the census
 //       workflow commits the history.
-//   (5) the render draws a row a series, marks a counting change, and the table carries both program parts.
+//   (5) the render draws a row a series, marks a counting change, and the table carries both program parts. The chart
+//       holds 30 days, so the two counting changes (Nov 28 and Nov 29, 2026) leave it one after the other: the marks and
+//       the programs row's words are checked with both in it, with one, and with none.
 //
 // Run from repo root: `node tests/commons_eta_one_unit.test.js` (or `npm test`).
 "use strict";
@@ -39,11 +41,12 @@ const FILES = { "kb/status/commons_data.json": DATA, "kb/status/program-requirem
   "kb/status/commons.json": J("kb/status/commons.json"), "kb/status/cdc_integrations.json": J("kb/status/cdc_integrations.json"),
   "kb/reference/model_spend_daily.json": J("kb/reference/model_spend_daily.json"), "kb/reference/cre_weights.json": J("kb/reference/cre_weights.json") };
 
-function dom(hash) {
+function dom(hash, files) {
+  const F = Object.assign({}, FILES, files);
   const d = new JSDOM('<!doctype html><html><head></head><body><div id="root">Loading</div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
   const w = d.window;
-  w.fetch = (url) => { const hit = FILES[String(url).split("?")[0]]; return Promise.resolve(hit ? { ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(hit))) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) }); };
+  w.fetch = (url) => { const hit = F[String(url).split("?")[0]]; return Promise.resolve(hit ? { ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(hit))) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) }); };
   w.scrollTo = () => {};
   w.eval(PRG); w.eval(SHARE); w.eval(INTEG); w.eval(ETA); w.eval(SRC);
   return w;
@@ -118,11 +121,38 @@ const tick = (w) => new Promise((r) => w.setTimeout(r, 0));
   const rows = Array.from(w.document.querySelectorAll(".eta-rowlabel[data-row]")).map((t) => t.getAttribute("data-row"));
   check("(5) the chart draws a row a series: programs, SLOs, objectives, skills", JSON.stringify(rows.slice(0, 4)) === JSON.stringify(["programs", "slo", "objectives", "skills"]), rows);
   check("(5) SLO bars draw on the days the count rose", w.document.querySelectorAll('rect[data-part="slo"]').length > 0 && w.document.querySelectorAll('rect[data-part="objectives"]').length > 0);
-  const chg = w.document.querySelector('.eta-day[data-day="2026-11-29"] rect[data-part="change"]');
-  check("(5) ⭐ Nov 29's newly counted programs are drawn as a counting change", !!chg && /Counting change/.test(txt(w.document.querySelector(".eta-legend"))));
+  /* The headline cut at a day, so the chart's 30 days end there, with no counting change but those two, so one made later
+     cannot move the three cases. The programs row and the marks are worked out here from the headline's own rows: a rise
+     in complete always counts, and what a counting change newly counted stands apart. */
+  const cut = (day) => { const L = PR.headline.filter((h) => h.day <= day).map((h) => h.day > "2026-11-29" ? Object.assign({}, h, { counting_change: undefined }) : h), last = L[L.length - 1]; return last.day === day ? L : L.concat(Object.assign({}, last, { day })); };
+  const said = (headline) => {
+    const L = headline.filter((h) => typeof h.complete === "number"), from = dnum(L[L.length - 1].day) - 30, out = { total: 0, apart: 0, days: [], key: false };
+    L.forEach((t, i) => {
+      if (!i || dnum(t.day) <= from) return;
+      const c = Math.max(0, t.complete - L[i - 1].complete), k = Math.max(0, col(t) - col(L[i - 1]) - c);
+      out.total += c + (t.counting_change ? 0 : k);
+      if (t.counting_change) { out.apart += k; out.key = true; if (k) out.days.push(t.day); }
+    });
+    out.words = "Catalog programs collected: " + out.total.toLocaleString("en-US") + " in 30 days" + (out.apart ? ", not counting the " + out.apart.toLocaleString("en-US") + " a counting change added" : "");
+    return out;
+  };
+  const drawn = (d) => ({ words: txt(d.querySelector('.eta-rowlabel[data-row="programs"]')), key: /Counting change/.test(txt(d.querySelector(".eta-legend"))),
+    days: Array.from(d.querySelectorAll('.eta-day rect[data-part="change"]')).map((r) => r.parentNode.getAttribute("data-day")) });
+  const agree = (a, b) => a.words === b.words && a.key === b.key && a.days.join() === b.days.join();
+  const seen = [];
+  for (const day of ["2026-12-16", "2026-12-28", "2026-12-30"]) {
+    const v = dom("#collect/eta", { "kb/status/program-requirements.json": Object.assign({}, PR, { headline: cut(day) }) });
+    await v.CPL_COMMONS_DATA.boot(v.document.getElementById("root"), "eta");
+    for (let i = 0; i < 12; i++) await tick(v);
+    seen.push([drawn(v.document), said(cut(day))]);
+  }
+  const [two, one, zero] = seen;
+  check("(5) ⭐ Nov 28's and Nov 29's newly counted programs are drawn as counting changes while they are in the chart's 30 days", two[1].days.join() === "2026-11-28,2026-11-29" && one[1].days.join() === "2026-11-29" && agree(two[0], two[1]) && agree(one[0], one[1]), [two, one]);
+  check("(5) ⭐ once both have left it, no mark, no key and no clause is left behind", !zero[1].days.length && zero[1].total > 0 && agree(zero[0], zero[1]) && !/counting change/i.test(zero[0].words), zero);
   const gray = w.document.querySelectorAll('rect[data-part="counted"]').length, key = !!w.document.querySelector('.eta-key[data-series="counted"]');
   check("(5) the gray newly-counted key shows exactly when a day draws a gray segment", gray > 0 === key, [gray, key]);
-  check("(5) the programs row says a counting change is not in its total", /not counting the 1,881 a counting change added/.test(txt(w.document.querySelector('.eta-rowlabel[data-row="programs"]'))), txt(w.document.querySelector('.eta-rowlabel[data-row="programs"]')));
+  check("(5) the programs row says a counting change is not in its total", two[1].apart > one[1].apart && one[1].apart > 0 && [two, one].every((x) => x[0].words === x[1].words && /, not counting the [\d,]+ a counting change added$/.test(x[0].words)), [two[0].words, one[0].words]);
+  check("(5) ⭐ on the live counts the row's words and its marks are the headline's own", agree(drawn(w.document), said(PR.headline)), [drawn(w.document), said(PR.headline)]);
   const heads = Array.from(w.document.querySelectorAll(".eta-daytable th[scope=col]")).map(txt);
   check("(5) the table carries newly complete, newly counted, SLOs and objectives", ["Programs newly complete", "Programs newly counted as collected", "Course student learning outcomes (SLOs) added", "Course objectives added"].every((h) => heads.indexOf(h) >= 0), heads);
   // "2,530" is the retired fixed estimate (EST_DAILY.soonest). It is matched as a whole figure: on 2026-12-07 the live SLO
