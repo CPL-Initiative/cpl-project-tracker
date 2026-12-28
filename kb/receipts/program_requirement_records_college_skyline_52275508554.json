@@ -126,5 +126,19 @@
   "45698",
   "45699",
   "45804"
- ]
+ ],
+ "live_check": {
+  "at": "2026-12-28T10:27Z",
+  "by": "S880 (Supabase MCP)",
+  "query": "select control_number, checked, checks->'hand_filed'->>'confidence', checks->'hand_filed'->>'public', jsonb_array_length(record->'program'->'outcomes') from program_requirement_records where college=<college> and checks->'hand_filed'->>'batch'='hand_filed_20261228_missing'",
+  "rows": 4,
+  "public": 0,
+  "checked": 0,
+  "outcomes": {
+   "05821": 3,
+   "07692": 6,
+   "22988": 3,
+   "31587": 4
+  }
+ }
 }
