@@ -132,6 +132,19 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
     p.w.close();
   }
 
+  // A training committee at the Apprenticeship stop: named with its courses while they are few, counted past five (the word
+  // Trained by, beside the page, lists every one), and unsaid where the pathway's own cards already say it.
+  const committee = async (college, slug, control, codes) => {
+    const file = { college, slug, programs: {} }; file.programs[control] = { trained_by: [{ a: "Ironworker Joint Apprenticeship Training Committee", s: "Ironworker JATC", creds: [{ t: "Ironworker Apprenticeship", courses: codes }], courses: codes }] };
+    p = await V.open({ hash: at(college, control, "/apprenticeship/public"), records: RECORDS, ladders: WAY, certs: { "index.json": { colleges: { [college]: slug } }, [slug + ".json"]: file } });
+    const cards = [...p.root.querySelectorAll(".cplpy-ways li")].map(txt), beside = !!p.root.querySelector(".cplpy-side .cplpw-rtrained-open"), open = parts(p).stop;
+    p.w.close(); return { cards, beside, open };
+  };
+  const six = ["WEL 10", "WEL 11", "WEL 12", "WEL 13", "WEL 14", "WEL 15"], few = await committee(NORCO, "norco", "50001", six.slice(0, 2)), lots = await committee(NORCO, "norco", "50001", six), own = await committee(CERR, "cerritos", "42158", six);
+  check("⭐ (a) the Apprenticeship stop names the committee and its courses", few.cards.join() === "Ironworker Joint Apprenticeship Training CommitteeIts training earns credit here for 2 courses: WEL 10 and WEL 11." && few.beside, few);
+  check("(a) counts them past five", lots.cards.length === 1 && /earns credit here for 6 courses\.$/.test(lots.cards[0]) && lots.beside, lots);
+  check("⭐ (a) and leaves it to the word beside the page where a person wrote the cards", own.cards.length > 2 && !own.cards.some((t) => /Training Committee/.test(t)) && own.beside && /^Apprenticeship/.test(own.open), own);
+
   // A bachelor's degree and the page that follows its credit: the state's list has a card for each, by control number.
   const auto = (more) => ({ "santa_ana.json": { programs: { "04207": {}, "46284": {} }, pathways: [{ id: "04207", title: "Automotive Technology", stops: [stop("associate", "04207", "Automotive Technology"), Object.assign(stop("bachelor", "46284", "Automotive Technology"), more)] }] } });
   p = await V.open({ hash: at(SANTA, "46284"), records: RECORDS, ladders: auto(), rows: [[2, "46284", "Automotive Technology", 4, 0, 0, 0, 0, 2]] });
@@ -325,6 +338,11 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("(i) plain words, never an emoji or an icon", !/\p{Extended_Pictographic}|[✓✔⊕★]/u.test(words + src), (words + src).match(/\p{Extended_Pictographic}|[✓✔⊕★]/gu));
   check("(i) no page names the session tools", !/\bSky\b|COBIx/.test(words + src));
   check("(i) every word that opens something beside the page or under it says so to a screen reader", [...p.root.querySelectorAll(".cplpy-side button, .cplpy-have button")].filter((b) => !/Clear|Show|See the programs|Print/.test(txt(b))).every((b) => b.getAttribute("aria-controls") || b.getAttribute("aria-haspopup")), [...p.root.querySelectorAll(".cplpy-side button, .cplpy-have button")].filter((b) => !b.getAttribute("aria-controls") && !b.getAttribute("aria-haspopup")).map(txt));
+  // A title that joins its words with slashes turns after one, never inside a word; what it says is unchanged.
+  const slashed = p.w.document.createElement("p"); p.w.CPL_PATHWAYS_FRAME.slashed("Alarms/Codes/Circuits").forEach((x) => slashed.append(x));
+  check("⭐ (i) a title may turn after a slash", slashed.innerHTML === "Alarms/<wbr>Codes/<wbr>Circuits" && txt(slashed) === "Alarms/Codes/Circuits" && p.w.CPL_PATHWAYS_FRAME.slashed("Welding II").join() === "Welding II" && p.w.CPL_PATHWAYS_FRAME.slashed(null).length === 0, slashed.innerHTML);
+  check("(i) on the course cards, the tab's and the page's own", /"ttl", window\.CPL_PATHWAYS_FRAME \? window\.CPL_PATHWAYS_FRAME\.slashed\(/.test(fs.readFileSync("cpl_pathways.js", "utf8")) && /"ttl", F\.slashed\(/.test(src));
+  check("(i) and no pattern an older phone's browser cannot read", !/\(\?<[=!]/.test(src + fs.readFileSync("cpl_pathways_frame.js", "utf8") + fs.readFileSync("cpl_pathways.js", "utf8")));
   // What the page marks hidden is out of sight by the page's own rules, at rest and with each part open.
   const out = [], look = (when) => [...p.root.querySelectorAll("[hidden]")].filter((n) => DRIVE.shown(p.w, n)).forEach((n) => out.push([when, n.tagName + "." + n.className, txt(n).slice(0, 40)]));
   let parted = 0;

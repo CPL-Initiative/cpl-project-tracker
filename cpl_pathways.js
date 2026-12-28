@@ -3267,7 +3267,7 @@
     var alts = (c.alternatives || []).map(function (a) { return a && a.code; }).filter(Boolean);
     // A course the state's file has no title for shows its shared course's.
     var name = info.title || ((info.ids || []).filter(function (x) { return x && x.title; })[0] || {}).title || "";
-    var ttl = el("span", "ttl", name);
+    var ttl = el("span", "ttl", window.CPL_PATHWAYS_FRAME ? window.CPL_PATHWAYS_FRAME.slashed(name) : name);
     if (alts.length) ttl.appendChild(el("span", "or", (name ? ", " : "") + "or " + alts.join(", ")));
     li.appendChild(ttl);
     var adoptChip = roepAdoptChip(rec, c.code, info);

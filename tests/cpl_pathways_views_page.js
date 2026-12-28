@@ -65,7 +65,7 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
    through its loader, and "none" when the two views' files never do. For a program's own page: records, whole records by
    "college|control number"; slowRecord, the one whose read waits for landRecord(); ladders, college files in place of
    those above; slow, the college files wait for landWays();
-   contacts, the colleges' contact rows, or "down"; shared, the credit on shared courses (prototype/ccr_cpl.json). */
+   certs, the training and certification files; contacts, the colleges' contact rows, or "down"; shared, the credit on shared courses (prototype/ccr_cpl.json). */
 async function open(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="main-container"><div id="tab-cpl-pathways"><div class="main-container"><div id="cpl-pathways-root"></div></div></div></div></body></html>',
@@ -99,6 +99,7 @@ async function open(opts) {
     if (opts.slowRecord && new RegExp("control_number=eq\\." + opts.slowRecord + "\\b").test(url)) return late.then(() => say(recordsAt(url)));
     if (/program_requirement_records\?/.test(url)) return opts.down ? say(null, false) : say(recordsAt(url));
     if (/program_ladders\//.test(url)) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return ways.then(() => (files[f] ? say(files[f]) : say(null, false))); }
+    if (/program_certs\//.test(url) && opts.certs) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return opts.certs[f] ? say(opts.certs[f]) : say(null, false); }
     if (/map_college_contacts_pub/.test(url) && opts.contacts) return opts.contacts === "down" ? say(null, false) : say(opts.contacts);
     if (/ccr_cpl\.json/.test(url)) return opts.shared ? say(opts.shared) : say(null, false);
     if (/adopt_data\.json/.test(url)) return opts.noCredentials ? say(null, false) : say(CREDENTIALS);

@@ -747,7 +747,9 @@
     add(ways(h ? h.ways : (s.school || schoolCredit(k.rec)).map(function (x) { return [x.name, earned(x.codes)]; })), opening(k, h && h.opening));
   }
   function apprenticeship(add, k, h) {
-    var by = (k.trained || []).map(function (t) { return [t.a || t.s, "Its training earns credit here for " + many((t.courses || []).length, "course") + ": " + said(t.courses || []) + "."]; });
+    // A person's own cards already say it. Elsewhere the committee's courses are named while they are few: the word
+    // Trained by, beside the page, lists every one.
+    var by = h ? [] : (k.trained || []).map(function (t) { var c = t.courses || []; return [t.a || t.s, "Its training earns credit here for " + many(c.length, "course") + (c.length > FEW ? "" : ": " + said(c)) + "."]; });
     add(h2("Apprenticeship"), big(h ? h.lead : "Paid work joined to classroom training. " + k.rec.college + " turns the training into college credit."));
     add(ways((h ? h.ways : []).concat(by)), opening(k, h && h.opening));
   }
@@ -781,7 +783,7 @@
   // Rows without a record of their own: a general education area, a course the catalog does not print yet.
   function plain(rows) {
     return el("ul", "cplpy-cards", rows.map(function (c) {
-      var li = el("li", "cplpw-rtile", [el("div", "cplpw-rtop", [el("b", "cplpw-rcode", c.code), c.units != null ? el("span", "u", amount(c.units, null, "units")) : null]), el("span", "ttl", c.title),
+      var li = el("li", "cplpw-rtile", [el("div", "cplpw-rtop", [el("b", "cplpw-rcode", c.code), c.units != null ? el("span", "u", amount(c.units, null, "units")) : null]), el("span", "ttl", F.slashed(c.title)),
         el("div", "cplpw-rchips", [gotMark()])]);
       li.setAttribute("data-code", c.code); li.lastChild.hidden = true;
       return li;
