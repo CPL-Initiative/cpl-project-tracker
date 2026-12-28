@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 243 (Dec 28, 20:30Z): THE THIRD GROUP IS BEING BUILT
+
+- **Helper at work** (task 29): brief `scratchpad/briefs/could_be_requested.md`, worktree `links`, branch `claude/pathways-could-be-requested-s880`. It pushes a branch and hands back pictures; **I open the pull request after Sam has seen them.**
+- **The join works by field code** (CIP): of 14,120 programs with no credit yet, 2,658 share a six-digit code with a certification nobody has evaluated, 5,038 a four-digit one. Example for Sam: Allan Hancock *Medical Assisting* (30429), 9 courses, nothing approved or adoptable, 17 certifications in its field.
+- **The sweep** (task `bh5ehhc08`): the header's light now reads as *worst of 26 stops* on every page with the public header. That is the check guessing at the brightest spot, not the color behind the words: teach it to read the painted pixels behind a word on a gradient (as it does for a drawn ground, `readDrawnGrounds`), then sweep again. Real findings so far: `op-flag` 4.47 and 4.44 (dark) and `op-big` 4.35 on Our Process; `rp-tcount` 4.1 (find its tab).
+
 ## NEWEST STATE, 242 (Dec 28, 20:28Z): WHAT COBI HOLDS FOR THE THIRD GROUP, COULD BE REQUESTED
 
 - **Row filed:** `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-requestable-sam-2026-12-28`. Task 29.
