@@ -109,6 +109,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 161 (Dec 28, 11:31Z by the clock)
+
+- **The follow-up of block 160, what to write:** the database function `public.program_record_verdict_add` adds an entry to a college's `procedure.open` with `by`; from now on that `by` is `a curator` (the entry's `verdict` id still leads to the full record). One migration on branch `claude/open-questions-plain-label-s880` (worktree `official`, off the newest `main`): `create or replace` of the live definition with that one value changed, the 10 entries of 2 rows set to the label (guarded), a read-back inside the transaction, `-- declared-rows: public.program_source_registry 2`, a rollback, a proof against Postgres, and `.apply` in the same pull request; `cobix-review`. Neutral words.
+
 ## NEWEST STATE, 160 (Dec 28, 11:31Z by the clock)
 
 - **ALL FOUR APPLIES ARE LIVE AND READ BACK** (#5656, #5659, #5661, #5662; the last, run 52285418705, 11:29Z). On the matrix: the rule is the directory's, 37 rows with the same digest, the view 912 names. The read-back stands on #5662. No refused read in the log from 10:36Z to 11:30Z. **Owed after 15:00Z:** the log again, on all four.
