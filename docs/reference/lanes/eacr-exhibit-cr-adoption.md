@@ -29,6 +29,32 @@ exports and Create Handout, named the Credential Catalog. The tab is retired (Sa
 menu since Sam hid its `cobi_nav` row at 23:51Z 2026-10-30, still open at `#exhibit-adoption`, its files kept. Its 2026-09-24
 ruling travels with the fold: no could-adopt list on any screen comes from `potential_names` (the TOP and C-ID overlap).
 
+**LIVE (S880, [#5667](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5667), since the site build of 6:56 AM PT, Dec 28): an exhibit keeps its common name
+when MAP corrects its spacing.** The builders find a title through one lookup, `title_lookup()` and `find_title()` in
+`kb/_exhibit_title_spacing.py`. All 7,979 exhibits hold a common name, from 7,903, and 88 colleges stand under *AP Human
+Geography*. Guard: `tests/exhibit_names_survive_spacing_test.py`. **Left, small:** three readers still look a saved title up
+among MAP's titles of today, so a corrected title loses some evidence there and never its name
+(`kb/_sweep_exhibit_titles.py`, `kb/exhibit_name_check.py`, `kb/_build_standards_rename_plan.py`).
+
+**NEXT, curation: twelve spellings lead to two credentials today.** A person picks the one credential for each. The
+database already keeps one credential for each exhibit, so no student counts twice. Counted December 28 over the files on
+`main`; MAP carries the first eight as titles today, and not the last four.
+
+| Spelling | The two credentials |
+|---|---|
+| Basic Automotive Air Conditioning Systems | ASE A7: Heating and Air Conditioning · Heating and Air Conditioning (ASE A7 Standards) |
+| Child Growth and Development | Child Development · Child Growth and Development |
+| Emergency Medical Technician Preparation | Emergency Medical Technician · Emergency Medical Technician Preparation |
+| Firefighter 1 Academy | Firefighter 1 · Firefighter 1 Academy |
+| Introduction to Geographic Information Systems | the same name · Introduction to Geographic Information Systems and Laboratory |
+| Occupational Safety and Health Administration (OSHA) Standards for General Industry | OSHA 30: General Industry · the same name |
+| Paramedic Certification | Paramedic Certification · Paramedic License |
+| Wall Forming | Wall Forming · Wall Forming (Carpentry) |
+| Agricultural Business and Technology | Food Safety Management · Introduction to Food Microbiology |
+| Automotive Braking Systems | Military Tactical Wheeled Vehicle: Chassis (ASE MIL4) · Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3) |
+| Elementary French | Elementary French 1 · Elementary French 2 |
+| Personal Trainer Instructor | ACSM Certified Personal Trainer (CPT) · NASM Certified Personal Trainer (NASM-CPT) |
+
 **The Exhibits work of S647 (#3233 `d2d51532`, 2026-11-13).** The per-credential view lived in the Exhibits tab then, so the fixes Sam asked for that afternoon landed there: Review's side panel shows the aligned local course first and opens each MAP source id as a summary; Another look and the rename batch stop returning decided titles; a proposal takes an official credential name only on the industry-certification path and a course title only for credit by exam and noncredit (`d-exhibits-course-title-gate-s647`). S648 tightened the issuer-word test, coded an "or" between two tests as written, kept CompTIA exam series as aliases and added each proposal's name source; the Las Positas cards wait for Sam: state, decisions and NEXT in [`cer-procedures`](cer-procedures.md), *The #3223 and #3228 follow-ups*.
 
 **DECIDED (S838, 2026-12-18): the over_merged gate is gone (Sam).** Could-adopt is every college teaching a course in the M-ID; subject spread stays as a plain number for information; TOP/CIP never gate. The outcome-based check in `kb/_mid_mapped_readiness.py` (same college split across outline groups) is the replacement during the SLO/PLO remint. The same PR recomputes every M-ID record's `adoption_leverage` from `colleges_offering` minus `earned_by_colleges`, and `kb/_identities_rebuild.py` now refreshes it on every rebuild.

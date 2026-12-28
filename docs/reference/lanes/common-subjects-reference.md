@@ -77,9 +77,7 @@ disciplines; a person looks only at a code of low confidence. It replaces the co
 [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S717)*.
 Measured 2026-11-23 at #3726: 251 of 251 carry a code (164 Confident, 84 Likely, 3 Leaning), none on two disciplines.
 
-**The machine side (`kb/_csr_trail.py --latest` daily, `kb/_apply_canonical_subj4.py`, the C-ID index):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
-
-**The Commons row (`kb/_build_commons_status.py` `row_subjects`):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
+**The machine side (`kb/_csr_trail.py --latest` daily, `kb/_apply_canonical_subj4.py`, the C-ID index) and the Commons row (`row_subjects` in `kb/_build_commons_status.py`):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
 
 **S840 (2026-12-19): the statewide subject codes build ahead of the recommendations (#5100) and new M-IDs place into SkyView in place (#5103):** verbatim in [`common_subject_code_tab_lessons`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S850)*.
 
@@ -107,7 +105,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 **LIVE, filed and counted: Sam's Courses rulings (his typed yes, 8:21 AM PT, Dec 27: *"yes on the courses"*, `r-write-the-courses-rulings-sam-2026-12-27`).** 3,674 rulings stand (#5598, #5606, #5607, #5612 and the 451 he saved himself); how each went in: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880, third checkpoint*. [#5625](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5625) files them, so the job lists stop showing them: 58 more courses fold into a C-ID course (825 in all, 174 stay), and 83 of 84 M-IDs are ruled to retire (`ruled_mids` of `kb/reference/cid_pattern_folds.json`). Nothing is retired and no M-ID moved.
 
 - **Counted since the site build of 09:37Z, Dec 28 ([#5646](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5646)):** 12,111 of 15,996 M-ID courses score 85 or better (76%), from 10,278; 6,080 score 90 or better, from 5,639; 188 need repair, from 328. 2,780 of his *all cards* answers sit under two batch accounts, which the scorer now names (`RULED_BATCHES` in `kb/_apply_curation.py`). Any other batch account decides nothing, and a committed batch it does not name fails `tests/course_rescore_test.py` (#5652).
-- **WAITS ON SAM: 301 titles** (asked twice). 379 M-IDs carry a title that is not the one most of their courses use (`claude/m-id-titles-s880`, `kb/mid_titles_out/2026-12-28/plan.json`); at 301 of them half or more of the courses use the new title, and 78 wait for their outlines. No title changes before his typed yes.
+- **WITH SAM, 30 at a time: 301 titles** that half or more of an M-ID's courses use and ours does not (`claude/m-id-titles-s880`): 114 approved, 12 kept as they are, 175 not answered yet (Dec 28, 7:14 AM PT). **RULED (Sam, about 7:04 AM PT):** *"Keep fire title s as is and anything with adaptive needs to keep that term"* (`r-m-id-titles-fire-and-adaptive-stay-sam-2026-12-28`), in every batch and every later round. Nothing is live: **NEXT,** after the last batch, one write, then a site build. 78 more, where fewer than half use the new title, stay as they are.
 - **NEXT, for a person:** five courses still open (Santa Rosa EMC 162, Palomar WTE 272, San Bernardino WST 62, Reedley MUS 21, Copper Mountain CS 086A); two emptied M-IDs (ARTS M1265, MUSI M1326); three folded courses that stand under two control numbers each and take one (Glendale CSIS 194, Los Angeles Trade-Tech OPMA AP704, San Bernardino SOC 141H); and two titles that say the opposite of their courses: PHIL M1056, *Great Religions of the Eastern World* (four of its eleven courses teach Eastern religions, six Western ones), and FTVE M1060, *Introduction to Digital Filmmaking and Video Production* (its courses teach the intermediate level).
 - **A songwriting title alone decides nothing ([#5645](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5645)):** Sam ruled MUSI M1405, *Songwriting 1*, Music, and MUSC M1014, *Contemporary Songwriting*, is Commercial Music, so MUSI M1545, M1550 and M1621 wait for a person. The five colleges' courses in MUSI M1405 also fold to C-ID CMUS 150 X: look at it with the 83 retirements. Rule W still accepts KINE M1663 wrongly, and its tracked row stays open.
 
@@ -130,13 +128,9 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 
 **The Subjects card (S694, #3620):** each college's local subject codes and printed names beside the common subject codes; since S879 two lists in College Collections, `#commons/lists/subjects` and `#commons/lists/local_codes`; where it stands and its NEXT: [`commons`](commons.md).
 
-**DECIDED** `d-step-b-owner-courses-bot-2026-11-20`: verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S745 checkpoint)*.
+**In [`roadmap_archive_8`](../../roadmap_archive_8.md), verbatim:** **DECIDED** `d-step-b-owner-courses-bot-2026-11-20` (*S745 checkpoint*); for a curator, the five cross-discipline merges and the two ENVR merge candidates (S433, #2278; *S736 checkpoint*).
 
 **Sheet 107 cards 1-3 (S436, 2026-10-20), applied:** the record moved verbatim to [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S577): Sheet 107*.
-
-**For a curator, the five cross-discipline merges:** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
-
-**The two ENVR merge candidates (S433, #2278):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
 
 **The quarterly routine and the C-ID source (S433, #2279; the 20th-edition baseline, #3744):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *(S736 checkpoint)*.
 

@@ -1,7 +1,7 @@
 ---
 title: "Governance & team enablement — lane state"
 created: 2026-08-28
-updated: 2026-12-25
+updated: 2026-12-28
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -81,9 +81,8 @@ runs are [`scheduled_sessions`](../scheduled_sessions.md); model spend is [`mode
    submissions, a noncredit program's category, the credential model, handovers, Gather's saved filters). Who decides is Sam's
    call; he sets them on the tab.
 2. **Yours to do (Sam), once Malone is ready:** transfer CPLBrain to `CPL-Initiative` so Malone can manage who opens it.
-3. **After #4805** (`q-public-names-leftovers-s809`): the published data files take one plain curator label
-   ([#5668](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5668), waiting to merge). Sam has not confirmed the two
-   role titles Our Process uses.
+3. **Two role titles Our Process uses,** for Sam to confirm. The published data files carry one plain curator label
+   ([#5668](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5668)).
 4. **The service key:** move `daily-dashboard.yml` to `live-counts` in its own PR, then the jobs that run on branches. When
    PENDING is empty, give Sam a card with numbered steps for removing the repository copy; he asked to be guided
    (2026-11-14).

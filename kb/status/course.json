@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-28T10:16:46Z",
+  "written_at": "2026-12-28T15:49:28Z",
   "project": "course",
   "next_step": {
-    "title": "Names for M-IDs from the courses they join",
-    "text": "301 M-IDs would take the name that half or more of their courses already carry, and that list waits for approval; 78 more wait for their course outlines. Five courses and two empty M-IDs still need a ruling. The renumbering of the misfiled courses, with 83 retirements, waits for approval."
+    "title": "M-ID titles, read in batches",
+    "text": "301 M-IDs would take the title that half or more of their courses already carry. As of December 28, 114 are approved, 12 stay as they are and 175 wait for an answer. After the last batch, one write puts the approved titles in. 78 more wait for their course outlines. Five courses and two empty M-IDs still need a ruling. The renumbering of the misfiled courses, with 83 retirements, waits for approval."
   },
   "changes": [
+    {
+      "at": "2026-12-28T15:13:00Z",
+      "text": "114 M-ID titles are approved, read 30 at a time, and 12 stay as they are. No title has changed on the site yet. A FIRE M-ID never changes its title, and a title with adaptive or adapted keeps the word."
+    },
     {
       "at": "2026-12-28T09:37:00Z",
       "text": "12,111 of 15,996 M-ID courses score 85 or better, from 10,278 the day before: the rulings saved for whole subjects on December 26 and 27 now count in the scores (PR 5646)."

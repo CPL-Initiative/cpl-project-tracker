@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-28T10:16:46Z",
+  "written_at": "2026-12-28T15:49:28Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Program outcomes at five colleges that print one set for a department",
-    "text": "Victor Valley, El Camino, Mt. San Jacinto, Sierra and Cañada print one set of outcomes for all the programs of a department, 585 records. Then the programs with no catalog record at the next colleges, Ohlone and Mt. San Antonio first."
+    "title": "Every program's credit facts, then program outcomes at five colleges",
+    "text": "The credit facts of 19,833 programs are built again and in review; one college is written and read back first, then all of them. Program outcomes for 549 records at Victor Valley, El Camino, Mt. San Jacinto, Sierra and Cañada are built and not loaded yet. Then the programs with no catalog record at the next colleges, Ohlone and Mt. San Antonio first."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,14 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-28T15:32:00Z",
+      "text": "CPL Pathways has a search across every program and a page for each college (PR 5670). The 55 general education patterns at 44 colleges are out of its program count, so 20,049 records read 19,994 programs, 5,477 of them with CPL."
+    },
+    {
+      "at": "2026-12-28T13:14:00Z",
+      "text": "A course in CPL Pathways opens on a page of its own, with Get credit and a list to take along (PR 5665)."
+    },
     {
       "at": "2026-12-28T10:26:00Z",
       "text": "Eight programs that had no catalog record have one: four at City College of San Francisco (its high school diploma, two English as a second language programs and Cal-GETC) and four at Skyline College (PR 5651). Of the 142 programs with no record at the two colleges, 129 are not in the current catalog."
@@ -1904,7 +1912,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-28T11:12:00Z"
+    "at": "2026-12-29T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-28",
@@ -1929,7 +1937,7 @@
         20282
       ],
       "coci": [
-        18450,
+        18458,
         20282
       ],
       "outcomes": {
@@ -1938,12 +1946,12 @@
           88735
         ],
         "plo": [
-          18450,
+          18458,
           20282
         ]
       },
       "careers": [
-        17476,
+        17484,
         20282
       ]
     }
