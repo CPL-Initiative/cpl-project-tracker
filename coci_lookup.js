@@ -1047,7 +1047,9 @@
     UCD.asked = true;
     CPL_TABS.loadScript("unified_courses_details.js", "CPL_UC_DETAILS", function () { ccRedraw(); });
   }
-  function ucDesc(id) { var d = window.CPL_UC_DETAILS && window.CPL_UC_DETAILS[id]; return d && d.d ? String(d.d) : ""; }
+  // A drafted description says so wherever it shows (kb/draft_descriptions.py; Sam, 2026-12-27).
+  function ucSays(d) { return d && d.d ? (/^Draft /.test(d.s || "") ? d.s + ": " : "") + String(d.d) : ""; }
+  function ucDesc(id) { return ucSays(window.CPL_UC_DETAILS && window.CPL_UC_DETAILS[id]); }
   function idSafe(id) { return String(id).replace(/[^A-Za-z0-9]+/g, "-"); }
   /* The Move panel under a band in doubt (Sam, S724, 2026-11-24, on the mock: "layout b looks good"; "add the
      description in small font next to the title"; "it's unclear to me which of the 2 courses I'm moving"; "add a
@@ -2143,10 +2145,10 @@
   }
   function gatherCcDesc(id, cb) {
     var D0 = window.CPL_UC_DETAILS;
-    if (D0) { cb((D0[id] && D0[id].d) || ""); return; }
+    if (D0) { cb(ucSays(D0[id])); return; }
     (GATHER.details = GATHER.details || []).push([id, cb]);
     if (GATHER.details.length > 1) return;
-    var run = function () { var D1 = window.CPL_UC_DETAILS || {}, w = GATHER.details; GATHER.details = null; w.forEach(function (x) { x[1]((D1[x[0]] && D1[x[0]].d) || ""); }); };
+    var run = function () { var D1 = window.CPL_UC_DETAILS || {}, w = GATHER.details; GATHER.details = null; w.forEach(function (x) { x[1](ucSays(D1[x[0]])); }); };
     if (window.CPL_TABS && CPL_TABS.loadScript) CPL_TABS.loadScript("unified_courses_details.js", "CPL_UC_DETAILS", run); else run();
   }
   /* The files Gather reads, each loaded once; a file that does not arrive is named. */
