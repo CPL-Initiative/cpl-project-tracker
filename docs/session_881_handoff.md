@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 211 (Dec 28, 17:32Z): SAM'S GO: COBI'S LIVE FRONT END IS BUILT FROM THE MOCK, TYPED ABOUT 9:32 AM PT
+
+- **Sam's words:** *"yes, let's go with your mock for the front end!"*, in answer to *Should I build COBI's live front end from this mock?* This is the typed go. It covers the header, the menu, the three equal figures, the ridges and the figures row of the mock's third version, with the two changes of block 210 (the logo, *Initiative*).
+- **Order:** (1) the logo: three directions, the pick in the mock, one picture to Sam; (2) a build plan in `docs/plans/cobi_front_end_live_build.md`: what each part replaces in `index.html` and `CPL_Dashboard.html` (Rule 4), what the daily builder writes over (Rule 1, so the change goes in the generator), every sidebar view and address kept, sign-in kept, the dark theme, First Light, the tests that pin the old header and sidebar, the accessibility sweep; (3) small pull requests behind one switch, so COBI never shows half of it; (4) pictures of the real thing to Sam, then the switch.
+- **Keep to:** no all capitals; no sun; links without underlines; every figure read from data; no funding figure touched; "Sky" and "COBIx" never on a page; SkyView stays.
+
 ## NEWEST STATE, 210 (Dec 28, 17:32Z): SAM LOVES VERSION 3 AND ASKS FOR A LOGO, TYPED ABOUT 9:32 AM PT
 
 - **Sam's words:** *"in love with this, sky! give me a better logo for COBI...never was happy with the all caps and font. also add Initiative to credit for prior learning..."* Praise and two changes; still not a typed go to build COBI live, so ask again with version 4.
