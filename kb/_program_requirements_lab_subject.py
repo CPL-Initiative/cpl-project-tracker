@@ -69,6 +69,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import _program_requirements_hand_filed as H   # noqa: E402  (the public line, the flag and the record digest)
+import _program_outcomes_add as O   # noqa: E402  (a record as it stood before a later round of printed outcomes)
 
 COLLEGE_DIR = H.COLLEGE_DIR
 PUBLIC_AT = H.PUBLIC_AT
@@ -332,7 +333,9 @@ def apply(pages_dir: str, dest_dir: str = COLLEGE_DIR, log=print, groups=None) -
 
 
 def check(manifest_file: str = MANIFEST, dest_dir: str = COLLEGE_DIR) -> list[str]:
-    """Each record the receipt names is filed as it left it, with no bare code, and its public line is the filers'."""
+    """Each record the receipt names is filed as it left it, with no bare code, and its public line is the filers'. A later
+    round of printed outcomes (kb/_program_outcomes_add.py) may stand on a record: what its own receipt says it added
+    comes off before the two are compared, and nothing else does."""
     with open(manifest_file, encoding="utf-8") as fh:
         man = json.load(fh)
     bad = []
@@ -345,6 +348,9 @@ def check(manifest_file: str = MANIFEST, dest_dir: str = COLLEGE_DIR) -> list[st
             bad.append("%s: not filed" % r["control_number"])
             continue
         rec = json.loads(text)
+        mine = O.before_round(SLUG, rec)
+        if mine is not rec and text == _dump(rec):
+            text = _dump(mine)
         if _sha_text(text) != r["after_sha256"]:
             bad.append("%s: the file differs from the receipt" % r["control_number"])
         if bare_codes(rec.get("record") or {}):

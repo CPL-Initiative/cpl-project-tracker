@@ -120,7 +120,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+    "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+    "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+    "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+    "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+    "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects."
+   ],
    "careers": []
   },
   "blocks": [
@@ -373,6 +380,72 @@
   "closed_list": "none: the state Program Course File lists no course for this program",
   "filed_changes": [
    "10 bare alternative codes written as objects"
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Applied Art and Design",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/applied-art-design/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Applied Art and Design",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "applied-art-design"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects.",
+    "lines": [
+     7
+    ]
+   }
   ]
  }
 }

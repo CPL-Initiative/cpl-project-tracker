@@ -143,7 +143,11 @@
     "max": 24
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "comprehend and discuss art works in terms of form, medium, style, and content;",
+    "create art works in terms of form, medium, style, and content;",
+    "demonstrate comprehension of the historical, geographical, and chronological context of art."
+   ],
    "careers": [
     "2D & 3D animation",
     "VFX",
@@ -420,5 +424,51 @@
    "statewide": "local_degree_ge_overlap"
   }
  ],
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the catalog puts it under Digital Art and Design Technology, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "heading": "Program SLOs:",
+   "printed_title": "Art - Art History, Studio Art, Digital Art",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Art - Art History, Studio Art, Digital Art"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "create art works in terms of form, medium, style, and content;",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+    "lines": [
+     6,
+     7
+    ]
+   }
+  ]
+ }
 }

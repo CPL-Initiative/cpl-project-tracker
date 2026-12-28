@@ -147,7 +147,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to comprehend, apply, and evaluate clinical information relative to their role as an advanced-practiced therapist (Cognitive Domain)",
+    "Demonstrate the technical proficiency in all skills necessary to fulfill the role of Registered Respiratory Therapist (Psychomotor Domain).",
+    "Demonstrate behaviors consistent with professionalism and meet employer expectations for the Registered Respiratory Therapist (Affective Domain).",
+    "Prepare graduates with demonstrated advanced competence in the cognitive (knowledge), psychomotor (skills), and affective (behavior) learning domains of advanced respiratory care practice as performed by registered respiratory therapists (RRTs).",
+    "Prepare leaders for the field of respiratory care through the acquisition of skills of advanced clinical practice, management, and education."
+   ],
    "careers": []
   },
   "blocks": [
@@ -485,5 +491,64 @@
    "No program learning outcomes or careers are printed in the text. The description mentions a Certificate of Completion in Case Management with a Cardiopulmonary focus and 30 CEUs."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Respiratory Therapy; the list says it is for the department's degrees and certificates; outcome 4 is left out, because its own words are for Case Management with a Cardiopulmonary Focus",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/respiratory-therapy/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Respiratory Therapy",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "respiratory-therapy"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to comprehend, apply, and evaluate clinical information relative to their role as an advanced-practiced therapist (Cognitive Domain)",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the technical proficiency in all skills necessary to fulfill the role of Registered Respiratory Therapist (Psychomotor Domain).",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate behaviors consistent with professionalism and meet employer expectations for the Registered Respiratory Therapist (Affective Domain).",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Prepare graduates with demonstrated advanced competence in the cognitive (knowledge), psychomotor (skills), and affective (behavior) learning domains of advanced respiratory care practice as performed by registered respiratory therapists (RRTs).",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Prepare leaders for the field of respiratory care through the acquisition of skills of advanced clinical practice, management, and education.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

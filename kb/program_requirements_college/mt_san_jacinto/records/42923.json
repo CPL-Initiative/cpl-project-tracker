@@ -121,7 +121,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe the fundamental understanding and critical role of global supply chain logistics.",
+    "Engage with other learners to explore the vast and growing careers in logistics.",
+    "Discriminate between the four models of transportation and their particular functions.",
+    "Evaluate and synthesize the value the third-part logistics brings to the global supply chain."
+   ],
    "careers": []
   },
   "blocks": [
@@ -174,5 +179,57 @@
    "The Career Exploration tab content was not in the text, so no careers were recorded. The text prints no program outcomes."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Logistics",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/logistics/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Logistics",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "logistics"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe the fundamental understanding and critical role of global supply chain logistics.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Engage with other learners to explore the vast and growing careers in logistics.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Discriminate between the four models of transportation and their particular functions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate and synthesize the value the third-part logistics brings to the global supply chain.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

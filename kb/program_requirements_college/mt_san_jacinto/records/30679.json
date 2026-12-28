@@ -155,7 +155,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students will develop problem-solving and scientific and technological modeling skills to solve mathematical problems. They will be able to reflect on their own thoughts, question and propose problems, and apply past knowledge to new situations.",
+    "Students will develop the ability to think critically, independently, as well as interdependently, express ideas concisely, and reason logically.",
+    "Students will be able to synthesize ideas and apply mathematical reasoning and logic to relevant real-world applications.",
+    "Students will be able to understand, write, and communicate mathematical information symbolically, visually, and numerically with clarity and precision.",
+    "Students will be able to refine understanding of mathematical concepts by discussion and explanation with other students from different kinds of backgrounds, including different socioeconomic backgrounds, different cultures, different ethnic backgrounds, as well as at-risk students."
+   ],
    "careers": []
   },
   "blocks": [
@@ -283,5 +289,64 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Mathematics",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/mathematics/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Mathematics",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "mathematics"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will develop problem-solving and scientific and technological modeling skills to solve mathematical problems. They will be able to reflect on their own thoughts, question and propose problems, and apply past knowledge to new situations.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will develop the ability to think critically, independently, as well as interdependently, express ideas concisely, and reason logically.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to synthesize ideas and apply mathematical reasoning and logic to relevant real-world applications.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to understand, write, and communicate mathematical information symbolically, visually, and numerically with clarity and precision.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to refine understanding of mathematical concepts by discussion and explanation with other students from different kinds of backgrounds, including different socioeconomic backgrounds, different cultures, different ethnic backgrounds, as well as at-risk students.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,25 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 5. The catalog's own list of degrees and certificates, by the link in its menu: two of the records that hold no outcomes (37742, 39208) are named by no department page read so far (run 52307021836). Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Sierra College",
+ "questions": {
+  "outcomes": "Which department the catalog's own list of degrees and certificates puts Retail Management and the UC Transfer Pathway in Physics in."
+ },
+ "keywords": [
+  "Retail",
+  "Physics",
+  "UC Transfer Pathway",
+  "UCTP"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://catalog.sierracollege.edu/",
+   "links": "degree|certificate",
+   "links_cap": 60,
+   "follow": "^\\s*degrees?\\s*/\\s*certificates?\\s*$"
+  }
+ ]
+}

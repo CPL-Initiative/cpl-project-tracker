@@ -2057,13 +2057,16 @@
    "district": "San Mateo County Community College District",
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
-   "source_system": "custom HTML catalog",
-   "source_url_or_location": "https://catalog.canadacollege.edu/current/ (read from the hand-filed copy kb/hand_filed_catalogs/ca_ada.json)",
+   "source_system": "the college's department pages, beside its custom HTML catalog",
+   "source_url_or_location": "https://canadacollege.edu/<department>/index.php: each department's page on the college's own site prints one list (the records, and the sets they held before, come from the hand-filed copy of the catalog, kb/hand_filed_catalogs/ca_ada.json)",
    "method": "handover_manual",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a department's list)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -2072,13 +2075,13 @@
     "found": 70,
     "extracted": 70
    },
-   "last_run_date": "2026-11-19",
+   "last_run_date": "2026-12-28",
    "blockers": [
     "hunt programs_item1_page_not_found: 5 Active programs with no page found. The sort's own reader was stopped at this host (robots.txt disallows); the harvest's capture of 2026-11-19 read the 358-pa",
     "5 Active programs with no page found at last capture"
    ],
    "robots_status": "disallowed",
-   "robots_basis": "item 1 sort code E; hand_filed_catalogs README: robots.txt refuses /current/",
+   "robots_basis": "item 1 sort code E; hand_filed_catalogs README: robots.txt refuses /current/; the college's own department pages at canadacollege.edu may be read; the college's own department pages at canadacollege.edu may be read",
    "fields_given": [
     "program learning outcomes as printed (record.program.outcomes); present only where the program page or catalog entry prints them"
    ],
@@ -2090,7 +2093,8 @@
    "collected": 67,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/ca_ada.outcomes.json and plo_programs=68 of 127 Active programs after the next census."
+    "Check kb/status/commons_data_programs/ca_ada.outcomes.json and plo_programs=68 of 127 Active programs after the next census.",
+    "With a new catalog, read these pages again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -2101,9 +2105,12 @@
     "kb/program_requirements_college/ca_ada/summary.json",
     "kb/status/commons_data.json (colleges[25], catalog_coverage)",
     "kb/hand_filed_catalogs/ca_ada.json + README.md",
-    "kb/reference/programs/item1_sort_20261202.md; docs/reference/blocked_sources.md"
+    "kb/reference/programs/item1_sort_20261202.md; docs/reference/blocked_sources.md",
+    "kb/program_outcomes_printed/ca_ada.json",
+    "kb/receipts/program_requirement_records_ca_ada_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "The college sets one list for a department and none for a program, so an added set carries the flag outcomes_set_by_the_department, at 50; at 75 for Business, whose list says that it is for a degree or certificate. Interdisciplinary Studies prints a list for each of its three degrees, at 85. 17 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Ca\u00f1ada College",
@@ -8628,13 +8635,16 @@
    "district": "El Camino Community College District",
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
-   "source_system": "Acalog catalog (program pages; PLO presence unverified)",
-   "source_url_or_location": "http://catalog.elcamino.edu/",
-   "method": "unknown",
+   "source_system": "the outcomes office's PDF, one list a department, beside its Acalog catalog",
+   "source_url_or_location": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf: one PDF, one list a department; http://catalog.elcamino.edu/content.php?catoid=13&navoid=879 says which department a program is in",
+   "method": "pdf_parse",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a department's list)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -8643,22 +8653,23 @@
     "found": 159,
     "extracted": 135
    },
-   "last_run_date": "2026-11-30",
+   "last_run_date": "2026-12-28",
    "blockers": [],
    "robots_status": "allowed",
    "robots_basis": "inferred: the census Reader asks robots.txt first and refuses a disallowed path; the 2026-11-30 capture read 159 pages/pdf pages",
    "fields_given": [
     "program learning outcomes as printed (record.program.outcomes); present only where the program page or catalog entry prints them"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "0 of 187 Active programs carry outcomes; the committed records do not say whether the catalog prints none or the extractor did not file them. Check one record per award type at the college.",
+   "automation_level": "semi",
+   "path_state": "read_not_loaded",
+   "trace": "retraced",
+   "missing": null,
    "needed": 187,
    "collected": 0,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/el_camino.outcomes.json and plo_programs=0 of 189 Active programs after the next census."
+    "Check kb/status/commons_data_programs/el_camino.outcomes.json and plo_programs=0 of 189 Active programs after the next census.",
+    "With a new catalog, read these pages again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -8667,9 +8678,12 @@
    "evidence": [
     "kb/program_requirements_college/el_camino/capture.json (run 46326569714)",
     "kb/program_requirements_college/el_camino/summary.json",
-    "kb/status/commons_data.json (colleges[50], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[50], catalog_coverage)",
+    "kb/program_outcomes_printed/el_camino.json",
+    "kb/receipts/program_requirement_records_el_camino_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "The college sets one list for a department and none for a program, so an added set carries the flag outcomes_set_by_the_department, at 50; at 75 for the four lists that say they are for degrees and certificates; at 30 where the list does not name the program or is about something else. 14 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "El Camino College",
@@ -17263,12 +17277,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "CourseLeaf catalog (HTML)",
-   "source_url_or_location": "https://catalog.msjc.edu/",
+   "source_url_or_location": "https://catalog.msjc.edu/instructional-programs/<department>/: each department's page prints one list in its Program Learning Outcomes tab, and names its programs in another",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a department's list)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -17277,7 +17294,7 @@
     "found": 113,
     "extracted": 116
    },
-   "last_run_date": "2026-12-08",
+   "last_run_date": "2026-12-28",
    "blockers": [
     "25 Active programs with no page found at last capture"
    ],
@@ -17294,7 +17311,8 @@
    "collected": 1,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/mt_san_jacinto.outcomes.json and plo_programs=2 of 174 Active programs after the next census."
+    "Check kb/status/commons_data_programs/mt_san_jacinto.outcomes.json and plo_programs=2 of 174 Active programs after the next census.",
+    "With a new catalog, read these pages again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -17303,9 +17321,12 @@
    "evidence": [
     "kb/program_requirements_college/mt_san_jacinto/capture.json (run 48077888187)",
     "kb/program_requirements_college/mt_san_jacinto/summary.json",
-    "kb/status/commons_data.json (colleges[6], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[6], catalog_coverage)",
+    "kb/program_outcomes_printed/mt_san_jacinto.json",
+    "kb/receipts/program_requirement_records_mt_san_jacinto_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "The college sets one list for a department and none for a program, so an added set carries the flag outcomes_set_by_the_department, at 50; at 75 for Gerontology, whose list says that it is for the degree and the certificates; at 30 where the list does not name the program or is about something else. 1 record stays empty, with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Mt. San Jacinto College",
@@ -23767,12 +23788,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "CourseLeaf catalog (HTML)",
-   "source_url_or_location": "https://catalog.sierracollege.edu/",
+   "source_url_or_location": "https://catalog.sierracollege.edu/departments/<department>/: each department's page prints one list in its Student Learning Outcomes tab; https://catalog.sierracollege.edu/degrees-certificates/ says which department a program is in",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a department's list)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -23781,7 +23805,7 @@
     "found": 105,
     "extracted": 105
    },
-   "last_run_date": "2026-11-20",
+   "last_run_date": "2026-12-28",
    "blockers": [
     "9 Active programs with no page found at last capture"
    ],
@@ -23798,7 +23822,8 @@
    "collected": 94,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/sierra.outcomes.json and plo_programs=96 of 190 Active programs after the next census."
+    "Check kb/status/commons_data_programs/sierra.outcomes.json and plo_programs=96 of 190 Active programs after the next census.",
+    "With a new catalog, read these pages again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -23807,9 +23832,12 @@
    "evidence": [
     "kb/program_requirements_college/sierra/capture.json (run 44687646623)",
     "kb/program_requirements_college/sierra/summary.json",
-    "kb/status/commons_data.json (colleges[107], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[107], catalog_coverage)",
+    "kb/program_outcomes_printed/sierra.json",
+    "kb/receipts/program_requirement_records_sierra_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "The college sets one list for a department and none for a program, so an added set carries the flag outcomes_set_by_the_department, at 50, or 30 where the department's list of programs does not name the program. 3 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Sierra College",
@@ -25048,12 +25076,15 @@
    "kind": "college",
    "data_type": "program outcomes (PLOs)",
    "source_system": "CourseLeaf catalog (HTML)",
-   "source_url_or_location": "https://catalog.vvc.edu/",
+   "source_url_or_location": "https://catalog.vvc.edu/degrees-certificates/<department>/: each department's page prints one list in its Learning Outcomes tab, and names its programs in another",
    "method": "html_reader",
    "reader_path": [
-    "kb/_program_requirements_college.py (the extract step files outcomes with each record)"
+    "kb/_program_requirements_college.py (the extract step files outcomes with each record)",
+    "kb/_college_page_read.py (a plan in kb/college_reads, read by college-page-read.yml)",
+    "kb/_program_outcomes_printed.py (files what the college prints, one row a department's list)",
+    "kb/_program_outcomes_add.py (adds a printed set to a record that holds none)"
    ],
-   "load_flag": "record.program.outcomes (extracted with the program record; no PLO-specific flag or lane)",
+   "load_flag": "record.program.outcomes; a set added to a record that held none also carries checks.plo_handover (its batch, a bare flag and a 0-100 confidence)",
    "confidence": {
     "level": "limited",
     "why": "machine checks only; no spot-check yet",
@@ -25062,7 +25093,7 @@
     "found": 188,
     "extracted": 186
    },
-   "last_run_date": "2026-12-03",
+   "last_run_date": "2026-12-28",
    "blockers": [
     "9 Active programs with no page found at last capture"
    ],
@@ -25079,7 +25110,8 @@
    "collected": 1,
    "refresh_steps": [
     "Refresh the program record (steps in the catalog/programs row for this college); outcomes are re-extracted with it.",
-    "Check kb/status/commons_data_programs/victor_valley.outcomes.json and plo_programs=1 of 219 Active programs after the next census."
+    "Check kb/status/commons_data_programs/victor_valley.outcomes.json and plo_programs=1 of 219 Active programs after the next census.",
+    "With a new catalog, read these pages again and run kb/_program_outcomes_add.py for the records that hold no outcomes."
    ],
    "upgrade_path": [
     "PLOs ride on the program read; there is no separate PLO lane (Jan 31 challenge draft asks for one at 700 a week). Add a PLO coverage check per record (printed vs extracted) so a program with no outcomes says whether the page prints none.",
@@ -25088,9 +25120,12 @@
    "evidence": [
     "kb/program_requirements_college/victor_valley/capture.json (run 47059686015)",
     "kb/program_requirements_college/victor_valley/summary.json",
-    "kb/status/commons_data.json (colleges[14], catalog_coverage)"
+    "kb/status/commons_data.json (colleges[14], catalog_coverage)",
+    "kb/program_outcomes_printed/victor_valley.json",
+    "kb/receipts/program_requirement_records_victor_valley_plo_s880.json",
+    "kb/program_outcomes_leads.json"
    ],
-   "notes": null
+   "notes": "The college sets one list for a department and none for a program, so an added set carries the flag outcomes_set_by_the_department, at 75, because each page says that its list applies to all certificates and degrees; at 50 for the one page that does not. 1 record stays empty, with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Victor Valley College",

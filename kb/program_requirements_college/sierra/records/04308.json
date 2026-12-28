@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and evaluate factors that influence child/human development from various theoretical perspectives and current research findings.",
+    "Analyze early childhood lab sites and/or community schools for developmentally appropriate practices and program effectiveness.",
+    "Exhibit professionalism within the field of Early Childhood Education by demonstrating skills relevant to the field that include incorporating meaningful curriculum, content knowledge, culturally and linguistically appropriate learning environments, and observation, documentation, and assessment of young children."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -281,5 +285,50 @@
     }
    ]
   }
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Human Development and Family",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/human-development-family/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Human Development and Family",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "human-development-family"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and evaluate factors that influence child/human development from various theoretical perspectives and current research findings.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze early childhood lab sites and/or community schools for developmentally appropriate practices and program effectiveness.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Exhibit professionalism within the field of Early Childhood Education by demonstrating skills relevant to the field that include incorporating meaningful curriculum, content knowledge, culturally and linguistically appropriate learning environments, and observation, documentation, and assessment of young children.",
+    "lines": [
+     4
+    ]
+   }
+  ]
  }
 }

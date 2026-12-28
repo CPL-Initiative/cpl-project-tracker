@@ -125,7 +125,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and practice high safety standards, support environmental needs, and provide a safe positive experience for other participants (students, student athletes, visiting athletes, community and faculty).",
+    "Demonstrate knowledge and skills needed for recreational programs.",
+    "Demonstrate personal responsibility and the importance of different leadership roles.",
+    "Outline criteria for event planning, marketing and promoting in communities.",
+    "Create a balance between physical fitness, social well-being, health, and academic success."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -283,5 +289,64 @@
   },
   "staged_sha256": "53827a1e68fa0d17fed5585b7ce61b74f9ce369dbf2d99eee18ab800fa09eb5c",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Recreation Management",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/recreation-management/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Recreation Management",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "recreation-management"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and practice high safety standards, support environmental needs, and provide a safe positive experience for other participants (students, student athletes, visiting athletes, community and faculty).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge and skills needed for recreational programs.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate personal responsibility and the importance of different leadership roles.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Outline criteria for event planning, marketing and promoting in communities.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Create a balance between physical fitness, social well-being, health, and academic success.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

@@ -131,7 +131,24 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Effectively use various channels of communication.",
+    "Successfully solve business related mathematical computations.",
+    "Apply ethical principles (behavior) in a business environment.",
+    "Demonstrate appropriate human relation skills in a work environment.",
+    "Describe how the nature of management varies at different organizational levels.",
+    "Demonstrate entry-level competence in recognizing and applying accounting principles and concepts to record and interpret business transactions.",
+    "Perform financial and microcomputer accounting activities.",
+    "Demonstrate various methods of communication.",
+    "Identify various economic systems and market structures.",
+    "Create, interpret, and evaluate financial statements.",
+    "Use a variety of resources available to make sound business decisions.",
+    "Demonstrate the ability to effectively communicate business information in a clear, concise, and well-organized manner through written documents, oral presentations, and use of technology.",
+    "Identify and increase their knowledge and skill requirements for their area of business interest.",
+    "Apply core principles of management, including planning, organizing, leading, and controlling, to workplace scenarios in ways that support team productivity, operational efficiency, and professional advancement.",
+    "Demonstrate effective management, leadership, and communication skills by applying foundational theories and practices to real‑world organizational situations, including those common in supervisory and mid‑level roles.",
+    "Analyze business problems using quantitative and qualitative methods to make informed, ethical, and data‑supported decisions that improve organizational performance."
+   ],
    "careers": [
     "entry-level manager"
    ]
@@ -286,5 +303,141 @@
    "No program learning outcomes printed in the text."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Business Administration; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/business-administration/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Business Administration",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "business-administration"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Effectively use various channels of communication.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Successfully solve business related mathematical computations.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply ethical principles (behavior) in a business environment.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate appropriate human relation skills in a work environment.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Describe how the nature of management varies at different organizational levels.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate entry-level competence in recognizing and applying accounting principles and concepts to record and interpret business transactions.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Perform financial and microcomputer accounting activities.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Demonstrate various methods of communication.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Identify various economic systems and market structures.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Create, interpret, and evaluate financial statements.",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Use a variety of resources available to make sound business decisions.",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "Demonstrate the ability to effectively communicate business information in a clear, concise, and well-organized manner through written documents, oral presentations, and use of technology.",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "seq": 13,
+    "text": "Identify and increase their knowledge and skill requirements for their area of business interest.",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "seq": 14,
+    "text": "Apply core principles of management, including planning, organizing, leading, and controlling, to workplace scenarios in ways that support team productivity, operational efficiency, and professional advancement.",
+    "lines": [
+     18
+    ]
+   },
+   {
+    "seq": 15,
+    "text": "Demonstrate effective management, leadership, and communication skills by applying foundational theories and practices to real‑world organizational situations, including those common in supervisory and mid‑level roles.",
+    "lines": [
+     19
+    ]
+   },
+   {
+    "seq": 16,
+    "text": "Analyze business problems using quantitative and qualitative methods to make informed, ethical, and data‑supported decisions that improve organizational performance.",
+    "lines": [
+     20
+    ]
+   }
+  ]
+ }
 }

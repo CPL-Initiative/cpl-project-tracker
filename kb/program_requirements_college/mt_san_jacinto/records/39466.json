@@ -149,7 +149,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of the impact of lifestyle behaviors on human health and wellness.",
+    "Evaluate dietary and exercise patterns.",
+    "Communicate effectively how lifestyle behaviors affect various disease states.",
+    "Develop a plan to meet personal health and wellness goals."
+   ],
    "careers": [
     "nutrition field"
    ]
@@ -429,5 +434,57 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Nutrition and Dietetics",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/nutrition-and-dietetics/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Nutrition and Dietetics",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "nutrition-and-dietetics"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate an understanding of the impact of lifestyle behaviors on human health and wellness.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate dietary and exercise patterns.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate effectively how lifestyle behaviors affect various disease states.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop a plan to meet personal health and wellness goals.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

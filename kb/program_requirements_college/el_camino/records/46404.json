@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "be able to evaluate an expression containing basic operations, utilizing the order of operations correctly;",
+    "demonstrate conversions between fractions, decimals, and percents",
+    "recognize the underlying mathematical concepts in a given context (word problems, data, diagrams, etc.) and apply those concepts correctly;",
+    "demonstrate the ability to identify and correctly implement techniques to symbolically solve equations and manipulate expressions;",
+    "use visual and graphical methods to represent and analyze information and to solve problems;",
+    "articulate orally or in written form the mathematical reasoning they used to solve a problem or analyze a situation."
+   ],
    "careers": []
   },
   "blocks": [
@@ -210,5 +217,76 @@
   ]
  },
  "extracted_run": "44480396671",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "of the college's four lists for Mathematics, this one is for the courses before college level",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=17",
+   "heading": "Program SLOs:",
+   "printed_title": "Mathematics - Developmental",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Mathematics - Developmental"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "be able to evaluate an expression containing basic operations, utilizing the order of operations correctly;",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate conversions between fractions, decimals, and percents",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "recognize the underlying mathematical concepts in a given context (word problems, data, diagrams, etc.) and apply those concepts correctly;",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "demonstrate the ability to identify and correctly implement techniques to symbolically solve equations and manipulate expressions;",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "use visual and graphical methods to represent and analyze information and to solve problems;",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "articulate orally or in written form the mathematical reasoning they used to solve a problem or analyze a situation.",
+    "lines": [
+     13,
+     14
+    ]
+   }
+  ]
+ }
 }

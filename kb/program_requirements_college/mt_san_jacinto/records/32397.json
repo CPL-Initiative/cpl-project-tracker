@@ -143,7 +143,14 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+    "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+    "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+    "Explore how music has evolved throughout history, and in specific styles and world regions.",
+    "Explore various career paths in music and the expectations of each field.",
+    "Enrich the community through interaction in the Arts."
+   ],
    "careers": [
     "performance",
     "education",
@@ -343,5 +350,71 @@
    "Career fields taken from the overview: 'careers in performance, education, composition, and other related fields'; 'other related fields' not recorded as a career."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "its page stands under the department's, Music, which lists no programs",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/music/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Music",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "music"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Build performance skills in instrumental music, voice, piano, and/or guitar.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Discover how musical works are composed through the study of foundational elements: melody, harmony, rhythm, form, instrumentation, and texture.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop an awareness of the aesthetic values in music and the roles music plays in the aesthetics of various time periods, styles, and world regions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explore how music has evolved throughout history, and in specific styles and world regions.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Explore various career paths in music and the expectations of each field.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Enrich the community through interaction in the Arts.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

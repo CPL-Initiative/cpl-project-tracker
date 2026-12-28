@@ -1,0 +1,1213 @@
+{
+ "_readme": "The learning outcomes Cañada College prints, one row a department's list, and the programs the college puts under a department; filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Cañada College",
+ "slug": "ca_ada",
+ "road": "department_page",
+ "source": "https://canadacollege.edu/",
+ "read_date": "2026-12-28",
+ "read_runs": [
+  "52159988192",
+  "52311035822",
+  "52312957149",
+  "52314258378"
+ ],
+ "pages_that_answer_with_anothers": {
+  "https://canadacollege.edu/cbot/index.php": "https://canadacollege.edu/business/"
+ },
+ "pages_not_read": [],
+ "programs_from": {
+  "address": "each department's page of degrees, and https://canadacollege.edu/degrees/index.php"
+ },
+ "counts": {
+  "departments": 28,
+  "lists": 24,
+  "outcomes": 87
+ },
+ "departments": [
+  {
+   "key": "accounting",
+   "title": "Accounting",
+   "award": null,
+   "control_number": null,
+   "department": "Accounting",
+   "address": "https://www.canadacollege.edu/accounting/index.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Design and manage business documents using current technology to engage in creative problem solving.",
+    "Communicate an understanding of business concepts professionally through written, oral and visual presentations using current technology.",
+    "Recognize ethical behavior in their chosen profession and behave in a socially responsible manner.",
+    "Analyze business issues, interpret financial data and identify economic trends."
+   ],
+   "outcomes": [
+    "Design and manage business documents using current technology to engage in creative problem solving.",
+    "Communicate an understanding of business concepts professionally through written, oral and visual presentations using current technology.",
+    "Recognize ethical behavior in their chosen profession and behave in a socially responsible manner.",
+    "Analyze business issues, interpret financial data and identify economic trends."
+   ],
+   "programs": [
+    {
+     "title": "Accounting",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/accounting-as.php"
+    },
+    {
+     "title": "Accounting",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/accounting-ca.php"
+    },
+    {
+     "title": "Entry Level Bookkeeper",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/entry-level-bookkeeper-ca.php"
+    },
+    {
+     "title": "Payroll Specialist",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/payroll-specialist-ca.php"
+    }
+   ],
+   "page_sha256": "838f2702f2fa2996d280cd31c9b97affcc8077c1b2112abf0b420a5ebd56902e"
+  },
+  {
+   "key": "biologicalsciences",
+   "title": "Biological Sciences",
+   "award": null,
+   "control_number": null,
+   "department": "Biological Sciences",
+   "address": "https://canadacollege.edu/biologicalsciences/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+    "Recognize and explain the evolutionary connections between biological structures and their function and between organisms and their environment.",
+    "Critically evaluate biological information and examine its significance and impact on society and the environment."
+   ],
+   "outcomes": [
+    "Use the Scientific Method to investigate biological questions and critically evaluate and effectively communicate scientific data.",
+    "Recognize and explain the evolutionary connections between biological structures and their function and between organisms and their environment.",
+    "Critically evaluate biological information and examine its significance and impact on society and the environment."
+   ],
+   "programs": [
+    {
+     "title": "Allied Health",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/allied-health-as.php"
+    },
+    {
+     "title": "Biological Sciences",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/biological-sciences-as.php"
+    },
+    {
+     "title": "Biology",
+     "award": "AS-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/biology-as-t.php"
+    },
+    {
+     "title": "Nutrition and Dietetics",
+     "award": "AS-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/nutrition-and-dietetics-as-t.php"
+    }
+   ],
+   "page_sha256": "f305c1e1109dc5571076c76376e3f8df95542834d8b699058e2d71c508df5e99"
+  },
+  {
+   "key": "business",
+   "title": "Business",
+   "award": null,
+   "control_number": null,
+   "department": "Business",
+   "address": "https://canadacollege.edu/business/index.php",
+   "heading": "What You Will Learn",
+   "lines": [
+    "What You Will Learn",
+    "Students who complete a Business degree or certificate will strengthen their ability to:",
+    "Design and manage business documents using current technology to engage in creative problem solving.",
+    "Communicate an understanding of business concepts professionally through written, oral, and visual presentations using current technology.",
+    "Recognize ethical behavior in their chosen profession and behave in a socially responsible manner.",
+    "Analyze business issues, interpret financial data, and identify economic trends."
+   ],
+   "outcomes": [
+    "Design and manage business documents using current technology to engage in creative problem solving.",
+    "Communicate an understanding of business concepts professionally through written, oral, and visual presentations using current technology.",
+    "Recognize ethical behavior in their chosen profession and behave in a socially responsible manner.",
+    "Analyze business issues, interpret financial data, and identify economic trends."
+   ],
+   "programs": [
+    {
+     "title": "Business Administration",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/business-administration-as.php"
+    },
+    {
+     "title": "Business Assistant",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/business-assistant-as.php"
+    },
+    {
+     "title": "Business Management",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/business-management-as.php"
+    },
+    {
+     "title": "Entrepreneurship and Small Business Management",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/entrepreneurship-and-small-business-management-as.php"
+    },
+    {
+     "title": "Marketing",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/marketing-as.php"
+    },
+    {
+     "title": "Business Administration 2.0",
+     "award": "AS-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/business-administration-2-0-as-t.php"
+    },
+    {
+     "title": "Business Administration",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/business-administration-ca.php"
+    },
+    {
+     "title": "Business Assistant",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/business-assistant-ca.php"
+    },
+    {
+     "title": "Business Information Worker",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/business-information-worker-ca.php"
+    },
+    {
+     "title": "Business Management",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/business-management-ca.php"
+    },
+    {
+     "title": "Digital Marketing",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/digital-marketing-ca.php"
+    },
+    {
+     "title": "Entrepreneurship and Small Business Management",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/entrepreneurship-and-small-business-management-ca.php"
+    },
+    {
+     "title": "Human Relations in the Workplace",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/human-relations-in-the-workplace-ca.php"
+    },
+    {
+     "title": "Marketing",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/marketing-ca.php"
+    },
+    {
+     "title": "Business Information Worker",
+     "award": "CS",
+     "address": "https://catalog.canadacollege.edu/current/programs/business-information-worker-cs.php"
+    },
+    {
+     "title": "Digital Marketing",
+     "award": "CS",
+     "address": "https://catalog.canadacollege.edu/current/programs/digital-marketing-cs.php"
+    },
+    {
+     "title": "Entrepreneurship for Spanish Speakers",
+     "award": "CS",
+     "address": "https://catalog.canadacollege.edu/current/programs/entrepreneurship-for-spanish-speakers-cs.php"
+    },
+    {
+     "title": "Administrative Assistant",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/administrative-assistant-as.php"
+    },
+    {
+     "title": "Administrative Support Assistant",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/administrative-support-assistant-as.php"
+    },
+    {
+     "title": "Administrative Assistant",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/administrative-assistant-ca.php"
+    },
+    {
+     "title": "Administrative Support Assistant",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/administrative-support-assistant-ca.php"
+    },
+    {
+     "title": "General Office",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/general-office-ca.php"
+    }
+   ],
+   "covers": "Students who complete a Business degree or certificate will strengthen their ability to:",
+   "page_sha256": "5cafa5f920302b7f700e116facda73faec20f7d4071732ebd36da62c6fb11074"
+  },
+  {
+   "key": "communicationstudies",
+   "title": "Communication Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Communication Studies",
+   "address": "https://canadacollege.edu/communicationstudies/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "outcomes": [
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "programs": [
+    {
+     "title": "Communication Studies",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/communication-studies-aa.php"
+    },
+    {
+     "title": "Communication Studies 2.0",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/communication-studies-2-0-aa-t.php"
+    }
+   ],
+   "page_sha256": "387ba108a4775e9d4d5b73a0d23c44a345220bf0f1ac789e67c6c9f9029e9076"
+  },
+  {
+   "key": "dance",
+   "title": "Dance",
+   "award": null,
+   "control_number": null,
+   "department": "Dance",
+   "address": "https://canadacollege.edu/dance/index.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Recognize and evaluate the importance of physical activity in leading a healthy, functional",
+    "lifestyle and in creating or increasing a sense of well-being.",
+    "Assessment: written test, student log.",
+    "Exhibit interpersonal communication, cooperative relationships and social interaction",
+    "within diverse and dynamic environments.",
+    "Assessment: Observation, group projects.",
+    "Analyze and understand the discipline of kinesiology to apply appropriate scientific",
+    "and quantitative conclusions to physical activity.",
+    "Assessment: written exam, portfolio, case studies.",
+    "Demonstrate and improve fitness components along with alignment, body positioning,",
+    "special awareness, or rhythm while performing exercise movements.",
+    "Assessment: Pre and post testing, observation with rubric",
+    "Demonstrate professional and ethical decision-making and civic responsibility when",
+    "applying knowledge of kinesiology.",
+    "Assessment: Written exam, role playing/observation, case studies."
+   ],
+   "outcomes": [
+    "Recognize and evaluate the importance of physical activity in leading a healthy, functional lifestyle and in creating or increasing a sense of well-being.",
+    "Exhibit interpersonal communication, cooperative relationships and social interaction within diverse and dynamic environments.",
+    "Analyze and understand the discipline of kinesiology to apply appropriate scientific and quantitative conclusions to physical activity.",
+    "Demonstrate and improve fitness components along with alignment, body positioning, special awareness, or rhythm while performing exercise movements.",
+    "Demonstrate professional and ethical decision-making and civic responsibility when applying knowledge of kinesiology."
+   ],
+   "programs": [],
+   "page_sha256": "d9562ba1e0bb7b6965db484cf7b692dbcfa0b369d3d2e9ea6ac771834ef9f04e"
+  },
+  {
+   "key": "economics",
+   "title": "Economics",
+   "award": null,
+   "control_number": null,
+   "department": "Economics",
+   "address": "https://canadacollege.edu/economics/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "outcomes": [
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "programs": [
+    {
+     "title": "Economics",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/economics-aa.php"
+    },
+    {
+     "title": "Economics",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/economics-aa-t.php"
+    }
+   ],
+   "page_sha256": "b245ea1074f6e302ef04f9bbfe7d8043e550a691adab6ae3ae2ba5032470b77b"
+  },
+  {
+   "key": "ehd",
+   "title": "Education & Human Development",
+   "award": null,
+   "control_number": null,
+   "department": "Education & Human Development",
+   "address": "https://canadacollege.edu/ehd",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "programs": [],
+   "page_sha256": "5113c186322f957c674f36f6e0f7a06e8b3c022e9c227548f7ae8bdeeb7ff201"
+  },
+  {
+   "key": "engineering",
+   "title": "Engineering",
+   "award": null,
+   "control_number": null,
+   "department": "Engineering",
+   "address": "https://canadacollege.edu/engineering/index.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Apply knowledge of math, science, and engineering or computer science to identify,",
+    "formulate, and solve engineering/computer science problems.",
+    "Communicate effectively and work well in situations that require teamwork.",
+    "Design and perform tests or experiments, analyze and interpret data, and prepare a",
+    "report summarizing the results of the tests or experiments.",
+    "Develop a design or system given a set of requirements and specifications.",
+    "Formulate a plan of study to obtain a Bachelor’s degree in engineering or computer",
+    "science.",
+    "Use techniques, skills, and modern engineering and computer tools necessary for engineering",
+    "or computer science practice"
+   ],
+   "outcomes": [
+    "Apply knowledge of math, science, and engineering or computer science to identify, formulate, and solve engineering/computer science problems.",
+    "Communicate effectively and work well in situations that require teamwork.",
+    "Design and perform tests or experiments, analyze and interpret data, and prepare a report summarizing the results of the tests or experiments.",
+    "Develop a design or system given a set of requirements and specifications.",
+    "Formulate a plan of study to obtain a Bachelor’s degree in engineering or computer science.",
+    "Use techniques, skills, and modern engineering and computer tools necessary for engineering or computer science practice"
+   ],
+   "programs": [
+    {
+     "title": "Engineering",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/engineering-as.php"
+    },
+    {
+     "title": "Engineering",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/engineering-ca.php"
+    },
+    {
+     "title": "Math for Surveying and Computer-Aided Design",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/math-for-surveying-and-computer-aided-design-ca.php"
+    }
+   ],
+   "page_sha256": "99ffc4acb9eaad89f5f90c51899dd47329796f1c834692c5e46614c5a916e3ad"
+  },
+  {
+   "key": "english",
+   "title": "English",
+   "award": null,
+   "control_number": null,
+   "department": "English",
+   "address": "https://canadacollege.edu/english/index.php",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "programs": [
+    {
+     "title": "English",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/english-aa.php"
+    },
+    {
+     "title": "English",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/english-aa-t.php"
+    }
+   ],
+   "page_sha256": "0d33c57b44a2ff38cc129f858ff281b59f9a1bf3acb1a05a5df7d3aa9b63bd7f"
+  },
+  {
+   "key": "fashion",
+   "title": "Fashion Design & Merchandising",
+   "award": null,
+   "control_number": null,
+   "department": "Fashion Design & Merchandising",
+   "address": "https://canadacollege.edu/fashion/index.php",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "programs": [
+    {
+     "title": "Custom Dressmaking/Small Business Oriented",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/custom-dressmaking-small-business-oriented-as.php"
+    },
+    {
+     "title": "Fashion Design Merchandising",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/fashion-design-merchandising-as.php"
+    },
+    {
+     "title": "Technical (Apparel Industry Oriented)",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/technical-apparel-industry-oriented-as.php"
+    },
+    {
+     "title": "Theater Costuming",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/theater-costuming-as.php"
+    },
+    {
+     "title": "Custom Dressmaking/Small Business Oriented",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/custom-dressmaking-small-business-oriented-ca.php"
+    },
+    {
+     "title": "Fashion Design Merchandising",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/fashion-design-merchandising-ca.php"
+    },
+    {
+     "title": "Technical (Apparel Industry Oriented)",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/technical-apparel-industry-oriented-ca.php"
+    },
+    {
+     "title": "Theater Costuming",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/theater-costuming-ca.php"
+    }
+   ],
+   "page_sha256": "d8a4c24eab068d8ddeb78b8d2095e81dcaac344873b0dff72c2fc41224c55d4c"
+  },
+  {
+   "key": "history",
+   "title": "History",
+   "award": null,
+   "control_number": null,
+   "department": "History",
+   "address": "https://canadacollege.edu/history/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "outcomes": [
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "programs": [
+    {
+     "title": "History",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/history-aa.php"
+    },
+    {
+     "title": "History",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/history-aa-t.php"
+    }
+   ],
+   "page_sha256": "4797863b0e1bc174c78ddc1aa284b831c76f67f1f6a4d6a1a8b57f11d565c589"
+  },
+  {
+   "key": "humanservices",
+   "title": "Human Services",
+   "award": null,
+   "control_number": null,
+   "department": "Human Services",
+   "address": "https://canadacollege.edu/humanservices/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "View the client as a whole person in the context of family and community in assessing the client's strengths and needs.",
+    "Demonstrate a working knowledge of emergency and non-emergency services available in San Mateo County.",
+    "Demonstrate an understanding of the qualities and characteristics of effective human service professionals."
+   ],
+   "outcomes": [
+    "View the client as a whole person in the context of family and community in assessing the client's strengths and needs.",
+    "Demonstrate a working knowledge of emergency and non-emergency services available in San Mateo County.",
+    "Demonstrate an understanding of the qualities and characteristics of effective human service professionals."
+   ],
+   "programs": [
+    {
+     "title": "Social Work and Human Services",
+     "award": "AA-T"
+    }
+   ],
+   "page_sha256": "cdeb14384ab9f8a5763c74f0016ebb8b9b7e9c299a803f4ebd3eb3df503f46b6"
+  },
+  {
+   "key": "interdisciplinarystudies: Interdisciplinary Studies Emphasis in Arts and Humanities",
+   "title": "Interdisciplinary Studies Emphasis in Arts and Humanities",
+   "award": "AA",
+   "control_number": null,
+   "department": "Interdisciplinary Studies with Areas of Emphasis",
+   "address": "https://canadacollege.edu/interdisciplinarystudies/index.php",
+   "heading": "Program Learning Outcomes for AA Interdisciplinary Studies Emphasis in Arts and Humanities:",
+   "lines": [
+    "Program Learning Outcomes for AA Interdisciplinary Studies Emphasis in Arts and Humanities:",
+    "Students completing this program will be able to:",
+    "Select, evaluate, and use information to solve problems, investigate and express a point of view, support a conclusion, engage in or assess creative expression, and explicate the intellectual connections between disciplines.",
+    "Use spoken and written language, source material, evidence, and artistic expression to convey an idea or set of facts according to institutional and discipline standards.",
+    "Demonstrate the ability to recognize and interpret multiple points of view and means of expression that emerge from a diverse world of peoples and cultures."
+   ],
+   "outcomes": [
+    "Select, evaluate, and use information to solve problems, investigate and express a point of view, support a conclusion, engage in or assess creative expression, and explicate the intellectual connections between disciplines.",
+    "Use spoken and written language, source material, evidence, and artistic expression to convey an idea or set of facts according to institutional and discipline standards.",
+    "Demonstrate the ability to recognize and interpret multiple points of view and means of expression that emerge from a diverse world of peoples and cultures."
+   ],
+   "programs": [
+    {
+     "title": "Interdisciplinary Studies: Arts and Humanities",
+     "award": "AA"
+    },
+    {
+     "title": "Interdisciplinary Studies: Natural Science and Mathematics",
+     "award": "AA"
+    },
+    {
+     "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+     "award": "AA"
+    }
+   ],
+   "page_sha256": "8588ffaa4f8080aae94a737c4cd6989759d9d8a90cdf1e595bf29b4a43471ab9"
+  },
+  {
+   "key": "interdisciplinarystudies: Interdisciplinary Studies Emphasis in Natural Science and Mathematics",
+   "title": "Interdisciplinary Studies Emphasis in Natural Science and Mathematics",
+   "award": "AA",
+   "control_number": null,
+   "department": "Interdisciplinary Studies with Areas of Emphasis",
+   "address": "https://canadacollege.edu/interdisciplinarystudies/index.php",
+   "heading": "Program Learning Outcomes for AA Interdisciplinary Studies Emphasis in Natural Science and Mathematics:",
+   "lines": [
+    "Program Learning Outcomes for AA Interdisciplinary Studies Emphasis in Natural Science and Mathematics:",
+    "Students completing this program will be able to:",
+    "Use the scientific method to investigate scientific questions and critically evaluate and effectively communicate scientific data",
+    "Use symbolic, graphical and numerical representation of mathematical ideas to address real world problems",
+    "Critically evaluate scientific information and examine its significance and impact on society and the environment"
+   ],
+   "outcomes": [
+    "Use the scientific method to investigate scientific questions and critically evaluate and effectively communicate scientific data",
+    "Use symbolic, graphical and numerical representation of mathematical ideas to address real world problems",
+    "Critically evaluate scientific information and examine its significance and impact on society and the environment"
+   ],
+   "programs": [
+    {
+     "title": "Interdisciplinary Studies: Arts and Humanities",
+     "award": "AA"
+    },
+    {
+     "title": "Interdisciplinary Studies: Natural Science and Mathematics",
+     "award": "AA"
+    },
+    {
+     "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+     "award": "AA"
+    }
+   ],
+   "page_sha256": "8588ffaa4f8080aae94a737c4cd6989759d9d8a90cdf1e595bf29b4a43471ab9"
+  },
+  {
+   "key": "interdisciplinarystudies: Interdisciplinary Studies Emphasis in Social and Behavioral Sciences",
+   "title": "Interdisciplinary Studies Emphasis in Social and Behavioral Sciences",
+   "award": "AA",
+   "control_number": null,
+   "department": "Interdisciplinary Studies with Areas of Emphasis",
+   "address": "https://canadacollege.edu/interdisciplinarystudies/index.php",
+   "heading": "Program Learning Outcomes for AA Interdisciplinary Studies Emphasis in Social and Behavioral Sciences:",
+   "lines": [
+    "Program Learning Outcomes for AA Interdisciplinary Studies Emphasis in Social and Behavioral Sciences:",
+    "Students completing this program will be able to:",
+    "Analyze Social Science concepts and theories",
+    "Evaluate diverse viewpoints related to the human experience",
+    "Produce evidence based arguments"
+   ],
+   "outcomes": [
+    "Analyze Social Science concepts and theories",
+    "Evaluate diverse viewpoints related to the human experience",
+    "Produce evidence based arguments"
+   ],
+   "programs": [
+    {
+     "title": "Interdisciplinary Studies: Arts and Humanities",
+     "award": "AA"
+    },
+    {
+     "title": "Interdisciplinary Studies: Natural Science and Mathematics",
+     "award": "AA"
+    },
+    {
+     "title": "Interdisciplinary Studies: Social and Behavioral Sciences",
+     "award": "AA"
+    }
+   ],
+   "page_sha256": "8588ffaa4f8080aae94a737c4cd6989759d9d8a90cdf1e595bf29b4a43471ab9"
+  },
+  {
+   "key": "interiordesign",
+   "title": "Interior Design",
+   "award": null,
+   "control_number": null,
+   "department": "Interior Design",
+   "address": "https://canadacollege.edu/interiordesign/index.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Communicate design concepts clearly and concisely (i.e. visual, oral, and written).",
+    "Develop competitive industry standard skills in the respective fields.",
+    "Understand the elements and principles of design through discipline-specific implementation."
+   ],
+   "outcomes": [
+    "Communicate design concepts clearly and concisely (i.e. visual, oral, and written).",
+    "Develop competitive industry standard skills in the respective fields.",
+    "Understand the elements and principles of design through discipline-specific implementation."
+   ],
+   "programs": [
+    {
+     "title": "Interior Design",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/interior-design-as.php"
+    },
+    {
+     "title": "Home Staging",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/home-staging-ca.php"
+    },
+    {
+     "title": "Interior Design",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/interior-design-ca.php"
+    },
+    {
+     "title": "Kitchen and Bath Design (Affiliated with NKBA, National Kitchen & Bath Association)",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/kitchen-and-bath-design-affiliated-with-nkba-national-kitchen-bath-association-ca.php"
+    }
+   ],
+   "page_sha256": "d6056e37bbafac2661306a6827b0dc609a3eaae967f503724adc7e59396421b0"
+  },
+  {
+   "key": "internationalbusiness",
+   "title": "International Business",
+   "award": null,
+   "control_number": null,
+   "department": "International Business",
+   "address": "https://canadacollege.edu/internationalbusiness/index.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Design and manage business documents using current technology to engage in creative problem solving.",
+    "Communicate an understanding of business concepts professionally through written, oral and visual presentations using current technology.",
+    "Recognize ethical behavior in their chosen profession and behave in a socially responsible manner.",
+    "Analyze business issues, interpret financial data and identify economic trends."
+   ],
+   "outcomes": [
+    "Design and manage business documents using current technology to engage in creative problem solving.",
+    "Communicate an understanding of business concepts professionally through written, oral and visual presentations using current technology.",
+    "Recognize ethical behavior in their chosen profession and behave in a socially responsible manner.",
+    "Analyze business issues, interpret financial data and identify economic trends."
+   ],
+   "programs": [],
+   "page_sha256": "cfcfcf6cae0e4ca47d1a3cf584c65cf6f34683550f48cb7780f9c649ba182b5d"
+  },
+  {
+   "key": "kinesiology",
+   "title": "Kinesiology",
+   "award": null,
+   "control_number": null,
+   "department": "Kinesiology",
+   "address": "https://canadacollege.edu/kinesiology/index.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Recognize and evaluate the importance of physical activity in leading a healthy, functional",
+    "lifestyle and in creating or increasing a sense of well-being.",
+    "Assessment: written test, student log.",
+    "Exhibit interpersonal communication, cooperative relationships and social interaction",
+    "within diverse and dynamic environments.",
+    "Assessment: Observation, group projects.",
+    "Analyze and understand the discipline of kinesiology to apply appropriate scientific",
+    "and quantitative conclusions to physical activity.",
+    "Assessment: written exam, portfolio, case studies.",
+    "Demonstrate and improve fitness components along with alignment, body positioning,",
+    "special awareness, or rhythm while performing exercise movements.",
+    "Assessment: pre-testing and-post-testing, observation with rubric",
+    "Demonstrate professional and ethical decision-making and civic responsibility when",
+    "applying knowledge of kinesiology.",
+    "Assessment: Written exam, role playing/observation, case studies."
+   ],
+   "outcomes": [
+    "Recognize and evaluate the importance of physical activity in leading a healthy, functional lifestyle and in creating or increasing a sense of well-being.",
+    "Exhibit interpersonal communication, cooperative relationships and social interaction within diverse and dynamic environments.",
+    "Analyze and understand the discipline of kinesiology to apply appropriate scientific and quantitative conclusions to physical activity.",
+    "Demonstrate and improve fitness components along with alignment, body positioning, special awareness, or rhythm while performing exercise movements.",
+    "Demonstrate professional and ethical decision-making and civic responsibility when applying knowledge of kinesiology."
+   ],
+   "programs": [
+    {
+     "title": "Dance",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/dance-aa.php"
+    },
+    {
+     "title": "Kinesiology",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/kinesiology-aa.php"
+    },
+    {
+     "title": "Kinesiology",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/kinesiology-aa-t.php"
+    }
+   ],
+   "page_sha256": "cf89946371c7ef8df5992b403752c2c034be8324b473774ec6ad983a8cf94522"
+  },
+  {
+   "key": "latinamericanstudies",
+   "title": "Latin American and Latino/a Studies",
+   "award": null,
+   "control_number": null,
+   "department": "Latin American and Latino/a Studies",
+   "address": "https://canadacollege.edu/latinamericanstudies/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Demonstrate knowledge of Latin American history, geography, cultural traditions and innovations, political structures, and social issues..",
+    "Engage with the integrative, multidisciplinary nature of Latin American and Latino/a Studies and apply multiple perspectives from the Humanities and Social Sciences.",
+    "Use effective written and oral communication skills that reflect knowledge of the Spanish language, critical thinking and a comparative approach to cross cultural understanding."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of Latin American history, geography, cultural traditions and innovations, political structures, and social issues..",
+    "Engage with the integrative, multidisciplinary nature of Latin American and Latino/a Studies and apply multiple perspectives from the Humanities and Social Sciences.",
+    "Use effective written and oral communication skills that reflect knowledge of the Spanish language, critical thinking and a comparative approach to cross cultural understanding."
+   ],
+   "programs": [
+    {
+     "title": "Latin American and Latino/a Studies",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/latin-american-and-latino-a-studies-aa.php"
+    },
+    {
+     "title": "Latin American and Latino/a Studies",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/latin-american-and-latino-a-studies-ca.php"
+    }
+   ],
+   "page_sha256": "731c8c745b87217ae590b7b129cf3cef5a8558be2ebe9a78550f9f05639c31b6"
+  },
+  {
+   "key": "medicalassisting",
+   "title": "Medical Assisting",
+   "award": null,
+   "control_number": null,
+   "department": "Medical Assisting",
+   "address": "https://canadacollege.edu/medicalassisting/index.php",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "programs": [
+    {
+     "title": "Medical Assisting",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/medical-assisting-as.php"
+    },
+    {
+     "title": "Medical Billing Specialist",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/medical-billing-specialist-as.php"
+    },
+    {
+     "title": "Medical Administrative Assistant",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/medical-administrative-assistant-ca.php"
+    },
+    {
+     "title": "Medical Assisting",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/medical-assisting-ca.php"
+    },
+    {
+     "title": "Medical Billing Specialist",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/medical-billing-specialist-ca.php"
+    },
+    {
+     "title": "Medical Coding Specialist",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/medical-coding-specialist-ca.php"
+    }
+   ],
+   "page_sha256": "677c74fdf82cc39b416bee0ce4a0f73dbd0eed9b739cee448811b8cff0af7f95"
+  },
+  {
+   "key": "music",
+   "title": "Music Department",
+   "award": null,
+   "control_number": null,
+   "department": "Music Department",
+   "address": "https://canadacollege.edu/music/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Apply critical thinking in the creative process.",
+    "Use the language of the discipline; demonstrate to command of critical vocabulary",
+    "Describe the roles of creative expression in human cultures",
+    "Engage with the arts; integrate the arts into life.",
+    "Use critical thinking in evaluating works of art in intrinsic terms, expressive content, and social context"
+   ],
+   "outcomes": [
+    "Apply critical thinking in the creative process.",
+    "Use the language of the discipline; demonstrate to command of critical vocabulary",
+    "Describe the roles of creative expression in human cultures",
+    "Engage with the arts; integrate the arts into life.",
+    "Use critical thinking in evaluating works of art in intrinsic terms, expressive content, and social context"
+   ],
+   "programs": [
+    {
+     "title": "Music",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/music-aa.php"
+    }
+   ],
+   "page_sha256": "c270c06411aebb0355a45ddaa22ba60449f99418094f39b3106148aea9333310"
+  },
+  {
+   "key": "paralegal",
+   "title": "Paralegal",
+   "award": null,
+   "control_number": null,
+   "department": "Paralegal",
+   "address": "https://canadacollege.edu/paralegal/index.php",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "programs": [
+    {
+     "title": "Paralegal",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/paralegal-as.php"
+    },
+    {
+     "title": "Litigation",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/litigation-ca.php"
+    },
+    {
+     "title": "Paralegal",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/paralegal-ca.php"
+    }
+   ],
+   "page_sha256": "6351e1b9bbc668970e58a7721a3560e1a77be71ae20793fa40e03bc81842c497"
+  },
+  {
+   "key": "physicalsciences",
+   "title": "Physical Sciences",
+   "award": null,
+   "control_number": null,
+   "department": "Physical Sciences",
+   "address": "https://canadacollege.edu/physicalsciences/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Use the scientific method and appreciate its importance to the development of scientific thought.",
+    "Demonstrate critical thinking and analyze physical systems in terms of scientific concepts.",
+    "Document and communicate their work effectively."
+   ],
+   "outcomes": [
+    "Use the scientific method and appreciate its importance to the development of scientific thought.",
+    "Demonstrate critical thinking and analyze physical systems in terms of scientific concepts.",
+    "Document and communicate their work effectively."
+   ],
+   "programs": [
+    {
+     "title": "Chemistry",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/chemistry-as.php"
+    },
+    {
+     "title": "Geography",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/geography-aa.php"
+    },
+    {
+     "title": "Geography",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/geography-aa-t.php"
+    },
+    {
+     "title": "Physics",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/physics-as.php"
+    },
+    {
+     "title": "Physics",
+     "award": "AS-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/physics-as-t.php"
+    }
+   ],
+   "page_sha256": "8299cd8e2bfe9526efef2e6d440d49074dff4932548c5c6a7d273d27e493efef"
+  },
+  {
+   "key": "politicalscience",
+   "title": "Political Science",
+   "award": null,
+   "control_number": null,
+   "department": "Political Science",
+   "address": "https://canadacollege.edu/politicalscience/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "outcomes": [
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "programs": [
+    {
+     "title": "Political Science",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/political-science-aa.php"
+    },
+    {
+     "title": "Law, Public Policy, and Society",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/law-public-policy-and-society-aa-t.php"
+    },
+    {
+     "title": "Political Science",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/political-science-aa-t.php"
+    }
+   ],
+   "page_sha256": "d0189df0a1dd526fddfe5b6f759938cbcb778fca46fe4a2a485699551a575252"
+  },
+  {
+   "key": "psychology",
+   "title": "Psychology",
+   "award": null,
+   "control_number": null,
+   "department": "Psychology",
+   "address": "https://canadacollege.edu/psychology/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "outcomes": [
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "programs": [
+    {
+     "title": "Psychology",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/psychology-aa.php"
+    },
+    {
+     "title": "Psychology",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/psychology-aa-t.php"
+    }
+   ],
+   "page_sha256": "194eee37f22f8613739081c3bdd71134449554ac5e750d9170adc96d817d2d7b"
+  },
+  {
+   "key": "radtech",
+   "title": "Radiologic Technology Department",
+   "award": null,
+   "control_number": null,
+   "department": "Radiologic Technology Department",
+   "address": "https://canadacollege.edu/radtech/index.php",
+   "heading": null,
+   "lines": [],
+   "outcomes": [],
+   "programs": [
+    {
+     "title": "Radiologic Technology",
+     "award": "AS",
+     "address": "https://catalog.canadacollege.edu/current/programs/radiologic-technology-as.php"
+    }
+   ],
+   "page_sha256": "f7fe9c5184ea5bcc16376503a2347b483423d85a7067f813ed7ce21dbe581cee"
+  },
+  {
+   "key": "socialsciences",
+   "title": "Social Sciences",
+   "award": null,
+   "control_number": null,
+   "department": "Social Sciences",
+   "address": "https://canadacollege.edu/socialsciences/index.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "outcomes": [
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "programs": [
+    {
+     "title": "International Studies",
+     "award": "AA"
+    }
+   ],
+   "page_sha256": "b7e06abc0c784d3ba2f3b1715ec125c9dba566f0ba625fa414cfcc9eb2ab4de9"
+  },
+  {
+   "key": "sociology",
+   "title": "Sociology",
+   "award": null,
+   "control_number": null,
+   "department": "Sociology",
+   "address": "https://canadacollege.edu/sociology/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "outcomes": [
+    "Analyze social science concepts and theories.",
+    "Evaluate diverse viewpoints related to the human experience.",
+    "Produce evidence-based arguments."
+   ],
+   "programs": [
+    {
+     "title": "Sociology",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/sociology-aa.php"
+    },
+    {
+     "title": "Sociology",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/sociology-aa-t.php"
+    }
+   ],
+   "page_sha256": "802bfaaee1f3b56347345b600db38ac19f0facb2f66a70612439c2e6c814a981"
+  },
+  {
+   "key": "spanish",
+   "title": "Spanish",
+   "award": null,
+   "control_number": null,
+   "department": "Spanish",
+   "address": "https://canadacollege.edu/spanish/index.php",
+   "heading": "Program Learning Outcomes:",
+   "lines": [
+    "Program Learning Outcomes:",
+    "Students completing this program will be able to:",
+    "Compare and contrast cultural elements from Spanish speaking countries with their own culture, both within the Latino culture in the United States and American culture in general.",
+    "Produce and understand oral and written communication at an Advanced High level, as defined by the ACTFL.",
+    "Recognize their own errors and self-correct in order to improve accuracy in Spanish grammar and spelling.",
+    "Compare and contrast cultural aspects of Spanish-speaking countries, including art, music, history, socio-economic and political realities."
+   ],
+   "outcomes": [
+    "Compare and contrast cultural elements from Spanish speaking countries with their own culture, both within the Latino culture in the United States and American culture in general.",
+    "Produce and understand oral and written communication at an Advanced High level, as defined by the ACTFL.",
+    "Recognize their own errors and self-correct in order to improve accuracy in Spanish grammar and spelling.",
+    "Compare and contrast cultural aspects of Spanish-speaking countries, including art, music, history, socio-economic and political realities."
+   ],
+   "programs": [
+    {
+     "title": "Spanish",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/spanish-aa.php"
+    },
+    {
+     "title": "Spanish",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/spanish-aa-t.php"
+    },
+    {
+     "title": "Bilingualism and Biliteracy in English/Spanish",
+     "award": "CA",
+     "address": "https://catalog.canadacollege.edu/current/programs/bilingualism-and-biliteracy-in-english-spanish-ca.php"
+    }
+   ],
+   "page_sha256": "8f22bbc1ddb5e0033b8b09e09a6d6602134414cc57d37de10f03dcd86590ba5b"
+  },
+  {
+   "key": "theatrearts",
+   "title": "Theatre Arts Department",
+   "award": null,
+   "control_number": null,
+   "department": "Theatre Arts Department",
+   "address": "https://canadacollege.edu/theatrearts/index.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Apply critical thinking in the creative process.",
+    "Use the language of the discipline; demonstrate to command of critical vocabulary",
+    "Describe the roles of creative expression in human cultures",
+    "Engage with the arts; integrate the arts into life.",
+    "Use critical thinking in evaluating works of art in intrinsic terms, expressive content, and social context"
+   ],
+   "outcomes": [
+    "Apply critical thinking in the creative process.",
+    "Use the language of the discipline; demonstrate to command of critical vocabulary",
+    "Describe the roles of creative expression in human cultures",
+    "Engage with the arts; integrate the arts into life.",
+    "Use critical thinking in evaluating works of art in intrinsic terms, expressive content, and social context"
+   ],
+   "programs": [
+    {
+     "title": "Theatre Arts",
+     "award": "AA",
+     "address": "https://catalog.canadacollege.edu/current/programs/theatre-arts-aa.php"
+    },
+    {
+     "title": "Theatre Arts",
+     "award": "AA-T",
+     "address": "https://catalog.canadacollege.edu/current/programs/theatre-arts-aa-t.php"
+    }
+   ],
+   "page_sha256": "651985bdfd08fcb3b056af41d09cd2de2cc2b5a3cffb71e3b4c2d20edf3b3ced"
+  }
+ ]
+}

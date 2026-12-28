@@ -181,7 +181,14 @@
     "max": 24
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and apply appropriate features of word processing, spreadsheet, database, and presentation software to efficiently prepare correctly formatted business documents and presentations.",
+    "Synthesize and apply listening, nonverbal, and interpersonal communications techniques in a business setting, and compose clear and concise written communications for effectively dealing with diverse business situations.",
+    "Criticize, evaluate, and revise the content and structure of written business communications.",
+    "Key by touch at a minimum rate of 25 gross words a minute with no more than three errors.",
+    "Analyze and apply appropriate management principles in a function of business.",
+    "Demonstrate effective management of time and stress while performing office tasks."
+   ],
    "careers": []
   },
   "blocks": [
@@ -364,5 +371,77 @@
   ]
  },
  "extracted_run": "46322570435",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 30,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_program_not_named",
+  "why": "the college prints a list for each option of Office Administration and none for this degree; its required courses in management fit the Management Option",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=18",
+   "heading": "Program SLOs:",
+   "printed_title": "Management Option",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Office Administration: Management Option"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and apply appropriate features of word processing, spreadsheet, database, and presentation software to efficiently prepare correctly formatted business documents and presentations.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Synthesize and apply listening, nonverbal, and interpersonal communications techniques in a business setting, and compose clear and concise written communications for effectively dealing with diverse business situations.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Criticize, evaluate, and revise the content and structure of written business communications.",
+    "lines": [
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Key by touch at a minimum rate of 25 gross words a minute with no more than three errors.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze and apply appropriate management principles in a function of business.",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate effective management of time and stress while performing office tasks.",
+    "lines": [
+     14
+    ]
+   }
+  ]
+ }
 }

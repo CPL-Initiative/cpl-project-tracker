@@ -135,7 +135,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Justify the importance of ethical behavior as it relates to the social contract between citizens and the justice system.",
+    "Demonstrate effective oral and written communication skills.",
+    "Demonstrate competency in the functional relationships between the three components of the criminal justice system (Law Enforcement, Courts, and Corrections).",
+    "Develop skills necessary to successfully engage a career in the Administration of Justice field.",
+    "Analyze and critically evaluate information to solve problems within the Criminal Justice field.",
+    "Analyze and apply constitutional and legal principals to the Administration of Justice contemporary society."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -363,5 +370,71 @@
   },
   "staged_sha256": "b4869c797bb636f1eae3f1ac3cb6ba8a3b68c3dbeaf68eb5c5440a8684faa8f1",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Administration of Justice",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/administration-justice/",
+   "heading": "Program Student Learning Outcomes",
+   "printed_title": "Administration of Justice",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "administration-justice"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Justify the importance of ethical behavior as it relates to the social contract between citizens and the justice system.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate effective oral and written communication skills.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate competency in the functional relationships between the three components of the criminal justice system (Law Enforcement, Courts, and Corrections).",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop skills necessary to successfully engage a career in the Administration of Justice field.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Analyze and critically evaluate information to solve problems within the Criminal Justice field.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Analyze and apply constitutional and legal principals to the Administration of Justice contemporary society.",
+    "lines": [
+     7
+    ]
+   }
+  ]
  }
 }

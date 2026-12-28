@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of California law and regulations of medical assistant.",
+    "Demonstrate knowledge of medical law, ethics and confidentiality in the performance of medical assistance duties.",
+    "Perform administrative and clinical tasks required of a medical office to professional standards of Medical Assisting."
+   ],
    "careers": [
     "Clinical Medical Assistant"
    ]
@@ -205,5 +209,50 @@
    "The overview also says students can sit exams to become 'Certified Clinical Medical Assistants and Certified Medical Scribes'. These read as certifications, so they were not recorded as careers; a reviewer may want to add them."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Medical Assisting",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/medical-assisting/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Medical Assisting",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "medical-assisting"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge of California law and regulations of medical assistant.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate knowledge of medical law, ethics and confidentiality in the performance of medical assistance duties.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Perform administrative and clinical tasks required of a medical office to professional standards of Medical Assisting.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

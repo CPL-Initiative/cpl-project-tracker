@@ -123,7 +123,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critically evaluate cultural artifacts (e.g., a work of architecture, music, art, literature, philosophy) using the disciplinary language of the Humanities.",
+    "Analyze past cultural achievements in the context of present day intellectual expressions.",
+    "Evaluate a cultural artifact in the context of the historical era in which it was produced.",
+    "Create clear, cogent and coherent essays on topics relevant to the discipline of Humanities."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -267,5 +272,57 @@
   },
   "staged_sha256": "56bcd1f3d73d702cb52cee0494fb8d4842d0ae43a9ce12f156de043671613b53",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Humanities",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/humanities/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Humanities",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "humanities"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critically evaluate cultural artifacts (e.g., a work of architecture, music, art, literature, philosophy) using the disciplinary language of the Humanities.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze past cultural achievements in the context of present day intellectual expressions.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate a cultural artifact in the context of the historical era in which it was produced.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Create clear, cogent and coherent essays on topics relevant to the discipline of Humanities.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

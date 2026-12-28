@@ -32,6 +32,13 @@ THE SOURCES, by --slug:
                                            kb/college_reads with cq_outcomes) and --page names the read's saved text.
   hartnell                                 each empty record's program in the Coursedog catalog, its General tab. --page again.
   foothill                                 each empty record's program page, which prints one set above the program's awards.
+  sierra, mt_san_jacinto, victor_valley    the catalog's page for each department (a plan of kb/college_reads with
+                                           capture_view): one tab prints the department's outcomes, another lists its
+                                           programs. The file holds departments, each with the programs under it.
+  el_camino                   one PDF with a list for each department, and the catalog's page that puts every program
+                              under a department.
+  ca_ada                      Cañada: the department's own page prints its outcomes, and its page of degrees links its
+                              programs. The catalog is closed by its robots.txt, so nothing of it is read.
   a college with a public eLumen view      kb/_elumen_guest_programs.py writes that file itself.
 
     python3 kb/_program_outcomes_printed.py --slug de_anza --pages DIR --read
@@ -66,7 +73,9 @@ COLLEGES = {"de_anza": "De Anza College", "antelope_valley": "Antelope Valley Co
             "city_of_san_francisco": "City College of San Francisco",
             "reedley": "Reedley College", "merritt": "Merritt College", "santa_ana": "Santa Ana College",
             "cuesta": "Cuesta College", "irvine_valley": "Irvine Valley College", "feather_river": "Feather River College",
-            "hartnell": "Hartnell College", "foothill": "Foothill College"}
+            "hartnell": "Hartnell College", "foothill": "Foothill College", "sierra": "Sierra College",
+            "mt_san_jacinto": "Mt. San Jacinto College", "victor_valley": "Victor Valley College",
+            "el_camino": "El Camino College", "ca_ada": "Cañada College"}
 CURRIQUNET = ("reedley", "merritt", "santa_ana", "cuesta", "irvine_valley", "feather_river")
 EL_API = "https://api-prod.elumenapp.com"
 EL_DELAY = 2.5
@@ -433,13 +442,19 @@ READ_TEXT = "--- the capture's text, innerText+tabs, line for line ---\n"
 
 
 def read_parts(texts: list[str]) -> list[tuple[dict, str]]:
-    """(a page's facts: url, access, status, title; what the read printed under them), for each page of the reads."""
+    """(a page's facts: url, final_url, access, status, title, h1; what the read printed under them), for each page of the
+    reads."""
     out = []
     for t in texts:
         for part in READ_PAGE.split(t)[1:]:
             part = part.split(READ_END)[0]
-            out.append((dict(re.findall(r"(?m)^(url|access|status|title): (.*)$", part.split("\n---", 1)[0])), part))
+            out.append((dict(re.findall(r"(?m)^(url|final_url|access|status|title|h1): (.*)$", part.split("\n---", 1)[0])), part))
     return out
+
+
+def page_at(texts: list[str], url: str) -> str:
+    """What the reads printed under one address, from the read that opened it."""
+    return next(part for facts, part in read_parts(texts) if facts["url"] == url and facts.get("access") == "ok")
 
 
 def host(url: str) -> str:
@@ -596,20 +611,317 @@ def fh_rows(texts: list[str]) -> tuple[list[dict], list[str]]:
     return rows, unread
 
 
+# ── a catalog with a page for each department ────────────────────────────────
+# slug: (the address its departments' pages stand under, the labels of the tab with the outcomes, those of the tab with the
+# programs). Sierra's page prints each program whole in that tab, so its programs come from the catalog's own index of all of
+# them, department by department.
+DEPARTMENT_PAGES = {
+    "sierra": ("https://catalog.sierracollege.edu/departments/", ("Student Learning Outcomes",), ()),
+    "mt_san_jacinto": ("https://catalog.msjc.edu/instructional-programs/", ("Program Learning Outcomes", "Learning Outcomes"),
+                       ("Degrees/Certificates",)),
+    "victor_valley": ("https://catalog.vvc.edu/degrees-certificates/", ("LEARNING OUTCOMES",), ("PROGRAMS", "PROGRAM")),
+}
+PROGRAM_INDEX = {"sierra": "https://catalog.sierracollege.edu/degrees-certificates/"}
+TAB = re.compile(r"(?m)^(?:\[Tab: (.*)\]|--- a tab panel the capture leaves out: (.*) ---)$\n?")
+READ_CUT = re.compile(r"\(\d+ more (?:characters|lines)\)|\(part \d+ of \d+\)")
+READ_WHOLE = "--- text (whole page) ---\n"
+# A line of a department's list: Accounting, A.S. or Management Certificate of Achievement or Agribusiness: AS Degree.
+LISTED = re.compile(r"^(?P<title>\S.*?),?\s+(?P<award>A\.?[AS]\.?(?:-T|/AS)?(?: \(Transfer\)| [Dd]egree)?|BS|"
+                    r"(?:Low-Unit |Skills )?Certificate(?: \(AEMT\))?|(?:Noncredit )?Certificate of \w+(?: \w+)?|"
+                    r"Certification(?: of Completion)?|Employment Concentration)$")
+LISTED_UNDER = re.compile(r"(?:AA/AS )?(?:Non[- ])?(?:Transfer )?Degrees?|Certificates?|Employment Concentrations?|Also see .+|"
+                          r"Programs of Study")
+HEADS_THE_SET = re.compile(r"Program (?:Student )?Learning Outcomes(?: \(PSLOs\))?:?")
+# The words that lead into a list, as the end of a line of its first five; all that stands before them introduces it.
+LEADS_IN = re.compile(r"\b(?:able to|prepare students to):?$")
+# A line that names the set below it: up to four words, each with a capital, and no closing mark (Home Health Aide).
+NAMES_A_SET = re.compile(r"[A-Z]\w+(?: [A-Z]\w+){0,3}")
+# The college's own words that the list is for every certificate and degree of the department.
+FOR_ALL_AWARDS = re.compile(r"apply to all certificates and/or degrees|degree and related certificates will prepare")
+UNSEEN = re.compile("[\u200b-\u200d\ufeff]")
+
+
+def tabs_of(part: str) -> dict[str, list[str]]:
+    """The lines of each tab of a page, by the tab's label."""
+    out, marks = {}, list(TAB.finditer(part))
+    for i, m in enumerate(marks):
+        text = part[m.end():marks[i + 1].start() if i + 1 < len(marks) else len(part)].split("\n--- ", 1)[0]
+        out[(m.group(1) or m.group(2)).strip()] = [x for x in map(C.cq_line, text.split("\n")) if x and x != "(blank)"]
+    return out
+
+
+def outcome_sets(lines: list[str]) -> list[tuple[str | None, list[str], list[str]]]:
+    """(the set's name or None, its printed lines, its outcomes), for each set of an outcomes tab. A line that opens in lower
+    case under a line with no closing mark is the rest of it. A bullet the page prints as text is no part of an outcome."""
+    at = next((i for i, x in enumerate(lines[:5]) if LEADS_IN.search(x)), -1)
+    sets = [(None, lines[:at + 1], [])]
+    for x in lines[at + 1:]:
+        if NAMES_A_SET.fullmatch(x):
+            sets.append((x, [x], []))
+            continue
+        _name, taken, outcomes = sets[-1]
+        taken.append(x)
+        if outcomes and x[0].islower() and outcomes[-1][-1] not in ".;:!?":
+            outcomes[-1] += " " + x
+        else:
+            outcomes.append(x.lstrip("• "))
+    return [s for s in sets if s[2]]
+
+
+def listed_program(line: str) -> dict | None:
+    m = LISTED.match(UNSEEN.sub("", line).strip())
+    return {"title": m.group("title").rstrip(" :"), "award": m.group("award")} if m else None
+
+
+def program_index(text: str) -> dict[str, list[dict]]:
+    """The programs of the catalog's index by department: a name that is no program heads the programs under it."""
+    out, now = {}, None
+    for x in map(C.cq_line, re.split(r"\n| · ", text)):
+        got = listed_program(x)
+        if got:
+            now.append(got)
+        elif x:
+            now = out.setdefault(x, [])
+    return out
+
+
+def department_rows(slug: str, texts: list[str]) -> tuple[list[dict], dict]:
+    """(one row a department's page, or one a set where the page names each; what else the reads say). A row holds the
+    programs the college lists under the department. A program's own page, opened to see whether it prints outcomes, is
+    named when it prints none."""
+    base, with_outcomes, with_programs = DEPARTMENT_PAGES[slug]
+    rows, seen = [], {"program_pages_with_no_outcomes": [], "lines_no_rule_reads": [], "pages_not_read": []}
+    pages = [(f["url"], f, part) for f, part in read_parts(texts)]
+    index = next((part for url, _f, part in pages if url == PROGRAM_INDEX.get(slug)), None)
+    listed = program_index(index.split(READ_WHOLE, 1)[1]) if index else {}
+    if index:
+        seen["programs_from"] = {"address": PROGRAM_INDEX[slug], "page_sha256": sha(index.split(READ_WHOLE, 1)[1])}
+    for url, facts, part in pages:
+        key = url[len(base):].strip("/") if url.startswith(base) else ""
+        if not key:
+            continue
+        if facts.get("access") != "ok":
+            seen["pages_not_read"].append("%s (%s)" % (url, facts.get("access")))
+            continue
+        tabs = tabs_of(part)
+        shown, menu = (next((t for t in labels if t in tabs), None) for labels in (with_outcomes, with_programs))
+        if not shown and not menu and "/" in key:
+            seen["program_pages_with_no_outcomes"].append(url)
+            continue
+        name, lines, programs = C.cq_line(facts["h1"]), list(tabs.get(shown) or []), list(listed.get(C.cq_line(facts["h1"])) or [])
+        if any(READ_CUT.search(x) for x in lines + (tabs.get(menu) or [])):
+            raise SystemExit("the read cut a tab of %s short; read the page again with a higher cap" % url)
+        heading = lines.pop(0) if lines and HEADS_THE_SET.fullmatch(lines[0]) else shown
+        covers, sets = next((x for x in lines if FOR_ALL_AWARDS.search(x)), None), outcome_sets(lines)
+        for x in tabs.get(menu) or []:
+            got = listed_program(x)
+            programs += [got] if got else []
+            if not got and not LISTED_UNDER.fullmatch(x) and x not in [s[0] for s in sets]:
+                seen["lines_no_rule_reads"].append("%s: %s" % (key, x))
+        for part_of, taken, outcomes in sets or [(None, [], [])]:
+            rows.append(row(key=key + (": " + part_of if part_of else ""), title=part_of or name, department=name, address=url,
+                            heading=heading if outcomes else None, lines=[heading] + taken if outcomes else [], outcomes=outcomes,
+                            programs=programs, **({"covers": covers} if covers else {}), page_sha256=sha(part)))
+    return rows, seen
+
+
+# ── El Camino: one PDF of lists, and the catalog's programs by department ────
+# The PDF prints a department's name, its division, a line Program SLOs: and the list, one bullet an outcome; where it
+# prints no bullet the text is one outcome. A few departments only say where their list stands (See Education above.).
+EC_LISTS = "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf"
+EC_CATALOG = "http://catalog.elcamino.edu/content.php?catoid=13&navoid=879"
+EC_HEAD = re.compile(r"(Program SLO[sS]?:)\s*(.*)$")
+EC_SEE = re.compile(r"See (.+?) (?:above|below)\.$")
+EC_PAGE = re.compile(r"\[pdf page (\d+)\]")
+# The words of four lists that say they are for the department's degrees and its certificates.
+EC_FOR_ALL = re.compile(r"A\.A\. Degree, a certificate|both AS degrees and certificates|certificate program or degree program|"
+                        r"A\.S\. degree, a program certificate")
+
+
+def ec_list(body: list[str], words: set[str]) -> list[tuple[str | None, list[str], list[str]]]:
+    """(the option a list is for or None, its lines, its outcomes), for each list of a department. A line with a bullet
+    opens an outcome and the lines under it end it; a line that ends in a colon names an option or leads into a list."""
+    bullets, sets = any(x.startswith("• ") for x in body), [(None, [], [])]
+    for x in body:
+        if x.endswith(":") and NAMES_A_SET.fullmatch(x[:-1]):
+            sets.append((x[:-1], [x], []))
+            continue
+        _name, lines, items = sets[-1]
+        lines.append(x)
+        if x.startswith("• "):
+            items.append([x[2:]])
+        elif not (x.endswith(":") and x[0].isupper()) and (items or not bullets):
+            if not items:
+                items.append([])
+            items[-1].append(x)
+    return [(name, lines, [joined(i, words) for i in items]) for name, lines, items in sets if items]
+
+
+def ec_rows(texts: list[str]) -> tuple[list[dict], dict[str, str]]:
+    """(one row a list of the PDF; the departments that only name another one's list, with that name)."""
+    part = page_at(texts, EC_LISTS)
+    page, lines = 1, []
+    for x in part[part.index("[pdf page 1]"):].split("\n"):
+        m = EC_PAGE.fullmatch(x.strip())
+        page = int(m.group(1)) if m else page
+        text = C.cq_line(x.replace("\uf0b7", "• "))
+        if not m and text and text != "(blank)":
+            lines.append((page, text))
+    words = {w.lower() for w in re.findall(r"\w+", part)}
+    heads = [i for i, (_p, x) in enumerate(lines) if x.startswith("Division:")
+             or (EC_HEAD.match(x) and not lines[i - 1][1].startswith("Division:"))]
+    rows, sent = [], {}
+    for i, k in zip(heads, heads[1:] + [len(lines) + 1]):
+        name, body = lines[i - 1][1], [x for _p, x in lines[i:k - 1]]
+        division = body.pop(0).split(":", 1)[1].strip() if body[0].startswith("Division:") else None
+        see, head = EC_SEE.match(body[0]), EC_HEAD.match(body[0])
+        if see:
+            sent[name] = see.group(1)
+            continue
+        text = [x for x in [head.group(2)] + body[1:] if x]
+        lead = joined([x for i, x in enumerate(text) if not any(y.startswith("• ") for y in text[:i + 1])] or [""], words)
+        for part_of, taken, outcomes in ec_list(text, words):
+            rows.append(row(key=name + (": " + part_of if part_of else ""), title=part_of or name, department=name, division=division,
+                            address="%s#page=%d" % (EC_LISTS, lines[i - 1][0]), heading=head.group(1), lines=[head.group(1)] + taken,
+                            outcomes=outcomes, **({"covers": lead} if EC_FOR_ALL.search(lead) else {})))
+    return rows, sent
+
+
+def ec_departments(texts: list[str], known: set[str]) -> dict[str, list[dict]]:
+    """The catalog's departments, each with its division and its programs, and the programs it puts under none. A line with a
+    bullet is a program, linked to its own page. A name above the line Go to information for it is a division, or one of the
+    departments the PDF names (known); any other name is a department. A division may hold a program itself."""
+    part = page_at(texts, EC_CATALOG)
+    lines = [x for x in captured(part) if x]
+    ends = next(i for i, x in enumerate(lines) if x.startswith("El Camino College > "))
+    start = max(i for i, x in enumerate(lines[:ends]) if x == "Degrees and Certificates by Division")
+    links = iter(re.findall(r"(?m)^- (.*?) -> (.*?)(?:&returnto=\d+)?$", part.split("--- the capture", 1)[0]))
+    out, division = [], None
+    for i, x in enumerate(lines[start + 1:], start + 1):
+        if x.startswith("•"):
+            words, address = next(links)
+            if C.cq_line(words) != x.lstrip("• "):
+                raise SystemExit("the catalog's list and its links part at %s" % x)
+            got = listed_program(words) or {"title": C.cq_line(words), "award": None}
+            out[-1]["programs"].append({**got, "address": address})
+        elif i == ends:
+            out.append({"department": None, "programs": []})
+        elif i < ends and not x.startswith("Go to information for "):
+            division = x if lines[i + 1].startswith("Go to information for ") and x not in known else division
+            out.append({"department": x, "division": division, "programs": []})
+    if next(links, None):
+        raise SystemExit("the catalog links a program its list does not name")
+    return {"departments": [d for d in out if d["department"] and d["programs"]], "under_no_department": out[-1]["programs"]}
+
+
+# ── Cañada: a department's own pages ─────────────────────────────────────────
+# canadacollege.edu/music/index.php prints the outcomes of Music; music/degree.php links each of its programs to the
+# program's address in the catalog, which is the address our record carries and ends in the award (music-aa.php). The
+# college's list of degrees names the programs of a department in words.
+CA_LIST = "https://canadacollege.edu/degrees/index.php"
+CA_HEAD = re.compile(r"Program Learning Outcomes(?: for (?P<award>A[AS]) (?P<title>.+?))?:?|What You Will Learn")
+CA_LEAD = re.compile(r"Students .*\b(?:able to|ability to):$")
+CA_ENDS = re.compile(r".*\?|Accounting Speaker Series|BACK TO TOP|Student Resources")
+CA_HOW = re.compile(r"Assessment: ")
+CA_LINK = re.compile(r"(?m)^- (.*?)(?:\n\(Opens in new tab\))? -> (https://catalog\.canadacollege\.edu/current/programs/(?:.*?-)(aa-t|as-t|aa|as|ca|cs)\.php)$")
+CA_LISTED = re.compile(r"(?P<title>\S.*?) (?P<award>A[AS](?:-T)?|C[AS]) [\d.]+(?:\s?-\s?[\d.]+)? Units")
+
+
+def ca_sets(lines: list[str]) -> list[dict]:
+    """The lists of a department's page, each under a heading of its own. A list is the lines under its heading, and under
+    the words that lead into it, up to an empty line; a line on how an outcome is assessed is no outcome."""
+    out, i = [], 0
+    while i < len(lines):
+        m = CA_HEAD.fullmatch(lines[i])
+        i += 1
+        if not m:
+            continue
+        got = {"heading": m.group(), "award": m.group("award"), "title": m.group("title"), "lines": [], "outcomes": [], "covers": None}
+        while i < len(lines) and not (got["outcomes"] and not lines[i]) and not CA_ENDS.fullmatch(lines[i]) and not CA_HEAD.fullmatch(lines[i]):
+            x, i = lines[i], i + 1
+            got["lines"] += [x] if x else []
+            if CA_LEAD.match(x):
+                got["covers"] = x if "degree or certificate" in x else None
+            elif x and x[0].islower() and got["outcomes"]:
+                got["outcomes"][-1] += " " + x
+            elif x and not CA_HOW.match(x):
+                got["outcomes"].append(x)
+        out.append(got)
+    return out
+
+
+def ca_rows(texts: list[str]) -> tuple[list[dict], dict]:
+    """(one row a department's page, or one a list where the page names the degree of each; the pages of departments that
+    print none, among the rows, have no outcomes; what else the reads say)."""
+    pages, seen = read_parts(texts), {"pages_that_answer_with_anothers": {}, "pages_not_read": []}
+    programs, by_name, rows, done = {}, {}, [], set()
+    for facts, part in pages:
+        if facts.get("access") != "ok":
+            continue
+        folder = facts["url"].split("/")[3]
+        if facts["url"] == CA_LIST:
+            now = None
+            lines = [x for x in captured(part) if x]
+            for x, under in zip(lines, lines[1:] + [""]):
+                m = CA_LISTED.fullmatch(x)
+                if under == "Program Type Total Units":
+                    now = by_name.setdefault(x, [])
+                elif m and now is not None:
+                    now.append({"title": m.group("title"), "award": m.group("award")})
+        elif re.search(r"/degrees?\.php$", facts["url"]):
+            programs[folder] = [{"title": C.cq_line(t), "award": a.upper(), "address": u} for t, u, a in CA_LINK.findall(part)]
+    for facts, part in pages:
+        url, folder = facts["url"].replace("://www.", "://"), facts["url"].split("/")[3]
+        if facts.get("access") != "ok" and not any(f["url"] == facts["url"] and f.get("access") == "ok" for f, _p in pages):
+            seen["pages_not_read"].append("%s (%s)" % (url, facts.get("access")))
+        home = re.sub(r"index\.php$", "", (facts.get("final_url") or "").replace("://www.", "://"))
+        if facts.get("access") != "ok" or not re.fullmatch(r"https://canadacollege\.edu/[a-z]+(?:/index\.php|/)?", url) or folder in ("degrees", "academics", "a-z"):
+            continue
+        if home.split("/")[3] != folder:
+            seen["pages_that_answer_with_anothers"][url] = home
+            continue
+        if folder in done:
+            continue
+        done.add(folder)
+        name = C.cq_line(facts["title"].split("|")[1])
+        tabs = tabs_of(part)
+        lines = captured(part) if READ_TEXT in part else [C.cq_line(x) for x in re.split(r"\n| · ", part.split(READ_WHOLE, 1)[1])]
+        sets = ca_sets(["Program Learning Outcomes"] + tabs["Program Learning Outcomes"] if "Program Learning Outcomes" in tabs else lines)
+        mine = programs.get(folder, []) + [p for p in by_name.get(name, []) if (p["title"], p["award"]) not in
+                                           {(q["title"], q["award"]) for q in programs.get(folder, [])}]
+        for s in sets or [{"heading": None, "award": None, "title": None, "lines": [], "outcomes": [], "covers": None}]:
+            rows.append(row(key=folder + (": " + s["title"] if s["title"] else ""), title=s["title"] or name, award=s["award"], department=name,
+                            address=facts["url"], heading=s["heading"], lines=[s["heading"]] + s["lines"] if s["outcomes"] else [],
+                            outcomes=s["outcomes"], programs=mine, **({"covers": s["covers"]} if s["covers"] else {}), page_sha256=sha(part)))
+    seen["programs_from"] = {"address": "each department's page of degrees, and " + CA_LIST}
+    return rows, seen
+
+
 # ── the file ─────────────────────────────────────────────────────────────────
 def rows_of(doc: dict) -> list[dict]:
     """The file's printed rows: programs, or departments where the college sets one list for each."""
     return doc.get("departments") or doc["programs"]
 
 
+def saved(files: list[str]) -> list[str]:
+    out = []
+    for f in files:
+        with open(f, encoding="utf-8") as fh:
+            out.append(fh.read())
+    return out
+
+
 def document(slug: str, rows: list[dict], source: dict) -> dict:
     if source["road"] == "department_page":
-        return {"_readme": "The learning outcomes %s prints, one row a department, and the catalog's lists that say which "
-                           "department a program is in; filed by kb/_program_outcomes_printed.py. The college prints none for "
-                           "a single program." % COLLEGES[slug],
-                "college": COLLEGES[slug], "slug": slug, **source,
-                "counts": {"departments": len(rows), "outcomes": sum(len(r["outcomes"]) for r in rows)},
-                "departments": sorted(rows, key=lambda r: r["key"])}
+        said = ("one row a department, and the catalog's lists that say which department a program is in; filed by "
+                "kb/_program_outcomes_printed.py. The college prints none for a single program.")
+        counts = {"departments": len({r["department"] for r in rows}), "outcomes": sum(len(r["outcomes"]) for r in rows)}
+        if slug != "san_diego_of_continuing_education":
+            said = ("one row a department's list, and the programs the college puts under a department; filed by "
+                    "kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.")
+            counts = {"departments": counts["departments"], "lists": sum(1 for r in rows if r["outcomes"]), "outcomes": counts["outcomes"]}
+        return {"_readme": "The learning outcomes %s prints, %s" % (COLLEGES[slug], said), "college": COLLEGES[slug], "slug": slug, **source,
+                "counts": counts, "departments": sorted(rows, key=lambda r: r["key"])}
     return {"_readme": "The learning outcomes %s prints for its programs, one row a printed program, filed by "
                        "kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it." % COLLEGES[slug],
             "college": COLLEGES[slug], "slug": slug, **source,
@@ -669,6 +981,19 @@ def main(argv=None) -> int:
             cq_rows(texts, site_of(a.slug))
         source = {"road": "catalog_page", "source": "each empty record's own program in the catalog", "read_date": a.date, "read_runs": a.run,
                   "pages_not_read": unread}
+    elif a.slug in DEPARTMENT_PAGES:
+        texts = saved(a.page)
+        rows, seen = department_rows(a.slug, texts)
+        source = {"road": "department_page", "source": DEPARTMENT_PAGES[a.slug][0], "read_date": a.date, "read_runs": a.run, **seen}
+    elif a.slug == "el_camino":
+        texts = saved(a.page)
+        rows, sent = ec_rows(texts)
+        source = {"road": "department_page", "source": EC_LISTS, "read_date": a.date, "read_runs": a.run, "sent_to_another_list": sent,
+                  "catalog": {"address": EC_CATALOG, **ec_departments(texts, {r["department"] for r in rows})}}
+    elif a.slug == "ca_ada":
+        texts = saved(a.page)
+        rows, seen = ca_rows(texts)
+        source = {"road": "department_page", "source": "https://canadacollege.edu/", "read_date": a.date, "read_runs": a.run, **seen}
     else:
         if a.read:
             el_read(el_addresses(a.slug, empty=True), a.pages)

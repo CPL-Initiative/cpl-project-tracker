@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate technical skills used in the industry for engineering technology disciplines such as advanced manufacturing, civil and architectural, and electronics.",
+    "Students will use the principles of engineering design to develop a solution, device, or process that resolves a problem or improves an existing solution.",
+    "Students will solve technical problems in engineering technology using a combination of mathematics, computer software, scientific principles, and relevant skills."
+   ],
    "careers": [
     "professional drafters",
     "entry-level drafting positions"
@@ -310,5 +314,51 @@
    "The description mentions industries such as architecture, civil engineering, and manufacturing; these were read as industries rather than careers and not recorded in careers."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Engineering Technology",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/engineering-technology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Engineering Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "engineering-technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate technical skills used in the industry for engineering technology disciplines such as advanced manufacturing, civil and architectural, and electronics.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will use the principles of engineering design to develop a solution, device, or process that resolves a problem or improves an existing solution.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will solve technical problems in engineering technology using a combination of mathematics, computer software, scientific principles, and relevant skills.",
+    "lines": [
+     4,
+     5
+    ]
+   }
+  ]
+ }
 }

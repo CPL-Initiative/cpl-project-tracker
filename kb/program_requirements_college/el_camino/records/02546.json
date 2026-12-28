@@ -143,7 +143,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "identify the differences between open and closed loops control methods;",
+    "identify different digital and analog sensor technologies."
+   ],
    "careers": []
   },
   "blocks": [
@@ -540,6 +543,44 @@
   "why_below_80": "units check is incomplete",
   "filed_changes": [
    "7 bare alternative codes written as objects"
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Manufacturing Technology",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "heading": "Program SLOs:",
+   "printed_title": "Manufacturing Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Manufacturing Technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "identify the differences between open and closed loops control methods;",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "identify different digital and analog sensor technologies.",
+    "lines": [
+     4
+    ]
+   }
   ]
  }
 }

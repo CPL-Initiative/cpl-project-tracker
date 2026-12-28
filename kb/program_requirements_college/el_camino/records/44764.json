@@ -120,7 +120,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "students, when given a specification for a program or program segment, will be able to design, code, compile, test and document a solution;",
+    "students, when given a code segment, will be able to trace the execution and give the output;",
+    "students, when given a code segment with errors, will be able to identify and correct the problems;",
+    "students will be able to explain concepts specific to a particular language."
+   ],
    "careers": []
   },
   "blocks": [
@@ -261,5 +266,60 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Computer Science",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "heading": "Program SLOs:",
+   "printed_title": "Computer Science",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Computer Science"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "students, when given a specification for a program or program segment, will be able to design, code, compile, test and document a solution;",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "students, when given a code segment, will be able to trace the execution and give the output;",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "students, when given a code segment with errors, will be able to identify and correct the problems;",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "students will be able to explain concepts specific to a particular language.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

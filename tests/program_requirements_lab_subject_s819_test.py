@@ -9,7 +9,9 @@ Each section pins one failure mode of kb/_program_requirements_lab_subject.py, o
   3. apply rewrites only the settled records and brings the batch manifest's entry and counts along; undo puts every
      file back byte for byte and leaves a file changed since;
   4. the committed receipt: its counts are its records' own, each record matches it, no record holds a bare code, the
-     seven Sam's ruling names are one group and the three of #4892 another, and each before text is kept whole;
+     seven Sam's ruling names are one group and the three of #4892 another, and each before text is kept whole. A later
+     round of printed outcomes may stand on a record (S880): what that round's own receipt says it added comes off
+     first (before_round in kb/_program_outcomes_add.py), and any other change to a record is still named;
   5. the re-read posts exactly these records under the fix's run, which is above the hand runs their rows hold and
      below every Actions run id, and the display build shows each one;
   6. the script reads and writes files only.
@@ -30,6 +32,7 @@ sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_requirements_lab_subject as L  # noqa: E402
 import _program_requirements_hand_filed as HF  # noqa: E402
 import _program_requirements_college as C  # noqa: E402
+import _program_outcomes_add as O  # noqa: E402
 
 checks, failures = [0], []
 
@@ -218,9 +221,25 @@ check(len(L.RULED) == 7 and not set(L.RULED) & set(L.ADDED)
       and all(r["batch"] == ("hand_filed_20261214_rounds" if r["group"] == "ruled" else HF.MATCHES) for r in recs)
       and man["by_group"]["ruled"]["named"] == 7,
       "the seven of Sam's ruling are one group and the three of #4892 another, each of its own batch")
+
+
+def fix_alone(r, filed):
+    """Nothing but codes, the score, the run and the hand_filed block moved since the receipt's before text."""
+    was, hf = json.loads(r["before_text"]), filed["hand_filed"]
+    a, b = copy.deepcopy(was), copy.deepcopy(filed)
+    for x in (a, b):
+        for k in ("score", "extracted_run", "hand_filed"):
+            x.pop(k, None)
+        for _, _, e in L._entries(x["record"]):
+            e["code"] = "x" if L.BARE.match(e["code"]) or e["code"] in {c["code"] for c in r["codes"]} else e["code"]
+    kept = {k: v for k, v in hf.items() if k not in ("flags", "public", "subject_fix", "filed_changes")}
+    return (a == b and kept == {k: v for k, v in was["hand_filed"].items() if k in kept}
+            and hf["filed_changes"][:len(was["hand_filed"]["filed_changes"])] == was["hand_filed"]["filed_changes"])
+
+
 for r in recs:
     path = os.path.join(ROOT, r["path"])
-    filed = json.load(open(path))
+    filed = O.before_round(L.SLUG, json.load(open(path)))
     hf = filed["hand_filed"]
     was = json.loads(r["before_text"])
     ok = (filed["college"] == L.COLLEGE and not L.bare_codes(filed["record"]) and L.NO_SUBJECT not in hf["flags"]
@@ -233,16 +252,7 @@ for r in recs:
           and r["page_sha256"] and r["page"].endswith(".html"))
     check(ok, "%s: every bare code took the subject of the course its printed line pairs it with, the flag is off, "
               "public is the 80+ line, and the earlier file is kept whole" % r["control_number"])
-    # nothing but codes, the score, the run and the hand_filed block moved
-    a, b = copy.deepcopy(was), copy.deepcopy(filed)
-    for x in (a, b):
-        for k in ("score", "extracted_run", "hand_filed"):
-            x.pop(k, None)
-        for _, _, e in L._entries(x["record"]):
-            e["code"] = "x" if L.BARE.match(e["code"]) or e["code"] in {c["code"] for c in r["codes"]} else e["code"]
-    kept = {k: v for k, v in hf.items() if k not in ("flags", "public", "subject_fix", "filed_changes")}
-    check(a == b and kept == {k: v for k, v in was["hand_filed"].items() if k in kept}
-          and hf["filed_changes"][:len(was["hand_filed"]["filed_changes"])] == was["hand_filed"]["filed_changes"],
+    check(fix_alone(r, filed),
           "%s: only the bare codes, the score, the run and the fix's own fields changed" % r["control_number"])
 for batch, was in man["batch_before"].items():
     bm = json.load(open(os.path.join(L.COLLEGE_DIR, batch + ".json")))
@@ -252,6 +262,62 @@ for batch, was in man["batch_before"].items():
           and bm["public"] == was["counts"]["public"] + n and bm["not_public"] == was["counts"]["not_public"] - n
           and bm["held_from_public_by_flag"] == was["counts"]["held_from_public_by_flag"] - n,
           "%s: the manifest's counts moved by its %d settled records and nothing else" % (batch, n))
+
+# A later outcomes round stands on some of the ten. One more change on such a record, and it alone is named.
+texts = {r["control_number"]: open(os.path.join(ROOT, r["path"]), encoding="utf-8").read() for r in recs}
+later = [cn for cn in keys if "plo_handover" in json.loads(texts[cn])]
+check(later == [cn for cn in keys if cn in O.receipt_blocks(L.SLUG)],
+      "the records that hold a later round's outcomes are the ones its receipt names: %s" % later)
+EDITS = {
+    "its title": lambda x: x.update(title=x["title"] + " II"),
+    "its award": lambda x: x.update(award="Another award"),
+    "a course's units": lambda x: x["record"]["blocks"][0]["courses"][0].update(units=99),
+    "a course gone": lambda x: x["record"]["blocks"][0]["courses"].pop(),
+    "a word of an outcome": lambda x: x["record"]["program"]["outcomes"].__setitem__(0, "Another outcome."),
+    "one more outcome": lambda x: x["record"]["program"]["outcomes"].append("One more outcome."),
+    "an outcome gone": lambda x: x["record"]["program"]["outcomes"].pop(),
+    "the outcomes without their block": lambda x: x.pop("plo_handover"),
+    "the block without its outcomes": lambda x: x["record"]["program"].update(outcomes=[]),
+    "the block's flag": lambda x: x["plo_handover"].update(flag="another_flag"),
+    "the block's confidence": lambda x: x["plo_handover"].update(confidence=99),
+    "the source's address": lambda x: x["plo_handover"]["source"].update(address="https://catalog.example.edu/"),
+    "the source's heading": lambda x: x["plo_handover"]["source"].update(heading="Another heading"),
+    "a field the round does not write": lambda x: x["plo_handover"].update(note="added by hand"),
+}
+tmp = tempfile.mkdtemp()
+try:
+    os.makedirs(os.path.join(tmp, L.SLUG, "records"))
+
+    def put(cn, text):
+        with open(os.path.join(tmp, L.SLUG, "records", cn + ".json"), "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    for cn, text in texts.items():
+        put(cn, text)
+    check(not L.check(dest_dir=tmp), "the copies of the ten match the receipt")
+    for name, edit in EDITS.items():
+        missed = []
+        for r in (x for x in recs if x["control_number"] in later):
+            cn, x = r["control_number"], json.loads(texts[r["control_number"]])
+            edit(x)
+            put(cn, L._dump(x))
+            if L.check(dest_dir=tmp) != ["%s: the file differs from the receipt" % cn] or fix_alone(r, O.before_round(L.SLUG, x)):
+                missed.append(cn)
+            put(cn, texts[cn])
+        check(not missed, "%s changed under a later round's outcomes: both checks name the record (missed %s)" % (name, missed))
+    for cn in later[:1]:
+        put(cn, json.dumps(json.loads(texts[cn]), ensure_ascii=False) + "\n")
+        check(L.check(dest_dir=tmp) == ["%s: the file differs from the receipt" % cn], "the same record in another layout is named")
+        put(cn, texts[cn])
+    for cn in (k for k in keys if later and k not in later):
+        x, other = json.loads(texts[cn]), json.loads(texts[later[0]])
+        x["plo_handover"], x["record"]["program"]["outcomes"] = other["plo_handover"], other["record"]["program"]["outcomes"]
+        put(cn, L._dump(x))
+        check(L.check(dest_dir=tmp) == ["%s: the file differs from the receipt" % cn],
+              "%s: outcomes that no receipt gives this record are named" % cn)
+        put(cn, texts[cn])
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
 
 # ── 5. the re-read posts exactly these, and the display shows them ──────────
 rows, skipped = C.load_rows(L.COLLEGE)

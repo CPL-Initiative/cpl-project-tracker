@@ -106,7 +106,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Calculate real estate math.",
+    "Complete real estate forms.",
+    "Prepare to pass real estate exam.",
+    "Differentiate the different ways for vesting and holding title to real property."
+   ],
    "careers": []
   },
   "blocks": [
@@ -265,6 +270,58 @@
   "why_below_80": "catalog match confidence 70 (one title contains the other (Real Estate: Mortgage Brokerage vs Real Estate))",
   "filed_changes": [
    "1 bare alternative codes written as objects"
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Real Estate, as Mortgage Loan Brokerage",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "heading": "Program SLOs:",
+   "printed_title": "Real Estate",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Real Estate"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Calculate real estate math.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Complete real estate forms.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Prepare to pass real estate exam.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Differentiate the different ways for vesting and holding title to real property.",
+    "lines": [
+     6
+    ]
+   }
   ]
  }
 }

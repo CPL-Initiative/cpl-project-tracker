@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "The learner will evaluate and assess their practical and functional skill sets, as they relate to the hiring and employment process, to include academics, social media, resume writing, and 21st century skills.",
+    "Explore the opportunities of employment while identifying industry employment requirements.",
+    "Identify the importance of efficient communication, problem-solving, and decision-making skills in the workforce, as well as the positive impact overall wellness has on workforce success."
+   ],
    "careers": []
   },
   "blocks": [
@@ -174,5 +178,50 @@
    "words": "college-page-read 43134526902 (kb/college_reads/victor_valley_noncredit_hours.json; kb/program_requirements_units/victor_valley.json) (each noncredit course description's heading and hours line, lecture plus lab: 'WKPR 011 · Personal Growth, Development and Wellness · (0.0 Units) Lecture Hours: 36.0', 'COSM 0101 · Cosmetology Fundamentals · (0.0 Units) Lecture Hours: 171.0 Lab Hours: 108.0')"
   }
  ],
- "read_run": "38675237912"
+ "read_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Work Force Preparation; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/work-force-preparation/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Work Force Preparation",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "work-force-preparation"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "The learner will evaluate and assess their practical and functional skill sets, as they relate to the hiring and employment process, to include academics, social media, resume writing, and 21st century skills.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explore the opportunities of employment while identifying industry employment requirements.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify the importance of efficient communication, problem-solving, and decision-making skills in the workforce, as well as the positive impact overall wellness has on workforce success.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -147,7 +147,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss trends and relationships.",
+    "Explore spatial relationships at different scales from local, regional to global.",
+    "Explain the interrelationship between humans and the physical environment.",
+    "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "Appreciate different cultural and ethnic perspectives within the context of opportunities and challenges."
+   ],
    "careers": []
   },
   "blocks": [
@@ -281,5 +287,64 @@
    "Program Map (recommended sequence) courses such as GE and LOTE courses are not requirements of the major and were not placed in blocks."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Geography",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/geography/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Geography",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "geography"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Integrate spatial thinking with applied technology to analyze physical and cultural patterns, and discuss trends and relationships.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explore spatial relationships at different scales from local, regional to global.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Explain the interrelationship between humans and the physical environment.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply the scientific method to objective and subjective analysis of cultural and physical environments.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Appreciate different cultural and ethnic perspectives within the context of opportunities and challenges.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

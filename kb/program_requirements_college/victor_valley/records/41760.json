@@ -120,7 +120,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Effectively use various channels of communication for decision making.",
+    "Apply ethical principles (behavior) in a business environment.",
+    "Describe how the nature of management varies at different organizational levels."
+   ],
    "careers": []
   },
   "blocks": [
@@ -200,5 +204,50 @@
    "The award title says 16 to fewer than 30 units; the catalog's printed total is 18 units."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Entrepreneurship; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/entrepreneurship/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Entrepreneurship",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "entrepreneurship"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Effectively use various channels of communication for decision making.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply ethical principles (behavior) in a business environment.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe how the nature of management varies at different organizational levels.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -131,7 +131,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a breadth of knowledge and critical thinking skills as related to political theory, institutional politics, and political behavior.",
+    "Analyze political and social issues within a wide variety of assigned formats.",
+    "Recognize the relationships among political actors amongst the different levels of political systems and the political processes for policy development."
+   ],
    "careers": []
   },
   "blocks": [
@@ -272,5 +276,50 @@
    "No program learning outcomes or specific careers printed in the text."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Political Science; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/political-science/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Political Science",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "political-science"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a breadth of knowledge and critical thinking skills as related to political theory, institutional politics, and political behavior.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze political and social issues within a wide variety of assigned formats.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize the relationships among political actors amongst the different levels of political systems and the political processes for policy development.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

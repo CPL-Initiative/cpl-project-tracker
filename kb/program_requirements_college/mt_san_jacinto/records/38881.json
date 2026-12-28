@@ -158,7 +158,14 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Explain how scientific knowledge is obtained and verified.",
+    "Evaluate the cycling of matter and the flow of energy in environmental systems.",
+    "Achieve basic environmental literacy.",
+    "Think critically about the environmental issues by drawing on an understanding of scientific principles.",
+    "Explore the ethical and social considerations inherent in environmental science.",
+    "Apply the most current environmental discoveries and regulations to contemporary situations."
+   ],
    "careers": [
     "Environmental Science"
    ]
@@ -391,5 +398,71 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Environmental Studies",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/environmental-studies/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Environmental Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "environmental-studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Explain how scientific knowledge is obtained and verified.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate the cycling of matter and the flow of energy in environmental systems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Achieve basic environmental literacy.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Think critically about the environmental issues by drawing on an understanding of scientific principles.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Explore the ethical and social considerations inherent in environmental science.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Apply the most current environmental discoveries and regulations to contemporary situations.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

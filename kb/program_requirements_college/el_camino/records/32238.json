@@ -136,7 +136,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "be able to recognize unlawful behavior and take appropriate enforcement action properly utilizing probable cause as required in the 4th amendment of the US Constitution;",
+    "be able to properly document a criminal investigation by writing a crime report of a simulated crime. The report will include the correct elements of the crime involved, will include the relevant facts, be accurate and complete, and will be grammatically correct;",
+    "successfully earn a certificate/graduate/transfer to 4 year universities and successfully compete for jobs in which they can apply legal, investigative and communicative skills acquired in the administration of justice program;",
+    "be able to correctly interpret a behavioral profile of a criminal offender and identify and explain at least 3 crime causation theories that explain the behavior described in the profile."
+   ],
    "careers": [
     "criminal justice"
    ]
@@ -214,5 +219,65 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Administration of Justice",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "heading": "Program SLOs:",
+   "printed_title": "Administration of Justice",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Administration of Justice"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "be able to recognize unlawful behavior and take appropriate enforcement action properly utilizing probable cause as required in the 4th amendment of the US Constitution;",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "be able to properly document a criminal investigation by writing a crime report of a simulated crime. The report will include the correct elements of the crime involved, will include the relevant facts, be accurate and complete, and will be grammatically correct;",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "successfully earn a certificate/graduate/transfer to 4 year universities and successfully compete for jobs in which they can apply legal, investigative and communicative skills acquired in the administration of justice program;",
+    "lines": [
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "be able to correctly interpret a behavioral profile of a criminal offender and identify and explain at least 3 crime causation theories that explain the behavior described in the profile.",
+    "lines": [
+     12,
+     13,
+     14
+    ]
+   }
+  ]
+ }
 }

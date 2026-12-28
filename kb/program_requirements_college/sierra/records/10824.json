@@ -119,7 +119,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze pneumatic/hydraulic and VFD/electric-motor control diagrams and construct them with appropriate hardware.",
+    "Analyze, construct and test electrical and electronic circuits from schematic diagrams.",
+    "Fabricate and assemble mechanical assemblies from technical drawings using hand and machine tools.",
+    "Analyze, construct and test automated systems including electronic sensors, mechanical actuators and computer control.",
+    "Demonstrate the ability to create PLCs and microcontroller programs and properly interface them to input and output devices."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -223,5 +229,64 @@
   },
   "staged_sha256": "0aff51920a1b20a86bda224e5cabfa2832a34dfc3393ccd0d924dea2ab543092",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Mechatronics",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/mechatronics/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Mechatronics",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "mechatronics"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze pneumatic/hydraulic and VFD/electric-motor control diagrams and construct them with appropriate hardware.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze, construct and test electrical and electronic circuits from schematic diagrams.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Fabricate and assemble mechanical assemblies from technical drawings using hand and machine tools.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze, construct and test automated systems including electronic sensors, mechanical actuators and computer control.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate the ability to create PLCs and microcontroller programs and properly interface them to input and output devices.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

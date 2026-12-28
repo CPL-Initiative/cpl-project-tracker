@@ -120,7 +120,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a fundamental understanding of the construction and energy industries and identify career pathways and opportunities.",
+    "Identify code compliant construction.",
+    "Demonstrate safety compliance in the construction and energy industries.",
+    "Utilize fundamental building principles to lay out and construct structures and systems.",
+    "Explain the principles of Green Building and prescribe building solutions utilizing emerging technology."
+   ],
    "careers": []
   },
   "blocks": [
@@ -273,5 +279,64 @@
   "staged_sha256": "1ba0ade7bd71522fa90e28cf67a26239514d14ea5cc1ecb0ab2e294deb9f2109",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
   "why_below_80": "units check is incomplete; the record places none of the courses on the state course list; the catalog label does not match the COCI title and award; catalog match confidence 70 (one title contains the other (Drafting and Engineering Support: Architectural/Civil vs Drafting Architectural/Civil))"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Building Industries, as Drafting Architectural/Civil",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/buildingindustries/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Building Industries",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "buildingindustries"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a fundamental understanding of the construction and energy industries and identify career pathways and opportunities.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify code compliant construction.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate safety compliance in the construction and energy industries.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Utilize fundamental building principles to lay out and construct structures and systems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Explain the principles of Green Building and prescribe building solutions utilizing emerging technology.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

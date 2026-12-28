@@ -123,7 +123,12 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Design and manage business documents using current technology to engage in creative problem solving.",
+    "Communicate an understanding of business concepts professionally through written, oral and visual presentations using current technology.",
+    "Recognize ethical behavior in their chosen profession and behave in a socially responsible manner.",
+    "Analyze business issues, interpret financial data and identify economic trends."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -265,5 +270,57 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "ed315ceb8da7e581a1252b6e962290409a928ee40e90c828627e0538c675083b"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ca_ada_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Accounting",
+  "source": {
+   "address": "https://www.canadacollege.edu/accounting/index.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Accounting",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ca_ada.json",
+   "key": "accounting"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Design and manage business documents using current technology to engage in creative problem solving.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Communicate an understanding of business concepts professionally through written, oral and visual presentations using current technology.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize ethical behavior in their chosen profession and behave in a socially responsible manner.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze business issues, interpret financial data and identify economic trends.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

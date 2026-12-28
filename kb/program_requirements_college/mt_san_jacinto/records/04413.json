@@ -182,7 +182,18 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Incorporate ethical, legal and safety standards and professionalism (Nurse Practice Act).",
+    "Develop leadership skills and promote research/evidence based practice.",
+    "Design Problem Solving Plans (PSP) using the nursing process to direct and manage care of clients.",
+    "Develop and utilize effective verbal and written communication methods that can be used with clients, family and health care professionals to promote optimum wellness and patient advocacy.",
+    "Incorporate principles of environmental, informatics, client and personal safety when using the nursing process to provide care for clients.",
+    "Integrate knowledge of drug classifications used to promote, maintain and restore optimum wellness.",
+    "Synthesize growth and development concepts for the care of clients of various ages.",
+    "Compare and contrast the various physical, social, cultural and spiritual environments using the nursing process to promote, maintain and restore optimum wellness.",
+    "Analysis of physiological needs for clients to promote, maintain and restore optimum wellness.",
+    "Prepare student for candidacy to take the National Council Licensure by Examination (NCLEX) and continue life-long learning."
+   ],
    "careers": []
   },
   "blocks": [
@@ -578,5 +589,99 @@
    "No program learning outcomes or careers are printed in the provided text."
   ]
  },
- "extracted_run": "38748837644"
+ "extracted_run": "38748837644",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Nursing: Registered Nursing",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/nursing-registered-nursing/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Nursing: Registered Nursing",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "nursing-registered-nursing"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Incorporate ethical, legal and safety standards and professionalism (Nurse Practice Act).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Develop leadership skills and promote research/evidence based practice.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Design Problem Solving Plans (PSP) using the nursing process to direct and manage care of clients.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop and utilize effective verbal and written communication methods that can be used with clients, family and health care professionals to promote optimum wellness and patient advocacy.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Incorporate principles of environmental, informatics, client and personal safety when using the nursing process to provide care for clients.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Integrate knowledge of drug classifications used to promote, maintain and restore optimum wellness.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Synthesize growth and development concepts for the care of clients of various ages.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Compare and contrast the various physical, social, cultural and spiritual environments using the nursing process to promote, maintain and restore optimum wellness.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Analysis of physiological needs for clients to promote, maintain and restore optimum wellness.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Prepare student for candidacy to take the National Council Licensure by Examination (NCLEX) and continue life-long learning.",
+    "lines": [
+     11
+    ]
+   }
+  ]
+ }
 }

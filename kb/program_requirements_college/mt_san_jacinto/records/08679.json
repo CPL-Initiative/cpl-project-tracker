@@ -143,7 +143,11 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+    "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+    "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices."
+   ],
    "careers": [
     "performing arts productions"
    ]
@@ -234,5 +238,50 @@
    "Career text describes work in performing arts productions (set construction and painting, lighting design, costume design, makeup, sound recording) and employment venues (scene shops, costume shops, recording studios, theaters, studios, theme parks); only the career field was recorded."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Theater Arts",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/theater-arts/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Theater Arts",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "theater-arts"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "The student will develop an appreciation for theatre/film through critical analysis of the art form.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "The student will develop knowledge regarding the cultural, artistic and expressive contexts of theater/film.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "The student will develop an awareness of the political, cultural, economic, and historical context of theatrical expression from ethnically diverse voices.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

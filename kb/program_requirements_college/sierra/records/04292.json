@@ -132,7 +132,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+    "Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+    "Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+    "Demonstrate professionalism, musicianship, and collaborative skills in performance settings."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -365,5 +370,57 @@
   "parser_notes": [],
   "found_in_catalog_after_all": true,
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Music",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/music/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Music",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "music"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate proficiency in music theory, music analysis, sight singing, and dictation.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize and explain the elements of music (rhythm, melody, harmony, and form).",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Utilize knowledge of music theory and music history to analyze and interpret musical works from various historical periods, cultures, and geographical areas.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate professionalism, musicianship, and collaborative skills in performance settings.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

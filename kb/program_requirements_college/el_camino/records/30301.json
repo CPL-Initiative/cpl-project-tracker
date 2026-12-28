@@ -125,7 +125,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "be able to install, service and repair A/C&R systems as required by the industry guidelines;",
+    "be able to properly pressure test, evacuate and charge AC&R systems;",
+    "earn a certificate/graduate/transfer to 4 year universities and will successfully compete for jobs in which they can apply their knowledge and communicative skills acquired in the air conditioning and refrigeration program."
+   ],
    "careers": []
   },
   "blocks": [
@@ -179,5 +183,53 @@
   ]
  },
  "extracted_run": "44480396671",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Air Conditioning and Refrigeration",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=2",
+   "heading": "Program SLOs:",
+   "printed_title": "Air Conditioning and Refrigeration",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Air Conditioning and Refrigeration"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "be able to install, service and repair A/C&R systems as required by the industry guidelines;",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "be able to properly pressure test, evacuate and charge AC&R systems;",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "earn a certificate/graduate/transfer to 4 year universities and will successfully compete for jobs in which they can apply their knowledge and communicative skills acquired in the air conditioning and refrigeration program.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   }
+  ]
+ }
 }

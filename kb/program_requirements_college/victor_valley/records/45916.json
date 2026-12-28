@@ -136,7 +136,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critique major theories related to the understanding of social problems and social welfare policy.",
+    "Apply various methods of inquiry including statistical analysis to examine social welfare issues",
+    "Apply the biopsychosocial model to understand real-life experiences of persons from diverse backgrounds."
+   ],
    "careers": [
     "human services field",
     "helping professions",
@@ -304,5 +308,50 @@
   ],
   "notes": []
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Human Services; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/human-services/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Human Services",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "human-services"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critique major theories related to the understanding of social problems and social welfare policy.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply various methods of inquiry including statistical analysis to examine social welfare issues",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply the biopsychosocial model to understand real-life experiences of persons from diverse backgrounds.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

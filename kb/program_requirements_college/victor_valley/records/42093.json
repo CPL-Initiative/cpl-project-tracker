@@ -124,7 +124,35 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a comprehension and appreciation of the connections, contributions, experiences, and potential conflicts of various ethnicities, races, and genders as they interact with the criminal justice components.",
+    "Demonstrate an understanding of the criminal justice system and how the student, as an individual, understands career opportunities in the field as well as individual/community rights and responsibilities.",
+    "Demonstrate an awareness of crime causation, roles of the components of the criminal justice system, and social and economic impact of crime on society.",
+    "Critically analyze and evaluate behaviors and situations for violations of law; evaluate the lawful admissibility of evidence; and assess legal defenses.",
+    "Communicate effectively, orally and in written formats, to the various professional role players within the Criminal Justice system.",
+    "Critically analyze and assess various sample fingerprints and accurately classify each fingerprint.",
+    "Critically evaluate the search and/or seizure of evidence and determine the admissibility of evidence based on current Federal Supreme Court Decisions.",
+    "Critically analyze and evaluate the procedures in the preliminary investigation of specific crimes.",
+    "Critically examine and evaluate the types of evidence, admissibility of evidence given fourth and fifth amendment restrictions; analyze exceptions to the exclusionary rule.",
+    "Critically evaluate the processes involved in recognizing evidence and investigating any specific crime scene; recognize the barriers to an effective interviews and/or interrogations.",
+    "Critically analyze and describe the criminal trial processes from pre-arrest to sentencing.",
+    "Critically analyze and evaluate the proper procedures in conducting a criminal investigation involving crimes against persons, property, sex crimes, crimes against children, bombs and explosions, and vice and narcotics.",
+    "Critically evaluate and analyze the development of the role players, training and education, and present day challenges of the criminal justice system to include police, courts, and corrections.",
+    "Perform the duties and responsibilities of a Level II Reserve.",
+    "Explain the sociological theories of criminology that relate specifically to juvenile delinquency.",
+    "Recognize and explain the development of the Juvenile court system.",
+    "Recognize and explain the role of parens patriae and its role in the social development of the juvenile offender.",
+    "Critically evaluate Vehicle Code violations to determine the cause for an accident.",
+    "Perform the fundamentals of firearm safety, shooting accurately, and cleaning a pistol.",
+    "Demonstrate understanding of U.S. justice systems, both juvenile and adult, and their legal basis as well as an awareness of the social and economic impact of crime on society, as it relates to law enforcement, the courts, corrections, and community partnerships.",
+    "Apply proper investigation procedures as they relate to evidence collection and preservation, crimes against people and property, and forensics.",
+    "Cultivate working knowledge and understanding of challenges and strategies of the Criminal Justice System in a diverse and multicultural society, developing a world view that acknowledges the vital role law enforcement plays in diverse communities.",
+    "Model aptitude for employment in the criminal justice field by demonstrating knowledge of responsibilities and scope of career trajectories.",
+    "Demonstrate the ability to effectively identify, collect, transport and store evidence in criminal investigations.",
+    "Demonstrate an understanding of the legal issues related to forensic science and the importance of adherance to local, state and federal laws, and protections afforded by the U.S. Constitution.",
+    "Perform the duties and responsibilities of a Level II Reserve Officer as prescribed by POST. Or, perform the duties of a peace officer in a State Hospital, Code Enforcement officer for city and county agencies, or perform the duties of a gaming officer in a casino.",
+    "Be prepared for a variety of employment opportunities with any Law Enforcement Agency."
+   ],
    "careers": []
   },
   "blocks": [
@@ -165,5 +193,218 @@
    "The description says this certificate is the prerequisite for entry into the Module I course. The requirements, however, combine CJ 80 (Module III) and CJ 81 (Module II)."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Criminal Justice; the list says it is for the department's degrees and certificates; outcome 15 is left out, because its own words are for Law Enforcement Module III; outcome 19 is left out, because its own words are for Correctional Science; outcome 20 is left out, because its own words are for the campus law enforcement course; outcome 30 is left out, because its own words are for Law Enforcement Module III; outcome 31 is left out, because its own words are for the firearms course; outcome 32 is left out, because its own words are for the laws of arrest course",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/criminal-justice/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Criminal Justice",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "criminal-justice"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a comprehension and appreciation of the connections, contributions, experiences, and potential conflicts of various ethnicities, races, and genders as they interact with the criminal justice components.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate an understanding of the criminal justice system and how the student, as an individual, understands career opportunities in the field as well as individual/community rights and responsibilities.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an awareness of crime causation, roles of the components of the criminal justice system, and social and economic impact of crime on society.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Critically analyze and evaluate behaviors and situations for violations of law; evaluate the lawful admissibility of evidence; and assess legal defenses.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Communicate effectively, orally and in written formats, to the various professional role players within the Criminal Justice system.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Critically analyze and assess various sample fingerprints and accurately classify each fingerprint.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Critically evaluate the search and/or seizure of evidence and determine the admissibility of evidence based on current Federal Supreme Court Decisions.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Critically analyze and evaluate the procedures in the preliminary investigation of specific crimes.",
+    "lines": [
+     11
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Critically examine and evaluate the types of evidence, admissibility of evidence given fourth and fifth amendment restrictions; analyze exceptions to the exclusionary rule.",
+    "lines": [
+     12
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Critically evaluate the processes involved in recognizing evidence and investigating any specific crime scene; recognize the barriers to an effective interviews and/or interrogations.",
+    "lines": [
+     13
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Critically analyze and describe the criminal trial processes from pre-arrest to sentencing.",
+    "lines": [
+     14
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "Critically analyze and evaluate the proper procedures in conducting a criminal investigation involving crimes against persons, property, sex crimes, crimes against children, bombs and explosions, and vice and narcotics.",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "seq": 13,
+    "text": "Critically evaluate and analyze the development of the role players, training and education, and present day challenges of the criminal justice system to include police, courts, and corrections.",
+    "lines": [
+     16
+    ]
+   },
+   {
+    "seq": 14,
+    "text": "Perform the duties and responsibilities of a Level II Reserve.",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "seq": 15,
+    "text": "Explain the sociological theories of criminology that relate specifically to juvenile delinquency.",
+    "lines": [
+     19
+    ]
+   },
+   {
+    "seq": 16,
+    "text": "Recognize and explain the development of the Juvenile court system.",
+    "lines": [
+     20
+    ]
+   },
+   {
+    "seq": 17,
+    "text": "Recognize and explain the role of parens patriae and its role in the social development of the juvenile offender.",
+    "lines": [
+     21
+    ]
+   },
+   {
+    "seq": 18,
+    "text": "Critically evaluate Vehicle Code violations to determine the cause for an accident.",
+    "lines": [
+     24
+    ]
+   },
+   {
+    "seq": 19,
+    "text": "Perform the fundamentals of firearm safety, shooting accurately, and cleaning a pistol.",
+    "lines": [
+     25
+    ]
+   },
+   {
+    "seq": 20,
+    "text": "Demonstrate understanding of U.S. justice systems, both juvenile and adult, and their legal basis as well as an awareness of the social and economic impact of crime on society, as it relates to law enforcement, the courts, corrections, and community partnerships.",
+    "lines": [
+     26
+    ]
+   },
+   {
+    "seq": 21,
+    "text": "Apply proper investigation procedures as they relate to evidence collection and preservation, crimes against people and property, and forensics.",
+    "lines": [
+     27
+    ]
+   },
+   {
+    "seq": 22,
+    "text": "Cultivate working knowledge and understanding of challenges and strategies of the Criminal Justice System in a diverse and multicultural society, developing a world view that acknowledges the vital role law enforcement plays in diverse communities.",
+    "lines": [
+     28
+    ]
+   },
+   {
+    "seq": 23,
+    "text": "Model aptitude for employment in the criminal justice field by demonstrating knowledge of responsibilities and scope of career trajectories.",
+    "lines": [
+     29
+    ]
+   },
+   {
+    "seq": 24,
+    "text": "Demonstrate the ability to effectively identify, collect, transport and store evidence in criminal investigations.",
+    "lines": [
+     30
+    ]
+   },
+   {
+    "seq": 25,
+    "text": "Demonstrate an understanding of the legal issues related to forensic science and the importance of adherance to local, state and federal laws, and protections afforded by the U.S. Constitution.",
+    "lines": [
+     31
+    ]
+   },
+   {
+    "seq": 26,
+    "text": "Perform the duties and responsibilities of a Level II Reserve Officer as prescribed by POST. Or, perform the duties of a peace officer in a State Hospital, Code Enforcement officer for city and county agencies, or perform the duties of a gaming officer in a casino.",
+    "lines": [
+     32
+    ]
+   },
+   {
+    "seq": 27,
+    "text": "Be prepared for a variety of employment opportunities with any Law Enforcement Agency.",
+    "lines": [
+     36
+    ]
+   }
+  ]
+ }
 }

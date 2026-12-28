@@ -149,7 +149,7 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
                                       "application": A.RULES[r["rule"]][2]} for r in rows}
         here = [cn for cn in want if cn in by]
         check(here and all(by[cn]["checks"].get("plo_handover") == want[cn] for cn in here)
-              and all(not C.before_plo_handover(name, by[cn])["record"]["program"]["outcomes"] for cn in here[:20]),
+              and all(not C.before_plo_handover(name, by[cn])["record"]["program"]["outcomes"] for cn in here),
               "%s: a later college load posts the batch, flag and confidence again, and knows the row held none" % name)
         check(receipt["live_select_expected"] == {"rows": len(rows), "with_outcomes": len(rows), "outcomes": counts["outcomes_added"]}
               and receipt["batch"] in receipt["live_select"] and receipt["batch"] in receipt["undo"]
@@ -175,6 +175,54 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
           and undo.count("t.record->'program'->'outcomes' = v.after") == len(slugs) == undo.count("::int::text::json")
           and all("(%s, " % A._q(n) in undo for _c, n in cns),
           "round %d: one undo statement a college, by its batch, only while the row is as the load left it" % rnd)
+
+# ── a record as it stood before its round: what a test that pins it to an older receipt compares ──
+def less(x):
+    x = json.loads(json.dumps(x))
+    (x if "plo_handover" in x else x["checks"]).pop("plo_handover")
+    x["record"]["program"]["outcomes"] = []
+    return x
+
+
+def block(x):
+    return x["plo_handover"] if "plo_handover" in x else x["checks"]["plo_handover"]
+
+
+ITS_OWN = {     # one other word about the outcomes, their source or their flag: the record comes back whole
+    "an outcome's words": lambda x: x["record"]["program"]["outcomes"].__setitem__(0, "Another outcome."),
+    "one more outcome": lambda x: x["record"]["program"]["outcomes"].append("One more outcome."),
+    "an outcome gone": lambda x: x["record"]["program"]["outcomes"].pop(),
+    "the flag": lambda x: block(x).update(flag="another_flag"),
+    "the confidence": lambda x: block(x).update(confidence=99),
+    "the batch": lambda x: block(x).update(batch="another_batch"),
+    "a field the round does not write": lambda x: block(x).update(note="added by hand"),
+    "the block gone": lambda x: (x if "plo_handover" in x else x["checks"]).pop("plo_handover"),
+    "another record's number": lambda x: x.update(control_number="00000"),
+}
+SOURCE = {k: (lambda x, k=k: x["plo_handover"]["source"].update({k: "another"})) for k in ("address", "heading", "printed_title", "key", "filed_in")}
+for slug in A.ROUNDS[5]:
+    name, blocks = A.COLLEGES[slug]["college"], A.receipt_blocks(slug)
+    folder = os.path.join(A.COLLEGE_DIR, slug, "records")
+    files = {f[:-5]: json.loads(read(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json")}
+    posted = {str(r["control_number"]): r for r in C.load_rows(name)[0]}
+    check(len(blocks) == seen[slug] and all(A.before_round(slug, x[cn]) == less(x[cn]) for x in (files, posted) for cn in blocks)
+          and all(A.before_round(slug, x[cn]) is x[cn] for x in (files, posted) for cn in x if cn not in blocks),
+          "%s: less what its receipt says the round added, each of the %d records is as it stood, as a file and as the load posts it; "
+          "every other record is given back untouched" % (name, len(blocks)))
+    cn, taken_off = max(blocks, key=lambda c: (len(blocks[c]["added"]), c)), []
+    for x, edits in ((files[cn], {**ITS_OWN, **SOURCE}), (posted[cn], ITS_OWN)):
+        for what, edit in edits.items():
+            y = json.loads(json.dumps(x))
+            edit(y)
+            if A.before_round(slug, y) is not y:
+                taken_off.append(what)
+        y = json.loads(json.dumps(x))
+        y["record"]["program"]["total_units"] = {"min": 1, "max": 1}
+        y["title"] = "Another title"
+        check(A.before_round(slug, y) == less(y) != less(x), "%s %s: a change anywhere else stays on the record" % (name, cn))
+    check(not taken_off, "%s %s: outcomes, a source or a flag that the receipt does not give the record are never taken off" % (name, cn), taken_off)
+check(A.before_round("sierra", files[cn]) is files[cn] and A.before_round("not_a_college", files[cn]) is files[cn],
+      "a record of another college, or of one with no receipt, is given back untouched")
 
 # ── the cases that would file a wrong set ────────────────────────────────────
 def row_of(slug, cn):
@@ -319,6 +367,77 @@ fh = {r["control_number"]: [a["text"] for a in r["added"]] for r in json.loads(r
 check([cn for cn, ts in fh.items() if any("(Cybersecurity certificate)" in t for t in ts)] == ["41328"]
       and [cn for cn, ts in fh.items() if any("Residential Wireman students" in t for t in ts)] == ["39838"],
       "Foothill: of a set above several awards, an outcome that names one certificate is that certificate's alone")
+
+# Round 5: one list for a department. The college itself puts the program there, and no other department's list is used.
+r5 = {slug: json.loads(read(A.receipt_path(slug))) for slug in A.ROUNDS[5]}
+got5 = {slug: {r["control_number"]: r for r in rc["rows"]} for slug, rc in r5.items()}
+left5 = {slug: {s["control_number"]: s["why"] for s in rc["skipped"] if not s["holds"]} for slug, rc in r5.items()}
+for slug, rows5 in got5.items():
+    lists, recs5, stray, short = {r["key"]: r for r in A.departments_of(slug)}, A.records(slug), [], []
+    pages = {A.program_key(d["address"]) for d in lists.values() if d["address"]} if slug != "el_camino" else set()
+    for cn, r in rows5.items():
+        d, rec, at = lists[r["printed"]], recs5[cn], A.program_key(recs5[cn].get("source_url"))
+        above = max((u for u in pages if (at + "/").startswith(u + "/")), key=len, default=None)
+        by_list = at in {A.program_key(p["address"]) for p in d["programs"] if p.get("address")} or A.listed_in(
+            d, A.PAIRS.LISTED_AS.get(slug, {}).get(cn) or rec["title"], A.award_kind(rec["award"]))
+        if not (cn in A.PAIRS.DEPARTMENT.get(slug, {}) or (above == A.program_key(d["address"]) if above else by_list)):
+            stray.append(cn)
+        if len({A.same_text(t) for t in d["outcomes"]}) != len(r["added"]) + len({x for x in re.findall(r"outcome (\d+) is left out", r["why"])}):
+            short.append(cn)
+    check(not stray and not short, "%s: each of the %d rows takes the list of the department the college puts it in, whole but for the outcomes its "
+                                   "reason names" % (slug, len(rows5)), (stray[:5], short[:5]))
+    check(all((r["confidence"] == 75) == bool(lists[r["printed"]].get("covers")) or r["rule"] not in ("department_set", "department_set_for_all_awards")
+              for r in rows5.values()) and {r["flag"] for r in rows5.values() if r["rule"] in ("department_set", "department_set_for_all_awards",
+                                                                                               "department_set_program_not_named")} == {"outcomes_set_by_the_department"},
+          "%s: a row stands at 75 only where the college says that its list is for the department's degrees and certificates" % slug)
+key5 = {(slug, cn): r["printed"] for slug, rows5 in got5.items() for cn, r in rows5.items()}
+check([key5["sierra", cn] for cn in ("07974", "10509", "19206")] == ["buildingindustries", "advanced-manufacturing", "thea"]
+      and got5["sierra"]["39208"]["confidence"] == 30 and set(left5["sierra"]) == {"17979", "09789", "10862"},
+      "Sierra: of two drafting programs of one old name, each takes its own department's list; Physics for the UC pathway says the list does not name it")
+check(key5["mt_san_jacinto", "43826"] == "allied-health: Medical Laboratory Technician" and got5["mt_san_jacinto"]["43826"]["confidence"] == 65
+      and not any("nursing assistant" in a["text"] for a in got5["mt_san_jacinto"]["43826"]["added"])
+      and [got5["mt_san_jacinto"][cn]["confidence"] for cn in ("44373", "39080", "04404", "32397")] == [75, 30, 30, 50],
+      "Mt. San Jacinto: the laboratory certificate takes the laboratory's list of the five Allied Health prints, not the nursing assistant's")
+check([key5["victor_valley", cn] for cn in ("40891", "35831", "40909", "37290")] == ["kinesiology-dance", "kinesiology", "emergency-medical-certification",
+                                                                                  "emergency-medical-services"]
+      and {cn for cn, r in got5["victor_valley"].items() if r["confidence"] != 75} == {"44878"} and set(left5["victor_valley"]) == {"33025"},
+      "Victor Valley: a department whose name begins with another's keeps its own list; one page without the college's words stands at 50")
+check([key5["el_camino", cn] for cn in ("02487", "02485", "02513", "32141", "19529")] == ["Marketing", "Business Management", "Foreign Languages",
+      "Earth Sciences - Geology, Geography, Oceanography", "Childhood Education"]
+      and {cn for cn, r in got5["el_camino"].items() if r["confidence"] == 30} == {"15492", "38839", "38948", "42541", "41383", "08636", "19885", "02489"}
+      and key5["el_camino", "02489"] == "Office Administration: Management Option"
+      and "Allied Health" in left5["el_camino"]["43963"] and "AA degree" in left5["el_camino"]["31319"],
+      "El Camino: Marketing takes Marketing's list and French the one for languages; a certificate takes nothing from an outcome for the AA degree")
+check(key5["ca_ada", "07252"] == "biologicalsciences" and left5["ca_ada"]["15051"] == A.DEPARTMENT_EMPTY and key5["ca_ada", "05711"] == "theatrearts"
+      and len({key5["ca_ada", cn] for cn in ("18648", "18650", "18652")}) == 3 and got5["ca_ada"]["18650"]["confidence"] == 85,
+      "Cañada: Theater Costuming is Fashion's program, whose page prints none, so it takes nothing from Theatre Arts")
+text5 = {(slug, cn): " ".join(a["text"] for a in r["added"]) for slug, rows5 in got5.items() for cn, r in rows5.items()}
+check(not any(a["text"][0] in "•-–*" for rows5 in got5.values() for r in rows5.values() for a in r["added"]), "a bullet a page prints as text is no part of an outcome")
+two = {"departments": [A.P.row(key=k, title=k, department=k, address="https://x.edu/%s/" % k, lines=["L", o], outcomes=[o], page_sha256="0",
+                               programs=[{"title": "Dance", "award": "AA"}, {"title": k, "award": "AA"}]) for k, o in (("Kinesiology", "Move."), ("Theater", "Act."))]}
+A.printed = lambda name: two
+got, skips = A.match_by_department("ca_ada", {"1": {"title": "Dance", "award": "A.A. Degree", "source_url": "https://y.edu/dance"},
+                                              "2": {"title": "Theater", "award": "A.A. Degree", "source_url": "https://y.edu/t"},
+                                              "3": {"title": "Theater", "award": "Certificate of Achievement", "source_url": "https://y.edu/c"},
+                                              "4": {"title": "Costuming", "award": "A.A. Degree", "source_url": "https://x.edu/Theater/costuming/"}})
+A.printed = kept
+check(set(got) == {"2"} and got["2"][2]["outcomes"] == ["Act."] and skips == {"1": A.DEPARTMENT_UNKNOWN, "3": A.DEPARTMENT_UNKNOWN, "4": A.DEPARTMENT_UNREAD},
+      "a title two departments list, an award no list names, and a program its own department's list leaves out: each waits, and none takes a list", (got, skips))
+for slug, table in ((s, A.PAIRS.ONLY[s]) for s in ("sierra", "victor_valley", "el_camino")):
+    printed5 = " ".join(o for r in A.departments_of(slug) for o in r["outcomes"])
+    wrong = [(words, cn) for words, _whom, theirs in table for (s, cn), t in text5.items() if s == slug and (words in t) != (cn in theirs)]
+    check(not wrong and all(words in printed5 for words, _whom, _theirs in table) and "Creative Writing: " not in text5["el_camino", "02524"]
+          and "Cosmetology Fundamentals" not in text5["victor_valley", "43299"] and len(got5["sierra"]["35101"]["added"]) == 3,
+          "%s: an outcome whose own words name another program or award is on that program's records alone" % slug, wrong[:5])
+A.printed = lambda name: {**kept(name), "departments": [{**r, "outcomes": r["outcomes"] + ["An outcome nobody printed."]} for r in kept(name)["departments"]]}
+try:
+    built("ca_ada")
+    stopped = False
+except SystemExit as e:
+    stopped = "not on its printed lines" in str(e)
+finally:
+    A.printed = kept
+check(stopped, "a department's outcome that is on no printed line stops the build")
 
 # ── the printed sets read back from their pages ──────────────────────────────
 SF_TEXT = """##### PAGE 1 · answers: outcomes
@@ -511,6 +630,92 @@ check([(r["key"], r["title"], r["award"], r["outcomes"]) for r in fh_split]
           ("horticulture: Tree Care", "Tree Care", "Certificate of Achievement", ["Prune a tree."])],
       "Foothill's page with a list for each certificate: one row a certificate, and a line that leads into a list is no outcome", fh_split)
 
+VV = """##### PAGE 1 · answers: outcomes
+url: https://catalog.vvc.edu/degrees-certificates/welding/
+access: ok
+title: Welding
+h1: Welding
+%s[Tab: LEARNING OUTCOMES]
+Program Learning Outcomes (PLOs)
+The PLOs describe the skills that apply to all certificates and/or degrees within that program.
+Upon completion, students will be able to:
+Weld a joint in
+any position.
+(blank)
+Read a plan.
+[Tab: PROGRAMS]
+Certificates
+Welding, AS
+Pipe Welding Certificate of Achievement
+A line of no kind
+##### PAGE 2 · answers: outcomes
+url: https://catalog.vvc.edu/degrees-certificates/welding/welding-as/
+access: ok
+h1: Welding, AS
+%sText of the program.
+""" % (P.READ_TEXT, P.READ_TEXT)
+vv_got, vv_seen = P.department_rows("victor_valley", [VV])
+check([(r["key"], r["title"], r["outcomes"], [(p["title"], p["award"]) for p in r["programs"]], bool(r.get("covers"))) for r in vv_got]
+      == [("welding", "Welding", ["Weld a joint in any position.", "Read a plan."], [("Welding", "AS"), ("Pipe Welding", "Certificate of Achievement")], True)]
+      and vv_seen["lines_no_rule_reads"] == ["welding: A line of no kind"] and len(vv_seen["program_pages_with_no_outcomes"]) == 1,
+      "a department's page: a wrapped line is one outcome, the words that lead in are none, the programs under it, and a line no rule reads is named", (vv_got, vv_seen))
+EC = """##### PAGE 1 · answers: outcomes
+url: %s
+access: ok
+[pdf page 1]
+Accounting
+Division: Business
+(blank)
+Program SLOs:
+\uf0b7 Prepare a statement of
+the business.
+Law
+Division: Business
+Program SLO: Students will plead.
+[pdf page 2]
+Office Administration
+Division: Business
+Program SLOs:
+Office Clerk:
+\uf0b7 File.
+Women's Work
+Division: Business
+See Law above.
+##### PAGE 2 · answers: outcomes
+url: %s
+access: ok
+- Accounting, AS -> http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=1&returnto=879
+- Law Certificate of Achievement -> http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=2&returnto=879
+- Cal-GETC Certificate of Achievement -> http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3&returnto=879
+%sDegrees and Certificates by Division
+Business
+Go to information for Business.
+Accounting
+• Accounting, AS
+Law
+Go to information for Law.
+• Law Certificate of Achievement
+El Camino College > Degrees & Certificates
+• Cal-GETC Certificate of Achievement
+""" % (P.EC_LISTS, P.EC_CATALOG, P.READ_TEXT)
+ec_got, ec_sent = P.ec_rows([EC])
+ec_dep = P.ec_departments([EC], {r["department"] for r in ec_got})
+check([(r["key"], r["outcomes"], r["address"].split("#")[1]) for r in ec_got] == [
+    ("Accounting", ["Prepare a statement of the business."], "page=1"), ("Law", ["Students will plead."], "page=1"), ("Office Administration: Office Clerk", ["File."], "page=2")]
+    and ec_sent == {"Women's Work": "Law"} and [(d["department"], d["division"], [p["title"] for p in d["programs"]]) for d in ec_dep["departments"]]
+    == [("Accounting", "Business", ["Accounting"]), ("Law", "Business", ["Law"])] and [p["title"] for p in ec_dep["under_no_department"]] == ["Cal-GETC"],
+      "El Camino: a list for a department or for an option, one that stands under another's name, and the catalog's programs by department, a department "
+      "with a page of its own among them", (ec_got, ec_sent, ec_dep))
+CA_LINES = ["Program Learning Outcomes", "", "Students completing this program will be able to:", "", "Move with", "care.", "Assessment: a test.", "Lead.", "", "Social Hub",
+            "What You Will Learn", "Students who complete a Business degree or certificate will strengthen their ability to:", "Plan.", "Ready to Get Started?", "No."]
+check([(x["heading"], x["outcomes"], bool(x["covers"])) for x in P.ca_sets(CA_LINES)]
+      == [("Program Learning Outcomes", ["Move with care.", "Lead."], False), ("What You Will Learn", ["Plan."], True)],
+      "Cañada: a list ends at an empty line or the page's next words, and a line on how an outcome is assessed is no outcome", P.ca_sets(CA_LINES))
+check([sorted(A.list_kinds(t)) for t in ("A.S.-T", "AA/AS", "AS Degree", "CA", "Certificate of Completion", "BS")]
+      == [["AS-T"], ["AA", "AS"], ["AS"], ["CERTIFICATE"], ["NONCREDIT"], ["BS"]]
+      and A.program_key("http://x.edu/p.php?catoid=13&poid=35&print") == A.program_key("http://x.edu/p.php?catoid=13&poid=35")
+      and A.program_key("https://x.edu//a/b/#c") == "https://x.edu/a/b", "the awards of a list's lines, and one program under two spellings of its address")
+
 # ── a page a runner read: its own title and award decide whose set it prints ─
 PAGES = [P.row(**r) for r in (
          {"key": "1", "title": "Welding", "award": "A.S.-T", "address": "https://x/1", "outcomes": ["Weld."], "lines": []},
@@ -561,6 +766,13 @@ for name in ("rio_hondo", "de_anza", "antelope_valley", "contra_costa", A.SF) + 
           and len({r["key"] for r in doc["programs"]}) == len(doc["programs"])
           and all(A.proof(o, r["lines"]) for r in doc["programs"] for o in r["outcomes"]),
           "%s: the file's counts are its rows, each program stands once, and every outcome is on its page's lines" % name)
+
+for name in A.ROUNDS[5]:
+    doc = A.printed(name)
+    check(doc["counts"]["departments"] == len({r["department"] for r in doc["departments"]}) and len({r["key"] for r in doc["departments"]}) == len(doc["departments"])
+          and doc["counts"]["outcomes"] == sum(len(r["outcomes"]) for r in doc["departments"])
+          and all(A.proof(o, r["lines"]) for r in doc["departments"] for o in r["outcomes"]),
+          "%s: the file's counts are its rows, each list stands once, and every outcome is on its page's lines" % name)
 
 print("\n%s" % ", ".join("%s %d" % kv for kv in seen.items()))
 if FAILS:

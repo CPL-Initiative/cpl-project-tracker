@@ -138,7 +138,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Provide quality, safe, patient-centered nursing care using current evidence-based practices as a competent, entry-level professional nurse generalist.",
+    "Function within the scope and standards of practice as a competent, entry-level professional nurse generalist while incorporating all ethical and legal principles in a variety of health care settings for diverse patient populations.",
+    "Assimilate communication principles to foster collaborative relationships, using effective communication with the inter-professional health care team for the purpose of providing and improving patient outcomes as a competent, entry-level professional nurse generalist.",
+    "Integrate critical thinking principles to make sound clinical judgments necessary for providing safe patient care and promoting quality improvement as a competent, entry-level professional nurse generalist.",
+    "Integrate nursing informatics and competently demonstrate the use of technology to effectively communicate, manage and analyze data, prevent errors, and support decision-making as a competent, entry-level professional nurse generalist."
+   ],
    "careers": [
     "Registered Nurse"
    ]
@@ -338,5 +344,64 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "its page stands under the department's, Nursing, which lists no programs; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/nursing/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Nursing",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "nursing"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Provide quality, safe, patient-centered nursing care using current evidence-based practices as a competent, entry-level professional nurse generalist.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Function within the scope and standards of practice as a competent, entry-level professional nurse generalist while incorporating all ethical and legal principles in a variety of health care settings for diverse patient populations.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Assimilate communication principles to foster collaborative relationships, using effective communication with the inter-professional health care team for the purpose of providing and improving patient outcomes as a competent, entry-level professional nurse generalist.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Integrate critical thinking principles to make sound clinical judgments necessary for providing safe patient care and promoting quality improvement as a competent, entry-level professional nurse generalist.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Integrate nursing informatics and competently demonstrate the use of technology to effectively communicate, manage and analyze data, prevent errors, and support decision-making as a competent, entry-level professional nurse generalist.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

@@ -142,7 +142,9 @@
     "max": 24
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to accurately identify the various types of journalistic stories and compose and edit articles in each style, conforming to standards established by the Associated Press."
+   ],
    "careers": [
     "electronic journalism",
     "newspaper",
@@ -281,5 +283,38 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Journalism",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=13",
+   "heading": "Program SLO:",
+   "printed_title": "Journalism",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Journalism"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to accurately identify the various types of journalistic stories and compose and edit articles in each style, conforming to standards established by the Associated Press.",
+    "lines": [
+     2,
+     3,
+     4
+    ]
+   }
+  ]
+ }
 }

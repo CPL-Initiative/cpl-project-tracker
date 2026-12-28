@@ -113,7 +113,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and differentiate between the attributes of the various engineering disciplines as related to education and the workforce.",
+    "Read, analyze, and compose industry standard technical engineering drawings.",
+    "Model physical systems correctly through the use of engineering concepts and then apply advanced mathematical techniques to solve the system.",
+    "Create technical reports that identify, analyze, and assess results taken from experiments that are performed within the engineering lab.",
+    "Construct actual physical models from instructions and diagrams given to them by an instructor."
+   ],
    "careers": []
   },
   "blocks": [
@@ -387,5 +393,64 @@
     }
    ]
   }
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Engineering",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/engineering/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Engineering",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "engineering"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and differentiate between the attributes of the various engineering disciplines as related to education and the workforce.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Read, analyze, and compose industry standard technical engineering drawings.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Model physical systems correctly through the use of engineering concepts and then apply advanced mathematical techniques to solve the system.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Create technical reports that identify, analyze, and assess results taken from experiments that are performed within the engineering lab.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Construct actual physical models from instructions and diagrams given to them by an instructor.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

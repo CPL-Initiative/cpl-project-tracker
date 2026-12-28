@@ -128,7 +128,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective.",
+    "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle."
+   ],
    "careers": [
     "Physical Therapy Aide",
     "Athletic Trainer",
@@ -193,5 +197,50 @@
    "'Athletic Trainer' is named both as a role the certificate's graduates assist and as a career goal; it is recorded once."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Kinesiology; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/kinesiology/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Kinesiology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "kinesiology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize fundamental concepts of physical activity, nutrition, and health, and apply critical thinking to solve problems from the student’s personal perspective and a public perspective.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Critically evaluate forms of information related to Kinesiology and physical education, the student’s personal health and public health, including nutrition.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate social responsibility to improve quality of life for others and ensure equitable access for diverse groups by creating appropriate environments to initiate and maintain a physically active and a healthy lifestyle.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

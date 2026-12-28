@@ -120,7 +120,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "communicate with diverse audiences in multiple contexts to meet the goals of the intended communication;",
+    "describe and analyze the symbolic nature of communication and how it creates individual, group, and cultural reality;",
+    "identify, evaluate, and utilize evidence to support claims used in presentations and arguments;",
+    "demonstrate through performance and analysis the importance of both verbal and nonverbal communication."
+   ],
    "careers": []
   },
   "blocks": [
@@ -230,5 +235,61 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Communication Studies",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "heading": "Program SLOs:",
+   "printed_title": "Communication Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Communication Studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "communicate with diverse audiences in multiple contexts to meet the goals of the intended communication;",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "describe and analyze the symbolic nature of communication and how it creates individual, group, and cultural reality;",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "identify, evaluate, and utilize evidence to support claims used in presentations and arguments;",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "demonstrate through performance and analysis the importance of both verbal and nonverbal communication.",
+    "lines": [
+     10,
+     11
+    ]
+   }
+  ]
+ }
 }

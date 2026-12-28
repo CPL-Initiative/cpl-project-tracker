@@ -162,7 +162,11 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Examine human behavior, domestic and global cultures, and interpersonal development in addition to social, economic and political systems.",
+    "Evaluate theoretical perspectives, concepts, and research methods in diverse disciplines.",
+    "Develop individualized or specialized academic and professional plans in preparation for the workplace."
+   ],
    "careers": []
   },
   "blocks": [
@@ -831,5 +835,50 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Social/Behavioral Sciences",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/social-behavioral-sciences/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Social/Behavioral Sciences",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "social-behavioral-sciences"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Examine human behavior, domestic and global cultures, and interpersonal development in addition to social, economic and political systems.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate theoretical perspectives, concepts, and research methods in diverse disciplines.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop individualized or specialized academic and professional plans in preparation for the workplace.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

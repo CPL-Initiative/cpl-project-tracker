@@ -88,7 +88,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze and apply measures to resolve problems in areas of fire suppression, fire prevention and EMS.",
+    "Recognize the importance of ethics, professionalism and diversity within the fire technology field.",
+    "Communicate effectively in both oral presentations and written reports.",
+    "Demonstrate technical, cognitive, and psycho‐motor skills necessary to achieve and maintain employment in the fire service.",
+    "Demonstrate knowledge and understanding of the fire service industry."
+   ],
    "careers": []
   },
   "blocks": [
@@ -212,5 +218,64 @@
   "staged_sha256": "610bc1428d80674ec6fdfa3873cb978279dee36853fabd57c0f6ca7d672706aa",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
   "why_below_80": "the record names 1 course(s) that the state course list does not list for this program (flag course_added), which caps confidence at 50"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Fire Technology",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/fire-technology/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Fire Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "fire-technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze and apply measures to resolve problems in areas of fire suppression, fire prevention and EMS.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize the importance of ethics, professionalism and diversity within the fire technology field.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate effectively in both oral presentations and written reports.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate technical, cognitive, and psycho‐motor skills necessary to achieve and maintain employment in the fire service.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate knowledge and understanding of the fire service industry.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

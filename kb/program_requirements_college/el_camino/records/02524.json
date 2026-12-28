@@ -156,7 +156,11 @@
     "max": 24
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Basic Writing: Students will demonstrate readiness for transfer-level composition courses by composing an appropriately developed expository essay that integrates and documents sources. The essay should include an introduction with a thesis, body paragraphs with topic sentences, a conclusion and a Works Cited page, and be relatively free of errors in grammar and mechanics.",
+    "Transfer-Level Composition: Students will create a thesis-driven, coherent, unified, and well-developed essay in MLA format that demonstrates reading and writing competence at the transfer level.",
+    "Literature: Students will demonstrate knowledge of literary elements and familiarity with authors and cultural contexts of representative works."
+   ],
    "careers": []
   },
   "blocks": [
@@ -538,5 +542,57 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under English; outcome 2 is left out, because its own words are for the certificate in Creative Writing",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=9",
+   "heading": "Program SLOs:",
+   "printed_title": "English",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "English"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Basic Writing: Students will demonstrate readiness for transfer-level composition courses by composing an appropriately developed expository essay that integrates and documents sources. The essay should include an introduction with a thesis, body paragraphs with topic sentences, a conclusion and a Works Cited page, and be relatively free of errors in grammar and mechanics.",
+    "lines": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Transfer-Level Composition: Students will create a thesis-driven, coherent, unified, and well-developed essay in MLA format that demonstrates reading and writing competence at the transfer level.",
+    "lines": [
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Literature: Students will demonstrate knowledge of literary elements and familiarity with authors and cultural contexts of representative works.",
+    "lines": [
+     14,
+     15
+    ]
+   }
+  ]
+ }
 }

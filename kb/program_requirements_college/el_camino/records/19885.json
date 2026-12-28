@@ -120,7 +120,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify minimum qualifications and the needed entry skills for the fire fighter position;",
+    "Demonstrate the ability to analyze, appraise, evaluate fire incidents; Explain size-up, the incident command system, the 10 standard fire orders, the 18 situations that shout watch out and identify the common factors associated with injuries and deaths in the line of duty."
+   ],
    "careers": []
   },
   "blocks": [
@@ -238,5 +241,45 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_worded_for_something_else",
+  "confidence": 30,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_words_of_something_else",
+  "why": "the catalog puts it under Fire and Emergency Technology, and both outcomes of that list are about fire fighting",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "heading": "Program SLOs:",
+   "printed_title": "Fire and Emergency Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Fire and Emergency Technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify minimum qualifications and the needed entry skills for the fire fighter position;",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to analyze, appraise, evaluate fire incidents; Explain size-up, the incident command system, the 10 standard fire orders, the 18 situations that shout watch out and identify the common factors associated with injuries and deaths in the line of duty.",
+    "lines": [
+     4,
+     5,
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -133,7 +133,13 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate news judgment that identifies and develops story ideas through observation, reading, and attention to global and local events.",
+    "Methodically find information through the Internet, public documents, and personal interviews. Assess, analyze, and interpret the quality of information gathered for news stories.",
+    "Create concise, clear, and accurate writing that engages the audience with engaging storytelling. Then, critically evaluate their own work and that of others for accuracy and fairness, clarity, appropriate style, and grammatical correctness.",
+    "Develop cultural competence by understanding how different cultures influence perspectives, attitudes, and personal interaction with the world. Discover and utilize ethical standards and constitutional laws that guide journalism excellence.",
+    "Utilize media literacy to navigate through a rapidly changing media world, understanding media’s influence on society, community and the democratic process, and also integrate the power of image in shaping society’s understanding of the world."
+   ],
    "careers": [
     "book editor",
     "copywriter",
@@ -372,5 +378,64 @@
   ]
  },
  "extracted_run": "48077888187",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Journalism",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/journalism/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Journalism",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "journalism"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate news judgment that identifies and develops story ideas through observation, reading, and attention to global and local events.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Methodically find information through the Internet, public documents, and personal interviews. Assess, analyze, and interpret the quality of information gathered for news stories.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create concise, clear, and accurate writing that engages the audience with engaging storytelling. Then, critically evaluate their own work and that of others for accuracy and fairness, clarity, appropriate style, and grammatical correctness.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop cultural competence by understanding how different cultures influence perspectives, attitudes, and personal interaction with the world. Discover and utilize ethical standards and constitutional laws that guide journalism excellence.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Utilize media literacy to navigate through a rapidly changing media world, understanding media’s influence on society, community and the democratic process, and also integrate the power of image in shaping society’s understanding of the world.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

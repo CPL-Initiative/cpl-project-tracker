@@ -154,7 +154,9 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Given a social scenario students will use primary and/or secondary sources to objectively analyze the influence of society on the individual."
+   ],
    "careers": [
     "sociology",
     "teaching",
@@ -353,5 +355,37 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Sociology, and the college's list for it is headed Sociology - Sociology, Global Studies, Women's Studies",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=23",
+   "heading": "Program SLO:",
+   "printed_title": "Sociology - Sociology, Global Studies, Women's Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Sociology - Sociology, Global Studies, Women's Studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Given a social scenario students will use primary and/or secondary sources to objectively analyze the influence of society on the individual.",
+    "lines": [
+     2,
+     3
+    ]
+   }
+  ]
+ }
 }

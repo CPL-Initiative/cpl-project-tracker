@@ -138,7 +138,9 @@
     "max": 24
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students will prepare pleadings or legal memoranda and/or complete legal documents using forms."
+   ],
    "careers": []
   },
   "blocks": [
@@ -286,5 +288,37 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Paralegal Studies, and the college's list for it is headed Paralegal Studies / Law",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "heading": "Program SLO:",
+   "printed_title": "Paralegal Studies / Law",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Paralegal Studies / Law"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will prepare pleadings or legal memoranda and/or complete legal documents using forms.",
+    "lines": [
+     2,
+     3
+    ]
+   }
+  ]
+ }
 }

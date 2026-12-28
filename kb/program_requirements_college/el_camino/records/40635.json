@@ -125,7 +125,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon successful completion of the courses in this program, students will be able to identify and safely operate tools commonly used in the construction and/or cabinetmaking industry."
+   ],
    "careers": []
   },
   "blocks": [],
@@ -153,5 +155,38 @@
   ]
  },
  "extracted_run": "46322570435",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Construction Technology",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "heading": "Program SLO:",
+   "printed_title": "Construction Technology",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Construction Technology"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon successful completion of the courses in this program, students will be able to identify and safely operate tools commonly used in the construction and/or cabinetmaking industry.",
+    "lines": [
+     2,
+     3,
+     4
+    ]
+   }
+  ]
+ }
 }

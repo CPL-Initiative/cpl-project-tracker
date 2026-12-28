@@ -135,7 +135,11 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students can identify the salient features of the basic concepts of earth science and geography. This includes the ability to recall the definitions of the specialized vocabulary of earth science and geography.",
+    "Students can identify the key elements of the scientific method in popular accounts of scientific research in magazines, newspapers, etc.",
+    "Students recognize and can accurately articulate how their environment (including the Earth, the atmosphere, ocean, and biosophere) affects humans’ lives and how human activities affect their environment."
+   ],
    "careers": []
   },
   "blocks": [
@@ -217,5 +221,55 @@
   ]
  },
  "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "read_run": "38631686677",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_el_camino_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the catalog puts it under Geology/Earth Science, and the college's list for it is headed Earth Sciences - Geology, Geography, Oceanography",
+  "source": {
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "heading": "Program SLOs:",
+   "printed_title": "Earth Sciences - Geology, Geography, Oceanography",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/el_camino.json",
+   "key": "Earth Sciences - Geology, Geography, Oceanography"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students can identify the salient features of the basic concepts of earth science and geography. This includes the ability to recall the definitions of the specialized vocabulary of earth science and geography.",
+    "lines": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students can identify the key elements of the scientific method in popular accounts of scientific research in magazines, newspapers, etc.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students recognize and can accurately articulate how their environment (including the Earth, the atmosphere, ocean, and biosophere) affects humans’ lives and how human activities affect their environment.",
+    "lines": [
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ }
 }

@@ -125,7 +125,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Assess the interdependence of relationships that exist between plants, animals, the environment and humans.",
+    "Evaluate the economic importance of agriculture to various societies/cultures.",
+    "Assess the impacts of agricultural production practices on the environment and society.",
+    "Relate the biology of plants and or animals to agricultural management practices."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -283,5 +288,57 @@
   },
   "staged_sha256": "5e4b8bdea13c7f40804ebcc1bca542286f619b1b6ed5407800193042e797c912",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sierra_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Agriculture",
+  "source": {
+   "address": "https://catalog.sierracollege.edu/departments/agriculture/",
+   "heading": "Program Student Learning Outcomes (PSLOs)",
+   "printed_title": "Agriculture",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sierra.json",
+   "key": "agriculture"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Assess the interdependence of relationships that exist between plants, animals, the environment and humans.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate the economic importance of agriculture to various societies/cultures.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Assess the impacts of agricultural production practices on the environment and society.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Relate the biology of plants and or animals to agricultural management practices.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

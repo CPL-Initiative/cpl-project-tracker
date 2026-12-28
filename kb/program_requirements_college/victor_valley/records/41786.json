@@ -125,7 +125,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate visual recognition and identification of significant artworks from major historical periods of Western and Non-Western traditions. Students will cultivate an understanding of the contribution of art to humanity with the intent to develop visual literacy.",
+    "Demonstrate intermediate mastery in a range of 2D/3D visual media; employ basic concepts in 2D design and drawing or 3D design and drawing-for-sculpture; create portfolio ready, original artworks; and discuss and apply visual concepts and aesthetics from art history, contemporary art, and popular culture.",
+    "Demonstrate technical command in one or more fine art media.",
+    "Create a body of work that transmits specific intent, personal insight and creative expression that meets the quality set forth by industry standards.",
+    "Prepare a professional portfolio demonstrating formal, conceptual, and technical development."
+   ],
    "careers": []
   },
   "blocks": [
@@ -362,5 +368,64 @@
    "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Art and Design; the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/art-design/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Art and Design",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "art-design"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate visual recognition and identification of significant artworks from major historical periods of Western and Non-Western traditions. Students will cultivate an understanding of the contribution of art to humanity with the intent to develop visual literacy.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate intermediate mastery in a range of 2D/3D visual media; employ basic concepts in 2D design and drawing or 3D design and drawing-for-sculpture; create portfolio ready, original artworks; and discuss and apply visual concepts and aesthetics from art history, contemporary art, and popular culture.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate technical command in one or more fine art media.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Create a body of work that transmits specific intent, personal insight and creative expression that meets the quality set forth by industry standards.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Prepare a professional portfolio demonstrating formal, conceptual, and technical development.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

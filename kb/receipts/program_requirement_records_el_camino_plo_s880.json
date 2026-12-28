@@ -1,0 +1,5301 @@
+{
+ "session": "S880",
+ "college": "El Camino College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 5,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_5.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql",
+ "batch": "plo_el_camino_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_el_camino_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/el_camino.json"
+ ],
+ "counts": {
+  "records": 162,
+  "programs_filled": 148,
+  "outcomes_added": 377,
+  "by_rule": {
+   "department_set": {
+    "programs": 123,
+    "outcomes": 309,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 50,
+    "rule": "the college sets one list for a department and none for a program; the catalog puts the record's program in the department"
+   },
+   "department_set_program_not_named": {
+    "programs": 6,
+    "outcomes": 17,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 30,
+    "rule": "the same, and the department's page names the programs it covers without this one"
+   },
+   "department_set_for_all_awards": {
+    "programs": 17,
+    "outcomes": 47,
+    "flag": "outcomes_set_by_the_department",
+    "confidence": 75,
+    "rule": "the college sets one list for a department and says that it is for all the department's degrees and certificates, so for this program too; 75 and no more, because the list is not the program's alone"
+   },
+   "department_set_words_of_something_else": {
+    "programs": 2,
+    "outcomes": 4,
+    "flag": "outcomes_worded_for_something_else",
+    "confidence": 30,
+    "rule": "the college's list for the department, in words for something other than the record's program"
+   }
+  },
+  "kept_as_they_are": 0,
+  "left_with_none": 14,
+  "left_with_none_by_reason": {
+   "the college's lists of outcomes have none for Allied Health, the department the catalog puts it under": 3,
+   "the college's lists of outcomes have none for Pathways to Academic Success, the department the catalog puts it under": 3,
+   "the one outcome the college prints for Music is, in its own words, for the AA degree or transfer, not for a certificate": 2,
+   "the catalog lists no degree of this name; its record was read from the section of Business Office Administration": 1,
+   "the college's lists of outcomes have none for Physical Science, the department the catalog puts it under": 1,
+   "the college's lists of outcomes have none for General Science, the department the catalog puts it under": 1,
+   "the college's lists of outcomes have none for General Studies, the department the catalog puts it under": 1,
+   "the catalog puts it under no department": 1,
+   "the college's lists of outcomes have none for Adult High School Diploma, the department the catalog puts it under": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "02483",
+   "title": "Business Administration",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "the catalog lists no degree of this name; its record was read from the section of Business Office Administration"
+  },
+  {
+   "control_number": "02528",
+   "title": "Physical Science",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for Physical Science, the department the catalog puts it under"
+  },
+  {
+   "control_number": "08033",
+   "title": "General Science",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for General Science, the department the catalog puts it under"
+  },
+  {
+   "control_number": "18929",
+   "title": "General Studies: Communication Studies",
+   "award": "A.A. Degree",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for General Studies, the department the catalog puts it under"
+  },
+  {
+   "control_number": "31319",
+   "title": "Commercial Music",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 0,
+   "why": "the one outcome the college prints for Music is, in its own words, for the AA degree or transfer, not for a certificate"
+  },
+  {
+   "control_number": "43815",
+   "title": "Piano Teaching",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 0,
+   "why": "the one outcome the college prints for Music is, in its own words, for the AA degree or transfer, not for a certificate"
+  },
+  {
+   "control_number": "43963",
+   "title": "Personal Care Aide",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for Allied Health, the department the catalog puts it under"
+  },
+  {
+   "control_number": "44035",
+   "title": "High School Equivalency Test",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for Pathways to Academic Success, the department the catalog puts it under"
+  },
+  {
+   "control_number": "44420",
+   "title": "Basic Office Computer Skills",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for Pathways to Academic Success, the department the catalog puts it under"
+  },
+  {
+   "control_number": "44467",
+   "title": "Medical Transcription",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for Allied Health, the department the catalog puts it under"
+  },
+  {
+   "control_number": "44505",
+   "title": "Sterile Processing Technician",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for Allied Health, the department the catalog puts it under"
+  },
+  {
+   "control_number": "45290",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "the catalog puts it under no department"
+  },
+  {
+   "control_number": "45307",
+   "title": "Adult High School Diploma",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for Adult High School Diploma, the department the catalog puts it under"
+  },
+  {
+   "control_number": "46403",
+   "title": "Academic Skills",
+   "award": "Noncredit program",
+   "holds": 0,
+   "why": "the college's lists of outcomes have none for Pathways to Academic Success, the department the catalog puts it under"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "02481",
+   "title": "Architecture - Professional Practice",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Architecture",
+   "printed": "Architecture",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Successful students, completing the Architecture Program, following instructions, supervised classroom practice using CADD System; will use proper graphic techniques to complete instructions.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Successful students tracking for graduation transfer, and or employment in the architecture field, will create design drawings and design models to show spatial organization.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02485",
+   "title": "Business Management",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Business, and the college's list for it is headed Business Management",
+   "printed": "Business Management",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a business plan, using all of the components, for a traditional small business.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine an entrepreneurial challenges in starting a new venture from the four alternatives of: * startups (starting a business from-scratch) * franchising * buyouts (buying an existing business) * family business",
+     "lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02487",
+   "title": "Marketing",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Business, and the college prints a list for Marketing",
+   "printed": "Marketing",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a marketing plan, using all of the components, for a traditional small business.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze principles of the marketing mix activities that a firm can control to meet the needs of customers within its target markets. Activities include: * Product * Distribution * Promotion * Pricing",
+     "lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02488",
+   "title": "Real Estate",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02489",
+   "title": "Business Office Administration",
+   "award": "A.S. Degree",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the college prints a list for each option of Office Administration and none for this degree; its required courses in management fit the Management Option",
+   "printed": "Office Administration: Management Option",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=18",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and apply appropriate features of word processing, spreadsheet, database, and presentation software to efficiently prepare correctly formatted business documents and presentations.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Synthesize and apply listening, nonverbal, and interpersonal communications techniques in a business setting, and compose clear and concise written communications for effectively dealing with diverse business situations.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Criticize, evaluate, and revise the content and structure of written business communications.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Key by touch at a minimum rate of 25 gross words a minute with no more than three errors.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Analyze and apply appropriate management principles in a function of business.",
+     "lines": [
+      13
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate effective management of time and stress while performing office tasks.",
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02490",
+   "title": "Film/Video Production",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Film/Video, as Film/Video",
+   "printed": "Film/Video",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "acquire basic skills needed to operate introductory film/video production equipment;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "learn historical, cultural, and aesthetic factors that led to rise of the Hollywood and how its model of film production became the dominant form practiced by popular cinemas worldwide.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02491",
+   "title": "Journalism",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Journalism",
+   "printed": "Journalism",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=13",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to accurately identify the various types of journalistic stories and compose and edit articles in each style, conforming to standards established by the Associated Press.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02493",
+   "title": "Liberal Studies (Elementary Teaching)",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Liberal Studies (Elementary Teaching), and the college's list for it is headed Education",
+   "printed": "Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to design a lesson plan based upon the state's academic content standards.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "During their fieldwork observations, students will be able to identify several of the California Standards for the teaching profession (CSTP's) that are most evident in the presentation being observed.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to design and create a pre-professional portfolio as a basis for building the professional portfolio that they will later use to obtain their first teaching position.",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02494",
+   "title": "Sign Language Interpreter Training",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under American Sign Language, and the college's list for it is headed Sign Language/Interpreter Training",
+   "printed": "Sign Language/Interpreter Training",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "have basic entrance skills for interpreting/transliterating in entry level interpreting settings with individuals who are Deaf and Hard of Hearing;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate critical thinking and appropriate ethical responses required by the Code of Professional Conduct;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "will complete the program with a comprehensive portfolio of job seeking tools, such as a resume, DVD’s demonstrating interpreting and transliterating skills, and 42 hours of documented supervised work experience.",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02495",
+   "title": "Physical Education",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Physical Education, and the college's list for it is headed Kinesiology Fitness/Wellness",
+   "printed": "Kinesiology Fitness/Wellness",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate an understanding and appreciation of physical activities and their relationship to wellness and fitness.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02500",
+   "title": "Automotive Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Automotive Technology",
+   "printed": "Automotive Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "the student will develop knowledge and skills for job entry positions in the automotive field;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "the student working in the field will develop updated knowledge and skills in the automotive field.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02501",
+   "title": "Automotive Collision Repair/Painting",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Automotive Collision Repair/Painting, and the college's list for it is headed Auto Collision Repair/Painting",
+   "printed": "Auto Collision Repair/Painting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of this discipline’s course of study, the student will be able pass at least one ASE certification test or practice test in Auto Collision Repair (B2, B3, B4, B5 or B6).",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02503",
+   "title": "Computer Aided Design/Drafting",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Aided Design/Drafting",
+   "printed": "Computer Aided Design/Drafting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "interpret engineering drawings at an industry entry skill level;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "utilize CADD software to create engineering drawings at an industry entry skill level;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "utilize CADD software to create and manipulate 3D solid models of detail parts and assemblies at an industry entry skill level.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02505",
+   "title": "Machine Tool Technology: Machinist",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Machine Tool Technology",
+   "printed": "Machine Tool Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "practice safety in basic machine tool operations including lathe, milling, grinding machines and hand tools;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate an ability to read prints and be proficient at shop calculations;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "be able to trouble shoot machine tool problems using proper set up technique, RPMs and feed calculations;",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "successfully compete for jobs in the machine tool technology job market",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02506",
+   "title": "Welding",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Welding",
+   "printed": "Welding",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to demonstrate knowledge of the skills needed for success in the welding industry.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02508",
+   "title": "Art History",
+   "award": "A.A. Degree",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Art History, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02511",
+   "title": "Theatre",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Theatre",
+   "printed": "Theatre",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=23",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to analyze and critique theatre styles of theatrical performance within a cultural, relevant and historical context;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "possess a mastery of the terminology, technical skill, and the performance artistry of the specific theatrical style.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02512",
+   "title": "Photography",
+   "award": "A.S. Degree",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Photography; the list says it is for the department's degrees and certificates",
+   "printed": "Photography",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "visualize and produce fine art and commercial photographs that represent fully-developed concepts of form, medium and content;",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "critique and discuss film and digital photographic images that represent fully-developed concepts of form, medium and content.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02513",
+   "title": "French",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under French, and the college's list for it is headed Foreign Languages",
+   "printed": "Foreign Languages",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to communicate using culturally appropriate conversation, reading and writing skills in interpersonal, interpretative, and presentational settings. The level of language proficiency is determined by the students’ personal and academic goals;",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to demonstrate competence in an ever increasing complexity of social, cultural and academic topics that will facilitate entry into upper-division university programs;",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "acquire real world communication skills combined with culturally appropriate use of lexicon and syntax necessary for employment where bilingual and multicultural abilities are beneficial;",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "acquire culturally appropriate language skills for students whose focus is thorough functional language ability while traveling to the various countries of the world where the language studied is spoken.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02515",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Spanish, and the college's list for it is headed Foreign Languages",
+   "printed": "Foreign Languages",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to communicate using culturally appropriate conversation, reading and writing skills in interpersonal, interpretative, and presentational settings. The level of language proficiency is determined by the students’ personal and academic goals;",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to demonstrate competence in an ever increasing complexity of social, cultural and academic topics that will facilitate entry into upper-division university programs;",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "acquire real world communication skills combined with culturally appropriate use of lexicon and syntax necessary for employment where bilingual and multicultural abilities are beneficial;",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "acquire culturally appropriate language skills for students whose focus is thorough functional language ability while traveling to the various countries of the world where the language studied is spoken.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02517",
+   "title": "Japanese",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Japanese, and the college's list for it is headed Foreign Languages",
+   "printed": "Foreign Languages",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to communicate using culturally appropriate conversation, reading and writing skills in interpersonal, interpretative, and presentational settings. The level of language proficiency is determined by the students’ personal and academic goals;",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to demonstrate competence in an ever increasing complexity of social, cultural and academic topics that will facilitate entry into upper-division university programs;",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "acquire real world communication skills combined with culturally appropriate use of lexicon and syntax necessary for employment where bilingual and multicultural abilities are beneficial;",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "acquire culturally appropriate language skills for students whose focus is thorough functional language ability while traveling to the various countries of the world where the language studied is spoken.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02518",
+   "title": "Nursing",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Nursing",
+   "printed": "Nursing",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=17",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Ninety percent of graduating students who take the National Council Licensure Examination-RN (NCLEX-RN) will successfully pass the exam on the first attempt.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02519",
+   "title": "Respiratory Care",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Respiratory Care",
+   "printed": "Respiratory Care",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will be able to pass the state license exam to practice respiratory care with 6 months of graduation from the program at a least an 80% success rate.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02520",
+   "title": "Radiologic Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Radiologic Technology, and the college's list for it is headed Radiological Technology",
+   "printed": "Radiological Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=21",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be clinically competent to perform as an entry-level practitioner and produce diagnostic quality radiographic images;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to perform medical imaging procedures in an ethical and caring manor and apply radiation safety principles on patients, self and others;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "be able to demonstrate effective communication, critical thinking and problem solving skills;",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "value the concepts of lifelong learning, continued education along with participation in professional organizations;",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "develop job attainment skills along with the opportunities to appraise advanced educational and professional development career paths.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02523",
+   "title": "Paralegal Studies",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Paralegal Studies, and the college's list for it is headed Paralegal Studies / Law",
+   "printed": "Paralegal Studies / Law",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will prepare pleadings or legal memoranda and/or complete legal documents using forms.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02524",
+   "title": "English",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English; outcome 2 is left out, because its own words are for the certificate in Creative Writing",
+   "printed": "English",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=9",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Basic Writing: Students will demonstrate readiness for transfer-level composition courses by composing an appropriately developed expository essay that integrates and documents sources. The essay should include an introduction with a thesis, body paragraphs with topic sentences, a conclusion and a Works Cited page, and be relatively free of errors in grammar and mechanics.",
+     "lines": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Transfer-Level Composition: Students will create a thesis-driven, coherent, unified, and well-developed essay in MLA format that demonstrates reading and writing competence at the transfer level.",
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Literature: Students will demonstrate knowledge of literary elements and familiarity with authors and cultural contexts of representative works.",
+     "lines": [
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02527",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "of the college's four lists for Mathematics, this one is for engineering, science and math students",
+   "printed": "Mathematics (for engineering, science & math students)",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=16",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "analyze problems, recognize appropriate methods of solution, solve the problems, and explain and interpret the solutions;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate and explain mathematical concepts using a variety of methods;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "see and appreciate the nature of mathematical rigor and understands the common features and concepts of mathematical thought and practice;",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "construct proofs relevant to the course concepts and content.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02533",
+   "title": "Administration of Justice",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Administration of Justice",
+   "printed": "Administration of Justice",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to recognize unlawful behavior and take appropriate enforcement action properly utilizing probable cause as required in the 4th amendment of the US Constitution;",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to properly document a criminal investigation by writing a crime report of a simulated crime. The report will include the correct elements of the crime involved, will include the relevant facts, be accurate and complete, and will be grammatically correct;",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "successfully earn a certificate/graduate/transfer to 4 year universities and successfully compete for jobs in which they can apply legal, investigative and communicative skills acquired in the administration of justice program;",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "be able to correctly interpret a behavioral profile of a criminal offender and identify and explain at least 3 crime causation theories that explain the behavior described in the profile.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02535",
+   "title": "Recreation",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Recreation, and the college's list for it is headed Kinesiology Recreation",
+   "printed": "Kinesiology Recreation",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate an understanding of recreation and leadership skills.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02536",
+   "title": "Fire and Emergency Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Fire and Emergency Technology, as Fire and Emergency",
+   "printed": "Fire and Emergency Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify minimum qualifications and the needed entry skills for the fire fighter position;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to analyze, appraise, evaluate fire incidents; Explain size-up, the incident command system, the 10 standard fire orders, the 18 situations that shout watch out and identify the common factors associated with injuries and deaths in the line of duty.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02538",
+   "title": "Economics",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Economics",
+   "printed": "Economics",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Using tools of economic analysis, write an essay describing how resources are allocated and prices are determined in a market economy.",
+     "lines": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02544",
+   "title": "Cosmetology",
+   "award": "A.S. Degree",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Cosmetology; the list says it is for the department's degrees and certificates",
+   "printed": "Cosmetology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students successfully completing the cosmetology program, whether in the certificate program or degree program, will acquire and gain proficiency in the aesthetics of hairdressing. Students will be able to use specific knowledge, and intermediate skills for entry level position as specified by the State Board of Cosmetology after successfully completing the State Examination.",
+     "lines": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02546",
+   "title": "Manufacturing Technology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Manufacturing Technology",
+   "printed": "Manufacturing Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify the differences between open and closed loops control methods;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "identify different digital and analog sensor technologies.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08021",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Information Systems",
+   "printed": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08023",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Dance",
+   "printed": "Dance",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify, execute and understand exercises specific to supplemental dance training;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "process a mastery of the terminology, technical skills and the performance artistry of the specific theatrical dance styles;",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08024",
+   "title": "Jewelry Design and Fabrication",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Art, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08031",
+   "title": "Fire Academy",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Fire and Emergency Technology",
+   "printed": "Fire and Emergency Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify minimum qualifications and the needed entry skills for the fire fighter position;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to analyze, appraise, evaluate fire incidents; Explain size-up, the incident command system, the 10 standard fire orders, the 18 situations that shout watch out and identify the common factors associated with injuries and deaths in the line of duty.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08032",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Ethnic and Social Justice Studies, and the college's list for it is headed History",
+   "printed": "History",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=12",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify and explain major social, economic, political and cultural historical themes or patterns in an oral or written assignment (Historical Content);",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "accurately identify a primary or secondary source relating to history and apply appropriate historical methods to explain what the source reveals about its historical context (Historical Sources);",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "develop and persuasively argue an historical thesis in a written or oral assignment, effectively using primary and/or secondary source(s) as evidence to support their thesis. (Historical Argument)",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08636",
+   "title": "Paramedical Technician",
+   "award": "A.S. Degree",
+   "rule": "department_set_words_of_something_else",
+   "flag": "outcomes_worded_for_something_else",
+   "confidence": 30,
+   "why": "the catalog puts it under Fire and Emergency Technology, and both outcomes of that list are about fire fighting",
+   "printed": "Fire and Emergency Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify minimum qualifications and the needed entry skills for the fire fighter position;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to analyze, appraise, evaluate fire incidents; Explain size-up, the incident command system, the 10 standard fire orders, the 18 situations that shout watch out and identify the common factors associated with injuries and deaths in the line of duty.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09526",
+   "title": "Gallery Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Art, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13432",
+   "title": "Real Estate: Appraisal",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "13433",
+   "title": "Real Estate: Mortgage Brokerage",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15250",
+   "title": "Digital Art & Design Foundation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Digital Art and Design Technology, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15251",
+   "title": "Visual Communications",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Art, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15492",
+   "title": "Retail Management (WAFC)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog puts it under Business, as Retail Management; the college's list for business is headed Business Management and does not name this program",
+   "printed": "Business Management",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a business plan, using all of the components, for a traditional small business.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine an entrepreneurial challenges in starting a new venture from the four alternatives of: * startups (starting a business from-scratch) * franchising * buyouts (buying an existing business) * family business",
+     "lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15566",
+   "title": "Fashion Stylist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Fashion; the list says it is for the department's degrees and certificates",
+   "printed": "Fashion",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify basic sewing techniques and how they are used in garment construction;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "use Adobe Illustration (Industry level software) to create professional business cards, stationery and hangtags related to the fashion field;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "identify entry level positions and related duties in the fashion industry;",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "describe expectations, duties, and realistic challenges that industry professionals face.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15581",
+   "title": "Electronics and Computer Hardware Technology: Computer Technology Option",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Electronics and Computer Hardware Technology",
+   "printed": "Electronics and Computer Hardware Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Through laboratory and classroom instruction, the ECHT, Electronics and Computer Hardware Technology Program, students will learn how to troubleshoot, repair, design, and manufacture today's electronic equipment as an electronic technician, computer technician or engineering technologist",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "17488",
+   "title": "Liberal Studies (Teacher Preparation)",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Liberal Studies (Elementary Teaching), as Liberal Studies (Elementary Teaching), and the college's list for it is headed Education",
+   "printed": "Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to design a lesson plan based upon the state's academic content standards.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "During their fieldwork observations, students will be able to identify several of the California Standards for the teaching profession (CSTP's) that are most evident in the presentation being observed.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to design and create a pre-professional portfolio as a basis for building the professional portfolio that they will later use to obtain their first teaching position.",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19529",
+   "title": "Early Intervention Assistant",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Childhood Education",
+   "printed": "Childhood Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=5",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "An Integrated Understanding of Children’s Needs: Students integrate an understanding of the needs, characteristics, and multiple influences on the development of children, ranging from birth to adolescence, as they relate to high-quality child care and early childhood education.",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Designing Environments for Children: Students design, implement and evaluate developmentally appropriate environments and activities that support play and positive learning outcomes for all children.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Guidance and Interaction Strategies: Students apply effective guidance and interaction strategies that support all children’s social and emotional development.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Developing Partnerships: Students develop strategies that promote partnerships between programs, teachers, families and their communities.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Ethics and Professionalism: Students demonstrate and/or evaluate ethical standards and professional behaviors that deepen an understanding, knowledge, and commitment to the early childhood education field.",
+     "lines": [
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Student Achievement: Students are earning Child Development Permits, Certificates of Achievement, and Associate in Arts Degrees, and are transferring to a four-year university to attain a Bachelor of Arts degree in Child Development or a related field.",
+     "lines": [
+      16,
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19857",
+   "title": "Architecture",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Architecture",
+   "printed": "Architecture",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Successful students, completing the Architecture Program, following instructions, supervised classroom practice using CADD System; will use proper graphic techniques to complete instructions.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Successful students tracking for graduation transfer, and or employment in the architecture field, will create design drawings and design models to show spatial organization.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19859",
+   "title": "Accounting - CPA Track",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Accounting, as Accounting - CPA",
+   "printed": "Accounting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Prepare accurate financial statements and associated footnotes, management accounting reports, and tax returns of the business entity both manually and using financial accounting software.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate the financial position, profitability, solvency, liquidity, and taxability of the business entity.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19860",
+   "title": "Business Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Business, and the college's list for it is headed Business Management",
+   "printed": "Business Management",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a business plan, using all of the components, for a traditional small business.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine an entrepreneurial challenges in starting a new venture from the four alternatives of: * startups (starting a business from-scratch) * franchising * buyouts (buying an existing business) * family business",
+     "lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19861",
+   "title": "Marketing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Business, and the college prints a list for Marketing",
+   "printed": "Marketing",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a marketing plan, using all of the components, for a traditional small business.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Analyze principles of the marketing mix activities that a firm can control to meet the needs of customers within its target markets. Activities include: * Product * Distribution * Promotion * Pricing",
+     "lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19863",
+   "title": "Real Estate: Appraisal",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19864",
+   "title": "Real Estate: Mortgage Brokerage",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate, as Mortgage Loan Brokerage",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19866",
+   "title": "Journalism",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Journalism",
+   "printed": "Journalism",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=13",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to accurately identify the various types of journalistic stories and compose and edit articles in each style, conforming to standards established by the Associated Press.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19867",
+   "title": "Film/Video Production",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Film/Video",
+   "printed": "Film/Video",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "acquire basic skills needed to operate introductory film/video production equipment;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "learn historical, cultural, and aesthetic factors that led to rise of the Hollywood and how its model of film production became the dominant form practiced by popular cinemas worldwide.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19869",
+   "title": "Sign Language Interpreter Training",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under American Sign Language, and the college's list for it is headed Sign Language/Interpreter Training",
+   "printed": "Sign Language/Interpreter Training",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "have basic entrance skills for interpreting/transliterating in entry level interpreting settings with individuals who are Deaf and Hard of Hearing;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate critical thinking and appropriate ethical responses required by the Code of Professional Conduct;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "will complete the program with a comprehensive portfolio of job seeking tools, such as a resume, DVD’s demonstrating interpreting and transliterating skills, and 42 hours of documented supervised work experience.",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19870",
+   "title": "Electronics Engineering Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Electronics and Computer Hardware Technology",
+   "printed": "Electronics and Computer Hardware Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Through laboratory and classroom instruction, the ECHT, Electronics and Computer Hardware Technology Program, students will learn how to troubleshoot, repair, design, and manufacture today's electronic equipment as an electronic technician, computer technician or engineering technologist",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19871",
+   "title": "Computer Hardware Electronics Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Electronics and Computer Hardware Technology",
+   "printed": "Electronics and Computer Hardware Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Through laboratory and classroom instruction, the ECHT, Electronics and Computer Hardware Technology Program, students will learn how to troubleshoot, repair, design, and manufacture today's electronic equipment as an electronic technician, computer technician or engineering technologist",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19872",
+   "title": "Heating, Ventilation, and Air Conditioning (HVAC) and Refrigeration",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Air Conditioning and Refrigeration",
+   "printed": "Air Conditioning and Refrigeration",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to install, service and repair A/C&R systems as required by the industry guidelines;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to properly pressure test, evacuate and charge AC&R systems;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "earn a certificate/graduate/transfer to 4 year universities and will successfully compete for jobs in which they can apply their knowledge and communicative skills acquired in the air conditioning and refrigeration program.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19874",
+   "title": "Automotive Collision Repair/Painting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Automotive Collision Repair/Painting, as Automotive Collision Repair, and the college's list for it is headed Auto Collision Repair/Painting",
+   "printed": "Auto Collision Repair/Painting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon completion of this discipline’s course of study, the student will be able pass at least one ASE certification test or practice test in Auto Collision Repair (B2, B3, B4, B5 or B6).",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19877",
+   "title": "Computer Aided Design/Drafting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Aided Design/Drafting",
+   "printed": "Computer Aided Design/Drafting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "interpret engineering drawings at an industry entry skill level;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "utilize CADD software to create engineering drawings at an industry entry skill level;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "utilize CADD software to create and manipulate 3D solid models of detail parts and assemblies at an industry entry skill level.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19878",
+   "title": "Manufacturing Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Manufacturing Technology",
+   "printed": "Manufacturing Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify the differences between open and closed loops control methods;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "identify different digital and analog sensor technologies.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19881",
+   "title": "Welding",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Welding",
+   "printed": "Welding",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=24",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to demonstrate knowledge of the skills needed for success in the welding industry.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19883",
+   "title": "Photography",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Photography; the list says it is for the department's degrees and certificates",
+   "printed": "Photography",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "visualize and produce fine art and commercial photographs that represent fully-developed concepts of form, medium and content;",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "critique and discuss film and digital photographic images that represent fully-developed concepts of form, medium and content.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19884",
+   "title": "Respiratory Care",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Respiratory Care",
+   "printed": "Respiratory Care",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will be able to pass the state license exam to practice respiratory care with 6 months of graduation from the program at a least an 80% success rate.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19885",
+   "title": "Paramedical Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "department_set_words_of_something_else",
+   "flag": "outcomes_worded_for_something_else",
+   "confidence": 30,
+   "why": "the catalog puts it under Fire and Emergency Technology, and both outcomes of that list are about fire fighting",
+   "printed": "Fire and Emergency Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify minimum qualifications and the needed entry skills for the fire fighter position;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to analyze, appraise, evaluate fire incidents; Explain size-up, the incident command system, the 10 standard fire orders, the 18 situations that shout watch out and identify the common factors associated with injuries and deaths in the line of duty.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19888",
+   "title": "Early Childhood Education",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Childhood Education",
+   "printed": "Childhood Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=5",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "An Integrated Understanding of Children’s Needs: Students integrate an understanding of the needs, characteristics, and multiple influences on the development of children, ranging from birth to adolescence, as they relate to high-quality child care and early childhood education.",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Designing Environments for Children: Students design, implement and evaluate developmentally appropriate environments and activities that support play and positive learning outcomes for all children.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Guidance and Interaction Strategies: Students apply effective guidance and interaction strategies that support all children’s social and emotional development.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Developing Partnerships: Students develop strategies that promote partnerships between programs, teachers, families and their communities.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Ethics and Professionalism: Students demonstrate and/or evaluate ethical standards and professional behaviors that deepen an understanding, knowledge, and commitment to the early childhood education field.",
+     "lines": [
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Student Achievement: Students are earning Child Development Permits, Certificates of Achievement, and Associate in Arts Degrees, and are transferring to a four-year university to attain a Bachelor of Arts degree in Child Development or a related field.",
+     "lines": [
+      16,
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19889",
+   "title": "Paralegal Studies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Paralegal Studies, and the college's list for it is headed Paralegal Studies / Law",
+   "printed": "Paralegal Studies / Law",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will prepare pleadings or legal memoranda and/or complete legal documents using forms.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19890",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Administration of Justice",
+   "printed": "Administration of Justice",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to recognize unlawful behavior and take appropriate enforcement action properly utilizing probable cause as required in the 4th amendment of the US Constitution;",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to properly document a criminal investigation by writing a crime report of a simulated crime. The report will include the correct elements of the crime involved, will include the relevant facts, be accurate and complete, and will be grammatically correct;",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "successfully earn a certificate/graduate/transfer to 4 year universities and successfully compete for jobs in which they can apply legal, investigative and communicative skills acquired in the administration of justice program;",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "be able to correctly interpret a behavioral profile of a criminal offender and identify and explain at least 3 crime causation theories that explain the behavior described in the profile.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19891",
+   "title": "Fire & Emergency Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Fire and Emergency Technology",
+   "printed": "Fire and Emergency Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=11",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify minimum qualifications and the needed entry skills for the fire fighter position;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to analyze, appraise, evaluate fire incidents; Explain size-up, the incident command system, the 10 standard fire orders, the 18 situations that shout watch out and identify the common factors associated with injuries and deaths in the line of duty.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19892",
+   "title": "Cosmetology Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Cosmetology; the list says it is for the department's degrees and certificates",
+   "printed": "Cosmetology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students successfully completing the cosmetology program, whether in the certificate program or degree program, will acquire and gain proficiency in the aesthetics of hairdressing. Students will be able to use specific knowledge, and intermediate skills for entry level position as specified by the State Board of Cosmetology after successfully completing the State Examination.",
+     "lines": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30301",
+   "title": "Refrigeration",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Air Conditioning and Refrigeration",
+   "printed": "Air Conditioning and Refrigeration",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to install, service and repair A/C&R systems as required by the industry guidelines;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to properly pressure test, evacuate and charge AC&R systems;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "earn a certificate/graduate/transfer to 4 year universities and will successfully compete for jobs in which they can apply their knowledge and communicative skills acquired in the air conditioning and refrigeration program.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30302",
+   "title": "Air Conditioning",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Air Conditioning and Refrigeration",
+   "printed": "Air Conditioning and Refrigeration",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=2",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to install, service and repair A/C&R systems as required by the industry guidelines;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to properly pressure test, evacuate and charge AC&R systems;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "earn a certificate/graduate/transfer to 4 year universities and will successfully compete for jobs in which they can apply their knowledge and communicative skills acquired in the air conditioning and refrigeration program.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30304",
+   "title": "Automotive Technology: Tune-Up Technician",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Automotive Technology, as Automotive Tune-Up Technician",
+   "printed": "Automotive Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "the student will develop knowledge and skills for job entry positions in the automotive field;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "the student working in the field will develop updated knowledge and skills in the automotive field.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30305",
+   "title": "Engine and Driveline Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Automotive Technology",
+   "printed": "Automotive Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "the student will develop knowledge and skills for job entry positions in the automotive field;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "the student working in the field will develop updated knowledge and skills in the automotive field.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "30307",
+   "title": "Machine Tool Technology:  CNC Machine Operator",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Machine Tool Technology, as CNC Machine Operator",
+   "printed": "Machine Tool Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=15",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "practice safety in basic machine tool operations including lathe, milling, grinding machines and hand tools;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate an ability to read prints and be proficient at shop calculations;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "be able to trouble shoot machine tool problems using proper set up technique, RPMs and feed calculations;",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "successfully compete for jobs in the machine tool technology job market",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31023",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Sociology, and the college's list for it is headed Sociology - Sociology, Global Studies, Women's Studies",
+   "printed": "Sociology - Sociology, Global Studies, Women's Studies",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=23",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Given a social scenario students will use primary and/or secondary sources to objectively analyze the influence of society on the individual.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31358",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Geology/Earth Science, and the college's list for it is headed Earth Sciences - Geology, Geography, Oceanography",
+   "printed": "Earth Sciences - Geology, Geography, Oceanography",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students can identify the salient features of the basic concepts of earth science and geography. This includes the ability to recall the definitions of the specialized vocabulary of earth science and geography.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students can identify the key elements of the scientific method in popular accounts of scientific research in magazines, newspapers, etc.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students recognize and can accurately articulate how their environment (including the Earth, the atmosphere, ocean, and biosophere) affects humans’ lives and how human activities affect their environment.",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31445",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Psychology",
+   "printed": "Psychology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=21",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify and use the logic and methodology of scientific inquiry to describe and explain mental processes and behavior;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate content-mastery of the fundamental principles of psychology;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "apply psychological concepts and research to real-life phenomena.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31684",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Physics",
+   "printed": "Physics",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=20",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify the physical principles which are relevant to or responsible for given physical phenomena;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "identify and apply the applicable laws of physics along with the necessary mathematics to successfully solve a physics problem;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "use appropriate instruments in order to collect data. Students will be able to interpret and analyze that data, including error analysis.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31728",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "of the college's four lists for Mathematics, this one is for engineering, science and math students",
+   "printed": "Mathematics (for engineering, science & math students)",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=16",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "analyze problems, recognize appropriate methods of solution, solve the problems, and explain and interpret the solutions;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate and explain mathematical concepts using a variety of methods;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "see and appreciate the nature of mathematical rigor and understands the common features and concepts of mathematical thought and practice;",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "construct proofs relevant to the course concepts and content.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31942",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Administration of Justice",
+   "printed": "Administration of Justice",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to recognize unlawful behavior and take appropriate enforcement action properly utilizing probable cause as required in the 4th amendment of the US Constitution;",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to properly document a criminal investigation by writing a crime report of a simulated crime. The report will include the correct elements of the crime involved, will include the relevant facts, be accurate and complete, and will be grammatically correct;",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "successfully earn a certificate/graduate/transfer to 4 year universities and successfully compete for jobs in which they can apply legal, investigative and communicative skills acquired in the administration of justice program;",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "be able to correctly interpret a behavioral profile of a criminal offender and identify and explain at least 3 crime causation theories that explain the behavior described in the profile.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32141",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Geography, and the college's list for it is headed Earth Sciences - Geology, Geography, Oceanography",
+   "printed": "Earth Sciences - Geology, Geography, Oceanography",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students can identify the salient features of the basic concepts of earth science and geography. This includes the ability to recall the definitions of the specialized vocabulary of earth science and geography.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students can identify the key elements of the scientific method in popular accounts of scientific research in magazines, newspapers, etc.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students recognize and can accurately articulate how their environment (including the Earth, the atmosphere, ocean, and biosophere) affects humans’ lives and how human activities affect their environment.",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32165",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under History",
+   "printed": "History",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=12",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify and explain major social, economic, political and cultural historical themes or patterns in an oral or written assignment (Historical Content);",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "accurately identify a primary or secondary source relating to history and apply appropriate historical methods to explain what the source reveals about its historical context (Historical Sources);",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "develop and persuasively argue an historical thesis in a written or oral assignment, effectively using primary and/or secondary source(s) as evidence to support their thesis. (Historical Argument)",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32177",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English; outcome 2 is left out, because its own words are for the certificate in Creative Writing",
+   "printed": "English",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=9",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Basic Writing: Students will demonstrate readiness for transfer-level composition courses by composing an appropriately developed expository essay that integrates and documents sources. The essay should include an introduction with a thesis, body paragraphs with topic sentences, a conclusion and a Works Cited page, and be relatively free of errors in grammar and mechanics.",
+     "lines": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Transfer-Level Composition: Students will create a thesis-driven, coherent, unified, and well-developed essay in MLA format that demonstrates reading and writing competence at the transfer level.",
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Literature: Students will demonstrate knowledge of literary elements and familiarity with authors and cultural contexts of representative works.",
+     "lines": [
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32238",
+   "title": "Forensics",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Administration of Justice",
+   "printed": "Administration of Justice",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to recognize unlawful behavior and take appropriate enforcement action properly utilizing probable cause as required in the 4th amendment of the US Constitution;",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to properly document a criminal investigation by writing a crime report of a simulated crime. The report will include the correct elements of the crime involved, will include the relevant facts, be accurate and complete, and will be grammatically correct;",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "successfully earn a certificate/graduate/transfer to 4 year universities and successfully compete for jobs in which they can apply legal, investigative and communicative skills acquired in the administration of justice program;",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "be able to correctly interpret a behavioral profile of a criminal offender and identify and explain at least 3 crime causation theories that explain the behavior described in the profile.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32273",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Education",
+   "printed": "Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=8",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to design a lesson plan based upon the state's academic content standards.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "During their fieldwork observations, students will be able to identify several of the California Standards for the teaching profession (CSTP's) that are most evident in the presentation being observed.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to design and create a pre-professional portfolio as a basis for building the professional portfolio that they will later use to obtain their first teaching position.",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32332",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Political Science",
+   "printed": "Political Science",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=20",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify and explain major economic, political, social, cultural and historical themes underlying contemporary issues in the policymaking process. This will be done by completing an oral or written assignment;",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "critically analyze different theories in a written or oral assignment, using primary and/or secondary sources in support of their arguments;",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "identify and distinguish various academic and journalistic sources, and explain what these reveal about contemporary political issues and policymaking. This will be done in a written and/or oral assignment.",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32333",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Childhood Education",
+   "printed": "Childhood Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=5",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "An Integrated Understanding of Children’s Needs: Students integrate an understanding of the needs, characteristics, and multiple influences on the development of children, ranging from birth to adolescence, as they relate to high-quality child care and early childhood education.",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Designing Environments for Children: Students design, implement and evaluate developmentally appropriate environments and activities that support play and positive learning outcomes for all children.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Guidance and Interaction Strategies: Students apply effective guidance and interaction strategies that support all children’s social and emotional development.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Developing Partnerships: Students develop strategies that promote partnerships between programs, teachers, families and their communities.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Ethics and Professionalism: Students demonstrate and/or evaluate ethical standards and professional behaviors that deepen an understanding, knowledge, and commitment to the early childhood education field.",
+     "lines": [
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Student Achievement: Students are earning Child Development Permits, Certificates of Achievement, and Associate in Arts Degrees, and are transferring to a four-year university to attain a Bachelor of Arts degree in Child Development or a related field.",
+     "lines": [
+      16,
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32378",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Theatre",
+   "printed": "Theatre",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=23",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to analyze and critique theatre styles of theatrical performance within a cultural, relevant and historical context;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "possess a mastery of the terminology, technical skill, and the performance artistry of the specific theatrical style.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32939",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Art, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33577",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Philosophy",
+   "printed": "Philosophy",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=19",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to analyze the logical structure of arguments and the rules of critical reasoning, as these apply to their own and others' writing and thinking;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "be able to recognize, analyze and assess the influential positions in the philosophical traditions; specifically in the areas of the theory of knowledge, the nature of reality, and value theory;",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "develop the ability to critically analyze and apply philosophical theories to contemporary social and moral issues.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "35049",
+   "title": "Business Programming",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Information Systems",
+   "printed": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36167",
+   "title": "Database Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Information Systems",
+   "printed": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36974",
+   "title": "ESL for Math",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English as a Second Language; outcome 1 is left out, because its own words are for the credit ESL program",
+   "printed": "English as a Second Language",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Non-Credit ESL: Upon completion of the non-credit ESL program, students will have adequate skills for interacting successfully in an English-Speaking environment and for entry into credit-level ESL classes.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37087",
+   "title": "ESL for Healthcare",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English as a Second Language; outcome 1 is left out, because its own words are for the credit ESL program",
+   "printed": "English as a Second Language",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Non-Credit ESL: Upon completion of the non-credit ESL program, students will have adequate skills for interacting successfully in an English-Speaking environment and for entry into credit-level ESL classes.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37091",
+   "title": "English as a Second Language",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English as a Second Language; outcome 1 is left out, because its own words are for the credit ESL program",
+   "printed": "English as a Second Language",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Non-Credit ESL: Upon completion of the non-credit ESL program, students will have adequate skills for interacting successfully in an English-Speaking environment and for entry into credit-level ESL classes.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37112",
+   "title": "Computer User Support Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Information Systems",
+   "printed": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37185",
+   "title": "ESL for Healthcare II",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English as a Second Language; outcome 1 is left out, because its own words are for the credit ESL program",
+   "printed": "English as a Second Language",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Non-Credit ESL: Upon completion of the non-credit ESL program, students will have adequate skills for interacting successfully in an English-Speaking environment and for entry into credit-level ESL classes.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37186",
+   "title": "ESL for Childhood Educators",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English as a Second Language; outcome 1 is left out, because its own words are for the credit ESL program",
+   "printed": "English as a Second Language",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Non-Credit ESL: Upon completion of the non-credit ESL program, students will have adequate skills for interacting successfully in an English-Speaking environment and for entry into credit-level ESL classes.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37191",
+   "title": "Business Information Worker",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Information Systems",
+   "printed": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "37904",
+   "title": "Cloud Computing with Amazon Web Services",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Information Systems, as Cloud Computing and Programming with Amazon Web Services",
+   "printed": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38788",
+   "title": "Cisco Networking Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Information Systems",
+   "printed": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38791",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Information Systems",
+   "printed": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38839",
+   "title": "Entrepreneurial Studies",
+   "award": "A.S. Degree",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog puts it under Business; the college's list for business is headed Business Management and does not name this program",
+   "printed": "Business Management",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a business plan, using all of the components, for a traditional small business.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine an entrepreneurial challenges in starting a new venture from the four alternatives of: * startups (starting a business from-scratch) * franchising * buyouts (buying an existing business) * family business",
+     "lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38948",
+   "title": "Entrepreneurial Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog puts it under Business; the college's list for business is headed Business Management and does not name this program",
+   "printed": "Business Management",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a business plan, using all of the components, for a traditional small business.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine an entrepreneurial challenges in starting a new venture from the four alternatives of: * startups (starting a business from-scratch) * franchising * buyouts (buying an existing business) * family business",
+     "lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "38949",
+   "title": "Women, Gender and Sexual Studies",
+   "award": "A.A. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Women’s Studies, as Women’s, Gender and Sexuality Studies, and the college's list for it is headed Sociology - Sociology, Global Studies, Women's Studies",
+   "printed": "Sociology - Sociology, Global Studies, Women's Studies",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=23",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Given a social scenario students will use primary and/or secondary sources to objectively analyze the influence of society on the individual.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39004",
+   "title": "ESL Listening and Speaking",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English as a Second Language; outcome 1 is left out, because its own words are for the credit ESL program",
+   "printed": "English as a Second Language",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Non-Credit ESL: Upon completion of the non-credit ESL program, students will have adequate skills for interacting successfully in an English-Speaking environment and for entry into credit-level ESL classes.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39005",
+   "title": "ESL Reading and Vocabulary",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English as a Second Language; outcome 1 is left out, because its own words are for the credit ESL program",
+   "printed": "English as a Second Language",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Non-Credit ESL: Upon completion of the non-credit ESL program, students will have adequate skills for interacting successfully in an English-Speaking environment and for entry into credit-level ESL classes.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39006",
+   "title": "ESL Writing and Grammar",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under English as a Second Language; outcome 1 is left out, because its own words are for the credit ESL program",
+   "printed": "English as a Second Language",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Non-Credit ESL: Upon completion of the non-credit ESL program, students will have adequate skills for interacting successfully in an English-Speaking environment and for entry into credit-level ESL classes.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39056",
+   "title": "Communication Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Communication Studies",
+   "printed": "Communication Studies",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "communicate with diverse audiences in multiple contexts to meet the goals of the intended communication;",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "describe and analyze the symbolic nature of communication and how it creates individual, group, and cultural reality;",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "identify, evaluate, and utilize evidence to support claims used in presentations and arguments;",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate through performance and analysis the importance of both verbal and nonverbal communication.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40200",
+   "title": "Accounting - Tax Preparation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Accounting",
+   "printed": "Accounting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Prepare accurate financial statements and associated footnotes, management accounting reports, and tax returns of the business entity both manually and using financial accounting software.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate the financial position, profitability, solvency, liquidity, and taxability of the business entity.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40201",
+   "title": "Accounting Clerical",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Accounting",
+   "printed": "Accounting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Prepare accurate financial statements and associated footnotes, management accounting reports, and tax returns of the business entity both manually and using financial accounting software.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate the financial position, profitability, solvency, liquidity, and taxability of the business entity.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40635",
+   "title": "Fundamentals of Construction",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Construction Technology",
+   "printed": "Construction Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Upon successful completion of the courses in this program, students will be able to identify and safely operate tools commonly used in the construction and/or cabinetmaking industry.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40650",
+   "title": "Technical Support and Networking Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Information Systems",
+   "printed": "Computer Information Systems",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate their proficiency in computer literacy through performance in laboratory exercises and objective examinations.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40668",
+   "title": "Introduction to College and Career Success",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Human Development",
+   "printed": "Human Development",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=13",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify, integrate and apply cognitive, psychological, social and physical factors influencing success in college and in life;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate active learning, critical thinking and personal responsibility in determining outcomes for success in college;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "develop interdependence and employ strategies for establishing effective and supportive relationships within diverse college and community environments.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "40715",
+   "title": "Transition to College Success",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Human Development, as Introduction to College and University Success",
+   "printed": "Human Development",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=13",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify, integrate and apply cognitive, psychological, social and physical factors influencing success in college and in life;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate active learning, critical thinking and personal responsibility in determining outcomes for success in college;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "develop interdependence and employ strategies for establishing effective and supportive relationships within diverse college and community environments.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41383",
+   "title": "Social Justice Studies",
+   "award": "A.A- T Degree",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog puts it under Ethnic and Social Justice Studies; the college's PDF sends Ethnic Studies to History's list and does not name Social Justice Studies",
+   "printed": "History",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=12",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify and explain major social, economic, political and cultural historical themes or patterns in an oral or written assignment (Historical Content);",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "accurately identify a primary or secondary source relating to history and apply appropriate historical methods to explain what the source reveals about its historical context (Historical Sources);",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "develop and persuasively argue an historical thesis in a written or oral assignment, effectively using primary and/or secondary source(s) as evidence to support their thesis. (Historical Argument)",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41395",
+   "title": "Real Estate Broker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41396",
+   "title": "Real Estate Escrow",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41400",
+   "title": "Real Estate Property Management",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41401",
+   "title": "Real Estate Salesperson",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41531",
+   "title": "Real Estate Investments",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41532",
+   "title": "Real Estate Finance",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Real Estate",
+   "printed": "Real Estate",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Calculate real estate math.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Complete real estate forms.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare to pass real estate exam.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Differentiate the different ways for vesting and holding title to real property.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42541",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "rule": "department_set_program_not_named",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 30,
+   "why": "the catalog puts it under Business; the college's list for business is headed Business Management and does not name this program",
+   "printed": "Business Management",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create a business plan, using all of the components, for a traditional small business.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Examine an entrepreneurial challenges in starting a new venture from the four alternatives of: * startups (starting a business from-scratch) * franchising * buyouts (buying an existing business) * family business",
+     "lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42780",
+   "title": "Recreation Aquatics Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Recreation, and the college's list for it is headed Kinesiology Recreation",
+   "printed": "Kinesiology Recreation",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate an understanding of recreation and leadership skills.",
+     "lines": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43210",
+   "title": "Respiratory Care",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Respiratory Care",
+   "printed": "Respiratory Care",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=22",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Graduates will be able to pass the state license exam to practice respiratory care with 6 months of graduation from the program at a least an 80% success rate.",
+     "lines": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43992",
+   "title": "Hybrid, Electric and Alternative Fuels",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Automotive Technology",
+   "printed": "Automotive Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "the student will develop knowledge and skills for job entry positions in the automotive field;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "the student working in the field will develop updated knowledge and skills in the automotive field.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43993",
+   "title": "Hybrid, Electric, and Alternative Fuels",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Automotive Technology",
+   "printed": "Automotive Technology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=4",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "the student will develop knowledge and skills for job entry positions in the automotive field;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "the student working in the field will develop updated knowledge and skills in the automotive field.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44465",
+   "title": "Introduction to Child Development and Early Childhood Education",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Childhood Education; outcome 6 is left out, because its own words are for the certificates of achievement and the degrees",
+   "printed": "Childhood Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=5",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "An Integrated Understanding of Children’s Needs: Students integrate an understanding of the needs, characteristics, and multiple influences on the development of children, ranging from birth to adolescence, as they relate to high-quality child care and early childhood education.",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Designing Environments for Children: Students design, implement and evaluate developmentally appropriate environments and activities that support play and positive learning outcomes for all children.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Guidance and Interaction Strategies: Students apply effective guidance and interaction strategies that support all children’s social and emotional development.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Developing Partnerships: Students develop strategies that promote partnerships between programs, teachers, families and their communities.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Ethics and Professionalism: Students demonstrate and/or evaluate ethical standards and professional behaviors that deepen an understanding, knowledge, and commitment to the early childhood education field.",
+     "lines": [
+      13,
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44466",
+   "title": "Parenting/Caregiving",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Childhood Education; outcome 6 is left out, because its own words are for the certificates of achievement and the degrees",
+   "printed": "Childhood Education",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=5",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "An Integrated Understanding of Children’s Needs: Students integrate an understanding of the needs, characteristics, and multiple influences on the development of children, ranging from birth to adolescence, as they relate to high-quality child care and early childhood education.",
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Designing Environments for Children: Students design, implement and evaluate developmentally appropriate environments and activities that support play and positive learning outcomes for all children.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Guidance and Interaction Strategies: Students apply effective guidance and interaction strategies that support all children’s social and emotional development.",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Developing Partnerships: Students develop strategies that promote partnerships between programs, teachers, families and their communities.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Ethics and Professionalism: Students demonstrate and/or evaluate ethical standards and professional behaviors that deepen an understanding, knowledge, and commitment to the early childhood education field.",
+     "lines": [
+      13,
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44583",
+   "title": "Actuarial Science",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "of the college's four lists for Mathematics, this one is for engineering, science and math students",
+   "printed": "Mathematics (for engineering, science & math students)",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=16",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "analyze problems, recognize appropriate methods of solution, solve the problems, and explain and interpret the solutions;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate and explain mathematical concepts using a variety of methods;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "see and appreciate the nature of mathematical rigor and understands the common features and concepts of mathematical thought and practice;",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "construct proofs relevant to the course concepts and content.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44584",
+   "title": "IRS Volunteer Income Tax Assistance (VITA) Program",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Accounting",
+   "printed": "Accounting",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=1",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Prepare accurate financial statements and associated footnotes, management accounting reports, and tax returns of the business entity both manually and using financial accounting software.",
+     "lines": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate the financial position, profitability, solvency, liquidity, and taxability of the business entity.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44744",
+   "title": "Dance Teacher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Dance",
+   "printed": "Dance",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=7",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify, execute and understand exercises specific to supplemental dance training;",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "process a mastery of the terminology, technical skills and the performance artistry of the specific theatrical dance styles;",
+     "lines": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "44764",
+   "title": "Data Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Computer Science",
+   "printed": "Computer Science",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "students, when given a specification for a program or program segment, will be able to design, code, compile, test and document a solution;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "students, when given a code segment, will be able to trace the execution and give the output;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "students, when given a code segment with errors, will be able to identify and correct the problems;",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "students will be able to explain concepts specific to a particular language.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45070",
+   "title": "Digital Art and Design: 2D Animation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Digital Art and Design Technology, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45073",
+   "title": "Digital Art and Design: 3D Modeling & Animation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Digital Art and Design Technology, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45129",
+   "title": "Digital Art and Design: Concept Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Digital Art and Design Technology, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45130",
+   "title": "Digital Art and Design: Game Art and Animation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Digital Art and Design Technology, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45144",
+   "title": "Digital Art and Design",
+   "award": "A.S. Degree",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Digital Art and Design Technology, and the college's list for it is headed Art - Art History, Studio Art, Digital Art; the list says it is for the department's degrees and certificates",
+   "printed": "Art - Art History, Studio Art, Digital Art",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=3",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "comprehend and discuss art works in terms of form, medium, style, and content;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "create art works in terms of form, medium, style, and content;",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "demonstrate comprehension of the historical, geographical, and chronological context of art.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45647",
+   "title": "Biotechnology",
+   "award": "A.S. Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Biology, and the college's list for it is headed Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+   "printed": "Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "understand and apply principles of the scientific method, recognizing an idea based on reproducible evidence;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "master the use of appropriate biological tools and evaluate evidence gathered to explain biological principles;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "have a working knowledge of biological principles and a mastery of a broad set of factual biological knowledge concerning ecology, evolution and cells.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45648",
+   "title": "Biotechnology Laboratory Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Biology, and the college's list for it is headed Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+   "printed": "Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "understand and apply principles of the scientific method, recognizing an idea based on reproducible evidence;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "master the use of appropriate biological tools and evaluate evidence gathered to explain biological principles;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "have a working knowledge of biological principles and a mastery of a broad set of factual biological knowledge concerning ecology, evolution and cells.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45649",
+   "title": "Biotechnology Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Biology, and the college's list for it is headed Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+   "printed": "Life Sciences - Biology, Microbiology, Anatomy, Physiology",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=14",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "understand and apply principles of the scientific method, recognizing an idea based on reproducible evidence;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "master the use of appropriate biological tools and evaluate evidence gathered to explain biological principles;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "have a working knowledge of biological principles and a mastery of a broad set of factual biological knowledge concerning ecology, evolution and cells.",
+     "lines": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45744",
+   "title": "Fashion Entrepreneurship",
+   "award": "Noncredit program",
+   "rule": "department_set_for_all_awards",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 75,
+   "why": "the catalog puts it under Fashion; the list says it is for the department's degrees and certificates",
+   "printed": "Fashion",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=10",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "identify basic sewing techniques and how they are used in garment construction;",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "use Adobe Illustration (Industry level software) to create professional business cards, stationery and hangtags related to the fashion field;",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "identify entry level positions and related duties in the fashion industry;",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "describe expectations, duties, and realistic challenges that industry professionals face.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45974",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "the catalog puts it under Communication Studies",
+   "printed": "Communication Studies",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=6",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "communicate with diverse audiences in multiple contexts to meet the goals of the intended communication;",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "describe and analyze the symbolic nature of communication and how it creates individual, group, and cultural reality;",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "identify, evaluate, and utilize evidence to support claims used in presentations and arguments;",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate through performance and analysis the importance of both verbal and nonverbal communication.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46404",
+   "title": "Math Essentials",
+   "award": "Noncredit program",
+   "rule": "department_set",
+   "flag": "outcomes_set_by_the_department",
+   "confidence": 50,
+   "why": "of the college's four lists for Mathematics, this one is for the courses before college level",
+   "printed": "Mathematics - Developmental",
+   "address": "https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf#page=17",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "be able to evaluate an expression containing basic operations, utilizing the order of operations correctly;",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate conversions between fractions, decimals, and percents",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "recognize the underlying mathematical concepts in a given context (word problems, data, diagrams, etc.) and apply those concepts correctly;",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate the ability to identify and correctly implement techniques to symbolically solve equations and manipulate expressions;",
+     "lines": [
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "use visual and graphical methods to represent and analyze information and to solve problems;",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "articulate orally or in written form the mathematical reasoning they used to solve a problem or analyze a situation.",
+     "lines": [
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql through kb/migrations/.apply: its El Camino College statement empties the 148 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_el_camino_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-28T14:39Z",
+  "rows_with_no_outcome": 162,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_el_camino_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 148,
+  "with_outcomes": 148,
+  "outcomes": 377
+ },
+ "live_select_result": null
+}

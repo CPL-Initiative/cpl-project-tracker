@@ -1,7 +1,7 @@
 ---
 title: "Data sources: the register of datasets that could fill a Commons gap"
 created: 2026-11-04
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [reference, commons, data-sources, wishlist, procedures]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -81,6 +81,8 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | Program pages that print their outcomes away from their courses, eight colleges | Read once (S880) | Programs (outcomes) | Read Hartnell's and Foothill's pages again with the 2027-28 catalogs; the college reader now keeps the other colleges' outcomes with a page's text |
 | CSU San Bernardino's list of course outline sites | Connected, read once (S880) | Courses | Look a college up here before asking it where its outlines are |
 | Colleges' own CPL standing for each course | Found (S880) | Courses, CPL Pathways | Read Madera's report 511 whole, then show Sam what it would add |
+| El Camino's one PDF of program outcomes, by department | Read once (S880) | Programs (outcomes) | Read it again when the college prints a new one |
+| Department pages that print one list of outcomes: Sierra, Mt. San Jacinto, Victor Valley, Cañada | Read once (S880) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty |
 | San Diego College of Continuing Education's outcomes page | Connected, read once; 100 program records live (S880, #5627) | Programs (outcomes) | Read it again when the college reviews its outcomes |
 | Colleges' public eLumen view, for program outcomes | Connected, read for two colleges (S880, #5621) | Programs (outcomes) | Read it for a college on eLumen whose catalog prints few or none |
 
@@ -438,6 +440,27 @@ No, on each outline and in its report 511; San Jose City has report 276 (845 row
 517 (944 rows). Plug-in: a college's own word beside each course in CPL Pathways and the Courses list. Connection: none
 needed to read. Nothing is loaded or shown; whether to show it is Sam's call. Lane:
 [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### El Camino's one PDF of program outcomes, by department
+Found by Sky 880, 2026-12-27. Holder: the college's outcomes office, at
+https://www.elcamino.edu/academics/slo/docs/Program%20Student%20Learning%20Outcomes.pdf (24 pages). What it holds: 72
+lists of outcomes for departments, and none for a single program. The office's page also links one statement a department;
+the two that were opened answer 404. Plug-in: 377 outcomes for 148 of the college's 162 program records, none of which held
+any (as of 2026-12-28, from the receipt). The catalog's page of degrees and certificates by division,
+http://catalog.elcamino.edu/content.php?catoid=13&navoid=879, says which department a program is in. Connection: one read
+of the PDF and one of that page through `kb/_college_page_read.py` (runs 52311035822 and 52312957149), filed by
+`kb/_program_outcomes_printed.py`. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### Department pages that print one list of outcomes
+Found by Sky 880, 2026-12-27. Holders: the colleges. Sierra (https://catalog.sierracollege.edu/departments/), Mt. San Jacinto
+(https://catalog.msjc.edu/instructional-programs/) and Victor Valley (https://catalog.vvc.edu/degrees-certificates/) print
+the list in a tab of the department's catalog page. Cañada prints it on the department's page of its own site
+(https://canadacollege.edu/business/index.php is one); its catalog's robots.txt refuses automated reads. What they hold: one
+list for a department's programs together. Each of Victor Valley's pages but one says that the list applies to all the
+department's certificates and degrees. Plug-in: 2,289 outcomes for 401 records of the four that held none (as of 2026-12-28,
+from the receipts), nearly all under the flag `outcomes_set_by_the_department`. Connection: one read of each page through
+`kb/_college_page_read.py`, filed by `kb/_program_outcomes_printed.py`. `kb/reference/college_collection_paths.json` names each
+college's page. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
 
 ### San Diego College of Continuing Education's outcomes page
 Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at

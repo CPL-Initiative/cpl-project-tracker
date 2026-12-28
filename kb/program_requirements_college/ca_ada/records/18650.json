@@ -148,7 +148,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Select, evaluate, and use information to solve problems, investigate and express a point of view, support a conclusion, engage in or assess creative expression, and explicate the intellectual connections between disciplines.",
+    "Use spoken and written language, source material, evidence, and artistic expression to convey an idea or set of facts according to institutional and discipline standards.",
+    "Demonstrate the ability to recognize and interpret multiple points of view and means of expression that emerge from a diverse world of peoples and cultures."
+   ],
    "careers": []
   },
   "blocks": [
@@ -604,5 +608,50 @@
    "filed_by": "S811 (SkyPlover's worker)"
   },
   "staged_sha256": "d33aa62e9aaa59a696345f1ab0716fcba939ed34d88e8154276c61eb12c7edcc"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ca_ada_20261227",
+  "flag": "outcomes_from_the_department_page",
+  "confidence": 85,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_page_title",
+  "why": "the department's page prints a list for each of its three degrees, this one for the emphasis in Arts and Humanities",
+  "source": {
+   "address": "https://canadacollege.edu/interdisciplinarystudies/index.php",
+   "heading": "Program Learning Outcomes for AA Interdisciplinary Studies Emphasis in Arts and Humanities:",
+   "printed_title": "Interdisciplinary Studies Emphasis in Arts and Humanities",
+   "printed_award": "AA",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ca_ada.json",
+   "key": "interdisciplinarystudies: Interdisciplinary Studies Emphasis in Arts and Humanities"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Select, evaluate, and use information to solve problems, investigate and express a point of view, support a conclusion, engage in or assess creative expression, and explicate the intellectual connections between disciplines.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Use spoken and written language, source material, evidence, and artistic expression to convey an idea or set of facts according to institutional and discipline standards.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the ability to recognize and interpret multiple points of view and means of expression that emerge from a diverse world of peoples and cultures.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

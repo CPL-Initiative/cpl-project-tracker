@@ -1,0 +1,250 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 5. The 25 department pages, of those the college's assessment office names (kb/college_reads/plo_round5_canada_links_s880.json), that the records holding no outcomes belong to (Accounting was read on December 27, run 52159988192), and the college's page of academic programs, for the departments that list leaves out. The catalog is closed by its robots.txt and is not asked for. Each page once; no model call and no table write. The reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "Cañada College",
+ "questions": {
+  "outcomes": "The department's learning outcomes, under their heading, and the programs the page lists.",
+  "program": "The addresses of the departments that the assessment office's list leaves out (early childhood education, allied health, international studies)."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 6000,
+ "panel_chars": 20000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/business/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/medicalassisting/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/biologicalsciences/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/physicalsciences/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/communicationstudies/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/dance/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/economics/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/engineering/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/english/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/fashion/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/history/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/interdisciplinarystudies/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/interiordesign/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/internationalbusiness/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/kinesiology/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/latinamericanstudies/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/music/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/paralegal/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/politicalscience/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/psychology/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/radtech/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/sociology/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/spanish/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/theatrearts/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://canadacollege.edu/humanservices/index.php",
+   "capture_view": true,
+   "links": "degree|certificate",
+   "links_cap": 40
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://canadacollege.edu/academics/",
+   "links": "canadacollege\\.edu/",
+   "links_cap": 400
+  }
+ ]
+}

@@ -121,7 +121,13 @@
     "max": 27
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Apply the basic principles of California real estate regulations and laws.",
+    "Demonstrate and differentiate best practices in real estate transactions.",
+    "Describe the ethical standards and responsibilities of real estate professionals.",
+    "Analyze and justify the basic principles of real estate property valuation.",
+    "Identify key real estate terms and procedures."
+   ],
    "careers": [
     "Real estate agents"
    ]
@@ -258,5 +264,64 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Real Estate",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/real-estate/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Real Estate",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "real-estate"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Apply the basic principles of California real estate regulations and laws.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate and differentiate best practices in real estate transactions.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe the ethical standards and responsibilities of real estate professionals.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Analyze and justify the basic principles of real estate property valuation.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify key real estate terms and procedures.",
+    "lines": [
+     6
+    ]
+   }
+  ]
+ }
 }

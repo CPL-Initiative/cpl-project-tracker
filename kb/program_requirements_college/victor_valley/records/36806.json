@@ -232,7 +232,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate, and appropriate use of multiple sources of information.",
+    "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate, and utilize library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself."
+   ],
    "careers": []
   },
   "blocks": [
@@ -1908,5 +1915,71 @@
    "No program learning outcomes or careers are printed."
   ]
  },
- "extracted_run": "38675237912"
+ "extracted_run": "38675237912",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_victor_valley_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 75,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set_for_all_awards",
+  "why": "the college puts it in the department Cal-GETC, as Cal-GETC (California General Education Transfer Curriculum); the list says it is for the department's degrees and certificates",
+  "source": {
+   "address": "https://catalog.vvc.edu/degrees-certificates/calgetc/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Cal-GETC",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/victor_valley.json",
+   "key": "calgetc"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Communication: Read and write analytically including evaluation, synthesis, and research; deliver focused and coherent presentations.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Computation: Apply complex problem-solving skills using technology, computer proficiency, decision analysis (synthesis and evaluation), applications of mathematical concepts and reasoning, and the analysis and use of numerical data.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate, and appropriate use of multiple sources of information.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Information Competency: Students demonstrate information competency and critical thinking skills through their ability to effectively locate, retrieve, evaluate, and utilize library and information resources within the guidelines of academic standards to meet collegiate and personal information needs.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Health and Human Flourishing: Synthesize educational aims into a holistic approach to the many facets of human flourishing; apply principles of physical, psychological and emotional health and fitness; demonstrate scholarly skills that support intellectual virtues for life-long learning; embrace concepts of fiscal responsibility; and define goals that extend beyond oneself.",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
 }

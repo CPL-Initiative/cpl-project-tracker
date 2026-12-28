@@ -145,7 +145,12 @@
     "max": 34
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize and discuss the ways in which communication, both verbal and nonverbal, affects lives in various social contexts (e.g., intrapersonal, interpersonal, intercultural, group, organizational, mass, and mediated communication among others).",
+    "Locate, read, and critically evaluate research (traditional and electronic), comparing and contrasting research methodologies used in the discipline.",
+    "Construct and responsibly present different types of speeches both individually and group, demonstrating effective communication practices (e.g., active listening, self-presentation).",
+    "Explore, compare and evaluate the basic communication theories of small group, public, organizational and mass communication, the ways in which technology affects communication, as well as the rhetorical foundations of the field of Communication Studies."
+   ],
    "careers": []
   },
   "blocks": [
@@ -338,5 +343,57 @@
    "Program Map tab (63-66 total units) is a recommended sequence, not the requirements; not recorded as blocks."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "39779328144",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mt_san_jacinto_20261227",
+  "flag": "outcomes_set_by_the_department",
+  "confidence": 50,
+  "application": "department_set",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "department_set",
+  "why": "the college puts it in the department Communication Studies",
+  "source": {
+   "address": "https://catalog.msjc.edu/instructional-programs/communication-studies/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Communication Studies",
+   "printed_award": null,
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mt_san_jacinto.json",
+   "key": "communication-studies"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize and discuss the ways in which communication, both verbal and nonverbal, affects lives in various social contexts (e.g., intrapersonal, interpersonal, intercultural, group, organizational, mass, and mediated communication among others).",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Locate, read, and critically evaluate research (traditional and electronic), comparing and contrasting research methodologies used in the discipline.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Construct and responsibly present different types of speeches both individually and group, demonstrating effective communication practices (e.g., active listening, self-presentation).",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Explore, compare and evaluate the basic communication theories of small group, public, organizational and mass communication, the ways in which technology affects communication, as well as the rhetorical foundations of the field of Communication Studies.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }
