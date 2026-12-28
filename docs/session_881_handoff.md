@@ -109,6 +109,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## SAM, typed Dec 28 at about 7:01 AM PT: *"Y all"* → BATCH 2 APPROVED, TITLES 31 TO 60, NONE LEFT OUT (60 so far, in `$S/titles/answers.json`); batch 3 (61 to 90) shown next
+
+- **[#5670](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5670) is up as a draft (14:52Z):** CPL Pathways step 3, search and a college's page, with the November 28 general education ruling (20,049 programs to 19,994). Read it and look at its four pictures when the helper hands back; show Sam before it goes live.
+
 ## NEWEST STATE, 179 (Dec 28, 14:38Z by the clock)
 
 - **SITE BUILD RUNNING:** 52316917315, started 14:37Z on `7519ad3ba` (both changes in it). About 15:05Z it lands: check 7,979 exhibits, Clovis's *AP Human Geography*, the served files' label by count, then #5669 to ready, then #5666.
