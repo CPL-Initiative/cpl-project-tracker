@@ -109,6 +109,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 179 (Dec 28, 14:38Z by the clock)
+
+- **SITE BUILD RUNNING:** 52316917315, started 14:37Z on `7519ad3ba` (both changes in it). About 15:05Z it lands: check 7,979 exhibits, Clovis's *AP Human Geography*, the served files' label by count, then #5669 to ready, then #5666.
+- **COBIx's follow-up on #5667 is answered, no PR:** the database keeps one credential for each exhibit (`distinct on (exhibit_id)`, a unique index, `ambiguous` as the mark), so students cannot count twice. **Twelve spellings lead to two credentials today** (eight are titles MAP carries now): curation work for the exhibits lane, named in the reply (comment on #5667).
+- **Batch 3 (61 to 90) is ready:** `python3 $S/titles/batch.py 61 90` writes the table (`batch_61_90.md`) and prints the rows to look at first; the same for each later batch (the last is 271 to 301). To name first in batch 3: 70 and 82 (track and field, swimming: men's and women's cards stand beside them), 71 (half of its courses), 88 (*Advanced Real Estate Finance and Investments* to *Real Estate Investments*).
+
 ## NEWEST STATE, 178 (Dec 28, 14:29Z by the clock)
 
 - **M-ID titles, batch by batch:** batch 1 (1 to 30) approved, *"Y all"*. The titles branch is moved onto today's `main` in `ladders` (head `2abfae88b` plus the settled list read again at 14:28Z; not pushed yet), and all 301 were counted again on today's course list (`$S/titles/check2.py` → `checked2.json`): every one still has half or more, eight figures moved by one, no person has saved a title since. **Count with `unified_courses_members.js` through `kb/_mid_titles.py`'s `state()`; `coci_lookup_data.js` still carries the course numbers of Dec 17 and reads wrong when compared directly.**
