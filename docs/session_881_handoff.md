@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 271 (Dec 28, 21:56Z): NUMBERS 31 TO 60 READ; THREE NEED A CHANGE BEFORE SAM SEES THEM
+
+- **I read 31 to 60 against the colleges' descriptions:** 27 hold. **32, 33 and 34 mix off-season courses into the team's card.** Our data keeps them apart: where a college teaches both an off-season and a team course of one sport, 197 pairs sit on two cards and 20 on one. So: Citrus KINC 111 (conditioning) leaves number 32 for the off-season card; number 33's four off-season courses (Sacramento City SPORT 334, Citrus KINC 136, El Camino PE 41abc, Santiago Canyon KIN 292) take a new card *Off-Season Training for Women's Intercollegiate Flag Football*, and Santiago Canyon KIN 290, the team course, goes to ATHL M1455; Imperial Valley ATHL 164 (out of season) leaves number 34. Extra rows take numbers from 560 on; the numbers Sam has seen never change. The helper checks the rest of the list for the same mix, number 15 included (already yes: report, change nothing).
+- **Titles that will no longer fit once the moves are made** (a title needs Sam's own yes): MUSI M1470 (percussion only after 24 and 51), PHIL M1056 (western religions only after 52 and 55), KINE M1610, KINE M1890.
+- **Then to Sam: 31 to 60 as a numbered table.** `my_31_45.txt`, `my_46_60.txt` hold what I read.
+
 ## NEWEST STATE, 270 (Dec 28, 21:55Z): SAM'S YES TO NUMBERS 1 TO 30
 
 - **Sam, typed Dec 28 about 1:55 PM PT:** *"y all"*, on my question *Should I move numbers 1 to 30 with those three noncredit courses included, 102 courses in all?* A yes to all thirty, with De Anza REST 355 and Santiago Canyon VRE 112 in number 1 and College of the Canyons NC.FIRT 77 in number 30. Kept in `scratchpad/twocourse/answers.json`. **The moves wait for the later batches and go together**, the way the 825 folds went (#5600, #5625).
