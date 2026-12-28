@@ -3575,7 +3575,7 @@
   var page = { host: null, prog: null, rec: null, more: null, reviewer: false };
   var wayAt = "";
   /* The part of the page that is open besides (Sam, 2026-12-27, on the mock's views): a course beside it; Get credit below
-     it, for one course or for the whole program; as a college reads the page, Request Adopt beside it (adopt); and, in its
+     it, for one course or for the whole program; Request Adopt beside it (adopt); and, in its
      place, the list to take along (list) or what follows a request (sent). Each has an address, so the browser's Back
      closes it. card: Get credit or Adopt was pressed on the page, not in the course's sidebar, so its Close returns there. */
   var part = noPart();
