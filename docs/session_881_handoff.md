@@ -109,6 +109,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **23:39Z:** the larger model's test writer had written nothing, so I stopped it; the middle model stands. #5629's merge notice read, 0 left. **Open with Sam: the go for the 2,514 drafts (about $27).** Five helpers at work: the old Exhibits list (`abcf55770d373ab35`), program outcomes (`a9294bfa00d1dc55a`), the pathway page (`a9c67c18017ff2929`), the checkpoint documents (`af084c010bef67210`), description codes (`a77ccb02a11ea094d`). No more until one hands back.
 
+## NEWEST STATE, 156 (Dec 28, 11:07Z by the clock), after the 8th compact
+
+- **The fourth and last apply is #5662** (`claude/apply-matrix-read-rule-s880`, `5ae5cc783fddbf15d3757bf80bc954e75a48984e`, ready, `cobix-review`, worktree `official`): the matrix's read rule and its `.apply`. It needs `test` green and COBIx's verdict on that head.
+- **Before it, read live at 11:05Z:** `item_raci` 37 rows, digest `6fa05a615eafd544bfcc20e4087f68f7` (`md5(string_agg(md5(item_type||item_id||raci::text), '' order by item_type, item_id))`), last edit October 15; the view 912 names.
+- **After it:** read the rule (`pg_policies` on `item_raci`: `ir_select` and `ir_write` both *reviewer or phrase*), the view's 37 rows and 912 names, and the digest; post the read-back; tell Sam all four are done and that a Team & RACI window open since before 2 AM PT is reloaded before a save. After 15:00Z: the request log for refused reads (#5656, #5661, this one), and the digest again.
+- **Re-grounded at 11:05Z:** eight memories, the shared memory page, the private list, this week's rulings, COBIx's newest comments. No lane reread yet.
+
 ## NEWEST STATE, 155 (Dec 28, 11:05Z by the clock)
 
 - **The third apply is live and read back** (#5661, run 52281243936, 11:04Z): 3 of 4 columns for the page's key; the live funding page and its memo draw with no error and all six boxes. The read-back stands on #5661. **Owed after 15:00Z:** the request log for refused reads, on #5656 and #5661.
