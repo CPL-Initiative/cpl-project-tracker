@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 287 (Dec 28, 23:50Z): THE CERTIFICATION CHIPS ARE FINISHED; LOOK AT THE PICTURES, THEN SAM
+
+- **Branch `claude/pathways-could-be-requested-s880`, `486851954`, pushed, no pull request** (helper `a25d2bb85b202377f`, finished; worktree `links`; joins `main` cleanly). *Could request* now names only certifications no college credits: 2,662 chips on course cards, 15 names (before: 8,530, of which 5,875 wrong). 7,194 of 20,053 programs gain something to request; 39,841 of 312,655 course cards gain a chip, 2,512 of them a request. Of 30 pairs read, program lists had 5 plainly wrong (one mended), title chips 0, card request chips 1.
+- **My steps:** (1) look at the pictures in `scratchpad/req/20261228_Could_be_requested_<name>.png`: `header_medical_assisting`, `header_field_ironworkers`, `cards_cybersecurity`, `card_aj162`, `list_open`, `phone_cards`; send them to Sam and ask for the go; (2) on the yes: the pull request, and my own small one with the line `git add library/adopt/fields 2>/dev/null || true` after line 293 of the daily job (a review by COBIx); (3) give the same helper `scratchpad/briefs/adult_ed_noncredit.md`.
+- **To judge:** AWS Certified Welder reads *Could request* (colleges credit only AWS process qualifications): fair as it stands. For a certification some college credits, the Catalog opens *Ask a college to add it*: right.
+- **#5703 merged 23:47Z;** the plan's helper rebuilds its branch and asks for the live read. **#5700:** two points asked of its helper.
+
 ## NEWEST STATE, 286 (Dec 28, 23:46Z): #5701 IS READY AND MERGES BY ITSELF
 
 - **#5701 marked ready 23:46Z;** its helper watches `test`. After the merge and the site's update: the live look at the plain address by day, at night and on a phone, then one line to Sam.
